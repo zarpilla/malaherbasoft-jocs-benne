@@ -270,11 +270,44 @@
       "lines": [
         {
           "who": "ingilberga",
-          "text": "dlg.ingilberga.15"
+          "text": "dlg.ingilberga.15",
+          "stage": [
+            {
+              "who": "iri",
+              "visible": false
+            },
+            {
+              "prop": "llum_capvespre",
+              "visible": false
+            },
+            {
+              "prop": "llum_capvespre__davant",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "ingilberga",
-          "text": "dlg.ingilberga.16"
+          "text": "dlg.ingilberga.16",
+          "stageAfter": [
+            {
+              "who": "iri",
+              "at": "porta_monestir",
+              "visible": true,
+              "face": "L"
+            },
+            {
+              "who": "iri",
+              "walk": {
+                "x": 536,
+                "y": 229
+              }
+            },
+            {
+              "who": "iri",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "ingilberga",
@@ -315,6 +348,48 @@
             {
               "setVar": "fase",
               "value": 2
+            }
+          ],
+          "stage": [
+            {
+              "prop": "llum_capvespre",
+              "visible": true
+            },
+            {
+              "prop": "llum_capvespre__davant",
+              "visible": true
+            },
+            {
+              "prop": "morter",
+              "visible": false
+            },
+            {
+              "who": "gueraula",
+              "visible": false
+            },
+            {
+              "who": "ingilberga",
+              "at": {
+                "x": 536,
+                "y": 224
+              },
+              "face": "L"
+            },
+            {
+              "who": "vet",
+              "at": {
+                "x": 404,
+                "y": 204
+              },
+              "face": "D"
+            },
+            {
+              "who": "iri",
+              "at": {
+                "x": 456,
+                "y": 214
+              },
+              "face": "D"
             }
           ]
         }
