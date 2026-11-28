@@ -53,9 +53,41 @@
         "flag": "habits_tenyits"
       }
     },
-    "tisores_agafades": {
+    "bagul_obert_foc": {
       "visibleIf": {
-        "flag": "tisores_agafades"
+        "all": [
+          {
+            "flag": "foc_ences"
+          },
+          {
+            "flag": "bagul_obert"
+          }
+        ]
+      }
+    },
+    "habits_estesos_foc": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "foc_ences"
+          },
+          {
+            "flag": "habits_tenyits"
+          }
+        ]
+      }
+    },
+    "tisores_foc": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "foc_ences"
+          },
+          {
+            "flag": "tisores_agafades",
+            "is": false
+          }
+        ]
       }
     }
   },

@@ -23,7 +23,7 @@
     },
     "bugaderia 1.aseprite": {
       "frame": {
-        "x": 3628,
+        "x": 3775,
         "y": 360,
         "w": 17,
         "h": 43
@@ -44,7 +44,7 @@
     },
     "bugaderia 2.aseprite": {
       "frame": {
-        "x": 3467,
+        "x": 3614,
         "y": 360,
         "w": 97,
         "h": 57
@@ -65,7 +65,7 @@
     },
     "bugaderia 3.aseprite": {
       "frame": {
-        "x": 3691,
+        "x": 3844,
         "y": 360,
         "w": 73,
         "h": 6
@@ -86,7 +86,7 @@
     },
     "bugaderia 4.aseprite": {
       "frame": {
-        "x": 2846,
+        "x": 2944,
         "y": 360,
         "w": 49,
         "h": 78
@@ -107,28 +107,7 @@
     },
     "bugaderia 5.aseprite": {
       "frame": {
-        "x": 3645,
-        "y": 360,
-        "w": 11,
-        "h": 40
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 492,
-        "y": 76,
-        "w": 11,
-        "h": 40
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "bugaderia 6.aseprite": {
-      "frame": {
-        "x": 3656,
+        "x": 3809,
         "y": 360,
         "w": 35,
         "h": 16
@@ -147,20 +126,41 @@
       },
       "duration": 100
     },
-    "bugaderia 7.aseprite": {
+    "bugaderia 6.aseprite": {
       "frame": {
-        "x": 2895,
+        "x": 1920,
         "y": 360,
-        "w": 117,
-        "h": 77
+        "w": 98,
+        "h": 98
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 224,
-        "y": 0,
-        "w": 117,
-        "h": 77
+        "x": 391,
+        "y": 100,
+        "w": 98,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bugaderia 7.aseprite": {
+      "frame": {
+        "x": 2993,
+        "y": 360,
+        "w": 49,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 388,
+        "y": 50,
+        "w": 49,
+        "h": 78
       },
       "sourceSize": {
         "w": 640,
@@ -170,18 +170,18 @@
     },
     "bugaderia 8.aseprite": {
       "frame": {
-        "x": 3012,
+        "x": 3792,
         "y": 360,
-        "w": 125,
-        "h": 77
+        "w": 17,
+        "h": 43
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 224,
-        "y": 0,
-        "w": 125,
-        "h": 77
+        "x": 490,
+        "y": 73,
+        "w": 17,
+        "h": 43
       },
       "sourceSize": {
         "w": 640,
@@ -191,9 +191,9 @@
     },
     "bugaderia 9.aseprite": {
       "frame": {
-        "x": 3137,
+        "x": 3042,
         "y": 360,
-        "w": 137,
+        "w": 117,
         "h": 77
       },
       "rotated": false,
@@ -201,7 +201,7 @@
       "spriteSourceSize": {
         "x": 224,
         "y": 0,
-        "w": 137,
+        "w": 117,
         "h": 77
       },
       "sourceSize": {
@@ -212,7 +212,49 @@
     },
     "bugaderia 10.aseprite": {
       "frame": {
-        "x": 3274,
+        "x": 3159,
+        "y": 360,
+        "w": 125,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 224,
+        "y": 0,
+        "w": 125,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bugaderia 11.aseprite": {
+      "frame": {
+        "x": 3284,
+        "y": 360,
+        "w": 137,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 224,
+        "y": 0,
+        "w": 137,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bugaderia 12.aseprite": {
+      "frame": {
+        "x": 3421,
         "y": 360,
         "w": 161,
         "h": 77
@@ -231,9 +273,9 @@
       },
       "duration": 100
     },
-    "bugaderia 11.aseprite": {
+    "bugaderia 13.aseprite": {
       "frame": {
-        "x": 2000,
+        "x": 2098,
         "y": 360,
         "w": 165,
         "h": 81
@@ -252,9 +294,9 @@
       },
       "duration": 100
     },
-    "bugaderia 12.aseprite": {
+    "bugaderia 14.aseprite": {
       "frame": {
-        "x": 2165,
+        "x": 2263,
         "y": 360,
         "w": 129,
         "h": 81
@@ -273,9 +315,9 @@
       },
       "duration": 100
     },
-    "bugaderia 13.aseprite": {
+    "bugaderia 15.aseprite": {
       "frame": {
-        "x": 2294,
+        "x": 2392,
         "y": 360,
         "w": 125,
         "h": 81
@@ -294,9 +336,9 @@
       },
       "duration": 100
     },
-    "bugaderia 14.aseprite": {
+    "bugaderia 16.aseprite": {
       "frame": {
-        "x": 2419,
+        "x": 2517,
         "y": 360,
         "w": 141,
         "h": 81
@@ -315,9 +357,9 @@
       },
       "duration": 100
     },
-    "bugaderia 15.aseprite": {
+    "bugaderia 17.aseprite": {
       "frame": {
-        "x": 2560,
+        "x": 2658,
         "y": 360,
         "w": 161,
         "h": 81
@@ -336,9 +378,9 @@
       },
       "duration": 100
     },
-    "bugaderia 16.aseprite": {
+    "bugaderia 18.aseprite": {
       "frame": {
-        "x": 2721,
+        "x": 2819,
         "y": 360,
         "w": 125,
         "h": 81
@@ -357,51 +399,9 @@
       },
       "duration": 100
     },
-    "bugaderia 17.aseprite": {
-      "frame": {
-        "x": 640,
-        "y": 0,
-        "w": 640,
-        "h": 260
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 640,
-        "h": 260
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "bugaderia 18.aseprite": {
-      "frame": {
-        "x": 1280,
-        "y": 0,
-        "w": 640,
-        "h": 260
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 640,
-        "h": 260
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "bugaderia 19.aseprite": {
       "frame": {
-        "x": 1920,
+        "x": 640,
         "y": 0,
         "w": 640,
         "h": 260
@@ -422,7 +422,7 @@
     },
     "bugaderia 20.aseprite": {
       "frame": {
-        "x": 2560,
+        "x": 1280,
         "y": 0,
         "w": 640,
         "h": 260
@@ -443,7 +443,7 @@
     },
     "bugaderia 21.aseprite": {
       "frame": {
-        "x": 3200,
+        "x": 1920,
         "y": 0,
         "w": 640,
         "h": 260
@@ -464,8 +464,8 @@
     },
     "bugaderia 22.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
+        "x": 2560,
+        "y": 0,
         "w": 640,
         "h": 260
       },
@@ -485,8 +485,8 @@
     },
     "bugaderia 23.aseprite": {
       "frame": {
-        "x": 640,
-        "y": 360,
+        "x": 3200,
+        "y": 0,
         "w": 640,
         "h": 260
       },
@@ -506,7 +506,7 @@
     },
     "bugaderia 24.aseprite": {
       "frame": {
-        "x": 1280,
+        "x": 0,
         "y": 360,
         "w": 640,
         "h": 260
@@ -527,7 +527,49 @@
     },
     "bugaderia 25.aseprite": {
       "frame": {
-        "x": 3564,
+        "x": 640,
+        "y": 360,
+        "w": 640,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bugaderia 26.aseprite": {
+      "frame": {
+        "x": 1280,
+        "y": 360,
+        "w": 640,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bugaderia 27.aseprite": {
+      "frame": {
+        "x": 3711,
         "y": 360,
         "w": 16,
         "h": 56
@@ -546,9 +588,9 @@
       },
       "duration": 100
     },
-    "bugaderia 26.aseprite": {
+    "bugaderia 28.aseprite": {
       "frame": {
-        "x": 3451,
+        "x": 3598,
         "y": 360,
         "w": 16,
         "h": 58
@@ -567,9 +609,9 @@
       },
       "duration": 100
     },
-    "bugaderia 27.aseprite": {
+    "bugaderia 29.aseprite": {
       "frame": {
-        "x": 3435,
+        "x": 3582,
         "y": 360,
         "w": 16,
         "h": 59
@@ -588,9 +630,9 @@
       },
       "duration": 100
     },
-    "bugaderia 28.aseprite": {
+    "bugaderia 30.aseprite": {
       "frame": {
-        "x": 3612,
+        "x": 3759,
         "y": 360,
         "w": 16,
         "h": 48
@@ -609,9 +651,9 @@
       },
       "duration": 100
     },
-    "bugaderia 29.aseprite": {
+    "bugaderia 31.aseprite": {
       "frame": {
-        "x": 3580,
+        "x": 3727,
         "y": 360,
         "w": 16,
         "h": 53
@@ -630,9 +672,9 @@
       },
       "duration": 100
     },
-    "bugaderia 30.aseprite": {
+    "bugaderia 32.aseprite": {
       "frame": {
-        "x": 3596,
+        "x": 3743,
         "y": 360,
         "w": 16,
         "h": 51
@@ -651,9 +693,9 @@
       },
       "duration": 100
     },
-    "bugaderia 31.aseprite": {
+    "bugaderia 33.aseprite": {
       "frame": {
-        "x": 1984,
+        "x": 2082,
         "y": 360,
         "w": 16,
         "h": 82
@@ -672,9 +714,9 @@
       },
       "duration": 100
     },
-    "bugaderia 32.aseprite": {
+    "bugaderia 34.aseprite": {
       "frame": {
-        "x": 1936,
+        "x": 2034,
         "y": 360,
         "w": 16,
         "h": 86
@@ -693,9 +735,9 @@
       },
       "duration": 100
     },
-    "bugaderia 33.aseprite": {
+    "bugaderia 35.aseprite": {
       "frame": {
-        "x": 1952,
+        "x": 2050,
         "y": 360,
         "w": 16,
         "h": 86
@@ -714,9 +756,9 @@
       },
       "duration": 100
     },
-    "bugaderia 34.aseprite": {
+    "bugaderia 36.aseprite": {
       "frame": {
-        "x": 1968,
+        "x": 2066,
         "y": 360,
         "w": 16,
         "h": 85
@@ -735,9 +777,9 @@
       },
       "duration": 100
     },
-    "bugaderia 35.aseprite": {
+    "bugaderia 37.aseprite": {
       "frame": {
-        "x": 1920,
+        "x": 2018,
         "y": 360,
         "w": 16,
         "h": 90
@@ -763,7 +805,7 @@
     "image": "bugaderia.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3840,
+      "w": 3917,
       "h": 620
     },
     "scale": "1",
@@ -804,107 +846,121 @@
         "color": "#000000ff"
       },
       {
-        "name": "tisores_agafades",
+        "name": "llenya_fogo",
         "from": 5,
         "to": 5,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "llenya_fogo",
+        "name": "bagul_obert_foc",
         "from": 6,
         "to": 6,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "vapor",
+        "name": "habits_estesos_foc",
         "from": 7,
-        "to": 16,
+        "to": 7,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "tisores_foc",
+        "from": 8,
+        "to": 8,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "vapor",
+        "from": 9,
+        "to": 18,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "foc_ences",
-        "from": 17,
-        "to": 24,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_robes_28",
-        "from": 25,
-        "to": 25,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_robes_27",
-        "from": 26,
+        "from": 19,
         "to": 26,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_26",
+        "name": "davant_robes_28",
         "from": 27,
         "to": 27,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_24",
+        "name": "davant_robes_27",
         "from": 28,
         "to": 28,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_23",
+        "name": "davant_robes_26",
         "from": 29,
         "to": 29,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_22",
+        "name": "davant_robes_24",
         "from": 30,
         "to": 30,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_07",
+        "name": "davant_robes_23",
         "from": 31,
         "to": 31,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_06",
+        "name": "davant_robes_22",
         "from": 32,
         "to": 32,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_05",
+        "name": "davant_robes_07",
         "from": 33,
         "to": 33,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_04",
+        "name": "davant_robes_06",
         "from": 34,
         "to": 34,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_robes_03",
+        "name": "davant_robes_05",
         "from": 35,
         "to": 35,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_robes_04",
+        "from": 36,
+        "to": 36,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_robes_03",
+        "from": 37,
+        "to": 37,
         "direction": "forward",
         "color": "#000000ff"
       }

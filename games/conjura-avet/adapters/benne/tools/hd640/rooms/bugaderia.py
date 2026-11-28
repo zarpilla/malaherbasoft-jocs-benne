@@ -14,7 +14,7 @@ cantonada de davant a l'esquerra i mira cap a la cantonada del fons a la dreta, 
     talla en franges, cadascuna amb la línia base del terra que hi ha sota la corda).
 
 Decorats: `bagul_obert`, `foc_ences` (animat), `tina_negra`, `habits_estesos` (els dos hàbits negres penjats a la
-perxa del costat del fogó, fumejant), `tisores_agafades` (el clau buit i la marca a la paret) i `llenya_fogo` (la llenya
+perxa del costat del fogó, fumejant) i `llenya_fogo` (la llenya
 d'alzina a la boca del fogó). El vapor (`vapor`) només surt amb el foc encès.
 
 El món: x a la dreta (0 = la paret de l'esquerra), y amunt, z cap al fons (280 = la paret del fons).
@@ -252,7 +252,7 @@ def _textures():
 
 
 def escena(cv, foc=False, bagul_obert=False, tina_negra=False, habits=False, tisores=False, robes=True,
-           marca_tisores=False, llenya=False):
+           llenya=False):
     fons, dreta = _textures()
     e = Escena(cv, CAM, _llums(foc), ambient=-0.1 if not foc else 0.2)
     e.quad('sostre', (-200, HW, -300), (XW, HW, -300), (XW, HW, ZW), (-200, HW, ZW), ramp=FUSTA, lvl=_sostre_fn,
@@ -358,10 +358,6 @@ def escena(cv, foc=False, bagul_obert=False, tina_negra=False, habits=False, tis
     if tisores:
         tz, ty = TISORES
         e.sprite('tisores', _tisores_img(), (9.5, 2), (XW - 1.5, ty, tz), escala_img=1.0)
-    if marca_tisores:
-        tz, ty = TISORES
-        e.claror((XW - 0.6, ty - 2, tz - 7), (XW - 0.6, ty - 2, tz + 7), (XW - 0.6, ty - 42, tz + 7),
-                 (XW - 0.6, ty - 42, tz - 7), (150, 140, 120), lambda s, t: 0.25 if abs(s - 7) < 4 - t * 0.04 else 0)
     # el primer pla: la corda i les robes esteses
     if robes:
         A, B = CORDA
@@ -519,12 +515,29 @@ def _decorat(**k):
     return draw
 
 
+def _decorat_foc(amos, **k):
+    """El decorat tal com és amb el foc encès, opac: on canvia respecte de l'escena encesa, i tot el que n'és l'amo."""
+    def draw(pc):
+        img, e = _render(foc=True, **k)
+        m = np.asarray(diferencia(img, _render(foc=True)[0]))[..., 3] > 0
+        m |= mascara_amo(e, amos).array
+        m &= ~_robes_mask().array
+        a = np.asarray(img).copy()
+        a[..., 3] = np.where(m, 255, 0)
+        pc.img.alpha_composite(sense_hud(Image.fromarray(a, 'RGBA')))
+        pc.P = pc.img.load()
+    return draw
+
+
 PROPS = {
     'tisores': _decorat(tisores=True),
     'bagul_obert': _decorat(bagul_obert=True),
     'tina_negra': _decorat(tina_negra=True),
     'habits_estesos': _decorat(habits=True),
-    'tisores_agafades': _decorat(marca_tisores=True),
+    # els que es veuen diferents amb el foc encès: damunt de `foc_ences`, la mateixa cosa il·luminada
+    'bagul_obert_foc': _decorat_foc({'bagul'}, bagul_obert=True),
+    'habits_estesos_foc': _decorat_foc({'habits'}, habits=True),
+    'tisores_foc': _decorat_foc({'tisores'}, tisores=True),
     'llenya_fogo': _decorat(llenya=True),
 }
 
@@ -566,12 +579,13 @@ def _vapor_frames(n, forca, seed, foc=False):
 @functools.lru_cache(maxsize=None)
 def _foc_frames():
     """El foc encès: el decorat sencer (tota la llum taronja) amb les flames de la boca del fogó i més vapor."""
-    # La llum del foc: l'escena encesa tal com és, menys on hi ha els altres decorats (el bagul obert, la tina negra,
-    # els hàbits, el clau buit): allà, un taronja translúcid, perquè continuïn veient-se a sota, il·luminats.
+    # La llum del foc: l'escena encesa tal com és, menys on hi ha l'aigua negra de la tina: allà, un taronja translúcid,
+    # perquè continuï veient-se a sota, il·luminada. El bagul obert, els hàbits i les tisores tenen la seva capa encesa
+    # (`bagul_obert_foc`...), damunt d'aquesta.
     base = np.asarray(_base()).astype(np.float32)[..., :3]
     lit = np.asarray(_render(foc=True)[0]).astype(np.float32)[..., :3]
     altres = np.zeros((H, W), bool)
-    for k in ({'bagul_obert': True}, {'tina_negra': True}, {'habits': True}, {'marca_tisores': True}, {'tisores': True}):
+    for k in ({'tina_negra': True},):
         altres |= np.asarray(diferencia(_render(**k)[0], _base()))[..., 3] > 0
     C = np.array([255, 146, 60], np.float32)
     alfa = np.clip(((lit - base) * (C - base)).sum(-1) / np.maximum(1.0, ((C - base) ** 2).sum(-1)), 0, 0.5)
@@ -724,22 +738,24 @@ GEOMETRIA = {
     'things': {
         'bagul': {'rect': _rect(*_bag), 'walk': _p(bx - 66, bz - 10)},
         'tina': {'rect': _rect((TINA[0] - TINA[2], FOGO[2] + TINA[3] + 4, TINA[1] - TINA[2]),
-                               (TINA[0] + TINA[2], FOGO[2], TINA[1] - TINA[2])), 'walk': _p(TINA[0] - 10, ZW - FOGO[3] - 24)},
+                               (TINA[0] + TINA[2], FOGO[2], TINA[1] - TINA[2])), 'walk': (250, 173)},
         'fogo': {'rect': _rect((FOGO[0], FOGO[2], ZW - FOGO[3]), (FOGO[1], 0, ZW - FOGO[3])),
-                 'walk': _p((FOGO[0] + FOGO[1]) / 2 - 20, ZW - FOGO[3] - 24)},
+                 'walk': (246, 175)},                     # (al costat de la boca, no davant de les flames)
         **{nom: {'rect': _rect((a0, 52, ZW - LLENYA[2]), (a1, 0, ZW - LLENYA[2])),
-                 'walk': _p((a0 + a1) / 2, ZW - LLENYA[2] - 26)} for nom, (a0, a1) in MUNTS.items()},
+                 'walk': _p((a0 + a1) / 2, ZW - LLENYA[2] - 26) if nom != 'llenya_alzina' else (230, 175)} for nom, (a0, a1) in MUNTS.items()},
         'robes': {'rect': _caixa_robes(),
                   'walk': _p(220, 60)},
         'tisores': {'rect': _rect((XW, TISORES[1] + 4, TISORES[0] - 10), (XW, TISORES[1] - 44, TISORES[0] + 10)),
-                    'walk': _p(XW - 40, TISORES[0] + 30)},
+                    'walk': (510, 207)},                # (al costat del bagul)
         'porta': {'rect': _rect((PORTA[0], PORTA[2], ZW), (PORTA[1], 0, ZW)), 'walk': _p((PORTA[0] + PORTA[1]) / 2, ZW - 14)},
     },
     'spawns': {'iri': _p((PORTA[0] + PORTA[1]) / 2, ZW - 40)},
     'walkable': _WALK,
-    'forats': [_sota(bx, bz, bw, bd, bang, marge=6), _sota(PERXA[0], (PERXA[1] + PERXA[2]) / 2, 10, PERXA[2] - PERXA[1], 0, 4), _sota(TINETES[0][0], TINETES[0][1], 2 * TINETES[0][2],
-                                                         2 * TINETES[0][2], 0, marge=4),
-               _sota(TINETES[1][0], TINETES[1][1], 2 * TINETES[1][2], 2 * TINETES[1][2], 0, marge=4)],
+    # Ni damunt ni darrere dels mobles (no hi ha capa del davant que tapi l'Iri): els forats arriben fins a la paret.
+    'forats': [[(387, 198), (497, 203), (522, 199), (480, 168), (436, 158), (418, 161), (388, 176)],              # el bagul
+               _sota(PERXA[0], (PERXA[1] + PERXA[2]) / 2, 10, PERXA[2] - PERXA[1], 0, 4),
+               [(148, 203), (220, 198), (221, 160), (152, 164)],                                        # la tina petita
+               [(330, 168), (343, 170), (386, 167), (376, 152), (376, 138), (330, 138)]],               # l'altra
     'floorSquash': 0.38,
     # La llum dominant: la finestra de la dreta (freda) i, amb el foc, el fogó del fons (l'ombra cap a davant).
     'characterShadow': {'enabled': True, 'color': '#141018', 'alpha': 0.42, 'squash': 0.38, 'core': 0.6,
