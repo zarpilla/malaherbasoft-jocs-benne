@@ -820,6 +820,9 @@ export function stagePoint(to: string | Point): Point | null {
  * Embolica la crida que resol unes línies (`primeStage(narrative.choose(...))`): als `*.script.ts`, una crida soleta
  * és un pas que espera el seu torn (p. ex. que la Iri acabi de dir l'opció), i ha de passar en el mateix moment.
  *
+ * El mateix amb una protagonista que els efectes fan entrar a la sala (`situar`) i que la primera línia amaga, perquè
+ * ha d'arribar més tard (l'Iri, que l'abadessa encara no ha fet entrar).
+ *
  * Els efectes s'apliquen abans de les línies, i un decorat amb `visibleIf` sortiria de cop (l'aigua del toll, la porta
  * del roure). Les línies que el volen mostrar més tard l'amaguen al `stage` de la primera; aquí, aquestes capes
  * s'amaguen ja, abans fins i tot de l'opció que diu la protagonista. Només la primera línia (`skip`: la de l'opció, que
@@ -841,6 +844,7 @@ export function primeStage<T extends { lines: readonly { stage?: StageCue[]; ite
   }
   for (const cue of resolved?.lines[skip]?.stage ?? []) {
     if (cue.prop !== undefined && cue.visible === false) applyStageNow({ prop: cue.prop, visible: false });
+    if (cue.who !== undefined && cue.visible === false && justShown.has(cue.who)) applyStageNow({ who: cue.who, visible: false });
   }
   const room = world.currentRoom();
   for (const line of resolved?.lines.slice(skip + 1) ?? []) {
@@ -852,6 +856,7 @@ export function primeStage<T extends { lines: readonly { stage?: StageCue[]; ite
     }
   }
   justHidden.clear();
+  justShown.clear();
   // La foscor: si una línia la porta (`fosc`), l'estat no la toca fins que es diu.
   if (resolved?.lines.some((l) => l.stage?.some((c) => c.fosc))) shadeHeld = true;
   else if (shadeDirty) applyRoomShade();
@@ -863,6 +868,8 @@ export function primeStage<T extends { lines: readonly { stage?: StageCue[]; ite
 const heldProps = new Set<string>();
 /** Decorats que l'últim canvi d'estat ha amagat enmig d'unes línies. */
 const justHidden = new Set<string>();
+/** Protagonistes que l'últim canvi d'estat ha fet aparèixer enmig d'unes línies (`situar`). */
+const justShown = new Set<string>();
 
 /** El que una indicació fa de cop (tot menys caminar i esperar). */
 export function applyStageNow(cue: StageCue) {
@@ -1036,6 +1043,7 @@ export function applyHotspotVisibility({ keepSpeakers = false } = {}) {
   if (!keepSpeakers) {
     heldProps.clear();
     justHidden.clear();
+    justShown.clear();
     shadeHeld = false;
   }
   for (const { id, visible } of narrative.hotspotsIn(room)) {
@@ -1107,6 +1115,7 @@ function applyCharacterVisibility(room: string, keepSpeakers = false) {
     const handle = benneCharacter(id) as { visible: boolean } | undefined;
     // L'altra protagonista se'n va (`situar`) mentre parla: s'amaga quan acabi (`playLines`).
     if (keepSpeakers && !visible && handle?.visible && def.protagonists?.includes(id)) continue;
+    if (keepSpeakers && handle && visible && !handle.visible) justShown.add(id);
     if (handle && handle.visible !== visible) handle.visible = visible;
   }
 }
