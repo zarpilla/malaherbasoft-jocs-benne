@@ -206,7 +206,7 @@ export function acte4(p: Jugador, n: Narrative) {
   expect(n.flag('testimoni_sanca')).toBe(true);
   p.switchTo('iri');
   p.do('walkTo', 'cami_riu');
-  p.do('push', 'comporta');
+  p.do('push', 'comporta_mati');
   p.talk('ermessenda');
   p.do('push', 'barca');
   p.talk('joanet');

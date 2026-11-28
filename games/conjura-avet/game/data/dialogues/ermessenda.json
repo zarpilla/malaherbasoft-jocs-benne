@@ -142,6 +142,20 @@
           "stageAfter": [
             {
               "who": "ermessenda",
+              "walk": {
+                "x": 446,
+                "y": 190
+              }
+            },
+            {
+              "who": "ermessenda",
+              "walk": {
+                "x": 420,
+                "y": 204
+              }
+            },
+            {
+              "who": "ermessenda",
               "walk": "cami"
             }
           ]

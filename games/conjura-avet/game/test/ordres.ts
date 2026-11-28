@@ -213,7 +213,7 @@ export function ordres(p: Jugador, n: Narrative) {
   expect(claus(p.do('look', 'barca'))).toEqual(['sala.pont_ter.barca_ronca']);
   p.do('push', 'barca');
   p.talk('joanet');
-  p.do('push', 'comporta');
+  p.do('push', 'comporta_mati');
   p.talk('ermessenda');
   expect(n.flag('testimoni_ermessenda')).toBe(true);
   expect(n.flag('testimoni_joanet')).toBe(true);

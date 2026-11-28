@@ -16,7 +16,7 @@ pont de biaix i una mica avall (la referència `pont-vell.png`):
 PROPS: `aigua_baixa` (el sobreeixidor obert: l'aigua de la resclosa baixa, la comporta i la serra al descobert),
 `barca_calafatada` (la barca sura, amb la resina que brilla a les juntes), `serra_treta` (la comporta sense la
 serra), `rec_ple` (l'aigua torna al rec), `llum_mati` (l'acte 4: el matí net, el riu manso, la barca que sura), i
-`barca_corrent` (la barca, al matí, a mig riu). ANIMS: `escuma` (el riu que corre i l'escuma de la resclosa).
+`rec_buit` (la comporta tancada), i `barca_corrent` (la barca, al matí, a la deriva). ANIMS: `escuma` (el riu que corre i l'escuma de la resclosa).
 
 El món: x a la dreta, y amunt (0 = la riba dels horts), z cap al fons; 1 unitat = 1 px de sala on un personatge fa
 la seva mida (l'Iri, 84 px).
@@ -120,7 +120,7 @@ REC = [COMP, (512.0, 0.0, 262.0), (590.0, 0.0, 350.0), (664.0, 0.0, 450.0), (712
 REC_W = 20                                         # l'ample del canal
 MOLI = (700.0, 520.0)                              # el molí (x, z de la cantonada de davant a l'esquerra)
 BARCA = (300.0, 218.0, -0.28)                      # la barca: x, z, gir
-BARCA_RIU = (330.0, 420.0, 0.5)                    # la barca a mig riu (al matí)
+BARCA_RIU = (366.0, 228.0, -0.1)                   # la barca a la deriva, a tocar de la riba de la dreta (al matí)
 
 
 def _barca_a(t):
@@ -828,6 +828,17 @@ def _prop_diff(base_kw=None, **kw):
     return draw
 
 
+def _rec_buit(pc):
+    kw = {'mati': True, 'calafatada': True, 'serra': False}
+    sec = _base(**kw)[0]
+    m = np.asarray(_diff(_base(ple=True)[0], _base()[0]))[..., 3] > 0
+    m |= np.asarray(_diff(_base(**kw, ple=True)[0], sec))[..., 3] > 0
+    o = np.asarray(sec).copy()
+    o[..., 3] = np.where(m, 255, 0)
+    pc.img.alpha_composite(Image.fromarray(o, 'RGBA'))
+    pc.P = pc.img.load()
+
+
 def llum_mati(pc):
     """L'acte 4: el matí net, el riu manso, la barca calafatada que sura a la vora i la comporta sense la serra.
     Tota la sala."""
@@ -841,6 +852,8 @@ PROPS = {
     'barca_calafatada': _prop_diff(calafatada=True),
     'serra_treta': _prop_diff(base_kw={'baixa': True}, baixa=True, serra=False),
     'rec_ple': _prop_diff(ple=True),
+    # (el rec sec del matí, damunt de `rec_ple`: la capa apareix a poc a poc quan es tanca la comporta)
+    'rec_buit': lambda pc: _rec_buit(pc),
     'llum_mati': llum_mati,
     'barca_corrent': _prop_diff(base_kw={'mati': True, 'calafatada': True, 'serra': False},
                                 mati=True, calafatada=True, serra=False, barca_riu=True),
@@ -1084,8 +1097,11 @@ GEOMETRIA = {
                          'walk': _p(_SOBRE[0] - 10, RIBA_Z - 2)},
         'comporta': {'rect': _rect_mon(_y(_add(_COMP, RU, -24), 60), _y(_add(_COMP, RU, 40), Y_CRESTA - 30)),
                      'walk': _p(_COMP[0] - 40, RIBA_Z - 2)},
+        # (a l'acte 4 la comporta es tanca des de la riba de la dreta, on arriba el rec: no es tapa en Joanet)
+        'comporta_mati': {'rect': _rect_mon(_y(_add(_COMP, RU, -24), 60), _y(_add(_COMP, RU, 40), Y_CRESTA - 30)),
+                          'walk': _p(474, 196)},
         'barca': {'rect': _rect_mon((BARCA[0] - 70, 12, BARCA[1] - 20), (BARCA[0] + 70, Y_AVALL - 8, BARCA[1] + 20)),
-                  'walk': _p(BARCA[0] + 30, RIBA_Z - 2)},
+                  'walk': _p(BARCA[0] - 54, RIBA_Z - 2)},
         'rec': {'rect': _rect_mon((REC[1][0] - 20, 10, REC[1][2] - 20), (REC[3][0] + 20, -4, REC[3][2] + 20),
                                   (REC[0][0], 10, REC[0][2])),
                 'walk': _p(442, 156)},                 # a l'esquerra de l'Ermessenda, no a sobre
@@ -1098,7 +1114,7 @@ GEOMETRIA = {
     },
     # l'Iri arriba pel camí (de l'esquerra); en Joanet, a la vora, al costat de la barca; l'Ermessenda, a la vora del
     # rec, a la dreta
-    'spawns': {'iri': _p(-40, 110), 'joanet': _p(BARCA[0] - 76, VORA_Z - 52), 'ermessenda': _p(516, 214)},
+    'spawns': {'iri': _p(-40, 110), 'joanet': _p(BARCA[0] - 100, VORA_Z - 52), 'ermessenda': _p(516, 214)},
     'walkable': _WALK,
     # la tarda: el sol, tapat, alt i a la dreta: les ombres, suaus, cap a l'esquerra
     'characterShadow': {'enabled': True, 'color': '#141a14', 'alpha': 0.36, 'squash': 0.34, 'core': 0.65,

@@ -269,6 +269,38 @@
       }
     },
     {
+      "id": "comporta_mati",
+      "active": true,
+      "description": "la comporta del rec",
+      "zIndex": 5,
+      "points": [
+        {
+          "x": 321,
+          "y": 104
+        },
+        {
+          "x": 355,
+          "y": 104
+        },
+        {
+          "x": 355,
+          "y": 157
+        },
+        {
+          "x": 321,
+          "y": 157
+        }
+      ],
+      "walkToPoint": {
+        "x": 450,
+        "y": 171
+      },
+      "lookAtPoint": {
+        "x": 338,
+        "y": 157
+      }
+    },
+    {
       "id": "barca",
       "active": true,
       "description": "la barca d'en Joanet",
@@ -292,7 +324,7 @@
         }
       ],
       "walkToPoint": {
-        "x": 345,
+        "x": 275,
         "y": 197
       },
       "lookAtPoint": {
@@ -601,6 +633,17 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "rec_buit",
+      "tag": "rec_buit",
+      "animations": {
+        "rec_buit": {}
+      },
+      "zIndex": 7,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -617,7 +660,7 @@
     {
       "instanceId": "joanet-1",
       "definition": "joanet/joanet.character.json",
-      "x": 257,
+      "x": 237,
       "y": 195,
       "initialFacing": "D",
       "initialAnimation": "Idle",

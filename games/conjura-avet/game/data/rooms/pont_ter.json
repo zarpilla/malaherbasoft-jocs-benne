@@ -72,15 +72,7 @@
     },
     "rec_ple": {
       "visibleIf": {
-        "all": [
-          {
-            "flag": "serra_treta"
-          },
-          {
-            "flag": "comporta_tancada",
-            "is": false
-          }
-        ]
+        "flag": "serra_treta"
       }
     },
     "llum_mati": {
@@ -120,6 +112,11 @@
         "var": "fase",
         "op": "==",
         "value": 99
+      }
+    },
+    "rec_buit": {
+      "visibleIf": {
+        "flag": "comporta_tancada"
       }
     }
   },
@@ -507,28 +504,95 @@
         },
         {
           "verb": [
+            "use",
+            "pull",
+            "push"
+          ],
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont_ter.35"
+            }
+          ]
+        }
+      ],
+      "visibleIf": {
+        "var": "fase",
+        "op": "!=",
+        "value": 7
+      }
+    },
+    "comporta_mati": {
+      "name": "sala.pont_ter.comporta.nom",
+      "visibleIf": {
+        "var": "fase",
+        "op": "==",
+        "value": 7
+      },
+      "interactions": [
+        {
+          "verb": "look",
+          "if": {
+            "flag": "comporta_tancada",
+            "is": false
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont_ter.19"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont_ter.20"
+            }
+          ]
+        },
+        {
+          "verb": [
             "push",
             "close",
             "use",
             "pull"
           ],
           "if": {
-            "all": [
-              {
-                "var": "fase",
-                "op": "==",
-                "value": 7
-              },
-              {
-                "flag": "comporta_tancada",
-                "is": false
-              }
-            ]
+            "flag": "comporta_tancada",
+            "is": false
           },
           "lines": [
             {
               "who": "player",
-              "text": "sala.pont_ter.33"
+              "text": "sala.pont_ter.33",
+              "sound": "aigua",
+              "stage": [
+                {
+                  "prop": "rec_buit",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "prop": "rec_buit",
+                  "visible": true,
+                  "fade": 2
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -689,6 +753,10 @@
                   "visible": false
                 },
                 {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
                   "prop": "deriva",
                   "visible": true,
                   "anim": "deriva_va",
@@ -711,11 +779,11 @@
                 {
                   "who": "joanet",
                   "at": {
-                    "x": 257,
-                    "y": 195
+                    "x": 418,
+                    "y": 198
                   },
                   "visible": true,
-                  "face": "R"
+                  "face": "L"
                 }
               ]
             }
