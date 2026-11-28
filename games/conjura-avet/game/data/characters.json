@@ -405,6 +405,23 @@
         "verb": "talkTo",
         "dialogue": "ingilberga"
       }
+    ],
+    "place": [
+      {
+        "if": {
+          "var": "fase",
+          "op": "==",
+          "value": 2
+        },
+        "room": "claustre",
+        "x": 536,
+        "y": 224
+      },
+      {
+        "room": "claustre",
+        "x": 494,
+        "y": 197
+      }
     ]
   },
   "gueraula": {
