@@ -560,6 +560,23 @@
             "verb": "talkTo",
             "dialogue": "ingilberga"
           }
+        ],
+        "place": [
+          {
+            "if": {
+              "var": "fase",
+              "op": "==",
+              "value": 2
+            },
+            "room": "claustre",
+            "x": 536,
+            "y": 224
+          },
+          {
+            "room": "claustre",
+            "x": 494,
+            "y": 197
+          }
         ]
       },
       "gueraula": {
@@ -3156,9 +3173,41 @@
               "flag": "habits_tenyits"
             }
           },
-          "tisores_agafades": {
+          "bagul_obert_foc": {
             "visibleIf": {
-              "flag": "tisores_agafades"
+              "all": [
+                {
+                  "flag": "foc_ences"
+                },
+                {
+                  "flag": "bagul_obert"
+                }
+              ]
+            }
+          },
+          "habits_estesos_foc": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "foc_ences"
+                },
+                {
+                  "flag": "habits_tenyits"
+                }
+              ]
+            }
+          },
+          "tisores_foc": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "foc_ences"
+                },
+                {
+                  "flag": "tisores_agafades",
+                  "is": false
+                }
+              ]
             }
           }
         },
@@ -6982,7 +7031,25 @@
             "lines": [
               {
                 "who": "vet",
-                "text": "sala.mur_avet.6"
+                "text": "sala.mur_avet.6",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "at": {
+                      "x": 420,
+                      "y": 243
+                    },
+                    "face": "L"
+                  },
+                  {
+                    "who": "iri",
+                    "at": {
+                      "x": 472,
+                      "y": 239
+                    },
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "ponc",
@@ -8923,15 +8990,7 @@
           },
           "rec_ple": {
             "visibleIf": {
-              "all": [
-                {
-                  "flag": "serra_treta"
-                },
-                {
-                  "flag": "comporta_tancada",
-                  "is": false
-                }
-              ]
+              "flag": "serra_treta"
             }
           },
           "llum_mati": {
@@ -8971,6 +9030,11 @@
               "var": "fase",
               "op": "==",
               "value": 99
+            }
+          },
+          "rec_buit": {
+            "visibleIf": {
+              "flag": "comporta_tancada"
             }
           }
         },
@@ -9358,28 +9422,95 @@
               },
               {
                 "verb": [
+                  "use",
+                  "pull",
+                  "push"
+                ],
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont_ter.35"
+                  }
+                ]
+              }
+            ],
+            "visibleIf": {
+              "var": "fase",
+              "op": "!=",
+              "value": 7
+            }
+          },
+          "comporta_mati": {
+            "name": "sala.pont_ter.comporta.nom",
+            "visibleIf": {
+              "var": "fase",
+              "op": "==",
+              "value": 7
+            },
+            "interactions": [
+              {
+                "verb": "look",
+                "if": {
+                  "flag": "comporta_tancada",
+                  "is": false
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont_ter.19"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont_ter.20"
+                  }
+                ]
+              },
+              {
+                "verb": [
                   "push",
                   "close",
                   "use",
                   "pull"
                 ],
                 "if": {
-                  "all": [
-                    {
-                      "var": "fase",
-                      "op": "==",
-                      "value": 7
-                    },
-                    {
-                      "flag": "comporta_tancada",
-                      "is": false
-                    }
-                  ]
+                  "flag": "comporta_tancada",
+                  "is": false
                 },
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.pont_ter.33"
+                    "text": "sala.pont_ter.33",
+                    "sound": "aigua",
+                    "stage": [
+                      {
+                        "prop": "rec_buit",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "rec_buit",
+                        "visible": true,
+                        "fade": 2
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -9540,6 +9671,10 @@
                         "visible": false
                       },
                       {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
                         "prop": "deriva",
                         "visible": true,
                         "anim": "deriva_va",
@@ -9562,11 +9697,11 @@
                       {
                         "who": "joanet",
                         "at": {
-                          "x": 257,
-                          "y": 195
+                          "x": 418,
+                          "y": 198
                         },
                         "visible": true,
-                        "face": "R"
+                        "face": "L"
                       }
                     ]
                   }
@@ -13684,7 +13819,7 @@
           "pista.i_ermessenda.3"
         ],
         "targets": [
-          "comporta",
+          "comporta_mati",
           "ermessenda"
         ]
       },
@@ -14944,6 +15079,20 @@
                 "stageAfter": [
                   {
                     "who": "ermessenda",
+                    "walk": {
+                      "x": 446,
+                      "y": 190
+                    }
+                  },
+                  {
+                    "who": "ermessenda",
+                    "walk": {
+                      "x": 420,
+                      "y": 204
+                    }
+                  },
+                  {
+                    "who": "ermessenda",
                     "walk": "cami"
                   }
                 ]
@@ -15698,11 +15847,44 @@
             "lines": [
               {
                 "who": "ingilberga",
-                "text": "dlg.ingilberga.15"
+                "text": "dlg.ingilberga.15",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "visible": false
+                  },
+                  {
+                    "prop": "llum_capvespre",
+                    "visible": false
+                  },
+                  {
+                    "prop": "llum_capvespre__davant",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "ingilberga",
-                "text": "dlg.ingilberga.16"
+                "text": "dlg.ingilberga.16",
+                "stageAfter": [
+                  {
+                    "who": "iri",
+                    "at": "porta_monestir",
+                    "visible": true,
+                    "face": "L"
+                  },
+                  {
+                    "who": "iri",
+                    "walk": {
+                      "x": 536,
+                      "y": 229
+                    }
+                  },
+                  {
+                    "who": "iri",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "ingilberga",
@@ -15743,6 +15925,48 @@
                   {
                     "setVar": "fase",
                     "value": 2
+                  }
+                ],
+                "stage": [
+                  {
+                    "prop": "llum_capvespre",
+                    "visible": true
+                  },
+                  {
+                    "prop": "llum_capvespre__davant",
+                    "visible": true
+                  },
+                  {
+                    "prop": "morter",
+                    "visible": false
+                  },
+                  {
+                    "who": "gueraula",
+                    "visible": false
+                  },
+                  {
+                    "who": "ingilberga",
+                    "at": {
+                      "x": 536,
+                      "y": 224
+                    },
+                    "face": "L"
+                  },
+                  {
+                    "who": "vet",
+                    "at": {
+                      "x": 404,
+                      "y": 204
+                    },
+                    "face": "D"
+                  },
+                  {
+                    "who": "iri",
+                    "at": {
+                      "x": 456,
+                      "y": 214
+                    },
+                    "face": "D"
                   }
                 ]
               }
@@ -18796,6 +19020,10 @@
     "claustre": [
       "porta_bugaderia",
       "porta_apotecaria"
+    ],
+    "pont_ter": [
+      "comporta",
+      "comporta_mati"
     ]
   }
 }
