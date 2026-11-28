@@ -65,14 +65,14 @@ protagonista** no en gasten; parlar massa, sí.
 ## Acte 2: «La seu del mal»
 
 ### Vet: el vestíbul
-1. **Mira retrat**: el gos del Director es diu **Rockefeller** (és la contrasenya de l'Acte 3).
+1. **Mira retrat**: el gos del Director es diu **Rockefeller** (és mitja contrasenya de l'Acte 3).
 2. **Parla amb El Director**: «Quin cor més car, oi?…» → «Rockefeller, oi? Quin nom més… humil» → «La seguretat
    física». *(Sense el maletí i les ulleres, abans et pregunta més coses.)* Si la sospita arriba a 100, el Director
    truca a seguretat i es torna a començar, però amb opcions noves.
 3. **Usa ascensor**: arribes a la **sala de seguretat**, amb en Ballester i la clau al coll.
 
 ### Iri: el tercer pis
-4. Al **moll de càrrega**, **Parla amb Rius**: «Què li passa al mòbil?» → «Deixa'm el mòbil…». Li arregles l'aplicació
+4. Al **moll de càrrega**, **Mira màquina de cafè** (la wifi) i **Parla amb Rius**: «Què li passa al mòbil?» → «Deixa'm el mòbil…». Li arregles l'aplicació
    i et dona la targeta de l'ascensor i el **compte de les nòmines, el 0001**. **Aliada 1 de 4.**
    *Fes-ho abans de pujar: si puges sense arreglar-l'hi, la missió de la Rius falla.*
 5. **Usa ascensor de servei**. Al passadís, clica a baix a l'esquerra, darrere el pilar ✦.
@@ -92,7 +92,8 @@ bip. El primer és lliure; si un bip no està tapat, puja la sospita, i al terce
     malament.)» (tapa un altre bip) → «Res, res. Continuï».
     *(No triïs «La vídua del Liceu»: només puja la sospita.)*
 12. **Iri**: **Usa Llibre Major** dues vegades (segon i tercer codi).
-13. **Vet**: **Parla amb Ballester**: «Venim a robar el banc. Bé: a repartir-lo». Et dona el collaret. **Aliat 3 de 4.**
+13. **Vet**: **Mira monitors** (la carta de la hipoteca) i **Parla amb Ballester**: «Aquesta carta de la hipoteca... Venim a robar el
+    banc. Bé: a repartir-lo». Et dona el collaret. **Aliat 3 de 4.**
     (L'opció només surt si l'has relaxat amb la sèrie.)
 14. **Agafa collaret** i **Usa clau del Llibre Major amb estació del tub**.
 15. **Iri**: **Usa clau del Llibre Major amb Llibre Major**. ROBIN HOOD 2.0. **Fi de l'Acte 2.**
@@ -103,11 +104,12 @@ bip. El primer és lliure; si un bip no està tapat, puja la sospita, i al terce
 
 ### El despatx del Director
 1. **Vet**: **Usa ascensor** fins a la planta noble.
-2. A l'**avantdespatx**: **Mira factura** i **Mira nòmina**. **Parla amb Pons** ✦: «(Deixar la factura del gos al costat de la
+2. A l'**avantdespatx**: **Agafa factura** i **Mira nòmina**. **Parla amb Pons** ✦: «(Deixar la factura del gos al costat de la
    seva nòmina.)». **Aliada 4 de 4.**
-3. **Usa despatx del Director** i **Mira retrat** ✦.
-4. **Iri**: **Usa Llibre Major**: la pista de la contrasenya és «el meu millor amic». Tria «Rockefeller».
-5. **Vet**: **Parla amb Director**: «(Cridar la senyora Pons.)». La Pons s'emporta el mòbil.
+3. **Usa despatx del Director**, **Mira retrat** ✦ i **Mira bol** (l'any: 2016).
+4. **Iri**: **Usa Llibre Major**: la pista de la contrasenya és «el meu millor amic» i l'any. Tria «Rockefeller2016.»
+5. **Vet**: **Parla amb Director**: «I en Rockefeller, com està?» (gasta la bateria del mòbil). Torna-hi: «(Cridar la senyora
+   Pons.)». La Pons s'emporta el mòbil.
    *(Sense la Pons: «reunió» per distreure'l, l'Iri demana el codi, la Vet **Agafa mòbil** i el llegeix, i encara un
    «gos» per guanyar un torn. Si el Director veu el codi, el cancel·la i es torna a començar amb un codi nou.)*
 6. **Iri**: **Usa Llibre Major** (demana el codi; la Pons el diu en veu alta) i torna-hi (el tecleges).
