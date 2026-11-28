@@ -205,7 +205,8 @@ GEOMETRIA = {
                  'walk': (100, 223)},
         'faristol': {'rect': _rect([_FAR + (-26, 0, 0), _FAR + (26, 80, 0)]), 'walk': _p(100, 485)},
         'ordre': {'rect': _rect([_FAR + (-18, 52, 0), _FAR + (18, 76, 0)]), 'walk': _p(100, 485)},
-        'carrer': {'rect': (0, 190, 22, 259), 'walk': (2, 242)},
+        # (el punt d'arribada, prou endins perquè qui hi arriba es vegi sencera)
+        'carrer': {'rect': (0, 190, 22, 259), 'walk': (26, 242)},
         'cami_riu': {'rect': (35, 128, 84, 184), 'walk': (46, 222)},
         'porta_monestir': {'rect': _rect([_P_PORTA - A.TW * 40, _P_PORTA + A.TW * 40 + _UP * 130]),
                            'walk': _p(410, 640)},

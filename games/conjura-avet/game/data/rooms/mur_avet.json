@@ -59,7 +59,25 @@
       "lines": [
         {
           "who": "vet",
-          "text": "sala.mur_avet.6"
+          "text": "sala.mur_avet.6",
+          "stage": [
+            {
+              "who": "vet",
+              "at": {
+                "x": 420,
+                "y": 243
+              },
+              "face": "L"
+            },
+            {
+              "who": "iri",
+              "at": {
+                "x": 472,
+                "y": 239
+              },
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "ponc",
