@@ -2,9 +2,10 @@
 
 Aquesta guia segueix el camí cap al **millor final («La taula llarga»)**, amb els quatre aliats i les coses
 opcionals marcades com a *(opcional)*. El camí l'he tret dels tests que juguen la partida sencera, així que
-l'ordre funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla.
+l'ordre funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla. Els passos amb **✦** tenen una novetat: la llista és al final.
 
-- Verbs: Mira · Agafa · Usa … amb · Dona … a · Obre · Tanca · Empeny · Estira · Parla amb.
+- Amb el ratolí: el clic esquerre mira (a les sortides, hi va) i el dret fa l'acció; mantenint-lo premut, tries.
+- Un clic passa la línia. **Esc** salta les escenes que es juguen soles.
 - Per moure't d'una sala a l'altra, **Usa** la porta, l'ascensor o la sortida.
 - Per canviar de protagonista, fes servir el botó de canvi. Al principi, la Vet no es pot triar fins que l'Iri
   li demana alguna cosa.
@@ -17,12 +18,12 @@ l'ordre funciona. Les paraules en **negreta** són els noms que veuràs a la pan
 ## Acte 1: «El pla és un desastre»
 
 ### El pis
-1. **Iri**: **Obre caixa** i **Usa cable de xarxa amb router**. En Diu, el gat, el desendolla d'una queixalada.
-2. **Obre passaplats**. **Parla amb passaplats**: «Vet, em cal el cable de la cafetera».
+1. **Iri**: volta la caixa de terra ✦. **Obre caixa** i **Usa cable de xarxa amb router**. En Diu, el gat, el desendolla d'una queixalada.
+2. **Obre passaplats**. **Parla amb passaplats** ✦: «Vet, em cal el cable de la cafetera».
 3. **Vet** (a la cuina): **Agafa cafetera** i **Usa cable d'alimentació amb passaplats**.
-4. **Iri**: **Agafa caixa** i **Usa caixa de cartró amb Diu**: s'hi fica de cap.
+4. **Iri**: **Agafa caixa** i **Usa caixa de cartró amb Diu**: s'hi fica de cap ✦.
    *(Alternatives: dona-li els **auriculars** dues vegades, o demana a la Vet la **pizza** de la **nevera** pel passaplats
-   i dona-la a en Diu. La pizza té una escena als postcrèdits.)*
+   i dona-la a en Diu ✦. La pizza té una escena als postcrèdits.)*
 5. **Usa presa de la fibra**, **Usa cable de xarxa amb router** i **Usa cable d'alimentació amb router**: internet.
    L'Iri troba en Marcel, l'enginyer acomiadat del banc.
 6. **Vet**: **Obre nevera** i **Agafa pa i tonyina** *(opcional: és un entrepà que, a l'Acte 2, pot aturar el robot si
@@ -35,7 +36,7 @@ En Marcel només parlarà si la Vet li porta tres coses d'en Tomàs.
 8. El tap: **Parla amb Tomàs**: «Un cafè amb llet per a en Marcel». Deixa el clauer a la barra. **Agafa clauer** i
    **Dona tap de la cervesera a Marcel**.
 9. La recepta: **Usa rebost** i **Mira calaix** (pany intel·ligent). Torna al bar. **Parla amb telèfon**: «Saps obrir
-   un pany intel·ligent?». **Mira rètol**: la contrasenya és «propina48», en un paper a la cantonada. **Parla amb telèfon**: «La contrasenya és
+   un pany intel·ligent?». **Mira rètol** ✦: la contrasenya és «propina48», en un paper a la cantonada. **Parla amb telèfon**: «La contrasenya és
    «propina48»…». **Iri**: **Usa ordinadors**. **Vet**: al **rebost**, **Obre calaix** i **Dona recepta de la llimonada a
    Marcel**.
 10. El comandament: **Parla amb Tomàs**: «Em deixes el comandament de la tele?» (només per una trucada de la seva dona).
@@ -46,7 +47,7 @@ En Marcel només parlarà si la Vet li porta tres coses d'en Tomàs.
 12. **Parla amb telèfon**: «Ho tinc tot. Apunta» i «I el robot de neteja…».
 13. *(Opcional, per al final:* **Dona tap a Tomàs** i **Dona recepta a Tomàs**.)* **Usa sortida**.
 
-### L'aeroport
+### L'aeroport ✦
 Mentre la Vet distreu el vigilant, l'Ortega fuma: cada acció de l'Iri li gasta pipades. **Mirar** i **canviar de
 protagonista** no en gasten; parlar massa, sí.
 
@@ -54,7 +55,7 @@ protagonista** no en gasten; parlar massa, sí.
     **Parla amb Empleat**: «Aquell maletí és meu» → «Una agenda de 2019 i una llimona». **Agafa ulleres**.
 15. **Parla amb Vigilant**: «He perdut el meu fill!» → «Jordi» → «Set» → «Samarreta vermella». Se'n va a buscar-lo.
 16. **Mira taulell**: el pòsit diu el codi de la porta de personal (**8-4-2-6**). *Llegeix-lo abans que l'Iri provi
-    el teclat: si s'equivoca, la porta xiula i la Vet ha de plorar per tapar-ho.*
+    el teclat: si s'equivoca, la porta xiula i la Vet ha de plorar per tapar-ho. Llavors, amb l'Iri, mira el vigilant de darrere el vidre* ✦*.*
 17. **Iri**: **Usa teclat**, **Usa terminal**, **Empeny impressora**, **Agafa impressora** (les acreditacions) i **Usa
     porta**.
 18. **Vet**: **Parla amb Nen**. Cap a l'avió. **Fi de l'Acte 1.**
@@ -74,7 +75,7 @@ protagonista** no en gasten; parlar massa, sí.
 4. Al **moll de càrrega**, **Parla amb Rius**: «Què li passa al mòbil?» → «Deixa'm el mòbil…». Li arregles l'aplicació
    i et dona la targeta de l'ascensor i el **compte de les nòmines, el 0001**. **Aliada 1 de 4.**
    *Fes-ho abans de pujar: si puges sense arreglar-l'hi, la missió de la Rius falla.*
-5. **Usa ascensor de servei**.
+5. **Usa ascensor de servei**. Al passadís, clica a baix a l'esquerra, darrere el pilar ✦.
 6. **Parla amb NETA-3**: «NETA, descansa».
    *(Sense el codi: **Usa entrepà amb tub** des de la Vet i **Usa entrepà amb NETA-3** des de l'Iri. Però així no
    serà aliat.)*
@@ -102,9 +103,9 @@ bip. El primer és lliure; si un bip no està tapat, puja la sospita, i al terce
 
 ### El despatx del Director
 1. **Vet**: **Usa ascensor** fins a la planta noble.
-2. A l'**avantdespatx**: **Mira factura** i **Mira nòmina**. **Parla amb Pons**: «(Llegir en veu alta la factura i la
-   nòmina.)». **Aliada 4 de 4.**
-3. **Usa despatx del Director**.
+2. A l'**avantdespatx**: **Mira factura** i **Mira nòmina**. **Parla amb Pons** ✦: «(Deixar la factura del gos al costat de la
+   seva nòmina.)». **Aliada 4 de 4.**
+3. **Usa despatx del Director** i **Mira retrat** ✦.
 4. **Iri**: **Usa Llibre Major**: la pista de la contrasenya és «el meu millor amic». Tria «Rockefeller».
 5. **Vet**: **Parla amb Director**: «(Cridar la senyora Pons.)». La Pons s'emporta el mòbil.
    *(Sense la Pons: «reunió» per distreure'l, l'Iri demana el codi, la Vet **Agafa mòbil** i el llegeix, i encara un
@@ -125,7 +126,7 @@ bip. El primer és lliure; si un bip no està tapat, puja la sospita, i al terce
 
 ## Els tres finals
 - **Ni caos ni paradís**: cap aliat.
-- **Hores extres**: almenys un aliat, però tornes els diners al banc.
+- **Hores extres** ✦: almenys un aliat, però tornes els diners al banc.
 - **La taula llarga**: almenys tres aliats i ho reparteixes tot pel compte de les nòmines (cal que la Rius o en
   Ballester t'hagin dit el compte 0001).
 
@@ -139,3 +140,22 @@ bip. El primer és lliure; si un bip no està tapat, puja la sospita, i al terce
 ## Detalls per al final
 - Tornar el **tap** i la **recepta** a en Tomàs (pas 13 de l'Acte 1) canvia l'escena del bar del final.
 - Distreure en Diu amb la **pizza** (pas 4 de l'Acte 1) afegeix una escena als postcrèdits.
+
+
+---
+
+## ✦ Novetats per mirar (28 de novembre)
+- [ ] **La caixa de l'estudi** (1.1): no es trepitja mentre és a terra; qui hi passa per darrere hi queda darrere.
+- [ ] **El passaplats** (1.2): la Vet parla des del passaplats, sense el nom al mig de la pantalla.
+- [ ] **En Diu a la caixa** (1.4): és la mateixa caixa gran, i només en treu el cap.
+- [ ] **La pizza** (1.4, alternativa): demanar-la també deixa canviar a la Vet, i la pizza arriba.
+- [ ] **El rètol del bar** (1.9): hi ha el paper de la wifi, amb les contrasenyes velles ratllades.
+- [ ] **El vestit d'auditora** (1.14 a 1.18): la Vet no es canvia de roba enmig de la terminal; se'l posa en anar a
+  l'avió i no se'l treu fins al final.
+- [ ] **El vigilant de darrere el vidre** (1.16): es pot mirar.
+- [ ] **El passadís del tercer pis** (2.5): l'Iri no s'hi amaga darrere el pilar.
+- [ ] **La Pons** (3.2): la Vet s'atura davant del taulell.
+- [ ] **El retrat del gos** (3.3): es pot mirar, i porta a la foto de la taula.
+- [ ] **El final «Hores extres»**: l'Iri es gira cap a en Tomàs i la Vet.
+- [ ] **A tot arreu**: «Iri,» i «Vet,» amb coma, veus noves en aquestes línies, i clicar el fons del tauler no fa caminar
+  ningú.

@@ -2,9 +2,10 @@
 
 Aquesta guia segueix el camí cap al **millor final («Correspondència»)**, amb totes les missions secundàries
 marcades com a *(opcional)*. El camí l'he tret dels tests que juguen la partida sencera, així que l'ordre
-funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla.
+funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla. Els passos amb **✦** tenen una novetat: la llista és al final.
 
-- Verbs: Mira · Agafa · Usa … amb · Dona … a · Obre · Tanca · Empeny · Estira · Parla amb · Ves a.
+- Verbs, a la barra de baix ✦: Mira · Agafa · Usa … amb · Dona … a · Obre · Tanca · Empeny · Estira · Parla amb · Ves a.
+- Un clic passa la línia. **Esc** desfà el que tens a mig triar («Usa X amb») ✦ i salta les escenes que es juguen soles.
 - Quan poses alguna cosa a la cambra (Iri) o al panell (Vet), arriba a l'altra banda i el joc canvia de
   protagonista tot sol. Si l'altra no és a la seva cambra o cel·la, l'objecte s'espera fins que hi entri.
 - Per canviar de protagonista a mà, fes servir el botó de canvi.
@@ -16,23 +17,23 @@ funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla.
 
 ### Iri: sala de calderes i magatzem
 1. **Agafa tauler d'anuncis**: hi trobes el **formulari 27-B**.
-2. Ves al **magatzem**. **Parla amb Cargol** i demana-li la clau de la cambra: et dirà que el formulari no està segellat.
+2. Ves al **magatzem**. **Parla amb Cargol** ✦ i demana-li la clau de la cambra: et dirà que el formulari no està segellat.
 3. **Agafa plomall**.
-4. Torna a la **sala de calderes**. **Usa plomall amb capatàs Tul**: deixa anar el segell.
+4. Torna a la **sala de calderes**. **Usa plomall amb capatàs Tul** ✦: deixa anar el segell.
 5. **Agafa segell oficial**. **Usa segell oficial amb formulari 27-B**.
 6. Al **magatzem**, **Parla amb Cargol**: «Necessito la clau de la cambra…» i després «Com estàs, Cargol?» (li cau
    bé i se'n recordarà).
 7. A la **sala de calderes**, **Usa clau de la cambra amb porta de la cambra**.
 
 ### Iri: la cambra
-8. **Usa clau anglesa amb palanca** (la clau es queda a dins de la cambra).
+8. **Usa clau anglesa amb palanca** ✦ (la clau es queda a dins de la cambra).
 9. **Empeny botó de sincronia**: l'accident. El joc passa a la Vet.
 
 ### Vet: cel·la 9
 10. **Empeny panell rovellat**: rebs la clau anglesa.
-11. **Usa clau anglesa amb panell rovellat**, dues vegades: el panell queda arreglat.
+11. **Usa clau anglesa amb panell rovellat** ✦, dues vegades: el panell queda arreglat.
 12. **Agafa avís**.
-13. **Parla amb Mos**: «Tens família, Mos?» → «Necessito alguna cosa per escriure…» → «Que estaràs guapíssim al
+13. **Parla amb Mos** ✦: «Tens família, Mos?» → «Necessito alguna cosa per escriure…» → «Que estaràs maquíssim al
     reciclatge…». Et dona el **llapis d'ulls**. *(Si l'insultes, després li has de demanar perdó.)*
 14. **Usa llapis d'ulls amb avís de reciclatge**: ja tens la **nota de la cel·la 9**.
 15. **Usa nota amb panell rovellat** i **Empeny panell rovellat**.
@@ -50,7 +51,7 @@ funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla.
 ### Iri: l'imant, per triplicat
 22. **Mira dibuix del pany**.
 23. A la **sala de calderes**, **Agafa tauler d'anuncis** (un formulari nou).
-24. Al **magatzem**: **Usa segell amb formulari 27-B** i **Usa segell amb formulari segellat** (per triplicat).
+24. Al **magatzem**: **Usa segell amb formulari 27-B** i **Usa segell amb formulari 27-B segellat** (per triplicat).
 25. **Parla amb Cargol**: «Necessito un imant de ferro-9».
 26. Ves a la **cambra** i **Usa imant amb cambra**.
 
@@ -62,19 +63,20 @@ funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla.
 ## Acte 2: «El camí llarg»
 
 ### La comporta
-1. **Vet**: **Obre porta del fons** per anar al moll de l'hangar (pots **Empeny comporta** per veure el problema).
+1. **Vet**: **Obre porta del fons** per anar al moll de l'hangar ✦ (pots **Empeny comporta** per veure el problema).
    Torna a la **cel·la 9** i **Agafa panell rovellat**: recuperes la clau anglesa.
 2. Surt al **passadís** i **Agafa cartell**: tens un **tros de cartell** (serà el paper de totes les notes de l'acte).
 3. A l'**hangar**, **Usa clau anglesa amb comporta** («sis claus angleses i mitja»).
 4. **Usa llapis d'ulls amb tros de cartell**: tens la **nota de la mida**. Torna a la cel·la i **Usa nota amb panell**.
-5. **Iri**: **Mira nota de la mida**. Ves a la **sala de calderes** i **Obre moll de càrrega**.
+5. **Iri**: **Mira nota de la mida**. Ves a la **sala de calderes** i **Obre moll de càrrega** ✦.
 6. **Agafa llima**. **Usa llima amb pilar** (la marca del pilar 7, que veurà la Vet).
 7. **Agafa serra**. **Usa serra amb biga d'acer**: en surten tres trams.
-8. A la **cambra**: **Usa tram (1) amb cambra**, torna a l'Iri, **tram (2)**, torna a l'Iri, **tram (3)**.
-9. **Vet**: **Usa tram (1) amb tram (2)**: ja tens la **biga muntada**. A l'**hangar**, **Usa biga muntada amb comporta**.
+8. A la **cambra**: **Usa tram (1) amb cambra**, torna a l'Iri, **tram (2)**, torna a l'Iri, **tram (3)** ✦.
+9. **Vet**: **Usa tram (1) amb tram (2)**: ja tens la **biga muntada**. A l'**hangar**, **Usa biga muntada amb comporta**
+   i mira-la un cop oberta ✦.
 
 ### El diapasó
-10. **Vet**: **Mira llançadora**. **Empeny pany sònic** i escolta la nota.
+10. **Vet**: **Mira llançadora** ✦. **Empeny pany sònic** ✦ i escolta la nota.
 11. A la **cel·la**, **Agafa llitera**: et quedes la **molla**.
 12. **Estira molla** (a l'inventari) dues vegades. A l'**hangar**, **Usa molla amb pany** fins que diu «la mateixa
     nota». *(Empeny la molla per afluixar-la.)*
@@ -146,8 +148,8 @@ funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla.
 ### Vet: per la reixa
 12. **Obre reixa** dues vegades: arribes a l'**hangar** pel conducte. Ara pots anar per tot arreu.
 13. *(Per al millor final, si has fet els passos 23 i 24 de l'Acte 2:)* Al **passadís**, **Parla amb Guàrdia d'Orís**:
-    «Qui ets?». A la **Sala de la Memòria**, **Mira vitrina** i **Parla amb Conserge**. Torna amb la guàrdia: «Tens la clau
-    de les vitrines?». **Usa clau de la vitrina amb vitrina** i **Usa placa de robot amb Conserge**.
+    «Qui ets?». A la **Sala de la Memòria**, **Mira vitrina** i **Parla amb Conserge**. Torna amb la guàrdia: «Tens la clau de les
+    vitrines del museu?». **Usa clau de la vitrina amb vitrina** i **Usa placa de robot amb Conserge**.
 14. Torna a la **cel·la** per la **sortida del conducte**, a l'hangar.
 
 ### Iri: el tub
@@ -174,3 +176,21 @@ funciona. Les paraules en **negreta** són els noms que veuràs a la pantalla.
 - **Notes perdudes** (a partir de l'Acte 3, cinc amagatalls): **Agafa esquerda** (cel·la), **Agafa rajola solta**
   (passadís), **Obre caixa de recanvis** (hangar), **Agafa carpeta caiguda** (arxiu) i **Obre sòcol de l'holograma**
   (Sala de la Memòria). La nota vella, dona-la a **Mos**.
+
+
+---
+
+## ✦ Novetats per mirar (28 de novembre)
+- [ ] **La barra de verbs**: posa l'article als personatges («Parla amb el Cargol»), diu «Mira» sobre l'inventari, Esc
+  desfà «Usa X amb», i un objecte amb ell mateix el deixa anar.
+- [ ] **El magatzem** (1.2): l'Iri parla amb el Cargol des de davant de les caixes.
+- [ ] **En Tul** (1.4): ningú no passa entre l'escriptori i ell.
+- [ ] **La clau anglesa** (1.8): entra a la cambra quan l'Iri l'hi posa, i **la tapa del panell** (1.11) cau quan la Vet la
+  desmunta, no abans.
+- [ ] **En Mos** (1.13): la Vet hi passa per davant, no per dins.
+- [ ] **L'hangar** (2.1): la frase d'entrada lliga amb la nota.
+- [ ] **El moll** (2.5): l'Iri hi entra a l'esquerra del banc, no darrere.
+- [ ] **El tercer tram de biga** (2.8): ja no es diu «l'últim».
+- [ ] **La comporta oberta** (2.9) té resposta pròpia, i **la llançadora** (2.10) diu que la porta és el pany sònic.
+- [ ] **El pany sònic** (2.10): la Vet s'hi posa al costat i no el tapa; el punt per clicar és més gran.
+- [ ] **Veus noves** del Cargol: la clau (1.6) i l'imant demanat sense el formulari triplicat.

@@ -1,0 +1,100 @@
+# La Conjura de l'Avet: guia ràpida
+
+Aquesta guia segueix el camí fins al final (n'hi ha un de sol). El camí l'he tret dels tests que juguen la partida
+sencera, així que l'ordre funciona; hi ha trams que es poden fer en un altre ordre. Les paraules en **negreta** són els
+noms que veuràs a la pantalla. Les novetats són al final.
+
+- Amb el ratolí: el clic esquerre mira (a les sortides, hi va) i el dret fa l'acció; mantenint-lo premut, tries.
+- Un clic passa la línia. **Esc** salta les escenes que es juguen soles.
+- Per canviar de protagonista, el botó de canvi (a partir que arriba la Vet).
+- Es donen coses quan són a la mateixa sala: **Dona … a**.
+
+---
+
+## Acte 1
+
+### L'avet caigut
+1. **Iri**: **Usa guants de cuir amb branques**, **Usa olla del dinar amb branca trencada** (la resina), **Mira arrels**,
+   **Agafa cosa vermella** (un tros de cera) i **Mira ordre del jutge**. **Parla amb Ponç**: detenen el pare.
+2. **Dona tros de cera a Vet**.
+3. **Vet**: **Parla amb Ponç**: «No la llegiré en públic. La llegiré en privat, en veu baixa.»
+
+### La plaça de Sant Pol
+4. **Vet**, a la plaça: **Mira campanar**. **Parla amb Sança**: «Em deixaríeu cànem?…» → «Si puc llegir la queixa, us
+   diré quins noms hi ha.» → «Gràcies, Sança.»
+5. **Iri** també hi va. **Vet**: **Dona cabdell de cànem a Iri**. **Iri**: **Usa cabdell de cànem amb campanar** i
+   **Estira campanar**. **Vet**: **Mira queixa**.
+
+### El Pont Vell
+6. **Iri**: **Usa destral amb sobreeixidor**, **Usa pot de resina amb barca d'en Joanet** i **Usa salabre amb comporta del
+   rec**: la serra del pare.
+7. Les dues tornen a l'**avet**. **Iri**: **Dona serra del pare a Vet**.
+
+### El claustre
+8. **Vet**, per la **porta del monestir**: **Usa tros de cera amb pica** i **Usa carbonet amb tros de cera**. Al calc,
+   **Usa pergamí** tres vegades.
+9. **Parla amb Gueraula**: «Què cantes?» → «Canta-la sencera.» → «Res, germana.» Surt, **Mira forat** i torna a entrar.
+10. **Parla amb Ingilberga**: «Algú s'ha endut un document…» → «Res, mare abadessa.» **Dona tauleta de cera a
+    Ingilberga** i **Dona serra del pare a Ingilberga**.
+11. **Parla amb Ingilberga**: «L'ordre del jutge diu que l'avet ha caigut…» → «Deixeu-nos entrar a l'arxiu.» → «Nosaltres
+    no som monges…»
+
+---
+
+## Acte 2
+
+### La disfressa
+1. **Iri**: **Dona pot de resina a Vet** (li'n queda un pegot). A la **bugaderia**: **Obre bagul de roba vella**, **Usa sac
+   de clofolles de nou amb tina gran**, **Agafa llenya d'alzina**, **Usa llenya d'alzina amb fogó**, **Usa pot de resina
+   amb fogó** i **Agafa tisores**. Surt.
+2. **Vet**, a l'**apotecaria**: **Parla amb Gueraula**: «Com es tenyeix de negre?» → «Quina herba fa dormir?» → «I la veu
+   d'home?» → «Res, germana.» **Agafa** el **pot amb etiqueta**, el **cardó**, la **gerra de mel** i la **llar** (carbó).
+   **Usa gerra de mel amb carbó** i **Usa flascó**.
+3. **Usa ploma amb pergamins en blanc**, **Usa pegot de resina amb salconduit sense segell** i **Usa tros de cera amb
+   salconduit amb resina**. Surt i **Dona caparrós a Iri**.
+4. **Iri**, a la **bugaderia**: **Usa caparrós amb tina gran**, **Usa túniques blanques amb tina gran** i **Usa tisores
+   amb hàbits negres**. Surt i **Dona retalls de llana a Vet**.
+5. **Vet**, a l'**apotecaria**: **Usa cardó amb retalls de llana**, **Usa pegot de resina amb llana cardada** i **Parla
+   amb Gueraula**: «Ja ho tenim tot.»
+
+### La porteria i la cuina
+6. **Iri**: **Parla amb Bonfill**: «Tres testimonis i un segell.» → «(Dona-li el salconduit)» → «(Tus)».
+7. **Vet**: **Parla amb Sunifred**: «(Escriu a la tauleta)…» → «(Fa una reverència)». **Usa mocador amb pila d'olles**,
+   **Usa valeriana amb gerra de vi** i **Usa gerra de vi**.
+8. **Parla amb Sunifred** dues vegades (parla en somnis) i **Usa ploma amb Sunifred**: les claus.
+
+---
+
+## Acte 3
+
+1. **Vet**, a l'**scriptorium**: **Usa tauleta de cera amb Gombau**, **Usa rascador amb espelma de les hores** i **Usa
+   carbonet amb pergamí en blanc**. Al calc, **Usa pergamí** tres vegades. **Usa claus de l'arxiu amb porta de la sala
+   capitular**.
+2. **Iri**, a l'**arxiu**: **Mira bagul del segell**, **Usa claus de l'arxiu amb bagul del segell** i **Usa bagul del
+   segell**. **Estira tapís**, **Empeny estendard** i **Estira contrapès**.
+3. **Vet**: els canonges tornen. **Usa tauleta de cera amb Gombau**.
+4. **Iri**: **Obre bagul del segell**, **Agafa cofre de l'Emma**, **Empeny banc del fons** i **Usa trapa del rec**.
+5. Al **molí**: **Parla amb Gueraula**, **Usa carta de l'Emma amb pot d'apotecari**, **Usa pot de resina amb pot amb les
+   cartes**, **Usa destral amb falca**, **Empeny pastera** i **Parla amb Gueraula** una altra vegada.
+
+---
+
+## Acte 4: el judici
+
+1. **Vet**: **Dona tros de cera a Ponç**. A la **plaça**, **Parla amb Sança**: «(Amb veu greu) «Signareu amb la vostra
+   creu…»»
+2. **Iri**, al **Pont Vell**: **Empeny comporta del rec** i **Parla amb Ermessenda**. **Empeny barca d'en Joanet** i
+   **Parla amb Joanet**. Torna a l'avet i **Parla amb Ponç**.
+3. **Vet**, al judici, dona a **Ponç**: la **serra del pare** i la **tauleta de cera**; **Parla amb Iri**; i després la
+   **carta de l'Emma** i la **carta calcada**.
+4. **Iri**, a l'epíleg: **Agafa civera**, **Parla amb Sunifred**, **Usa pala amb forat**, **Usa cofre de l'Emma amb
+   forat**, **Usa plançó d'avet amb forat** i **Mira tros de fusta**. Fi.
+
+---
+
+## Novetats per mirar (28 de novembre)
+- [ ] **Colors de text** propis, que ja no es confonen amb l'Iri: en **Ponç** (1.1), en **Joanet** (1.6), la **Gueraula** i
+  la **Ingilberga** (1.9, 1.10), en **Bonfill** (2.6) i en **Gombau** (3.1).
+- [ ] **A tot arreu**: clicar el fons del tauler no fa caminar ningú; les figures queden una mica més separades en parlar;
+  quan dos objectes en fan un, el nou queda a la casella del de més a l'esquerra (la mel i el carbó, el salconduit, la
+  llana cardada).

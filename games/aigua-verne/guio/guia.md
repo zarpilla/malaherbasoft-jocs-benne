@@ -2,10 +2,11 @@
 
 Aquesta guia segueix el camí més directe fins al final, «Plou». El camí l'he tret dels tests que juguen la partida
 sencera, així que l'ordre funciona. Al final hi ha els camins alternatius. Les paraules en **negreta** són els noms que
-veuràs a la pantalla.
+veuràs a la pantalla. Els passos amb **✦** tenen una novetat: la llista és al final.
 
-- Verbs: Mira · Agafa · Usa … amb · Dona … a · Obre · Empeny · Estira · Parla amb · Ves a.
-- Canvies de protagonista amb el botó **Canvia**. Canviar no costa res.
+- Amb el ratolí: el clic esquerre mira (a les sortides, hi va) i el dret fa l'acció; mantenint-lo premut, tries.
+- Un clic passa la línia. **Esc** salta les escenes que es juguen soles.
+- Canvies de protagonista amb el retrat rodó de l'altra. Canviar no costa res.
 - Algunes sales i converses són només d'una de les dues. L'**Iri**: el fons d'Aqua i la Juana, la colada, el
   sindicat i en Bru, el videotelèfon i la caixa forta, la ràdio del pont i el despatx de Verdant. La **Vet**: el cobert
   i en Nil. Si hi vas amb l'altra, et diu que no i per què.
@@ -20,13 +21,14 @@ veuràs a la pantalla.
 ## Acte 1: «L'aigua que no hi és»
 
 ### Escena 1: la granja
-1. **Iri**: entra a la **casa del pare**. **Usa videotelèfon**: «Papa, on és l'escriptura de la granja?»
+1. **Iri**: al pati, clica el cel de damunt del pou ✦. Entra a la **casa del pare** ✦. **Usa videotelèfon**: «Papa, on és l'escriptura de la granja?»
 2. **Empeny quadre de la mare**: hi ha una caixa forta.
 3. **Usa videotelèfon**: «La caixa forta té un teclat. Quina és la paraula?» És el gos.
 4. **Mira bol del gos**: es deia TITUS.
-5. **Obre caixa forta**: «T-I-T-U-S.» Tens l'**escriptura** i el **contracte 7.788** de l'avi.
+5. **Obre caixa forta**: «Teclejo una paraula.» i tria T, I, T, U, S ✦. «Premo «D'acord»: TITUS.» Tens l'**escriptura** i el **contracte 7.788** de l'avi.
 6. **Vet**: ves al **graner**. **Obre caixa d'eines** i **Usa punta de flor amb tornavís**.
 7. Al **pati**, **Usa tornavís de flor amb bomba de Verne**: l'aigua no s'ha acabat, se l'emporta Verne.
+   *De passada, amb l'Iri, mira el panell del preu* ✦ *i el camí del port* ✦.
 
 ### Escena 2: la Cantimplora
 8. **Vet**: pel **port de Terra-2**, puja a la Cantimplora i ves al **pont**. **Parla amb Capitana**: «On és l'aigua,
@@ -34,14 +36,14 @@ veuràs a la pantalla.
 9. **Iri**: ves al **pont** i **Usa ràdio**: «Necessitem una càrrega per portar-te. Qualsevol cosa.»
 10. Torna a la **casa del pare**. **Usa videotelèfon**: «Papa, podem vendre llavors del banc a la Juana, d'Aqua?»
 11. **Vet**: a la **bodega**, **Obre calaix de la Vet**: la Mosca es desperta.
-12. **Mira motor** (l'injector és esquerdat) i **Agafa motor**: et quedes la **llauna d'oli**.
-13. **Parla amb Tomàs**: «Em deixes la clau anglesa?»
+12. **Mira motor** (l'injector és esquerdat) i **Agafa llauna d'oli**, damunt del barril blau ✦.
+13. **Parla amb Tomàs** ✦: «Em deixes la clau anglesa?»
 14. Al **graner**: **Agafa banc de llavors**, **Usa llauna d'oli amb tractor de l'avi** i **Usa clau anglesa amb
     tractor de l'avi**: tens l'**injector**.
 15. A la **bodega**: **Usa injector amb motor** i **Usa sacs de llavors amb espai de càrrega**.
 16. **Iri**: al **pont**, **Usa ràdio**: «Ja tenim les llavors a bord. Tres sacs del banc del pare.» Després **Parla
     amb Capitana**: «Albarà i injector. Anem a Aqua?»
-17. **Usa mapa de navegació** i tria **Aqua**.
+17. **Usa mapa de navegació** i tria **Aqua**. *(En aterrar, demana una pista* ✦*.)*
 
 ### Escena 3: Aqua
 18. **Iri**: al **port d'Aqua**, **Mira grua**: li falta un fusible.
@@ -50,7 +52,7 @@ veuràs a la pantalla.
 21. **Usa fusible de deu amb paper de plata**. Al **port**, **Usa fusible apanyat amb grua**.
 22. **Iri**: **Ves a cistella**: baixes al **fons del mar**. Entra a la **casa de la Juana** i **Parla amb Juana**: «On
     és el mar d'Aqua?» → «I on va a parar, l'aigua?» → «Es pot fer tornar?» → «Com convencem en Bru perquè ens doni les
-    claus?» **Fi de l'Acte 1.**
+    claus?» En pujar amb la cistella, mira on queda l'Iri ✦. **Fi de l'Acte 1.**
 
 *(Per si de cas: si al **fons del mar** fas **Agafa sorra fina** dues vegades, et quedes un sac i t'estalvies tornar-hi
 a l'Escena 4. Vegeu «Camins alternatius».)*
@@ -60,7 +62,7 @@ a l'Escena 4. Vegeu «Camins alternatius».)*
 ## Acte 2: «Qui no treballa no beu»
 
 ### Escena 4: Ferrum
-1. **Iri**: viatja a **Ferrum**. Al **sindicat**, **Parla amb Bru** i dona-li la carta de la Juana. Abans de res,
+1. **Iri**: viatja a **Ferrum**. Al **carrer**, **Mira piquet** ✦. Al **sindicat**, **Parla amb Bru** ✦ i dona-li la carta de la Juana. Abans de res,
    vol que la canalla del piquet begui.
 2. **Vet**: a la **bodega**, **Empeny l'últim barril**: «(Donar el barril a la canalla.)» *(O bé el condensador: vegeu
    «Camins alternatius».)*
@@ -73,7 +75,7 @@ a l'Escena 4. Vegeu «Camins alternatius».)*
 6. **Mira boies**: des de dimarts el mar ha baixat. La franja de sota la línia no és del lot. **Agafa sorra fina**.
 7. Torna a **Ferrum**, a **la colada**: **Usa sac de sorra fina amb llit de colada**. El motlle és preparat.
 
-### La colada (sincronia)
+### La colada (sincronia) ✦
 El forn comença a 8 graus i cada acció el refreda un grau. La Vet és al **forn** i l'Iri a **la colada**.
 8. **Vet**: **Empeny manxa**, **Agafa comptadors per fondre** i **Usa rascle** (fora l'escòria).
 9. **Iri**: **Usa comandaments de la grua**: «Esquerra, cap al canal.» → «Avall.»
@@ -141,7 +143,7 @@ final. Cada objecció de l'Iri para el martell tres torns, però només al seu l
 9. **Iri**: **Usa escenari**: «Una pregunta per al Banc: accepten ànimes en garantia?» (lots 5 a 8)
 10. **Vet**: **Usa les tres claus amb pany AQUA** i **Empeny pany AQUA**. El preu cau a 31.
 11. **Iri**: **Usa escenari**: «I els peixos del lot 12? Van amb el mar, o a part?» (lots 9 a 11)
-12. **Vet**: **Estira palanca de la reserva**. Fi.
+12. **Vet**: **Estira palanca de la reserva** ✦. Fi.
 
 ---
 
@@ -151,7 +153,7 @@ El final és un de sol, «Plou». El que canvia és com resols alguns passos:
 
 - **Perquè en Bru parli (Escena 4)**: en lloc de donar l'últim barril, la Vet pot engegar el **condensador** del carrer
   de Ferrum. **Mira condensador** (cal una targeta de Verne), **Usa font de Verne**: «No.» → «Vint-i-quatre hores.» →
-  «Sí.» Cap persona no passa el formulari, però la Mosca sí: **Usa Mosca amb font de Verne** i **Usa targeta de la
+  «Sí.» Cap persona no passa el formulari, però la Mosca sí: **Usa Mosca amb font de Verne** ✦ i **Usa targeta de la
   Mosca amb condensador**. Al final, l'escena del barril canvia.
 - **L'aval per a en Fidel (Escena 5)**: en lloc del quart sac, l'Iri li pot oferir el tractor de l'avi. **Ves a
   residència**: «Soc inversora…» → «Una granja a Terra-2. Aquí en tinc l'escriptura.» Ell explica com valora les coses.
@@ -172,3 +174,24 @@ El final és un de sol, «Plou». El que canvia és com resols alguns passos:
 - **L'ordre de les vàlvules (Escena 8)**: T2 i Ferrum es poden obrir en qualsevol ordre, però Aqua ha d'anar l'última.
   Si l'obres segona, vas molt just. Si l'obres primera, el Magnat ho remata tot abans d'hora i has de tornar a començar
   la subhasta.
+
+
+---
+
+## ✦ Novetats per mirar (28 de novembre)
+- [ ] **El pou** (1.1): clicar el cel de sobre no fa entrar l'Iri a dins. A **la casa**, tampoc no entra a la llar ni puja
+  a la taula del davant.
+- [ ] **La caixa forta** (1.5): es veu la paraula a mig escriure («TI···») i es pot plegar abans de prémer «D'acord».
+- [ ] **El panell del preu** (1.7): l'Iri i la Vet no queden amb els caps apilats. I **el camí del port**, amb l'escriptura
+  ja trobada, parla del pou.
+- [ ] **La llauna d'oli** (1.12): més grossa i damunt del barril.
+- [ ] **En Tomàs** parla en rosa i **en Bru** en groc; la Sra. Pell i en Holm ja no van de gris.
+- [ ] **La pista en aterrar a Aqua** (1.17): parla de la grua.
+- [ ] **El moll d'Aqua** (1.22): en tornar amb la cistella, l'Iri no queda dreta damunt de les caixes.
+- [ ] **El piquet** (2.1): l'Iri s'atura a la dreta del foc i no tapa la minaire.
+- [ ] **En Bru i la Capitana** (2.1): «Recorda'm…» no surt en gris quan tenen una resposta nova.
+- [ ] **La colada** (2.8 a 2.12): el termòmetre es veu sempre, també amb el gresol ple.
+- [ ] **La palanca de la reserva** (3.12): la Vet l'estira des del costat i es veu baixar.
+- [ ] **La targeta de la Mosca** (camí alternatiu del condensador): arriba a l'inventari quan la font l'escup. Si no has
+  despertat la Mosca, la pista porta al calaix.
+- [ ] **A tot arreu**: clicar el fons del tauler no fa caminar ningú.
