@@ -1405,6 +1405,30 @@
             },
             "name": "Lluny"
           }
+        ],
+        "place": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "holm_parlat"
+                },
+                {
+                  "flag": "subhasta_comencada",
+                  "is": false
+                }
+              ]
+            },
+            "room": "palau_salo",
+            "x": 560,
+            "y": 205,
+            "face": "R"
+          },
+          {
+            "room": "palau_salo",
+            "x": 110,
+            "y": 195
+          }
         ]
       },
       "kessel": {
@@ -13360,7 +13384,17 @@
             "lines": [
               {
                 "who": "verne",
-                "text": "sala.palau_salo.entra.1"
+                "text": "sala.palau_salo.entra.1",
+                "stage": [
+                  {
+                    "who": "holm",
+                    "at": {
+                      "x": 110,
+                      "y": 195
+                    },
+                    "face": "R"
+                  }
+                ]
               },
               {
                 "who": "holm",
@@ -25775,7 +25809,17 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.holm.parlat.4"
+                "text": "dlg.holm.parlat.4",
+                "stage": [
+                  {
+                    "who": "holm",
+                    "walk": {
+                      "x": 560,
+                      "y": 205
+                    },
+                    "wait": false
+                  }
+                ]
               }
             ],
             "effects": [

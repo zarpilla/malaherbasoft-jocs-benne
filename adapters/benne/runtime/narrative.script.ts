@@ -895,12 +895,29 @@ type PatrolActor = {
   walkTo: { now(p: { x: number; y: number }): unknown }; face: (d: 'L' | 'R' | 'U' | 'D') => void;
 }
 
-/** En entrar a una sala (o carregar-hi una partida): qui hi pot fer ronda la fa en segon pla. */
+/** En entrar a una sala (o carregar-hi una partida): qui hi pot fer ronda, o hi té un lloc amb `face`, ho fa en segon pla. */
 function startPatrols() {
   const room = narrative.world.currentRoom()
   if (!room) return
   for (const [id, def] of Object.entries(narrative.content.characters)) {
     if (def.patrol?.some((p) => p.room === room)) background(() => { patrol(id, room) })
+    if (def.place?.some((p) => p.room === room && p.face)) background(() => { keepPlaceFacing(id, room) })
+  }
+}
+
+/**
+ * Qui té un lloc amb `face` (`place`): quan hi ha arribat i no passa res (cap línia, conversa ni cinemàtica), es gira
+ * cap on diu; també després de girar-se per parlar.
+ */
+function keepPlaceFacing(id: string, room: string) {
+  const actor = benneCharacter(id) as unknown as (PatrolActor & { facing: string }) | undefined
+  if (!actor) return
+  while (narrative.world.currentRoom() === room) {
+    wait(0.3)
+    const to = narrative.placeOf(id, room)
+    if (!to?.face || !actor.visible || game.isBusy || narrative.world.activeProtagonist() === id) continue
+    if (actor.facing === to.face || Math.hypot(actor.position.x - to.x, actor.position.y - to.y) >= 2) continue
+    actor.face(to.face)
   }
 }
 

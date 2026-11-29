@@ -121,9 +121,10 @@ export interface CharacterDef {
    * On és dins una sala segons l'estat: la primera entrada d'aquella sala que es compleixi diu on ha de ser
    * (peus, en píxels de la sala). Si l'estat canvia mentre s'hi és, hi camina; en entrar-hi, ja hi és.
    * Ex.: el vigilant deixa la porta per buscar el nen → `{ "if": { "flag": "soler_distret" }, "room": "aeroport_terminal", "x": 430, "y": 190 }`,
-   * i una última entrada sense `if` amb el seu lloc de sempre.
+   * i una última entrada sense `if` amb el seu lloc de sempre. `face`: cap on mira quan hi és, i on torna a mirar
+   * després de girar-se per parlar (p. ex. d'esquena a la safata).
    */
-  place?: { if?: Condition; room: Id; x: number; y: number }[];
+  place?: { if?: Condition; room: Id; x: number; y: number; face?: 'L' | 'R' | 'U' | 'D' }[];
   /**
    * Ronda dins una sala segons l'estat: mentre es compleixi, el personatge va i ve pels punts de `path`, per
    * ordre i tornant a començar, i s'atura `pause` segons a cada punt (per defecte, 1,5). Mentre passa alguna

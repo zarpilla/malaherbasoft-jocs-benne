@@ -91,7 +91,17 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.holm.parlat.4"
+          "text": "dlg.holm.parlat.4",
+          "stage": [
+            {
+              "who": "holm",
+              "walk": {
+                "x": 560,
+                "y": 205
+              },
+              "wait": false
+            }
+          ]
         }
       ],
       "effects": [

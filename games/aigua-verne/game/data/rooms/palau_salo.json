@@ -517,7 +517,17 @@
       "lines": [
         {
           "who": "verne",
-          "text": "sala.palau_salo.entra.1"
+          "text": "sala.palau_salo.entra.1",
+          "stage": [
+            {
+              "who": "holm",
+              "at": {
+                "x": 110,
+                "y": 195
+              },
+              "face": "R"
+            }
+          ]
         },
         {
           "who": "holm",

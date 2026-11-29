@@ -266,9 +266,9 @@ export class Narrative {
   }
 
   /** On ha de ser un personatge en una sala segons l'estat (`place`), o `null` si no en diu res. */
-  placeOf(id: Id, room: Id): { x: number; y: number } | null {
+  placeOf(id: Id, room: Id): { x: number; y: number; face?: 'L' | 'R' | 'U' | 'D' } | null {
     const p = this.content.characters[id]?.place?.find((e) => e.room === room && this.check(e.if));
-    return p ? { x: p.x, y: p.y } : null;
+    return p ? { x: p.x, y: p.y, ...(p.face && { face: p.face }) } : null;
   }
 
   /** La ronda que fa un personatge en una sala segons l'estat (`patrol`), o `null` si no en fa cap. */
