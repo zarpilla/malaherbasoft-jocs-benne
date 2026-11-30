@@ -896,7 +896,7 @@ Terra-2, però aquesta bomba no.)
 > IRI: Què?
 > VET: Que jo també tinc un calaix ple de coses que no faig servir. I no les llenço.
 > IRI: Tu no tens vint-i-tres piscines buides.
-> VET: No. Però ho entenc. I no m'agrada entendre'l.
+> VET: No. Però l'entenc. I no m'agrada entendre'l. Les persones som avaricioses.
 
 En Diu entra al pati, xop, amb un peix platejat a la boca. El deixa als peus de l'Iri.
 
