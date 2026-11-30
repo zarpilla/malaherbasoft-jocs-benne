@@ -352,15 +352,22 @@ class Pose:
         self.lift = lift
 
     def _seated(self, hipy, stoop):
-        """De perfil (mirant a l'esquerra), assegut en un tamboret alt: el maluc a `hipy`, les cuixes una mica
-        cap avall, els peus al reposapeus i la mà del davant damunt el genoll."""
+        """De perfil (mirant a l'esquerra), assegut: el maluc a `hipy`, la mà del davant damunt el genoll. Fins a 64, un
+        tamboret alt (les cuixes una mica cap avall, els peus al reposapeus); més avall, una cadira baixa: els peus a
+        terra i les cuixes, amb la inclinació que calgui (amb els genolls una mica amunt) perquè hi arribin."""
         hipx = 26.0
         self.f = 'L'
         self.bob = round(hipy - HIPY)
         b = self.bob
         self.hip_y = hipy
         self.legs = []
-        for a, sh, dx in ((72, -6, 0.0), (68, -10, 1.5)):          # la cama del davant i la del darrere
+        cames = ((72, -6, 0.0), (68, -10, 1.5))                    # la cama del davant i la del darrere
+        if hipy > 64:
+            def cuixa(sh):
+                cau = GROUND - 3 - LEG * math.cos(math.radians(sh)) - hipy    # quant baixa el genoll respecte del maluc
+                return math.degrees(math.acos(max(-1.0, min(1.0, cau / LEG))))
+            cames = ((cuixa(-4), -4, 0.0), (cuixa(-12), -12, 1.5))
+        for a, sh, dx in cames:
             hip = (hipx + dx, hipy)
             k, an = leg_points(hip, a, sh)
             self.legs.append((hip, k, an, 0.0))

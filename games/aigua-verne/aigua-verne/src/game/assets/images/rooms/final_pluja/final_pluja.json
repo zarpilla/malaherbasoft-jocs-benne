@@ -23,18 +23,18 @@
     },
     "final_pluja 1.aseprite": {
       "frame": {
-        "x": 2196,
+        "x": 2270,
         "y": 880,
-        "w": 22,
-        "h": 31
+        "w": 29,
+        "h": 19
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 275,
-        "y": 195,
-        "w": 22,
-        "h": 31
+        "x": 314,
+        "y": 216,
+        "w": 29,
+        "h": 19
       },
       "sourceSize": {
         "w": 640,
@@ -44,7 +44,7 @@
     },
     "final_pluja 2.aseprite": {
       "frame": {
-        "x": 2242,
+        "x": 2240,
         "y": 880,
         "w": 30,
         "h": 23
@@ -65,7 +65,7 @@
     },
     "final_pluja 3.aseprite": {
       "frame": {
-        "x": 2272,
+        "x": 2299,
         "y": 880,
         "w": 13,
         "h": 6
@@ -86,18 +86,18 @@
     },
     "final_pluja 4.aseprite": {
       "frame": {
-        "x": 640,
-        "y": 0,
-        "w": 640,
-        "h": 260
+        "x": 2196,
+        "y": 880,
+        "w": 20,
+        "h": 29
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 640,
-        "h": 260
+        "x": 240,
+        "y": 211,
+        "w": 20,
+        "h": 29
       },
       "sourceSize": {
         "w": 640,
@@ -107,7 +107,7 @@
     },
     "final_pluja 5.aseprite": {
       "frame": {
-        "x": 1280,
+        "x": 640,
         "y": 0,
         "w": 640,
         "h": 260
@@ -128,7 +128,7 @@
     },
     "final_pluja 6.aseprite": {
       "frame": {
-        "x": 1920,
+        "x": 1280,
         "y": 0,
         "w": 640,
         "h": 260
@@ -149,7 +149,7 @@
     },
     "final_pluja 7.aseprite": {
       "frame": {
-        "x": 2560,
+        "x": 1920,
         "y": 0,
         "w": 640,
         "h": 260
@@ -170,7 +170,7 @@
     },
     "final_pluja 8.aseprite": {
       "frame": {
-        "x": 3200,
+        "x": 2560,
         "y": 0,
         "w": 640,
         "h": 260
@@ -191,8 +191,8 @@
     },
     "final_pluja 9.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
+        "x": 3200,
+        "y": 0,
         "w": 640,
         "h": 260
       },
@@ -212,7 +212,7 @@
     },
     "final_pluja 10.aseprite": {
       "frame": {
-        "x": 640,
+        "x": 0,
         "y": 360,
         "w": 640,
         "h": 260
@@ -233,7 +233,7 @@
     },
     "final_pluja 11.aseprite": {
       "frame": {
-        "x": 1280,
+        "x": 640,
         "y": 360,
         "w": 640,
         "h": 260
@@ -254,7 +254,7 @@
     },
     "final_pluja 12.aseprite": {
       "frame": {
-        "x": 1920,
+        "x": 1280,
         "y": 360,
         "w": 640,
         "h": 260
@@ -275,7 +275,7 @@
     },
     "final_pluja 13.aseprite": {
       "frame": {
-        "x": 2560,
+        "x": 1920,
         "y": 360,
         "w": 640,
         "h": 260
@@ -296,7 +296,7 @@
     },
     "final_pluja 14.aseprite": {
       "frame": {
-        "x": 3200,
+        "x": 2560,
         "y": 360,
         "w": 640,
         "h": 260
@@ -317,8 +317,8 @@
     },
     "final_pluja 15.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 620,
+        "x": 3200,
+        "y": 360,
         "w": 640,
         "h": 260
       },
@@ -338,7 +338,7 @@
     },
     "final_pluja 16.aseprite": {
       "frame": {
-        "x": 640,
+        "x": 0,
         "y": 620,
         "w": 640,
         "h": 260
@@ -359,7 +359,7 @@
     },
     "final_pluja 17.aseprite": {
       "frame": {
-        "x": 1280,
+        "x": 640,
         "y": 620,
         "w": 640,
         "h": 260
@@ -380,7 +380,7 @@
     },
     "final_pluja 18.aseprite": {
       "frame": {
-        "x": 1920,
+        "x": 1280,
         "y": 620,
         "w": 640,
         "h": 260
@@ -401,7 +401,7 @@
     },
     "final_pluja 19.aseprite": {
       "frame": {
-        "x": 2560,
+        "x": 1920,
         "y": 620,
         "w": 640,
         "h": 260
@@ -422,7 +422,7 @@
     },
     "final_pluja 20.aseprite": {
       "frame": {
-        "x": 3200,
+        "x": 2560,
         "y": 620,
         "w": 640,
         "h": 260
@@ -443,8 +443,8 @@
     },
     "final_pluja 21.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 880,
+        "x": 3200,
+        "y": 620,
         "w": 640,
         "h": 260
       },
@@ -464,7 +464,7 @@
     },
     "final_pluja 22.aseprite": {
       "frame": {
-        "x": 640,
+        "x": 0,
         "y": 880,
         "w": 640,
         "h": 260
@@ -485,7 +485,7 @@
     },
     "final_pluja 23.aseprite": {
       "frame": {
-        "x": 1280,
+        "x": 640,
         "y": 880,
         "w": 640,
         "h": 260
@@ -506,7 +506,28 @@
     },
     "final_pluja 24.aseprite": {
       "frame": {
-        "x": 2218,
+        "x": 1280,
+        "y": 880,
+        "w": 640,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "final_pluja 25.aseprite": {
+      "frame": {
+        "x": 2216,
         "y": 880,
         "w": 24,
         "h": 27
@@ -525,9 +546,9 @@
       },
       "duration": 100
     },
-    "final_pluja 25.aseprite": {
+    "final_pluja 26.aseprite": {
       "frame": {
-        "x": 2285,
+        "x": 2312,
         "y": 880,
         "w": 14,
         "h": 6
@@ -546,7 +567,7 @@
       },
       "duration": 100
     },
-    "final_pluja 26.aseprite": {
+    "final_pluja 27.aseprite": {
       "frame": {
         "x": 1920,
         "y": 880,
@@ -567,9 +588,9 @@
       },
       "duration": 100
     },
-    "final_pluja 27.aseprite": {
+    "final_pluja 28.aseprite": {
       "frame": {
-        "x": 2307,
+        "x": 2334,
         "y": 880,
         "w": 28,
         "h": 4
@@ -588,9 +609,9 @@
       },
       "duration": 100
     },
-    "final_pluja 28.aseprite": {
+    "final_pluja 29.aseprite": {
       "frame": {
-        "x": 2299,
+        "x": 2326,
         "y": 880,
         "w": 8,
         "h": 6
@@ -609,9 +630,9 @@
       },
       "duration": 100
     },
-    "final_pluja 29.aseprite": {
+    "final_pluja 30.aseprite": {
       "frame": {
-        "x": 2335,
+        "x": 2362,
         "y": 880,
         "w": 1,
         "h": 1
@@ -630,7 +651,7 @@
       },
       "duration": 100
     },
-    "final_pluja 30.aseprite": {
+    "final_pluja 31.aseprite": {
       "frame": {
         "x": 1991,
         "y": 880,
@@ -651,7 +672,7 @@
       },
       "duration": 100
     },
-    "final_pluja 31.aseprite": {
+    "final_pluja 32.aseprite": {
       "frame": {
         "x": 2038,
         "y": 880,
@@ -713,65 +734,72 @@
         "color": "#000000ff"
       },
       {
-        "name": "pluja",
+        "name": "barril_ple",
         "from": 4,
-        "to": 23,
+        "to": 4,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_bomba",
-        "from": 24,
+        "name": "pluja",
+        "from": 5,
         "to": 24,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_tub0",
+        "name": "davant_bomba",
         "from": 25,
         "to": 25,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_arbre",
+        "name": "davant_tub0",
         "from": 26,
         "to": 26,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_tub1",
+        "name": "davant_arbre",
         "from": 27,
         "to": 27,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_tub2",
+        "name": "davant_tub1",
         "from": 28,
         "to": 28,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_tub3",
+        "name": "davant_tub2",
         "from": 29,
         "to": 29,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_pou",
+        "name": "davant_tub3",
         "from": 30,
         "to": 30,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_pou",
         "from": 31,
         "to": 31,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 32,
+        "to": 32,
         "direction": "forward",
         "color": "#000000ff"
       }

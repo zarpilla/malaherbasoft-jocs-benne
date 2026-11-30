@@ -287,6 +287,17 @@
     "LlunyAgafaUL": {
       "loop": false,
       "frameDuration": 100
+    },
+    "LlunyPortaBarrilL": {
+      "loop": true,
+      "frameDuration": 110
+    },
+    "LlunyAguantaBarrilL": {
+      "loop": true
+    },
+    "LlunyBuidaBarrilL": {
+      "loop": false,
+      "frameDuration": 170
     }
   },
   "defaultVerb": "look",

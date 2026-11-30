@@ -1859,7 +1859,9 @@ NPCS = {
     'verne': VERNE, 'holm': HOLM, 'kessel': KESSEL, 'quim': QUIM,
 }
 ROBES = {'verne': VERNE_ROBA}
-SEUEN = {'juana': WOOD_PALE, 'quim': WOOD}
+# Qui seu: (la fusta de la cadira, l'alçada del maluc). La Juana, en un tamboret alt; en Quim, en una cadira baixa de
+# boga (tasca 358: amb la del tamboret feia tanta alçada com una persona dreta).
+SEUEN = {'juana': (WOOD_PALE, 61), 'quim': (WOOD, 69)}
 
 
 def npc(cid, facing, talk=False, walk=None, roba=''):
@@ -1869,7 +1871,8 @@ def npc(cid, facing, talk=False, walk=None, roba=''):
 
 def npc_seu(cid, talk=False):
     """Assegut de perfil (mirant a l'esquerra) en una cadira; la boca es mou."""
-    return person(seated(NPCS[cid], 61, SEUEN[cid]), 'L', talk=talk)
+    fusta, maluc = SEUEN[cid]
+    return person(seated(NPCS[cid], maluc, fusta), 'L', talk=talk)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

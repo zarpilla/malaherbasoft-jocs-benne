@@ -3,8 +3,8 @@ Cinemàtica final: el pati de la granja tres setmanes després, **plovent**. Sal
 EN 3D (hd640/tres_d.py), a 1×.
 
 És l'escena 3D del pati (granja_pati.py: la mateixa càmera i la mateixa geometria), mullada, i el llenç de 640 en
-mostra la meitat esquerra (la que es veu del pati quan la càmera és a l'esquerra): la masia girada, amb la cadira de
-boga del pare a la porta (en Quim hi seu, amb el paraigua tancat); l'olivera amb un brot; el pou ple fins a dalt; la
+mostra la meitat esquerra (la que es veu del pati quan la càmera és a l'esquerra): la masia girada, amb en Quim assegut a la porta, amb el paraigua
+tancat (la cadira és al seu sprite, tasca 358); l'olivera amb un brot; el pou ple fins a dalt; la
 bomba de Verne apagada amb el cartell del banc («BANC DE VESPER»); el panell de la carretera amb el preu nou (AIGUA
 VESPER ▼); la tanca; la Canonada que es perd dins els núvols; i les roques del primer pla. El cel tapat i gris, la
 terra fosca i xopa, bassals que reflecteixen el cel (en coordenades del món: s'empetiteixen cap al fons) i brots
@@ -12,7 +12,8 @@ verds a la carena dels solcs. No hi ha sol: la llum ve de dalt, i les ombres só
 
 El detall (la façana, la bomba, l'olivera, el panell, la cadira) ve del pati pla de sempre (granja_estreta_comu.py)
 dibuixat mullat (`wet=True`) i projectat.
-Props (decorats): `barril_pou` (l'últim barril de la Cantimplora, al costat del pou) i `caixa_ferrum` (la caixa de
+Props (decorats): `barril_ple` (l'últim barril de la Cantimplora, dret cap a la casa), `barril_pou` (el mateix, buit
+i ajagut davant del pou, quan la Vet l'hi ha abocat) i `caixa_ferrum` (la caixa de
 fusta amb el segell de Ferrum): es dibuixen plans com sempre i es posen drets al lloc del món que toca, a escala.
 ANIMS: `pluja` (la pluja en perspectiva: les gotes de prop, grosses, llargues i ràpides; les de lluny, fines i
 lentes, i darrere de les coses; els esquitxos i els cercles als bassals i al pou).
@@ -47,7 +48,8 @@ LIGHT_PLA.point(320, -120, r=700, k=0.7, power=1.0)
 
 # On són les coses noves (x, z del món)
 CADIRA = None                                      # (es calcula: davant la porta de la casa, a la dreta)
-BARRIL = (-432.0, 610.0)                           # al costat del pou, cap a la casa
+BARRIL = (-426.0, 546.0)                           # ple, cap a la casa: la Vet l'agafa i el porta al pou (tasca 359)
+BARRIL_BUIT = (-352.0, 566.0)                      # buit, ajagut davant del pou, amb la boca cap a l'esquerra
 CAIXA = (-262.0, 676.0)                            # davant la bomba, a la dreta
 BASSALS = [                                        # (x, z, radi x, radi z): on el pati fa clot
     (-262, 548, 46, 20), (-96, 602, 58, 24), (-418, 528, 30, 12), (-190, 688, 34, 16), (-30, 760, 50, 20),
@@ -79,7 +81,6 @@ def _textures():
         'bomba': _pla(lambda cv: G.bomba(cv, wet=True)),
         'arbre': _pla(lambda cv: G.arbre(cv, wet=True)),
         'panell': _pla(lambda cv: G.panel(cv, wet=True)),
-        'cadira': _pla(G.cadira).crop((118, 170, 150, 202)),       # (el peu, a (15, 27))
     }
 
 
@@ -225,7 +226,6 @@ def escena(cv, tex):
     e.sprite('arbre', tex['arbre'], (232, 188), (ARBRE[0], 0, ARBRE[1]), escala_img=1.5)
     pou(e)
     P.masia(e, tex)
-    e.sprite('cadira', tex['cadira'], (15, 27), CADIRA)
     P.roques(e)
     # tot, més fred i apagat; i la cortina de pluja, que s'empassa la part de dalt
     cv.tint(0, 0, W - 1, RH - 1, (96, 104, 112), 0.16)
@@ -251,7 +251,7 @@ def bg(cv):
 
 # ─── Profunditat de cada píxel (per tapar la pluja i els decorats) ─────────────
 
-_Z_ID = {'masia': 540, 'cadira': 520, 'pou': 640, 'pou_vora': 650, 'pou_aigua': 650, 'pou_pals': 650,
+_Z_ID = {'masia': 540, 'pou': 640, 'pou_vora': 650, 'pou_aigua': 650, 'pou_pals': 650,
          'bomba': 726, 'arbre': 700, 'tanca': 1600, 'panell': 1050, 'primer_pla': 470,
          'tub0': 720, 'tub1': 700, 'tub2': 680, 'tub3': 668}
 _TERRA = {'terra', 'bassal', 'brots'}
@@ -323,7 +323,7 @@ def _caixa_pla(cv):
     cv.disc(x0 + 15, top - 4, 3, 2, [(60, 56, 50), (90, 84, 76), (120, 114, 104)], lambda nx, ny: 1.6 + nx - ny)
 
 
-def _dret(draw, retall, peu_img, peu, rx, rz):
+def _dret(draw, retall, peu_img, peu, rx, rz, escala=1.0):
     """Un dibuix pla dret al món, a escala, amb la taca d'ombra a sota; tapat pel que hi hagi més a prop."""
     from pixels import nearest
     _, e = _base()
@@ -346,7 +346,7 @@ def _dret(draw, retall, peu_img, peu, rx, rz):
             if d < 1 and _z(e, x, y) >= zp - 20:
                 o[x, y] = (12, 10, 10, int(150 * min(1.0, 1.5 * (1 - d))))
     # el dibuix
-    k = CAM.escala(peu)
+    k = CAM.escala(peu) * escala
     w, h = max(1, round(img.width * k)), max(1, round(img.height * k))
     im = nearest(img, (w, h)) if k >= 1 else img.resize((w, h), Image.Resampling.BOX)
     ox, oy = round(cu - peu_img[0] * k), round(cvv - peu_img[1] * k)
@@ -360,8 +360,36 @@ def _dret(draw, retall, peu_img, peu, rx, rz):
     return out
 
 
+def _barril_buit_pla(cv):
+    """El mateix barril, buit i ajagut: el cos de costat, els cèrcols i la franja drets, i la boca, fosca, a l'esquerra
+    (sense tap), amb un bassalet al davant."""
+    x0, x1, base, ry = 240, 274, 214, 11
+    for x in range(x0, x1 + 1):
+        t = (x - x0) / (x1 - x0)
+        h = ry * (1 + 0.08 * math.sin(t * math.pi))
+        for y in range(int(base - 2 * h), base + 1):
+            v = (y - (base - h)) / h                                         # −1 a dalt, 1 a terra
+            hoop = (x - x0) in (4, 5, 29, 30)
+            band = 14 <= x - x0 <= 18
+            ramp = ORANGE if band else OLIVE
+            if fbm(x / 8, y / 3, 9) > 0.7:
+                ramp = RUSTT
+            cv.put(x, y, ramp, 3.4 - v * 1.4 - abs(v) ** 4 * 1.2 + (0.9 if hoop else 0) - (0.6 if band else 0))
+    cv.disc(x0, base - ry, 4, ry, OLIVE, lambda nx, ny: 3.4 - ny * 0.8)
+    cv.disc(x0, base - ry, 3, ry - 2, BLACKT, 0.8)                           # a dins, fosc: és buit
+
+
+ESCALA_BARRIL = 0.82                               # com el que la Vet porta als braços (draw_characters.BARRIL_*)
+
+
+def barril_ple(cv):
+    cv.img.alpha_composite(_dret(_barril_pla, (238, 176, 270, 218), (16, 38), (BARRIL[0], 0, BARRIL[1]), 12, 7,
+                                 ESCALA_BARRIL))
+
+
 def barril_pou(cv):
-    cv.img.alpha_composite(_dret(_barril_pla, (238, 176, 270, 218), (16, 38), (BARRIL[0], 0, BARRIL[1]), 14, 8))
+    cv.img.alpha_composite(_dret(_barril_buit_pla, (234, 186, 280, 218), (22, 28),
+                                 (BARRIL_BUIT[0], 0, BARRIL_BUIT[1]), 18, 8, ESCALA_BARRIL))
 
 
 def caixa_ferrum(cv):
@@ -394,7 +422,7 @@ def peix(cv):
     cv.img.alpha_composite(out)
 
 
-PROPS = {'barril_pou': barril_pou, 'caixa_ferrum': caixa_ferrum, 'peix': peix}
+PROPS = {'barril_ple': barril_ple, 'barril_pou': barril_pou, 'caixa_ferrum': caixa_ferrum, 'peix': peix}
 
 
 # ─── La pluja, en perspectiva ──────────────────────────────────────────────────

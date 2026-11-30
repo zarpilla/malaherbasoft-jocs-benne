@@ -13,6 +13,20 @@
     "quim": {}
   },
   "decor": {
+    "barril_ple": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "barril_donat",
+            "is": false
+          },
+          {
+            "flag": "final_barril",
+            "is": false
+          }
+        ]
+      }
+    },
     "barril_pou": {
       "visibleIf": {
         "all": [

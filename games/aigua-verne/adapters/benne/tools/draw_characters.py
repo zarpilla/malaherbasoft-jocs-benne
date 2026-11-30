@@ -282,6 +282,97 @@ def fa(p, k):
             p.wrist[i] = (24.5 + sgn * 4.0, sy + 7 - 2 * ph)
 
 
+# L'últim barril (tasca 359, final de la pluja): la Vet el porta abraçat (`PortaBarril`, la passa), l'aguanta quieta
+# (`AguantaBarril`) i el buida (`BuidaBarril`: l'alça, l'inclina endavant fins que raja, i el baixa). Només de lluny i de
+# perfil. Coordenades de disseny (figura de 49×87, endavant = −x); el raig cau fins a `RAIG_FINS`, l'alçada de
+# l'aigua del pou vista des d'on s'atura (final_pluja, a `endings.json`).
+BARRIL_H, BARRIL_R = 28, 9.5                    # alçada i radi: com el decorat `barril_ple` (final_pluja.py)
+RAIG_FINS = 51
+M_BARRIL = P.M((20, 24, 16), (40, 48, 28), (62, 74, 40), (86, 100, 54), (112, 126, 72), (140, 152, 94))
+M_FRANJA = P.M((60, 26, 14), (112, 46, 18), (164, 72, 24), (200, 98, 38), (224, 128, 62), (240, 160, 96))
+M_RETOL = P.M((30, 28, 26), (60, 56, 50), (110, 104, 92), (176, 168, 148), (226, 220, 200), (240, 236, 220))
+M_AIGUA = P.M((30, 60, 90), (54, 96, 134), (86, 136, 174), (130, 178, 206), (178, 212, 228), (226, 242, 248))
+M_FOSC = P.M((10, 10, 10), (16, 16, 14), (24, 24, 20), (32, 32, 28), (42, 42, 36), (52, 52, 46))
+
+
+def _barril(fg, cx, cy, gir, raig):
+    """El barril, centrat a (cx, cy) i girat `gir` graus (0: dret; 90: ajagut, amb la boca cap endavant). `raig`: 0, sense;
+    1, un fil; 2, tot el raig."""
+    r = math.radians(gir)
+    ax, ay = -math.sin(r), -math.cos(r)                              # l'eix, cap a la boca
+    px, py = math.cos(r), -math.sin(r)                               # a través
+    for y in range(fg.h):
+        for x in range(fg.w):
+            dx, dy = x - cx, y - cy
+            t, s = dx * ax + dy * ay, dx * px + dy * py              # al llarg i a través
+            w = BARRIL_R * (1 + 0.08 * math.cos(t / BARRIL_H * math.pi))
+            if abs(t) > BARRIL_H / 2 or abs(s) > w:
+                continue
+            u = s / w
+            lvl = 3.5 - u * 0.9 * math.cos(r) + (dy / BARRIL_R) * -0.8 * abs(math.sin(r)) - abs(u) ** 4 * 1.3
+            if abs(abs(t) - 11) < 1.0:                               # els cèrcols
+                lvl += 0.9
+            mat = M_FRANJA if abs(t) < 2 else M_BARRIL
+            if t > BARRIL_H / 2 - 1.5:                               # la boca
+                mat, lvl = M_FOSC, 2.0
+            if 3 < t < 9 and -6 < s < 4:                              # el rètol de la Vet
+                mat, lvl = M_RETOL, 1.6 if abs(t - 4.8) < 0.6 or abs(t - 7.2) < 0.6 else 4.0
+            fg.buf[y][x] = (mat, lvl)
+    if raig:
+        # el raig surt del llavi de baix de la boca (la vora més avall) i cau dret
+        bx, by = min(((cx + ax * BARRIL_H / 2 + px * BARRIL_R * k, cy + ay * BARRIL_H / 2 + py * BARRIL_R * k)
+                      for k in (-1, 1)), key=lambda q: -q[1])
+        bx = max(1.0, bx - 1.0)
+        ample = 1.6 if raig > 1 else 0.6
+        for y in range(round(by), RAIG_FINS + 1):
+            for x in range(math.floor(bx - ample), math.ceil(bx + ample) + 1):
+                if 0 <= x < fg.w and abs(x - bx) <= ample:
+                    fg.buf[y][x] = (M_AIGUA, 3.6 + ((x * 3 + y + raig) % 4 == 0) * 1.2 - (abs(x - bx) > 1) * 0.8)
+        for dx, dy in ((-3, 0), (3, -1), (4, 0), (-2, -2)):              # l'esquitx, a l'aigua del pou
+            X, Y = round(bx) + dx, RAIG_FINS + dy
+            if 0 <= X < fg.w and raig > 1:
+                fg.buf[Y][X] = (M_AIGUA, 5.0)
+
+
+def barril_spec(cx, cy, gir=0.0, raig=0):
+    """La Vet amb el barril als braços: el dibuixa per sobre del cos, i torna a fer el braç del davant, que l'abraça."""
+    def pose(p):
+        p.arms = []
+        for dy in (3.0, -1.0):
+            sx, sy = p.shoulder
+            wr = (cx + 3.0, cy + dy + p.bob)
+            el = ((sx + wr[0]) / 2 + 1.5, max(sy + 4, (sy + wr[1]) / 2 + 4))
+            p.arms.append(((sx, sy), el, wr))
+
+    def over(fg, p, spec):
+        P.VET['hooks']['over'](fg, p, spec)
+        _barril(fg, cx, cy + p.bob, gir, raig)
+        s, e, w = p.arms[0]
+        fg.limb(s, e, 3.0, 2.7, spec['top'], 2.8, cont=(0.4, 1.2))
+        fg.limb(e, w, 2.7, 2.4, spec['forearm'], 2.7, cont=(0.4, 1.2))
+        fg.ell(w[0] - 0.4, w[1], 2.1, 2.4, spec['skin'], 2.7, amp=1.4)
+        P.VET['hooks']['arm'](fg, p, spec, 0)
+    return {**P.VET, 'pose': pose, 'hooks': {**P.VET['hooks'], 'over': over}}
+
+
+AGUANTA = (14, 45)
+BUIDA = (                                       # (cx, cy, gir, raig) de cada fotograma
+    (14, 43, 0, 0), (15, 40, 25, 0), (16, 37, 60, 0), (15, 33, 88, 1), (15, 31, 104, 2), (15, 31, 110, 2),
+    (15, 31, 104, 2), (15, 31, 110, 2), (15, 31, 104, 2), (15, 31, 110, 2), (15, 31, 112, 1), (15, 31, 112, 0),
+    (16, 37, 80, 0), (15, 43, 60, 0), (14, 50, 75, 0), (14, 58, 90, 0))
+
+
+def barril_tags():
+    return [
+        ('PortaBarrilL', [lambda k=k: person(barril_spec(*AGUANTA), 'L', walk=k) for k in range(6)]),
+        ('AguantaBarrilL', [lambda: person(barril_spec(*AGUANTA), 'L')]),
+        ('BuidaBarrilL', [lambda a=a: person(barril_spec(*a), 'L') for a in BUIDA]),
+    ]
+
+
+BARRIL_ANIMS = {'PortaBarrilL': {'frameDuration': 110}, 'BuidaBarrilL': {'loop': False, 'frameDuration': 170}}
+
+
 # Qui s'asseu (la Juana a casa seva) mira a l'esquerra: qui hi va a parlar s'atura davant seu, a 1,5 m (uns 90 px
 # a les sales de prop), i no a l'esquena.
 DAVANT_SEU = -90
@@ -306,15 +397,20 @@ def person_extra(walk_speed, verb, anims, seu=False, consola=False):
 AMB_CONSOLA = {'capitana'}
 
 
-def persona(cid, robes, walk_speed, verb, seu=None, walk=(90, 90), dirs=('L', 'D', 'U'), agafa=False):
+def persona(cid, robes, walk_speed, verb, seu=None, walk=(90, 90), dirs=('L', 'D', 'U'), agafa=False, gestos=None):
     """`robes`: {prefix: spec}. `seu`: una funció (talk) → la figura asseguda (etiquetes Seu i LlunySeu). `dirs`: les
-    direccions del full (amb 'DL' i 'UL', el 3/4; R, DR i UR són el mirall)."""
+    direccions del full (amb 'DL' i 'UL', el 3/4; R, DR i UR són el mirall). `gestos`: més etiquetes, només de lluny,
+    i els camps de la seva animació: (make, {nom: {...}})."""
     tags = []
     for o, spec in robes.items():
         tags += tags_both(PERSONA, person_tags(lambda spec=spec: spec, list(dirs), consola=cid in AMB_CONSOLA, agafa=agafa), o)
     if seu:
         tags += tags_both(PERSONA, lambda: [('Seu', [seu, seu, seu, lambda: seu(True)])])
+    if gestos:
+        tags += [(f'Lluny{n}', [PERSONA.lluny(fn) for fn in fns]) for n, fns in gestos[0]()]
     anims = durations(tags, walk=walk, idle=IDLE_MS, extra={'Seu': 500})
+    for n, camps in (gestos[1] if gestos else {}).items():
+        anims[f'Lluny{n}'].update(camps)
     return write(cid, tags, person_extra(walk_speed, verb, anims, seu=bool(seu), consola=cid in AMB_CONSOLA))
 
 
@@ -386,7 +482,7 @@ def repartiment():
     out = {
         'iri': lambda: persona('iri', P.IRI_ROBA, 132, 'look', walk=(90, 100), dirs=('L', 'D', 'U', 'DL', 'UL'), agafa=True),
         'vet': lambda: persona('vet', {'': P.VET}, 132, 'look', walk=(90, 100), dirs=('L', 'D', 'U', 'DL', 'UL'),
-                              agafa=True),
+                              agafa=True, gestos=(barril_tags, BARRIL_ANIMS)),
         'diu': gat,
     }
     for cid in P.NPCS:

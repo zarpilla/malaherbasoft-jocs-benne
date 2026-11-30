@@ -6499,6 +6499,20 @@
           "quim": {}
         },
         "decor": {
+          "barril_ple": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "barril_donat",
+                  "is": false
+                },
+                {
+                  "flag": "final_barril",
+                  "is": false
+                }
+              ]
+            }
+          },
           "barril_pou": {
             "visibleIf": {
               "all": [
@@ -19314,8 +19328,8 @@
               {
                 "who": "vet",
                 "walk": {
-                  "x": 308,
-                  "y": 226
+                  "x": 268,
+                  "y": 238
                 }
               },
               {
@@ -19323,19 +19337,52 @@
                 "face": "L"
               },
               {
-                "prop": "barril_pou",
-                "visible": true,
-                "fade": 0.8,
-                "hold": 0.8
+                "who": "vet",
+                "gest": "Agafa",
+                "hold": 0.4
+              },
+              {
+                "prop": "barril_ple",
+                "visible": false
               },
               {
                 "who": "vet",
-                "gest": "Fa"
+                "gest": "AguantaBarril",
+                "hold": 0.4
+              },
+              {
+                "who": "vet",
+                "anim": null,
+                "face": "R",
+                "gest": "PortaBarril"
+              },
+              {
+                "who": "vet",
+                "walk": {
+                  "x": 306,
+                  "y": 221
+                }
+              },
+              {
+                "who": "vet",
+                "anim": null,
+                "face": "R",
+                "gest": "AguantaBarril"
               }
             ],
-            "effects": [
+            "stageAfter": [
               {
-                "setFlag": "final_barril"
+                "who": "vet",
+                "gest": "BuidaBarril",
+                "hold": 2.8
+              },
+              {
+                "prop": "barril_pou",
+                "visible": true
+              },
+              {
+                "who": "vet",
+                "gest": null
               }
             ]
           },
@@ -19346,10 +19393,9 @@
               "flag": "barril_donat",
               "is": false
             },
-            "stage": [
+            "effects": [
               {
-                "who": "vet",
-                "gest": null
+                "setFlag": "final_barril"
               }
             ]
           },
@@ -31249,7 +31295,7 @@
       "final.plou.28": "Què?",
       "final.plou.29": "Que jo també tinc un calaix ple de coses que no faig servir. I no les llenço.",
       "final.plou.30": "Tu no tens vint-i-tres piscines buides.",
-      "final.plou.31": "No. Però l'entenc. I no m'agrada entendre'l.",
+      "final.plou.31": "No. Però l'entenc. I no m'agrada entendre'l. Les persones som avaricioses.",
       "final.plou.32": "En Diu entra al pati, xop, amb un peix platejat a la boca. El deixa als peus de l'Iri.",
       "final.plou.33": "Diu. Això és un peix.",
       "final.plou.34": "És un regal.",

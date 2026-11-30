@@ -269,8 +269,8 @@
           {
             "who": "vet",
             "walk": {
-              "x": 308,
-              "y": 226
+              "x": 268,
+              "y": 238
             }
           },
           {
@@ -278,19 +278,52 @@
             "face": "L"
           },
           {
-            "prop": "barril_pou",
-            "visible": true,
-            "fade": 0.8,
-            "hold": 0.8
+            "who": "vet",
+            "gest": "Agafa",
+            "hold": 0.4
+          },
+          {
+            "prop": "barril_ple",
+            "visible": false
           },
           {
             "who": "vet",
-            "gest": "Fa"
+            "gest": "AguantaBarril",
+            "hold": 0.4
+          },
+          {
+            "who": "vet",
+            "anim": null,
+            "face": "R",
+            "gest": "PortaBarril"
+          },
+          {
+            "who": "vet",
+            "walk": {
+              "x": 306,
+              "y": 221
+            }
+          },
+          {
+            "who": "vet",
+            "anim": null,
+            "face": "R",
+            "gest": "AguantaBarril"
           }
         ],
-        "effects": [
+        "stageAfter": [
           {
-            "setFlag": "final_barril"
+            "who": "vet",
+            "gest": "BuidaBarril",
+            "hold": 2.8
+          },
+          {
+            "prop": "barril_pou",
+            "visible": true
+          },
+          {
+            "who": "vet",
+            "gest": null
           }
         ]
       },
@@ -301,10 +334,9 @@
           "flag": "barril_donat",
           "is": false
         },
-        "stage": [
+        "effects": [
           {
-            "who": "vet",
-            "gest": null
+            "setFlag": "final_barril"
           }
         ]
       },
