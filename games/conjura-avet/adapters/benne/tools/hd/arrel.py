@@ -88,6 +88,16 @@ class FigY(Fig):
     def __init__(self, w, h):
         super().__init__(w, h + PAD)
 
+    # píxel real → disseny, i els píxels reals per píxel de disseny d'ample (hd/characters.py: _decanta, _retalla_pendent)
+    def disseny_y(self, Y):
+        return self.prop.inv(Y)
+
+    def disseny_x(self, X, y):
+        return self.prop.ix(X, y)
+
+    def ample(self, y):
+        return self.prop.kx(y)
+
     def _m(self, x, y):
         P_ = self.prop
         y += self.oy
@@ -272,7 +282,7 @@ def _gira_y(fg, p, spec, S):
     p.head = (CX + (hx - CX) * k + dx + C.Q_DX_CARA, hy)
     front_face(fg, p, spec)
     for yd in (hy + 2.0, hy + 3.0):
-        Y = int(round(P_.y(yd + b)))
+        Y = int(round(P_.y(yd)))                        # (el cap ja porta el `bob`)
         if not 0 <= Y < fg.h:
             continue
         row = fg.buf[Y]
@@ -621,11 +631,11 @@ def skirt(mat, bot, flare, lvl=2.6, top=45, lvlfn=None):
         if p.f == 'L':
             xs = [leg[1][0] for leg in p.legs]
             front = min(min(xs) - 4.0, 20.6)
-            back = max(max(xs) + 4.0, 30.6)
+            back = max(max(xs) + 4.0, 31.6)
 
             def e(y):
                 t = max(0.0, min(1.0, (y - t0) / max(1, bot - t0)))
-                return (20.6 + (front - 20.6 - flare * 0.4) * t, 30.6 + (back - 30.6 + flare * 0.6) * t)
+                return (20.6 + (front - 20.6 - flare * 0.4) * t, 31.6 + (back - 31.6 + flare * 0.6) * t)
         else:
             lift = getattr(p, 'lift', [0, 0])
 

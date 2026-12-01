@@ -8,37 +8,37 @@
   },
   "walkSpeed": 96,
   "walkToPoint": {
-    "x": 37,
+    "x": 38,
     "y": 80
   },
   "talkPoint": {
-    "x": 15,
+    "x": 16,
     "y": -2
   },
   "feet": {
-    "x": 15,
+    "x": 16,
     "y": 80
   },
   "collider": {
     "points": [
       {
-        "x": 8,
-        "y": 2
-      },
-      {
-        "x": 22,
+        "x": 9,
         "y": 2
       },
       {
         "x": 23,
+        "y": 2
+      },
+      {
+        "x": 25,
         "y": 42
       },
       {
-        "x": 22,
+        "x": 23,
         "y": 80
       },
       {
-        "x": 8,
+        "x": 9,
         "y": 80
       },
       {
@@ -108,6 +108,78 @@
       "loop": false,
       "frameDuration": 260
     },
+    "PosaL": {
+      "loop": false
+    },
+    "PosaD": {
+      "loop": false
+    },
+    "PosaU": {
+      "loop": false
+    },
+    "PosaDL": {
+      "loop": false
+    },
+    "PosaUL": {
+      "loop": false
+    },
+    "PesAD": {
+      "loop": false
+    },
+    "PesAU": {
+      "loop": false
+    },
+    "PesADL": {
+      "loop": false
+    },
+    "PesAUL": {
+      "loop": false
+    },
+    "PesBD": {
+      "loop": false
+    },
+    "PesBU": {
+      "loop": false
+    },
+    "PesBDL": {
+      "loop": false
+    },
+    "PesBUL": {
+      "loop": false
+    },
+    "PesCD": {
+      "loop": false
+    },
+    "PesCU": {
+      "loop": false
+    },
+    "PesCDL": {
+      "loop": false
+    },
+    "PesCUL": {
+      "loop": false
+    },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
+    },
     "BeuD": {
       "loop": false,
       "frameDuration": 420
@@ -137,6 +209,54 @@
         18
       ],
       "after": 6
+    },
+    {
+      "animation": "Posa",
+      "every": [
+        18,
+        40
+      ],
+      "after": 5
+    },
+    {
+      "animation": "PesA",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesB",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesC",
+      "every": [
+        24,
+        60
+      ],
+      "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        8,
+        18
+      ],
+      "after": 4
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        8,
+        18
+      ],
+      "after": 4
     }
   ],
   "speechColor": "#ff90c8"

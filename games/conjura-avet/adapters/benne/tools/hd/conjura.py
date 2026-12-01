@@ -126,6 +126,12 @@ def retinta(fg, x0, y0, x1, y1, de, a, dl=0.0):
                 fg.buf[Y][X] = (a, fg.buf[Y][X][1] + dl)
 
 
+def al_cos(fg, p, y):
+    """D'esquena, les vores (reals) del tronc a la fila `y`: el cinyell no passa per sobre dels braços que van per davant."""
+    e = C.torso_edges(p)(y) if p.f == 'U' else None
+    return {'x0': fg._m(e[0] - 0.6, y)[0], 'x1': fg._m(e[1] + 0.6, y)[0]} if e else {}
+
+
 def faixa(fg, y, mats, mat, lvl, gruix=2, x0=None, x1=None):
     """Una faixa (el cinyell) a la fila de disseny `y`: els píxels dels materials `mats` passen a `mat`."""
     for k in range(gruix):
@@ -301,7 +307,7 @@ def cinyell(mat=CUIR, y=45.0, lvl=2.4, mats=None):
     """El cinyell (ganxo `torso`, després de la gonella): una faixa de cuir a la cintura."""
     def hook(fg, p, spec):
         ms = mats or (spec['top'], spec.get('robe', spec['top']))
-        faixa(fg, y + p.bob, ms, mat, lvl)
+        faixa(fg, y + p.bob, ms, mat, lvl, **al_cos(fg, p, y + p.bob))
     return hook
 
 
@@ -437,15 +443,15 @@ def vet_hair(fg, p, spec):
     cordill de lli."""
     hx, hy = p.head
     H = HAIR_VET
-    sw = 0.0 if p.walk is None else 0.6 * math.sin(2 * math.pi * p.walk / 6)
+    sw = 0.0 if p.walk is None else math.sin(2 * math.pi * p.walk / 6)    # (es gronxen en caminar)
     if p.f == 'D':
         cabell(H, fg, p, front=-2.6, curve=4.0, sides=5.4, side_len=3.0)
         for y in range(int(hy - 8), int(hy - 3)):                               # la ratlla al mig
             fg.shade(hx, y, -1.0, H)
         for sx in (-1, 1):
-            _trena(fg, hx + sx * 6.4, hy + 4.0, hx + sx * 6.0 + sw * 0.3, hy + 18.0, H, 2.6 if sx < 0 else 2.2)
-            fg.px(hx + sx * 6.0 + sw * 0.3, hy + 19.4, LLI, 3.2)
-            fg.px(hx + sx * 6.0 + sw * 0.3, hy + 20.4, H, 2.0)
+            _trena(fg, hx + sx * 6.4, hy + 4.0, hx + sx * 6.0 + sw, hy + 18.0, H, 2.6 if sx < 0 else 2.2)
+            fg.px(hx + sx * 6.0 + sw, hy + 19.4, LLI, 3.2)
+            fg.px(hx + sx * 6.0 + sw, hy + 20.4, H, 2.0)
     elif p.f == 'L':
         cabell(H, fg, p, front=-2.6, side_len=3.0)
         _trena(fg, hx + 2.4, hy + 4.4, hx + 0.6 + sw, hy + 17.0, H, 2.4)
@@ -529,8 +535,7 @@ def caputxa(mat=NEGRE, r=8.6, barba_llana=True):
             fg.ell(cx, hy - 2.0, r - 0.4, r + 1.4, mat, 4.4, amp=1.0,
                    clip=lambda x, y: ob1(x, y) and not ob(x, y) and y < hy + 8)            # la vora
             fg.ell(cx + (2.6 if side else 0.0), hy - 10.4, 2.2, 2.4, mat, 2.8, amp=1.0, cont=(0.2, 0.8))  # la punta
-            if p.q is None:
-                tapa_fora(fg, p, ob, -5.0, 12.0, mat, 1.8, S)
+            tapa_fora(fg, p, ob, -5.0, 12.0, mat, 1.8, S)
             for x in range(int(hx - 6), int(hx + 6)):                              # l'ombra de la vora, a la cara
                 fg.shade(x, hy + 2.0, -1.0, S)
         else:
@@ -571,7 +576,10 @@ def manigues(mat, puny=3.0):
             w = p.arms[0][2]
             fg.ell(w[0] - 0.2, w[1] + 0.6, puny, 2.0, mat, 2.4, amp=1.0, cont=(0.0, 0.8))
         else:
-            w = p.wrist[i]
+            w, e = p.wrist[i], p.elbow[i]
+            if abs(w[0] - e[0]) > abs(w[1] - e[1]):          # l'avantbraç de través (postures): el puny, abans de la mà
+                fg.ell(w[0] - math.copysign(0.4, w[0] - e[0]), w[1], 1.8, puny, mat, 2.4 - 0.5 * i, amp=1.0, cont=(0.0, 0.8))
+                return
             fg.ell(w[0], w[1] + 0.4, puny, 2.0, mat, 2.4 - 0.5 * i, amp=1.0, cont=(0.0, 0.8))
     return hook
 
@@ -580,7 +588,7 @@ def cordo(y=45.0, penja=True):
     """El cordó de l'hàbit, amb el cap que penja (ganxo `torso`)."""
     def hook(fg, p, spec):
         b = p.bob
-        faixa(fg, y + b, (spec['top'], NEGRE, GRIS_E), CORDO, 2.6, gruix=1)
+        faixa(fg, y + b, (spec['top'], NEGRE, GRIS_E), CORDO, 2.6, gruix=1, **al_cos(fg, p, y + b))
         if not penja:
             return
         if p.f == 'D':
@@ -929,7 +937,7 @@ def sunifred_beu(k=0):
         fg.line(cx, cy + 1.0, cx, cy + 2.6, FERRO, 3.0)                          # el peu
         fg.ell(wx, wy + 1.4, 2.1, 2.3, s['skin'], 2.8, amp=1.2)                  # la mà, que l'agafa
 
-    beu = {**spec, 'pose': pose, 'closed': k == 2,
+    beu = {**amb_postura('sunifred', spec)[0], 'pose': pose, 'closed': k == 2,
            'hooks': {**spec['hooks'], 'hair': hooks(spec['hooks']['hair'], copa)}}
     return figura(beu, 'D')
 
@@ -937,7 +945,7 @@ def sunifred_beu(k=0):
 def sunifred_badalla(k=0):
     """En Sunifred badallant, de cara (etiqueta `BadallaD`): els ulls closos i la boca oberta (`k` no hi canvia res:
     un sol dibuix, que dura el que dura l'animació)."""
-    return figura({**SUNIFRED, 'closed': True}, 'D', talk=True)
+    return figura({**amb_postura('sunifred', SUNIFRED)[0], 'closed': True}, 'D', talk=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1205,6 +1213,102 @@ GOMBAU['blush'] = True
 ARNULF = canonge(SKIN_PALE, HAIR_ARNULF, Prop(tronc=1.06, cames=1.14, ample=0.9), (70, 100, 80), (120, 60, 34),
                  (150, 90, 90), thin=0.8)
 ARNULF['brow_dy'] = -1
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  Postures (tasca 363; el mecanisme és a hd/characters.py)
+# ═══════════════════════════════════════════════════════════════════════════
+
+_DRETA = dict(kn=[(20.4, 66), (28.6, 66)], an=[(20.0, 80), (29.0, 80)], hipx=0.6, shx=-0.3, shy=[0.2, 0.0], cap=(0, 0),
+              el=[(12.8, 41.0), (36.2, 41.0)], wr=[(12.4, 50.4), (36.6, 50.4)],
+              side=[((1.5, 10.4), (0.0, 19.8)), ((-1.5, 10.4), (-2.2, 19.8))])
+_OBERTA = dict(_DRETA, kn=[(19.4, 66), (29.6, 66)], an=[(18.4, 80), (30.6, 80)])
+_JUNTS = dict(_DRETA, kn=[(21.2, 66), (27.8, 66)], an=[(21.4, 80), (27.8, 80)])
+# les mans juntes davant del cos (els hàbits: dins les mànigues)
+_MANS = dict(el=[(12.6, 40.8), (36.4, 40.8)], wr=[(20.6, 45.6), (28.4, 45.6)], junts=True,
+             side=[((0.6, 10.6), (-6.4, 16.4)), ((0.0, 10.4), (-7.0, 16.0))],
+             back=dict(el=[(12.2, 41.0), (36.8, 41.0)], wr=[(18.4, 47.6), (30.6, 47.6)]))
+_MALUC = dict(el=[(12.2, 40.8), (41.0, 39.4)], wr=[(11.8, 50.2), (34.4, 45.8)],
+              side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))])
+_MALUCS = dict(el=[(8.4, 39.4), (40.6, 39.4)], wr=[(14.6, 45.8), (34.4, 45.8)],
+               side=[((6, 9.5), (0.2, 16.5)), ((4.4, 9.8), (-1.0, 17.0))])
+
+
+def _pit(wx, wy, ex=37.2, ey=40.8, **kw):
+    """Una mà (la de la dreta de la pantalla) al pit o a la cara."""
+    return dict(el=[(12.8, 41.0), (ex, ey)], wr=[(12.4, 50.4), (wx, wy)],
+                side=[((0.8, 10.4), (-5.0, 3.6 + (wy - 34.6) * 0.6)), ((-1.5, 10.4), (-2.2, 19.8))],
+                back=dict(el=[(12.8, 41.0), (ex, ey)], wr=[(12.4, 50.4), (30, 40)], amaga=(1,)), **kw)
+
+
+_MA_AL_CLATELL = dict(el=[(12.8, 41.0), (41.4, 31.6)], wr=[(12.4, 50.4), (35.6, 23.6)],
+                      side=[((4.4, 4.6), (2.0, -4.6)), ((-1.5, 10.4), (-2.2, 19.8))])
+
+# de perfil, la llança dreta, una mica endavant
+_LLANCA = [((-3.0, 10.2), (-10.6, 16.0)), ((-1.5, 10.4), (-2.2, 19.8))]
+
+# Quiets, de base i el que fan de tant en tant: {prefix de la roba + id: (posa, gest)}.
+POSTURES = {
+    # l'Iri: relaxada; una mà al maluc, al costat de la destral
+    'iri': (dict(_OBERTA, kn=[(20.0, 66), (28.8, 66)], an=[(19.4, 80), (29.6, 80)]), dict(_DRETA, **_MALUC)),
+    # la Vet: relaxada; es toca la trena
+    'vet': (dict(_JUNTS), dict(_JUNTS, **_pit(31.4, 34.4, cap=(0.2, 0)))),
+    # de monjo: les mans dins les mànigues; l'Iri les deixa anar (no n'hi ha prou de paciència) i la Vet se'n posa una al pit
+    'Monjoiri': (dict(_JUNTS, **_MANS), dict(_OBERTA)),
+    'Monjovet': (dict(_JUNTS, **{**_MANS, 'shy': [0.5, 0.5]}), dict(_JUNTS, **_pit(28.6, 38.4))),
+    # l'abadessa: ben dreta, les mans juntes; una mà a la creu
+    'ingilberga': (dict(_JUNTS, **_MANS, ), dict(_JUNTS, **_pit(29.0, 39.0))),
+    # la Gueraula: les mans als malucs, i les deixa anar
+    'gueraula': (dict(_OBERTA, **_MALUCS), dict(_OBERTA)),
+    # en Ponç: una mà al coll de la capa i el cap alt, i la deixa anar
+    'ponc': (dict(_DRETA, **_pit(30.6, 35.4), ), dict(_DRETA)),
+    # en Sunifred: les mans juntes davant; se'n mira una (netíssima)
+    'sunifred': (dict(_JUNTS, **_MANS), dict(_JUNTS, **_pit(30.0, 36.4, cap=(0.3, 0.5)))),
+    # en Bonfill: cames obertes, la llança en una mà i l'altra al cinyell; es grata el cap
+    'bonfill': (dict(_OBERTA, el=[(8.8, 39.6), (36.6, 41.0)], wr=[(15.2, 45.8), (37.4, 50.4)],
+                     side=_LLANCA),
+                dict(_OBERTA, el=[(8.0, 32.4), (36.6, 41.0)], wr=[(12.6, 23.6), (37.4, 50.4)],
+                     side=_LLANCA)),
+    # en Ramon: cames obertes i els polzes al cinyell; es grata la barba
+    'ramon': (dict(_OBERTA, el=[(9.6, 39.8), (39.4, 39.8)], wr=[(17.0, 45.2), (32.0, 45.2)],
+                   side=[((3.4, 10.0), (-2.8, 16.8)), ((2.6, 10.0), (-3.4, 16.8))], junts=True),
+              dict(_OBERTA, el=[(9.6, 39.8), (37.2, 40.6)], wr=[(17.0, 45.2), (28.8, 33.0)],
+                   side=[((0.8, 10.4), (-5.2, 2.2)), ((2.6, 10.0), (-3.4, 16.8))],
+                   back=dict(el=[(9.6, 39.8), (37.2, 40.6)], wr=[(17.0, 45.2), (30, 40)], amaga=(0, 1)))),
+    # la Sança: una mà al maluc; s'eixuga les mans al davantal
+    'sanca': (dict(_OBERTA, **_MALUC), dict(_OBERTA, **{**_MANS, 'wr': [(20.2, 48.2), (28.8, 48.2)]})),
+    # en Joanet: desmenjat, el pes en una cama; la mà al clatell
+    'joanet': (dict(_DRETA, hipx=1.4, shx=-0.9, shy=[0.9, 0.3], cap=(0.6, 0.8), baixa=True),
+               dict(_DRETA, hipx=1.4, shx=-0.9, shy=[0.9, 0.3], cap=(0.6, 0.8), baixa=True, **_MA_AL_CLATELL)),
+    # l'Ermessenda: les mans juntes al davantal; una mà al maluc
+    'ermessenda': (dict(_DRETA, **{**_MANS, 'wr': [(20.4, 47.0), (28.6, 47.0)]}), dict(_DRETA, **_MALUC)),
+    # en Gombau: una mà a la panxa, satisfet, i la deixa anar
+    'gombau': (dict(_OBERTA, **_pit(29.4, 43.0, ex=37.6, ey=40.8)), dict(_OBERTA)),
+    # l'Arnulf: les mans dins les mànigues, el cap enfonsat; se n'acosta una a la barbeta
+    'arnulf': (dict(_JUNTS, shy=[0.6, 0.6], **{**_MANS, 'wr': [(20.6, 44.4), (28.4, 44.4)]}),
+               dict(_JUNTS, shy=[0.6, 0.6], **_pit(28.8, 33.0))),
+}
+# El cap: com el porten (base i gest), si no ho diu la postura.
+for _c, _cap in {'ingilberga': (0, -0.5), 'ponc': (0, -0.8), 'sanca': (0, 0), 'arnulf': (0, 0.8), 'Monjovet': (0, 0.4)}.items():
+    POSTURES[_c] = tuple({**o, 'cap': _cap} for o in POSTURES[_c])
+
+# De perfil, la roba que feia un prestatge davant del coll (`pendent`).
+PENDENT = ('sanca',)
+# Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal.
+CARACTER = {'iri': 'protagonista', 'vet': 'protagonista', 'sunifred': 'nervios', 'arnulf': 'nervios',
+            'ingilberga': 'quiet', 'ponc': 'quiet', 'ramon': 'quiet', 'joanet': 'quiet'}
+# Els que no es poden emmirallar sense que es noti (una cosa penjada o en una mà): no fan els girs que hi van.
+SENSE_MIRALL = ('iri', 'vet', 'ponc', 'sunifred', 'bonfill')
+# Els braços que passen per davant del cos, per sobre de la roba que es pinta a l'últim (la creu, el davantal).
+MANS_DAVANT = ('ingilberga', 'ponc')
+
+
+def amb_postura(cid, spec, prefix=''):
+    """L'especificació amb la postura de base (el pes al mig), i les postures dels gestos (draw_characters.py, GESTOS)."""
+    base, gest = POSTURES[prefix + cid]
+    mig, a, b = C.pesos(base)
+    return {**spec, 'posa': mig, 'pendent': cid in PENDENT, 'mans_davant': cid in MANS_DAVANT}, {
+        'gest': C.sobre_els_peus(gest, mig), 'a': a, 'b': b, 'sense_mirall': cid in SENSE_MIRALL}
 
 
 # ═══════════════════════════════════════════════════════════════════════════

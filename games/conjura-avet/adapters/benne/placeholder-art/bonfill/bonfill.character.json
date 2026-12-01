@@ -8,41 +8,41 @@
   },
   "walkSpeed": 96,
   "walkToPoint": {
-    "x": 43,
+    "x": 45,
     "y": 90
   },
   "talkPoint": {
-    "x": 21,
+    "x": 23,
     "y": -2
   },
   "feet": {
-    "x": 21,
+    "x": 23,
     "y": 90
   },
   "collider": {
     "points": [
       {
-        "x": 13,
-        "y": 3
-      },
-      {
-        "x": 29,
+        "x": 12,
         "y": 3
       },
       {
         "x": 31,
+        "y": 3
+      },
+      {
+        "x": 34,
         "y": 48
       },
       {
-        "x": 29,
+        "x": 31,
         "y": 90
       },
       {
-        "x": 13,
+        "x": 12,
         "y": 90
       },
       {
-        "x": 11,
+        "x": 9,
         "y": 48
       }
     ]
@@ -70,23 +70,23 @@
     },
     "WalkL": {
       "loop": true,
-      "frameDuration": 100
+      "frameDuration": 123
     },
     "WalkD": {
       "loop": true,
-      "frameDuration": 110
+      "frameDuration": 128
     },
     "WalkU": {
       "loop": true,
-      "frameDuration": 110
+      "frameDuration": 128
     },
     "WalkDL": {
       "loop": true,
-      "frameDuration": 100
+      "frameDuration": 123
     },
     "WalkUL": {
       "loop": true,
-      "frameDuration": 100
+      "frameDuration": 123
     },
     "TalkL": {
       "loop": true,
@@ -127,6 +127,78 @@
     "LookDL": {
       "loop": false,
       "frameDuration": 260
+    },
+    "PosaL": {
+      "loop": false
+    },
+    "PosaD": {
+      "loop": false
+    },
+    "PosaU": {
+      "loop": false
+    },
+    "PosaDL": {
+      "loop": false
+    },
+    "PosaUL": {
+      "loop": false
+    },
+    "PesAD": {
+      "loop": false
+    },
+    "PesAU": {
+      "loop": false
+    },
+    "PesADL": {
+      "loop": false
+    },
+    "PesAUL": {
+      "loop": false
+    },
+    "PesBD": {
+      "loop": false
+    },
+    "PesBU": {
+      "loop": false
+    },
+    "PesBDL": {
+      "loop": false
+    },
+    "PesBUL": {
+      "loop": false
+    },
+    "PesCD": {
+      "loop": false
+    },
+    "PesCU": {
+      "loop": false
+    },
+    "PesCDL": {
+      "loop": false
+    },
+    "PesCUL": {
+      "loop": false
+    },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
     }
   },
   "defaultVerb": "talkTo",
@@ -143,6 +215,54 @@
       "every": [
         9,
         18
+      ],
+      "after": 6
+    },
+    {
+      "animation": "Posa",
+      "every": [
+        18,
+        40
+      ],
+      "after": 5
+    },
+    {
+      "animation": "PesA",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesB",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesC",
+      "every": [
+        24,
+        60
+      ],
+      "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        16,
+        34
+      ],
+      "after": 6
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        16,
+        34
       ],
       "after": 6
     }
