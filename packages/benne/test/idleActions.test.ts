@@ -139,4 +139,20 @@ describe('idle actions', () => {
     ia.update([s], 5000);
     expect(s.anims.currentAnim!.key).toBe('IdleD');
   });
+
+  it('an action with `pointer` waits for the pointer to be still, and is cut when it moves', () => {
+    const s = fakeSprite({ IdleD: 2, GiraD: 4 }, { idleActions: [{ animation: 'Gira', every: [2, 2], pointer: 8 }] });
+    const ia = new CharacterIdleActions(() => 0.5);
+    ia.update([s], 0, 0);
+    ia.update([s], 2000, 2000);
+    expect(s.anims.currentAnim!.key).toBe('IdleD'); // the pointer moved 2 s ago
+    ia.update([s], 4000, 4000);
+    ia.update([s], 8000, 8000);
+    expect(s.anims.currentAnim!.key).toBe('GiraD');
+    ia.update([s], 8500, 8500);
+    expect(s.anims.currentAnim!.key).toBe('GiraD');
+    ia.update([s], 9000, 16);
+    expect(s.anims.currentAnim!.key).toBe('IdleD');
+    expect(s.getData(IDLE_ACTION_DATA_KEY)).toBeNull();
+  });
 });

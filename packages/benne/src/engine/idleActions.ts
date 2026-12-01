@@ -25,6 +25,8 @@ const DEFAULT_EVERY: [number, number] = [5, 12];
 const ACTION_GAP_MS = 600;
 /** No two characters start an action closer than this. */
 const ROOM_GAP_MS = 1500;
+/** The pointer has just moved: an action that waits for it to be still is cut. */
+const POINTER_MOVED_MS = 120;
 /** Personal breathing pace: idle `timeScale` in `1 ± PACE_SPREAD`. */
 const PACE_SPREAD = 0.12;
 
@@ -81,14 +83,23 @@ export class CharacterIdleActions {
     this.rand = rand;
   }
 
-  /** Once per frame, with the room's character sprites and the scene clock (ms). */
-  update(sprites: Iterable<IdleActionSprite>, now: number): void {
+  /**
+   * Once per frame, with the room's character sprites, the scene clock (ms) and for how long the pointer has been
+   * still (ms; only for the actions that ask for it, see {@link CharacterIdleActionData.pointer}).
+   */
+  update(sprites: Iterable<IdleActionSprite>, now: number, pointerStill = Infinity): void {
     for (const sprite of sprites) {
-      this.updateOne(sprite, now);
+      this.updateOne(sprite, now, pointerStill);
     }
   }
 
-  private updateOne(sprite: IdleActionSprite, now: number): void {
+  /** Whether the action playing on `sprite` (the tag `action`) is one that waits for the pointer to be still. */
+  private waitsForPointer(sprite: IdleActionSprite, st: SpriteState, action: string): boolean {
+    const actions = (sprite.getData('character') as CharacterData | undefined)?.idleActions ?? [];
+    return actions.some((a) => a.pointer !== undefined && st.idleKey !== null && idleActionTag(st.idleKey, a.animation) === action);
+  }
+
+  private updateOne(sprite: IdleActionSprite, now: number, pointerStill: number): void {
     if (!sprite.active || !sprite.anims) {
       return;
     }
@@ -101,7 +112,7 @@ export class CharacterIdleActions {
     const action = sprite.getData(IDLE_ACTION_DATA_KEY) as string | null | undefined;
 
     if (action) {
-      if (key === action && sprite.anims.isPlaying) {
+      if (key === action && sprite.anims.isPlaying && !(pointerStill < POINTER_MOVED_MS && this.waitsForPointer(sprite, st, action))) {
         return; // still playing
       }
       sprite.setData(IDLE_ACTION_DATA_KEY, null);
@@ -148,6 +159,10 @@ export class CharacterIdleActions {
         continue;
       }
       const a = actions[i]!;
+      if (a.pointer !== undefined && pointerStill < a.pointer * 1000) {
+        st.next[i] = now + 1000 + this.rand() * 2000; // somebody is pointing at things: ask again in a while
+        continue;
+      }
       const tag = idleActionTag(key, a.animation);
       if (!tag || !sprite.anims.exists(tag)) {
         st.next[i] = now + rangeMs(a, this.rand);

@@ -60,6 +60,11 @@ export interface CharacterIdleActionData {
   every?: [number, number];
   /** Extra seconds of stillness before the first play, on top of `every` (a tic only after a long wait). Omitted = `0`. */
   after?: number;
+  /**
+   * Seconds the pointer must have been still before it plays (a protagonist that only looks away while nobody is
+   * pointing at anything). It is cut, back to `Idle`, as soon as the pointer moves. Omitted = the pointer is ignored.
+   */
+  pointer?: number;
 }
 
 export interface CharacterData {

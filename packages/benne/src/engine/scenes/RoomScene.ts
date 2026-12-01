@@ -504,6 +504,8 @@ export class RoomScene extends Phaser.Scene {
 
   /** Blinks, glances and tics while characters stand still (`CharacterData.idleActions`). */
   private readonly characterIdleActions = new CharacterIdleActions();
+  /** Where the pointer is, and since when (for the idle actions that wait for it to be still). */
+  private idlePointer = { x: 0, y: 0, since: 0 };
 
   /** Prop id → sprite (every placed prop, for Bennescript). */
   private propSpritesById = new Map<string, Phaser.GameObjects.Sprite>();
@@ -5062,7 +5064,11 @@ export class RoomScene extends Phaser.Scene {
         sprites.push(e.sprite);
       }
     }
-    this.characterIdleActions.update(sprites, this.time.now);
+    const { x, y, isDown } = this.input.activePointer;
+    if (isDown || x !== this.idlePointer.x || y !== this.idlePointer.y) {
+      this.idlePointer = { x, y, since: this.time.now };
+    }
+    this.characterIdleActions.update(sprites, this.time.now, this.time.now - this.idlePointer.since);
   }
 
   /** Keeps each character's contact shadow under its feet, just below it in the room stack. */
