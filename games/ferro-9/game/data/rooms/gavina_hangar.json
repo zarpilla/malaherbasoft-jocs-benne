@@ -655,7 +655,28 @@
               "stage": [
                 {
                   "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "porta_llancadora",
+                  "anim": "entra"
+                },
+                {
+                  "who": "player",
                   "visible": false
+                },
+                {
+                  "prop": "porta_llancadora",
+                  "visible": true,
+                  "hold": 3.2
+                },
+                {
+                  "prop": "motor_ences",
+                  "anim": "motor_ences"
+                },
+                {
+                  "prop": "motor_ences",
+                  "visible": true
                 },
                 {
                   "shake": 0.8
@@ -672,6 +693,10 @@
                   "visible": false
                 },
                 {
+                  "prop": "motor_ences",
+                  "visible": false
+                },
+                {
                   "shake": 0.6
                 },
                 {
@@ -680,8 +705,13 @@
                 },
                 {
                   "prop": "llancadora",
-                  "visible": true,
-                  "hold": 1.2
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "shake": 0.2,
+                  "hold": 1.4
                 }
               ]
             },
@@ -726,7 +756,28 @@
               "stage": [
                 {
                   "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "porta_llancadora",
+                  "anim": "entra"
+                },
+                {
+                  "who": "player",
                   "visible": false
+                },
+                {
+                  "prop": "porta_llancadora",
+                  "visible": true,
+                  "hold": 3.2
+                },
+                {
+                  "prop": "motor_ences",
+                  "anim": "motor_ences"
+                },
+                {
+                  "prop": "motor_ences",
+                  "visible": true
                 },
                 {
                   "shake": 0.8
@@ -743,6 +794,10 @@
                   "visible": false
                 },
                 {
+                  "prop": "motor_ences",
+                  "visible": false
+                },
+                {
                   "shake": 0.6
                 },
                 {
@@ -751,8 +806,13 @@
                 },
                 {
                   "prop": "llancadora",
-                  "visible": true,
-                  "hold": 1.2
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "shake": 0.2,
+                  "hold": 1.4
                 }
               ]
             },
@@ -761,8 +821,8 @@
               "text": "sala.gavina_hangar.llancadora.fugir3"
             },
             {
-              "who": "narrator",
-              "text": "sala.fabrica.descoberta1"
+              "who": "title",
+              "text": "finestra.mentrestant.iri"
             }
           ],
           "effects": [
@@ -864,16 +924,41 @@
             {
               "who": "player",
               "text": "sala.gavina_hangar.llancadora.engegar1",
-              "sound": "boto"
+              "sound": "boto",
+              "stage": [
+                {
+                  "prop": "motor_ences",
+                  "visible": false
+                }
+              ]
             },
             {
               "who": "player",
               "text": "sala.gavina_hangar.llancadora.engegar2",
-              "sound": "motor"
+              "sound": "motor",
+              "stage": [
+                {
+                  "prop": "motor_ences",
+                  "anim": "engega"
+                },
+                {
+                  "prop": "motor_ences",
+                  "visible": true
+                },
+                {
+                  "shake": 0.8
+                }
+              ]
             },
             {
               "who": "player",
-              "text": "sala.gavina_hangar.llancadora.engegar3"
+              "text": "sala.gavina_hangar.llancadora.engegar3",
+              "stage": [
+                {
+                  "prop": "motor_ences",
+                  "anim": "motor_ences"
+                }
+              ]
             }
           ],
           "effects": [
@@ -921,7 +1006,13 @@
             {
               "who": "player",
               "text": "sala.gavina_hangar.llancadora.escapa",
-              "sound": "boto"
+              "sound": "valvula",
+              "stage": [
+                {
+                  "prop": "aigua",
+                  "anim": "escapa"
+                }
+              ]
             }
           ]
         },
@@ -1668,6 +1759,19 @@
     "marca_pilar": {
       "visibleIf": {
         "flag": "marca_pilar"
+      }
+    },
+    "motor_ences": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "motor_engegat"
+          },
+          {
+            "flag": "acte3_iniciat",
+            "is": false
+          }
+        ]
       }
     }
   }

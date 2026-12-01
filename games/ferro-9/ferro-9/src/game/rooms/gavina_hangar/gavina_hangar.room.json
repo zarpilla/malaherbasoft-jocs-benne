@@ -564,7 +564,11 @@
       "id": "porta_llancadora",
       "tag": "porta_llancadora",
       "animations": {
-        "porta_llancadora": {}
+        "porta_llancadora": {},
+        "entra": {
+          "loop": false,
+          "frameDuration": 140
+        }
       },
       "zIndex": 4,
       "visible": false,
@@ -575,7 +579,11 @@
       "id": "aigua",
       "tag": "aigua",
       "animations": {
-        "aigua": {}
+        "aigua": {},
+        "escapa": {
+          "loop": false,
+          "frameDuration": 110
+        }
       },
       "zIndex": 4,
       "visible": false,
@@ -764,6 +772,24 @@
       },
       "zIndex": 24,
       "baseline": 999
+    },
+    {
+      "id": "motor_ences",
+      "tag": "motor_ences",
+      "animations": {
+        "motor_ences": {
+          "loop": true,
+          "frameDuration": 110
+        },
+        "engega": {
+          "loop": false,
+          "frameDuration": 120
+        }
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

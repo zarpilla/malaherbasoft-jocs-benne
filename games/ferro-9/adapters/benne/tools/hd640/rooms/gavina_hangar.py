@@ -35,6 +35,7 @@ from hd640.rooms.fabrica_moll_pla_comu import pillar, carved_mark, shuttle, text
 from hd640.rooms.gavina_passadis_pla_comu import diff
 from hd640.tres_d import Camera, Escena, Llum
 import hd640.rooms.final_llancadora as FL
+from hd640 import escena_viva as V
 from hd.rooms.fabrica_moll import OLDHULL
 from hd.pix import COPPER, B4
 
@@ -318,10 +319,11 @@ def _bressol_3d(e, sid='llancadora'):
     return nv0
 
 
-def _llancadora_3d(e, porta=False, sid='llancadora', M=28, pose=None):
+def _llancadora_3d(e, porta=False, sid='llancadora', M=28, pose=None, fulla=150.0, flama=None):
     """La llançadora vella a la badia, girada (es veu el flanc, el morro i el llom): el casc de facetes amb la
     textura desplegada, el bressol de dues potes, la tobera, les tres aletes i, oberta, la fulla de la porta. Amb
-    `pose`, la nau és on la deixa l'animació de sortir (el bressol es queda al seu lloc)."""
+    `pose`, la nau és on la deixa l'animació de sortir (el bressol es queda al seu lloc). `fulla`: els graus que té
+    oberta la porta; `flama`: el que crema la tobera (0..1), amb la nau al bressol."""
     nv = _nau(pose)
     L, R = nv.L, nv.R
     d = nv.d
@@ -363,9 +365,10 @@ def _llancadora_3d(e, porta=False, sid='llancadora', M=28, pose=None):
                dues_cares=True)
     _bressol_3d(e, sid)
     # la tobera encesa (sortint): un con de flama blava darrere la cua
-    if pose is not None:
+    cua = 18.0 if pose is not None else 18.0 * (flama or 0)
+    if cua > 2:
         for k_, (rr, lv) in enumerate(((7.0, 5.4), (4.5, 6.0))):
-            e.tub(sid, nv.eix(L + 12), nv.eix(L + 30 - k_ * 8), rr * R / FL.RAD, CYAN, lv, llum_dir=(0.0, 1.0))
+            e.tub(sid, nv.eix(L + 12), nv.eix(L + 12 + cua * (1 - k_ * 0.45)), rr * R / FL.RAD, CYAN, lv, llum_dir=(0.0, 1.0))
     # el casc
     tex = _nau_tex(porta)
     us = [0.02, 0.6, 1.5, 3, 5, 8, 11.5, 15.5, 20, 25, 30, 36, 42] + \
@@ -385,7 +388,7 @@ def _llancadora_3d(e, porta=False, sid='llancadora', M=28, pose=None):
     if porta:
         Ht, Hb = nv.p(_UD0, _PD0), nv.p(_UD0, _PD1)
         w = (_UD1 - _UD0) * 1.05
-        be = math.radians(150)
+        be = math.radians(fulla)
         dr = tuple(-d[i] * math.cos(be) + nv.side[i] * math.sin(be) for i in range(3))
         e.quad(sid, Ht, tuple(Ht[i] + dr[i] * w for i in range(3)), tuple(Hb[i] + dr[i] * w for i in range(3)), Hb,
                ramp=OLDHULL, lvl=lambda s, t, P_: 1.8 - t * 0.01 + (2.4 if s > w - 1.6 or t < 1.2 else 0)
@@ -519,7 +522,9 @@ def escena(cv, tex, estat=frozenset()):
             e.caixa('badia', gx - 3, gx + 3, 0, by - 8, BAY_Z - 70, BAY_Z - 64, STEEL, 2.4)
         e.caixa('badia', bx0 + 20, bx1 - 20, by - 14, by - 8, BAY_Z - 70, BAY_Z - 64, STEEL, 2.8)
         if pose != 'fora':
-            nv = _llancadora_3d(e, 'porta' in estat, pose=pose)
+            # 'fulla:<graus>' (amb 'porta'): la porta, a mig tancar; 'motor:<k>': la tobera, encesa
+            val = {x.split(':')[0]: float(x.split(':')[1]) for x in estat if ':' in x}
+            nv = _llancadora_3d(e, 'porta' in estat, pose=pose, fulla=val.get('fulla', 150.0), flama=val.get('motor'))
         else:                                                     # (se n'ha anat: el bressol, buit)
             nv = _bressol_3d(e)
         q = _nau().p(150 * NAU_L / _FL, 0.75)                     # (la mànega entra al flanc, a popa)
@@ -809,7 +814,84 @@ def _frames_surt():
     return [diff(_estat('oberta', f'surt:{k}')[0], base) for k in SURT]
 
 
+# El motor en marxa (Acte 2): `engega` és quan tus, s'ofega i arrenca; `motor_ences`, com es queda (la flama que tremola
+# i el fum). Només la cua: la porta oberta és un altre prop.
+TOBERA = CAM.projecta(_nau().eix(NAU_L + 12))[:2]
+_FUM_VORA = (330, 72, 598, 190)
+
+
+def _motor(flama, t=None, color=(150, 156, 168), mida=1.0, n=9, forca=1.0):
+    base = _estat('oberta')[0]
+    img = (_estat('oberta', f'motor:{flama:.2f}')[0] if flama else base).copy()
+    if t is not None:
+        V.fum(img, (TOBERA[0] + 4, TOBERA[1]), t, color, n=n, mida=mida, vora=_FUM_VORA, forca=forca)
+    return diff(img, base)
+
+
+def _frames_motor(n=12):
+    return [_motor(0.55 + 0.15 * (0, 1, 0, 2)[i % 4], i / n, mida=0.8, n=6, forca=0.8) for i in range(n)]
+
+
+def _frames_engega():
+    fosc = (128, 122, 122)
+    out = []
+    for i in range(6):                                                # tus
+        out.append(_motor(0.5 if i == 0 else 0.0, 0.1 + i * 0.05, fosc, 1.0, 7, 1.5 - i * 0.22))
+    for i in range(6):                                                # s'ofega
+        out.append(_motor((0.8, 0.4, 0.0, 0.3, 0.0, 0.0)[i], 0.1 + i * 0.05, fosc, 1.4, 9, 1.7 - i * 0.24))
+    for i in range(12):                                               # arrenca
+        out.append(_motor((0.5, 1.2, 1.8, 1.5)[min(i, 3)] if i < 4 else 0.9 - 0.02 * i, i / 12, (170, 174, 184), 1.5 - i * 0.05, 10))
+    return out
+
+
+# La Vet hi puja (la fugida): una altra etiqueta del prop `porta_llancadora`. Fa els passos de la franja fins a la porta,
+# s'ajup, hi entra i la porta es tanca. L'últim fotograma és la nau tancada.
+_PORTA_POL = [CAM.projecta(_nau().p(u, ph))[:2] for u, ph in ((_UD0, _PD0), (_UD1, _PD0), (_UD1, _PD1), (_UD0, _PD1))]
+
+
+def _frames_entra():
+    base, obert = _estat('oberta')[0], _estat('oberta', 'porta')[0]
+    out = []
+
+    def vet(P, tag, i, **kw):
+        img = obert.copy()
+        u, v, _ = CAM.projecta(P)
+        if P[1] < 1:
+            V.ombra(img, (u, v), CAM.escala(P))
+        V.posa(img, 'vet', tag, i, (u, v), CAM.escala(P), **kw)
+        out.append(diff(img, base))
+    fresc = (0.72, 0.78, 0.86)
+    x0, z0, x1, z1 = SHUTTLE_X - 62, 270, 360, 350
+    for i in range(10):
+        k = i / 9
+        vet((x0 + (x1 - x0) * k, 0, z0 + (z1 - z0) * k), 'WalkU', i, llum=fresc)
+    for i, (y, aj) in enumerate(((8, 0.94), (18, 0.82), (28, 0.68))):
+        vet((x1 + 1, y, z1 + 8), 'WalkU', i * 2, llum=fresc, ajup=aj)
+    for i, (y, aj) in enumerate(((34, 0.58), (36, 0.5))):
+        vet((x1 + 2, y, z1 + 22), 'IdleU', 0, llum=(0.45, 0.5, 0.58), ajup=aj, retall=_PORTA_POL)
+    out.append(diff(obert, base))
+    for g in (120, 85, 50, 22):
+        out.append(diff(_estat('oberta', 'porta', f'fulla:{g}')[0], base))
+    out += [Image.new('RGBA', base.size, (0, 0, 0, 0))] * 2
+    return out
+
+
+# La pressió que s'escapa pel conducte rebentat (amb l'hangar inundat): una altra etiqueta del prop `aigua`.
+def _frames_escapa(n=14):
+    base, aigua = _base()[0], _estat('aigua')[0]
+    out = []
+    for i in range(n):
+        img = aigua.copy()
+        V.fum(img, (249, 136), i / n, (214, 222, 234), n=9, mida=1.3, cap=(-0.8, -1.5), llarg=36, forca=1.7 * math.sin(math.pi * (i + 0.5) / n))
+        out.append(diff(img, base))
+    return out + [diff(aigua, base)]
+
+
 ANIMS = {
+    'motor_ences': {'frames': _frames_motor, 'frameDuration': 110, 'zIndex': 5},
+    'engega': {'frames': _frames_engega, 'frameDuration': 120, 'loop': False, 'prop': 'motor_ences'},
+    'entra': {'frames': _frames_entra, 'frameDuration': 140, 'loop': False, 'prop': 'porta_llancadora'},
+    'escapa': {'frames': _frames_escapa, 'frameDuration': 110, 'loop': False, 'prop': 'aigua'},
     'ambient': {'frames': _ambient_frames, 'frameDuration': 120},
     'puja': {'frames': _frames_puja, 'frameDuration': 160, 'loop': False, 'prop': 'llancadora'},
     'surt': {'frames': _frames_surt, 'frameDuration': 140, 'loop': False, 'prop': 'llancadora'},

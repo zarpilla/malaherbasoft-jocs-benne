@@ -25,7 +25,7 @@ import math
 import random
 
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 
 from hd.pix import (Canvas, Light, W, H, hr, mix, B4, WALNUT, FLOOR, GOLD, COPPER, BRICK, IRON, GREEN, PAPER, GRAY,
                     MANILA)
@@ -33,6 +33,7 @@ from hd.rooms.exterior import fbm
 from hd640.rooms import fabrica_moll_pla_comu as PL
 from hd640.rooms.fabrica_moll_pla_comu import ClipCanvas, F9, ACER, MORTAR, FLOOR_Y
 from hd640.tres_d import Camera, Escena, Llum
+from hd640 import escena_viva as V
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
 ZW = 300                                           # la paret del fons
@@ -685,7 +686,58 @@ def _nau_fora(cv):
 
 PROPS['nau_fora'] = _nau_fora
 
+# L'Iri hi puja: una altra etiqueta del mateix prop. La porta de la nau s'obre, hi camina, s'ajup, entra i es tanca.
+_PORTA = (503, 120, 522, 171)                        # la porta de la nau, al dibuix pla (x0, y0, x1, y1)
+
+
+def _frames_entra():
+    base = _base_llum()
+    pol = [CAM.projecta((_w(x), 207 - y, ZS))[:2] for x, y in ((_PORTA[0], _PORTA[1]), (_PORTA[2], _PORTA[1]),
+                                                               (_PORTA[2], _PORTA[3]), (_PORTA[0], _PORTA[3]))]
+    out = []
+
+    def nau(k):
+        """La nau amb la porta oberta `k` (0..1): la fulla, plegada cap al morro, i l'interior."""
+        img = base.copy()
+        if k > 0:
+            d = ImageDraw.Draw(img)
+            (ax, ay), (bx, by), (cx, cy), (dx, dy) = pol
+            d.polygon([pol[0], pol[1], pol[2], pol[3]], fill=(16, 14, 22, 255))
+            d.line([pol[1], pol[2]], fill=(150, 120, 60, 255))
+            d.rectangle([bx - 8, by + 9, bx - 5, by + 11], fill=(120, 190, 200, 255))       # el quadre de comandaments
+            d.rectangle([bx - 8, by + 14, bx - 6, by + 15], fill=(220, 120, 60, 255))
+            w = (bx - ax) * (1 - 2 * k)                                                     # la fulla gira sobre el morro
+            fulla = [(ax, ay), (ax + w, ay - 1), (dx + w, dy + 2), (dx, dy)]
+            d.polygon(fulla, fill=(104, 108, 118, 255), outline=(60, 62, 72, 255))
+        return img
+
+    def iri(P, tag, i, llum, **kw):
+        img = nau(1.0)
+        u, v, _ = CAM.projecta(P)
+        if P[1] < 1:
+            V.ombra(img, (u, v), CAM.escala(P))
+        V.posa(img, 'iri', tag, i, (u, v), CAM.escala(P), llum=llum, **kw)
+        out.append(_diff(img, base))
+    for k in (0.25, 0.6, 1.0):
+        img = nau(k)
+        V.posa(img, 'iri', 'IdleU', 0, CAM.projecta((_SHUT[0] + 40, 0, 288))[:2], CAM.escala((_SHUT[0] + 40, 0, 288)), llum=(0.8, 0.74, 0.72))
+        out.append(_diff(img, base))
+    x0, z0 = _SHUT[0] + 40, 288
+    x1, z1 = _w((_PORTA[0] + _PORTA[2]) / 2), ZS - 14
+    for i in range(8):
+        k = i / 7
+        iri((x0 + (x1 - x0) * k, 0, z0 + (z1 - z0) * k), 'WalkU', i, (0.8 - 0.1 * k, 0.74 - 0.06 * k, 0.72))
+    for i, (y, aj) in enumerate(((10, 0.94), (22, 0.82), (30, 0.7))):
+        iri((x1, y, z1 + 6), 'WalkU', i * 2, (0.7, 0.68, 0.72), ajup=aj)
+    for y, aj in ((36, 0.6), (38, 0.52)):
+        iri((x1, y, ZS), 'IdleU', 0, (0.45, 0.44, 0.5), ajup=aj, retall=pol)
+    for k in (1.0, 0.75, 0.45, 0.2, 0.0):
+        out.append(_diff(nau(k), base))
+    return out
+
+
 ANIMS = {'ambient': {'frames': _ambient_frames, 'frameDuration': 130},
+         'entra': {'frames': _frames_entra, 'frameDuration': 140, 'loop': False, 'prop': 'nau_fora'},
          'surt': {'frames': lambda: [_surt_fotograma(k) for k in SURT], 'frameDuration': 140, 'loop': False,
                   'prop': 'nau_fora'}}
 

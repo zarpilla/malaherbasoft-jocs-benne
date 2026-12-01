@@ -598,11 +598,26 @@
             {
               "who": "player",
               "text": "sala.fabrica_moll.llancadora.fugir1",
-              "sound": "motor",
               "stageAfter": [
                 {
                   "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "nau_fora",
+                  "anim": "entra"
+                },
+                {
+                  "prop": "nau_fora",
+                  "visible": true
+                },
+                {
+                  "who": "player",
                   "visible": false
+                },
+                {
+                  "shake": 0.1,
+                  "hold": 3.0
                 }
               ],
               "stage": [
@@ -614,7 +629,8 @@
             },
             {
               "who": "player",
-              "text": "sala.fabrica_moll.llancadora.fugir2"
+              "text": "sala.fabrica_moll.llancadora.fugir2",
+              "sound": "motor"
             },
             {
               "who": "player",
@@ -626,12 +642,17 @@
                 },
                 {
                   "prop": "nau_fora",
-                  "visible": true
+                  "anim": "surt"
                 },
                 {
                   "prop": "nau_fora",
-                  "anim": "surt",
-                  "hold": 1.2
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "shake": 0.2,
+                  "hold": 1.6
                 }
               ]
             }
@@ -678,11 +699,26 @@
             {
               "who": "player",
               "text": "sala.fabrica_moll.llancadora.fugir1",
-              "sound": "motor",
               "stageAfter": [
                 {
                   "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "nau_fora",
+                  "anim": "entra"
+                },
+                {
+                  "prop": "nau_fora",
+                  "visible": true
+                },
+                {
+                  "who": "player",
                   "visible": false
+                },
+                {
+                  "shake": 0.1,
+                  "hold": 3.0
                 }
               ],
               "stage": [
@@ -694,7 +730,8 @@
             },
             {
               "who": "player",
-              "text": "sala.fabrica_moll.llancadora.fugir2"
+              "text": "sala.fabrica_moll.llancadora.fugir2",
+              "sound": "motor"
             },
             {
               "who": "player",
@@ -706,18 +743,23 @@
                 },
                 {
                   "prop": "nau_fora",
-                  "visible": true
+                  "anim": "surt"
                 },
                 {
                   "prop": "nau_fora",
-                  "anim": "surt",
-                  "hold": 1.2
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "shake": 0.2,
+                  "hold": 1.6
                 }
               ]
             },
             {
-              "who": "narrator",
-              "text": "sala.fabrica_moll.llancadora.mentrestant"
+              "who": "title",
+              "text": "finestra.mentrestant.vet"
             }
           ],
           "effects": [

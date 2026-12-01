@@ -858,6 +858,18 @@ export function primeStage<T extends { lines: readonly { stage?: StageCue[]; ite
   }
   justHidden.clear();
   justShown.clear();
+  // La roba: si una línia la canvia (`roba`), fins aleshores porten la d'abans.
+  for (const line of resolved?.lines ?? []) {
+    for (const cue of [...(line.stage ?? []), ...(line.stageAfter ?? [])]) {
+      if (!cue.roba || cue.who === undefined || heldOutfits.has(cue.who)) continue;
+      const abans = justDressed.get(cue.who);
+      if (abans === undefined) continue;
+      heldOutfits.add(cue.who);
+      wornOutfits.set(cue.who, abans);
+      setOutfit(toBenne('characters', cue.who), abans);
+    }
+  }
+  justDressed.clear();
   // La foscor: si una línia la porta (`fosc`), l'estat no la toca fins que es diu.
   if (resolved?.lines.some((l) => l.stage?.some((c) => c.fosc))) shadeHeld = true;
   else if (shadeDirty) applyRoomShade();
@@ -871,6 +883,21 @@ const heldProps = new Set<string>();
 const justHidden = new Set<string>();
 /** Protagonistes que l'últim canvi d'estat ha fet aparèixer enmig d'unes línies (`situar`). */
 const justShown = new Set<string>();
+
+/** La roba que porta ara cada personatge amb `outfit`; la d'abans de qui l'acaba de canviar; i qui se l'ha de canviar en una línia que encara s'ha de dir. */
+const wornOutfits = new Map<string, string>();
+const justDressed = new Map<string, string>();
+const heldOutfits = new Set<string>();
+
+/** La roba d'un personatge, la que diu l'estat (si no espera la seva línia: `roba`). */
+function dress(id: string) {
+  if (heldOutfits.has(id)) return;
+  const roba = narrative.outfitOf(id);
+  const abans = wornOutfits.get(id);
+  if (abans !== undefined && abans !== roba) justDressed.set(id, abans);
+  wornOutfits.set(id, roba);
+  setOutfit(toBenne('characters', id), roba);
+}
 
 /** El que una indicació fa de cop (tot menys caminar i esperar). */
 export function applyStageNow(cue: StageCue) {
@@ -895,6 +922,11 @@ export function applyStageNow(cue: StageCue) {
     return;
   }
   if (cue.who === undefined) return;
+  if (cue.roba) {
+    heldOutfits.delete(cue.who);
+    dress(cue.who);
+    justDressed.clear();
+  }
   const actor = stageActor(cue.who);
   if (!actor) return;
   const at = cue.at !== undefined ? stagePoint(cue.at) : null;
@@ -909,7 +941,7 @@ export function applyStageNow(cue: StageCue) {
     // (el sprite ja està girat: l'animació forçada no el torna a girar).
     const id = cue.who === 'player' ? world.activeProtagonist() : cue.who;
     const dir = ({ R: 'L', UR: 'UL', DR: 'DL' } as Record<string, string>)[actor.facing] ?? actor.facing;
-    const tag = `${id ? narrative.outfitOf(id) : ''}${cue.gest}${dir}`;
+    const tag = `${id ? wornOutfits.get(id) ?? narrative.outfitOf(id) : ''}${cue.gest}${dir}`;
     if (actor.animation !== tag) actor.animation = tag;
   }
 }
@@ -1045,6 +1077,8 @@ export function applyHotspotVisibility({ keepSpeakers = false } = {}) {
     heldProps.clear();
     justHidden.clear();
     justShown.clear();
+    heldOutfits.clear();
+    justDressed.clear();
     shadeHeld = false;
   }
   for (const { id, visible } of narrative.hotspotsIn(room)) {
@@ -1126,7 +1160,7 @@ function applyCharacterVisibility(room: string, keepSpeakers = false) {
 export function applyAppearances() {
   for (const [id, def] of Object.entries(content.characters)) {
     // La roba (`outfit`): el motor (pegat) busca `<roba><Idle|Walk|Talk><dir>` abans que les normals.
-    if (def.outfit?.length) setOutfit(toBenne('characters', id), narrative.outfitOf(id));
+    if (def.outfit?.length) dress(id);
     if (!def.appearance?.length) continue;
     // Les animacions del JSON són text; Benne les tipa amb les etiquetes del sprite.
     const handle = benneCharacter(id) as { animation: string; stopAnimation(): void } | undefined;

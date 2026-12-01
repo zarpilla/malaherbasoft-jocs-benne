@@ -6432,11 +6432,26 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_moll.llancadora.fugir1",
-                    "sound": "motor",
                     "stageAfter": [
                       {
                         "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "nau_fora",
+                        "anim": "entra"
+                      },
+                      {
+                        "prop": "nau_fora",
+                        "visible": true
+                      },
+                      {
+                        "who": "player",
                         "visible": false
+                      },
+                      {
+                        "shake": 0.1,
+                        "hold": 3
                       }
                     ],
                     "stage": [
@@ -6448,7 +6463,8 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.fabrica_moll.llancadora.fugir2"
+                    "text": "sala.fabrica_moll.llancadora.fugir2",
+                    "sound": "motor"
                   },
                   {
                     "who": "player",
@@ -6460,12 +6476,17 @@
                       },
                       {
                         "prop": "nau_fora",
-                        "visible": true
+                        "anim": "surt"
                       },
                       {
                         "prop": "nau_fora",
-                        "anim": "surt",
-                        "hold": 1.2
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "shake": 0.2,
+                        "hold": 1.6
                       }
                     ]
                   }
@@ -6512,11 +6533,26 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_moll.llancadora.fugir1",
-                    "sound": "motor",
                     "stageAfter": [
                       {
                         "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "nau_fora",
+                        "anim": "entra"
+                      },
+                      {
+                        "prop": "nau_fora",
+                        "visible": true
+                      },
+                      {
+                        "who": "player",
                         "visible": false
+                      },
+                      {
+                        "shake": 0.1,
+                        "hold": 3
                       }
                     ],
                     "stage": [
@@ -6528,7 +6564,8 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.fabrica_moll.llancadora.fugir2"
+                    "text": "sala.fabrica_moll.llancadora.fugir2",
+                    "sound": "motor"
                   },
                   {
                     "who": "player",
@@ -6540,18 +6577,23 @@
                       },
                       {
                         "prop": "nau_fora",
-                        "visible": true
+                        "anim": "surt"
                       },
                       {
                         "prop": "nau_fora",
-                        "anim": "surt",
-                        "hold": 1.2
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "shake": 0.2,
+                        "hold": 1.6
                       }
                     ]
                   },
                   {
-                    "who": "narrator",
-                    "text": "sala.fabrica_moll.llancadora.mentrestant"
+                    "who": "title",
+                    "text": "finestra.mentrestant.vet"
                   }
                 ],
                 "effects": [
@@ -10092,7 +10134,28 @@
                     "stage": [
                       {
                         "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "porta_llancadora",
+                        "anim": "entra"
+                      },
+                      {
+                        "who": "player",
                         "visible": false
+                      },
+                      {
+                        "prop": "porta_llancadora",
+                        "visible": true,
+                        "hold": 3.2
+                      },
+                      {
+                        "prop": "motor_ences",
+                        "anim": "motor_ences"
+                      },
+                      {
+                        "prop": "motor_ences",
+                        "visible": true
                       },
                       {
                         "shake": 0.8
@@ -10109,6 +10172,10 @@
                         "visible": false
                       },
                       {
+                        "prop": "motor_ences",
+                        "visible": false
+                      },
+                      {
                         "shake": 0.6
                       },
                       {
@@ -10117,8 +10184,13 @@
                       },
                       {
                         "prop": "llancadora",
-                        "visible": true,
-                        "hold": 1.2
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "shake": 0.2,
+                        "hold": 1.4
                       }
                     ]
                   },
@@ -10163,7 +10235,28 @@
                     "stage": [
                       {
                         "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "porta_llancadora",
+                        "anim": "entra"
+                      },
+                      {
+                        "who": "player",
                         "visible": false
+                      },
+                      {
+                        "prop": "porta_llancadora",
+                        "visible": true,
+                        "hold": 3.2
+                      },
+                      {
+                        "prop": "motor_ences",
+                        "anim": "motor_ences"
+                      },
+                      {
+                        "prop": "motor_ences",
+                        "visible": true
                       },
                       {
                         "shake": 0.8
@@ -10180,6 +10273,10 @@
                         "visible": false
                       },
                       {
+                        "prop": "motor_ences",
+                        "visible": false
+                      },
+                      {
                         "shake": 0.6
                       },
                       {
@@ -10188,8 +10285,13 @@
                       },
                       {
                         "prop": "llancadora",
-                        "visible": true,
-                        "hold": 1.2
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "shake": 0.2,
+                        "hold": 1.4
                       }
                     ]
                   },
@@ -10198,8 +10300,8 @@
                     "text": "sala.gavina_hangar.llancadora.fugir3"
                   },
                   {
-                    "who": "narrator",
-                    "text": "sala.fabrica.descoberta1"
+                    "who": "title",
+                    "text": "finestra.mentrestant.iri"
                   }
                 ],
                 "effects": [
@@ -10301,16 +10403,41 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_hangar.llancadora.engegar1",
-                    "sound": "boto"
+                    "sound": "boto",
+                    "stage": [
+                      {
+                        "prop": "motor_ences",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "player",
                     "text": "sala.gavina_hangar.llancadora.engegar2",
-                    "sound": "motor"
+                    "sound": "motor",
+                    "stage": [
+                      {
+                        "prop": "motor_ences",
+                        "anim": "engega"
+                      },
+                      {
+                        "prop": "motor_ences",
+                        "visible": true
+                      },
+                      {
+                        "shake": 0.8
+                      }
+                    ]
                   },
                   {
                     "who": "player",
-                    "text": "sala.gavina_hangar.llancadora.engegar3"
+                    "text": "sala.gavina_hangar.llancadora.engegar3",
+                    "stage": [
+                      {
+                        "prop": "motor_ences",
+                        "anim": "motor_ences"
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -10358,7 +10485,13 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_hangar.llancadora.escapa",
-                    "sound": "boto"
+                    "sound": "valvula",
+                    "stage": [
+                      {
+                        "prop": "aigua",
+                        "anim": "escapa"
+                      }
+                    ]
                   }
                 ]
               },
@@ -11105,6 +11238,19 @@
           "marca_pilar": {
             "visibleIf": {
               "flag": "marca_pilar"
+            }
+          },
+          "motor_ences": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "motor_engegat"
+                },
+                {
+                  "flag": "acte3_iniciat",
+                  "is": false
+                }
+              ]
             }
           }
         }
@@ -21927,7 +22073,6 @@
       "sala.fabrica_moll.llancadora.fugir1": "Pujo a la llançadora. És la mateixa que la V. ha arreglat al seu hangar, cent vint anys més tard. Que ens porti a totes dues.",
       "sala.fabrica_moll.llancadora.fugir2": "Adéu, Director. Adéu, formulari 27-B.",
       "sala.fabrica_moll.llancadora.fugir3": "La comporta s'obre i la fàbrica es fa petita. Desapareguda, diran. Que ho diguin.",
-      "sala.fabrica_moll.llancadora.mentrestant": "Mentrestant, cent vint anys després...",
       "sala.gavina_hangar.llancadora.tub1": "Desenrotllo la llibreta de dins el tub. És la llibreta de torn de la I.: la cambra, el Director, les proves. Tot.",
       "sala.gavina_hangar.llancadora.tub2": "Cent vint anys d'holograma dient que va ser un accident. I aquí ho tinc, nit per nit, amb la lletra de la I. Això no ho ratllarà ningú.",
       "sala.gavina_hangar.llancadora.tub2b": "Me la guardo. Quan sigui lluny, ho llegirà tothom.",

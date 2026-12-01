@@ -673,6 +673,10 @@
         "surt": {
           "loop": false,
           "frameDuration": 140
+        },
+        "entra": {
+          "loop": false,
+          "frameDuration": 140
         }
       },
       "zIndex": 4,
@@ -708,7 +712,7 @@
         "y": 104,
         "radius": 200,
         "color": "#ff8a3c",
-        "intensity": 1.0
+        "intensity": 1
       },
       {
         "x": 513,
