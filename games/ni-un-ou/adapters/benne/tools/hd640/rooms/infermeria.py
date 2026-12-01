@@ -551,10 +551,14 @@ def _pl(lx, lz, y=0.0):
 
 # El primer pla tapa sempre; qui seu a la llitera o hi passa per darrere hi queda darrere (el travesser que falta i
 # les mantes van amb la llitera).
+JUANA_PEUS = (SEU_JUANA[0], _pl(LL[0] / 2, -2)[1] + 1)
 FRONT = [
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 30},
     {'id': 'davant_llitera', 'mask': _amo({'llitera'}), 'baseline': _pl(LL[0] / 2, -2)[1], 'zIndex': 20,
-     'props': ('sense_travesser', 'mantes')},
+     'props': ('sense_travesser',)},
+    # la manta grisa, davant de la Juana, que seu a la llitera (els peus a JUANA_PEUS: just davant de la capa de la llitera)
+    {'id': 'davant_manta', 'mask': lambda x, y: y == JUANA_PEUS[1] - 10 and abs(x - JUANA_PEUS[0]) < 6 and _amo({'llitera'})(x, y),
+     'baseline': JUANA_PEUS[1] + 1, 'zIndex': 20, 'props': ('mantes',)},
 ]
 
 
@@ -629,7 +633,7 @@ GEOMETRIA = {
     'spawns': {'iri': _p(430, 140), 'vet': _p(150, 170),
                'capitana': _pl(LL[0] / 2, -30), 'tomas': _pl(LL[0] / 2, -30), 'nadia': _pl(LL[0] / 2, -30),
                'marcel': _pl(LL[0] / 2, -30),
-               'bastida': SEU_BASTIDA, 'juana': SEU_JUANA},
+               'bastida': SEU_BASTIDA, 'juana': JUANA_PEUS},
     'walkable': _WALK,
     'forats': [_FORAT],
     'floorSquash': 0.42,

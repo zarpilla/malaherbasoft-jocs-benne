@@ -722,6 +722,38 @@ POSTURES = {
                    back=dict(el=[(11.8, 41.0), (37.2, 41.0)], wr=[(19.6, 46), (29.4, 46)])),
               dict(_OBERTA, shy=[0.6, 0.6])),
 }
+# La Juana a la llitera de la infermeria (escenes 7 i 8), en 3/4, amb la manta vermella per les espatlles (la grisa de la falda,
+# que li tapa les cames, és un decorat de la sala).
+WOOL_RED = M((34, 10, 8), (64, 18, 14), (98, 30, 22), (132, 46, 34), (160, 66, 48), (184, 92, 70), dith=0.0)
+
+
+def manta_espatlles(fg, p, spec):
+    anorak_over(fg, p, spec)
+    b = p.bob
+    def plecs(x, y):
+        return 0.5 * math.sin(x * 0.9 + y * 0.12) - (0.7 if abs(x - 24.5 + (y - b - 34) * 0.06) < 0.7 and y > 33 + b else 0)
+    fg.poly([(19.0, 26.4 + b), (30.0, 26.4 + b), (36.6, 28.6 + b), (39.0, 37 + b), (39.4, 47 + b), (37.0, 56 + b), (12.0, 56 + b),
+             (9.6, 47 + b), (10.0, 37 + b), (12.4, 28.6 + b)], WOOL_RED, 2.9, amp=1.6, cont=(0.4, 1.0), lvlfn=plecs,
+            normal=lambda x, y: (max(-1.0, min(1.0, (x - 24.5) / 14)), -0.2, 0.7))
+    fg.poly([(21.4, 27 + b), (27.6, 27 + b), (24.5, 34 + b)], ANORAK, 2.6)                     # s'obre al coll
+    for x0, x1 in ((20.6, 24.0), (28.4, 25.0)):
+        fg.line(x0, 27 + b, x1, 35 + b, WOOL_RED, 4.2)
+    fg.ell(24.0, 37.4 + b, 2.2, 2.0, spec['skin'], 2.6, amp=1.2)                               # la mà, que la tanca
+
+
+def juana_llitera(talk=False, closed=False):
+    spec = NPCS['juana']
+    posa = dict(_DRETA, hipx=0, shx=0, shy=[0.8, 0.8], cap=(0, 0.8), el=[(13.4, 41.0), (35.6, 41.0)], wr=[(20, 44), (28, 44)])
+    def pengen(p):                                       # la llitera és alta: les canyelles pengen i els peus no toquen a terra
+        for i in (0, 1):
+            x, y = p.knee[i]
+            p.ankle[i] = (x - 0.4 + i * 1.2, y + 16.6 + i * 0.8)
+    sp = dict(spec, seu=44, posa=posa, pose=pengen, hooks=dict(spec['hooks'], over=manta_espatlles))
+    if closed:
+        sp['closed'] = True
+    return person(sp, 'DL', talk=talk)
+
+
 # De perfil, la roba que feia un prestatge davant del coll (`pendent`, a hd/characters.py).
 PENDENT = ('iri', 'vet', 'nadia', 'tomas', 'bastida')
 # Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal.

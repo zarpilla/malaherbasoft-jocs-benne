@@ -384,14 +384,19 @@ def secundari(cid, draw=None, outfits=('',)):
         spec = personatges.NPCS.get(cid) or personatges.BASTIDA_ROBA['']
         seu = lambda talk=False: person_seated(spec, talk)
         tags.append(('Seu', [seu(), seu(), seu(), seu(True)]))
+    if cid == 'juana':                                        # a la llitera, en 3/4 i amb la manta: respira, parpelleja i parla
+        _POSA.clear()
+        L = personatges.juana_llitera
+        tags.append(('Llitera', [L(), respira(L(), 0.05), respira(L(), 0.1), L(True), L(), respira(L(), 0.05), L(closed=True), L(True)]))
     # la cadència va amb la velocitat: a 86 (115 px/s; les protagonistes, 147), amb els seus 90 ms els peus anirien massa de pressa
-    anims = durations(tags, walk=(117, 105), extra={'Seu': 500})
+    anims = durations(tags, walk=(117, 105), extra={'Seu': 500, 'Llitera': 500})
     # Els que seuen (`Seu`) surten de perfil, mirant a l'esquerra: qui hi parla se'ls posa al davant,
     # a un metre i mig (≈73 px de disseny), i no pas a l'esquena. En Bastida no: a la coberta de popa és dret a la
     # vora, i el punt de l'esquerra queda darrere el bidó (tasca 090); el de per defecte el motor el posa a parlar.
     walk_x = 25 - 73 if cid in SEUEN and cid != 'bastida' else 44
+    walk_y = 83 + (11 if cid == 'juana' else 0)             # davant de la llitera de la infermeria, no a la vora (hi quedaria darrere)
     write(cid, tags, (49, 87), {
-        'walkSpeed': 86, 'walkToPoint': {'x': walk_x, 'y': 83}, 'talkPoint': {'x': 25, 'y': -2}, 'feet': {'x': 25, 'y': 83},
+        'walkSpeed': 86, 'walkToPoint': {'x': walk_x, 'y': walk_y}, 'talkPoint': {'x': 25, 'y': -2}, 'feet': {'x': 25, 'y': 83},
         'collider': {'points': [{'x': 15, 'y': 2}, {'x': 35, 'y': 2}, {'x': 37, 'y': 50}, {'x': 33, 'y': 85}, {'x': 16, 'y': 85}, {'x': 12, 'y': 50}]},
         'animations': anims, 'defaultVerb': 'talkTo', 'idleActions': idle_actions(cid),
     })

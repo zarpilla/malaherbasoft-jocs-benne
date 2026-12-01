@@ -521,7 +521,7 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 32,
+      "zIndex": 34,
       "baseline": 999
     },
     {
@@ -542,11 +542,11 @@
       "animations": {
         "mantes": {}
       },
-      "zIndex": 21,
+      "zIndex": 23,
       "visible": false,
       "alpha": 1,
       "clickable": false,
-      "baseline": 206
+      "baseline": 208
     },
     {
       "id": "ulls_dia",
@@ -640,6 +640,18 @@
       },
       "zIndex": 20,
       "baseline": 206
+    },
+    {
+      "id": "davant_manta",
+      "tag": "davant_manta",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_manta": {}
+      },
+      "zIndex": 22,
+      "baseline": 208
     }
   ],
   "characters": [
@@ -717,7 +729,7 @@
       "instanceId": "juana-1",
       "definition": "juana/juana.character.json",
       "x": 424,
-      "y": 200,
+      "y": 207,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

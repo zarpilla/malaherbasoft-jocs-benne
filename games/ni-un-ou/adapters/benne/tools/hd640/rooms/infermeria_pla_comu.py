@@ -414,8 +414,8 @@ def sense_travesser(cv):
 
 
 def mantes(cv):
-    """Escenes 7–8: dues mantes de llana sobre la llitera on seu la Juana (a la capa del davant, amb el FRONT):
-    una de grisa estesa a la falda que penja per sobre del tub, i una de vermella per les espatlles."""
+    """Escenes 7–8: la manta grisa de llana sobre la llitera on seu la Juana (a la capa del davant, amb el FRONT), estesa
+    a la falda i penjant per sobre del tub. La vermella, per les espatlles, la porta ella."""
     sx, sy = JUANA
     top = LL_TOP
 
@@ -423,7 +423,7 @@ def mantes(cv):
         return base + 0.4 * math.sin(x * 0.42 + y * 0.09) + (hr(x // 2, y // 3, 5) - 0.5) * 0.3
 
     def hem(x):
-        return LL_RAIL + 11 + round(2.5 * math.sin(x * 0.34) + 2 * math.sin(x * 0.1 + 1))
+        return LL_RAIL + 4 + round(1.2 * math.sin(x * 0.34) + 1.2 * math.sin(x * 0.1 + 1))
 
     def gris(x, y):
         if y < LL_RAIL:
@@ -442,19 +442,7 @@ def mantes(cv):
         if x % 2 == 0:
             cv.put(x, hem(x) + 2, WOOLG, 3.4)
     cv.line(sx + P(25), LL_RAIL + 1, sx + P(23), hem(sx + P(23)), WOOLG, 2.6)
-    # la vermella: per les espatlles, tancada al davant fins a la falda
-    pts = [(sx - P(5), sy - P(57)), (sx + P(1), sy - P(59)), (sx + P(7), sy - P(57)), (sx + P(10), sy - P(50)),
-           (sx + P(11), sy - P(42)), (sx + P(13), sy - P(35)), (sx + P(4), sy - P(33)), (sx - P(8), sy - P(34)),
-           (sx - P(14), sy - P(36)), (sx - P(14), sy - P(42)), (sx - P(10), sy - P(46)), (sx - P(7), sy - P(52))]
-    cv.poly(pts, WOOLR, lambda x, y: plecs(x, y, 3.8 + (sx - x) * 0.04 - (y - sy + P(57)) * 0.025))
-    for (xa, ya), (xb, yb) in ((pts[0], pts[11]), (pts[11], pts[10]), (pts[10], pts[9])):
-        cv.line(xa, ya, xb, yb, WOOLR, 5.4)
-    cv.line(sx - P(2), sy - P(50), sx - P(4), sy - P(38), WOOLR, 2.4)
-    cv.line(sx + P(6), sy - P(48), sx + P(8), sy - P(37), WOOLR, 2.6)
-    cv.line(sx + P(1), sy - P(46), sx + P(2), sy - P(36), WOOLR, 2.8)
-    for x in range(sx - P(13), sx + P(13)):
-        cv.put(x, sy - P(33), WOOLG, 1.8)
-        cv.put(x, sy - P(33) + 1, WOOLG, 2.4)
+    # (la vermella, per les espatlles, és al sprite de la Juana: hd/personatges.py, `juana_llitera`)
 
 
 def exam_lamp(cv):

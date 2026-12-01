@@ -9,7 +9,7 @@
   "walkSpeed": 115,
   "walkToPoint": {
     "x": -64,
-    "y": 111
+    "y": 126
   },
   "talkPoint": {
     "x": 34,
@@ -207,6 +207,10 @@
       "loop": false
     },
     "Seu": {
+      "loop": true,
+      "frameDuration": 500
+    },
+    "Llitera": {
       "loop": true,
       "frameDuration": 500
     }
