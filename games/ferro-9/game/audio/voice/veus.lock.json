@@ -494,6 +494,11 @@
   "key": "sala.gavina_cella.panell.mos5",
   "who": "directora"
  },
+ "directora2614942944": {
+  "hash": "7d2c2a0836684c9d",
+  "key": "sala.gavina_cella.tub5",
+  "who": "directora"
+ },
  "directora2651328161": {
   "hash": "b9671d8e85025153",
   "key": "sala.gavina_cella.reixa.fugir1",
@@ -537,6 +542,11 @@
  "directora3469673133": {
   "hash": "a898e2f3caf23382",
   "key": "sala.gavina_cella.panell.directora",
+  "who": "directora"
+ },
+ "directora3625277441": {
+  "hash": "1a9df8c56904c1ff",
+  "key": "sala.gavina_cella.reixa.compte_directora",
   "who": "directora"
  },
  "directora368881185": {
@@ -2959,6 +2969,11 @@
   "key": "dlg.mare.reciclatge1",
   "who": "mare"
  },
+ "mare231709424": {
+  "hash": "f96ebf711a8fa4a0",
+  "key": "sala.gavina_cella.reixa.fugir_mare",
+  "who": "mare"
+ },
  "mare2508552068": {
   "hash": "22b99b7b639ff42f",
   "key": "obj.nota_iri_nom.mare1",
@@ -2974,9 +2989,19 @@
   "key": "dlg.mare.reciclatge3",
   "who": "mare"
  },
+ "mare2631720563": {
+  "hash": "61903482b5dd55e9",
+  "key": "sala.gavina_cella.tub4",
+  "who": "mare"
+ },
  "mare3539623682": {
   "hash": "f0aee738fc042401",
   "key": "sala.gavina_cella.altaveu.tocar1",
+  "who": "mare"
+ },
+ "mare3569361345": {
+  "hash": "8d8ca41412848727",
+  "key": "sala.gavina_cella.reixa.compte",
   "who": "mare"
  },
  "mare3740419865": {
@@ -3572,6 +3597,11 @@
  "narrator3189668145": {
   "hash": "a95b0bd4ca3b3452",
   "key": "proleg.fabrica1",
+  "who": "narrator"
+ },
+ "narrator3297835184": {
+  "hash": "593ff2929f44bb77",
+  "key": "sala.gavina_cella.reixa.fugir_botes",
   "who": "narrator"
  },
  "narrator332798014": {
