@@ -161,6 +161,17 @@
             {
               "who": "tomas",
               "visible": false
+            },
+            {
+              "who": "vet",
+              "walk": {
+                "x": 552,
+                "y": 236
+              }
+            },
+            {
+              "who": "vet",
+              "face": "R"
             }
           ]
         },
