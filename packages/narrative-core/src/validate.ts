@@ -134,8 +134,10 @@ export function validateContent(
       if (c.hold !== undefined && !(c.hold > 0)) err(w, `"hold" són segons: un nombre més gran que zero.`);
       if (c.shake !== undefined && !(c.shake > 0)) err(w, `"shake" són segons: un nombre més gran que zero.`);
       if (onlyShake && [c.at, c.walk, c.face, c.anim, c.gest, c.visible].some((v) => v !== undefined)) err(w, `Sense "who" ni "prop", una indicació només pot sacsejar ("shake"), posar al dia la foscor ("fosc") i esperar ("hold").`);
+      if (c.roba && (c.who === undefined || c.who === 'player')) err(w, `"roba" vol un personatge a "who".`);
+      if (c.roba && c.who && characters[c.who] && !characters[c.who]!.outfit?.length) err(w, `"roba": ${c.who} no té "outfit".`);
       if (c.wait !== undefined && c.walk === undefined) err(w, `"wait" només té sentit amb "walk".`);
-      if ([c.at, c.walk, c.face, c.anim, c.gest, c.visible, c.hold, c.shake, c.fosc].every((v) => v === undefined)) err(w, `Indicació buida: no hi ha res a fer.`);
+      if ([c.at, c.walk, c.face, c.anim, c.gest, c.visible, c.hold, c.shake, c.fosc, c.roba].every((v) => v === undefined)) err(w, `Indicació buida: no hi ha res a fer.`);
     });
   };
 

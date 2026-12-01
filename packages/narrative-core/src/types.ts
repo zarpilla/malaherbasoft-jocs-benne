@@ -321,6 +321,11 @@ export interface StageCue {
    * s'apliquen abans de dir les línies, i sense això el generador s'aturaria (o tornaria la llum) a la primera.
    */
   fosc?: boolean;
+  /**
+   * Amb `who`: la roba (`outfit`) es posa al dia en aquesta indicació, i no abans: els efectes s'apliquen abans de dir
+   * les línies, i sense això les germanes ja sortirien sense hàbit abans de treure's la caputxa.
+   */
+  roba?: boolean;
 }
 
 export interface StagePoint {

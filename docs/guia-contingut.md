@@ -152,6 +152,9 @@ per ordre. Cada indicació té `who` (un personatge, o `player`) i, per aquest o
   El sprite ha de tenir animacions `WalkL`/`WalkD`/`WalkU` (a `draw_characters.py`); si no, llisca dret, i el
   sync avisa (`⚠ characters/<id>: camina en un stage però el sprite no té animacions Walk`).
 
+- `roba`: `true` posa al dia la roba (`outfit`) en aquesta indicació. Els efectes s'apliquen abans de dir les línies: amb
+  això, la roba d'abans s'aguanta fins a la línia que explica el canvi (el final del judici de La Conjura de l'Avet).
+
 Els llocs (`at`, `walk`) són una cosa de la sala (es fa servir el seu punt d'arribada), un personatge o un
 punt `{ "x": …, "y": … }`.
 
