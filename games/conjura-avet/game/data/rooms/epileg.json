@@ -240,7 +240,34 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.epileg.18"
+              "text": "sala.epileg.18",
+              "stage": [
+                {
+                  "prop": "forat_gran",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "prop": "forat_gran",
+                  "anim": "cava"
+                },
+                {
+                  "prop": "forat_gran",
+                  "visible": true,
+                  "hold": 2.4
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -272,7 +299,22 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.epileg.20"
+              "text": "sala.epileg.20",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa",
+                  "hold": 0.5
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -318,7 +360,43 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.epileg.23"
+              "text": "sala.epileg.23",
+              "stage": [
+                {
+                  "prop": "rotul_clavat",
+                  "visible": false
+                },
+                {
+                  "prop": "planco_plantat",
+                  "visible": false
+                },
+                {
+                  "prop": "segell_planco",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa",
+                  "hold": 0.5
+                },
+                {
+                  "prop": "planco_plantat",
+                  "visible": true
+                },
+                {
+                  "prop": "segell_planco",
+                  "visible": true,
+                  "hold": 0.3
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "sunifred",
@@ -334,7 +412,51 @@
             },
             {
               "who": "narrator",
-              "text": "sala.epileg.27"
+              "text": "sala.epileg.27",
+              "stage": [
+                {
+                  "who": "vet",
+                  "walk": {
+                    "x": 270,
+                    "y": 216
+                  }
+                },
+                {
+                  "who": "vet",
+                  "face": "L"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.3
+                },
+                {
+                  "prop": "rotul_clavat",
+                  "visible": true
+                },
+                {
+                  "shake": 0.15,
+                  "hold": 0.5
+                },
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ],
+              "sound": "destral",
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "walk": {
+                    "x": 146,
+                    "y": 236
+                  }
+                },
+                {
+                  "who": "vet",
+                  "face": "R"
+                }
+              ]
             }
           ],
           "effects": [

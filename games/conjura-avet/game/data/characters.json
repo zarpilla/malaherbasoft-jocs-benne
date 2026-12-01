@@ -33,15 +33,60 @@
           },
           {
             "who": "iri",
-            "text": "sala.judici.63"
+            "text": "sala.judici.63",
+            "stageAfter": [
+              {
+                "who": "iri",
+                "face": "L"
+              },
+              {
+                "who": "iri",
+                "gest": "Fa",
+                "hold": 0.4
+              }
+            ]
           },
           {
             "who": "narrator",
-            "text": "sala.judici.64"
+            "text": "sala.judici.64",
+            "sound": "post",
+            "stage": [
+              {
+                "who": "iri",
+                "gest": null
+              },
+              {
+                "who": "ponc",
+                "walk": {
+                  "x": 306,
+                  "y": 229
+                }
+              },
+              {
+                "who": "ponc",
+                "face": "R"
+              },
+              {
+                "shake": 0.2
+              }
+            ]
           },
           {
             "who": "iri",
-            "text": "sala.judici.65"
+            "text": "sala.judici.65",
+            "stageAfter": [
+              {
+                "who": "ponc",
+                "walk": {
+                  "x": 320,
+                  "y": 229
+                }
+              },
+              {
+                "who": "ponc",
+                "face": "R"
+              }
+            ]
           }
         ],
         "effects": [

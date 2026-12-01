@@ -188,15 +188,60 @@
               },
               {
                 "who": "iri",
-                "text": "sala.judici.63"
+                "text": "sala.judici.63",
+                "stageAfter": [
+                  {
+                    "who": "iri",
+                    "face": "L"
+                  },
+                  {
+                    "who": "iri",
+                    "gest": "Fa",
+                    "hold": 0.4
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "sala.judici.64"
+                "text": "sala.judici.64",
+                "sound": "post",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "gest": null
+                  },
+                  {
+                    "who": "ponc",
+                    "walk": {
+                      "x": 306,
+                      "y": 229
+                    }
+                  },
+                  {
+                    "who": "ponc",
+                    "face": "R"
+                  },
+                  {
+                    "shake": 0.2
+                  }
+                ]
               },
               {
                 "who": "iri",
-                "text": "sala.judici.65"
+                "text": "sala.judici.65",
+                "stageAfter": [
+                  {
+                    "who": "ponc",
+                    "walk": {
+                      "x": 320,
+                      "y": 229
+                    }
+                  },
+                  {
+                    "who": "ponc",
+                    "face": "R"
+                  }
+                ]
               }
             ],
             "effects": [
@@ -5619,7 +5664,34 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.epileg.18"
+                    "text": "sala.epileg.18",
+                    "stage": [
+                      {
+                        "prop": "forat_gran",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "forat_gran",
+                        "anim": "cava"
+                      },
+                      {
+                        "prop": "forat_gran",
+                        "visible": true,
+                        "hold": 2.4
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -5651,7 +5723,22 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.epileg.20"
+                    "text": "sala.epileg.20",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa",
+                        "hold": 0.5
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -5697,7 +5784,43 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.epileg.23"
+                    "text": "sala.epileg.23",
+                    "stage": [
+                      {
+                        "prop": "rotul_clavat",
+                        "visible": false
+                      },
+                      {
+                        "prop": "planco_plantat",
+                        "visible": false
+                      },
+                      {
+                        "prop": "segell_planco",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa",
+                        "hold": 0.5
+                      },
+                      {
+                        "prop": "planco_plantat",
+                        "visible": true
+                      },
+                      {
+                        "prop": "segell_planco",
+                        "visible": true,
+                        "hold": 0.3
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "sunifred",
@@ -5713,7 +5836,51 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.epileg.27"
+                    "text": "sala.epileg.27",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 270,
+                          "y": 216
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.3
+                      },
+                      {
+                        "prop": "rotul_clavat",
+                        "visible": true
+                      },
+                      {
+                        "shake": 0.15,
+                        "hold": 0.5
+                      },
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ],
+                    "sound": "destral",
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 146,
+                          "y": 236
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -6012,7 +6179,38 @@
                 "lines": [
                   {
                     "who": "narrator",
-                    "text": "sala.judici.15"
+                    "text": "sala.judici.15",
+                    "stage": [
+                      {
+                        "who": "ponc",
+                        "face": "L"
+                      },
+                      {
+                        "who": "iri",
+                        "walk": {
+                          "x": 158,
+                          "y": 222
+                        }
+                      },
+                      {
+                        "who": "iri",
+                        "face": "L"
+                      },
+                      {
+                        "who": "iri",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "iri",
+                        "gest": null
+                      },
+                      {
+                        "who": "iri",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "ermessenda",
@@ -6024,7 +6222,17 @@
                   },
                   {
                     "who": "ponc",
-                    "text": "sala.judici.18"
+                    "text": "sala.judici.18",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "walk": {
+                          "x": 404,
+                          "y": 243
+                        },
+                        "wait": false
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -6169,6 +6377,49 @@
                       {
                         "setFlag": "disfressades",
                         "value": false
+                      }
+                    ],
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "iri",
+                        "gest": "Fa"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.7
+                      },
+                      {
+                        "who": "iri",
+                        "roba": true
+                      },
+                      {
+                        "who": "vet",
+                        "roba": true
+                      },
+                      {
+                        "who": "iri",
+                        "gest": null
+                      },
+                      {
+                        "who": "vet",
+                        "gest": null
+                      },
+                      {
+                        "who": "iri",
+                        "face": "D"
+                      },
+                      {
+                        "who": "vet",
+                        "face": "D"
                       }
                     ]
                   },

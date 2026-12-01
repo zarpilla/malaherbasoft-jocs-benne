@@ -882,6 +882,10 @@
         "fosc": {
           "type": "boolean",
           "description": "La foscor de la sala (`fosc` al mapping de Benne) es posa al dia en aquesta línia, i no abans: els efectes s'apliquen abans de dir les línies, i sense això el generador s'aturaria (o tornaria la llum) a la primera."
+        },
+        "roba": {
+          "type": "boolean",
+          "description": "Amb `who`: la roba (`outfit`) es posa al dia en aquesta indicació, i no abans: els efectes s'apliquen abans de dir les línies, i sense això les germanes ja sortirien sense hàbit abans de treure's la caputxa."
         }
       },
       "additionalProperties": false,

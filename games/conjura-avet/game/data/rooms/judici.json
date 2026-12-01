@@ -140,7 +140,38 @@
           "lines": [
             {
               "who": "narrator",
-              "text": "sala.judici.15"
+              "text": "sala.judici.15",
+              "stage": [
+                {
+                  "who": "ponc",
+                  "face": "L"
+                },
+                {
+                  "who": "iri",
+                  "walk": {
+                    "x": 158,
+                    "y": 222
+                  }
+                },
+                {
+                  "who": "iri",
+                  "face": "L"
+                },
+                {
+                  "who": "iri",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "iri",
+                  "gest": null
+                },
+                {
+                  "who": "iri",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "ermessenda",
@@ -152,7 +183,17 @@
             },
             {
               "who": "ponc",
-              "text": "sala.judici.18"
+              "text": "sala.judici.18",
+              "stage": [
+                {
+                  "who": "iri",
+                  "walk": {
+                    "x": 404,
+                    "y": 243
+                  },
+                  "wait": false
+                }
+              ]
             },
             {
               "who": "iri",
@@ -297,6 +338,49 @@
                 {
                   "setFlag": "disfressades",
                   "value": false
+                }
+              ],
+              "stage": [
+                {
+                  "who": "iri",
+                  "face": "L"
+                },
+                {
+                  "who": "vet",
+                  "face": "L"
+                },
+                {
+                  "who": "iri",
+                  "gest": "Fa"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.7
+                },
+                {
+                  "who": "iri",
+                  "roba": true
+                },
+                {
+                  "who": "vet",
+                  "roba": true
+                },
+                {
+                  "who": "iri",
+                  "gest": null
+                },
+                {
+                  "who": "vet",
+                  "gest": null
+                },
+                {
+                  "who": "iri",
+                  "face": "D"
+                },
+                {
+                  "who": "vet",
+                  "face": "D"
                 }
               ]
             },

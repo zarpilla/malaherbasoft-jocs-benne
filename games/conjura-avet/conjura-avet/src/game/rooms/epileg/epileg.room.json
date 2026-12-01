@@ -246,8 +246,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 232,
-        "y": 212
+        "x": 178,
+        "y": 216
       },
       "lookAtPoint": {
         "x": 217,
@@ -326,8 +326,8 @@
         ]
       },
       "walkToPoint": {
-        "x": 253,
-        "y": 214
+        "x": 268,
+        "y": 216
       },
       "lookAtPoint": {
         "x": 242,
@@ -339,7 +339,11 @@
       "id": "forat_gran",
       "tag": "forat_gran",
       "animations": {
-        "forat_gran": {}
+        "forat_gran": {},
+        "cava": {
+          "loop": false,
+          "frameDuration": 190
+        }
       },
       "zIndex": 4,
       "visible": false,
@@ -463,8 +467,8 @@
     {
       "instanceId": "sunifred-1",
       "definition": "sunifred/sunifred.character.json",
-      "x": 255,
-      "y": 222,
+      "x": 293,
+      "y": 220,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

@@ -11,6 +11,7 @@ cinta), `segell_planco` (el segell vermell del jutge a la cinta), `rotul_clavat`
 `rotul` (el cos clicable del rètol: buit, el dibuixa `rotul_clavat`). ANIMS: `coloms` (els de l'absis, com al judici).
 """
 import numpy as np
+from PIL import Image, ImageDraw
 
 import hd640  # noqa: F401
 from hd640.rooms import avet_comu as A
@@ -78,7 +79,40 @@ def _coloms_frames():
     return coloms.frames(img.width, img.height, vols, mask({'cel', 'muntanyes'}), mask(alt))
 
 
-ANIMS = {'coloms': {'frames': _coloms_frames, 'frameDuration': 90}}
+def _cava_frames():
+    """L'Iri cava (tasca 355): una altra etiqueta del prop `forat_gran`, que una indicació d'escena hi posa. Quatre
+    palades des de l'esquerra: la pala entra, surt carregada i la terra vola; el forat va creixent. L'últim fotograma és
+    el decorat."""
+    tot = diff(_r(GRAN)[0], _r(BASE)[0])
+    rng = np.random.default_rng(355)
+    x0, _, x1, _ = tot.getbbox()
+    terra = ((62, 42, 26), (46, 32, 22), (138, 108, 68))
+    out = []
+    for pal in range(4):
+        fet = [x0 + (x1 - x0) * (pal + k) / 4 for k in (0.0, 0.5, 1.0)]
+        for pas in range(3):
+            im = Image.new('RGBA', tot.size, (0, 0, 0, 0))
+            lim = int(fet[pas]) + 1
+            im.paste(tot.crop((0, 0, lim, tot.size[1])), (0, 0))
+            d = ImageDraw.Draw(im)
+            px, py = ((208, 205), (207, 198), (212, 188))[pas]              # la fulla de la pala
+            mx, my = ((190, 180), (188, 178), (190, 176))[pas]              # les mans
+            d.line([(mx, my), (px, py)], fill=(150, 112, 62, 255), width=2)
+            d.polygon([(px - 3, py - 1), (px + 3, py - 3), (px + 6, py + 4), (px, py + 5)], fill=(96, 100, 108, 255), outline=(52, 54, 60, 255))
+            if pas:                                                        # la terra
+                for k in range(7 if pas == 1 else 12):
+                    if pas == 1:
+                        x, y = px + rng.integers(-2, 5), py + rng.integers(-4, 1)
+                    else:
+                        x, y = px + 6 + rng.integers(0, 26), py + rng.integers(-8, 14)
+                    c = terra[k % 3]
+                    d.rectangle([x, y, x + 1, y + 1], fill=c + (255,))
+            out.append(im)
+    return out + [tot]
+
+
+ANIMS = {'coloms': {'frames': _coloms_frames, 'frameDuration': 90},
+         'cava': {'frames': _cava_frames, 'frameDuration': 190, 'loop': False, 'prop': 'forat_gran'}}
 
 
 def _amo(sids):
@@ -103,6 +137,8 @@ _R = A.RODANXES
 _F = A.FORAT_NOU
 _T = MA.GEOMETRIA['things']
 
+# (355) es cava des de l'esquerra i el rètol es llegeix des de la dreta: des dels punts d'abans, davant mateix, les
+# germanes tapaven el rètol.
 GEOMETRIA = {
     'things': {
         'absis': _T['absis'],
@@ -111,13 +147,13 @@ GEOMETRIA = {
                    'walk': (124, 222)},
         'rodanxes': {'rect': _rect([_R + (-100, 0, 0), _R + (100, 150, 0)], 2), 'walk': p(60, 628)},
         'carretilla': {'rect': _rect([_C + (-64, 0, -20), _C + (64, 90, 20)], 1), 'walk': p(-10, 580)},
-        'forat_nou': {'rect': _rect([_F + (-40, 0, -24), _F + (40, 8, 24)], 3), 'walk': p(-120, 600)},
-        'rotul': {'rect': _rect([A.ROTUL + (-20, 0, 0), A.ROTUL + (20, 44, 0)], 1), 'walk': p(-90, 590)},
+        'forat_nou': {'rect': _rect([_F + (-40, 0, -24), _F + (40, 8, 24)], 3), 'walk': (178, 216)},
+        'rotul': {'rect': _rect([A.ROTUL + (-20, 0, 0), A.ROTUL + (20, 44, 0)], 1), 'walk': (268, 216)},
     },
-    # en Ponç al faristol, en Sunifred amb la galleda, el pare, l'abadessa, la Gueraula, la Sança; l'Iri i la Vet
+    # en Ponç al faristol, en Sunifred amb la galleda (a la dreta del rètol, que no el tapi: 355), el pare, l'abadessa, la Gueraula, la Sança; l'Iri i la Vet
     'spawns': {
         'iri': p(60, 470), 'vet': p(-210, 478),
-        'ponc': p(0, 500), 'sunifred': p(-80, 540), 'ramon': p(150, 560),
+        'ponc': p(0, 500), 'sunifred': p(-34, 548), 'ramon': p(150, 560),
         'ingilberga': p(330, 612), 'gueraula': p(372, 640), 'sanca': p(-300, 520),
     },
     'walkable': MA.WALK,
