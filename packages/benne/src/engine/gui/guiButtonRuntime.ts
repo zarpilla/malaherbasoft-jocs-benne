@@ -11,6 +11,9 @@ export type BenneGuiButtonIdData = { guiId: string; controlId: string };
 export const BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY = 'benneGuiButtonSetEnabled';
 export const BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY = 'benneGuiButtonReadEnabled';
 
+/** Opacity the button rests at (1 by default), multiplied by that of its visual state (see the inventory arrows). */
+export const BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY = 'benneGuiButtonRestAlpha';
+
 export type BenneGuiButtonSetEnabledFn = (enabled: boolean) => void;
 
 export function benneGuiButtonReadEnabled(

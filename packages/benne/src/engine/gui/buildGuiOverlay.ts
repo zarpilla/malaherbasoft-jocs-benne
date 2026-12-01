@@ -45,6 +45,7 @@ import type {
   GuiTextOutline,
   GuiTriggerControl,
 } from '../../types/gui';
+import { inventoryMaxScrollOffset } from './inventoryScroll';
 import {
   addGuiNineSliceImage,
   BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY,
@@ -110,6 +111,7 @@ import {
   type BenneGuiButtonIdData,
   BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY,
   BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY,
+  BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY,
   benneGuiButtonReadEnabled,
   type BenneGuiButtonSetEnabledFn,
 } from './guiButtonRuntime.js';
@@ -1007,7 +1009,7 @@ export function buildGuiButton(
   };
 
   const syncButtonChromeAlpha = (a: number): void => {
-    hitTarget.setAlpha(a);
+    hitTarget.setAlpha(a * ((hitTarget.getData(BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY) as number | undefined) ?? 1));
     bg?.setAlpha(a);
     label?.setAlpha(a);
     for (const lo of labelOutlines) {
@@ -1619,13 +1621,15 @@ function addInventorySlotSheetSprite(
  */
 /** The frame of the inventory slot of the armed item (warm, like the verb line's highlight). */
 const ARMED_SLOT_COLOR = 0xf2c46a;
+/** Opacity of an inventory scroll arrow with nothing hidden on its side. */
+const SCROLL_ARROW_IDLE_ALPHA = 0.35;
 
 function fillInventoryPanelContent(
   panel: Phaser.GameObjects.Container,
   scene: Phaser.Scene,
   gui: GuiData,
   c: GuiInventoryPanelControl,
-  scrollState: { offset: number },
+  scrollState: { offset: number; maxOffset: number },
   startVisible: boolean,
   invPointerCtx: InventoryPanelPointerContext | undefined,
   /**
@@ -1667,22 +1671,9 @@ function fillInventoryPanelContent(
     /* e.g. GUI preview without GameStateManager on game.registry */
   }
 
-  const capacity = Math.max(0, c.rows * c.cols);
   const n = inventoryItems.length;
-  const baseMaxOffset = Math.max(0, n - capacity);
-  /**
-   * With `showEmptySlots`, allow scrolling until the **first slot** can show the first index of the
-   * last row of items in row-major order (`floor((n-1)/cols)*cols`). That yields trailing empty slots
-   * when the last row is short (e.g. 9 items, 6 cols → offset up to 6 shows three items + three empties).
-   * For `rows === 1`, `n - cols` equals `n - capacity`, so the old `n - cols` extension never helped;
-   * this formula covers single-row and multi-row grids.
-   */
-  let maxOffset = baseMaxOffset;
-  if (c.showEmptySlots && capacity > 0 && n > 0 && c.cols > 0) {
-    const lastRowFirstIndex = Math.floor((n - 1) / c.cols) * c.cols;
-    maxOffset = Math.max(maxOffset, lastRowFirstIndex);
-  }
-  scrollState.offset = Math.max(0, Math.min(maxOffset, scrollState.offset));
+  scrollState.maxOffset = inventoryMaxScrollOffset(n, c.rows, c.cols, c.scrollDirection);
+  scrollState.offset = Math.max(0, Math.min(scrollState.maxOffset, scrollState.offset));
 
   const bgTag = c.backgroundTag?.trim() ?? '';
   const panelBgOffX = c.backgroundOffsetX ?? 0;
@@ -2172,7 +2163,7 @@ export function buildGuiOverlay(
 
   const controls = gui.controls ?? [];
   const buttonIds = collectGuiButtonIds(controls);
-  type InvScrollState = { offset: number; refresh: () => void };
+  type InvScrollState = { offset: number; maxOffset: number; refresh: () => void };
   const invScrollStateByControlIndex = new Map<number, InvScrollState>();
   const buttonPreEmitById = new Map<string, Array<() => void>>();
 
@@ -2235,7 +2226,7 @@ export function buildGuiOverlay(
     if (c.type !== 'inventoryPanel' || !inventoryPanelScrollConfigured(c, buttonIds)) {
       continue;
     }
-    const st: InvScrollState = { offset: 0, refresh: () => {} };
+    const st: InvScrollState = { offset: 0, maxOffset: 0, refresh: () => {} };
     invScrollStateByControlIndex.set(i, st);
     const step = c.scrollDirection === 'horizontal' ? 1 : c.cols;
     appendPreEmitForButtonId(buttonPreEmitById, c.forwardButton!, () => {
@@ -2277,7 +2268,7 @@ export function buildGuiOverlay(
         panel.setPosition(px, py);
       }
       const scrollSt = invScrollStateByControlIndex.get(i);
-      const offsetState = scrollSt ?? { offset: 0 };
+      const offsetState = scrollSt ?? { offset: 0, maxOffset: 0 };
       const boundCharacterId =
         c.characterId?.trim() && c.characterId.trim().length > 0
           ? c.characterId.trim()
@@ -2297,6 +2288,20 @@ export function buildGuiOverlay(
       if (scrollSt) {
         offsetState.offset = inventoryScrollOffsets.get(scrollKey(panelOwnerId())) ?? 0;
       }
+      /** The arrow of a side with hidden items is fully lit; the other one, dimmed. */
+      const updateScrollArrows = (): void => {
+        const light = (id: string | undefined, on: boolean): void => {
+          const arrow = controlsById.get(id?.trim() ?? '') as Phaser.GameObjects.Container | undefined;
+          if (!arrow) {
+            return;
+          }
+          const alpha = on ? 1 : SCROLL_ARROW_IDLE_ALPHA;
+          arrow.setData(BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY, alpha);
+          arrow.setAlpha(alpha);
+        };
+        light(c.backButton, offsetState.offset > 0);
+        light(c.forwardButton, offsetState.offset < offsetState.maxOffset);
+      };
       const refreshInventoryPanel = (): void => {
         fillInventoryPanelContent(
           panel,
@@ -2311,6 +2316,7 @@ export function buildGuiOverlay(
         );
         if (scrollSt) {
           inventoryScrollOffsets.set(scrollKey(panelOwnerId()), offsetState.offset);
+          updateScrollArrows();
         }
       };
       if (scrollSt) {
@@ -2815,6 +2821,11 @@ export function buildGuiOverlay(
     ...guiTextInputs.map((ti) => ti.hitTarget as Phaser.GameObjects.GameObject),
     ...guiListBoxes.map((lb) => lb.hitTarget as Phaser.GameObjects.GameObject),
   ]);
+
+  /** The arrows may be built after their panel: now that they all are, light them. */
+  for (const st of invScrollStateByControlIndex.values()) {
+    st.refresh();
+  }
 
   /**
    * Pointer hover fan-out for every control with an **`id`**.

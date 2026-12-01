@@ -408,11 +408,12 @@ diff -ruN src/engine/bennescript/actions.ts src/engine/bennescript/actions.ts
    readSavedCharacterAlpha,
    readSavedCharacterFollowingTarget,
    readSavedCharacterSpeechOffset,
-@@ -9,16 +10,20 @@
+@@ -9,16 +10,21 @@
    writeSavedCharacterSpeechPosition,
  } from '../benneAnimationRuntime.js';
  import { getCharacterWorldFeet } from '../characterFeet.js';
 -import { resolveInitialIdleFacing } from '../directionalCharacterAnimation.js';
++import { computeSpeechLineDurationMs, getSpeechSettings } from '../ConfigManager.js';
 +import { playDirectionalAnimation, resolveInitialIdleFacing } from '../directionalCharacterAnimation.js';
  import type { GameStateManager } from '../gameState/GameStateManager.js';
  import { tryGetActiveGameStateManager } from '../gameState/resolveGameStateManager.js';
@@ -430,7 +431,7 @@ diff -ruN src/engine/bennescript/actions.ts src/engine/bennescript/actions.ts
  import {
    resolveFaceLookWorldFromPayload,
    resolveWalkToClickedTargetFromPayload,
-@@ -265,16 +270,34 @@
+@@ -265,23 +271,60 @@
    __withSpeakers(speakers: Readonly<Record<string, string>>): SayBlock;
  } = Object.assign(sayBlock(), { __withSpeakers: sayBlock });
  
@@ -443,7 +444,12 @@ diff -ruN src/engine/bennescript/actions.ts src/engine/bennescript/actions.ts
 + * Narration in the display-text overlay. Waits until clicked away (or skipped).
 + * Amb la marca de veu davant (`|<número>| text`, com a `say`), sona `narrator<número>` mentre es mostra, i es talla
 + * en tancar-la.
++ * Own change: like a `say` line, it also goes away by itself, after the reading time of the speech settings (or the
++ * whole recording, when it has a voice): a narrator box that only a click closed looked like a hung game.
 + */
++/** A breath after the narrator's recording, as after a `say` line's. */
++const DISPLAY_VOICE_TAIL_MS = 250;
++
 +export const display = timed((rawText: string): Task => {
    const scene = roomFor('display');
    // A skipped cutscene shows no narration; the end state is simply "dismissed".
@@ -458,25 +464,46 @@ diff -ruN src/engine/bennescript/actions.ts src/engine/bennescript/actions.ts
 +    const stem = `${NARRATOR_VOICE_PREFIX}${voiceNumber}`;
 +    void waitForVoice(scene, stem, VOICE_LOAD_WAIT_MS).then((ok) => {
 +      if (ok && !completed) {
-+        voice = tryGetBenneSoundManager(scene.game)?.playVoice(stem) ?? null;
++        const playing = tryGetBenneSoundManager(scene.game)?.playVoice(stem) ?? null;
++        voice = playing;
++        // The box stays for the whole recording (plus a breath), not only the reading time.
++        if (playing?.durationMs != null) {
++          const minMs = getSpeechSettings(tryGetActiveGameStateManager()).minDurationMs;
++          holdFor(Math.max(minMs, playing.durationMs + DISPLAY_VOICE_TAIL_MS));
++        }
 +      }
 +    });
 +  }
++  let timer: Phaser.Time.TimerEvent | null = null;
++  const holdFor = (ms: number): void => {
++    timer?.remove(false);
++    timer = scene.time.delayedCall(ms, () => finish());
++  };
    let finish!: () => void;
    const shown = new Promise<void>((resolve) => {
 -    let completed = false;
      let unregisterSkip: (() => void) | null = null;
      finish = () => {
        if (completed) {
-@@ -282,6 +305,7 @@
+         return;
        }
        completed = true;
++      timer?.remove(false);
++      timer = null;
        unregisterSkip?.();
 +      voice?.stop();
        scene.clearScriptedDialogClickToSkip();
        scene.setDisplayTextOverlay({ visible: false });
        scene.popScriptedDialogInputSuppression();
-@@ -311,6 +335,30 @@
+@@ -290,6 +333,7 @@
+     scene.pushScriptedDialogInputSuppression();
+     scene.setDisplayTextOverlay({ visible: true, text });
+     scene.setScriptedDialogClickToSkip(finish);
++    if (!completed) holdFor(computeSpeechLineDurationMs(text, tryGetActiveGameStateManager()));
+     unregisterSkip = scene.registerCutsceneSkipFinisher(finish);
+   });
+   return new Task(shown, { finishNow: finish, cancel: finish });
+@@ -311,6 +355,30 @@
    );
  }
  
@@ -510,7 +537,42 @@ diff -ruN src/engine/bennescript/actions.ts src/engine/bennescript/actions.ts
 diff -ruN src/engine/bennescript/dialogs.ts src/engine/bennescript/dialogs.ts
 --- src/engine/bennescript/dialogs.ts
 +++ src/engine/bennescript/dialogs.ts
-@@ -267,6 +267,8 @@
+@@ -1,4 +1,8 @@
+-import { dialogOptionEnabledVariableKey, readEffectiveDialogOptionEnabled } from '../dialog/dialogOptionVariables.js';
++import {
++  dialogOptionEnabledVariableKey,
++  dialogOptionTextVariableKey,
++  readEffectiveDialogOptionEnabled,
++} from '../dialog/dialogOptionVariables.js';
+ import { getDialogDefinition } from '../dialog/dialogDefinitionRegistry.js';
+ import { gameEvents } from '../events/EventBus.js';
+ import {
+@@ -186,6 +190,24 @@
+   gameEvents.emit(DIALOG_OPTION_ENABLED_CHANGED_EVENT, payload);
+ }
+ 
++/**
++ * Own change: sets the text an option shows (or, with `null`, goes back to the one in the dialog's file). Saved.
++ */
++export function setDialogOptionText(dialogId: string, optionId: string, text: string | null): void {
++  const manager = tryGetActiveGameStateManager();
++  if (!manager) {
++    devWarn(`dialogs.${dialogId}.options: the game is not running — ignored.`);
++    return;
++  }
++  const key = dialogOptionTextVariableKey(dialogId, optionId);
++  if (text === null) manager.clearVariable(key);
++  else manager.setVariable(key, text);
++  const def = getDialogDefinition(dialogId);
++  const enabled = def ? readEffectiveDialogOptionEnabled(manager, def, optionId) : true;
++  const payload: DialogOptionEnabledChangedPayload = { dialogId, optionId, enabled };
++  gameEvents.emit(DIALOG_OPTION_ENABLED_CHANGED_EVENT, payload);
++}
++
+ export function isDialogOptionEnabled(dialogId: string, optionId: string): boolean {
+   const manager = tryGetActiveGameStateManager();
+   const def = getDialogDefinition(dialogId);
+@@ -267,6 +289,8 @@
    for (const reg of regs) {
      const eventId = guiButtonClickEventId(guiId, dialogChoiceSyntheticButtonId(reg.optionId));
      const listener = () => {
@@ -519,7 +581,7 @@ diff -ruN src/engine/bennescript/dialogs.ts src/engine/bennescript/dialogs.ts
        void runChoice(dialogId, guiId, reg);
      };
      gameEvents.on(eventId, listener);
-@@ -292,12 +294,32 @@
+@@ -292,12 +316,32 @@
    startHandlers.set(dialogId, list);
  }
  
@@ -705,7 +767,15 @@ diff -ruN src/engine/bennescript/handles.ts src/engine/bennescript/handles.ts
  import type { VideoPlayOptions } from '../video/benneVideoTypes.js';
  import {
    activeRoomScene,
-@@ -966,11 +966,15 @@
+@@ -62,6 +62,7 @@
+ import {
+   endDialog,
+   isDialogOptionEnabled,
++  setDialogOptionText,
+   registerChoiceHandler,
+   registerDialogStartHandler,
+   setDialogOptionEnabled,
+@@ -966,11 +967,15 @@
      return tryGetActiveGameStateManager()?.getLastRoom() === room.id;
    }
  
@@ -724,7 +794,21 @@ diff -ruN src/engine/bennescript/handles.ts src/engine/bennescript/handles.ts
      } else {
        warnOnce('goTo:no-orchestrator', `rooms.${this.id}.goTo(): no room transitions here (preview?) — ignored.`);
      }
-@@ -1236,6 +1240,14 @@
+@@ -1146,6 +1151,13 @@
+     return isDialogOptionEnabled(this.dialogId, this.id);
+   }
+ 
++  /**
++   * Own change: shows `text` instead of the option's text in the dialog's file (`null` goes back to that one). Saved.
++   */
++  setText(text: string | null): void {
++    setDialogOptionText(this.dialogId, this.id, text);
++  }
++
+   /** Runs when the player chooses this option, after the player says its text. */
+   onChoose(handler: StepHandler): void {
+     registerChoiceHandler(this.dialogId, this.id, handler, false);
+@@ -1236,6 +1248,14 @@
      }
    }
  
@@ -739,7 +823,7 @@ diff -ruN src/engine/bennescript/handles.ts src/engine/bennescript/handles.ts
    /** Opacity, 0–1. Instant. */
    get alpha(): number {
      return (this.object?.alpha as number | undefined) ?? 1;
-@@ -1272,6 +1284,12 @@
+@@ -1272,6 +1292,12 @@
      this.control('y')?.setY(value);
    }
  
@@ -752,7 +836,7 @@ diff -ruN src/engine/bennescript/handles.ts src/engine/bennescript/handles.ts
    /** Buttons, text inputs and checkboxes. A disabled control ignores the pointer and looks disabled. */
    get enabled(): boolean {
      return this.resolve()?.enabled ?? false;
-@@ -1607,6 +1625,26 @@
+@@ -1607,6 +1633,26 @@
  }
  
  /**
@@ -1179,14 +1263,29 @@ diff -ruN src/engine/dialog/dialogOptionVariables.ts src/engine/dialog/dialogOpt
  import type { GameStateManager } from '../gameState/GameStateManager.js';
  
  export function dialogOptionEnabledVariableKey(dialogId: string, optionId: string): string {
-@@ -40,3 +40,20 @@
+@@ -9,6 +9,14 @@
+   return `dialog:${dialogId}:option:${optionId}:used`;
+ }
+ 
++/**
++ * Own change: a text the game sets for an option at run time (a keypad that shows the word typed so far), shown instead
++ * of the one in the dialog's file. Saved, like the rest of the option's state.
++ */
++export function dialogOptionTextVariableKey(dialogId: string, optionId: string): string {
++  return `dialog:${dialogId}:option:${optionId}:text`;
++}
++
+ export const BENNE_ACTIVE_DIALOG_ID_VARIABLE = '__benne_active_dialog_id';
+ 
+ export function readEffectiveDialogOptionEnabled(
+@@ -40,3 +48,24 @@
    const v = manager.getVariable(key);
    return v === true;
  }
 +
 +/**
 + * The options the list shows, in the order it shows them: the unused ones first, then the already-used ones, then the
-+ * ones marked `last` (goodbyes), each group in definition order.
++ * ones marked `last` (goodbyes), each group in definition order. Each with its run-time text, if it has one.
 + */
 +export function visibleDialogOptionsInOrder(manager: GameStateManager, definition: Dialog): DialogOption[] {
 +  const visible = definition.options.filter((o) => readEffectiveDialogOptionEnabled(manager, definition, o.id));
@@ -1198,7 +1297,11 @@ diff -ruN src/engine/dialog/dialogOptionVariables.ts src/engine/dialog/dialogOpt
 +    else if (readEffectiveDialogOptionUsed(manager, definition, o.id)) used.push(o);
 +    else fresh.push(o);
 +  }
-+  return [...fresh, ...used, ...last];
++  return [...fresh, ...used, ...last].map((o) => {
++    const key = dialogOptionTextVariableKey(definition.id, o.id);
++    const text = manager.hasVariable(key) ? manager.getVariable(key) : undefined;
++    return typeof text === 'string' ? { ...o, text } : o;
++  });
 +}
 diff -ruN src/engine/directionalCharacterAnimation.ts src/engine/directionalCharacterAnimation.ts
 --- src/engine/directionalCharacterAnimation.ts
@@ -1481,15 +1584,18 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    GuiData,
    GuiGridControl,
    GuiGridPlacement,
-@@ -46,6 +47,7 @@
+@@ -44,8 +45,10 @@
+   GuiTextOutline,
+   GuiTriggerControl,
  } from '../../types/gui';
++import { inventoryMaxScrollOffset } from './inventoryScroll';
  import {
    addGuiNineSliceImage,
 +  BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY,
    estimateNineSliceSizeForGridAlign,
    tryResizeGuiNineSlicePanel,
  } from './guiNineSliceImage.js';
-@@ -73,6 +75,7 @@
+@@ -73,6 +76,7 @@
  } from './guiGridLayout';
  import type { InventoryItemData } from '../../types/inventory';
  import {
@@ -1497,7 +1603,15 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    GAME_STATE_ACTIVE_PLAYER_CHARACTER_CHANGED_EVENT,
    GAME_STATE_INVENTORY_CHANGED_EVENT,
    GAME_STATE_REPLACED_EVENT,
-@@ -117,7 +120,8 @@
+@@ -107,6 +111,7 @@
+   type BenneGuiButtonIdData,
+   BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY,
+   BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY,
++  BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY,
+   benneGuiButtonReadEnabled,
+   type BenneGuiButtonSetEnabledFn,
+ } from './guiButtonRuntime.js';
+@@ -117,7 +122,8 @@
    shouldDropActiveInventoryOnUse,
  } from '../verbs/dispatchInventoryVerb';
  import { getEffectiveInputProfile } from '../verbs/verbConfig';
@@ -1507,7 +1621,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  import { inventoryItemLabel } from '../verbs/targetLabel';
  import {
    getAsepriteSpriteSourceInset,
-@@ -139,6 +143,9 @@
+@@ -139,6 +145,9 @@
  /** Cell stroke for `grid` controls when `debug.showGuiOutlines` is true. */
  const DEBUG_GUI_GRID_CELL_STROKE = 0xffcc66;
  
@@ -1517,7 +1631,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  const manifest = gameFontsManifest as GameFontsManifest;
  
  /** Renders above the room stack (`RoomScene` assigns sequential depths from `ROOM_STACK_DEPTH_BASE`). */
-@@ -154,7 +161,7 @@
+@@ -154,7 +163,7 @@
   * Minimum gap between Speaking Text (primary line + outline clones) and the internal canvas edges when using
   * {@link GuiOverlayHandle.setPrimaryScreenPositionBottomCenter}.
   */
@@ -1526,7 +1640,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  
  function unionOutlinedBitmapTextScreenBounds(main: Phaser.GameObjects.BitmapText): {
    left: number;
-@@ -848,6 +855,9 @@
+@@ -848,6 +857,9 @@
    const z = c.zIndex ?? 0;
    const d = baseDepth + z;
    const overlayVisible = startVisible && c.visible !== false;
@@ -1536,7 +1650,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    const bgAnchor = guiSpriteAnchorOrDefault(c.backgroundAnchor);
    const bgOffX = c.backgroundOffsetX ?? 0;
    const bgOffY = c.backgroundOffsetY ?? 0;
-@@ -872,7 +882,7 @@
+@@ -872,7 +884,7 @@
      const rect = scene.add.rectangle(w / 2, h / 2, w, h, hexStringToTint(defaultBgColor));
      rect.setDepth(GUI_BUTTON_BG_DEPTH);
      rect.setScrollFactor(0, 0);
@@ -1545,7 +1659,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
      placeGuiButtonBackgroundRectLocal(rect, bgAnchor, w, h, worldTL, bgOffX, bgOffY);
      hitTarget.add(rect);
      bg = rect;
-@@ -884,7 +894,7 @@
+@@ -884,7 +896,7 @@
      if (!tryApplyGuiSheetTag(scene, sprite, guiTextureKey, defaultBgTag, gui.id)) {
        sprite.destroy();
      } else {
@@ -1554,7 +1668,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        if (import.meta.env.DEV) {
          warnDevIfAsepriteJsonMissingSpriteSourceSize(
            sprite.frame,
-@@ -925,12 +935,12 @@
+@@ -925,12 +937,12 @@
        }
      }
      bt.setScrollFactor(0, 0);
@@ -1569,7 +1683,16 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        GUI_BUTTON_OUTLINE_DEPTH_BELOW_LABEL,
      );
      for (const o of outs) {
-@@ -1368,10 +1378,12 @@
+@@ -997,7 +1009,7 @@
+   };
+ 
+   const syncButtonChromeAlpha = (a: number): void => {
+-    hitTarget.setAlpha(a);
++    hitTarget.setAlpha(a * ((hitTarget.getData(BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY) as number | undefined) ?? 1));
+     bg?.setAlpha(a);
+     label?.setAlpha(a);
+     for (const lo of labelOutlines) {
+@@ -1368,11 +1380,16 @@
      wireBenneGuiAsepriteTrimmedPlacementAfterFrameChanges(sprite);
    }
    /** Opaque pixels block room input unless a higher-priority GUI widget occupies the pointer (see defer list). */
@@ -1584,19 +1707,57 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
 +    });
 +  }
    sprite.setData('benneGuiControl', true);
++  if (c.blocksWalk) {
++    sprite.setData('benneGuiBlocksWalk', true);
++  }
    const cid = c.id?.trim();
    if (cid) {
-@@ -1602,6 +1614,9 @@
+     controlsById.set(cid, sprite);
+@@ -1602,12 +1619,17 @@
   * Rebuilds all children of `panel` (backdrop + slot rows) for the current inventory slice starting at
   * `scrollState.offset` (row-major: slot `(r,c)` shows item index `offset + r * cols + c`).
   */
 +/** The frame of the inventory slot of the armed item (warm, like the verb line's highlight). */
 +const ARMED_SLOT_COLOR = 0xf2c46a;
++/** Opacity of an inventory scroll arrow with nothing hidden on its side. */
++const SCROLL_ARROW_IDLE_ALPHA = 0.35;
 +
  function fillInventoryPanelContent(
    panel: Phaser.GameObjects.Container,
    scene: Phaser.Scene,
-@@ -1742,6 +1757,15 @@
+   gui: GuiData,
+   c: GuiInventoryPanelControl,
+-  scrollState: { offset: number },
++  scrollState: { offset: number; maxOffset: number },
+   startVisible: boolean,
+   invPointerCtx: InventoryPanelPointerContext | undefined,
+   /**
+@@ -1649,22 +1671,9 @@
+     /* e.g. GUI preview without GameStateManager on game.registry */
+   }
+ 
+-  const capacity = Math.max(0, c.rows * c.cols);
+   const n = inventoryItems.length;
+-  const baseMaxOffset = Math.max(0, n - capacity);
+-  /**
+-   * With `showEmptySlots`, allow scrolling until the **first slot** can show the first index of the
+-   * last row of items in row-major order (`floor((n-1)/cols)*cols`). That yields trailing empty slots
+-   * when the last row is short (e.g. 9 items, 6 cols → offset up to 6 shows three items + three empties).
+-   * For `rows === 1`, `n - cols` equals `n - capacity`, so the old `n - cols` extension never helped;
+-   * this formula covers single-row and multi-row grids.
+-   */
+-  let maxOffset = baseMaxOffset;
+-  if (c.showEmptySlots && capacity > 0 && n > 0 && c.cols > 0) {
+-    const lastRowFirstIndex = Math.floor((n - 1) / c.cols) * c.cols;
+-    maxOffset = Math.max(maxOffset, lastRowFirstIndex);
+-  }
+-  scrollState.offset = Math.max(0, Math.min(maxOffset, scrollState.offset));
++  scrollState.maxOffset = inventoryMaxScrollOffset(n, c.rows, c.cols, c.scrollDirection);
++  scrollState.offset = Math.max(0, Math.min(scrollState.maxOffset, scrollState.offset));
+ 
+   const bgTag = c.backgroundTag?.trim() ?? '';
+   const panelBgOffX = c.backgroundOffsetX ?? 0;
+@@ -1742,6 +1751,15 @@
  
        if (invIndex < inventoryItems.length) {
          const entry = inventoryItems[invIndex]!;
@@ -1612,7 +1773,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
          const defRaw = getInventoryDefinition(entry.id);
          const def = defRaw as InventoryItemData | undefined;
          const iconTag =
-@@ -1841,8 +1865,8 @@
+@@ -1841,8 +1859,8 @@
          }
          slotContainer.setData('benneInventorySlot', true);
          slotContainer.setData('benneInventoryItemId', itemId);
@@ -1623,7 +1784,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
              return;
            }
            if (invPointerCtx.isInputSuppressed()) {
-@@ -1853,6 +1877,17 @@
+@@ -1853,6 +1871,17 @@
            }
            const profile = getEffectiveInputProfile(getGameSettings());
            const manager = resolveGameStateManager(scene.game);
@@ -1641,7 +1802,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
            const invDef = getInventoryDefinition(itemId) as InventoryItemData | undefined;
            const resolution = resolvePointerVerbForInventoryItem(
              pointer,
-@@ -1860,6 +1895,7 @@
+@@ -1860,6 +1889,7 @@
              { defaultVerb: invDef?.defaultVerb },
              manager.getActiveVerb(),
              manager.getActiveInventoryItemId(),
@@ -1649,7 +1810,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
            );
            if (resolution.kind === 'none') {
              return;
-@@ -1915,7 +1951,8 @@
+@@ -1915,7 +1945,8 @@
                manager.clearActiveVerb();
              });
            }
@@ -1659,16 +1820,17 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        }
  
        panel.add(slotContainer);
-@@ -2007,6 +2044,8 @@
+@@ -2007,6 +2038,9 @@
    // every side. Deriving bottom padding from the placeholder's bottom is unreliable — if the
    // placeholder is short it inflates the gap, and if it overflows the panel it collapses to 0.
    const authoredPadBottom = authoredPadTop;
 +  // (Own change) How far the panel has been moved from its authored place to sit under the text.
 +  let bgShiftY = 0;
++  let bgShiftX = 0;
  
    return (text: string): void => {
      syncOutlinedGuiBitmapTextAll(textLine, text);
-@@ -2017,19 +2056,58 @@
+@@ -2017,19 +2051,61 @@
  
      tryResizeGuiNineSlicePanel(bgRt, newBgW, newBgH);
  
@@ -1680,10 +1842,13 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
 +    // (Own change) The text stays where it was authored and the panel follows it, so the box's top edge never
 +    // moves: with more lines it grows downwards. Before, the panel kept its centre and the text followed it, so
 +    // the narration box jumped up and down with the number of lines.
-+    const textTop = textLine.getBounds().top;
-+    const bgTop = bgRt.getBounds().top;
-+    bgShiftY += textTop - authoredPadTop - bgTop;
-+    bgRt.getData(BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY)?.(bgShiftY);
++    const tb = textLine.getBounds();
++    const bb = bgRt.getBounds();
++    bgShiftY += tb.top - authoredPadTop - bb.top;
++    // (Own change) And sideways: a script that moves the text (the narration box to one side of the room) takes the
++    // panel along, centred on it.
++    bgShiftX += tb.centerX - bb.centerX;
++    bgRt.getData(BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY)?.(bgShiftY, bgShiftX);
    };
  }
  
@@ -1733,10 +1898,30 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    const depth = options?.depth ?? GUI_TEXT_OVERLAY_DEPTH;
    const startVisible = options?.startVisible ?? false;
    const placeholder = options?.emptyTextPlaceholder;
-@@ -2193,6 +2271,25 @@
+@@ -2087,7 +2163,7 @@
+ 
+   const controls = gui.controls ?? [];
+   const buttonIds = collectGuiButtonIds(controls);
+-  type InvScrollState = { offset: number; refresh: () => void };
++  type InvScrollState = { offset: number; maxOffset: number; refresh: () => void };
+   const invScrollStateByControlIndex = new Map<number, InvScrollState>();
+   const buttonPreEmitById = new Map<string, Array<() => void>>();
+ 
+@@ -2150,7 +2226,7 @@
+     if (c.type !== 'inventoryPanel' || !inventoryPanelScrollConfigured(c, buttonIds)) {
+       continue;
+     }
+-    const st: InvScrollState = { offset: 0, refresh: () => {} };
++    const st: InvScrollState = { offset: 0, maxOffset: 0, refresh: () => {} };
+     invScrollStateByControlIndex.set(i, st);
+     const step = c.scrollDirection === 'horizontal' ? 1 : c.cols;
+     appendPreEmitForButtonId(buttonPreEmitById, c.forwardButton!, () => {
+@@ -2192,7 +2268,40 @@
+         panel.setPosition(px, py);
        }
        const scrollSt = invScrollStateByControlIndex.get(i);
-       const offsetState = scrollSt ?? { offset: 0 };
+-      const offsetState = scrollSt ?? { offset: 0 };
++      const offsetState = scrollSt ?? { offset: 0, maxOffset: 0 };
 +      const boundCharacterId =
 +        c.characterId?.trim() && c.characterId.trim().length > 0
 +          ? c.characterId.trim()
@@ -1756,15 +1941,30 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
 +      if (scrollSt) {
 +        offsetState.offset = inventoryScrollOffsets.get(scrollKey(panelOwnerId())) ?? 0;
 +      }
++      /** The arrow of a side with hidden items is fully lit; the other one, dimmed. */
++      const updateScrollArrows = (): void => {
++        const light = (id: string | undefined, on: boolean): void => {
++          const arrow = controlsById.get(id?.trim() ?? '') as Phaser.GameObjects.Container | undefined;
++          if (!arrow) {
++            return;
++          }
++          const alpha = on ? 1 : SCROLL_ARROW_IDLE_ALPHA;
++          arrow.setData(BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY, alpha);
++          arrow.setAlpha(alpha);
++        };
++        light(c.backButton, offsetState.offset > 0);
++        light(c.forwardButton, offsetState.offset < offsetState.maxOffset);
++      };
        const refreshInventoryPanel = (): void => {
          fillInventoryPanelContent(
            panel,
-@@ -2205,14 +2302,40 @@
+@@ -2205,14 +2314,41 @@
            panelAnchorInRoot,
            isBehindVisibleModal,
          );
 +        if (scrollSt) {
 +          inventoryScrollOffsets.set(scrollKey(panelOwnerId()), offsetState.offset);
++          updateScrollArrows();
 +        }
        };
        if (scrollSt) {
@@ -1804,7 +2004,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        const shouldRefreshForCharacterBag = (changedCharacterId: string): boolean => {
          if (boundCharacterId != null) {
            return changedCharacterId === boundCharacterId;
-@@ -2228,6 +2351,7 @@
+@@ -2228,6 +2364,7 @@
          if (typeof p.characterId === 'string' && !shouldRefreshForCharacterBag(p.characterId)) {
            return;
          }
@@ -1812,7 +2012,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
          refreshInventoryPanel();
        };
        const onInventoryAnimationVariable = (payload: unknown): void => {
-@@ -2238,15 +2362,20 @@
+@@ -2238,15 +2375,20 @@
        };
        const onActivePlayerChanged = (): void => {
          if (boundCharacterId == null) {
@@ -1833,6 +2033,18 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
          gameEvents.off(GAME_STATE_REPLACED_EVENT, onGameStateInventory);
          gameEvents.off(GAME_STATE_VARIABLE_CHANGED_EVENT, onInventoryAnimationVariable);
          gameEvents.off(GAME_STATE_ACTIVE_PLAYER_CHARACTER_CHANGED_EVENT, onActivePlayerChanged);
+@@ -2680,6 +2822,11 @@
+     ...guiListBoxes.map((lb) => lb.hitTarget as Phaser.GameObjects.GameObject),
+   ]);
+ 
++  /** The arrows may be built after their panel: now that they all are, light them. */
++  for (const st of invScrollStateByControlIndex.values()) {
++    st.refresh();
++  }
++
+   /**
+    * Pointer hover fan-out for every control with an **`id`**.
+    *
 diff -ruN src/engine/gui/buildGuiSlider.ts src/engine/gui/buildGuiSlider.ts
 --- src/engine/gui/buildGuiSlider.ts
 +++ src/engine/gui/buildGuiSlider.ts
@@ -2035,15 +2247,29 @@ diff -ruN src/engine/gui/buildGuiSlider.ts src/engine/gui/buildGuiSlider.ts
      const next = localXToValue(local.x, range, minX, maxX);
      setValueInternal(next, true);
    };
+diff -ruN src/engine/gui/guiButtonRuntime.ts src/engine/gui/guiButtonRuntime.ts
+--- src/engine/gui/guiButtonRuntime.ts
++++ src/engine/gui/guiButtonRuntime.ts
+@@ -11,6 +11,9 @@
+ export const BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY = 'benneGuiButtonSetEnabled';
+ export const BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY = 'benneGuiButtonReadEnabled';
+ 
++/** Opacity the button rests at (1 by default), multiplied by that of its visual state (see the inventory arrows). */
++export const BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY = 'benneGuiButtonRestAlpha';
++
+ export type BenneGuiButtonSetEnabledFn = (enabled: boolean) => void;
+ 
+ export function benneGuiButtonReadEnabled(
 diff -ruN src/engine/gui/guiNineSliceImage.ts src/engine/gui/guiNineSliceImage.ts
 --- src/engine/gui/guiNineSliceImage.ts
 +++ src/engine/gui/guiNineSliceImage.ts
-@@ -22,6 +22,12 @@
+@@ -22,6 +22,13 @@
  export const BENNE_GUI_NINE_SLICE_RESIZE_FN_KEY = 'benneGuiNineSliceResizeFn';
  
  /**
-+ * (Own change) Registry key for a function that moves a nine-slice panel vertically by `dy` from its authored
-+ * place (absolute, not cumulative). The move survives later repositioning (resizes, frame updates).
++ * (Own change) Registry key for a function that moves a nine-slice panel vertically by `dy` (and, optionally,
++ * horizontally by `dx`) from its authored place (absolute, not cumulative). The move survives later repositioning
++ * (resizes, frame updates).
 + */
 +export const BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY = 'benneGuiNineSliceShiftYFn';
 +
@@ -2051,30 +2277,34 @@ diff -ruN src/engine/gui/guiNineSliceImage.ts src/engine/gui/guiNineSliceImage.t
   * Resizes a GUI nine-slice panel built by {@link addGuiNineSliceImage} (updates NineSlice geometry,
   * hit area, and repositions). Returns false when `ns` is not a nine-slice control with a resize hook.
   */
-@@ -609,6 +615,8 @@
+@@ -609,6 +616,9 @@
    const facadePlacementX = anchor === 'screen' && parent && !rootTL ? lx : placementAnchorX;
    const facadePlacementY = anchor === 'screen' && parent && !rootTL ? ly : placementAnchorY;
  
 +  /** (Own change) Vertical move from the authored place ({@link BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY}). */
 +  let shiftY = 0;
++  let shiftX = 0;
    const positionPanel = (): void => {
      positionNineSlicePanel({
        go: ns,
-@@ -619,7 +627,7 @@
+@@ -618,8 +628,8 @@
+       ly,
        placementAnchorX: facadePlacementX,
        placementAnchorY: facadePlacementY,
-       bgOffX,
+-      bgOffX,
 -      bgOffY,
++      bgOffX: bgOffX + shiftX,
 +      bgOffY: bgOffY + shiftY,
        outW: panelW,
        outH: panelH,
        frame: probe.frame,
-@@ -669,6 +677,10 @@
+@@ -669,6 +679,11 @@
      positionPanel();
    };
    ns.setData(BENNE_GUI_NINE_SLICE_RESIZE_FN_KEY, applyNineSlicePanelSize);
-+  ns.setData(BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY, (dy: number): void => {
++  ns.setData(BENNE_GUI_NINE_SLICE_SHIFT_Y_FN_KEY, (dy: number, dx = 0): void => {
 +    shiftY = Math.round(dy);
++    shiftX = Math.round(dx);
 +    positionPanel();
 +  });
  
@@ -2101,6 +2331,29 @@ diff -ruN src/engine/gui/guiTextOutline.ts src/engine/gui/guiTextOutline.ts
  export function syncOutlinedGuiBitmapTextAll(main: Phaser.GameObjects.BitmapText, text: string): void {
    main.setText(text);
    const mainFill = main.getData(BENNE_GUI_BITMAP_TEXT_FILL_TINT_KEY);
+diff -ruN src/engine/gui/inventoryScroll.ts src/engine/gui/inventoryScroll.ts
+--- src/engine/gui/inventoryScroll.ts
++++ src/engine/gui/inventoryScroll.ts
+@@ -0,0 +1,19 @@
++/**
++ * The furthest an inventory panel can be scrolled (index of the item in its first slot), for `n` items.
++ * Vertically it moves by whole rows, until the last row with items is the panel's last row: with fewer items
++ * (the game takes some away) the view comes back up, and there is never a nearly empty page with items hidden above.
++ */
++export function inventoryMaxScrollOffset(
++  n: number,
++  rows: number,
++  cols: number,
++  direction: 'horizontal' | 'vertical' | undefined,
++): number {
++  if (n <= 0 || rows <= 0 || cols <= 0) {
++    return 0;
++  }
++  if (direction === 'horizontal') {
++    return Math.max(0, n - rows * cols);
++  }
++  return Math.max(0, Math.ceil(n / cols) - rows) * cols;
++}
 diff -ruN src/engine/idleActions.ts src/engine/idleActions.ts
 --- src/engine/idleActions.ts
 +++ src/engine/idleActions.ts
@@ -3366,7 +3619,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  import { benneVideoCacheKey } from '../video/benneVideoCacheKeys.js';
  import { BENNE_VIDEO_ENDED_EVENT } from '../video/benneVideoEvents.js';
  import type { VideoPlayOptions } from '../video/benneVideoTypes.js';
-@@ -283,6 +302,12 @@
+@@ -283,6 +302,19 @@
  /** Ignore walk clicks when already within this many pixels of the target. */
  const MIN_WALK_DISTANCE_PX = 6;
  
@@ -3375,11 +3628,18 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
 +
 +/** How far toward the camera the walker stands when talking, as a fraction of that height. */
 +const TALK_STEP_OF_HEIGHT = 0.06;
++/** Own change: how far apart, side to side, two figures must stand not to overlap (of the taller one's height). */
++const STAND_CLEAR_OF_HEIGHT = 0.4;
++/**
++ * Own change: and how far apart in depth (of the taller one's height). A third was too little: one just behind the
++ * other, a bit up the floor, still had her head stacked on top of the other one's.
++ */
++const STAND_CLEAR_DEPTH_OF_HEIGHT = 0.6;
 +
  /**
   * Leader overlap slack for follow snap (see {@link updateCharacterFollowers} idle-leader handling).
   */
-@@ -303,6 +328,16 @@
+@@ -303,6 +335,16 @@
  /** Renders above typical room + GUI depth so the custom pointer stays on top (shipped game). */
  const CUSTOM_CURSOR_DEPTH = 500_000;
  
@@ -3396,7 +3656,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  /** `startFollow` offset so the camera tracks {@link getCharacterWorldFeet}, not the sprite top-left. */
  function getFeetFollowOffset(player: Phaser.GameObjects.Sprite): { x: number; y: number } {
    const sx = player.scaleX;
-@@ -314,7 +349,9 @@
+@@ -314,7 +356,9 @@
    }
    const data = player.getData('character') as CharacterData | undefined;
    const feet = data ? resolveCharacterFeetLocal(data, player) : { x: player.frame.width * 0.5, y: player.frame.height };
@@ -3407,7 +3667,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  }
  
  /** Outline color for `debug.showWalkable` (green). */
-@@ -345,6 +382,15 @@
+@@ -345,6 +389,15 @@
    return v && v.length > 0 ? { defaultVerb: v } : {};
  }
  
@@ -3423,7 +3683,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  export class RoomScene extends Phaser.Scene {
    private roomData!: RoomData;
  
-@@ -442,6 +488,16 @@
+@@ -442,6 +495,16 @@
     */
    private roomStackEntities: RoomStackEntity[] = [];
  
@@ -3440,7 +3700,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** Prop id → sprite (every placed prop, for Bennescript). */
    private propSpritesById = new Map<string, Phaser.GameObjects.Sprite>();
  
-@@ -534,6 +590,9 @@
+@@ -534,6 +597,9 @@
     */
    private screenFadeRect: Phaser.GameObjects.Rectangle | null = null;
  
@@ -3450,7 +3710,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * Single-slot cinematic video layer (`video.x.play()`). Created hidden in {@link create} (no source) and
     * reused across `play` calls; renders at {@link ROOM_VIDEO_LAYER_DEPTH} (above room art, below all
-@@ -684,9 +743,18 @@
+@@ -684,9 +750,18 @@
     * before the room's own `pointerdown` handler sees the same click.
     */
    private scriptedDialogClickToSkipArmedDuringDown: number | null = null;
@@ -3469,7 +3729,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** Dedupes {@link refreshCustomCursor} work when pointer + visual mode are unchanged. */
    private lastCustomCursorVisualKey: string | null = null;
    /** Republish the hover description / target (`pointer.hover`) from the active pointer (e.g. after inventory reshuffle). */
-@@ -707,6 +775,16 @@
+@@ -707,6 +782,16 @@
      if (event.key !== 'Escape') {
        return;
      }
@@ -3486,7 +3746,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      // A skippable cutscene wins over the video handler: skipping fast-forwards the whole cutscene,
      // which stops any video playing inside it as part of finishing the in-flight step.
      if (this.canSkipActiveCutscene()) {
-@@ -749,6 +827,10 @@
+@@ -749,6 +834,10 @@
    create(data: RoomSceneStartData): void {
      registerBenneCharacterPerspectiveBatch(this.game);
      this.roomData = data.room;
@@ -3497,7 +3757,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.player = null;
      this.playerMoveTween = null;
      this.currentPlayerPath = null;
-@@ -760,6 +842,9 @@
+@@ -760,6 +849,9 @@
      this.previewHiddenCharacterVisibility = null;
      this.parallaxProps = [];
      this.roomStackEntities = [];
@@ -3507,7 +3767,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.propSpritesById.clear();
      this.characterSpritesByDefId.clear();
      this.characterJsonVisibleByDefId.clear();
-@@ -874,7 +959,14 @@
+@@ -874,7 +966,14 @@
        const isGenericHud = !isSpeakingText && !isDisplayText && !isChoiceDialog;
  
        const stackDepth = GUI_TEXT_OVERLAY_DEPTH + stackIndex * GUI_OVERLAY_DEPTH_STRIDE;
@@ -3523,7 +3783,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        const guiStartVisible =
          isSpeakingText || isDisplayText || isChoiceDialog
            ? false
-@@ -888,7 +980,7 @@
+@@ -888,7 +987,7 @@
          this.makeGuiOverlayBuildOptions(guiDepth, {
            startVisible: guiStartVisible,
            inventoryPanelPointerContext,
@@ -3532,7 +3792,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
            previewGuiAsepriteSheetJson: data.previewGuiAsepriteSheetJsonById?.[gui.id],
          }),
        );
-@@ -898,6 +990,9 @@
+@@ -898,6 +997,9 @@
        }
  
        this.registerModalGuiOverlay(gui, guiDepth, built.handle, guiStartVisible);
@@ -3542,7 +3802,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        this.guiOverlayHandleByGuiId.set(gui.id, built.handle);
  
        // Every GUI gets a runtime, so `guis.x.controls.y` handles can reach its controls.
-@@ -924,6 +1019,7 @@
+@@ -924,6 +1026,7 @@
      this.wireDialogChoiceUi();
  
      this.createRoomVideoLayer();
@@ -3550,7 +3810,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.createScreenFadeOverlay();
      const startKind: BenneRoomStartKind =
        (this.game.registry.get(BENNE_ROOM_START_KIND_KEY) as BenneRoomStartKind | undefined) ?? 'boot';
-@@ -1006,6 +1102,8 @@
+@@ -1006,6 +1109,8 @@
        this.dialogChoiceInputSuppressionActive = false;
        this.scriptedDialogInputSuppressionDepth = 0;
        this.scriptedDialogClickToSkip = null;
@@ -3559,7 +3819,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        this.scale.off('resize', this.onScaleResize, this);
        this.input.off('pointerdown', this.handleRoomPointerDown);
        this.input.off('pointermove', this.onRoomPointerMove);
-@@ -1018,6 +1116,11 @@
+@@ -1018,6 +1123,11 @@
          this.screenFadeRect.destroy();
          this.screenFadeRect = null;
        }
@@ -3571,7 +3831,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        this.teardownRoomVideoLayer();
        this.missingVideoKeysWarned.clear();
        this.editorUiChildListenerOff?.();
-@@ -1068,6 +1171,7 @@
+@@ -1068,6 +1178,7 @@
      }
      if (previousPlayer) {
        previousPlayer.setData('isPlayer', false);
@@ -3579,7 +3839,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      }
  
      this.player = next instanceof Phaser.GameObjects.Sprite
-@@ -1075,6 +1179,7 @@
+@@ -1075,6 +1186,7 @@
        : null;
      if (next) {
        next.setData('isPlayer', true);
@@ -3587,7 +3847,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      }
  
      if (next && next !== previousPlayer) {
-@@ -1296,10 +1401,19 @@
+@@ -1296,10 +1408,19 @@
      }
      this.snapshotAndHideGenericGuisForDialog();
      entry.built.handle.setVisible(true);
@@ -3607,7 +3867,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * Overlay-level visibility for dialog snapshot/restore ({@link GuiOverlayHandle.gameObjects}[0] is `guiContentRoot`).
     */
    private readGenericGuiOverlayVisibleHint(handle: GuiOverlayHandle): boolean {
-@@ -1424,7 +1538,7 @@
+@@ -1424,7 +1545,7 @@
        return;
      }
      const manager = resolveGameStateManager(this.game);
@@ -3616,7 +3876,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const maxViewportHeightPx = resolveDialogChoiceViewportHeightPx(
        entry.guiData,
        getDialogSettings(manager),
-@@ -1519,7 +1633,7 @@
+@@ -1519,7 +1640,7 @@
      const buttonDef = guiData.controls?.find(
        (c): c is GuiButtonControl => c.type === 'button' && c.id === 'Dialog-Option',
      );
@@ -3625,7 +3885,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const session = this.activeDialogChoiceSession;
      const scrollTopPx = session?.scrollTopPx ?? 0;
      const maxViewportHeightPx = resolveDialogChoiceViewportHeightPx(
-@@ -1541,13 +1655,25 @@
+@@ -1541,13 +1662,25 @@
  
      const up = rt.getControl('scrollUp');
      const down = rt.getControl('scrollDown');
@@ -3657,7 +3917,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    /**
-@@ -1591,6 +1717,7 @@
+@@ -1591,6 +1724,7 @@
        return;
      }
      entry.built.handle.setVisible(true);
@@ -3665,7 +3925,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.refreshDialogChoiceOverlay();
    }
  
-@@ -1617,6 +1744,40 @@
+@@ -1617,6 +1751,40 @@
      this.refreshDialogChoiceOverlay();
    }
  
@@ -3706,7 +3966,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    private createScreenFadeOverlay(): void {
      const w = getInternalWidth();
      const h = getInternalHeight();
-@@ -1831,6 +1992,19 @@
+@@ -1831,6 +1999,19 @@
    }
  
    /** True while a cinematic video is loaded and playing/paused. */
@@ -3726,7 +3986,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    isRoomVideoPlaying(): boolean {
      return this.roomVideoActiveKey !== null;
    }
-@@ -1866,6 +2040,12 @@
+@@ -1866,6 +2047,12 @@
    }
  
    /**
@@ -3739,7 +3999,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * @param toAlpha 0 = transparent, 1 = fully opaque. Kills any running fade tweens on the overlay first.
     * @param fillColor RGB (`0xRRGGBB`); the overlay fill is set before the tween; animation uses game object alpha.
     */
-@@ -2047,6 +2227,14 @@
+@@ -2047,6 +2234,14 @@
      );
    }
  
@@ -3754,7 +4014,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** True while `input.disabled` is set. Survives room changes; not part of save snapshots. */
    private isUserInputDisabled(): boolean {
      return this.game.registry.get(BENNE_USER_INPUT_DISABLED_REGISTRY_KEY) === true;
-@@ -2233,7 +2421,7 @@
+@@ -2233,7 +2428,7 @@
      }
      const final = path[path.length - 1]!;
      const prev = path.length >= 2 ? path[path.length - 2]! : getCharacterWorldFeet(sprite);
@@ -3763,7 +4023,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      // Clearing the field first makes the running leg tween's onUpdate / onStop guards bail out,
      // so only finishPlayerWalk below resolves the walk.
      const tween = this.playerMoveTween;
-@@ -2259,7 +2447,7 @@
+@@ -2259,7 +2454,7 @@
      const final = path[path.length - 1]!;
      const prev =
        path.length >= 2 ? path[path.length - 2]! : getCharacterWorldFeet(sprite as Phaser.GameObjects.Sprite);
@@ -3772,7 +4032,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      // Dropping the map entry first makes the running leg tween's onStop guard bail out.
      const tween = this.npcWalkTweens.get(sprite);
      this.npcWalkTweens.delete(sprite);
-@@ -2308,6 +2496,37 @@
+@@ -2308,6 +2503,37 @@
      this.modalGuiEntries.push({ depth, isVisible: () => overlayVisible });
    }
  
@@ -3810,7 +4070,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * While a skippable scripted dialog line is showing, left-clicks invoke **`fn`** once (same cleanup as the timer).
     * Cleared when the line ends or when {@link clearScriptedDialogClickToSkip} runs.
-@@ -2316,6 +2535,7 @@
+@@ -2316,6 +2542,7 @@
      this.scriptedDialogClickToSkip = fn;
      const pointer = this.input?.activePointer;
      this.scriptedDialogClickToSkipArmedDuringDown = fn && pointer?.isDown ? pointer.downTime : null;
@@ -3818,7 +4078,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    clearScriptedDialogClickToSkip(): void {
-@@ -2339,9 +2559,19 @@
+@@ -2339,9 +2566,19 @@
      if (!pointer.leftButtonDown()) {
        return false;
      }
@@ -3838,7 +4098,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const fn = this.scriptedDialogClickToSkip;
      this.scriptedDialogClickToSkip = null;
      fn();
-@@ -2425,7 +2655,7 @@
+@@ -2425,7 +2662,7 @@
      if (data?.talkPoint) {
        return { x: sprite.x + data.talkPoint.x, y: sprite.y + data.talkPoint.y };
      }
@@ -3847,7 +4107,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    /**
-@@ -2890,7 +3120,7 @@
+@@ -2890,7 +3127,7 @@
      if (Math.hypot(dx, dy) < 1e-2) {
        return;
      }
@@ -3856,7 +4116,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (getCharacterAnimationOverrideTag(observer)) {
        observer.setData('facing', facing);
        return;
-@@ -3676,9 +3906,7 @@
+@@ -3676,9 +3913,7 @@
        return;
      }
      if (sprite.getData('benneCharacterInteractionAttached') === true) {
@@ -3867,7 +4127,94 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        return;
      }
      const charData = sprite.getData('character') as CharacterData | undefined;
-@@ -3884,12 +4112,28 @@
+@@ -3868,10 +4103,85 @@
+       return Promise.resolve();
+     }
+     const feet = getCharacterWorldFeet(sprite);
+-    const dest = this.resolveMovementTarget(target, feet);
++    const raw = this.resolveMovementTarget(target, feet);
++    // Own change: a named target (a thing, a character) never leaves the player standing on someone else.
++    const dest = typeof target === 'string' ? this.standClearOfOthers(raw, feet) : raw;
+     return this.walkPlayerToWorldPoint(dest.x, dest.y);
+   }
+ 
++  /**
++   * Own change: a stand spot that would put the player on top of (or right behind) another visible character moves
++   * sideways along the floor, to the nearest walkable spot clear of everyone, trying first the side the player comes
++   * from. The stand spots are fixed per thing, and did not know that someone was standing there (a sister at the
++   * pump, a fairy at her tent, the boss in front of the fuse box). If there is no clear spot nearby, it stays.
++   */
++  private standClearOfOthers(dest: Point2, walkerFeet: Point2): Point2 {
++    const clashes = this.standClashTest();
++    if (!clashes || !clashes(dest)) {
++      return dest;
++    }
++    const playerHeight = this.figureHeight(this.player!);
++    const polys = withNonWalkableRegionsAsHoles(this.roomData.walkable.polygons, this.roomData.regions);
++    const step = Math.max(2, Math.round(playerHeight * 0.05));
++    const reach = playerHeight * 1.2;
++    const first = walkerFeet.x < dest.x ? -1 : 1;
++    for (let d = step; d <= reach; d += step) {
++      for (const side of [first, -first]) {
++        const p = { x: dest.x + side * d, y: dest.y };
++        if (isPointInWalkableArea(p.x, p.y, polys) && !clashes(p)) {
++          return p;
++        }
++      }
++    }
++    return dest;
++  }
++
++  /** Own change: a figure's height in world px (feet offset times scale), 0 if unknown. */
++  private figureHeight(s: Phaser.GameObjects.Sprite | Phaser.GameObjects.Image): number {
++    const d = s.getData('character') as CharacterData | undefined;
++    return d?.feet ? d.feet.y * Math.abs(s.scaleY) : 0;
++  }
++
++  /**
++   * Own change: a test of whether the player standing at a point would overlap another visible character (see
++   * {@link standClearOfOthers}), or `null` when there is no one to overlap.
++   */
++  private standClashTest(): ((p: Point2) => boolean) | null {
++    const player = this.player as Phaser.GameObjects.Sprite | null;
++    if (!player) {
++      return null;
++    }
++    const height = (s: Phaser.GameObjects.Sprite | Phaser.GameObjects.Image): number => this.figureHeight(s);
++    const playerHeight = height(player);
++    if (playerHeight <= 0) {
++      return null;
++    }
++    const others: Array<{ feet: Point2; height: number }> = [];
++    for (const other of this.characterSpritesByDefId.values()) {
++      if (other === player || !other.visible || other.alpha <= 0.05 || !other.active) {
++        continue;
++      }
++      const h = height(other);
++      if (h > 0) {
++        others.push({ feet: getCharacterWorldFeet(other as Phaser.GameObjects.Sprite), height: h });
++      }
++    }
++    if (others.length === 0) {
++      return null;
++    }
++    // Two figures overlap when their feet are closer than about a body width side to side, and close enough in depth
++    // that one covers the other ({@link STAND_CLEAR_DEPTH_OF_HEIGHT}).
++    const clashes = (p: Point2): boolean =>
++      others.some((o) => {
++        const tallest = Math.max(o.height, playerHeight);
++        return (
++          Math.abs(p.x - o.feet.x) < STAND_CLEAR_OF_HEIGHT * tallest &&
++          Math.abs(p.y - o.feet.y) < STAND_CLEAR_DEPTH_OF_HEIGHT * tallest
++        );
++      });
++    return clashes;
++  }
++
+   private applyFeetWorldWithRegionScale(
+     sprite: Phaser.GameObjects.Sprite | Phaser.GameObjects.Image,
+     feetLocal: CharacterFeetLocal,
+@@ -3884,12 +4194,28 @@
        this.roomData.regions,
        getPerspectiveSettings(),
      );
@@ -3900,7 +4247,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * Applies region perspective scale for characters that are not mid–feet-interpolating walk tween.
     */
-@@ -4077,7 +4321,7 @@
+@@ -4077,7 +4403,7 @@
      if (Math.hypot(dx, dy) < 1e-2) {
        return;
      }
@@ -3909,7 +4256,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (getCharacterAnimationOverrideTag(sprite)) {
        sprite.setData('facing', facing);
        return;
-@@ -4094,7 +4338,7 @@
+@@ -4094,7 +4420,7 @@
      const dx = newFeet.x - oldFeet.x;
      const dy = newFeet.y - oldFeet.y;
      if (Math.hypot(dx, dy) >= 1e-2) {
@@ -3918,7 +4265,21 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        if (!getCharacterAnimationOverrideTag(sprite)) {
          playDirectionalAnimation(sprite, 'Idle', facing);
        } else {
-@@ -4213,10 +4457,11 @@
+@@ -4138,7 +4464,12 @@
+     const oldFeet = getCharacterWorldFeet(sprite);
+     const raw = this.resolveMovementTarget(target, oldFeet);
+     const polys = withNonWalkableRegionsAsHoles(this.roomData.walkable.polygons, this.roomData.regions);
+-    const clamped = clampWalkDestinationTowardClick(oldFeet.x, oldFeet.y, raw.x, raw.y, polys);
++    // Own change: back to the spot where the room places this character (a barman behind his counter, off the floor),
++    // as it is: clamping it to the floor would leave him on the customers' side.
++    const home = (this.roomData.characters ?? []).some(
++      (c) => c.definition.split('/')[0] === definitionId && Math.abs(c.x - raw.x) < 1 && Math.abs(c.y - raw.y) < 1,
++    );
++    const clamped = home ? null : clampWalkDestinationTowardClick(oldFeet.x, oldFeet.y, raw.x, raw.y, polys);
+     const feetWorld = clamped ?? raw;
+     const data = sprite.getData('character') as CharacterData | undefined;
+     const feetLocal = data
+@@ -4213,10 +4544,11 @@
      if (charSprite) {
        const data = charSprite.getData('character') as CharacterData | undefined;
        if (data?.walkToPoint) {
@@ -3931,7 +4292,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        }
        return getCharacterWorldFeet(charSprite as Phaser.GameObjects.Sprite);
      }
-@@ -4234,6 +4479,56 @@
+@@ -4234,6 +4566,79 @@
    }
  
    /**
@@ -3955,7 +4316,25 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
 +    if (!isPointInWalkableArea(feet.x, feet.y, polys) && !isPointInWalkableArea(stand.x, stand.y, polys)) {
 +      for (let dy = 2; feet.y + dy < (this.roomData.size?.height ?? 2000); dy += 2) {
 +        if (isPointInWalkableArea(feet.x, feet.y + dy, polys)) {
-+          return { x: feet.x, y: feet.y + dy + 4 };
++          const below = { x: feet.x, y: feet.y + dy + 4 };
++          // Own change: straight below, the walker covers a small figure up there (a fairy on top of her tent), or
++          // stands behind what it is on. First a spot to one side, on the walker's side, if there is floor.
++          const tall = (this.player?.getData('character') as CharacterData | undefined)?.feet
++            ? this.figureHeight(this.player!)
++            : 0;
++          if (tall > 0 && below.y - tall < feet.y) {
++            const gap = TALK_GAP_OF_HEIGHT * tall;
++            const first = walkerFeet.x < feet.x ? -1 : 1;
++            for (const side of [first, -first]) {
++              for (let ddy = 0; ddy <= tall * 0.3; ddy += 2) {
++                const p = { x: feet.x + side * gap, y: below.y + ddy };
++                if (isPointInWalkableArea(p.x, p.y, polys)) {
++                  return p;
++                }
++              }
++            }
++          }
++          return below;
 +        }
 +      }
 +      return stand;
@@ -3973,11 +4352,16 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
 +    const step = TALK_STEP_OF_HEIGHT * tallest;
 +    const fromLeft = walkerFeet.x < feet.x - 2;
 +    const sides = fromLeft ? [-1, 1] : [1, -1];
-+    for (const side of sides) {
-+      for (const dy of [step, 0, -step]) {
-+        const p = { x: feet.x + side * gap, y: feet.y + dy };
-+        if (isPointInWalkableArea(p.x, p.y, polys)) {
-+          return p;
++    // Own change: first a spot clear of everyone else (not on the side where a third person already stands), then
++    // any walkable one.
++    const clashes = this.standClashTest();
++    for (const clear of clashes ? [true, false] : [false]) {
++      for (const side of sides) {
++        for (const dy of [step, 0, -step]) {
++          const p = { x: feet.x + side * gap, y: feet.y + dy };
++          if (isPointInWalkableArea(p.x, p.y, polys) && (!clear || !clashes!(p))) {
++            return p;
++          }
 +        }
 +      }
 +    }
@@ -3988,7 +4372,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * Resolve a camera focus / zoom target in room space. String ids: prop → hotspot → character →
     * `room.points`. Props and hotspots use **`lookAtPoint`** (not **`walkToPoint`**); characters use
     * **`talkPoint`** in frame space when set, else world feet.
-@@ -4567,6 +4862,30 @@
+@@ -4567,6 +4972,30 @@
        sb?.width ?? roomW,
        sb?.height ?? roomH,
      );
@@ -4019,7 +4403,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    /** Starts follow on the player’s feet (see `CharacterData.feet`). */
-@@ -4576,21 +4895,37 @@
+@@ -4576,21 +5005,37 @@
      }
      const vW = getInternalWidth();
      const vH = getInternalHeight();
@@ -4059,7 +4443,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.updatePathDebug();
      this.invokeOnUpdateHandlers(this.game.loop.delta / 1000);
    }
-@@ -4609,6 +4944,65 @@
+@@ -4609,6 +5054,65 @@
      }
    }
  
@@ -4125,7 +4509,15 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** Re-sorts props, characters, and hotspot zones by `zIndex` and optional `baseline` rules. */
    private updateRoomStackDepths(): void {
      if (this.roomStackEntities.length === 0) {
-@@ -4764,6 +5158,9 @@
+@@ -4761,9 +5265,17 @@
+     if (this.screenFadeRect) {
+       this.editorUiGuiObjects.add(this.screenFadeRect);
+     }
++    // Own change: the room shade is screen-fixed too. On the main camera (zoomed, origin at the centre) it was pushed
++    // up and left by half the screen and only covered the top-left quarter.
++    if (this.roomShadeRect) {
++      this.editorUiGuiObjects.add(this.roomShadeRect);
++    }
      if (this.customCursorSprite) {
        this.editorUiGuiObjects.add(this.customCursorSprite);
      }
@@ -4135,7 +4527,42 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      main.ignore(Array.from(this.editorUiGuiObjects));
      const nonGui = this.children.list.filter((o) => !this.editorUiGuiObjects.has(o));
-@@ -5032,14 +5429,16 @@
+@@ -4923,6 +5435,9 @@
+       return;
+     }
+ 
++    if (this.isOverWalkBlockingGui(pointer)) {
++      return;
++    }
+     if (!admitGameplayClick()) {
+       return;
+     }
+@@ -4930,6 +5445,24 @@
+     this.movePlayerToward(worldX, worldY);
+   };
+ 
++  /** Own change: true if the pointer is on a visible GUI image with `blocksWalk` (the HUD panel under the room). */
++  private isOverWalkBlockingGui(pointer: Phaser.Input.Pointer): boolean {
++    const { x, y } = (this.editorUiCamera ?? this.cameras.main).getWorldPoint(pointer.x, pointer.y);
++    const hit = (obj: Phaser.GameObjects.GameObject): boolean => {
++      if (!(obj as unknown as { visible?: boolean }).visible) {
++        return false;
++      }
++      const children = (obj as Phaser.GameObjects.Container).list as Phaser.GameObjects.GameObject[] | undefined;
++      if (Array.isArray(children) && children.some(hit)) {
++        return true;
++      }
++      return (
++        obj.getData('benneGuiBlocksWalk') === true && (obj as Phaser.GameObjects.Sprite).getBounds().contains(x, y)
++      );
++    };
++    return this.genericGuiOverlays.some((h) => h.gameObjects.some(hit));
++  }
++
+   /**
+    * Stops the current walk tween if any. When `emitStop` is true, emits {@link PLAYER_WALK_STOP}
+    * with reason `interrupted` (used when tearing down the scene).
+@@ -5032,14 +5565,16 @@
      this.beginPlayerWalkLeg(sprite, path, 0);
    }
  
@@ -4157,7 +4584,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      }
      const data = sprite.getData('character') as CharacterData | undefined;
      const resolved = data
-@@ -5048,8 +5447,8 @@
+@@ -5048,8 +5583,8 @@
            x: (sprite as Phaser.GameObjects.Sprite).frame.width * 0.5,
            y: (sprite as Phaser.GameObjects.Sprite).frame.height,
          };
@@ -4168,7 +4595,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      sprite.setData('feetLocalX', lx);
      sprite.setData('feetLocalY', ly);
      return { x: lx, y: ly };
-@@ -5082,11 +5481,11 @@
+@@ -5082,11 +5617,11 @@
          this.beginPlayerWalkLeg(sprite, path, legIndex + 1);
          return;
        }
@@ -4182,7 +4609,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (!getCharacterAnimationOverrideTag(sprite)) {
        playDirectionalAnimation(sprite, 'Walk', facing);
      } else {
-@@ -5154,6 +5553,16 @@
+@@ -5154,6 +5689,16 @@
      this.playerMoveTween = moveTween;
    }
  
@@ -4199,7 +4626,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    private finishPlayerWalk(sprite: DirectionalCharacterSprite, facing: CharacterFacing): void {
      this.currentPlayerPath = null;
      if (!getCharacterAnimationOverrideTag(sprite)) {
-@@ -5260,7 +5669,7 @@
+@@ -5260,7 +5805,7 @@
          this.beginNpcWalkLeg(sprite, path, legIndex + 1, onArrive);
          return;
        }
@@ -4208,7 +4635,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        if (sprite instanceof Phaser.GameObjects.Sprite && sprite.anims) {
          if (!getCharacterAnimationOverrideTag(sprite as Phaser.GameObjects.Sprite)) {
            playDirectionalAnimation(sprite as DirectionalCharacterSprite, 'Idle', facing);
-@@ -5272,7 +5681,7 @@
+@@ -5272,7 +5817,7 @@
        return;
      }
  
@@ -4217,7 +4644,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (sprite instanceof Phaser.GameObjects.Sprite && sprite.anims) {
        if (!getCharacterAnimationOverrideTag(sprite as Phaser.GameObjects.Sprite)) {
          playDirectionalAnimation(sprite as DirectionalCharacterSprite, 'Walk', facing);
-@@ -5594,6 +6003,11 @@
+@@ -5594,6 +6139,11 @@
        // sheets (the typical BENNE workflow) each frame already covers the full room width
        // and height, so no explicit setDisplaySize is needed.
        const sprite = this.add.sprite(spawnX, spawnY, textureKey).setOrigin(0, 0);
@@ -4229,7 +4656,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        const jsonVisible = spawn.data.visible !== false;
        const jsonAlpha = spawn.data.alpha ?? 1;
        sprite.setVisible(readSavedPropVisible(manager, data.room.id, spawn.id, jsonVisible));
-@@ -5675,7 +6089,9 @@
+@@ -5675,7 +6225,9 @@
        return;
      }
  
@@ -4240,7 +4667,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const poly = new Phaser.Geom.Polygon(flat);
      sprite.setInteractive({
        hitArea: poly,
-@@ -5683,8 +6099,8 @@
+@@ -5683,8 +6235,8 @@
        useHandCursor: !isBenneGameCursorAsepriteEnabled(getGameSettings()),
      });
  
@@ -4251,7 +4678,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
          return;
        }
        if (this.isPlayerPointerBlocked()) {
-@@ -5692,12 +6108,24 @@
+@@ -5692,12 +6244,24 @@
        }
        const profile = getEffectiveInputProfile(getGameSettings());
        const manager = resolveGameStateManager(this.game);
@@ -4276,7 +4703,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        );
        if (resolution.kind === 'none') {
          return;
-@@ -5742,10 +6170,193 @@
+@@ -5742,10 +6306,193 @@
        if (resolution.consumeActive) {
          manager.clearActiveVerb();
        }
@@ -4471,7 +4898,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * Dispatches the **look** verb on this prop (same as a primary-button look click). Does not move or rotate the player.
     */
-@@ -5808,8 +6419,8 @@
+@@ -5808,8 +6555,8 @@
        return;
      }
  
@@ -4482,7 +4909,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
          return;
        }
        if (this.isPlayerPointerBlocked()) {
-@@ -5818,12 +6429,24 @@
+@@ -5818,12 +6565,24 @@
        const handlers = getHotspotVerbHandlers(hotspot);
        const profile = getEffectiveInputProfile(getGameSettings());
        const manager = resolveGameStateManager(this.game);
@@ -4507,7 +4934,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        );
        if (resolution.kind === 'none') {
          return;
-@@ -5887,7 +6510,7 @@
+@@ -5887,7 +6646,7 @@
      const geom = new Phaser.Geom.Polygon(flat);
      zone.setInteractive(geom, Phaser.Geom.Polygon.Contains);
      zone.input!.cursor = isBenneGameCursorAsepriteEnabled(getGameSettings()) ? 'none' : 'pointer';
@@ -4516,7 +4943,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      this.roomStackEntities.push({
        kind: 'hotspot',
-@@ -5918,6 +6541,7 @@
+@@ -5918,6 +6677,7 @@
      }
  
      const sprite = this.add.image(0, 0, spawn.textureKey);
@@ -4524,7 +4951,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const feet = resolveCharacterFeetLocal(spawn.data, sprite as Phaser.GameObjects.Sprite);
      const manager = resolveGameStateManager(this.game);
      // Saved feet world position (from a prior flush) overrides the room JSON `(x, y)` — same
-@@ -5964,6 +6588,11 @@
+@@ -5964,6 +6724,11 @@
      const createdAnims = sprite.anims.createFromAseprite(spawn.textureKey);
      setupCharacterAsepritePlayback(sprite, spawn.data, createdAnims);
      attachDirectionalAnimationApi(sprite);
@@ -4536,7 +4963,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      const animBase = spawn.initialAnimation ?? 'Idle';
      const facing = resolveSpawnIdleFacing(sprite, spawn.initialFacing);
-@@ -6025,19 +6654,40 @@
+@@ -6025,19 +6790,40 @@
      const handlers = getCharacterVerbHandlers(spawn.data);
  
      const colliderPts = spawn.data.collider?.points;
@@ -4581,7 +5008,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
          return;
        }
        if (this.isPlayerPointerBlocked()) {
-@@ -6045,12 +6695,24 @@
+@@ -6045,12 +6831,24 @@
        }
        const profile = getEffectiveInputProfile(getGameSettings());
        const manager = resolveGameStateManager(this.game);
@@ -4606,7 +5033,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        );
        if (resolution.kind === 'none') {
          return;
-@@ -6118,8 +6780,23 @@
+@@ -6118,8 +6916,23 @@
        if (resolution.consumeActive) {
          manager.clearActiveVerb();
        }
@@ -4631,7 +5058,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    private setupCustomGameCursor(): void {
-@@ -6133,7 +6810,10 @@
+@@ -6133,7 +6946,10 @@
      const idleKey = cursorPhaserAnimationKey(idleAuthor);
      const activeKey = cursorPhaserAnimationKey(activeAuthor);
  
@@ -4643,7 +5070,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const remappedCursorAnimations: CharacterAnimationsConfig | undefined = cfg.animations
        ? Object.fromEntries(
            Object.entries(cfg.animations).map(([k, v]) => [cursorPhaserAnimationKey(k), v]),
-@@ -6157,6 +6837,15 @@
+@@ -6157,6 +6973,15 @@
      sprite.play(idleKey);
      this.customCursorSprite = sprite;
      this.lastCustomCursorVisualKey = null;
@@ -4659,7 +5086,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      gameEvents.on(GAME_STATE_ACTIVE_INVENTORY_ITEM_CHANGED_EVENT, this.onCustomGameStateForCursor);
      gameEvents.on(GAME_STATE_ACTIVE_VERB_CHANGED_EVENT, this.onCustomGameStateForCursor);
-@@ -6170,6 +6859,9 @@
+@@ -6170,6 +6995,9 @@
      }
      this.customCursorSprite.destroy();
      this.customCursorSprite = null;
@@ -4669,7 +5096,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.lastCustomCursorVisualKey = null;
      gameEvents.off(GAME_STATE_ACTIVE_INVENTORY_ITEM_CHANGED_EVENT, this.onCustomGameStateForCursor);
      gameEvents.off(GAME_STATE_ACTIVE_VERB_CHANGED_EVENT, this.onCustomGameStateForCursor);
-@@ -6182,6 +6874,42 @@
+@@ -6182,6 +7010,42 @@
    }
  
    /**
@@ -4712,7 +5139,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * When an inventory item is active and a cursor Aseprite tag resolves (JSON {@link InventoryItemData.cursorAnimation}
     * or a persisted scripting override), returns texture + Phaser animation key; otherwise `null` (verb cursor).
     */
-@@ -6322,6 +7050,7 @@
+@@ -6322,6 +7186,7 @@
      } else {
        applyGameCursorSpriteHotspot(sprite, pointer, settings.cursor!);
      }
@@ -5706,7 +6133,19 @@ diff -ruN src/types/gameState.ts src/types/gameState.ts
 diff -ruN src/types/gui.ts src/types/gui.ts
 --- src/types/gui.ts
 +++ src/types/gui.ts
-@@ -287,6 +287,11 @@
+@@ -268,6 +268,11 @@
+   y: number;
+   zIndex?: number;
+   visible?: boolean;
++  /**
++   * Own change: a click on the floor does not walk when it falls on this image (a HUD panel drawn over the bottom of the
++   * screen), without the image taking any input: buttons, and dialogs on top of it, work as usual.
++   */
++  blocksWalk?: boolean;
+   /** Optional width/height for grid alignment when the sheet size should not drive the cell box. */
+   width?: number;
+   height?: number;
+@@ -287,6 +292,11 @@
    /** Optional extra clips from the GUI sheet (Aseprite tags). */
    animations?: GuiSpriteAnimationsMap;
    gridPlacement?: GuiGridPlacement;
@@ -5718,7 +6157,7 @@ diff -ruN src/types/gui.ts src/types/gui.ts
  }
  
  /** Per-interaction sheet tags; values are Aseprite tag names on this GUI’s sheet. */
-@@ -583,8 +588,17 @@
+@@ -583,8 +593,17 @@
    | GuiTriggerControl
    | GuiGridControl;
  
@@ -5736,7 +6175,7 @@ diff -ruN src/types/gui.ts src/types/gui.ts
    /** BenneScript handle name, when the generated one doesn't fit (docs/bennescript-ergonomics-refactor.md §7.2). */
    scriptName?: string;
    name: string;
-@@ -621,6 +635,12 @@
+@@ -621,6 +640,12 @@
     */
    modal?: boolean;
    /**
