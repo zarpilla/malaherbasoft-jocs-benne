@@ -31,10 +31,19 @@ def ponytail(fg, p, pts, H):
     fg.ell(x, y, 1.8, 1.4, SCRUNCHIE, 2.6, amp=1.2)
 
 
+def vent(p):
+    """El balanceig dels cabells llargs en caminar (px de disseny, a la punta), una mica endarrerit respecte del pas: de
+    cara i d'esquena, de costat a costat, una vegada per cicle; de perfil, cap enrere, i una mica més a cada passa."""
+    if p.walk is None:
+        return 0.0
+    ph = 2 * math.pi * p.walk / 6 - 0.9
+    return 1.3 + 1.1 * math.sin(2 * ph) if p.f == 'L' else 1.5 * math.sin(ph)
+
+
 def iri_hair_back(fg, p, spec):
     """La cua, darrere del cap (de cara i de perfil)."""
     hx, hy = p.head
-    sway = 0.0 if p.walk is None else math.sin(2 * math.pi * p.walk / 6) * 1.2
+    sway = vent(p) * 1.2
     if p.f == 'D':
         ponytail(fg, p, [(hx + 5.0, hy - 5.5), (hx + 8.4, hy - 2.0), (hx + 9.2 + sway * 0.3, hy + 3.0), (hx + 8.4 + sway * 0.6, hy + 8.0)], HAIR_SHORT)
     elif p.f == 'L':
@@ -61,7 +70,7 @@ def iri_hair(fg, p, spec):
         fg.ell(hx, hy - 0.8, 7.5, 7.8, H, 1.8, amp=1.6, lvlfn=tex)
         for x in range(int(hx - 5), int(hx + 6), 2):                              # pentinat cap a la goma
             fg.shade(x, hy - 1 + abs(x - hx) * 0.3, -0.6, H)
-        sway = 0.0 if p.walk is None else math.sin(2 * math.pi * p.walk / 6) * 1.2
+        sway = vent(p) * 1.2
         ponytail(fg, p, [(hx, hy - 3.6), (hx + 0.4, hy + 1.0), (hx + sway * 0.6, hy + 6.0), (hx + sway, hy + 11.0)], H)
 
 
@@ -595,9 +604,11 @@ def vet_hair_back(fg, p, spec, H):
     hx, hy = p.head
     tex = hair_lvl(hx - 1, hy - 2, 5.4, k=1.1, strands=0.5, freq=1.9)
     if p.f == 'D':
-        fg.poly([(hx - 8.0, hy - 1), (hx + 8.0, hy - 1), (hx + 9.0, hy + 11), (hx - 9.0, hy + 11)], H, 1.6, lvlfn=tex)
+        v = vent(p)
+        fg.poly([(hx - 8.0, hy - 1), (hx + 8.0, hy - 1), (hx + 9.0 + v, hy + 11), (hx - 9.0 + v, hy + 11)], H, 1.6, lvlfn=tex)
     elif p.f == 'L':
-        fg.poly([(hx - 1, hy - 2), (hx + 8.0, hy - 2), (hx + 8.6, hy + 12), (hx + 1, hy + 11)], H, 1.8, lvlfn=tex)
+        v = vent(p)
+        fg.poly([(hx - 1, hy - 2), (hx + 8.0, hy - 2), (hx + 8.6 + v, hy + 12), (hx + 1 + v * 0.6, hy + 11)], H, 1.8, lvlfn=tex)
 
 
 def vet_hair(fg, p, spec, H):
@@ -615,7 +626,8 @@ def vet_hair(fg, p, spec, H):
         fg.poly([(hx - 5.4, hy - 4.6), (hx + 1.0, hy - 7.4), (hx - 1.0, hy - 2.0), (hx - 5.0, hy - 1.2)], H, 2.8)
     else:
         fg.ell(hx, hy - 0.4, 7.8, 8.4, H, 2.4, amp=1.6, lvlfn=tex)
-        fg.poly([(hx - 8.0, hy + 2), (hx + 8.0, hy + 2), (hx + 8.6, hy + 12), (hx - 8.6, hy + 12)], H, 2.2, lvlfn=tex)
+        v = vent(p)
+        fg.poly([(hx - 8.0, hy + 2), (hx + 8.0, hy + 2), (hx + 8.6 + v, hy + 12), (hx - 8.6 + v, hy + 12)], H, 2.2, lvlfn=tex)
 
 
 def vet_bun(fg, p, spec, H):
@@ -1475,3 +1487,46 @@ def neta(facing='D', talk=False, estat='', k=0, davantal=False):
             if (i + k) % 3 != 0:
                 P[mx, my] = (214, 170, 100, 255)
     return img
+
+
+# ─── Postures (tasca 363; el mecanisme és a hd/characters.py) ────────────────
+
+_DRETA = dict(kn=[(20.4, 66), (28.6, 66)], an=[(20.0, 80), (29.0, 80)], hipx=0.6, shx=-0.3, shy=[0.2, 0.0], cap=(0, 0),
+              el=[(12.8, 41.0), (36.2, 41.0)], wr=[(12.4, 50.4), (36.6, 50.4)],
+              side=[((1.5, 10.4), (0.0, 19.8)), ((-1.5, 10.4), (-2.2, 19.8))])
+_OBERTA = dict(_DRETA, kn=[(19.4, 66), (29.6, 66)], an=[(18.4, 80), (30.6, 80)])
+_JUNTES = dict(_DRETA, kn=[(21.6, 66), (27.4, 66)], an=[(21.8, 80), (27.4, 80)], el=[(13.0, 40.8), (36.0, 40.8)],
+               wr=[(21.2, 46.6), (27.8, 46.6)], junts=True, side=[((0.8, 10.6), (-6.2, 16.8)), ((0.0, 10.4), (-6.8, 16.4))],
+               back=dict(el=[(12.2, 40.6), (36.8, 40.8)], wr=[(19.6, 47.6), (29.4, 47.8)]))
+_MALUC = dict(el=[(12.2, 40.8), (41.2, 39.2)], wr=[(11.8, 50.2), (34.8, 46.0)],
+              side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))])
+_MALUC_E = dict(el=[(7.8, 39.2), (36.6, 41.0)], wr=[(14.2, 46.0), (36.8, 50.4)])
+_MALUCS = dict(el=[(8.8, 39.6), (40.2, 39.6)], wr=[(14.2, 46.2), (34.8, 46.2)],
+               side=[((5.4, 9.6), (0.4, 16.6)), ((4.6, 9.6), (0.0, 16.4))])
+_OIDA = dict(el=[(12.8, 41.0), (40.6, 32.6)], wr=[(12.4, 50.4), (35.0, 22.6)],      # la mà a l'orella (de la dreta)
+             side=[((-6.4, 4.2), (-0.4, -4.6)), ((-1.5, 10.4), (-2.2, 19.8))])
+_OIDA_E = dict(el=[(8.4, 32.6), (36.2, 41.0)], wr=[(14.0, 22.6), (36.6, 50.4)], side=_OIDA['side'])
+_CLATELL = dict(el=[(12.8, 41.0), (40.2, 36.8)], wr=[(12.4, 50.6), (33.2, 28.6)],
+                side=[((-5.2, 8.6), (0.4, 0.6)), ((-1.5, 10.4), (-2.2, 19.8))],
+                back=dict(wr=[(12.4, 50.6), (32.0, 28.4)]))
+
+# Quiets, de base i el que fan de tant en tant. (En Rius, en Ballester i en Bonfill tenen, a més, el seu ganxo `pose`,
+# que mana sobre el braç que mou.)
+POSTURES = {
+    'iri': (dict(_DRETA, kn=[(20.0, 66), (28.8, 66)]), dict(_DRETA, **_OIDA)),                  # la mà als auriculars
+    'vet': (dict(_DRETA), dict(_DRETA, **_MALUC)),
+    'marcel': (dict(_JUNTES, shy=[0.8, 0.8], cap=(0, 0.6)), dict(_DRETA, shy=[0.8, 0.8], cap=(0, 0.6))),
+    'tomas': (dict(_OBERTA, **_MALUCS), dict(_OBERTA)),
+    'soler': (dict(_OBERTA, el=[(10.4, 40.4), (38.8, 40.4)], wr=[(18.0, 45.8), (31.2, 45.8)], cap=(0, -0.4), junts=True,
+                   side=[((1.6, 10.4), (-5.2, 15.6)), ((0.8, 10.4), (-5.6, 15.2))],
+                   back=dict(el=[(10.6, 40.0), (38.4, 40.0)], wr=[(17, 45), (32, 45)])), dict(_OBERTA, cap=(0, -0.4))),
+    'empleat': (dict(_DRETA, shy=[1.0, 1.0], cap=(0, 1.0)), dict(_DRETA, **_CLATELL, shy=[1.0, 0.4], cap=(0, 1.2))),
+    'nen': (dict(_OBERTA), dict(_OBERTA, **_MALUCS)),
+    'bonfill': (dict(_JUNTES, cap=(0, -0.6)), dict(_DRETA, cap=(0, -0.6))),
+    'rius': (dict(_OBERTA), dict(_OBERTA, **_MALUC_E)),
+    'ballester': (dict(_OBERTA), dict(_OBERTA, **_MALUC_E)),
+    'pons': (dict(_JUNTES, shy=[0.4, 0.4], cos=dict(hip=7.4)), dict(_DRETA, shy=[0.4, 0.4])),   # (la jaqueta, dins de la faldilla)
+    'recepcionista': (dict(_JUNTES), dict(_DRETA, **_OIDA_E)),                                # la mà a l'auricular
+}
+# De perfil, la roba que feia un prestatge davant del coll (`pendent`, a hd/characters.py).
+PENDENT = ('vet', 'bonfill', 'pons', 'recepcionista', 'tomas', 'ballester')

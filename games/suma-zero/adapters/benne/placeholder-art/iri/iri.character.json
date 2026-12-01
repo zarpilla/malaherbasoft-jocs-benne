@@ -128,6 +128,57 @@
       "loop": false,
       "frameDuration": 260
     },
+    "PosaL": {
+      "loop": false
+    },
+    "PosaD": {
+      "loop": false
+    },
+    "PosaU": {
+      "loop": false
+    },
+    "PosaDL": {
+      "loop": false
+    },
+    "PosaUL": {
+      "loop": false
+    },
+    "PesAD": {
+      "loop": false
+    },
+    "PesAU": {
+      "loop": false
+    },
+    "PesADL": {
+      "loop": false
+    },
+    "PesAUL": {
+      "loop": false
+    },
+    "PesBD": {
+      "loop": false
+    },
+    "PesBU": {
+      "loop": false
+    },
+    "PesBDL": {
+      "loop": false
+    },
+    "PesBUL": {
+      "loop": false
+    },
+    "PesCD": {
+      "loop": false
+    },
+    "PesCU": {
+      "loop": false
+    },
+    "PesCDL": {
+      "loop": false
+    },
+    "PesCUL": {
+      "loop": false
+    },
     "AgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -228,6 +279,57 @@
       "loop": false,
       "frameDuration": 260
     },
+    "SenseAuricularsPosaL": {
+      "loop": false
+    },
+    "SenseAuricularsPosaD": {
+      "loop": false
+    },
+    "SenseAuricularsPosaU": {
+      "loop": false
+    },
+    "SenseAuricularsPosaDL": {
+      "loop": false
+    },
+    "SenseAuricularsPosaUL": {
+      "loop": false
+    },
+    "SenseAuricularsPesAD": {
+      "loop": false
+    },
+    "SenseAuricularsPesAU": {
+      "loop": false
+    },
+    "SenseAuricularsPesADL": {
+      "loop": false
+    },
+    "SenseAuricularsPesAUL": {
+      "loop": false
+    },
+    "SenseAuricularsPesBD": {
+      "loop": false
+    },
+    "SenseAuricularsPesBU": {
+      "loop": false
+    },
+    "SenseAuricularsPesBDL": {
+      "loop": false
+    },
+    "SenseAuricularsPesBUL": {
+      "loop": false
+    },
+    "SenseAuricularsPesCD": {
+      "loop": false
+    },
+    "SenseAuricularsPesCU": {
+      "loop": false
+    },
+    "SenseAuricularsPesCDL": {
+      "loop": false
+    },
+    "SenseAuricularsPesCUL": {
+      "loop": false
+    },
     "SenseAuricularsAgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -265,6 +367,38 @@
         18
       ],
       "after": 6
+    },
+    {
+      "animation": "Posa",
+      "every": [
+        18,
+        40
+      ],
+      "after": 5
+    },
+    {
+      "animation": "PesA",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesB",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesC",
+      "every": [
+        24,
+        60
+      ],
+      "after": 4
     }
   ]
 }
