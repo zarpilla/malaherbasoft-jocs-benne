@@ -199,6 +199,33 @@
     "PesCUL": {
       "loop": false
     },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBD": {
+      "loop": false
+    },
+    "GiraBU": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
+    },
     "LlunyIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -348,6 +375,33 @@
       "loop": false
     },
     "LlunyPesCUL": {
+      "loop": false
+    },
+    "LlunyGiraAL": {
+      "loop": false
+    },
+    "LlunyGiraAD": {
+      "loop": false
+    },
+    "LlunyGiraAU": {
+      "loop": false
+    },
+    "LlunyGiraADL": {
+      "loop": false
+    },
+    "LlunyGiraAUL": {
+      "loop": false
+    },
+    "LlunyGiraBL": {
+      "loop": false
+    },
+    "LlunyGiraBD": {
+      "loop": false
+    },
+    "LlunyGiraBU": {
+      "loop": false
+    },
+    "LlunyGiraBDL": {
       "loop": false
     },
     "BrutIdleL": {
@@ -501,6 +555,33 @@
     "BrutPesCUL": {
       "loop": false
     },
+    "BrutGiraAL": {
+      "loop": false
+    },
+    "BrutGiraAD": {
+      "loop": false
+    },
+    "BrutGiraAU": {
+      "loop": false
+    },
+    "BrutGiraADL": {
+      "loop": false
+    },
+    "BrutGiraAUL": {
+      "loop": false
+    },
+    "BrutGiraBL": {
+      "loop": false
+    },
+    "BrutGiraBD": {
+      "loop": false
+    },
+    "BrutGiraBU": {
+      "loop": false
+    },
+    "BrutGiraBDL": {
+      "loop": false
+    },
     "LlunyBrutIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -651,6 +732,33 @@
     },
     "LlunyBrutPesCUL": {
       "loop": false
+    },
+    "LlunyBrutGiraAL": {
+      "loop": false
+    },
+    "LlunyBrutGiraAD": {
+      "loop": false
+    },
+    "LlunyBrutGiraAU": {
+      "loop": false
+    },
+    "LlunyBrutGiraADL": {
+      "loop": false
+    },
+    "LlunyBrutGiraAUL": {
+      "loop": false
+    },
+    "LlunyBrutGiraBL": {
+      "loop": false
+    },
+    "LlunyBrutGiraBD": {
+      "loop": false
+    },
+    "LlunyBrutGiraBU": {
+      "loop": false
+    },
+    "LlunyBrutGiraBDL": {
+      "loop": false
     }
   },
   "defaultVerb": "talkTo",
@@ -701,6 +809,22 @@
         60
       ],
       "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        16,
+        34
+      ],
+      "after": 6
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        16,
+        34
+      ],
+      "after": 6
     }
   ],
   "speechColor": "#ffffff"

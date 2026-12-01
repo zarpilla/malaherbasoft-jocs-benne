@@ -92,7 +92,7 @@ def durations(tags, walk=(90, 90), talk=140, idle=None, extra=None):
     for t, _ in tags:
         a = {'loop': True}
         base = t.replace('Lluny', '', 1) if t.startswith('Lluny') else t
-        if re.search(r'(%s)(L|D|U|DL|UL)$' % '|'.join(GESTOS), base):  # el temps de cada fotograma és al full (GESTOS)
+        if re.search(r'(%s)(L|D|U|DL|UL)$' % '|'.join(AL_FULL), base):  # el temps de cada fotograma és al full (GESTOS)
             a = {'loop': False}
         elif 'Blink' in base or 'Look' in base or 'Consola' in base:   # micro-accions: un sol cop i torna a l'Idle
             a = {'loop': False, 'frameDuration': 75 if 'Blink' in base else 260}
@@ -130,8 +130,8 @@ def write(cid, tags, extra):
         sheet.paste(img, ((i % cols) * w, (i // cols) * h))
 
     def gest_de(nom):
-        return next((g for g in GESTOS if nom.rstrip('LDU').endswith(g)), None)
-    ms = [m for nom, imgs in tags for m in ([x[4] for x in GESTOS.get(gest_de(nom), ())] or [100] * len(imgs))]
+        return next((g for g in AL_FULL if nom.rstrip('LDU').endswith(g)), None)
+    ms = [m for nom, imgs in tags for m in (AL_FULL.get(gest_de(nom)) or [100] * len(imgs))]
     d = OUT / cid
     d.mkdir(parents=True, exist_ok=True)
     sheet.save(d / f'{cid}.png')
@@ -218,11 +218,41 @@ IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', '
                 {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 
 
+# Gira: tomba el cos a mig perfil (o de cara) una estona, com qui mira una altra cosa, i torna. Mai d'esquena. Són els
+# mateixos dibuixos de l'Idle: {animació: {com està: (com es posa, emmirallat)}}.
+GIRA = {
+    'GiraA': {'D': ('DL', False), 'DL': ('D', False), 'L': ('DL', False), 'UL': ('L', False), 'U': ('UL', False)},
+    'GiraB': {'D': ('DL', True), 'DL': ('L', False), 'L': ('D', False), 'U': ('UL', True)},
+}
+GIRA_MS = (650, 650, 650, 650)
+# El temps de cada fotograma de les animacions que el porten al full (sense `frameDuration` al .character.json).
+AL_FULL = {**{n: [x[4] for x in passos] for n, passos in GESTOS.items()}, **{n: list(GIRA_MS) for n in GIRA}}
+# Cada quant es gira, segons el caràcter (hd/personatges.py, CARACTER). Les protagonistes, només quan fa estona que són
+# quietes i que el ratolí no es mou (`pointer`; si es mou, tornen de seguida).
+CADA_QUANT = {
+    'nervios': {'every': [8, 18], 'after': 4}, 'normal': {'every': [16, 34], 'after': 6},
+    'quiet': {'every': [34, 70], 'after': 12}, 'protagonista': {'every': [14, 30], 'after': 8, 'pointer': 8},
+}
+
+
+def idle_actions(cid):
+    return IDLE_ACTIONS + [{'animation': n, **CADA_QUANT[P.CARACTER.get(cid, 'normal')]} for n in GIRA]
+
+
+def mirall(img, fx):
+    """El fotograma emmirallat, amb els peus (a x = `fx`) al mateix lloc."""
+    out = Image.new('RGBA', img.size, CLEAR)
+    out.alpha_composite(img.transpose(Image.Transpose.FLIP_LEFT_RIGHT).crop((max(0, img.width - 1 - 2 * fx), 0, img.width, img.height)),
+                        (max(0, 2 * fx - (img.width - 1)), 0))
+    return out
+
+
 def amb_pesos(cid, spec):
     """L'especificació amb la postura de base de `cid` (el pes al mig), i les postures dels GESTOS."""
     base, gest = P.POSTURES[cid]
     mig, a, b = pesos(base)
-    return {**spec, 'posa': mig, 'pendent': cid in P.PENDENT, 'mans_davant': cid in P.MANS_DAVANT}, {'gest': sobre_els_peus(gest, mig), 'a': a, 'b': b}
+    return {**spec, 'posa': mig, 'pendent': cid in P.PENDENT, 'mans_davant': cid in P.MANS_DAVANT}, {
+        'gest': sobre_els_peus(gest, mig), 'a': a, 'b': b, 'sense_mirall': cid in P.SENSE_MIRALL}
 
 
 def person_tags(spec_of, dirs=DIRS, consola=False, agafa=False, gestos=None):
@@ -274,6 +304,15 @@ def person_tags(spec_of, dirs=DIRS, consola=False, agafa=False, gestos=None):
             for f in dirs:
                 if f != 'L' or nom == 'Posa':
                     out.append((f'{nom}{f}', [lambda f=f, q=q, k=k, r=r, u=u: respira(dibuixa(f, q, k, u), r) for q, k, r, u, _ in passos]))
+        for nom, com in GIRA.items() if gestos else ():
+            for f in dirs:
+                if f in com and not (com[f][1] and gestos['sense_mirall']):
+                    g, m = com[f]
+
+                    def gira(g=g, m=m, k=0.0):
+                        img = respira(person(spec_of(), g), k)
+                        return mirall(img, rnd(25 * img.width / 49)) if m else img
+                    out.append((f'{nom}{f}', [lambda k=k, gira=gira: gira(k=k) for k in RESPIRA]))
         # el gest d'acció (agafar, fer servir, donar una cosa de la sala): el fa sol el runtime comú
         if agafa:
             for f in dirs:
@@ -438,7 +477,7 @@ BARRIL_ANIMS = {'PortaBarrilL': {'frameDuration': 110}, 'BuidaBarrilL': {'loop':
 DAVANT_SEU = -90
 
 
-def person_extra(walk_speed, verb, anims, seu=False, consola=False):
+def person_extra(walk_speed, verb, anims, seu=False, consola=False, idle=IDLE_ACTIONS):
     m = PERSONA
     fx, fy = m.feet
     poly = [(15, 2), (35, 2), (37, 50), (33, 85), (16, 85), (12, 50)]
@@ -448,7 +487,7 @@ def person_extra(walk_speed, verb, anims, seu=False, consola=False):
         'feet': {'x': fx, 'y': fy}, 'collider': {'points': [m.pt(x, y) for x, y in poly]},
         'animations': anims, 'defaultVerb': verb,
         # quan és quiet, de tant en tant parpelleja i, si fa estona, mira al voltant (el motor salta la que no hi és)
-        'idleActions': IDLE_ACTIONS
+        'idleActions': idle
         + ([{'animation': 'Consola', 'every': [18, 36], 'after': 10}] if consola else []),
     }
 
@@ -472,7 +511,7 @@ def persona(cid, robes, walk_speed, verb, seu=None, walk=(90, 90), dirs=('L', 'D
     anims = durations(tags, walk=walk, idle=IDLE_MS, extra={'Seu': 500})
     for n, camps in (gestos[1] if gestos else {}).items():
         anims[f'Lluny{n}'].update(camps)
-    return write(cid, tags, person_extra(walk_speed, verb, anims, seu=bool(seu), consola=cid in AMB_CONSOLA))
+    return write(cid, tags, person_extra(walk_speed, verb, anims, seu=bool(seu), consola=cid in AMB_CONSOLA, idle=idle_actions(cid)))
 
 
 # ─── En Diu, en Dividend i en Fidel ──────────────────────────────────────────

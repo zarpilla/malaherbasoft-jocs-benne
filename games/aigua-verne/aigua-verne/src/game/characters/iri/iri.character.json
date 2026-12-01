@@ -199,6 +199,27 @@
     "PesCUL": {
       "loop": false
     },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
+    },
     "AgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -368,6 +389,27 @@
       "loop": false
     },
     "LlunyPesCUL": {
+      "loop": false
+    },
+    "LlunyGiraAL": {
+      "loop": false
+    },
+    "LlunyGiraAD": {
+      "loop": false
+    },
+    "LlunyGiraAU": {
+      "loop": false
+    },
+    "LlunyGiraADL": {
+      "loop": false
+    },
+    "LlunyGiraAUL": {
+      "loop": false
+    },
+    "LlunyGiraBL": {
+      "loop": false
+    },
+    "LlunyGiraBDL": {
       "loop": false
     },
     "LlunyAgafaL": {
@@ -541,6 +583,27 @@
     "GalaPesCUL": {
       "loop": false
     },
+    "GalaGiraAL": {
+      "loop": false
+    },
+    "GalaGiraAD": {
+      "loop": false
+    },
+    "GalaGiraAU": {
+      "loop": false
+    },
+    "GalaGiraADL": {
+      "loop": false
+    },
+    "GalaGiraAUL": {
+      "loop": false
+    },
+    "GalaGiraBL": {
+      "loop": false
+    },
+    "GalaGiraBDL": {
+      "loop": false
+    },
     "GalaAgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -712,6 +775,27 @@
     "LlunyGalaPesCUL": {
       "loop": false
     },
+    "LlunyGalaGiraAL": {
+      "loop": false
+    },
+    "LlunyGalaGiraAD": {
+      "loop": false
+    },
+    "LlunyGalaGiraAU": {
+      "loop": false
+    },
+    "LlunyGalaGiraADL": {
+      "loop": false
+    },
+    "LlunyGalaGiraAUL": {
+      "loop": false
+    },
+    "LlunyGalaGiraBL": {
+      "loop": false
+    },
+    "LlunyGalaGiraBDL": {
+      "loop": false
+    },
     "LlunyGalaAgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -781,6 +865,24 @@
         60
       ],
       "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
     }
   ],
   "speechColor": "#f2a65c"

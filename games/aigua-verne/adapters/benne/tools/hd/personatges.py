@@ -925,7 +925,7 @@ def _rp(fg, X, Y, mat, lvl):
 def glasses(frame=STEELB, rnd=True, lvl=1.6):
     """Ulleres: la muntura d'un píxel al voltant de cada ull (els ulls es veuen a dins) i el pont."""
     def hook(fg, p, spec):
-        if p.f == 'U':
+        if p.f == 'U' or _encara_no(p):
             return
         x0, x1, ey, w = _eye_box(fg, p)
         for xa in [x for x in (x0, x1) if x is not None]:
@@ -1122,8 +1122,15 @@ def capitana_hair(fg, p, spec):
         hair_cap(HAIR_WHITE, fringe=-0.4, lvl=1.9)(fg, p, spec)
 
 
+def _encara_no(p):
+    """En 3/4, el que va sobre la cara es pinta després de girar la figura (ganxo `cara`), no amb el cabell."""
+    return getattr(p, 'q', None) == 'DL' and not getattr(p, 'despres', False)
+
+
 def eye_patch(fg, p, spec):
     """El pegat a l'ull (el de la dreta de la Capitana, el de l'esquerra de la imatge) i la cinta."""
+    if _encara_no(p):
+        return
     if p.f == 'U':
         hx, hy = p.head
         fg.line(hx - 7, hy - 1, hx + 7, hy - 2.6, PATCH_BLACK, 2.0)
@@ -1174,7 +1181,7 @@ def capitana_arm(fg, p, spec, i):
 CAPITANA = {
     'skin': SKIN_OLD, 'legs': TROUSER, 'top': NAVY_COAT, 'shoes': BOOT, 'brow': (190, 190, 196), 'thin': -0.3,
     'iris': (70, 90, 110), 'lip': (150, 84, 84),
-    'hooks': {'hair': hooks(capitana_hair, captain_cap, eye_patch),
+    'hooks': {'hair': hooks(capitana_hair, captain_cap, eye_patch), 'cara': eye_patch,
               'torso': coat(NAVY_COAT, 70, 3.4), 'over': capitana_over, 'arm': capitana_arm},
 }
 
@@ -1306,7 +1313,7 @@ def juana_leg_side(fg, p, spec, leg, dl):
 JUANA = {
     'skin': SKIN_PALE, 'legs': CORD, 'top': VEST, 'sleeve': SHIRT_LB, 'shoes': RUBBER_G, 'thin': 0.6,
     'brow': (110, 104, 104), 'iris': (60, 90, 70), 'lip': (166, 96, 96),
-    'hooks': {'hair': hooks(juana_hair, glasses(STEELB, True, 1.4)), 'over': juana_over,
+    'hooks': {'hair': hooks(juana_hair, glasses(STEELB, True, 1.4)), 'cara': glasses(STEELB, True, 1.4), 'over': juana_over,
               'leg_deco': juana_leg, 'leg_deco_side': juana_leg_side},
 }
 
@@ -1722,7 +1729,7 @@ def holm_hair(fg, p, spec):
 HOLM = {
     'skin': SKIN_SALLOW, 'legs': SUIT_GREY, 'top': SUIT_GREY, 'shoes': BLACK_SHOE, 'thin': 0.6,
     'brow': (30, 24, 22), 'iris': (60, 70, 80), 'lip': (140, 96, 96), 'tie': TIE_DARK,
-    'hooks': {'hair': hooks(holm_hair, glasses(STEELB, False, 2.2)), 'over': verne_over},
+    'hooks': {'hair': hooks(holm_hair, glasses(STEELB, False, 2.2)), 'cara': glasses(STEELB, False, 2.2), 'over': verne_over},
 }
 
 
@@ -2289,3 +2296,10 @@ POSTURES = {
 PENDENT = ('tomas', 'verne', 'holm')
 # Els braços que passen per davant del cos, per sobre de la roba que es pinta a l'últim (el cinturó, la samarreta, l'armilla).
 MANS_DAVANT = ('iri', 'vet', 'juana', 'tomas', 'rosa', 'verne')
+# Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal.
+CARACTER = {
+    'iri': 'protagonista', 'vet': 'protagonista', 'tomas': 'nervios', 'rosa': 'nervios',
+    'capitana': 'quiet', 'holm': 'quiet', 'kessel': 'quiet', 'quim': 'quiet',
+}
+# Els que no es poden emmirallar sense que es noti (porten una cosa en una mà, o la trena en un costat): no fan els girs que hi van.
+SENSE_MIRALL = ('lia', 'nil', 'iri')

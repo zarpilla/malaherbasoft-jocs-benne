@@ -909,6 +909,17 @@ def _gira(fg, p, spec, S):
     k, dx = _q_dx(hy, p.q)
     p.head = (24.5 + (hx - 24.5) * k + dx + Q_DX_CARA, hy)
     front_face(fg, p, spec)
+    # el que va sobre la cara (un pegat, unes ulleres): també després de girar, i sense sortir de la figura
+    cara = spec.get('hooks', {}).get('cara')
+    if cara:
+        ple = [[bool(v) for v in row] for row in fg.buf]
+        p.despres = True
+        cara(fg, p, spec)
+        p.despres = False
+        for Y in range(fg.h):
+            for X in range(fg.w):
+                if fg.buf[Y][X] and not ple[Y][X]:
+                    fg.buf[Y][X] = None
     # el nas a la silueta: un píxel de pell a l'esquerra de la galta, a l'alçada del nas
     for yd in (hy + 2.0, hy + 3.0):
         Y = int(round((yd + b) * sc + (sc - 1) / 2))

@@ -199,6 +199,33 @@
     "PesCUL": {
       "loop": false
     },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBD": {
+      "loop": false
+    },
+    "GiraBU": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
+    },
     "LlunyIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -350,6 +377,33 @@
     "LlunyPesCUL": {
       "loop": false
     },
+    "LlunyGiraAL": {
+      "loop": false
+    },
+    "LlunyGiraAD": {
+      "loop": false
+    },
+    "LlunyGiraAU": {
+      "loop": false
+    },
+    "LlunyGiraADL": {
+      "loop": false
+    },
+    "LlunyGiraAUL": {
+      "loop": false
+    },
+    "LlunyGiraBL": {
+      "loop": false
+    },
+    "LlunyGiraBD": {
+      "loop": false
+    },
+    "LlunyGiraBU": {
+      "loop": false
+    },
+    "LlunyGiraBDL": {
+      "loop": false
+    },
     "Seu": {
       "loop": true,
       "frameDuration": 500
@@ -407,6 +461,22 @@
         60
       ],
       "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        34,
+        70
+      ],
+      "after": 12
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        34,
+        70
+      ],
+      "after": 12
     }
   ],
   "speechColor": "#e8d8a8"
