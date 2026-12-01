@@ -148,6 +148,57 @@
       "loop": true,
       "frameDuration": 170
     },
+    "PosaL": {
+      "loop": false
+    },
+    "PosaD": {
+      "loop": false
+    },
+    "PosaU": {
+      "loop": false
+    },
+    "PosaDL": {
+      "loop": false
+    },
+    "PosaUL": {
+      "loop": false
+    },
+    "PesAD": {
+      "loop": false
+    },
+    "PesAU": {
+      "loop": false
+    },
+    "PesADL": {
+      "loop": false
+    },
+    "PesAUL": {
+      "loop": false
+    },
+    "PesBD": {
+      "loop": false
+    },
+    "PesBU": {
+      "loop": false
+    },
+    "PesBDL": {
+      "loop": false
+    },
+    "PesBUL": {
+      "loop": false
+    },
+    "PesCD": {
+      "loop": false
+    },
+    "PesCU": {
+      "loop": false
+    },
+    "PesCDL": {
+      "loop": false
+    },
+    "PesCUL": {
+      "loop": false
+    },
     "AgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -267,6 +318,57 @@
     "LlunyFaUL": {
       "loop": true,
       "frameDuration": 170
+    },
+    "LlunyPosaL": {
+      "loop": false
+    },
+    "LlunyPosaD": {
+      "loop": false
+    },
+    "LlunyPosaU": {
+      "loop": false
+    },
+    "LlunyPosaDL": {
+      "loop": false
+    },
+    "LlunyPosaUL": {
+      "loop": false
+    },
+    "LlunyPesAD": {
+      "loop": false
+    },
+    "LlunyPesAU": {
+      "loop": false
+    },
+    "LlunyPesADL": {
+      "loop": false
+    },
+    "LlunyPesAUL": {
+      "loop": false
+    },
+    "LlunyPesBD": {
+      "loop": false
+    },
+    "LlunyPesBU": {
+      "loop": false
+    },
+    "LlunyPesBDL": {
+      "loop": false
+    },
+    "LlunyPesBUL": {
+      "loop": false
+    },
+    "LlunyPesCD": {
+      "loop": false
+    },
+    "LlunyPesCU": {
+      "loop": false
+    },
+    "LlunyPesCDL": {
+      "loop": false
+    },
+    "LlunyPesCUL": {
+      "loop": false
     },
     "LlunyAgafaL": {
       "loop": false,
@@ -388,6 +490,57 @@
       "loop": true,
       "frameDuration": 170
     },
+    "GalaPosaL": {
+      "loop": false
+    },
+    "GalaPosaD": {
+      "loop": false
+    },
+    "GalaPosaU": {
+      "loop": false
+    },
+    "GalaPosaDL": {
+      "loop": false
+    },
+    "GalaPosaUL": {
+      "loop": false
+    },
+    "GalaPesAD": {
+      "loop": false
+    },
+    "GalaPesAU": {
+      "loop": false
+    },
+    "GalaPesADL": {
+      "loop": false
+    },
+    "GalaPesAUL": {
+      "loop": false
+    },
+    "GalaPesBD": {
+      "loop": false
+    },
+    "GalaPesBU": {
+      "loop": false
+    },
+    "GalaPesBDL": {
+      "loop": false
+    },
+    "GalaPesBUL": {
+      "loop": false
+    },
+    "GalaPesCD": {
+      "loop": false
+    },
+    "GalaPesCU": {
+      "loop": false
+    },
+    "GalaPesCDL": {
+      "loop": false
+    },
+    "GalaPesCUL": {
+      "loop": false
+    },
     "GalaAgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -508,6 +661,57 @@
       "loop": true,
       "frameDuration": 170
     },
+    "LlunyGalaPosaL": {
+      "loop": false
+    },
+    "LlunyGalaPosaD": {
+      "loop": false
+    },
+    "LlunyGalaPosaU": {
+      "loop": false
+    },
+    "LlunyGalaPosaDL": {
+      "loop": false
+    },
+    "LlunyGalaPosaUL": {
+      "loop": false
+    },
+    "LlunyGalaPesAD": {
+      "loop": false
+    },
+    "LlunyGalaPesAU": {
+      "loop": false
+    },
+    "LlunyGalaPesADL": {
+      "loop": false
+    },
+    "LlunyGalaPesAUL": {
+      "loop": false
+    },
+    "LlunyGalaPesBD": {
+      "loop": false
+    },
+    "LlunyGalaPesBU": {
+      "loop": false
+    },
+    "LlunyGalaPesBDL": {
+      "loop": false
+    },
+    "LlunyGalaPesBUL": {
+      "loop": false
+    },
+    "LlunyGalaPesCD": {
+      "loop": false
+    },
+    "LlunyGalaPesCU": {
+      "loop": false
+    },
+    "LlunyGalaPesCDL": {
+      "loop": false
+    },
+    "LlunyGalaPesCUL": {
+      "loop": false
+    },
     "LlunyGalaAgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -545,6 +749,38 @@
         18
       ],
       "after": 6
+    },
+    {
+      "animation": "Posa",
+      "every": [
+        18,
+        40
+      ],
+      "after": 5
+    },
+    {
+      "animation": "PesA",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesB",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesC",
+      "every": [
+        24,
+        60
+      ],
+      "after": 4
     }
   ]
 }

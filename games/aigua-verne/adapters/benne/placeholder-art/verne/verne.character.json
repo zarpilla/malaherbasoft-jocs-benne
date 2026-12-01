@@ -6,7 +6,7 @@
   "display": {
     "aseprite": true
   },
-  "walkSpeed": 84,
+  "walkSpeed": 103,
   "walkToPoint": {
     "x": 52,
     "y": 100
@@ -70,23 +70,23 @@
     },
     "WalkL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "WalkD": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "WalkU": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "WalkDL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "WalkUL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "TalkL": {
       "loop": true,
@@ -148,6 +148,57 @@
       "loop": true,
       "frameDuration": 170
     },
+    "PosaL": {
+      "loop": false
+    },
+    "PosaD": {
+      "loop": false
+    },
+    "PosaU": {
+      "loop": false
+    },
+    "PosaDL": {
+      "loop": false
+    },
+    "PosaUL": {
+      "loop": false
+    },
+    "PesAD": {
+      "loop": false
+    },
+    "PesAU": {
+      "loop": false
+    },
+    "PesADL": {
+      "loop": false
+    },
+    "PesAUL": {
+      "loop": false
+    },
+    "PesBD": {
+      "loop": false
+    },
+    "PesBU": {
+      "loop": false
+    },
+    "PesBDL": {
+      "loop": false
+    },
+    "PesBUL": {
+      "loop": false
+    },
+    "PesCD": {
+      "loop": false
+    },
+    "PesCU": {
+      "loop": false
+    },
+    "PesCDL": {
+      "loop": false
+    },
+    "PesCUL": {
+      "loop": false
+    },
     "LlunyIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -170,23 +221,23 @@
     },
     "LlunyWalkL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "LlunyWalkD": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "LlunyWalkU": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "LlunyWalkDL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "LlunyWalkUL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "LlunyTalkL": {
       "loop": true,
@@ -248,6 +299,57 @@
       "loop": true,
       "frameDuration": 170
     },
+    "LlunyPosaL": {
+      "loop": false
+    },
+    "LlunyPosaD": {
+      "loop": false
+    },
+    "LlunyPosaU": {
+      "loop": false
+    },
+    "LlunyPosaDL": {
+      "loop": false
+    },
+    "LlunyPosaUL": {
+      "loop": false
+    },
+    "LlunyPesAD": {
+      "loop": false
+    },
+    "LlunyPesAU": {
+      "loop": false
+    },
+    "LlunyPesADL": {
+      "loop": false
+    },
+    "LlunyPesAUL": {
+      "loop": false
+    },
+    "LlunyPesBD": {
+      "loop": false
+    },
+    "LlunyPesBU": {
+      "loop": false
+    },
+    "LlunyPesBDL": {
+      "loop": false
+    },
+    "LlunyPesBUL": {
+      "loop": false
+    },
+    "LlunyPesCD": {
+      "loop": false
+    },
+    "LlunyPesCU": {
+      "loop": false
+    },
+    "LlunyPesCDL": {
+      "loop": false
+    },
+    "LlunyPesCUL": {
+      "loop": false
+    },
     "BrutIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -270,23 +372,23 @@
     },
     "BrutWalkL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "BrutWalkD": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "BrutWalkU": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "BrutWalkDL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "BrutWalkUL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "BrutTalkL": {
       "loop": true,
@@ -348,6 +450,57 @@
       "loop": true,
       "frameDuration": 170
     },
+    "BrutPosaL": {
+      "loop": false
+    },
+    "BrutPosaD": {
+      "loop": false
+    },
+    "BrutPosaU": {
+      "loop": false
+    },
+    "BrutPosaDL": {
+      "loop": false
+    },
+    "BrutPosaUL": {
+      "loop": false
+    },
+    "BrutPesAD": {
+      "loop": false
+    },
+    "BrutPesAU": {
+      "loop": false
+    },
+    "BrutPesADL": {
+      "loop": false
+    },
+    "BrutPesAUL": {
+      "loop": false
+    },
+    "BrutPesBD": {
+      "loop": false
+    },
+    "BrutPesBU": {
+      "loop": false
+    },
+    "BrutPesBDL": {
+      "loop": false
+    },
+    "BrutPesBUL": {
+      "loop": false
+    },
+    "BrutPesCD": {
+      "loop": false
+    },
+    "BrutPesCU": {
+      "loop": false
+    },
+    "BrutPesCDL": {
+      "loop": false
+    },
+    "BrutPesCUL": {
+      "loop": false
+    },
     "LlunyBrutIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -370,23 +523,23 @@
     },
     "LlunyBrutWalkL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "LlunyBrutWalkD": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "LlunyBrutWalkU": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 102
     },
     "LlunyBrutWalkDL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "LlunyBrutWalkUL": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 115
     },
     "LlunyBrutTalkL": {
       "loop": true,
@@ -447,6 +600,57 @@
     "LlunyBrutFaUL": {
       "loop": true,
       "frameDuration": 170
+    },
+    "LlunyBrutPosaL": {
+      "loop": false
+    },
+    "LlunyBrutPosaD": {
+      "loop": false
+    },
+    "LlunyBrutPosaU": {
+      "loop": false
+    },
+    "LlunyBrutPosaDL": {
+      "loop": false
+    },
+    "LlunyBrutPosaUL": {
+      "loop": false
+    },
+    "LlunyBrutPesAD": {
+      "loop": false
+    },
+    "LlunyBrutPesAU": {
+      "loop": false
+    },
+    "LlunyBrutPesADL": {
+      "loop": false
+    },
+    "LlunyBrutPesAUL": {
+      "loop": false
+    },
+    "LlunyBrutPesBD": {
+      "loop": false
+    },
+    "LlunyBrutPesBU": {
+      "loop": false
+    },
+    "LlunyBrutPesBDL": {
+      "loop": false
+    },
+    "LlunyBrutPesBUL": {
+      "loop": false
+    },
+    "LlunyBrutPesCD": {
+      "loop": false
+    },
+    "LlunyBrutPesCU": {
+      "loop": false
+    },
+    "LlunyBrutPesCDL": {
+      "loop": false
+    },
+    "LlunyBrutPesCUL": {
+      "loop": false
     }
   },
   "defaultVerb": "talkTo",
@@ -465,6 +669,38 @@
         18
       ],
       "after": 6
+    },
+    {
+      "animation": "Posa",
+      "every": [
+        18,
+        40
+      ],
+      "after": 5
+    },
+    {
+      "animation": "PesA",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesB",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesC",
+      "every": [
+        24,
+        60
+      ],
+      "after": 4
     }
   ]
 }

@@ -550,6 +550,15 @@ def _braid(fg, x0, y0, x1, y1, H, base):
     fg.ell(x1, y1 + 2.2, 1.1, 1.3, H, base, amp=1.0)
 
 
+def vent(p):
+    """El balanceig dels cabells llargs en caminar (px de disseny, a la punta), una mica endarrerit respecte del pas: de
+    cara i d'esquena, de costat a costat, una vegada per cicle; de perfil, cap enrere, i una mica més a cada passa."""
+    if p.walk is None:
+        return 0.0
+    ph = 2 * math.pi * p.walk / 6 - 0.9
+    return 1.3 + 1.1 * math.sin(2 * ph) if p.f == 'L' else 1.5 * math.sin(ph)
+
+
 def iri_hair(fg, p, spec):
     """Marró fosc, estirat enrere en una trena llarga (de cara, sobre l'espatlla), amb un floc solt al front."""
     hx, hy = p.head
@@ -558,14 +567,14 @@ def iri_hair(fg, p, spec):
         fg.ell(hx, hy - 1.4, 7.2, 7.2, H, 2.6, amp=1.6, cont=(0.2, 0.8), lvlfn=_sleek_iri,
                clip=lambda x, y: y <= hy - 4.2 + ((x - hx) / 7.0) ** 2 * 4.4 or abs(x - hx) > 6.2)
         fg.line(hx - 5.6, hy - 3, hx - 6.0, hy + 3, H, 2.0)                           # el floc solt
-        _braid(fg, hx + 5.4, hy + 6.0, hx + 7.0, hy + 19.0, H, 2.6)
+        _braid(fg, hx + 5.4, hy + 6.0, hx + 7.0 + vent(p) * 1.2, hy + 19.0, H, 2.6)
     elif p.f == 'L':
         fg.ell(hx + 1.0, hy - 1.4, 7.2, 7.2, H, 2.6, amp=1.6, cont=(0.2, 0.8), lvlfn=_sleek_iri,
                clip=lambda x, y: (x >= hx - 1.0 or y <= hy - 4.6) and not (x < hx + 2.6 and y > hy - 1.0))
-        _braid(fg, hx + 6.0, hy + 3.0, hx + 6.6, hy + 18.0, H, 2.4)
+        _braid(fg, hx + 6.0, hy + 3.0, hx + 6.6 + vent(p) * 1.3, hy + 18.0, H, 2.4)
     else:
         fg.ell(hx, hy - 0.8, 7.4, 7.8, H, 2.6, amp=1.6, cont=(0.2, 0.8), lvlfn=_sleek_iri)
-        _braid(fg, hx, hy + 5.0, hx + 0.4, hy + 20.0, H, 2.6)
+        _braid(fg, hx, hy + 5.0, hx + 0.4 + vent(p) * 1.3, hy + 20.0, H, 2.6)
 
 
 def iri_collar(fg, p, spec):
@@ -2228,3 +2237,55 @@ def vet(facing='D', walk=None, talk=False, roba=''):
 def cara(fn):
     """La cara d'una protagonista (25×30), per al botó «Canvia»."""
     return fn('D').crop((12, 2, 37, 32))
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  Postures (tasca 363; el mecanisme és a hd/characters.py)
+# ═══════════════════════════════════════════════════════════════════════════
+
+_DRETA = dict(kn=[(20.4, 66), (28.6, 66)], an=[(20.0, 80), (29.0, 80)], hipx=0.6, shx=-0.3, shy=[0.2, 0.0], cap=(0, 0),
+              el=[(12.8, 41.0), (36.2, 41.0)], wr=[(12.4, 50.4), (36.6, 50.4)],
+              side=[((1.5, 10.4), (0.0, 19.8)), ((-1.5, 10.4), (-2.2, 19.8))])
+_OBERTA = dict(_DRETA, kn=[(19.4, 66), (29.6, 66)], an=[(18.4, 80), (30.6, 80)])
+_JUNTES = dict(_DRETA, kn=[(21.6, 66), (27.4, 66)], an=[(21.8, 80), (27.4, 80)], el=[(13.0, 40.8), (36.0, 40.8)],
+               wr=[(21.2, 46.6), (27.8, 46.6)], junts=True, side=[((0.8, 10.6), (-6.2, 16.8)), ((0.0, 10.4), (-6.8, 16.4))],
+               back=dict(el=[(12.2, 40.6), (36.8, 40.8)], wr=[(19.6, 47.6), (29.4, 47.8)]))
+_MALUC = dict(el=[(12.2, 40.8), (41.2, 39.2)], wr=[(11.8, 50.2), (34.8, 46.0)],
+              side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))])
+_MALUC_E = dict(el=[(7.8, 39.2), (36.6, 41.0)], wr=[(14.2, 46.0), (36.8, 50.4)])
+_MALUCS = dict(el=[(8.8, 39.6), (40.2, 39.6)], wr=[(14.2, 46.2), (34.8, 46.2)],
+               side=[((5.4, 9.6), (0.4, 16.6)), ((4.6, 9.6), (0.0, 16.4))])
+_CLATELL = dict(el=[(12.8, 41.0), (40.2, 36.8)], wr=[(12.4, 50.6), (33.2, 28.6)],
+                side=[((-5.2, 8.6), (0.4, 0.6)), ((-1.5, 10.4), (-2.2, 19.8))],
+                back=dict(wr=[(12.4, 50.6), (32.0, 28.4)]))
+
+_BARBETA = dict(el=[(12.8, 41.0), (36.8, 40.6)], wr=[(12.4, 50.4), (29.0, 33.0)],
+                side=[((-1.8, 10.2), (-6.0, 1.8)), ((-1.5, 10.4), (-2.2, 19.8))],
+                back=dict(el=[(12.8, 41.0), (36.8, 40.6)], wr=[(12.4, 50.4), (30, 40)], amaga=(1,)))
+_SOLAPA = dict(el=[(12.8, 41.0), (37.2, 40.8)], wr=[(12.4, 50.4), (30.8, 36.6)],
+               side=[((0.8, 10.4), (-5.0, 4.6)), ((-1.5, 10.4), (-2.2, 19.8))],
+               back=dict(el=[(12.8, 41.0), (37.2, 40.8)], wr=[(12.4, 50.4), (30, 40)], amaga=(1,)))
+
+# Quiets, de base i el que fan de tant en tant. La mà que porta una cosa (el pal de la Lia, les tisores d'en Nil) no es
+# mou: només l'altra.
+POSTURES = {
+    'iri': (dict(_DRETA), dict(_DRETA, **_MALUC)),
+    'vet': (dict(_DRETA), dict(_DRETA, **_BARBETA)),                                        # l'enginyera rumia
+    'capitana': (dict(_OBERTA, el=[(10.4, 40.4), (38.8, 40.4)], wr=[(18.0, 45.8), (31.2, 45.8)], cap=(0, -0.4), junts=True,
+                      side=[((1.6, 10.4), (-5.2, 15.6)), ((0.8, 10.4), (-5.6, 15.2))],
+                      back=dict(el=[(10.6, 40.0), (38.4, 40.0)], wr=[(17, 45), (32, 45)])), dict(_OBERTA, cap=(0, -0.4))),
+    'tomas': (dict(_DRETA), dict(_DRETA, **_CLATELL)),
+    'juana': (dict(_JUNTES, shy=[0.8, 0.8], cap=(0, 0.6), el=[(13.0, 41.4), (36.0, 41.4)], wr=[(21.4, 49.4), (27.6, 49.4)]), dict(_DRETA, shy=[0.8, 0.8], cap=(0, 0.4))),
+    'bru': (dict(_OBERTA, **_MALUCS), dict(_OBERTA)),
+    'lia': (dict(_DRETA), dict(_DRETA, **_MALUC_E)),
+    'rosa': (dict(_OBERTA), dict(_OBERTA, **_MALUCS)),
+    'nil': (dict(_OBERTA, shy=[0.6, 0.6]), dict(_OBERTA, shy=[0.6, 0.6], el=_MALUC['el'], wr=_MALUC['wr'])),
+    'verne': (dict(_DRETA, cap=(0, -0.6)), dict(_DRETA, cap=(0, -0.8), **_SOLAPA)),
+    'holm': (dict(_JUNTES, kn=[(22.2, 66), (26.8, 66)], an=[(22.4, 80), (26.8, 80)]), dict(_DRETA)),
+    'kessel': (dict(_JUNTES, cap=(0, -0.4)), dict(_DRETA, cap=(0, -0.4))),
+    'quim': (dict(_JUNTES, shy=[1.4, 1.4], cap=(0, 1.0), gepa=True), dict(_DRETA, shy=[1.2, 1.2], cap=(0, 1.0))),
+}
+# De perfil, la roba que feia un prestatge davant del coll (`pendent`, a hd/characters.py).
+PENDENT = ('tomas', 'verne', 'holm')
+# Els braços que passen per davant del cos, per sobre de la roba que es pinta a l'últim (el cinturó, la samarreta, l'armilla).
+MANS_DAVANT = ('iri', 'vet', 'juana', 'tomas', 'rosa', 'verne')
