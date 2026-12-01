@@ -282,12 +282,21 @@ def hooks(*fns):
     return run
 
 
+def sobre_la_cara(fn):
+    """El que va sobre la cara (unes ulleres, una boca): en 3/4 es pinta després de girar la figura (ganxo `cara`), no amb el
+    cabell, perquè hi caigui a lloc."""
+    def hook(fg, p, spec):
+        if not (getattr(p, 'q', None) == 'DL' and not getattr(p, 'despres', False)):
+            fn(fg, p, spec)
+    return hook
+
+
 NPCS = {
     # en Marcel: gran, calb amb cabells blancs als costats, ulleres, jersei de punt marró i camisa crema.
     # Sempre assegut de costat en un tamboret de la barra (el maluc a l'alçada del seient).
     'marcel': {'skin': SKIN_OLD, 'legs': TROUSER, 'top': TRENCH, 'shoes': BOOT, 'brow': (190, 186, 190), 'stoop': 1,
                # (dret, a la punta de la barra: assegut al tamboret de la sala en 3D no quedava real)
-               'hooks': {'hair': hooks(hair_cap(HAIR_WHITE, bald=True), glasses)}},
+               'hooks': {'hair': hooks(hair_cap(HAIR_WHITE, bald=True), sobre_la_cara(glasses)), 'cara': hooks(glasses)}},
     # en Tomàs: vermellós, bigoti, camisa blanca i davantal negre
     'tomas': {'skin': SKIN_RUDDY, 'legs': TROUSER, 'top': WHITE, 'shoes': BOOT, 'thin': -1,
              'hooks': {'hair': hooks(hair_cap(HAIR_BROWN, fringe=1.0), moustache), 'over': apron}},
@@ -1011,8 +1020,19 @@ def slick_hair(fg, p, spec):
             fg.shade(x, hy - 6.8, 1.2, HAIR_PLAT)
 
 
+def _endins(fn, dx=1.3):
+    """Una cosa ampla sobre la cara (el somriure d'en Bonfill): en 3/4, una mica endins, que no surti de la galta."""
+    def hook(fg, p, spec):
+        hx, hy = p.head
+        p.head = (hx + dx, hy)
+        fn(fg, p, spec)
+        p.head = (hx, hy)
+    return hook
+
+
 def _director(extra=None, pose=None, over=None):
-    hk = {'hair': hooks(slick_hair, wide_smile, *([extra] if extra else [])), 'torso': dir_torso}
+    cara = [wide_smile] + ([extra] if extra else [])
+    hk = {'hair': hooks(slick_hair, *[sobre_la_cara(c) for c in cara]), 'cara': _endins(hooks(*cara)), 'torso': dir_torso}
     if over:
         hk['over'] = over
     spec = {'skin': _SKIN_PALE, 'legs': SUIT_DIR, 'top': SUIT_DIR, 'shoes': SHOE_BLACK, 'closed': True,
@@ -1043,7 +1063,7 @@ def _rius(contenta=False):
     face = smile if contenta else frown
     return {'skin': SKIN_FOSCA, 'legs': OVERALL, 'top': HIVIS, 'sleeve': OVERALL, 'shoes': BOOT, 'thin': 1,
             'pose': pose_phone,
-            'hooks': {'hair': hooks(hair_cap(HAIR_BROWN, fringe=1.4), face), 'torso': rius_vest, 'over': phone_in_hand}}
+            'hooks': {'hair': hooks(hair_cap(HAIR_BROWN, fringe=1.4), sobre_la_cara(face)), 'cara': hooks(face), 'torso': rius_vest, 'over': phone_in_hand}}
 
 
 def shoulder_radio(fg, p, spec):
@@ -1265,7 +1285,7 @@ def _pons():
     hb, hf = bob_hair(HAIR_SILVER)
     return {'skin': SKIN_OLD, 'legs': TIGHTS_NUDE, 'top': CARDIGAN, 'shoes': SHOE_BLACK, 'thin': 0.6, 'shoe_lvl': 2.2,
             'brow': (124, 118, 124), 'lip': (140, 76, 82), 'iris': (70, 84, 96),
-            'hooks': {'hair_back': hb, 'hair': hooks(hf, reading_glasses, tired_mouth),
+            'hooks': {'hair_back': hb, 'hair': hooks(hf, sobre_la_cara(reading_glasses), sobre_la_cara(tired_mouth)), 'cara': hooks(reading_glasses, tired_mouth),
                       'torso': hooks(pons_torso, skirt(SKIRT_GREY, 69))}}
 
 
@@ -1328,7 +1348,7 @@ def _recepcionista():
     bun = lambda fg, p, s: vet_bun(fg, p, s, HAIR_REC)
     return {'skin': SKIN_OLIVE, 'legs': TIGHTS_OLIVE, 'top': BLAZER, 'shoes': SHOE_BLACK, 'thin': 0.8, 'shoe_lvl': 2.2,
             'lashes': True, 'lip': (164, 58, 70), 'iris': (56, 34, 24), 'brow': (30, 16, 16),
-            'hooks': {'hair': hooks(bun, headset, smile), 'torso': hooks(rec_torso, skirt(SKIRT_NAVY, 66, top=50))}}
+            'hooks': {'hair': hooks(bun, headset, sobre_la_cara(smile)), 'cara': hooks(smile), 'torso': hooks(rec_torso, skirt(SKIRT_NAVY, 66, top=50))}}
 
 
 # Tots els de l'Acte 2: id → {variant: espec}; la variant '' és la normal.
@@ -1530,3 +1550,10 @@ POSTURES = {
 }
 # De perfil, la roba que feia un prestatge davant del coll (`pendent`, a hd/characters.py).
 PENDENT = ('vet', 'bonfill', 'pons', 'recepcionista', 'tomas', 'ballester')
+# Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal.
+CARACTER = {'iri': 'protagonista', 'vet': 'protagonista', 'nen': 'nervios', 'rius': 'nervios', 'empleat': 'nervios',
+            'soler': 'quiet', 'bonfill': 'quiet', 'ballester': 'quiet'}
+# Els que no es poden emmirallar sense que es noti (un estampat, una cosa en una mà, la trena...): no fan els girs que hi van.
+SENSE_MIRALL = ('iri', 'vet', 'rius', 'ballester', 'recepcionista', 'soler')
+# Els braços que passen per davant del cos, per sobre de la roba que es pinta a l'últim (el davantal, el pitet).
+MANS_DAVANT = ('tomas',)

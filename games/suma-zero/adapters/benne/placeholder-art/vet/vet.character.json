@@ -182,6 +182,27 @@
     "PesCUL": {
       "loop": false
     },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
+    },
     "AgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -333,6 +354,27 @@
     "FranelaPesCUL": {
       "loop": false
     },
+    "FranelaGiraAL": {
+      "loop": false
+    },
+    "FranelaGiraAD": {
+      "loop": false
+    },
+    "FranelaGiraAU": {
+      "loop": false
+    },
+    "FranelaGiraADL": {
+      "loop": false
+    },
+    "FranelaGiraAUL": {
+      "loop": false
+    },
+    "FranelaGiraBL": {
+      "loop": false
+    },
+    "FranelaGiraBDL": {
+      "loop": false
+    },
     "BomberIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -464,6 +506,27 @@
     "BomberPesCUL": {
       "loop": false
     },
+    "BomberGiraAL": {
+      "loop": false
+    },
+    "BomberGiraAD": {
+      "loop": false
+    },
+    "BomberGiraAU": {
+      "loop": false
+    },
+    "BomberGiraADL": {
+      "loop": false
+    },
+    "BomberGiraAUL": {
+      "loop": false
+    },
+    "BomberGiraBL": {
+      "loop": false
+    },
+    "BomberGiraBDL": {
+      "loop": false
+    },
     "AuditoraIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -593,6 +656,27 @@
       "loop": false
     },
     "AuditoraPesCUL": {
+      "loop": false
+    },
+    "AuditoraGiraAL": {
+      "loop": false
+    },
+    "AuditoraGiraAD": {
+      "loop": false
+    },
+    "AuditoraGiraAU": {
+      "loop": false
+    },
+    "AuditoraGiraADL": {
+      "loop": false
+    },
+    "AuditoraGiraAUL": {
+      "loop": false
+    },
+    "AuditoraGiraBL": {
+      "loop": false
+    },
+    "AuditoraGiraBDL": {
       "loop": false
     },
     "AuditoraAgafaL": {
@@ -746,6 +830,27 @@
     "CalaveraPesCUL": {
       "loop": false
     },
+    "CalaveraGiraAL": {
+      "loop": false
+    },
+    "CalaveraGiraAD": {
+      "loop": false
+    },
+    "CalaveraGiraAU": {
+      "loop": false
+    },
+    "CalaveraGiraADL": {
+      "loop": false
+    },
+    "CalaveraGiraAUL": {
+      "loop": false
+    },
+    "CalaveraGiraBL": {
+      "loop": false
+    },
+    "CalaveraGiraBDL": {
+      "loop": false
+    },
     "BomberUlleresIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -877,6 +982,27 @@
     "BomberUlleresPesCUL": {
       "loop": false
     },
+    "BomberUlleresGiraAL": {
+      "loop": false
+    },
+    "BomberUlleresGiraAD": {
+      "loop": false
+    },
+    "BomberUlleresGiraAU": {
+      "loop": false
+    },
+    "BomberUlleresGiraADL": {
+      "loop": false
+    },
+    "BomberUlleresGiraAUL": {
+      "loop": false
+    },
+    "BomberUlleresGiraBL": {
+      "loop": false
+    },
+    "BomberUlleresGiraBDL": {
+      "loop": false
+    },
     "AuditoraUlleresIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -1006,6 +1132,27 @@
       "loop": false
     },
     "AuditoraUlleresPesCUL": {
+      "loop": false
+    },
+    "AuditoraUlleresGiraAL": {
+      "loop": false
+    },
+    "AuditoraUlleresGiraAD": {
+      "loop": false
+    },
+    "AuditoraUlleresGiraAU": {
+      "loop": false
+    },
+    "AuditoraUlleresGiraADL": {
+      "loop": false
+    },
+    "AuditoraUlleresGiraAUL": {
+      "loop": false
+    },
+    "AuditoraUlleresGiraBL": {
+      "loop": false
+    },
+    "AuditoraUlleresGiraBDL": {
       "loop": false
     },
     "AuditoraUlleresAgafaL": {
@@ -1317,6 +1464,24 @@
         60
       ],
       "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
     }
   ]
 }

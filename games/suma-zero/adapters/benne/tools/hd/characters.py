@@ -900,6 +900,17 @@ def _gira(fg, p, spec, S):
     k, dx = _q_dx(hy, p.q)
     p.head = (24.5 + (hx - 24.5) * k + dx + Q_DX_CARA, hy)
     front_face(fg, p, spec)
+    # el que va sobre la cara (un pegat, unes ulleres): també després de girar, i sense sortir de la figura
+    cara = spec.get('hooks', {}).get('cara')
+    if cara:
+        ple = [[bool(v) for v in row] for row in fg.buf]
+        p.despres = True
+        cara(fg, p, spec)
+        p.despres = False
+        for Y in range(fg.h):
+            for X in range(fg.w):
+                if fg.buf[Y][X] and not ple[Y][X]:
+                    fg.buf[Y][X] = None
     # el nas a la silueta: un píxel de pell a l'esquerra de la galta, a l'alçada del nas
     for yd in (hy + 2.0, hy + 3.0):
         Y = int(round((yd + b) * sc + (sc - 1) / 2))
@@ -929,6 +940,10 @@ def _brac_front(fg, p, spec, S, i, hk, ma=True):
         fg.ell(wx, wy + 2.2, 2.1, 2.5, S, 2.6 + dl, amp=1.4)
     if 'arm' in hk:
         hk['arm'](fg, p, spec, i)
+
+
+def walk_quiet(p):
+    return getattr(p, 'walk', None) is None
 
 
 def _person_front(fg, p, spec, S, cara=True):
@@ -978,6 +993,11 @@ def _person_front(fg, p, spec, S, cara=True):
             fg.shade(wx - 4.4, wy - 0.6 + q, -1.0, S)
     if 'over' in hk:
         hk['over'](fg, p, spec)
+    # la roba que es pinta a sobre (el cinturó, la samarreta) no pot tapar els braços que passen per davant del cos
+    if spec.get('mans_davant') and not back and walk_quiet(p):
+        for i in (0, 1):
+            if abs(p.wrist[i][0] - 24.5) < 10:
+                _brac_front(fg, p, spec, S, i, hk)
     # cap
     neck(fg, p, S)
     if 'collar' in hk:
@@ -1049,6 +1069,13 @@ def _person_side(fg, p, spec, S):
         hk['arm'](fg, p, spec, 0)
     if 'over' in hk:
         hk['over'](fg, p, spec)
+    if spec.get('mans_davant'):
+        s, e, w = p.arms[0]
+        fg.limb(s, e, 3.0, 2.7, sleeve, 2.8, cont=(0.4, 1.2))
+        fg.limb(e, w, 2.7, 2.4, spec.get('forearm', sleeve), 2.7, cont=(0.4, 1.2))
+        _ma_side(fg, p, e, w, S, 2.7)
+        if 'arm' in hk:
+            hk['arm'](fg, p, spec, 0)
     head_side(fg, p, S)
     side_face(fg, p, spec)
     if 'hair' in hk:

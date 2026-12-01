@@ -178,6 +178,33 @@
     },
     "PesCUL": {
       "loop": false
+    },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBD": {
+      "loop": false
+    },
+    "GiraBU": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
     }
   },
   "defaultVerb": "talkTo",
@@ -228,6 +255,22 @@
         60
       ],
       "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        16,
+        34
+      ],
+      "after": 6
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        16,
+        34
+      ],
+      "after": 6
     }
   ],
   "speechColor": "#b8a8e0"

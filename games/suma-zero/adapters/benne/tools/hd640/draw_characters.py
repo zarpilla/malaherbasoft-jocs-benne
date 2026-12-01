@@ -1241,7 +1241,8 @@ def install(art_scale=1):
         if ulleres:
             hk = dict(spec['hooks'])
             hair = hk['hair']
-            hk['hair'] = lambda fg, p, s: (hair(fg, p, s), P.vet_glasses(fg, p, s))
+            hk['hair'] = lambda fg, p, s: (hair(fg, p, s), P.sobre_la_cara(P.vet_glasses)(fg, p, s))
+            hk['cara'] = lambda fg, p, s: P.vet_glasses(fg, p, s)
             spec['hooks'] = hk
         img = C.person(spec, facing, walk=walk, talk=talk)
         if facing in ('D', 'DL'):
