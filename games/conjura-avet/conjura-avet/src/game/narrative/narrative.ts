@@ -833,7 +833,7 @@ export function stagePoint(to: string | Point): Point | null {
  * `stage` (la pantalla del Magnat, que s'apaga quan el narrador ho diu), es torna a mostrar i s'aguanta fins a
  * aquella línia. Tot passa en la mateixa crida, abans de dibuixar: no parpelleja.
  */
-export function primeStage<T extends { lines: readonly { stage?: StageCue[]; items?: LineItem[] }[] } | null | undefined>(resolved: T, skip = 0): T {
+export function primeStage<T extends { lines: readonly { stage?: StageCue[]; stageAfter?: StageCue[]; items?: LineItem[] }[] } | null | undefined>(resolved: T, skip = 0): T {
   // Els objectes que treu una línia amb `itemsNow` es queden a la bossa fins que es diu (vegeu `applyLineItems`).
   for (const line of resolved?.lines ?? []) {
     for (const it of line.items ?? []) {
