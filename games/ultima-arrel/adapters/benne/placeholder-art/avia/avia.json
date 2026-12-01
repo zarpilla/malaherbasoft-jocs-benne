@@ -65,7 +65,7 @@
     },
     "avia 3.aseprite": {
       "frame": {
-        "x": 123,
+        "x": 41,
         "y": 0,
         "w": 41,
         "h": 81
@@ -86,7 +86,7 @@
     },
     "avia 4.aseprite": {
       "frame": {
-        "x": 164,
+        "x": 123,
         "y": 0,
         "w": 41,
         "h": 81
@@ -107,7 +107,7 @@
     },
     "avia 5.aseprite": {
       "frame": {
-        "x": 205,
+        "x": 164,
         "y": 0,
         "w": 41,
         "h": 81
@@ -128,7 +128,7 @@
     },
     "avia 6.aseprite": {
       "frame": {
-        "x": 246,
+        "x": 205,
         "y": 0,
         "w": 41,
         "h": 81
@@ -149,7 +149,7 @@
     },
     "avia 7.aseprite": {
       "frame": {
-        "x": 287,
+        "x": 164,
         "y": 0,
         "w": 41,
         "h": 81
@@ -170,7 +170,7 @@
     },
     "avia 8.aseprite": {
       "frame": {
-        "x": 328,
+        "x": 246,
         "y": 0,
         "w": 41,
         "h": 81
@@ -191,7 +191,7 @@
     },
     "avia 9.aseprite": {
       "frame": {
-        "x": 369,
+        "x": 287,
         "y": 0,
         "w": 41,
         "h": 81
@@ -212,7 +212,7 @@
     },
     "avia 10.aseprite": {
       "frame": {
-        "x": 410,
+        "x": 328,
         "y": 0,
         "w": 41,
         "h": 81
@@ -233,7 +233,7 @@
     },
     "avia 11.aseprite": {
       "frame": {
-        "x": 451,
+        "x": 287,
         "y": 0,
         "w": 41,
         "h": 81
@@ -254,7 +254,7 @@
     },
     "avia 12.aseprite": {
       "frame": {
-        "x": 492,
+        "x": 369,
         "y": 0,
         "w": 41,
         "h": 81
@@ -275,7 +275,7 @@
     },
     "avia 13.aseprite": {
       "frame": {
-        "x": 533,
+        "x": 410,
         "y": 0,
         "w": 41,
         "h": 81
@@ -296,7 +296,7 @@
     },
     "avia 14.aseprite": {
       "frame": {
-        "x": 574,
+        "x": 451,
         "y": 0,
         "w": 41,
         "h": 81
@@ -317,7 +317,7 @@
     },
     "avia 15.aseprite": {
       "frame": {
-        "x": 615,
+        "x": 410,
         "y": 0,
         "w": 41,
         "h": 81
@@ -338,7 +338,7 @@
     },
     "avia 16.aseprite": {
       "frame": {
-        "x": 656,
+        "x": 492,
         "y": 0,
         "w": 41,
         "h": 81
@@ -359,7 +359,7 @@
     },
     "avia 17.aseprite": {
       "frame": {
-        "x": 697,
+        "x": 533,
         "y": 0,
         "w": 41,
         "h": 81
@@ -380,7 +380,7 @@
     },
     "avia 18.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 574,
         "y": 0,
         "w": 41,
         "h": 81
@@ -401,7 +401,7 @@
     },
     "avia 19.aseprite": {
       "frame": {
-        "x": 779,
+        "x": 533,
         "y": 0,
         "w": 41,
         "h": 81
@@ -422,7 +422,7 @@
     },
     "avia 20.aseprite": {
       "frame": {
-        "x": 820,
+        "x": 615,
         "y": 0,
         "w": 41,
         "h": 81
@@ -443,7 +443,7 @@
     },
     "avia 21.aseprite": {
       "frame": {
-        "x": 861,
+        "x": 656,
         "y": 0,
         "w": 41,
         "h": 81
@@ -464,7 +464,7 @@
     },
     "avia 22.aseprite": {
       "frame": {
-        "x": 902,
+        "x": 697,
         "y": 0,
         "w": 41,
         "h": 81
@@ -485,7 +485,7 @@
     },
     "avia 23.aseprite": {
       "frame": {
-        "x": 943,
+        "x": 738,
         "y": 0,
         "w": 41,
         "h": 81
@@ -506,7 +506,7 @@
     },
     "avia 24.aseprite": {
       "frame": {
-        "x": 984,
+        "x": 779,
         "y": 0,
         "w": 41,
         "h": 81
@@ -527,7 +527,7 @@
     },
     "avia 25.aseprite": {
       "frame": {
-        "x": 1025,
+        "x": 820,
         "y": 0,
         "w": 41,
         "h": 81
@@ -548,7 +548,7 @@
     },
     "avia 26.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 861,
         "y": 0,
         "w": 41,
         "h": 81
@@ -569,7 +569,7 @@
     },
     "avia 27.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 902,
         "y": 0,
         "w": 41,
         "h": 81
@@ -590,7 +590,7 @@
     },
     "avia 28.aseprite": {
       "frame": {
-        "x": 1148,
+        "x": 943,
         "y": 0,
         "w": 41,
         "h": 81
@@ -611,7 +611,7 @@
     },
     "avia 29.aseprite": {
       "frame": {
-        "x": 1189,
+        "x": 984,
         "y": 0,
         "w": 41,
         "h": 81
@@ -632,7 +632,7 @@
     },
     "avia 30.aseprite": {
       "frame": {
-        "x": 1230,
+        "x": 1025,
         "y": 0,
         "w": 41,
         "h": 81
@@ -653,7 +653,7 @@
     },
     "avia 31.aseprite": {
       "frame": {
-        "x": 1271,
+        "x": 1066,
         "y": 0,
         "w": 41,
         "h": 81
@@ -674,7 +674,7 @@
     },
     "avia 32.aseprite": {
       "frame": {
-        "x": 1312,
+        "x": 1107,
         "y": 0,
         "w": 41,
         "h": 81
@@ -695,7 +695,7 @@
     },
     "avia 33.aseprite": {
       "frame": {
-        "x": 1353,
+        "x": 1148,
         "y": 0,
         "w": 41,
         "h": 81
@@ -716,7 +716,7 @@
     },
     "avia 34.aseprite": {
       "frame": {
-        "x": 1394,
+        "x": 1189,
         "y": 0,
         "w": 41,
         "h": 81
@@ -737,7 +737,7 @@
     },
     "avia 35.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 1230,
         "y": 0,
         "w": 41,
         "h": 81
@@ -758,7 +758,7 @@
     },
     "avia 36.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1271,
         "y": 0,
         "w": 41,
         "h": 81
@@ -779,7 +779,7 @@
     },
     "avia 37.aseprite": {
       "frame": {
-        "x": 1517,
+        "x": 1312,
         "y": 0,
         "w": 41,
         "h": 81
@@ -800,7 +800,7 @@
     },
     "avia 38.aseprite": {
       "frame": {
-        "x": 1558,
+        "x": 1353,
         "y": 0,
         "w": 41,
         "h": 81
@@ -821,7 +821,7 @@
     },
     "avia 39.aseprite": {
       "frame": {
-        "x": 1599,
+        "x": 1394,
         "y": 0,
         "w": 41,
         "h": 81
@@ -842,7 +842,7 @@
     },
     "avia 40.aseprite": {
       "frame": {
-        "x": 1640,
+        "x": 1435,
         "y": 0,
         "w": 41,
         "h": 81
@@ -863,7 +863,7 @@
     },
     "avia 41.aseprite": {
       "frame": {
-        "x": 1681,
+        "x": 1476,
         "y": 0,
         "w": 41,
         "h": 81
@@ -884,7 +884,7 @@
     },
     "avia 42.aseprite": {
       "frame": {
-        "x": 1722,
+        "x": 1517,
         "y": 0,
         "w": 41,
         "h": 81
@@ -905,7 +905,7 @@
     },
     "avia 43.aseprite": {
       "frame": {
-        "x": 1763,
+        "x": 1558,
         "y": 0,
         "w": 41,
         "h": 81
@@ -926,7 +926,7 @@
     },
     "avia 44.aseprite": {
       "frame": {
-        "x": 1804,
+        "x": 1599,
         "y": 0,
         "w": 41,
         "h": 81
@@ -947,7 +947,7 @@
     },
     "avia 45.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1640,
         "y": 0,
         "w": 41,
         "h": 81
@@ -968,7 +968,7 @@
     },
     "avia 46.aseprite": {
       "frame": {
-        "x": 1886,
+        "x": 1681,
         "y": 0,
         "w": 41,
         "h": 81
@@ -989,7 +989,7 @@
     },
     "avia 47.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 1722,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1010,7 +1010,7 @@
     },
     "avia 48.aseprite": {
       "frame": {
-        "x": 1968,
+        "x": 1763,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1031,7 +1031,7 @@
     },
     "avia 49.aseprite": {
       "frame": {
-        "x": 2009,
+        "x": 1804,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1052,7 +1052,7 @@
     },
     "avia 50.aseprite": {
       "frame": {
-        "x": 2050,
+        "x": 0,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1073,7 +1073,7 @@
     },
     "avia 51.aseprite": {
       "frame": {
-        "x": 2091,
+        "x": 1845,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1094,7 +1094,7 @@
     },
     "avia 52.aseprite": {
       "frame": {
-        "x": 2132,
+        "x": 123,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1115,7 +1115,7 @@
     },
     "avia 53.aseprite": {
       "frame": {
-        "x": 2173,
+        "x": 1886,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1136,7 +1136,7 @@
     },
     "avia 54.aseprite": {
       "frame": {
-        "x": 2214,
+        "x": 246,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1157,7 +1157,7 @@
     },
     "avia 55.aseprite": {
       "frame": {
-        "x": 2255,
+        "x": 246,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1178,7 +1178,7 @@
     },
     "avia 56.aseprite": {
       "frame": {
-        "x": 2296,
+        "x": 369,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1199,7 +1199,7 @@
     },
     "avia 57.aseprite": {
       "frame": {
-        "x": 2337,
+        "x": 1927,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1220,7 +1220,7 @@
     },
     "avia 58.aseprite": {
       "frame": {
-        "x": 2378,
+        "x": 492,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1241,7 +1241,7 @@
     },
     "avia 59.aseprite": {
       "frame": {
-        "x": 2419,
+        "x": 492,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1262,7 +1262,7 @@
     },
     "avia 60.aseprite": {
       "frame": {
-        "x": 2460,
+        "x": 1968,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1283,7 +1283,7 @@
     },
     "avia 61.aseprite": {
       "frame": {
-        "x": 2501,
+        "x": 1968,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1304,7 +1304,7 @@
     },
     "avia 62.aseprite": {
       "frame": {
-        "x": 2542,
+        "x": 2009,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1325,7 +1325,7 @@
     },
     "avia 63.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2009,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1346,7 +1346,7 @@
     },
     "avia 64.aseprite": {
       "frame": {
-        "x": 2624,
+        "x": 2050,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1367,7 +1367,7 @@
     },
     "avia 65.aseprite": {
       "frame": {
-        "x": 2665,
+        "x": 2050,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1388,7 +1388,7 @@
     },
     "avia 66.aseprite": {
       "frame": {
-        "x": 2706,
+        "x": 2091,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1409,7 +1409,7 @@
     },
     "avia 67.aseprite": {
       "frame": {
-        "x": 2747,
+        "x": 2091,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1430,7 +1430,7 @@
     },
     "avia 68.aseprite": {
       "frame": {
-        "x": 2788,
+        "x": 2091,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1451,7 +1451,7 @@
     },
     "avia 69.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 123,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1472,7 +1472,7 @@
     },
     "avia 70.aseprite": {
       "frame": {
-        "x": 2870,
+        "x": 2132,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1493,7 +1493,7 @@
     },
     "avia 71.aseprite": {
       "frame": {
-        "x": 2911,
+        "x": 2132,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1514,7 +1514,7 @@
     },
     "avia 72.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2132,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1535,7 +1535,7 @@
     },
     "avia 73.aseprite": {
       "frame": {
-        "x": 2993,
+        "x": 123,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1556,7 +1556,7 @@
     },
     "avia 74.aseprite": {
       "frame": {
-        "x": 3034,
+        "x": 2173,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1577,7 +1577,7 @@
     },
     "avia 75.aseprite": {
       "frame": {
-        "x": 3075,
+        "x": 2173,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1598,7 +1598,7 @@
     },
     "avia 76.aseprite": {
       "frame": {
-        "x": 3116,
+        "x": 2173,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1619,7 +1619,7 @@
     },
     "avia 77.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 369,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1640,7 +1640,7 @@
     },
     "avia 78.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 2214,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1661,7 +1661,7 @@
     },
     "avia 79.aseprite": {
       "frame": {
-        "x": 3239,
+        "x": 2214,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1682,7 +1682,7 @@
     },
     "avia 80.aseprite": {
       "frame": {
-        "x": 3280,
+        "x": 2214,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1703,7 +1703,7 @@
     },
     "avia 81.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 369,
         "y": 0,
         "w": 41,
         "h": 81
@@ -1721,6 +1721,8973 @@
         "h": 81
       },
       "duration": 100
+    },
+    "avia 82.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 83.aseprite": {
+      "frame": {
+        "x": 2296,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 84.aseprite": {
+      "frame": {
+        "x": 2337,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 85.aseprite": {
+      "frame": {
+        "x": 2378,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 86.aseprite": {
+      "frame": {
+        "x": 2419,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 87.aseprite": {
+      "frame": {
+        "x": 2460,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 88.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 89.aseprite": {
+      "frame": {
+        "x": 2542,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 90.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 91.aseprite": {
+      "frame": {
+        "x": 2583,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 92.aseprite": {
+      "frame": {
+        "x": 2460,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 93.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 94.aseprite": {
+      "frame": {
+        "x": 2542,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 95.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 96.aseprite": {
+      "frame": {
+        "x": 2419,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 97.aseprite": {
+      "frame": {
+        "x": 2378,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 98.aseprite": {
+      "frame": {
+        "x": 2337,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 99.aseprite": {
+      "frame": {
+        "x": 2296,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 100.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 101.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 102.aseprite": {
+      "frame": {
+        "x": 2665,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 103.aseprite": {
+      "frame": {
+        "x": 2706,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 104.aseprite": {
+      "frame": {
+        "x": 2747,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 105.aseprite": {
+      "frame": {
+        "x": 2788,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 106.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 107.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 108.aseprite": {
+      "frame": {
+        "x": 2911,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 109.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 110.aseprite": {
+      "frame": {
+        "x": 2952,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 111.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 112.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 113.aseprite": {
+      "frame": {
+        "x": 2911,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 114.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 115.aseprite": {
+      "frame": {
+        "x": 2788,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 116.aseprite": {
+      "frame": {
+        "x": 2747,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 117.aseprite": {
+      "frame": {
+        "x": 2706,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 118.aseprite": {
+      "frame": {
+        "x": 2665,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 119.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 120.aseprite": {
+      "frame": {
+        "x": 2993,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 121.aseprite": {
+      "frame": {
+        "x": 3034,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 122.aseprite": {
+      "frame": {
+        "x": 3075,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 123.aseprite": {
+      "frame": {
+        "x": 3116,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 124.aseprite": {
+      "frame": {
+        "x": 3157,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 125.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 126.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 127.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 128.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 129.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 130.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 131.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 132.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 133.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 134.aseprite": {
+      "frame": {
+        "x": 3157,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 135.aseprite": {
+      "frame": {
+        "x": 3116,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 136.aseprite": {
+      "frame": {
+        "x": 3075,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 137.aseprite": {
+      "frame": {
+        "x": 3034,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 138.aseprite": {
+      "frame": {
+        "x": 2993,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 139.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 140.aseprite": {
+      "frame": {
+        "x": 3362,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 141.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 142.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 143.aseprite": {
+      "frame": {
+        "x": 82,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 144.aseprite": {
+      "frame": {
+        "x": 123,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 145.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 146.aseprite": {
+      "frame": {
+        "x": 205,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 147.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 148.aseprite": {
+      "frame": {
+        "x": 246,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 149.aseprite": {
+      "frame": {
+        "x": 123,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 150.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 151.aseprite": {
+      "frame": {
+        "x": 205,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 152.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 153.aseprite": {
+      "frame": {
+        "x": 82,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 154.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 155.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 156.aseprite": {
+      "frame": {
+        "x": 3362,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 157.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 158.aseprite": {
+      "frame": {
+        "x": 287,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 159.aseprite": {
+      "frame": {
+        "x": 328,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 160.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 161.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 162.aseprite": {
+      "frame": {
+        "x": 451,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 163.aseprite": {
+      "frame": {
+        "x": 492,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 164.aseprite": {
+      "frame": {
+        "x": 533,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 165.aseprite": {
+      "frame": {
+        "x": 574,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 166.aseprite": {
+      "frame": {
+        "x": 533,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 167.aseprite": {
+      "frame": {
+        "x": 492,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 168.aseprite": {
+      "frame": {
+        "x": 492,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 169.aseprite": {
+      "frame": {
+        "x": 533,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 170.aseprite": {
+      "frame": {
+        "x": 574,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 171.aseprite": {
+      "frame": {
+        "x": 533,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 172.aseprite": {
+      "frame": {
+        "x": 451,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 173.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 174.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 175.aseprite": {
+      "frame": {
+        "x": 328,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 176.aseprite": {
+      "frame": {
+        "x": 287,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 85
+    },
+    "avia 177.aseprite": {
+      "frame": {
+        "x": 615,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 178.aseprite": {
+      "frame": {
+        "x": 656,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 179.aseprite": {
+      "frame": {
+        "x": 697,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 180.aseprite": {
+      "frame": {
+        "x": 738,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 181.aseprite": {
+      "frame": {
+        "x": 779,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 182.aseprite": {
+      "frame": {
+        "x": 820,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 183.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 184.aseprite": {
+      "frame": {
+        "x": 902,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 185.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 186.aseprite": {
+      "frame": {
+        "x": 943,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 187.aseprite": {
+      "frame": {
+        "x": 820,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 188.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 189.aseprite": {
+      "frame": {
+        "x": 902,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 190.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 191.aseprite": {
+      "frame": {
+        "x": 820,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 192.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 193.aseprite": {
+      "frame": {
+        "x": 902,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 194.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 195.aseprite": {
+      "frame": {
+        "x": 779,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 196.aseprite": {
+      "frame": {
+        "x": 738,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 197.aseprite": {
+      "frame": {
+        "x": 697,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 198.aseprite": {
+      "frame": {
+        "x": 656,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 199.aseprite": {
+      "frame": {
+        "x": 615,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 200.aseprite": {
+      "frame": {
+        "x": 984,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 201.aseprite": {
+      "frame": {
+        "x": 1025,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 202.aseprite": {
+      "frame": {
+        "x": 1066,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 203.aseprite": {
+      "frame": {
+        "x": 1107,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 204.aseprite": {
+      "frame": {
+        "x": 1148,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 205.aseprite": {
+      "frame": {
+        "x": 1189,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 206.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 207.aseprite": {
+      "frame": {
+        "x": 1271,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 208.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 209.aseprite": {
+      "frame": {
+        "x": 1189,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 210.aseprite": {
+      "frame": {
+        "x": 1189,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 211.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 212.aseprite": {
+      "frame": {
+        "x": 1271,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 213.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 214.aseprite": {
+      "frame": {
+        "x": 1189,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 215.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 216.aseprite": {
+      "frame": {
+        "x": 1271,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 217.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 218.aseprite": {
+      "frame": {
+        "x": 1148,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 219.aseprite": {
+      "frame": {
+        "x": 1107,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 220.aseprite": {
+      "frame": {
+        "x": 1066,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 221.aseprite": {
+      "frame": {
+        "x": 1025,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 222.aseprite": {
+      "frame": {
+        "x": 984,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 223.aseprite": {
+      "frame": {
+        "x": 1312,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 224.aseprite": {
+      "frame": {
+        "x": 1353,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 225.aseprite": {
+      "frame": {
+        "x": 1394,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 226.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 227.aseprite": {
+      "frame": {
+        "x": 1476,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 228.aseprite": {
+      "frame": {
+        "x": 1517,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 229.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 230.aseprite": {
+      "frame": {
+        "x": 1599,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 231.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 232.aseprite": {
+      "frame": {
+        "x": 1640,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 233.aseprite": {
+      "frame": {
+        "x": 1517,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 234.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 235.aseprite": {
+      "frame": {
+        "x": 1599,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 236.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 237.aseprite": {
+      "frame": {
+        "x": 1517,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 238.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 239.aseprite": {
+      "frame": {
+        "x": 1599,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 240.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 241.aseprite": {
+      "frame": {
+        "x": 1476,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 242.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 243.aseprite": {
+      "frame": {
+        "x": 1394,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 244.aseprite": {
+      "frame": {
+        "x": 1353,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 245.aseprite": {
+      "frame": {
+        "x": 1312,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 246.aseprite": {
+      "frame": {
+        "x": 1681,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 247.aseprite": {
+      "frame": {
+        "x": 1722,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 248.aseprite": {
+      "frame": {
+        "x": 1763,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 249.aseprite": {
+      "frame": {
+        "x": 1804,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 250.aseprite": {
+      "frame": {
+        "x": 1845,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 251.aseprite": {
+      "frame": {
+        "x": 1886,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 252.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 253.aseprite": {
+      "frame": {
+        "x": 1968,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 254.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 255.aseprite": {
+      "frame": {
+        "x": 1886,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 256.aseprite": {
+      "frame": {
+        "x": 1886,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 257.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 258.aseprite": {
+      "frame": {
+        "x": 1968,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 259.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 260.aseprite": {
+      "frame": {
+        "x": 1886,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 261.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 262.aseprite": {
+      "frame": {
+        "x": 1968,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 263.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 264.aseprite": {
+      "frame": {
+        "x": 1845,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 265.aseprite": {
+      "frame": {
+        "x": 1804,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 266.aseprite": {
+      "frame": {
+        "x": 1763,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 267.aseprite": {
+      "frame": {
+        "x": 1722,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 268.aseprite": {
+      "frame": {
+        "x": 1681,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 269.aseprite": {
+      "frame": {
+        "x": 2009,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 270.aseprite": {
+      "frame": {
+        "x": 2050,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 271.aseprite": {
+      "frame": {
+        "x": 2091,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 272.aseprite": {
+      "frame": {
+        "x": 2132,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 273.aseprite": {
+      "frame": {
+        "x": 2173,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 274.aseprite": {
+      "frame": {
+        "x": 2214,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 275.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 276.aseprite": {
+      "frame": {
+        "x": 2296,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 277.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 278.aseprite": {
+      "frame": {
+        "x": 2337,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 279.aseprite": {
+      "frame": {
+        "x": 2214,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 280.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 281.aseprite": {
+      "frame": {
+        "x": 2296,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 282.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 283.aseprite": {
+      "frame": {
+        "x": 2173,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 284.aseprite": {
+      "frame": {
+        "x": 2132,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 285.aseprite": {
+      "frame": {
+        "x": 2091,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 286.aseprite": {
+      "frame": {
+        "x": 2050,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 287.aseprite": {
+      "frame": {
+        "x": 2009,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 288.aseprite": {
+      "frame": {
+        "x": 2378,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 289.aseprite": {
+      "frame": {
+        "x": 2419,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 290.aseprite": {
+      "frame": {
+        "x": 2460,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 291.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 292.aseprite": {
+      "frame": {
+        "x": 2542,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 293.aseprite": {
+      "frame": {
+        "x": 2583,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 294.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 295.aseprite": {
+      "frame": {
+        "x": 2665,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 296.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 297.aseprite": {
+      "frame": {
+        "x": 2583,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 298.aseprite": {
+      "frame": {
+        "x": 2583,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 299.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 300.aseprite": {
+      "frame": {
+        "x": 2665,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 301.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 302.aseprite": {
+      "frame": {
+        "x": 2542,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 303.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 304.aseprite": {
+      "frame": {
+        "x": 2460,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 305.aseprite": {
+      "frame": {
+        "x": 2419,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 306.aseprite": {
+      "frame": {
+        "x": 2378,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 307.aseprite": {
+      "frame": {
+        "x": 2706,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 308.aseprite": {
+      "frame": {
+        "x": 2747,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 309.aseprite": {
+      "frame": {
+        "x": 2788,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 310.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 311.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 312.aseprite": {
+      "frame": {
+        "x": 2911,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 313.aseprite": {
+      "frame": {
+        "x": 2952,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 314.aseprite": {
+      "frame": {
+        "x": 2993,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 315.aseprite": {
+      "frame": {
+        "x": 2952,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 316.aseprite": {
+      "frame": {
+        "x": 3034,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 317.aseprite": {
+      "frame": {
+        "x": 2911,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 318.aseprite": {
+      "frame": {
+        "x": 2952,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 319.aseprite": {
+      "frame": {
+        "x": 2993,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 320.aseprite": {
+      "frame": {
+        "x": 2952,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 321.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 322.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 323.aseprite": {
+      "frame": {
+        "x": 2788,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 324.aseprite": {
+      "frame": {
+        "x": 2747,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 325.aseprite": {
+      "frame": {
+        "x": 2706,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 326.aseprite": {
+      "frame": {
+        "x": 3075,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 327.aseprite": {
+      "frame": {
+        "x": 3116,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 328.aseprite": {
+      "frame": {
+        "x": 3157,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 329.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 330.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 331.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 332.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 333.aseprite": {
+      "frame": {
+        "x": 3362,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 334.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 335.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 336.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 337.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 338.aseprite": {
+      "frame": {
+        "x": 3362,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 339.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 340.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 341.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 342.aseprite": {
+      "frame": {
+        "x": 3157,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 343.aseprite": {
+      "frame": {
+        "x": 3116,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 344.aseprite": {
+      "frame": {
+        "x": 3075,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 345.aseprite": {
+      "frame": {
+        "x": 2009,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 346.aseprite": {
+      "frame": {
+        "x": 2050,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 347.aseprite": {
+      "frame": {
+        "x": 2091,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 348.aseprite": {
+      "frame": {
+        "x": 2132,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 349.aseprite": {
+      "frame": {
+        "x": 2173,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 350.aseprite": {
+      "frame": {
+        "x": 2214,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 351.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 352.aseprite": {
+      "frame": {
+        "x": 2296,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 353.aseprite": {
+      "frame": {
+        "x": 2255,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 354.aseprite": {
+      "frame": {
+        "x": 2337,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 355.aseprite": {
+      "frame": {
+        "x": 2173,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 356.aseprite": {
+      "frame": {
+        "x": 2132,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 357.aseprite": {
+      "frame": {
+        "x": 2091,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 358.aseprite": {
+      "frame": {
+        "x": 2050,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 359.aseprite": {
+      "frame": {
+        "x": 2009,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 360.aseprite": {
+      "frame": {
+        "x": 615,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 361.aseprite": {
+      "frame": {
+        "x": 656,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 362.aseprite": {
+      "frame": {
+        "x": 697,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 363.aseprite": {
+      "frame": {
+        "x": 738,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 364.aseprite": {
+      "frame": {
+        "x": 779,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 365.aseprite": {
+      "frame": {
+        "x": 820,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 366.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 367.aseprite": {
+      "frame": {
+        "x": 902,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 368.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 369.aseprite": {
+      "frame": {
+        "x": 943,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 370.aseprite": {
+      "frame": {
+        "x": 820,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 371.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 372.aseprite": {
+      "frame": {
+        "x": 902,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 373.aseprite": {
+      "frame": {
+        "x": 861,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 374.aseprite": {
+      "frame": {
+        "x": 779,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 375.aseprite": {
+      "frame": {
+        "x": 738,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 376.aseprite": {
+      "frame": {
+        "x": 697,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 377.aseprite": {
+      "frame": {
+        "x": 656,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 378.aseprite": {
+      "frame": {
+        "x": 615,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 379.aseprite": {
+      "frame": {
+        "x": 2378,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 380.aseprite": {
+      "frame": {
+        "x": 2419,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 381.aseprite": {
+      "frame": {
+        "x": 2460,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 382.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 383.aseprite": {
+      "frame": {
+        "x": 2542,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 384.aseprite": {
+      "frame": {
+        "x": 2583,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 385.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 386.aseprite": {
+      "frame": {
+        "x": 2665,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 387.aseprite": {
+      "frame": {
+        "x": 2624,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 388.aseprite": {
+      "frame": {
+        "x": 2583,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 389.aseprite": {
+      "frame": {
+        "x": 2542,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 390.aseprite": {
+      "frame": {
+        "x": 2501,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 391.aseprite": {
+      "frame": {
+        "x": 2460,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 392.aseprite": {
+      "frame": {
+        "x": 2419,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 393.aseprite": {
+      "frame": {
+        "x": 2378,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 394.aseprite": {
+      "frame": {
+        "x": 984,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 395.aseprite": {
+      "frame": {
+        "x": 1025,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 396.aseprite": {
+      "frame": {
+        "x": 1066,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 397.aseprite": {
+      "frame": {
+        "x": 1107,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 398.aseprite": {
+      "frame": {
+        "x": 1148,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 399.aseprite": {
+      "frame": {
+        "x": 1189,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 400.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 401.aseprite": {
+      "frame": {
+        "x": 1271,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 402.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 403.aseprite": {
+      "frame": {
+        "x": 1189,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 404.aseprite": {
+      "frame": {
+        "x": 1189,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 405.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 406.aseprite": {
+      "frame": {
+        "x": 1271,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 407.aseprite": {
+      "frame": {
+        "x": 1230,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 408.aseprite": {
+      "frame": {
+        "x": 1148,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 409.aseprite": {
+      "frame": {
+        "x": 1107,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 410.aseprite": {
+      "frame": {
+        "x": 1066,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 411.aseprite": {
+      "frame": {
+        "x": 1025,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 412.aseprite": {
+      "frame": {
+        "x": 984,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 413.aseprite": {
+      "frame": {
+        "x": 2706,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 414.aseprite": {
+      "frame": {
+        "x": 2747,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 415.aseprite": {
+      "frame": {
+        "x": 2788,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 416.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 417.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 418.aseprite": {
+      "frame": {
+        "x": 2911,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 419.aseprite": {
+      "frame": {
+        "x": 2952,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 420.aseprite": {
+      "frame": {
+        "x": 2993,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 421.aseprite": {
+      "frame": {
+        "x": 2952,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 422.aseprite": {
+      "frame": {
+        "x": 3034,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 423.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 424.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 425.aseprite": {
+      "frame": {
+        "x": 2788,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 426.aseprite": {
+      "frame": {
+        "x": 2747,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 427.aseprite": {
+      "frame": {
+        "x": 2706,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 428.aseprite": {
+      "frame": {
+        "x": 1312,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 429.aseprite": {
+      "frame": {
+        "x": 1353,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 430.aseprite": {
+      "frame": {
+        "x": 1394,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 431.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 432.aseprite": {
+      "frame": {
+        "x": 1476,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 433.aseprite": {
+      "frame": {
+        "x": 1517,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 434.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 435.aseprite": {
+      "frame": {
+        "x": 1599,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 436.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 437.aseprite": {
+      "frame": {
+        "x": 1640,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 438.aseprite": {
+      "frame": {
+        "x": 1517,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 439.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 440.aseprite": {
+      "frame": {
+        "x": 1599,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 441.aseprite": {
+      "frame": {
+        "x": 1558,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 442.aseprite": {
+      "frame": {
+        "x": 1476,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 443.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 444.aseprite": {
+      "frame": {
+        "x": 1394,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 445.aseprite": {
+      "frame": {
+        "x": 1353,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 446.aseprite": {
+      "frame": {
+        "x": 1312,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 447.aseprite": {
+      "frame": {
+        "x": 3075,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 448.aseprite": {
+      "frame": {
+        "x": 3116,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 449.aseprite": {
+      "frame": {
+        "x": 3157,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 450.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 451.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 452.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 453.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 454.aseprite": {
+      "frame": {
+        "x": 3362,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 455.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 456.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 457.aseprite": {
+      "frame": {
+        "x": 3239,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 458.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 459.aseprite": {
+      "frame": {
+        "x": 3157,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 460.aseprite": {
+      "frame": {
+        "x": 3116,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 461.aseprite": {
+      "frame": {
+        "x": 3075,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 462.aseprite": {
+      "frame": {
+        "x": 1681,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 463.aseprite": {
+      "frame": {
+        "x": 1722,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 464.aseprite": {
+      "frame": {
+        "x": 1763,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 465.aseprite": {
+      "frame": {
+        "x": 1804,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 466.aseprite": {
+      "frame": {
+        "x": 1845,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 467.aseprite": {
+      "frame": {
+        "x": 1886,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 468.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 469.aseprite": {
+      "frame": {
+        "x": 1968,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 470.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 471.aseprite": {
+      "frame": {
+        "x": 1886,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 80
+    },
+    "avia 472.aseprite": {
+      "frame": {
+        "x": 1886,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 473.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 474.aseprite": {
+      "frame": {
+        "x": 1968,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 475.aseprite": {
+      "frame": {
+        "x": 1927,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 476.aseprite": {
+      "frame": {
+        "x": 1845,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 477.aseprite": {
+      "frame": {
+        "x": 1804,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 478.aseprite": {
+      "frame": {
+        "x": 1763,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 479.aseprite": {
+      "frame": {
+        "x": 1722,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 480.aseprite": {
+      "frame": {
+        "x": 1681,
+        "y": 81,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 160
+    },
+    "avia 481.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 482.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 483.aseprite": {
+      "frame": {
+        "x": 451,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 484.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 485.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 486.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 487.aseprite": {
+      "frame": {
+        "x": 451,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 488.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 489.aseprite": {
+      "frame": {
+        "x": 492,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 490.aseprite": {
+      "frame": {
+        "x": 533,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 491.aseprite": {
+      "frame": {
+        "x": 574,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 492.aseprite": {
+      "frame": {
+        "x": 533,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 493.aseprite": {
+      "frame": {
+        "x": 123,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 494.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 495.aseprite": {
+      "frame": {
+        "x": 205,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 496.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 497.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 498.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 499.aseprite": {
+      "frame": {
+        "x": 82,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 500.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 501.aseprite": {
+      "frame": {
+        "x": 123,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 502.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 503.aseprite": {
+      "frame": {
+        "x": 205,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 504.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 505.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 506.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 507.aseprite": {
+      "frame": {
+        "x": 82,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
+    },
+    "avia 508.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 81
+      },
+      "duration": 650
     }
   },
   "meta": {
@@ -1729,8 +10696,8 @@
     "image": "avia.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3362,
-      "h": 81
+      "w": 3403,
+      "h": 162
     },
     "scale": "1",
     "frameTags": [
@@ -1871,6 +10838,174 @@
         "name": "LookDL",
         "from": 74,
         "to": 81,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PosaL",
+        "from": 82,
+        "to": 100,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PosaD",
+        "from": 101,
+        "to": 119,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PosaU",
+        "from": 120,
+        "to": 138,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PosaDL",
+        "from": 139,
+        "to": 157,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PosaUL",
+        "from": 158,
+        "to": 176,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesAD",
+        "from": 177,
+        "to": 199,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesAU",
+        "from": 200,
+        "to": 222,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesADL",
+        "from": 223,
+        "to": 245,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesAUL",
+        "from": 246,
+        "to": 268,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesBD",
+        "from": 269,
+        "to": 287,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesBU",
+        "from": 288,
+        "to": 306,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesBDL",
+        "from": 307,
+        "to": 325,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesBUL",
+        "from": 326,
+        "to": 344,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesCD",
+        "from": 345,
+        "to": 378,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesCU",
+        "from": 379,
+        "to": 412,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesCDL",
+        "from": 413,
+        "to": 446,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PesCUL",
+        "from": 447,
+        "to": 480,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "GiraAL",
+        "from": 481,
+        "to": 484,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "GiraAD",
+        "from": 485,
+        "to": 488,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "GiraAU",
+        "from": 489,
+        "to": 492,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "GiraADL",
+        "from": 493,
+        "to": 496,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "GiraAUL",
+        "from": 497,
+        "to": 500,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "GiraBL",
+        "from": 501,
+        "to": 504,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "GiraBDL",
+        "from": 505,
+        "to": 508,
         "direction": "forward",
         "color": "#000000ff"
       }

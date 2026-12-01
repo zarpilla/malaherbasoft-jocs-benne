@@ -8,15 +8,15 @@
   },
   "walkSpeed": 104,
   "walkToPoint": {
-    "x": 42,
+    "x": 43,
     "y": 60
   },
   "talkPoint": {
-    "x": 20,
+    "x": 21,
     "y": -2
   },
   "feet": {
-    "x": 20,
+    "x": 21,
     "y": 60
   },
   "collider": {
@@ -26,15 +26,15 @@
         "y": 3
       },
       {
-        "x": 26,
+        "x": 28,
         "y": 3
       },
       {
-        "x": 28,
+        "x": 29,
         "y": 32
       },
       {
-        "x": 26,
+        "x": 28,
         "y": 60
       },
       {
@@ -42,7 +42,7 @@
         "y": 60
       },
       {
-        "x": 12,
+        "x": 13,
         "y": 32
       }
     ]
@@ -70,23 +70,23 @@
     },
     "WalkL": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 72
     },
     "WalkD": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 85
     },
     "WalkU": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 85
     },
     "WalkDL": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 72
     },
     "WalkUL": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 72
     },
     "TalkL": {
       "loop": true,
@@ -127,6 +127,78 @@
     "LookDL": {
       "loop": false,
       "frameDuration": 260
+    },
+    "PosaL": {
+      "loop": false
+    },
+    "PosaD": {
+      "loop": false
+    },
+    "PosaU": {
+      "loop": false
+    },
+    "PosaDL": {
+      "loop": false
+    },
+    "PosaUL": {
+      "loop": false
+    },
+    "PesAD": {
+      "loop": false
+    },
+    "PesAU": {
+      "loop": false
+    },
+    "PesADL": {
+      "loop": false
+    },
+    "PesAUL": {
+      "loop": false
+    },
+    "PesBD": {
+      "loop": false
+    },
+    "PesBU": {
+      "loop": false
+    },
+    "PesBDL": {
+      "loop": false
+    },
+    "PesBUL": {
+      "loop": false
+    },
+    "PesCD": {
+      "loop": false
+    },
+    "PesCU": {
+      "loop": false
+    },
+    "PesCDL": {
+      "loop": false
+    },
+    "PesCUL": {
+      "loop": false
+    },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
     },
     "AgafaL": {
       "loop": false,
@@ -170,23 +242,23 @@
     },
     "GranWalkL": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 72
     },
     "GranWalkD": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 85
     },
     "GranWalkU": {
       "loop": true,
-      "frameDuration": 90
+      "frameDuration": 85
     },
     "GranWalkDL": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 72
     },
     "GranWalkUL": {
       "loop": true,
-      "frameDuration": 80
+      "frameDuration": 72
     },
     "GranTalkL": {
       "loop": true,
@@ -228,6 +300,78 @@
       "loop": false,
       "frameDuration": 260
     },
+    "GranPosaL": {
+      "loop": false
+    },
+    "GranPosaD": {
+      "loop": false
+    },
+    "GranPosaU": {
+      "loop": false
+    },
+    "GranPosaDL": {
+      "loop": false
+    },
+    "GranPosaUL": {
+      "loop": false
+    },
+    "GranPesAD": {
+      "loop": false
+    },
+    "GranPesAU": {
+      "loop": false
+    },
+    "GranPesADL": {
+      "loop": false
+    },
+    "GranPesAUL": {
+      "loop": false
+    },
+    "GranPesBD": {
+      "loop": false
+    },
+    "GranPesBU": {
+      "loop": false
+    },
+    "GranPesBDL": {
+      "loop": false
+    },
+    "GranPesBUL": {
+      "loop": false
+    },
+    "GranPesCD": {
+      "loop": false
+    },
+    "GranPesCU": {
+      "loop": false
+    },
+    "GranPesCDL": {
+      "loop": false
+    },
+    "GranPesCUL": {
+      "loop": false
+    },
+    "GranGiraAL": {
+      "loop": false
+    },
+    "GranGiraAD": {
+      "loop": false
+    },
+    "GranGiraAU": {
+      "loop": false
+    },
+    "GranGiraADL": {
+      "loop": false
+    },
+    "GranGiraAUL": {
+      "loop": false
+    },
+    "GranGiraBL": {
+      "loop": false
+    },
+    "GranGiraBDL": {
+      "loop": false
+    },
     "GranAgafaL": {
       "loop": false,
       "frameDuration": 100
@@ -265,6 +409,56 @@
         18
       ],
       "after": 6
+    },
+    {
+      "animation": "Posa",
+      "every": [
+        18,
+        40
+      ],
+      "after": 5
+    },
+    {
+      "animation": "PesA",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesB",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesC",
+      "every": [
+        24,
+        60
+      ],
+      "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
     }
   ],
   "sizeVariants": {

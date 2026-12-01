@@ -89,6 +89,16 @@ class FigY(Fig):
     def __init__(self, w, h):
         super().__init__(w, h + PAD)
 
+    # píxel real → disseny, i els píxels reals per píxel de disseny d'ample (hd/characters.py: _decanta, _retalla_pendent)
+    def disseny_y(self, Y):
+        return self.prop.inv(Y)
+
+    def disseny_x(self, X, y):
+        return self.prop.ix(X, y)
+
+    def ample(self, y):
+        return self.prop.kx(y)
+
     def _m(self, x, y):
         P_ = self.prop
         y += self.oy
@@ -273,7 +283,7 @@ def _gira_y(fg, p, spec, S):
     p.head = (CX + (hx - CX) * k + dx + C.Q_DX_CARA, hy)
     front_face(fg, p, spec)
     for yd in (hy + 2.0, hy + 3.0):
-        Y = int(round(P_.y(yd + b)))
+        Y = int(round(P_.y(yd)))                        # (el cap ja porta el `bob`)
         if not 0 <= Y < fg.h:
             continue
         row = fg.buf[Y]
@@ -375,6 +385,11 @@ MICB = M((8, 24, 70), (16, 46, 130), (30, 80, 190), (70, 130, 236), (150, 196, 2
 IRI_PROP = Prop(tronc=0.82, cames=0.80, ample=0.92)
 
 
+def vent(p):
+    """Quant es gronxa el cabell en caminar (−1..1; res quan és quieta)."""
+    return 0.0 if p.walk is None else math.sin(2 * math.pi * p.walk / 6)
+
+
 def _strands(x, y):
     return 0.4 * math.sin(x * 1.6 + y * 0.3)
 
@@ -403,7 +418,9 @@ def iri_hair(fg, p, spec):
         for y in range(int(hy - 8), int(hy - 3)):                                   # la ratlla al mig
             fg.shade(hx, y, -1.0, H)
         for sx in (-1, 1):                                                          # els cabells que cauen pels costats
-            fg.ell(hx + sx * 6.4, hy + 2.4, 1.8, 5.0, H, 2.0 if sx < 0 else 1.6, amp=0.8, lvlfn=_strands)
+            fg.ell(hx + sx * 6.4 + 0.5 * vent(p), hy + 2.4, 1.8, 5.0, H, 2.0 if sx < 0 else 1.6, amp=0.8, lvlfn=_strands)
+            if p.walk is not None:                                                  # les puntes, que es gronxen
+                fg.ell(hx + sx * 6.4 + 1.0 * vent(p), hy + 5.6, 1.6, 1.8, H, 2.0 if sx < 0 else 1.6, amp=0.6)
     elif p.f == 'L':
         fg.ell(hx + 0.8, hy - 1.6, 7.4, 7.0, H, 2.6, amp=1.6, cont=(0.2, 0.8), lvlfn=_strands,
                clip=lambda x, y: (x >= hx - 1.5 or y <= hy - 4.4) and not (x < hx + 2.4 and y > hy - 1.0))
@@ -492,8 +509,8 @@ def vet_hair(fg, p, spec):
     if p.f == 'D':
         for sx in (-1, 1):                                                          # trenes
             for k in range(4):
-                fg.ell(hx + sx * 7.2, hy + 1.0 + k * 2.2, 1.6, 1.3, HAIR_VET, 2.6 - k * 0.2, amp=0.8)
-            fg.px(hx + sx * 7.2, hy + 9.6, RAIN, 3.4)                               # les gomes, vermelles
+                fg.ell(hx + sx * 7.2 + vent(p) * k / 3, hy + 1.0 + k * 2.2, 1.6, 1.3, HAIR_VET, 2.6 - k * 0.2, amp=0.8)
+            fg.px(hx + sx * 7.2 + vent(p), hy + 9.6, RAIN, 3.4)                               # les gomes, vermelles
         fg.ell(hx, hy - 3.0, 7.8, 5.6, CAP, 2.8, amp=1.6, cont=(0.2, 0.8),
                clip=lambda x, y: y <= hy - 3.2 + ((x - hx) / 7.6) ** 2 * 2.6)
         for x in range(int(hx - 7), int(hx + 8)):                                   # la vora de la gorra
@@ -514,8 +531,8 @@ def vet_hair(fg, p, spec):
     else:
         for sx in (-1, 1):
             for k in range(4):
-                fg.ell(hx + sx * 5.0, hy + 3.0 + k * 2.2, 1.6, 1.3, HAIR_VET, 2.4 - k * 0.2, amp=0.8)
-            fg.px(hx + sx * 5.0, hy + 11.4, RAIN, 3.2)
+                fg.ell(hx + sx * 5.0 + vent(p) * k / 3, hy + 3.0 + k * 2.2, 1.6, 1.3, HAIR_VET, 2.4 - k * 0.2, amp=0.8)
+            fg.px(hx + sx * 5.0 + vent(p), hy + 11.4, RAIN, 3.2)
         fg.ell(hx, hy - 1.6, 7.8, 6.6, CAP, 2.6, amp=1.6, cont=(0.2, 0.8))
         for sx in (-1, 1):
             fg.ell(hx + sx * 5.6, hy - 8.4, 2.4, 2.2, CAP, 2.6, amp=1.0, cont=(0.2, 0.8))
@@ -622,11 +639,11 @@ def skirt(mat, bot, flare, lvl=2.6, top=45, lvlfn=None):
         if p.f == 'L':
             xs = [leg[1][0] for leg in p.legs]
             front = min(min(xs) - 4.0, 20.6)
-            back = max(max(xs) + 4.0, 30.6)
+            back = max(max(xs) + 4.0, 31.6)
 
             def e(y):
                 t = max(0.0, min(1.0, (y - t0) / max(1, bot - t0)))
-                return (20.6 + (front - 20.6 - flare * 0.4) * t, 30.6 + (back - 30.6 + flare * 0.6) * t)
+                return (20.6 + (front - 20.6 - flare * 0.4) * t, 31.6 + (back - 31.6 + flare * 0.6) * t)
         else:
             lift = getattr(p, 'lift', [0, 0])
 
@@ -711,7 +728,8 @@ def avia_hair(fg, p, spec):
         fg.ell(hx + 0.4, hy - 8.6, 3.6, 2.8, H, 2.8, amp=1.4, cont=(0.2, 0.8), lvlfn=wave)   # el monyo
         for sx in (-1, 1):
             fg.ell(hx + sx * 6.4, hy + 0.6, 1.4, 3.0, H, 2.2 if sx < 0 else 1.8, amp=0.8)
-        glasses(fg, p, spec)
+        if not p.q:                                     # en 3/4, després de girar (glasses_q)
+            glasses(fg, p, spec)
     elif p.f == 'L':
         fg.ell(hx + 0.8, hy - 1.4, 7.2, 7.0, H, 2.6, amp=1.6, cont=(0.2, 0.8), lvlfn=wave,
                clip=lambda x, y: (x >= hx - 1.0 or y <= hy - 4.6) and not (x < hx + 2.6 and y > hy - 1.0))
@@ -732,7 +750,7 @@ def avia_over(fg, p, spec):
     if p.f == 'D':
         for y in range(30 + b, 50 + b):
             fg.shade(24.5, y, -1.0, KNIT)
-            if (y - b) % 4 == 0:
+            if (y - b) % 4 == 0 and y - b < 45:         # (fins a la faldilla)
                 fg.px(23, y, TOGGLE, 3.0)
         for sx in (-1, 1):                                                          # les butxaques
             for x in range(int(24.5 + sx * 3.5), int(24.5 + sx * 7.5), sx):
@@ -828,7 +846,8 @@ def pla_hair(fg, p, spec):
             fg.ell(hx + sx * 6.6, hy + 2.2, 1.8, 5.4, H, 2.4 if sx < 0 else 2.0, amp=0.8)
         for sx in (-1, 1):                                                          # els auriculars
             fg.px(hx + sx * 7.4, hy + 3.0, WHITE, 6.0)
-        smile(fg, p, spec)
+        if not p.q:                                     # en 3/4, després de girar (pla_q)
+            smile(fg, p, spec)
     elif p.f == 'L':
         fg.ell(hx + 1.2, hy - 1.4, 7.6, 7.2, H, 2.8, amp=1.6, cont=(0.2, 0.8),
                clip=lambda x, y: (x >= hx - 2.0 or y <= hy - 4.6) and not (x < hx + 2.2 and y > hy - 1.4))
@@ -927,12 +946,12 @@ def txell_hair(fg, p, spec):
         fg.ell(hx + 1.0, hy - 1.6, 7.6, 7.2, H, 2.6, amp=1.6, cont=(0.2, 0.8), lvlfn=_curls,
                clip=lambda x, y: (x >= hx - 2.0 or y <= hy - 4.6) and not (x < hx + 2.4 and y > hy - 1.0))
         fg.ell(hx + 6.4, hy - 6.0, 3.6, 3.0, H, 2.6, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
-        fg.ell(hx + 8.6, hy - 1.0, 2.6, 4.4, H, 2.2, amp=1.2, cont=(0.2, 0.8), lvlfn=_curls)
+        fg.ell(hx + 8.6 + 0.8 * vent(p), hy - 1.0, 2.6, 4.4, H, 2.2, amp=1.2, cont=(0.2, 0.8), lvlfn=_curls)
         fg.px(hx + 2.6, hy + 4.6, BRASS, 4.6)
     else:
         fg.ell(hx, hy - 0.8, 7.8, 7.8, H, 2.6, amp=1.6, cont=(0.2, 0.8), lvlfn=_curls)
         fg.ell(hx, hy - 8.0, 3.8, 3.0, H, 2.6, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
-        fg.ell(hx, hy - 3.0, 3.0, 4.0, H, 2.2, amp=1.2, lvlfn=_curls)
+        fg.ell(hx + 0.8 * vent(p), hy - 3.0, 3.0, 4.0, H, 2.2, amp=1.2, lvlfn=_curls)
 
 
 def txell_over(fg, p, spec):
@@ -987,6 +1006,52 @@ TXELL = {
     'prop': ALTA_PROP,
     'hooks': {'hair': txell_hair, 'over': txell_over, 'arm': txell_arm},
 }
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  Postures (tasca 363; el mecanisme és a hd/characters.py)
+# ═══════════════════════════════════════════════════════════════════════════
+
+_DRETA = dict(kn=[(20.4, 66), (28.6, 66)], an=[(20.0, 80), (29.0, 80)], hipx=0.6, shx=-0.3, shy=[0.2, 0.0], cap=(0, 0),
+              el=[(12.8, 41.0), (36.2, 41.0)], wr=[(12.4, 50.4), (36.6, 50.4)],
+              side=[((1.5, 10.4), (0.0, 19.8)), ((-1.5, 10.4), (-2.2, 19.8))])
+_OBERTA = dict(_DRETA, kn=[(19.6, 66), (29.4, 66)], an=[(18.8, 80), (30.2, 80)])
+_PEUS_JUNTS = dict(_DRETA, kn=[(21.2, 66), (27.8, 66)], an=[(21.4, 80), (27.8, 80)])
+_MALUC = dict(el=[(12.2, 40.8), (41.2, 39.2)], wr=[(11.8, 50.2), (34.8, 46.0)],             # una mà al maluc
+              side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))])
+_ORELLA = dict(el=[(12.8, 41.0), (40.6, 32.6)], wr=[(12.4, 50.4), (36.4, 23.0)],            # el walkie a l'orella
+               side=[((-5.6, 8.0), (-9.2, -0.6)), ((-1.5, 10.4), (-2.2, 19.8))])    # (de perfil, a la boca)
+# l'àvia: el cistell penja de l'avantbraç, davant del cos; l'altra mà, a sobre, o al ronyó
+_CISTELL = dict(_PEUS_JUNTS, shy=[0.6, 0.6], cap=(0, 0.6), el=[(12.8, 40.6), (36.2, 40.6)], wr=[(19.4, 46.4), (27.4, 46.0)],
+                side=[((0.4, 10.6), (-7.0, 16.4)), ((-0.4, 10.4), (-7.4, 16.0))],
+                back=dict(el=[(12.4, 40.6), (36.6, 40.8)], wr=[(17.4, 47.2), (30.6, 47.2)]), junts=True)
+_RONYO = dict(_PEUS_JUNTS, shy=[0.6, 0.4], cap=(0, 0.6), el=[(12.8, 40.6), (40.4, 39.8)], wr=[(17.0, 48.0), (34.2, 46.6)],
+              side=[((0.4, 10.6), (-6.0, 17.4)), ((5.6, 9.0), (2.6, 17.0))])
+# la Senyora Pla: la tauleta davant del pit; l'altra mà, avall, o a l'auricular
+_TAULETA = dict(_PEUS_JUNTS, cap=(0, -0.6), shy=[0.0, 0.0], el=[(12.8, 41.0), (37.2, 40.6)], wr=[(12.4, 50.4), (30.4, 41.6)],
+                side=[((0.6, 10.6), (-7.2, 14.4)), ((-1.5, 10.4), (-2.2, 19.8))], amaga=(1,))
+_TAULETA_AURICULAR = dict(_TAULETA, el=[(7.8, 32.4), (37.2, 40.6)], wr=[(12.0, 23.4), (30.4, 41.6)],
+                          side=_DRETA['side'])                                          # (de perfil, la deixa anar avall)
+# la Txell: el micròfon a punt, davant de la panxa; l'altra mà, al maluc
+_MICRO = dict(_OBERTA, el=[(8.2, 39.2), (36.8, 41.0)], wr=[(14.4, 46.0), (30.4, 45.6)],
+              side=[((0.8, 10.6), (-7.0, 15.8)), ((4.4, 9.8), (-1.0, 17.0))], amaga=(1,))
+_MICRO_AVALL = dict(_OBERTA, amaga=())
+
+# Quiets, de base i el que fan de tant en tant: l'Iri, la mà al maluc; la Vet, el walkie a l'orella (a veure si diu res).
+POSTURES = {
+    'iri': (dict(_DRETA, kn=[(20.0, 66), (28.8, 66)]), dict(_DRETA, **_MALUC)),
+    'vet': (dict(_DRETA), dict(_DRETA, **_ORELLA)),
+    'avia': (_CISTELL, _RONYO),
+    'pla': (_TAULETA, _TAULETA_AURICULAR),
+    'txell': (_MICRO, _MICRO_AVALL),
+}
+# De perfil, la roba que feia un prestatge davant del coll (`pendent`).
+PENDENT = ()
+# Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal. Tothom porta una cosa a la mà o
+# penjada: ningú no es pot emmirallar sense que es noti, i només es giren cap a la seva banda.
+CARACTER = {'iri': 'protagonista', 'vet': 'protagonista', 'txell': 'nervios', 'avia': 'quiet', 'pla': 'quiet'}
+# Els braços que passen per davant del cos, per sobre de la roba que es pinta a l'últim.
+MANS_DAVANT = ('avia', 'pla', 'txell')
 
 
 # ═══════════════════════════════════════════════════════════════════════════
