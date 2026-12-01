@@ -110,6 +110,24 @@
     },
     "PesCU": {
       "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraBD": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBU": {
+      "loop": false
     }
   },
   "defaultVerb": "talkTo",
@@ -158,6 +176,22 @@
       "every": [
         24,
         60
+      ],
+      "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        8,
+        18
+      ],
+      "after": 4
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        8,
+        18
       ],
       "after": 4
     }

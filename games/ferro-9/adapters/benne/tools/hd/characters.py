@@ -680,6 +680,10 @@ REPOS = {
     'vet': _amb_bracos({**POSES['vet'], 'shy': [0.1, 0.5], 'cap': (0.4, 0.4)}, el=[(13.0, 41.4), (36.4, 41.2)], wr=[(12.6, 50.8), (36.2, 50.8)],
                        side=[((1.4, 10.4), (0.2, 19.8)), ((0.8, 10.4), (1.6, 19.8))]),
 }
+# Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal.
+CARACTER = {'iri': 'protagonista', 'vet': 'protagonista', 'mira': 'nervios', 'directora': 'quiet', 'guardia': 'quiet', 'mos': 'quiet'}
+# Els que no es poden emmirallar sense que es noti (un estampat, una cosa en una mà, la trena...): no fan els girs que hi van.
+SENSE_MIRALL = ('iri', 'vet', 'mos', 'guardia')
 ALTRES = {n: _amb_bracos(POSES[n]) for n in ('directora', 'sic', 'mira', 'guardia')}
 ALTRES['mos'] = {**POSES['mos'], 'el': [(12.6, 42), (36.2, 41.6)], 'wr': [(22.0, 46.2), (29.6, 33.6)],   # una mà a la barba
                  'side': [((-1.8, 10.2), (-6.4, 2.6)), ((-2.5, 10), (-8.0, 15.4))],
@@ -945,6 +949,17 @@ def _gira(fg, p, spec, S):
     k, dx = _q_dx(hy, p.q)
     p.head = (24.5 + (hx - 24.5) * k + dx + Q_DX_CARA, hy)
     front_face(fg, p, spec)
+    # el que va sobre la cara (un pegat, unes ulleres): també després de girar, i sense sortir de la figura
+    cara = spec.get('hooks', {}).get('cara')
+    if cara:
+        ple = [[bool(v) for v in row] for row in fg.buf]
+        p.despres = True
+        cara(fg, p, spec)
+        p.despres = False
+        for Y in range(fg.h):
+            for X in range(fg.w):
+                if fg.buf[Y][X] and not ple[Y][X]:
+                    fg.buf[Y][X] = None
     # el nas a la silueta: un píxel de pell a l'esquerra de la galta, a l'alçada del nas
     for yd in (hy + 2.0, hy + 3.0):
         Y = int(round((yd + b) * sc + (sc - 1) / 2))
@@ -976,6 +991,10 @@ def _brac_front(fg, p, spec, S, i, hk, ma=True):
         hk['arm'](fg, p, spec, i)
 
 
+def walk_quiet(p):
+    return getattr(p, 'walk', None) is None
+
+
 def _person_front(fg, p, spec, S, cara=True):
     back = p.f == 'U'
     legs, top, shoes = spec['legs'], spec['top'], spec['shoes']
@@ -986,7 +1005,7 @@ def _person_front(fg, p, spec, S, cara=True):
     o = getattr(p, 'posa', None)
     quiet = o is not None and p.quiet
     amaga = []                                           # els braços que, d'esquena, queden davant del cos
-    if quiet and back and not spec.get('estira'):
+    if quiet and back and not spec.get('estira') and 'pose' not in spec:   # (amb un gest, els braços són on diu el gest)
         amaga = [0, 1] if o.get('junts') else [0] if o.get('agafa') else []
     for i in amaga:
         _brac_front(fg, p, spec, S, i, hk, ma=False)
@@ -1023,6 +1042,11 @@ def _person_front(fg, p, spec, S, cara=True):
             fg.shade(wx - 4.4, wy - 0.6 + q, -1.0, S)
     if 'over' in hk:
         hk['over'](fg, p, spec)
+    # la roba que es pinta a sobre (el cinturó, la samarreta) no pot tapar els braços que passen per davant del cos
+    if spec.get('mans_davant') and not back and walk_quiet(p):
+        for i in (0, 1):
+            if abs(p.wrist[i][0] - 24.5) < 10:
+                _brac_front(fg, p, spec, S, i, hk)
     # cap
     neck(fg, p, S)
     if 'collar' in hk:
@@ -1094,6 +1118,13 @@ def _person_side(fg, p, spec, S):
         hk['arm'](fg, p, spec, 0)
     if 'over' in hk:
         hk['over'](fg, p, spec)
+    if spec.get('mans_davant'):
+        s, e, w = p.arms[0]
+        fg.limb(s, e, 3.0, 2.7, sleeve, 2.8, cont=(0.4, 1.2))
+        fg.limb(e, w, 2.7, 2.4, spec.get('forearm', sleeve), 2.7, cont=(0.4, 1.2))
+        _ma_side(fg, p, e, w, S, 2.7)
+        if 'arm' in hk:
+            hk['arm'](fg, p, spec, 0)
     head_side(fg, p, S)
     side_face(fg, p, spec)
     if 'hair' in hk:
