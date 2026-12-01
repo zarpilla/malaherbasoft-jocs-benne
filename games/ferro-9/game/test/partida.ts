@@ -116,7 +116,7 @@ function escriureIEnviar(p: Jugador, nota: string) {
  * L'Acte 2 sencer pel camí més curt (la palanca per peces, sense plànols ni Mira): comença amb la Vet
  * al passadís i acaba amb la Vet a la cel·la, just quan comença l'Acte 3.
  */
-export function jugarActe2(p: Jugador, opts: { mira?: boolean; cargol?: boolean } = {}) {
+export function jugarActe2(p: Jugador, opts: { mira?: boolean; cargol?: boolean; nota?: () => void } = {}) {
   // La comporta
   p.do('open', 'porta_hangar');
   p.do('open', 'porta_passadis');
@@ -236,6 +236,8 @@ export function jugarActe2(p: Jugador, opts: { mira?: boolean; cargol?: boolean 
   p.goTo('fabrica_calderes');
   p.goTo('fabrica_cambra');
   p.use('nota_iri_nom', 'cambra');
+  // (`nota`: el que fa la Vet abans de llegir-la, p. ex. sortir de la cel·la)
+  opts.nota?.();
   p.do('look', item('nota_iri_nom'));
 }
 

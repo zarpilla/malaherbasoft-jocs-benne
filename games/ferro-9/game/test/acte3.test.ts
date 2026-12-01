@@ -21,6 +21,9 @@ describe('Ferro-9 · Acte 3 · Acorralades', () => {
     // ── Vet: la Directora, a la cel·la ──
     expect(p.room).toBe('gavina_cella');
     expect(n.isHotspotVisible('gavina_cella', 'directora')).toBe(true);
+    // Hi ha entrat sola, i la conversa ha començat sola: ja ha dit el que volia dir.
+    expect(n.flag('directora_per_entrar')).toBe(false);
+    expect(n.flag('vet_sap_tub')).toBe(true);
     expect(texts(p.do('push', 'panell'))).toContain('Ara és meu');
     expect(texts(p.talk('directora', 'que_vol', 'iri'))).toContain('besavi');
 
@@ -151,6 +154,7 @@ describe('Ferro-9 · Acte 3 · Acorralades', () => {
     const tub = keys(p.use('tub_amb_llibreta', 'cambra'));
     expect(tub).toContain('finestra.enviat.tub_amb_llibreta');
     expect(tub).toContain('sala.gavina_cella.tub0');
+    expect(tub).toContain('sala.gavina_cella.tub4');
     expect(estatFinestra(n).enceses).toBe(enceses - 2);
 
     // ── Vet: la Directora el vol; fuig per la reixa, munta el tub i marxa ──
@@ -158,7 +162,11 @@ describe('Ferro-9 · Acte 3 · Acorralades', () => {
     expect(n.isHotspotVisible('gavina_cella', 'directora')).toBe(true);
     expect(texts(p.switchTo('vet'))).toBeDefined();
     expect(texts(p.do('look', item('tub_amb_llibreta')))).toContain('la Directora');
-    expect(texts(p.do('open', 'reixa'))).toContain('Atureu-la');
+    const fuga = keys(p.do('open', 'reixa'));
+    expect(fuga).toContain('sala.gavina_cella.reixa.fugir_mare');
+    expect(fuga).toContain('sala.gavina_cella.reixa.fugir1');
+    // Ningú no busca la clau amb calma si la Mira no es va salvar: són les botes dels guàrdies.
+    expect(fuga).toContain(n.flag('mira_salvada') ? 'sala.gavina_cella.reixa.fugir_guardia' : 'sala.gavina_cella.reixa.fugir_botes');
     expect(p.room).toBe('gavina_hangar');
     expect(texts(p.do('look', item('tub_amb_llibreta')))).toContain('li falta a la llançadora');
     expect(texts(p.do('push', 'llancadora'))).toContain('Sense el tub');
@@ -175,6 +183,19 @@ describe('Ferro-9 · Acte 3 · Acorralades', () => {
     expect(n.flag('fugida_completada')).toBe(true);
     expect(n.state.quests.acte3!.objectives.fugida).toBe(true);
     expect(n.resolveEnding()).toBe('fugida');
+  });
+
+  it("si la Vet llegeix el nom de l'Iri fora de la cel·la, la Directora hi entra quan la Vet torna", () => {
+    const { p, n } = partida({ fins: 'acte2_acabat' });
+    jugarActe1(p);
+    jugarActe2(p, { nota: () => p.do('open', 'porta') });
+    expect(n.flag('acte3_iniciat')).toBe(true);
+    expect(n.isHotspotVisible('gavina_cella', 'directora')).toBe(false);
+    const entra = keys(p.goTo('gavina_cella'));
+    expect(entra).toContain('obj.nota_iri_nom.directora');
+    expect(entra).toContain('dlg.directora.primera1');
+    expect(n.isHotspotVisible('gavina_cella', 'directora')).toBe(true);
+    expect(keys(p.goTo('gavina_cella'))).not.toContain('obj.nota_iri_nom.directora');
   });
 
   it("només s'envia el que l'altra necessita, i en el sentit que toca", () => {

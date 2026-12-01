@@ -126,6 +126,7 @@
         "acte2_noms": false,
         "acte2_acabat": false,
         "acte3_iniciat": false,
+        "directora_per_entrar": false,
         "iri_descoberta": false,
         "vet_veu_foto": false,
         "vet_sap_conducte": false,
@@ -2322,6 +2323,10 @@
                 {
                   "flag": "acte2_noms",
                   "is": false
+                },
+                {
+                  "inRoom": "gavina_cella",
+                  "who": "vet"
                 }
               ]
             },
@@ -2349,10 +2354,6 @@
               {
                 "who": "mare",
                 "text": "obj.nota_iri_nom.mare2"
-              },
-              {
-                "who": "directora",
-                "text": "obj.nota_iri_nom.directora"
               }
             ],
             "effects": [
@@ -2364,6 +2365,64 @@
               },
               {
                 "setFlag": "acte3_iniciat"
+              },
+              {
+                "setFlag": "directora_per_entrar"
+              }
+            ],
+            "dialogue": "directora"
+          },
+          {
+            "verb": "look",
+            "if": {
+              "all": [
+                {
+                  "protagonist": "vet"
+                },
+                {
+                  "flag": "acte2_noms",
+                  "is": false
+                }
+              ]
+            },
+            "lines": [
+              {
+                "who": "narrator",
+                "text": "obj.nota_iri_nom.text"
+              },
+              {
+                "who": "player",
+                "text": "obj.nota_iri_nom.vet1"
+              },
+              {
+                "who": "title",
+                "text": "acte.fi2"
+              },
+              {
+                "who": "title",
+                "text": "acte.3"
+              },
+              {
+                "who": "mare",
+                "text": "obj.nota_iri_nom.mare1"
+              },
+              {
+                "who": "mare",
+                "text": "obj.nota_iri_nom.mare2"
+              }
+            ],
+            "effects": [
+              {
+                "setFlag": "acte2_noms"
+              },
+              {
+                "setFlag": "acte2_acabat"
+              },
+              {
+                "setFlag": "acte3_iniciat"
+              },
+              {
+                "setFlag": "directora_per_entrar"
               }
             ]
           },
@@ -8611,6 +8670,10 @@
                   "flag": "acte3_iniciat"
                 },
                 {
+                  "flag": "directora_per_entrar",
+                  "is": false
+                },
+                {
                   "any": [
                     {
                       "flag": "cella_tancada",
@@ -8628,6 +8691,96 @@
           "reixa": {
             "name": "sala.gavina_cella.reixa.nom",
             "interactions": [
+              {
+                "verb": [
+                  "open",
+                  "pull",
+                  "pickUp",
+                  "use",
+                  "push"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "flag": "reixa_preparada"
+                    },
+                    {
+                      "flag": "reixa_oberta",
+                      "is": false
+                    },
+                    {
+                      "hasItem": "tub_amb_llibreta",
+                      "who": "vet"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_cella.reixa.obrir1",
+                    "sound": "clac"
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_cella.reixa.obrir2",
+                    "if": {
+                      "flag": "ruta_marcada"
+                    },
+                    "effects": [
+                      {
+                        "setFlag": "vet_veu_fletxes"
+                      }
+                    ]
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_cella.reixa.obrir2_fosc",
+                    "if": {
+                      "flag": "ruta_marcada",
+                      "is": false
+                    }
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_cella.reixa.obrir3"
+                  },
+                  {
+                    "who": "mare",
+                    "text": "sala.gavina_cella.reixa.compte",
+                    "sound": "altaveu",
+                    "stage": [
+                      {
+                        "shake": 0.3
+                      }
+                    ]
+                  },
+                  {
+                    "who": "directora",
+                    "text": "sala.gavina_cella.reixa.compte_directora",
+                    "stage": [
+                      {
+                        "who": "directora",
+                        "walk": {
+                          "x": 286,
+                          "y": 192
+                        }
+                      },
+                      {
+                        "who": "directora",
+                        "face": "L"
+                      }
+                    ]
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "reixa_oberta"
+                  },
+                  {
+                    "setFlag": "vet_veu_reixa"
+                  }
+                ]
+              },
               {
                 "verb": [
                   "open",
@@ -8741,9 +8894,31 @@
                 },
                 "lines": [
                   {
+                    "who": "mare",
+                    "text": "sala.gavina_cella.reixa.fugir_mare",
+                    "sound": "alarma",
+                    "stage": [
+                      {
+                        "shake": 0.5
+                      }
+                    ]
+                  },
+                  {
                     "who": "directora",
                     "text": "sala.gavina_cella.reixa.fugir1",
-                    "sound": "alarma"
+                    "stage": [
+                      {
+                        "who": "directora",
+                        "walk": {
+                          "x": 278,
+                          "y": 176
+                        }
+                      },
+                      {
+                        "who": "directora",
+                        "face": "L"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -8751,6 +8926,20 @@
                     "if": {
                       "flag": "mira_salvada"
                     }
+                  },
+                  {
+                    "who": "narrator",
+                    "text": "sala.gavina_cella.reixa.fugir_botes",
+                    "sound": "porta_preso",
+                    "if": {
+                      "flag": "mira_salvada",
+                      "is": false
+                    },
+                    "stage": [
+                      {
+                        "shake": 0.4
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -9079,6 +9268,14 @@
         "onEnter": [
           {
             "verb": "*",
+            "id": "directora_entra",
+            "if": {
+              "flag": "directora_per_entrar"
+            },
+            "dialogue": "directora"
+          },
+          {
+            "verb": "*",
             "id": "tub_arribat",
             "once": true,
             "if": {
@@ -9117,6 +9314,33 @@
               {
                 "who": "directora",
                 "text": "sala.gavina_cella.tub3"
+              },
+              {
+                "who": "mare",
+                "text": "sala.gavina_cella.tub4",
+                "sound": "alarma",
+                "stage": [
+                  {
+                    "shake": 0.5
+                  }
+                ]
+              },
+              {
+                "who": "directora",
+                "text": "sala.gavina_cella.tub5",
+                "stage": [
+                  {
+                    "who": "directora",
+                    "walk": {
+                      "x": 268,
+                      "y": 236
+                    }
+                  },
+                  {
+                    "who": "directora",
+                    "face": "R"
+                  }
+                ]
               }
             ]
           },
@@ -18171,6 +18395,12 @@
         "start": [
           {
             "if": {
+              "flag": "directora_per_entrar"
+            },
+            "node": "entra"
+          },
+          {
+            "if": {
               "flag": "vet_fugida_cella"
             },
             "node": "tornada"
@@ -18202,6 +18432,41 @@
           }
         ],
         "nodes": {
+          "entra": {
+            "lines": [
+              {
+                "who": "directora",
+                "text": "obj.nota_iri_nom.directora",
+                "sound": "porta_preso",
+                "stage": [
+                  {
+                    "who": "directora",
+                    "at": "porta",
+                    "face": "R",
+                    "visible": true
+                  },
+                  {
+                    "who": "directora",
+                    "walk": {
+                      "x": 221,
+                      "y": 189
+                    }
+                  },
+                  {
+                    "who": "directora",
+                    "face": "R"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "directora_per_entrar",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "goto": "primera"
+          },
           "primera": {
             "lines": [
               {
@@ -21606,7 +21871,13 @@
       "sala.gavina_cella.tub1": "Què t'ha arribat, interna? Una canonada? Dona-me-la.",
       "sala.gavina_cella.tub2": "Ni parlar-ne.",
       "sala.gavina_cella.tub3": "MARE, avisa els guàrdies. La interna 9 ja no és reeducable.",
+      "sala.gavina_cella.tub4": "Avís enviat! Els guàrdies arribaran d'aquí a tres minuts. Mentrestant, interna 9, respiri fondo i somrigui!",
+      "sala.gavina_cella.tub5": "Tres minuts, interna. Jo, de tu, me'ls estalviaria: dona-me-la ara.",
       "sala.gavina_cella.reixa.fugir1": "On vas? Atureu-la!",
+      "sala.gavina_cella.reixa.compte": "Dos minuts! Els guàrdies ja han sortit de l'ascensor. Quina il·lusió!",
+      "sala.gavina_cella.reixa.compte_directora": "Què fas amb aquesta reixa? Aparta-te'n, interna!",
+      "sala.gavina_cella.reixa.fugir_mare": "Visita! Els guàrdies ja són al passadís. Rebi'ls amb un somriure, interna 9!",
+      "sala.gavina_cella.reixa.fugir_botes": "Al passadís, les botes s'aturen davant la cel·la. El pany comença a girar.",
       "sala.gavina_cella.reixa.fugir2": "Massa tard. Ja soc dins el conducte, seguint les fletxes de la I.",
       "sala.gavina_cella.reixa.fugir2_mapa": "Massa tard. Ja soc dins el conducte, comptant els revolts del mapa.",
       "sala.fabrica_cambra.cambra.diapaso_no": "Encara no sona com la molla. Si l'envio així, a la V. no li servirà de res.",
@@ -21629,7 +21900,7 @@
       "sala.fabrica_conducte.dreta.nom": "el passadís de la dreta",
       "sala.fabrica_conducte.dreta.anar": "Giro a la dreta.",
       "sala.fabrica_conducte.dreta.look": "Un passadís cap a la dreta. Si n'hi hagués dos, ho jugaria a cara o creu.",
-      "sala.fabrica_conducte.enrere.nom": "cap a la reixa",
+      "sala.fabrica_conducte.enrere.nom": "la reixa de la cambra",
       "sala.fabrica_conducte.enrere.anar": "Desfaig el camí fins a la reixa de la cambra. Ja hi tornaré.",
       "sala.fabrica_conducte.enrere.look": "Per allà es torna a la reixa de la cambra.",
       "sala.fabrica_conducte.cartell.nom": "el cartell",

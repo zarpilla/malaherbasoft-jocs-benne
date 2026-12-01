@@ -1142,7 +1142,7 @@ export function applyAppearances() {
 
 // ─── On és cada personatge segons l'estat (`place` a characters.json) ────────
 
-type Movable = { position: { x: number; y: number }; moveTo(p: { x: number; y: number }): void; walkTo: { now(p: { x: number; y: number }): unknown } };
+type Movable = { position: { x: number; y: number }; face: { now(d: 'L' | 'R' | 'U' | 'D'): unknown }; moveTo(p: { x: number; y: number }): void; walkTo: { now(p: { x: number; y: number }): unknown } };
 
 /**
  * Posa cada personatge de la sala on diu `place`. Amb `walk`, hi camina (l'estat ha canviat mentre s'hi era);
@@ -1157,9 +1157,13 @@ export function applyPlaces(walk: boolean) {
     const handle = benneCharacter(id) as unknown as Movable | undefined;
     if (!handle) continue;
     const at = handle.position;
-    if (Math.hypot(at.x - to.x, at.y - to.y) < 2) continue;
-    if (walk) handle.walkTo.now(to);
-    else handle.moveTo(to);
+    const there = Math.hypot(at.x - to.x, at.y - to.y) < 2;
+    if (!there) {
+      if (walk) handle.walkTo.now({ x: to.x, y: to.y });
+      else handle.moveTo({ x: to.x, y: to.y });
+    }
+    // Si hi camina, o s'ha girat per parlar, ja s'hi girarà quan hi sigui i no passi res (`keepPlaceFacing`).
+    if (!walk && to.face) handle.face.now(to.face);
   }
 }
 

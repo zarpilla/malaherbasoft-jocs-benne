@@ -2059,6 +2059,10 @@
             {
               "flag": "acte2_noms",
               "is": false
+            },
+            {
+              "inRoom": "gavina_cella",
+              "who": "vet"
             }
           ]
         },
@@ -2086,10 +2090,6 @@
           {
             "who": "mare",
             "text": "obj.nota_iri_nom.mare2"
-          },
-          {
-            "who": "directora",
-            "text": "obj.nota_iri_nom.directora"
           }
         ],
         "effects": [
@@ -2101,6 +2101,64 @@
           },
           {
             "setFlag": "acte3_iniciat"
+          },
+          {
+            "setFlag": "directora_per_entrar"
+          }
+        ],
+        "dialogue": "directora"
+      },
+      {
+        "verb": "look",
+        "if": {
+          "all": [
+            {
+              "protagonist": "vet"
+            },
+            {
+              "flag": "acte2_noms",
+              "is": false
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "obj.nota_iri_nom.text"
+          },
+          {
+            "who": "player",
+            "text": "obj.nota_iri_nom.vet1"
+          },
+          {
+            "who": "title",
+            "text": "acte.fi2"
+          },
+          {
+            "who": "title",
+            "text": "acte.3"
+          },
+          {
+            "who": "mare",
+            "text": "obj.nota_iri_nom.mare1"
+          },
+          {
+            "who": "mare",
+            "text": "obj.nota_iri_nom.mare2"
+          }
+        ],
+        "effects": [
+          {
+            "setFlag": "acte2_noms"
+          },
+          {
+            "setFlag": "acte2_acabat"
+          },
+          {
+            "setFlag": "acte3_iniciat"
+          },
+          {
+            "setFlag": "directora_per_entrar"
           }
         ]
       },

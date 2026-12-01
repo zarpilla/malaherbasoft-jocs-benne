@@ -5,6 +5,12 @@
   "start": [
     {
       "if": {
+        "flag": "directora_per_entrar"
+      },
+      "node": "entra"
+    },
+    {
+      "if": {
         "flag": "vet_fugida_cella"
       },
       "node": "tornada"
@@ -36,6 +42,41 @@
     }
   ],
   "nodes": {
+    "entra": {
+      "lines": [
+        {
+          "who": "directora",
+          "text": "obj.nota_iri_nom.directora",
+          "sound": "porta_preso",
+          "stage": [
+            {
+              "who": "directora",
+              "at": "porta",
+              "face": "R",
+              "visible": true
+            },
+            {
+              "who": "directora",
+              "walk": {
+                "x": 221,
+                "y": 189
+              }
+            },
+            {
+              "who": "directora",
+              "face": "R"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "directora_per_entrar",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "goto": "primera"
+    },
     "primera": {
       "lines": [
         {

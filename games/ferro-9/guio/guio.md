@@ -459,7 +459,8 @@ història sempre l'havia dit bé; el que ningú no sabia és que la Vet l'havia 
 **Pla de producció de l'Acte 3**
 
 1. **Acorralades**: fet. En llegir el nom de l'Iri, comença l'acte: la MARE avança el reciclatge a avui i la
-   **Directora Aldaia** s'instal·la a la cel·la (el panell «ara és meu»; li ofereix un pacte). Al passat, el
+   **Directora Aldaia** entra a la cel·la i hi parla de seguida (si la Vet llegeix el nom fora, quan hi torna), i s'hi
+   instal·la (el panell «ara és meu»; li ofereix un pacte). Al passat, el
    Director anuncia per megafonia que ho sap tot i l'**Inspector Sic** fa fora l'Iri de la cambra i en vigila la
    porta. La Vet visita la **Sala de la Memòria** (que fins ara era tancada): l'holograma del Director («un
    accident»), la foto del torn de nit amb la cara de l'Iri ratllada (al costat, la Mira somrient si es va
@@ -476,7 +477,8 @@ història sempre l'havia dit bé; el que ningú no sabia és que la Vet l'havia 
    ho diu una etiqueta a l'hangar): és el que fa del pacte l'única sortida, i el panell, creu, és seu. La Vet ho afegeix al mapa com a segona postdata: així l'Acte 3 gasta
    exactament dues enceses. El Cargol dona a l'Iri un tub de ferro-9 sense formulari («els fugitius no omplen
    formularis») i l'Iri hi enrotlla la llibreta de torn; el tub sol no l'envia. Segona encesa. La Directora vol el
-   tub i la Vet fuig per la reixa, desenrotlla la llibreta (les proves), munta el tub i marxa; l'Iri fuig pel
+   tub i fa avisar els guàrdies: la MARE compta els minuts que falten, la Directora se li acosta i, si la Mira no es va
+   salvar, se senten les botes al passadís (és pressió, no hi ha cap límit de temps). La Vet fuig per la reixa, desenrotlla la llibreta (les proves), munta el tub i marxa; l'Iri fuig pel
    conducte fins al moll i marxa amb la llançadora nova. L'ordre és lliure: quan una marxa, el joc passa a
    l'altra, i quan han marxat totes dues surt el final.
 4. **Finals**: fet. La Guàrdia d'Orís, la Mira al passat, la memòria del Cargol i els finals
