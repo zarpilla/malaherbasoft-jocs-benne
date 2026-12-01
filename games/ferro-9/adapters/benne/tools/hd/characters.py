@@ -1135,6 +1135,15 @@ def fold(x, y, xs, lo, hi, d=-0.9):
 
 # ─── Iri ────────────────────────────────────────────────────────────────────
 
+def vent(p):
+    """El balanceig dels cabells llargs en caminar (px de disseny, a la punta), una mica endarrerit respecte del pas: de
+    cara i d'esquena, de costat a costat, una vegada per cicle; de perfil, cap enrere, i una mica més a cada passa."""
+    if p.walk is None:
+        return 0.0
+    ph = 2 * math.pi * p.walk / 6 - 0.9
+    return 1.3 + 1.1 * math.sin(2 * ph) if p.f == 'L' else 1.5 * math.sin(ph)
+
+
 def iri_braid(fg, p, pts, mat=HAIR_IRI):
     """Trena: segments alternats al llarg d'una corba, amb un llaç vermell."""
     n = len(pts)
@@ -1172,7 +1181,7 @@ def iri_hair(fg, p, spec):
         fg.limb((hx - 7.3, hy - 4.2), (hx + 7.3, hy - 4.2), 0.9, 0.9, BRASS, 2.0, amp=1.0)
         for x in range(int(hx - 4), int(hx + 5), 2):                              # el pentinat tirat enrere
             fg.shade(x, hy + 2, -0.7, H); fg.shade(x + 1, hy + 4, -0.7, H)
-        iri_braid(fg, p, [(hx + 0.2, hy + 5.5 + i * 2.6) for i in range(10)])
+        iri_braid(fg, p, [(hx + 0.2 + vent(p) * 1.3 * (i / 9) ** 1.5, hy + 5.5 + i * 2.6) for i in range(10)])
 
 
 def iri_coat(fg, p, spec):
@@ -1237,11 +1246,10 @@ def iri_braid_hook(fg, p, spec):
     hx, hy = p.head
     if p.f == 'D':
         pts = [(hx + 5.6, hy + 4.5 + i * 2.6) for i in range(10)]
-        pts = [(x + min(2.5, i * 0.5), y) for i, (x, y) in enumerate(pts)]
+        pts = [(x + min(2.5, i * 0.5) + vent(p) * 1.2 * (i / 9) ** 1.5, y) for i, (x, y) in enumerate(pts)]
         iri_braid(fg, p, pts)
     elif p.f == 'L':
-        sway = 0.0 if p.walk is None else math.sin(2 * math.pi * p.walk / 6) * 0.8
-        pts = [(hx + 7.2 + i * 0.25 + sway * i / 8, hy + 5 + i * 2.6) for i in range(9)]
+        pts = [(hx + 7.2 + i * 0.25 + vent(p) * 1.4 * (i / 8) ** 1.3, hy + 5 + i * 2.6) for i in range(9)]
         iri_braid(fg, p, pts)
     # d'esquena, la trena es dibuixa amb el cabell (per sobre del clatell)
 
@@ -1289,6 +1297,7 @@ def vet_hair(fg, p, spec):
     H = HAIR_PLAT
     tex = bob_lvl(hx, hy)
     bot = hy + 7.5
+    v = vent(p) * 0.6                               # el cabell és curt: només es mou la part de baix
     if p.f == 'D':
         def clip(x, y):
             if y > bot or (y > bot - 1 and int(x) % 3 == 0):
@@ -1296,6 +1305,8 @@ def vet_hair(fg, p, spec):
             face = abs(x - hx) < 5.4 - max(0, y - (hy + 3)) * 0.3 and y >= hy - 3.5
             return not face
         fg.ell(hx, hy + 2.2, 8.2, 10.6, H, 2.8, amp=1.5, clip=clip, lvlfn=tex, cont=(0, 0.7))
+        if v:
+            fg.ell(hx + v, hy + 2.2, 8.2, 10.6, H, 2.8, amp=1.5, clip=lambda x, y: clip(x, y) and y > hy + 3, lvlfn=tex, cont=(0, 0.7))
         for x in range(int(hx - 4), int(hx + 5)):                                 # serrell recte (ombra a sota)
             fg.shade(x, hy - 3.5, -0.9, H)
             fg.shade(x, hy - 3.0, -0.6, spec['skin'])
@@ -1307,11 +1318,16 @@ def vet_hair(fg, p, spec):
                 return False
             return x >= hx - 7.0
         fg.ell(hx + 1.6, hy + 2.2, 8.0, 10.6, H, 2.8, amp=1.5, clip=clip, lvlfn=tex, cont=(0, 0.7))
+        if v:
+            fg.ell(hx + 1.6 + v, hy + 2.2, 8.0, 10.6, H, 2.8, amp=1.5, clip=lambda x, y: clip(x, y) and y > hy + 3, lvlfn=tex, cont=(0, 0.7))
         for x in range(int(hx - 6), int(hx + 1)):
             fg.shade(x, hy - 3.5, -0.9, H)
     else:
         fg.ell(hx, hy + 2.2, 8.2, 10.6, H, 2.8, amp=1.5, clip=lambda x, y: y <= bot and not (y > bot - 1 and int(x) % 3 == 0),
                lvlfn=tex, cont=(0, 0.7))
+        if v:
+            fg.ell(hx + v, hy + 2.2, 8.2, 10.6, H, 2.8, amp=1.5, lvlfn=tex, cont=(0, 0.7),
+                   clip=lambda x, y: hy + 3 < y <= bot and not (y > bot - 1 and int(x) % 3 == 0))
 
 
 def vet_suit(fg, p, spec):
