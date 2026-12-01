@@ -19263,6 +19263,17 @@
                 "setFlag": "iri_gala",
                 "value": false
               }
+            ],
+            "stage": [
+              {
+                "who": "quim",
+                "anim": null,
+                "face": "R"
+              },
+              {
+                "who": "quim",
+                "anim": "Seu"
+              }
             ]
           },
           {
