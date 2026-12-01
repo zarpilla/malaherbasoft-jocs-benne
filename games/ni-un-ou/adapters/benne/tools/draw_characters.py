@@ -105,9 +105,39 @@ IDLE_MS = 650                                   # cada fotograma: un cicle de 2,
 # Les direccions dels fulls: L, D, U i el 3/4 (DL de cara, UL d'esquena); R, DR i UR són el mirall.
 DIRS = ('L', 'D', 'U', 'DL', 'UL')
 # Quan és quiet, de tant en tant parpelleja i, si fa estona, mira al voltant (el motor salta la que no hi és).
-IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6}]
+# Posa: el gest de cada personatge (o, als secundaris, deixar-lo anar). PesA, PesB i PesC: de tenir el pes al mig (la base),
+# el passa a una cama, a l'altra, o a una i després a l'altra, hi és una estona i torna al mig. Tot a poc a poc, i
+# respirant i parpellejant mentre s'hi està. Cada animació és una llista de (quina postura, k, pit, ulls tancats, ms):
+# sense `frameDuration` al .character.json, valen aquests temps. De perfil, el pes no es veu: no n'hi ha.
+def _va(qui, ms=110, ks=(0.12, 0.3, 0.5, 0.7, 0.88)):
+    return [(qui, k, 0.0, False, ms) for k in ks]
+
+
+def _torna(qui, **kw):
+    return _va(qui, **kw)[::-1]
+
+
+def _s_hi_esta(qui, cicles=1):
+    out = []
+    for i in range(cicles):
+        out += [(qui, 1.0, k, False, 650) for k in RESPIRA]
+        if i == 0:
+            out.append((qui, 1.0, 0.0, True, 80))
+    return out
+
+
+GESTOS = {
+    'Posa': _va('gest', ms=85) + _s_hi_esta('gest', 2) + _torna('gest', ms=85),
+    'PesA': _va('a', ms=160) + _s_hi_esta('a', 3) + _torna('a', ms=160),
+    'PesB': _va('b', ms=160) + _s_hi_esta('b', 2) + _torna('b', ms=160),
+    'PesC': _va('b', ms=160) + _s_hi_esta('b') + _torna('b', ms=160) + _va('a', ms=160) + _s_hi_esta('a', 2) + _torna('a', ms=160),
+}
+IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
+                {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},
+                {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 
 _EXTRA = {}                                     # el que s'afegeix a l'especificació (ulls tancats, mirada)
+_POSA = {}                                      # i la postura del personatge que s'està dibuixant (amb_pesos)
 
 
 def _amb(extra, fn):
@@ -128,9 +158,10 @@ def _person_amb_extra():
     orig = C.person
 
     def person(spec, *a, **kw):
-        return orig({**spec, **_EXTRA} if _EXTRA else spec, *a, **kw)
+        return orig({**spec, **_POSA, **_EXTRA}, *a, **kw)
     person._amb_extra = True
     C.person = person
+    personatges.person = person                 # (el té importat per nom: sense això, ningú no parpellejava)
 
 
 def respira(img, k):
@@ -150,7 +181,7 @@ def respira(img, k):
     return out
 
 
-def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True):
+def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True, gestos=None):
     """Idle (4: respira), Walk (6), Talk (2), Blink i Look per a `d(f, walk=None, talk=False)`. `pit`: si la
     clariana del pit és on toca (no ho és en un fotograma més gran, com el d'en Ballester)."""
     _person_amb_extra()
@@ -169,6 +200,15 @@ def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True):
     for f in dirs:
         if f in ('D', 'DL'):                               # mirar al voltant: els ulls i la cara, a un costat i a l'altre
             out.append((f'{pre}Look{f}', [_amb({'mira': m}, lambda f=f: d(f)) for m in (-1, -1, -1, 0, 1, 1, 1, 0)]))
+    for nom, passos in GESTOS.items() if gestos else ():
+        for f in dirs:
+            if f == 'L' and nom != 'Posa':
+                continue
+            dib = {}
+            for quin, k, _, ulls, _ in passos:
+                if (quin, k, ulls) not in dib:
+                    dib[quin, k, ulls] = _amb({'k': k, 'gest': gestos[quin], **({'closed': True} if ulls else {})}, lambda f=f: d(f))
+            out.append((f'{pre}{nom}{f}', [respira(dib[quin, k, ulls], r) if pit else dib[quin, k, ulls] for quin, k, r, ulls, _ in passos]))
     return out
 
 
@@ -176,7 +216,9 @@ def durations(tags, walk=(90, 100), talk=140, extra=None):
     anims = {}
     for t, _ in tags:
         a = {'loop': True}
-        if 'Blink' in t or 'Look' in t:                    # micro-accions: un sol cop i torna a l'Idle
+        if any(g in t for g in GESTOS):                    # el temps de cada fotograma és al full (GESTOS)
+            a = {'loop': False}
+        elif 'Blink' in t or 'Look' in t:                    # micro-accions: un sol cop i torna a l'Idle
             a = {'loop': False, 'frameDuration': 75 if 'Blink' in t else 260}
         elif 'Walk' in t:
             a['frameDuration'] = walk[0] if t.endswith('L') else walk[1]
@@ -197,11 +239,18 @@ def write(cid, tags, size, extra):
     w, h = frames[0].size
     extra = scaled_extra(extra)
     # en graella: una sola fila de molts fotogrames passaria de l'amplada màxima d'una textura (4096)
-    cols = min(len(frames), 4096 // w)
-    rows = -(-len(frames) // cols)
+    # (els fotogrames iguals comparteixen casella)
+    caselles, on = {}, []
+    for img in frames:
+        on.append(caselles.setdefault(img.tobytes(), len(caselles)))
+    cols = min(len(caselles), 4096 // w)
+    rows = -(-len(caselles) // cols)
     sheet = Image.new('RGBA', (w * cols, h * rows), CLEAR)
-    for i, img in enumerate(frames):
+    for i, img in zip(on, frames):
         sheet.paste(img, ((i % cols) * w, (i // cols) * h))
+    def gest_de(nom):
+        return next((g for g in GESTOS if nom.rstrip('LDU').endswith(g)), None)
+    ms = [m for nom, imgs in tags for m in ([x[4] for x in GESTOS.get(gest_de(nom), ())] or [100] * len(imgs))]
     d = OUT / cid
     d.mkdir(parents=True, exist_ok=True)
     sheet.save(d / f'{cid}.png')
@@ -211,8 +260,8 @@ def write(cid, tags, size, extra):
         i += len(imgs)
     meta = {
         'frames': {f'{cid} {n}.aseprite': {
-            'frame': {'x': (n % cols) * w, 'y': (n // cols) * h, 'w': w, 'h': h}, 'rotated': False, 'trimmed': False,
-            'spriteSourceSize': {'x': 0, 'y': 0, 'w': w, 'h': h}, 'sourceSize': {'w': w, 'h': h}, 'duration': 100,
+            'frame': {'x': (on[n] % cols) * w, 'y': (on[n] // cols) * h, 'w': w, 'h': h}, 'rotated': False, 'trimmed': False,
+            'spriteSourceSize': {'x': 0, 'y': 0, 'w': w, 'h': h}, 'sourceSize': {'w': w, 'h': h}, 'duration': ms[n],
         } for n in range(len(frames))},
         'meta': {'app': 'https://www.aseprite.org/', 'version': 'provisional (draw_characters.py)', 'image': f'{cid}.png',
                  'format': 'RGBA8888', 'size': {'w': sheet.width, 'h': sheet.height}, 'scale': '1',
@@ -259,14 +308,25 @@ def standing(cid, p, thin=False):
     })
 
 
+def amb_pesos(cid):
+    """Posa la postura de base de `cid` (amb el pes al mig) a tot el que es dibuixi, i torna les postures dels GESTOS."""
+    from hd.characters import pesos, sobre_els_peus
+    base, gest = personatges.POSTURES[cid]
+    mig, a, b = pesos(base)
+    _POSA.clear()
+    _POSA.update({'posa': mig, 'pendent': cid in personatges.PENDENT})
+    return {'gest': sobre_els_peus(gest, mig), 'a': a, 'b': b}
+
+
 def protagonist(cid, draw, feet=(25, 83), outfits=('',)):
     """Protagonista (hd/personatges.py): 49×87, peus a (25, 83), com a Ferro-9.
     `outfits`: les robes (prefix de les etiquetes: `BarIdleD`...); `draw(f, walk, talk, roba)` les dibuixa."""
     tags = []
+    gestos = amb_pesos(cid)
     for o in outfits:
         d = (lambda f, walk=None, talk=False: draw(f, walk=walk, talk=talk)) if not o else \
             (lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o))
-        tags += quiet_tags(d, o)
+        tags += quiet_tags(d, o, gestos=gestos)
     anims = durations(tags, walk=(90, 100))
     w, h = tags[0][1][0].size
     fx, fy = feet
@@ -281,20 +341,22 @@ def secundari(cid, draw=None, outfits=('',)):
     """Un secundari: Idle, Walk i Talk en D, L i U (amb les robes de `outfits`, com les protagonistes)."""
     draw = draw or (lambda f, walk=None, talk=False, roba='': personatges.npc(cid, f, walk=walk, talk=talk))
     tags = []
+    gestos = amb_pesos(cid)
     for o in outfits:
-        tags += quiet_tags(lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o), o)
+        tags += quiet_tags(lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o), o, gestos=gestos)
     if cid in SEUEN:
         # Assegut (de perfil, amb la boca que es mou): `appearance` a characters.json.
         spec = personatges.NPCS.get(cid) or personatges.BASTIDA_ROBA['']
         seu = lambda talk=False: person_seated(spec, talk)
         tags.append(('Seu', [seu(), seu(), seu(), seu(True)]))
-    anims = durations(tags, walk=(90, 80), extra={'Seu': 500})
+    # la cadència va amb la velocitat: a 86 (115 px/s; les protagonistes, 147), amb els seus 90 ms els peus anirien massa de pressa
+    anims = durations(tags, walk=(117, 105), extra={'Seu': 500})
     # Els que seuen (`Seu`) surten de perfil, mirant a l'esquerra: qui hi parla se'ls posa al davant,
     # a un metre i mig (≈73 px de disseny), i no pas a l'esquena. En Bastida no: a la coberta de popa és dret a la
     # vora, i el punt de l'esquerra queda darrere el bidó (tasca 090); el de per defecte el motor el posa a parlar.
     walk_x = 25 - 73 if cid in SEUEN and cid != 'bastida' else 44
     write(cid, tags, (49, 87), {
-        'walkSpeed': 70, 'walkToPoint': {'x': walk_x, 'y': 83}, 'talkPoint': {'x': 25, 'y': -2}, 'feet': {'x': 25, 'y': 83},
+        'walkSpeed': 86, 'walkToPoint': {'x': walk_x, 'y': 83}, 'talkPoint': {'x': 25, 'y': -2}, 'feet': {'x': 25, 'y': 83},
         'collider': {'points': [{'x': 15, 'y': 2}, {'x': 35, 'y': 2}, {'x': 37, 'y': 50}, {'x': 33, 'y': 85}, {'x': 16, 'y': 85}, {'x': 12, 'y': 50}]},
         'animations': anims, 'defaultVerb': 'talkTo', 'idleActions': IDLE_ACTIONS,
     })

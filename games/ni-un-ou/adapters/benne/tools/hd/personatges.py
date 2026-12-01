@@ -76,32 +76,45 @@ def _band_on_head(fg, p, hx, hy):
         _headband3(fg, hx, hy - 1.2, 8.0, 5.8, 10, 170)
 
 
+def _vent(p):
+    """El balanceig dels cabells llargs en caminar (px de disseny, a la punta), una mica endarrerit respecte del pas: de
+    cara i d'esquena, de costat a costat, una vegada per cicle; de perfil, cap enrere, i una mica més a cada passa."""
+    if p.walk is None:
+        return 0.0
+    ph = 2 * math.pi * p.walk / 6 - 0.9
+    return 1.3 + 1.1 * math.sin(2 * ph) if p.f == 'L' else 1.5 * math.sin(ph)
+
+
 def iri_hair_back(fg, p, spec):
     """La mata de rínxols, per darrere del cap fins sota les espatlles."""
     hx, hy = p.head
+    v = _vent(p)
     if p.f == 'D':
-        fg.ell(hx, hy + 5.0, 9.2, 13.0, HAIR_DARK, 1.8, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
+        fg.ell(hx + v * 0.4, hy + 5.0, 9.2, 13.0, HAIR_DARK, 1.8, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
     elif p.f == 'L':
-        fg.ell(hx + 3.6, hy + 4.0, 7.8, 12.6, HAIR_DARK, 1.8, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
+        fg.ell(hx + 3.6 + v * 0.5, hy + 4.0, 7.8, 12.6, HAIR_DARK, 1.8, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
 
 
 def iri_hair(fg, p, spec):
     """Cabell llarg i arrissat, deixat anar, no gaire voluminós; la diadema l'aparta de la cara."""
     hx, hy = p.head
     H = HAIR_DARK
+    v = _vent(p)
     if p.f == 'D':
         fg.ell(hx, hy - 1.6, 8.2, 7.6, H, 2.4, amp=1.6, cont=(0.2, 0.8), lvlfn=_curls,
                clip=lambda x, y: y <= hy - 3.4 + ((x - hx) / 8.0) ** 2 * 6.0)
         for sx in (-1, 1):                                                          # volum que cau per davant
-            fg.ell(hx + sx * 7.4, hy + 6.0, 2.6, 9.6, H, 2.2 if sx < 0 else 1.8, amp=1.4, cont=(0.2, 0.8),
+            fg.ell(hx + sx * 7.4 + v * 0.7, hy + 6.0, 2.6, 9.6, H, 2.2 if sx < 0 else 1.8, amp=1.4, cont=(0.2, 0.8),
                    lvlfn=_curls)
     elif p.f == 'L':
         fg.ell(hx + 1.6, hy - 1.4, 8.0, 8.0, H, 2.4, amp=1.6, cont=(0.2, 0.8), lvlfn=_curls,
                clip=lambda x, y: (x >= hx - 1.6 or y <= hy - 4.4) and not (x < hx + 2.8 and y > hy - 0.6 and x < hx + 1.0))
         fg.ell(hx - 4.6, hy - 5.0, 2.8, 2.2, H, 2.8, amp=1.2, lvlfn=_curls)        # rínxols al front
-        fg.ell(hx + 3.2, hy + 8.0, 2.8, 7.6, H, 2.2, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
+        fg.ell(hx + 3.2 + v * 0.9, hy + 8.0, 2.8, 7.6, H, 2.2, amp=1.4, cont=(0.2, 0.8), lvlfn=_curls)
     else:
-        fg.ell(hx, hy + 3.4, 9.2, 14.2, H, 2.2, amp=1.6, cont=(0.2, 0.8), lvlfn=_curls)
+        fg.ell(hx, hy + 1.4, 9.2, 10.0, H, 2.2, amp=1.6, cont=(0.2, 0.8), lvlfn=_curls)
+        fg.ell(hx + v * 0.8, hy + 4.4, 9.0, 13.2, H, 2.2, amp=1.6, cont=(0.2, 0.8), lvlfn=_curls,
+               clip=lambda x, y: y > hy + 1.0)
     _band_on_head(fg, p, hx, hy)
 
 
@@ -110,10 +123,10 @@ def iri_over(fg, p, spec):
     b = p.bob
     if p.f == 'L':
         for y in range(33 + b, 39 + b):
-            for x in range(19, 22):
-                fg.px(x, y, WALKIE, 2.4 if x == 19 else 1.6)
-        fg.line(20, 33 + b, 20, 28 + b, WALKIE, 1.0)
-        fg.px(21, 35 + b, (240, 120, 40), 0)
+            for x in range(21, 24):                                                 # (dins del pit, que fa pendent)
+                fg.px(x, y, WALKIE, 2.4 if x == 21 else 1.6)
+        fg.line(23, 33 + b, 23, 29 + b, WALKIE, 1.0)
+        fg.px(22, 35 + b, (240, 120, 40), 0)
         for x in range(20, 31):
             fg.shade(x, 47 + b, -0.8, BOILER)
     elif p.f == 'D':
@@ -192,10 +205,10 @@ def _pel(spec):
     return dict(VET_PEL, **spec.get('pel', {}))
 
 
-def _bpts(hx, hy, x0, x1, x2, o):
+def _bpts(hx, hy, x0, x1, x2, o, v=0.0):
     """Els tres punts d'una trena, amb la llargada de `o`."""
     L = o['llarg']
-    return [(hx + x0, hy + 3.5), (hx + x1, hy + 3.5 + (L - 3.5) * 0.4), (hx + x2, hy + L)]
+    return [(hx + x0, hy + 3.5), (hx + x1 + v * 0.35, hy + 3.5 + (L - 3.5) * 0.4), (hx + x2 + v * 1.3, hy + L)]
 
 
 def vet_hair_back(fg, p, spec):
@@ -203,7 +216,7 @@ def vet_hair_back(fg, p, spec):
     hx, hy = p.head
     o = _pel(spec)
     if p.f == 'L':
-        _braid(fg, _bpts(hx, hy, 5.0, 6.0, 5.4, o), 1.6, o['mat'], o['gruix'])
+        _braid(fg, _bpts(hx, hy, 5.0, 6.0, 5.4, o, _vent(p)), 1.6, o['mat'], o['gruix'])
 
 
 def vet_hair(fg, p, spec):
@@ -229,7 +242,7 @@ def vet_hair(fg, p, spec):
                 fg.poly([(px, hy - 8), (hx + 6.6, hy - 5), (hx + 6.2, hy - 1.4), (hx + 2.0, hy - 4.0)], H, 3.0,
                         lvlfn=_parted(px))
         for sx in (-1, 1):                                                          # les trenes, per davant
-            _braid(fg, _bpts(hx, hy, sx * 6.4, sx * 8.4, sx * 7.6, o), 2.8 if sx < 0 else 2.2, H, o['gruix'])
+            _braid(fg, _bpts(hx, hy, sx * 6.4, sx * 8.4, sx * 7.6, o, _vent(p)), 2.8 if sx < 0 else 2.2, H, o['gruix'])
     elif p.f == 'L':
         for dx, dy in ((-4, 2), (-3, 3), (-2, 2)):
             fg.shade(hx + dx, hy + dy, -0.9, S)
@@ -238,14 +251,14 @@ def vet_hair(fg, p, spec):
                lvlfn=lambda x, y: 0.5 * math.sin(x * 0.6 + y * 2.0))
         if o['serrell']:
             fg.poly([(hx - 6.4, hy - 6.0), (hx - 1.0, hy - 7.6), (hx - 1.0, hy - 2.2), (hx - 6.2, hy - 2.6)], H, 2.8)
-        _braid(fg, _bpts(hx, hy, 3.6, 2.2, 1.6, o), 2.8, H, o['gruix'])
+        _braid(fg, _bpts(hx, hy, 3.6, 2.2, 1.6, o, _vent(p)), 2.8, H, o['gruix'])
     else:
         bx = hx if o['clenxa'] == 'mig' else hx + 3                                # d'esquena, la clenxa s'emmiralla
         fg.ell(hx, hy - 0.4, 7.6, 8.0, H, 2.6, amp=1.6, lvlfn=_parted(bx))
         for y in range(int(hy - 8), int(hy - 2)):
             fg.px(bx, y, H, 0.8)
         for sx in (-1, 1):                                                          # d'esquena, per sobre de la bata
-            _braid(fg, _bpts(hx, hy, sx * 4.6, sx * 6.8, sx * 6.2, o), 2.6 if sx < 0 else 2.2, H, o['gruix'])
+            _braid(fg, _bpts(hx, hy, sx * 4.6, sx * 6.8, sx * 6.2, o, _vent(p)), 2.6 if sx < 0 else 2.2, H, o['gruix'])
 
 
 def vet_torso(fg, p, spec):
@@ -466,7 +479,7 @@ def capitana_over(fg, p, spec):
         fg.ell(24.5, 28 + b, 4.6, 2.0, FLEECE, 3.0, amp=1.2)
     elif p.f == 'L':
         fg.ell(25.5, 28.4 + b, 4.0, 2.0, FLEECE, 3.0, amp=1.2)
-        fg.ell(21.5, 34 + b, 1.4, 1.5, M((80, 10, 10), (150, 24, 20), LOGO_RED, (240, 90, 70)), 2.4, amp=1.0)
+        fg.ell(22.6, 34 + b, 1.4, 1.5, M((80, 10, 10), (150, 24, 20), LOGO_RED, (240, 90, 70)), 2.4, amp=1.0)
 
 
 def juana_hair(fg, p, spec):
@@ -650,6 +663,58 @@ def diu_camina(k=0):
     fg.px(5, hy - 0.5, CAT, 0)
     fg.px(2.5, hy + 1, (190, 110, 120), 0)
     return fg.render()
+
+
+# ─── Postures (tasca 363; el mecanisme és a hd/characters.py) ────────────────
+
+_DRETA = dict(kn=[(20.4, 66), (28.6, 66)], an=[(20.0, 80), (29.0, 80)], hipx=0.6, shx=-0.3, shy=[0.2, 0.0], cap=(0, 0),
+              el=[(12.8, 41.0), (36.2, 41.0)], wr=[(12.4, 50.4), (36.6, 50.4)],
+              side=[((1.5, 10.4), (0.0, 19.8)), ((-1.5, 10.4), (-2.2, 19.8))])
+_OBERTA = dict(_DRETA, kn=[(19.4, 66), (29.6, 66)], an=[(18.4, 80), (30.6, 80)])
+
+# Quiets, de base (`posa`) i el que fan de tant en tant (`gest`).
+POSTURES = {
+    # l'Iri: relaxada; una mà al maluc (com a tots els jocs)
+    'iri': (dict(_DRETA, kn=[(19.4, 66), (29.0, 66)], an=[(18.8, 80), (29.6, 80)]),
+            dict(_DRETA, el=[(12.2, 40.8), (41.2, 39.2)], wr=[(11.8, 50.2), (34.8, 46.0)],
+                 side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))])),
+    # la Vet: relaxada; la mà al fonendoscopi
+    'vet': (dict(_DRETA),
+            dict(_DRETA, el=[(12.8, 41.0), (37.2, 40.8)], wr=[(12.4, 50.4), (31.0, 34.6)],
+                 side=[((0.8, 10.4), (-5.0, 3.6)), ((-1.5, 10.4), (-2.2, 19.8))],
+                 back=dict(wr=[(12.4, 50.4), (30, 40)], el=[(12.8, 41.0), (37.2, 40.8)], amaga=(1,)))),
+    # en Bastida: la mà a la pipa
+    'bastida': (dict(_OBERTA, shy=[0.8, 0.8], gepa=False),
+                dict(_OBERTA, shy=[0.8, 0.4], el=[(12.8, 41.2), (37.4, 40.8)], wr=[(12.4, 50.6), (31.2, 33.0)],
+                     side=[((-2.6, 10.0), (-6.6, 1.8)), ((-1.5, 10.4), (-2.2, 19.8))],
+                     back=dict(wr=[(12.4, 50.4), (30, 40)], el=[(12.8, 41.0), (37.2, 40.8)], amaga=(1,)))),
+    # la Capitana: les mans al cinturó, i les deixa anar
+    'capitana': (dict(_OBERTA, el=[(10.4, 40.4), (38.8, 40.4)], wr=[(18.0, 45.8), (31.2, 45.8)], cap=(0, -0.4), junts=True,
+                      side=[((1.6, 10.4), (-5.2, 15.6)), ((0.8, 10.4), (-5.6, 15.2))],
+                      back=dict(el=[(10.6, 40.0), (38.4, 40.0)], wr=[(17, 45), (32, 45)])),
+                 dict(_OBERTA, cap=(0, -0.4))),
+    # la Juana: encongida, les mans juntes
+    'juana': (dict(_DRETA, kn=[(21.6, 66), (27.4, 66)], an=[(21.8, 80), (27.4, 80)], shy=[0.8, 0.8], cap=(0, 0.8),
+                   el=[(13.0, 41.0), (36.0, 41.0)], wr=[(21.2, 46.0), (27.8, 46.0)], junts=True,
+                   side=[((0.6, 10.6), (-6.2, 16.6)), ((0.0, 10.4), (-6.8, 16.2))],
+                   back=dict(el=[(12.4, 41.0), (36.6, 41.0)], wr=[(19.6, 47), (29.4, 47)])),
+              dict(_DRETA, shy=[0.8, 0.8], cap=(0, 0.6))),
+    # la Nadia: una mà alçada, el pes en una cama
+    'nadia': (dict(_DRETA, hipx=1.0, shx=-0.6),
+              dict(_DRETA, el=[(12.6, 40.8), (40.6, 39.4)], wr=[(12.2, 50.2), (34.8, 46.2)],
+                   side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))])),
+    # en Marcel: cames ben obertes, les mans als malucs, i les deixa anar
+    'marcel': (dict(_OBERTA, el=[(8.8, 39.6), (40.2, 39.6)], wr=[(14.2, 46.2), (34.8, 46.2)], shy=[0.2, 0.2],
+                    side=[((5.4, 9.6), (0.4, 16.6)), ((4.6, 9.6), (0.0, 16.4))]),
+               dict(_OBERTA, shy=[0.3, 0.3])),
+    # en Tomàs: les mans a la panxa, i les deixa anar
+    'tomas': (dict(_OBERTA, el=[(12.4, 40.4), (36.6, 40.4)], wr=[(20.4, 41.6), (28.4, 42.0)], junts=True, shy=[0.6, 0.6],
+                   side=[((0.6, 10.6), (-6.4, 15.6)), ((0.0, 10.4), (-7.0, 15.2))],
+                   back=dict(el=[(11.8, 41.0), (37.2, 41.0)], wr=[(19.6, 46), (29.4, 46)])),
+              dict(_OBERTA, shy=[0.6, 0.6])),
+}
+# De perfil, la roba que feia un prestatge davant del coll (`pendent`, a hd/characters.py).
+PENDENT = ('iri', 'vet', 'nadia', 'tomas', 'bastida')
 
 
 # ─── Sprites ───────────────────────────────────────────────────────────────

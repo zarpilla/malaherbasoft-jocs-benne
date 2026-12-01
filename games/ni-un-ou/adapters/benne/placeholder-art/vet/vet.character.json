@@ -128,6 +128,57 @@
       "loop": false,
       "frameDuration": 260
     },
+    "PosaL": {
+      "loop": false
+    },
+    "PosaD": {
+      "loop": false
+    },
+    "PosaU": {
+      "loop": false
+    },
+    "PosaDL": {
+      "loop": false
+    },
+    "PosaUL": {
+      "loop": false
+    },
+    "PesAD": {
+      "loop": false
+    },
+    "PesAU": {
+      "loop": false
+    },
+    "PesADL": {
+      "loop": false
+    },
+    "PesAUL": {
+      "loop": false
+    },
+    "PesBD": {
+      "loop": false
+    },
+    "PesBU": {
+      "loop": false
+    },
+    "PesBDL": {
+      "loop": false
+    },
+    "PesBUL": {
+      "loop": false
+    },
+    "PesCD": {
+      "loop": false
+    },
+    "PesCU": {
+      "loop": false
+    },
+    "PesCDL": {
+      "loop": false
+    },
+    "PesCUL": {
+      "loop": false
+    },
     "SenseBataIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -207,6 +258,57 @@
     "SenseBataLookDL": {
       "loop": false,
       "frameDuration": 260
+    },
+    "SenseBataPosaL": {
+      "loop": false
+    },
+    "SenseBataPosaD": {
+      "loop": false
+    },
+    "SenseBataPosaU": {
+      "loop": false
+    },
+    "SenseBataPosaDL": {
+      "loop": false
+    },
+    "SenseBataPosaUL": {
+      "loop": false
+    },
+    "SenseBataPesAD": {
+      "loop": false
+    },
+    "SenseBataPesAU": {
+      "loop": false
+    },
+    "SenseBataPesADL": {
+      "loop": false
+    },
+    "SenseBataPesAUL": {
+      "loop": false
+    },
+    "SenseBataPesBD": {
+      "loop": false
+    },
+    "SenseBataPesBU": {
+      "loop": false
+    },
+    "SenseBataPesBDL": {
+      "loop": false
+    },
+    "SenseBataPesBUL": {
+      "loop": false
+    },
+    "SenseBataPesCD": {
+      "loop": false
+    },
+    "SenseBataPesCU": {
+      "loop": false
+    },
+    "SenseBataPesCDL": {
+      "loop": false
+    },
+    "SenseBataPesCUL": {
+      "loop": false
     }
   },
   "defaultVerb": "look",
@@ -225,6 +327,38 @@
         18
       ],
       "after": 6
+    },
+    {
+      "animation": "Posa",
+      "every": [
+        18,
+        40
+      ],
+      "after": 5
+    },
+    {
+      "animation": "PesA",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesB",
+      "every": [
+        14,
+        36
+      ],
+      "after": 1
+    },
+    {
+      "animation": "PesC",
+      "every": [
+        24,
+        60
+      ],
+      "after": 4
     }
   ]
 }
