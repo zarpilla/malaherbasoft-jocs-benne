@@ -29,9 +29,7 @@ Les ordres s'executen des de `games/<joc>/`.
   publicar el joc comercialment.
 - El model `eleven_v3` cobra una mica menys d'un crèdit per lletra. Un joc sencer són unes 700 frases i uns 20.000
   crèdits. Abans de generar molt, sempre `--prova` (diu quants caràcters costarà) i mirar els crèdits que queden.
-- Jocs per a infants (L'Última Arrel és per a nenes de 8 a 12 anys): la política d'ElevenLabs demana la seva aprovació
-  per escrit per a productes adreçats a menors, i no permet clonar veus a partir de gravacions de menors. Cal tenir-ho
-  resolt abans de publicar-lo.
+- ElevenLabs no permet clonar veus a partir de gravacions de menors.
 
 ## 2. Les veus
 
