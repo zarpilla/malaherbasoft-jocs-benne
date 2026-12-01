@@ -725,6 +725,25 @@ def _posa_front(p, o, estira=False):
     p.head = (p.head[0] + o['cap'][0], p.head[1] + o['cap'][1])
 
 
+def _seu_34(p, hipy):
+    """Assegut en 3/4 (DL o UL), amb el maluc a `hipy`: tot el cos baixa; de cara, les cuixes venen cap a la càmera (curtes)
+    i les canyelles pengen; d'esquena, les cames queden a l'altra banda del seient i no es veuen."""
+    b = round(hipy - HIPY)
+    p.bob = b
+    p.head = (p.head[0], p.head[1] + b)
+    for q in (p.sh, p.elbow, p.wrist, p.hip):
+        for i in (0, 1):
+            q[i] = (q[i][0], q[i][1] + b)
+    for i in (0, 1):
+        x, y = p.hip[i]
+        if p.f == 'D':
+            p.knee[i] = (x - 8.4 + i * 1.4, y + 3.6 + i * 1.6)      # el genoll, endavant: cap a on mira i cap a la càmera
+            p.ankle[i] = (x - 8.8 + i * 2.0, GROUND - 4.4 + i * 0.6)
+        else:
+            p.knee[i] = (x, y - 1)
+            p.ankle[i] = (x, y - 3)
+
+
 def _posa_side(p, o, estira=False):
     sx, sy = p.shoulder
     if not estira:
@@ -812,6 +831,8 @@ def person(spec, facing, walk=None, talk=False):
             _posa_side(p, o, estira=bool(spec.get('estira')))
         else:
             _posa_front(p, o, estira=bool(spec.get('estira')))
+    if spec.get('seu') is not None and p.q:
+        _seu_34(p, spec['seu'])
     if 'pose' in spec:
         spec['pose'](p)          # una postura pròpia (p. ex. el mòbil a la mà): canvia les articulacions
     S = spec['skin']
@@ -922,7 +943,7 @@ def _gira(fg, p, spec, S):
                     fg.buf[Y][X] = None
     # el nas a la silueta: un píxel de pell a l'esquerra de la galta, a l'alçada del nas
     for yd in (hy + 2.0, hy + 3.0):
-        Y = int(round((yd + b) * sc + (sc - 1) / 2))
+        Y = int(round((yd + (0 if spec.get('seu') is not None else b)) * sc + (sc - 1) / 2))
         if not 0 <= Y < fg.h:
             continue
         row = fg.buf[Y]

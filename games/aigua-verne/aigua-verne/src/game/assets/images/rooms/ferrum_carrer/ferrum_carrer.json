@@ -23,8 +23,8 @@
     },
     "ferrum_carrer 1.aseprite": {
       "frame": {
-        "x": 3224,
-        "y": 0,
+        "x": 2890,
+        "y": 360,
         "w": 48,
         "h": 34
       },
@@ -44,7 +44,7 @@
     },
     "ferrum_carrer 2.aseprite": {
       "frame": {
-        "x": 2728,
+        "x": 2510,
         "y": 0,
         "w": 35,
         "h": 61
@@ -65,8 +65,8 @@
     },
     "ferrum_carrer 3.aseprite": {
       "frame": {
-        "x": 521,
-        "y": 360,
+        "x": 207,
+        "y": 415,
         "w": 41,
         "h": 15
       },
@@ -86,18 +86,18 @@
     },
     "ferrum_carrer 4.aseprite": {
       "frame": {
-        "x": 2763,
+        "x": 3598,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 50,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -107,18 +107,18 @@
     },
     "ferrum_carrer 5.aseprite": {
       "frame": {
-        "x": 2763,
+        "x": 3648,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 50,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -128,18 +128,18 @@
     },
     "ferrum_carrer 6.aseprite": {
       "frame": {
-        "x": 2812,
+        "x": 3698,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 50,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -149,18 +149,18 @@
     },
     "ferrum_carrer 7.aseprite": {
       "frame": {
-        "x": 2599,
+        "x": 3748,
         "y": 0,
-        "w": 49,
-        "h": 62
+        "w": 50,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 125,
-        "w": 49,
-        "h": 62
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -170,18 +170,18 @@
     },
     "ferrum_carrer 8.aseprite": {
       "frame": {
-        "x": 2812,
+        "x": 3798,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -191,18 +191,18 @@
     },
     "ferrum_carrer 9.aseprite": {
       "frame": {
-        "x": 2812,
+        "x": 3849,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -212,18 +212,18 @@
     },
     "ferrum_carrer 10.aseprite": {
       "frame": {
-        "x": 2599,
+        "x": 3900,
         "y": 0,
-        "w": 49,
-        "h": 62
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 125,
-        "w": 49,
-        "h": 62
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -233,18 +233,18 @@
     },
     "ferrum_carrer 11.aseprite": {
       "frame": {
-        "x": 2812,
+        "x": 3951,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -254,18 +254,18 @@
     },
     "ferrum_carrer 12.aseprite": {
       "frame": {
-        "x": 2812,
+        "x": 4002,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -275,18 +275,18 @@
     },
     "ferrum_carrer 13.aseprite": {
       "frame": {
-        "x": 2763,
-        "y": 0,
-        "w": 49,
-        "h": 61
+        "x": 0,
+        "y": 360,
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -296,18 +296,18 @@
     },
     "ferrum_carrer 14.aseprite": {
       "frame": {
-        "x": 2861,
-        "y": 0,
-        "w": 49,
-        "h": 61
+        "x": 0,
+        "y": 360,
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -317,18 +317,18 @@
     },
     "ferrum_carrer 15.aseprite": {
       "frame": {
-        "x": 2861,
-        "y": 0,
-        "w": 49,
-        "h": 61
+        "x": 51,
+        "y": 360,
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -338,18 +338,18 @@
     },
     "ferrum_carrer 16.aseprite": {
       "frame": {
-        "x": 2910,
-        "y": 0,
-        "w": 49,
-        "h": 61
+        "x": 51,
+        "y": 360,
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -359,18 +359,18 @@
     },
     "ferrum_carrer 17.aseprite": {
       "frame": {
-        "x": 2861,
-        "y": 0,
-        "w": 49,
-        "h": 61
+        "x": 102,
+        "y": 360,
+        "w": 51,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 51,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -380,18 +380,18 @@
     },
     "ferrum_carrer 18.aseprite": {
       "frame": {
-        "x": 2861,
+        "x": 3206,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -401,18 +401,18 @@
     },
     "ferrum_carrer 19.aseprite": {
       "frame": {
-        "x": 2910,
+        "x": 3259,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -422,18 +422,18 @@
     },
     "ferrum_carrer 20.aseprite": {
       "frame": {
-        "x": 2763,
+        "x": 3312,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -443,18 +443,18 @@
     },
     "ferrum_carrer 21.aseprite": {
       "frame": {
-        "x": 2763,
+        "x": 3312,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -464,18 +464,18 @@
     },
     "ferrum_carrer 22.aseprite": {
       "frame": {
-        "x": 2959,
+        "x": 3365,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -485,18 +485,18 @@
     },
     "ferrum_carrer 23.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 3418,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -506,18 +506,18 @@
     },
     "ferrum_carrer 24.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 3471,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -527,18 +527,18 @@
     },
     "ferrum_carrer 25.aseprite": {
       "frame": {
-        "x": 2959,
+        "x": 3524,
         "y": 0,
-        "w": 49,
-        "h": 61
+        "w": 53,
+        "h": 56
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 539,
+        "y": 133,
+        "w": 53,
+        "h": 56
       },
       "sourceSize": {
         "w": 640,
@@ -548,18 +548,18 @@
     },
     "ferrum_carrer 26.aseprite": {
       "frame": {
-        "x": 3008,
-        "y": 0,
-        "w": 49,
-        "h": 61
+        "x": 153,
+        "y": 360,
+        "w": 50,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -569,18 +569,18 @@
     },
     "ferrum_carrer 27.aseprite": {
       "frame": {
-        "x": 2763,
-        "y": 0,
-        "w": 49,
-        "h": 61
+        "x": 203,
+        "y": 360,
+        "w": 50,
+        "h": 55
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
       },
       "sourceSize": {
         "w": 640,
@@ -590,8 +590,4040 @@
     },
     "ferrum_carrer 28.aseprite": {
       "frame": {
-        "x": 1841,
+        "x": 203,
         "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 29.aseprite": {
+      "frame": {
+        "x": 253,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 30.aseprite": {
+      "frame": {
+        "x": 253,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 31.aseprite": {
+      "frame": {
+        "x": 303,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 32.aseprite": {
+      "frame": {
+        "x": 353,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 33.aseprite": {
+      "frame": {
+        "x": 403,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 34.aseprite": {
+      "frame": {
+        "x": 453,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 35.aseprite": {
+      "frame": {
+        "x": 503,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 36.aseprite": {
+      "frame": {
+        "x": 553,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 37.aseprite": {
+      "frame": {
+        "x": 553,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 38.aseprite": {
+      "frame": {
+        "x": 603,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 39.aseprite": {
+      "frame": {
+        "x": 653,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 40.aseprite": {
+      "frame": {
+        "x": 703,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 41.aseprite": {
+      "frame": {
+        "x": 753,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 42.aseprite": {
+      "frame": {
+        "x": 753,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 43.aseprite": {
+      "frame": {
+        "x": 803,
+        "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 44.aseprite": {
+      "frame": {
+        "x": 903,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 45.aseprite": {
+      "frame": {
+        "x": 955,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 46.aseprite": {
+      "frame": {
+        "x": 1007,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 47.aseprite": {
+      "frame": {
+        "x": 1059,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 48.aseprite": {
+      "frame": {
+        "x": 1111,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 49.aseprite": {
+      "frame": {
+        "x": 1163,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 50.aseprite": {
+      "frame": {
+        "x": 1215,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 51.aseprite": {
+      "frame": {
+        "x": 1267,
+        "y": 360,
+        "w": 52,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 134,
+        "w": 52,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 52.aseprite": {
+      "frame": {
+        "x": 2023,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 53.aseprite": {
+      "frame": {
+        "x": 2023,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 54.aseprite": {
+      "frame": {
+        "x": 2049,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 55.aseprite": {
+      "frame": {
+        "x": 2049,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 56.aseprite": {
+      "frame": {
+        "x": 2075,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 57.aseprite": {
+      "frame": {
+        "x": 2075,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 58.aseprite": {
+      "frame": {
+        "x": 2101,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 59.aseprite": {
+      "frame": {
+        "x": 2127,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 60.aseprite": {
+      "frame": {
+        "x": 2153,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 61.aseprite": {
+      "frame": {
+        "x": 2179,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 62.aseprite": {
+      "frame": {
+        "x": 2205,
+        "y": 360,
+        "w": 27,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 27,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 63.aseprite": {
+      "frame": {
+        "x": 2232,
+        "y": 360,
+        "w": 28,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 464,
+        "y": 178,
+        "w": 28,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 64.aseprite": {
+      "frame": {
+        "x": 2260,
+        "y": 360,
+        "w": 29,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 464,
+        "y": 178,
+        "w": 29,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 65.aseprite": {
+      "frame": {
+        "x": 2289,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 66.aseprite": {
+      "frame": {
+        "x": 2319,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 67.aseprite": {
+      "frame": {
+        "x": 2319,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 68.aseprite": {
+      "frame": {
+        "x": 2349,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 69.aseprite": {
+      "frame": {
+        "x": 2349,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 70.aseprite": {
+      "frame": {
+        "x": 2379,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 71.aseprite": {
+      "frame": {
+        "x": 2379,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 72.aseprite": {
+      "frame": {
+        "x": 2289,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 73.aseprite": {
+      "frame": {
+        "x": 2409,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 74.aseprite": {
+      "frame": {
+        "x": 2439,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 75.aseprite": {
+      "frame": {
+        "x": 2439,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 76.aseprite": {
+      "frame": {
+        "x": 2469,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 77.aseprite": {
+      "frame": {
+        "x": 2499,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 78.aseprite": {
+      "frame": {
+        "x": 2379,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 79.aseprite": {
+      "frame": {
+        "x": 2379,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 80.aseprite": {
+      "frame": {
+        "x": 2529,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 81.aseprite": {
+      "frame": {
+        "x": 2529,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 82.aseprite": {
+      "frame": {
+        "x": 2319,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 83.aseprite": {
+      "frame": {
+        "x": 2319,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 84.aseprite": {
+      "frame": {
+        "x": 2499,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 85.aseprite": {
+      "frame": {
+        "x": 2499,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 86.aseprite": {
+      "frame": {
+        "x": 2379,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 87.aseprite": {
+      "frame": {
+        "x": 2559,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 88.aseprite": {
+      "frame": {
+        "x": 2409,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 89.aseprite": {
+      "frame": {
+        "x": 2409,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 90.aseprite": {
+      "frame": {
+        "x": 2439,
+        "y": 360,
+        "w": 30,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 463,
+        "y": 178,
+        "w": 30,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 91.aseprite": {
+      "frame": {
+        "x": 2589,
+        "y": 360,
+        "w": 29,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 464,
+        "y": 178,
+        "w": 29,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 92.aseprite": {
+      "frame": {
+        "x": 2618,
+        "y": 360,
+        "w": 28,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 464,
+        "y": 178,
+        "w": 28,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 93.aseprite": {
+      "frame": {
+        "x": 2646,
+        "y": 360,
+        "w": 27,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 27,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 94.aseprite": {
+      "frame": {
+        "x": 2673,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 95.aseprite": {
+      "frame": {
+        "x": 2049,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 96.aseprite": {
+      "frame": {
+        "x": 2699,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 97.aseprite": {
+      "frame": {
+        "x": 2699,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 98.aseprite": {
+      "frame": {
+        "x": 2101,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 99.aseprite": {
+      "frame": {
+        "x": 2101,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 100.aseprite": {
+      "frame": {
+        "x": 2725,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 101.aseprite": {
+      "frame": {
+        "x": 2153,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 102.aseprite": {
+      "frame": {
+        "x": 2751,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 103.aseprite": {
+      "frame": {
+        "x": 2751,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 104.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 105.aseprite": {
+      "frame": {
+        "x": 2075,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 106.aseprite": {
+      "frame": {
+        "x": 2101,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 107.aseprite": {
+      "frame": {
+        "x": 2101,
+        "y": 360,
+        "w": 26,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 465,
+        "y": 178,
+        "w": 26,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 108.aseprite": {
+      "frame": {
+        "x": 1319,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 109.aseprite": {
+      "frame": {
+        "x": 1342,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 110.aseprite": {
+      "frame": {
+        "x": 1365,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 111.aseprite": {
+      "frame": {
+        "x": 1388,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 112.aseprite": {
+      "frame": {
+        "x": 1388,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 113.aseprite": {
+      "frame": {
+        "x": 1411,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 114.aseprite": {
+      "frame": {
+        "x": 1434,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 115.aseprite": {
+      "frame": {
+        "x": 1319,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 116.aseprite": {
+      "frame": {
+        "x": 1319,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 117.aseprite": {
+      "frame": {
+        "x": 1457,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 118.aseprite": {
+      "frame": {
+        "x": 1480,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 119.aseprite": {
+      "frame": {
+        "x": 1503,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 120.aseprite": {
+      "frame": {
+        "x": 1503,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 121.aseprite": {
+      "frame": {
+        "x": 1434,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 122.aseprite": {
+      "frame": {
+        "x": 1434,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 123.aseprite": {
+      "frame": {
+        "x": 1319,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 124.aseprite": {
+      "frame": {
+        "x": 1526,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 125.aseprite": {
+      "frame": {
+        "x": 1549,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 126.aseprite": {
+      "frame": {
+        "x": 1572,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 127.aseprite": {
+      "frame": {
+        "x": 1595,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 128.aseprite": {
+      "frame": {
+        "x": 1619,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 129.aseprite": {
+      "frame": {
+        "x": 1643,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 130.aseprite": {
+      "frame": {
+        "x": 1643,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 131.aseprite": {
+      "frame": {
+        "x": 1667,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 132.aseprite": {
+      "frame": {
+        "x": 1691,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 133.aseprite": {
+      "frame": {
+        "x": 1715,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 134.aseprite": {
+      "frame": {
+        "x": 1715,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 135.aseprite": {
+      "frame": {
+        "x": 1619,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 136.aseprite": {
+      "frame": {
+        "x": 1739,
+        "y": 360,
+        "w": 24,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 24,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 137.aseprite": {
+      "frame": {
+        "x": 1763,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 138.aseprite": {
+      "frame": {
+        "x": 1786,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 139.aseprite": {
+      "frame": {
+        "x": 1526,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 140.aseprite": {
+      "frame": {
+        "x": 1526,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 141.aseprite": {
+      "frame": {
+        "x": 1365,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 142.aseprite": {
+      "frame": {
+        "x": 1342,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 143.aseprite": {
+      "frame": {
+        "x": 1809,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 144.aseprite": {
+      "frame": {
+        "x": 1809,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 145.aseprite": {
+      "frame": {
+        "x": 1832,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 146.aseprite": {
+      "frame": {
+        "x": 1832,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 147.aseprite": {
+      "frame": {
+        "x": 1855,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 148.aseprite": {
+      "frame": {
+        "x": 1878,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 149.aseprite": {
+      "frame": {
+        "x": 1342,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 150.aseprite": {
+      "frame": {
+        "x": 1342,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 151.aseprite": {
+      "frame": {
+        "x": 1809,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 152.aseprite": {
+      "frame": {
+        "x": 1388,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 153.aseprite": {
+      "frame": {
+        "x": 1411,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 154.aseprite": {
+      "frame": {
+        "x": 1411,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 155.aseprite": {
+      "frame": {
+        "x": 1526,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 156.aseprite": {
+      "frame": {
+        "x": 1319,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 157.aseprite": {
+      "frame": {
+        "x": 1342,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 158.aseprite": {
+      "frame": {
+        "x": 1342,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 159.aseprite": {
+      "frame": {
+        "x": 1901,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 160.aseprite": {
+      "frame": {
+        "x": 1503,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 161.aseprite": {
+      "frame": {
+        "x": 1924,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 162.aseprite": {
+      "frame": {
+        "x": 1832,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 163.aseprite": {
+      "frame": {
+        "x": 1947,
+        "y": 360,
+        "w": 23,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 525,
+        "y": 162,
+        "w": 23,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 164.aseprite": {
+      "frame": {
+        "x": 2752,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 165.aseprite": {
+      "frame": {
+        "x": 2752,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 166.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 167.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 168.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 169.aseprite": {
+      "frame": {
+        "x": 2802,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 170.aseprite": {
+      "frame": {
+        "x": 2802,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 171.aseprite": {
+      "frame": {
+        "x": 2827,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 172.aseprite": {
+      "frame": {
+        "x": 2802,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 173.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 174.aseprite": {
+      "frame": {
+        "x": 2852,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 175.aseprite": {
+      "frame": {
+        "x": 2877,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 176.aseprite": {
+      "frame": {
+        "x": 2902,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 177.aseprite": {
+      "frame": {
+        "x": 2928,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 178.aseprite": {
+      "frame": {
+        "x": 2954,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 179.aseprite": {
+      "frame": {
+        "x": 2954,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 180.aseprite": {
+      "frame": {
+        "x": 2980,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 181.aseprite": {
+      "frame": {
+        "x": 2980,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 182.aseprite": {
+      "frame": {
+        "x": 2980,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 183.aseprite": {
+      "frame": {
+        "x": 3006,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 184.aseprite": {
+      "frame": {
+        "x": 3006,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 185.aseprite": {
+      "frame": {
+        "x": 3006,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 186.aseprite": {
+      "frame": {
+        "x": 3032,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 187.aseprite": {
+      "frame": {
+        "x": 2980,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 188.aseprite": {
+      "frame": {
+        "x": 2980,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 189.aseprite": {
+      "frame": {
+        "x": 2980,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 190.aseprite": {
+      "frame": {
+        "x": 2928,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 191.aseprite": {
+      "frame": {
+        "x": 2902,
+        "y": 0,
+        "w": 26,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 26,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 192.aseprite": {
+      "frame": {
+        "x": 3058,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 193.aseprite": {
+      "frame": {
+        "x": 3083,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 194.aseprite": {
+      "frame": {
+        "x": 3108,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 195.aseprite": {
+      "frame": {
+        "x": 3108,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 196.aseprite": {
+      "frame": {
+        "x": 3108,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 197.aseprite": {
+      "frame": {
+        "x": 3125,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 198.aseprite": {
+      "frame": {
+        "x": 3125,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 199.aseprite": {
+      "frame": {
+        "x": 3125,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 200.aseprite": {
+      "frame": {
+        "x": 3142,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 201.aseprite": {
+      "frame": {
+        "x": 3108,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 202.aseprite": {
+      "frame": {
+        "x": 3108,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 203.aseprite": {
+      "frame": {
+        "x": 3108,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 204.aseprite": {
+      "frame": {
+        "x": 3159,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 205.aseprite": {
+      "frame": {
+        "x": 3159,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 206.aseprite": {
+      "frame": {
+        "x": 3159,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 207.aseprite": {
+      "frame": {
+        "x": 3159,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 208.aseprite": {
+      "frame": {
+        "x": 3108,
+        "y": 0,
+        "w": 17,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 161,
+        "w": 17,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 209.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 210.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 211.aseprite": {
+      "frame": {
+        "x": 2802,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 212.aseprite": {
+      "frame": {
+        "x": 2802,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 213.aseprite": {
+      "frame": {
+        "x": 2802,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 214.aseprite": {
+      "frame": {
+        "x": 2802,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 215.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 216.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 217.aseprite": {
+      "frame": {
+        "x": 2777,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 218.aseprite": {
+      "frame": {
+        "x": 2752,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 219.aseprite": {
+      "frame": {
+        "x": 2752,
+        "y": 0,
+        "w": 25,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 387,
+        "y": 161,
+        "w": 25,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 220.aseprite": {
+      "frame": {
+        "x": 1565,
+        "y": 415,
         "w": 1,
         "h": 1
       },
@@ -609,20 +4641,104 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 29.aseprite": {
+    "ferrum_carrer 221.aseprite": {
       "frame": {
-        "x": 2407,
+        "x": 2611,
         "y": 0,
-        "w": 18,
+        "w": 24,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 495,
+        "y": 162,
+        "w": 24,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 222.aseprite": {
+      "frame": {
+        "x": 3176,
+        "y": 0,
+        "w": 30,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 499,
+        "y": 161,
+        "w": 30,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 223.aseprite": {
+      "frame": {
+        "x": 3577,
+        "y": 0,
+        "w": 21,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 509,
+        "y": 156,
+        "w": 21,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 224.aseprite": {
+      "frame": {
+        "x": 2003,
+        "y": 0,
+        "w": 49,
         "h": 67
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 501,
+        "x": 490,
+        "y": 154,
+        "w": 49,
+        "h": 67
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 225.aseprite": {
+      "frame": {
+        "x": 2315,
+        "y": 0,
+        "w": 49,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 499,
         "y": 152,
-        "w": 18,
-        "h": 67
+        "w": 49,
+        "h": 64
       },
       "sourceSize": {
         "w": 640,
@@ -630,146 +4746,146 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 30.aseprite": {
+    "ferrum_carrer 226.aseprite": {
       "frame": {
-        "x": 2425,
+        "x": 2052,
         "y": 0,
-        "w": 18,
+        "w": 44,
         "h": 66
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 507,
-        "y": 151,
-        "w": 18,
-        "h": 66
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 31.aseprite": {
-      "frame": {
-        "x": 2443,
-        "y": 0,
-        "w": 18,
-        "h": 65
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 514,
-        "y": 147,
-        "w": 18,
-        "h": 65
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 32.aseprite": {
-      "frame": {
-        "x": 1950,
-        "y": 0,
-        "w": 40,
-        "h": 75
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 498,
-        "y": 146,
-        "w": 40,
-        "h": 75
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 33.aseprite": {
-      "frame": {
-        "x": 2055,
-        "y": 0,
-        "w": 42,
-        "h": 73
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 502,
-        "y": 143,
-        "w": 42,
-        "h": 73
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 34.aseprite": {
-      "frame": {
-        "x": 2246,
-        "y": 0,
-        "w": 43,
-        "h": 71
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 507,
-        "y": 143,
-        "w": 43,
-        "h": 71
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 35.aseprite": {
-      "frame": {
-        "x": 1487,
-        "y": 0,
-        "w": 56,
-        "h": 81
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 498,
-        "y": 138,
-        "w": 56,
-        "h": 81
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 36.aseprite": {
-      "frame": {
-        "x": 1543,
-        "y": 0,
-        "w": 57,
-        "h": 80
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 503,
+        "y": 150,
+        "w": 44,
+        "h": 66
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 227.aseprite": {
+      "frame": {
+        "x": 1528,
+        "y": 0,
+        "w": 62,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 493,
+        "y": 147,
+        "w": 62,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 228.aseprite": {
+      "frame": {
+        "x": 1590,
+        "y": 0,
+        "w": 68,
+        "h": 71
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 495,
+        "y": 148,
+        "w": 68,
+        "h": 71
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 229.aseprite": {
+      "frame": {
+        "x": 1728,
+        "y": 0,
+        "w": 66,
+        "h": 70
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 497,
+        "y": 144,
+        "w": 66,
+        "h": 70
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 230.aseprite": {
+      "frame": {
+        "x": 1794,
+        "y": 0,
+        "w": 69,
+        "h": 70
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 503,
+        "y": 143,
+        "w": 69,
+        "h": 70
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 231.aseprite": {
+      "frame": {
+        "x": 1863,
+        "y": 0,
+        "w": 71,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 507,
+        "y": 140,
+        "w": 71,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 232.aseprite": {
+      "frame": {
+        "x": 1658,
+        "y": 0,
+        "w": 70,
+        "h": 71
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 507,
         "y": 138,
-        "w": 57,
-        "h": 80
+        "w": 70,
+        "h": 71
       },
       "sourceSize": {
         "w": 640,
@@ -777,20 +4893,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 37.aseprite": {
+    "ferrum_carrer 233.aseprite": {
       "frame": {
-        "x": 1641,
+        "x": 1934,
         "y": 0,
-        "w": 59,
-        "h": 79
+        "w": 69,
+        "h": 69
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 506,
+        "x": 515,
         "y": 135,
-        "w": 59,
-        "h": 79
+        "w": 69,
+        "h": 69
       },
       "sourceSize": {
         "w": 640,
@@ -798,62 +4914,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 38.aseprite": {
+    "ferrum_carrer 234.aseprite": {
       "frame": {
-        "x": 1700,
+        "x": 2096,
         "y": 0,
-        "w": 61,
-        "h": 78
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 508,
-        "y": 135,
-        "w": 61,
-        "h": 78
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 39.aseprite": {
-      "frame": {
-        "x": 1761,
-        "y": 0,
-        "w": 62,
-        "h": 77
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 512,
-        "y": 132,
-        "w": 62,
-        "h": 77
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 40.aseprite": {
-      "frame": {
-        "x": 1823,
-        "y": 0,
-        "w": 63,
-        "h": 76
+        "w": 75,
+        "h": 66
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 516,
-        "y": 132,
-        "w": 63,
-        "h": 76
+        "y": 137,
+        "w": 75,
+        "h": 66
       },
       "sourceSize": {
         "w": 640,
@@ -861,20 +4935,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 41.aseprite": {
+    "ferrum_carrer 235.aseprite": {
       "frame": {
-        "x": 1886,
+        "x": 2171,
         "y": 0,
-        "w": 64,
-        "h": 76
+        "w": 76,
+        "h": 66
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 520,
-        "y": 128,
-        "w": 64,
-        "h": 76
+        "x": 516,
+        "y": 133,
+        "w": 76,
+        "h": 66
       },
       "sourceSize": {
         "w": 640,
@@ -882,20 +4956,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 42.aseprite": {
+    "ferrum_carrer 236.aseprite": {
       "frame": {
-        "x": 1990,
+        "x": 2247,
         "y": 0,
-        "w": 65,
-        "h": 75
+        "w": 68,
+        "h": 66
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 522,
-        "y": 128,
-        "w": 65,
-        "h": 75
+        "x": 524,
+        "y": 133,
+        "w": 68,
+        "h": 66
       },
       "sourceSize": {
         "w": 640,
@@ -903,20 +4977,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 43.aseprite": {
+    "ferrum_carrer 237.aseprite": {
       "frame": {
-        "x": 2097,
+        "x": 2364,
         "y": 0,
-        "w": 67,
-        "h": 73
+        "w": 66,
+        "h": 63
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 525,
-        "y": 126,
-        "w": 67,
-        "h": 73
+        "x": 526,
+        "y": 133,
+        "w": 66,
+        "h": 63
       },
       "sourceSize": {
         "w": 640,
@@ -924,20 +4998,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 44.aseprite": {
+    "ferrum_carrer 238.aseprite": {
       "frame": {
-        "x": 2164,
+        "x": 2545,
         "y": 0,
-        "w": 63,
-        "h": 72
+        "w": 66,
+        "h": 61
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 529,
-        "y": 126,
-        "w": 63,
-        "h": 72
+        "x": 526,
+        "y": 133,
+        "w": 66,
+        "h": 61
       },
       "sourceSize": {
         "w": 640,
@@ -945,20 +5019,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 45.aseprite": {
+    "ferrum_carrer 239.aseprite": {
       "frame": {
-        "x": 2289,
+        "x": 2635,
         "y": 0,
         "w": 60,
-        "h": 68
+        "h": 58
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 532,
-        "y": 126,
+        "y": 133,
         "w": 60,
-        "h": 68
+        "h": 58
       },
       "sourceSize": {
         "w": 640,
@@ -966,20 +5040,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 46.aseprite": {
+    "ferrum_carrer 240.aseprite": {
       "frame": {
-        "x": 2349,
+        "x": 2695,
         "y": 0,
-        "w": 58,
-        "h": 68
+        "w": 57,
+        "h": 58
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 534,
-        "y": 126,
-        "w": 58,
-        "h": 68
+        "x": 535,
+        "y": 133,
+        "w": 57,
+        "h": 58
       },
       "sourceSize": {
         "w": 640,
@@ -987,73 +5061,31 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 47.aseprite": {
+    "ferrum_carrer 241.aseprite": {
       "frame": {
-        "x": 2461,
-        "y": 0,
-        "w": 55,
-        "h": 64
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 537,
-        "y": 126,
-        "w": 55,
-        "h": 64
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 48.aseprite": {
-      "frame": {
-        "x": 2516,
-        "y": 0,
-        "w": 52,
-        "h": 63
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 540,
-        "y": 126,
-        "w": 52,
-        "h": 63
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 49.aseprite": {
-      "frame": {
-        "x": 2763,
-        "y": 0,
-        "w": 49,
-        "h": 61
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 543,
-        "y": 126,
-        "w": 49,
-        "h": 61
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 50.aseprite": {
-      "frame": {
-        "x": 1113,
+        "x": 853,
         "y": 360,
+        "w": 50,
+        "h": 55
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 542,
+        "y": 133,
+        "w": 50,
+        "h": 55
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 242.aseprite": {
+      "frame": {
+        "x": 837,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -1071,10 +5103,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 51.aseprite": {
+    "ferrum_carrer 243.aseprite": {
       "frame": {
-        "x": 1137,
-        "y": 360,
+        "x": 861,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1092,10 +5124,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 52.aseprite": {
+    "ferrum_carrer 244.aseprite": {
       "frame": {
-        "x": 1159,
-        "y": 360,
+        "x": 883,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1113,10 +5145,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 53.aseprite": {
+    "ferrum_carrer 245.aseprite": {
       "frame": {
-        "x": 1182,
-        "y": 360,
+        "x": 906,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -1134,10 +5166,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 54.aseprite": {
+    "ferrum_carrer 246.aseprite": {
       "frame": {
-        "x": 1206,
-        "y": 360,
+        "x": 930,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1155,10 +5187,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 55.aseprite": {
+    "ferrum_carrer 247.aseprite": {
       "frame": {
-        "x": 1228,
-        "y": 360,
+        "x": 952,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1176,10 +5208,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 56.aseprite": {
+    "ferrum_carrer 248.aseprite": {
       "frame": {
-        "x": 1251,
-        "y": 360,
+        "x": 975,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -1197,10 +5229,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 57.aseprite": {
+    "ferrum_carrer 249.aseprite": {
       "frame": {
-        "x": 1137,
-        "y": 360,
+        "x": 861,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1218,10 +5250,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 58.aseprite": {
+    "ferrum_carrer 250.aseprite": {
       "frame": {
-        "x": 1275,
-        "y": 360,
+        "x": 999,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1239,10 +5271,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 59.aseprite": {
+    "ferrum_carrer 251.aseprite": {
       "frame": {
-        "x": 1298,
-        "y": 360,
+        "x": 1022,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -1260,10 +5292,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 60.aseprite": {
+    "ferrum_carrer 252.aseprite": {
       "frame": {
-        "x": 1322,
-        "y": 360,
+        "x": 1046,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1281,10 +5313,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 61.aseprite": {
+    "ferrum_carrer 253.aseprite": {
       "frame": {
-        "x": 1344,
-        "y": 360,
+        "x": 1068,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1302,10 +5334,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 62.aseprite": {
+    "ferrum_carrer 254.aseprite": {
       "frame": {
-        "x": 1367,
-        "y": 360,
+        "x": 1091,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -1323,10 +5355,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 63.aseprite": {
+    "ferrum_carrer 255.aseprite": {
       "frame": {
-        "x": 1391,
-        "y": 360,
+        "x": 1115,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1344,10 +5376,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 64.aseprite": {
+    "ferrum_carrer 256.aseprite": {
       "frame": {
-        "x": 1413,
-        "y": 360,
+        "x": 1137,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1365,10 +5397,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 65.aseprite": {
+    "ferrum_carrer 257.aseprite": {
       "frame": {
-        "x": 1298,
-        "y": 360,
+        "x": 1022,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -1386,10 +5418,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 66.aseprite": {
+    "ferrum_carrer 258.aseprite": {
       "frame": {
-        "x": 1684,
-        "y": 360,
+        "x": 1408,
+        "y": 415,
         "w": 22,
         "h": 11
       },
@@ -1407,10 +5439,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 67.aseprite": {
+    "ferrum_carrer 259.aseprite": {
       "frame": {
-        "x": 1706,
-        "y": 360,
+        "x": 1430,
+        "y": 415,
         "w": 21,
         "h": 11
       },
@@ -1428,10 +5460,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 68.aseprite": {
+    "ferrum_carrer 260.aseprite": {
       "frame": {
-        "x": 1727,
-        "y": 360,
+        "x": 1451,
+        "y": 415,
         "w": 22,
         "h": 11
       },
@@ -1449,10 +5481,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 69.aseprite": {
+    "ferrum_carrer 261.aseprite": {
       "frame": {
-        "x": 1749,
-        "y": 360,
+        "x": 1473,
+        "y": 415,
         "w": 23,
         "h": 11
       },
@@ -1470,10 +5502,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 70.aseprite": {
+    "ferrum_carrer 262.aseprite": {
       "frame": {
-        "x": 1436,
-        "y": 360,
+        "x": 1160,
+        "y": 415,
         "w": 21,
         "h": 12
       },
@@ -1491,10 +5523,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 71.aseprite": {
+    "ferrum_carrer 263.aseprite": {
       "frame": {
-        "x": 1457,
-        "y": 360,
+        "x": 1181,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1512,10 +5544,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 72.aseprite": {
+    "ferrum_carrer 264.aseprite": {
       "frame": {
-        "x": 1479,
-        "y": 360,
+        "x": 1203,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1533,10 +5565,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 73.aseprite": {
+    "ferrum_carrer 265.aseprite": {
       "frame": {
-        "x": 1502,
-        "y": 360,
+        "x": 1226,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1554,10 +5586,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 74.aseprite": {
+    "ferrum_carrer 266.aseprite": {
       "frame": {
-        "x": 562,
-        "y": 360,
+        "x": 268,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -1575,10 +5607,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 75.aseprite": {
+    "ferrum_carrer 267.aseprite": {
       "frame": {
-        "x": 586,
-        "y": 360,
+        "x": 292,
+        "y": 415,
         "w": 25,
         "h": 13
       },
@@ -1596,10 +5628,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 76.aseprite": {
+    "ferrum_carrer 268.aseprite": {
       "frame": {
-        "x": 1524,
-        "y": 360,
+        "x": 1248,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -1617,10 +5649,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 77.aseprite": {
+    "ferrum_carrer 269.aseprite": {
       "frame": {
-        "x": 1546,
-        "y": 360,
+        "x": 1270,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1638,10 +5670,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 78.aseprite": {
+    "ferrum_carrer 270.aseprite": {
       "frame": {
-        "x": 611,
-        "y": 360,
+        "x": 317,
+        "y": 415,
         "w": 25,
         "h": 13
       },
@@ -1659,10 +5691,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 79.aseprite": {
+    "ferrum_carrer 271.aseprite": {
       "frame": {
-        "x": 636,
-        "y": 360,
+        "x": 342,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -1680,10 +5712,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 80.aseprite": {
+    "ferrum_carrer 272.aseprite": {
       "frame": {
-        "x": 659,
-        "y": 360,
+        "x": 365,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -1701,10 +5733,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 81.aseprite": {
+    "ferrum_carrer 273.aseprite": {
       "frame": {
-        "x": 683,
-        "y": 360,
+        "x": 389,
+        "y": 415,
         "w": 25,
         "h": 13
       },
@@ -1722,10 +5754,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 82.aseprite": {
+    "ferrum_carrer 274.aseprite": {
       "frame": {
-        "x": 708,
-        "y": 360,
+        "x": 414,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -1743,10 +5775,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 83.aseprite": {
+    "ferrum_carrer 275.aseprite": {
       "frame": {
-        "x": 731,
-        "y": 360,
+        "x": 437,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -1764,10 +5796,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 84.aseprite": {
+    "ferrum_carrer 276.aseprite": {
       "frame": {
-        "x": 755,
-        "y": 360,
+        "x": 461,
+        "y": 415,
         "w": 25,
         "h": 13
       },
@@ -1785,10 +5817,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 85.aseprite": {
+    "ferrum_carrer 277.aseprite": {
       "frame": {
-        "x": 780,
-        "y": 360,
+        "x": 486,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -1806,10 +5838,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 86.aseprite": {
+    "ferrum_carrer 278.aseprite": {
       "frame": {
-        "x": 803,
-        "y": 360,
+        "x": 509,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -1827,10 +5859,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 87.aseprite": {
+    "ferrum_carrer 279.aseprite": {
       "frame": {
-        "x": 827,
-        "y": 360,
+        "x": 533,
+        "y": 415,
         "w": 25,
         "h": 13
       },
@@ -1848,10 +5880,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 88.aseprite": {
+    "ferrum_carrer 280.aseprite": {
       "frame": {
-        "x": 852,
-        "y": 360,
+        "x": 558,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -1869,10 +5901,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 89.aseprite": {
+    "ferrum_carrer 281.aseprite": {
       "frame": {
-        "x": 1275,
-        "y": 360,
+        "x": 999,
+        "y": 415,
         "w": 23,
         "h": 12
       },
@@ -1890,10 +5922,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 90.aseprite": {
+    "ferrum_carrer 282.aseprite": {
       "frame": {
-        "x": 1569,
-        "y": 360,
+        "x": 1293,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -1911,10 +5943,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 91.aseprite": {
+    "ferrum_carrer 283.aseprite": {
       "frame": {
-        "x": 875,
-        "y": 360,
+        "x": 581,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -1932,10 +5964,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 92.aseprite": {
+    "ferrum_carrer 284.aseprite": {
       "frame": {
-        "x": 898,
-        "y": 360,
+        "x": 604,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -1953,10 +5985,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 93.aseprite": {
+    "ferrum_carrer 285.aseprite": {
       "frame": {
-        "x": 922,
-        "y": 360,
+        "x": 628,
+        "y": 415,
         "w": 25,
         "h": 13
       },
@@ -1974,10 +6006,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 94.aseprite": {
+    "ferrum_carrer 286.aseprite": {
       "frame": {
-        "x": 947,
-        "y": 360,
+        "x": 653,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -1995,10 +6027,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 95.aseprite": {
+    "ferrum_carrer 287.aseprite": {
       "frame": {
-        "x": 970,
-        "y": 360,
+        "x": 676,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -2016,10 +6048,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 96.aseprite": {
+    "ferrum_carrer 288.aseprite": {
       "frame": {
-        "x": 994,
-        "y": 360,
+        "x": 700,
+        "y": 415,
         "w": 25,
         "h": 13
       },
@@ -2037,10 +6069,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 97.aseprite": {
+    "ferrum_carrer 289.aseprite": {
       "frame": {
-        "x": 1019,
-        "y": 360,
+        "x": 725,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -2058,10 +6090,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 98.aseprite": {
+    "ferrum_carrer 290.aseprite": {
       "frame": {
-        "x": 1042,
-        "y": 360,
+        "x": 748,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -2079,10 +6111,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 99.aseprite": {
+    "ferrum_carrer 291.aseprite": {
       "frame": {
-        "x": 1593,
-        "y": 360,
+        "x": 1317,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -2100,10 +6132,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 100.aseprite": {
+    "ferrum_carrer 292.aseprite": {
       "frame": {
-        "x": 1066,
-        "y": 360,
+        "x": 772,
+        "y": 415,
         "w": 23,
         "h": 13
       },
@@ -2121,10 +6153,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 101.aseprite": {
+    "ferrum_carrer 293.aseprite": {
       "frame": {
-        "x": 1089,
-        "y": 360,
+        "x": 795,
+        "y": 415,
         "w": 24,
         "h": 13
       },
@@ -2142,10 +6174,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 102.aseprite": {
+    "ferrum_carrer 294.aseprite": {
       "frame": {
-        "x": 1617,
-        "y": 360,
+        "x": 1341,
+        "y": 415,
         "w": 24,
         "h": 12
       },
@@ -2163,10 +6195,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 103.aseprite": {
+    "ferrum_carrer 295.aseprite": {
       "frame": {
-        "x": 1641,
-        "y": 360,
+        "x": 1365,
+        "y": 415,
         "w": 21,
         "h": 12
       },
@@ -2184,10 +6216,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 104.aseprite": {
+    "ferrum_carrer 296.aseprite": {
       "frame": {
-        "x": 1662,
-        "y": 360,
+        "x": 1386,
+        "y": 415,
         "w": 22,
         "h": 12
       },
@@ -2205,10 +6237,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 105.aseprite": {
+    "ferrum_carrer 297.aseprite": {
       "frame": {
-        "x": 1772,
-        "y": 360,
+        "x": 1496,
+        "y": 415,
         "w": 23,
         "h": 11
       },
@@ -2226,10 +6258,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 106.aseprite": {
+    "ferrum_carrer 298.aseprite": {
       "frame": {
-        "x": 1795,
-        "y": 360,
+        "x": 1519,
+        "y": 415,
         "w": 21,
         "h": 11
       },
@@ -2247,10 +6279,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 107.aseprite": {
+    "ferrum_carrer 299.aseprite": {
       "frame": {
-        "x": 1816,
-        "y": 360,
+        "x": 1540,
+        "y": 415,
         "w": 21,
         "h": 11
       },
@@ -2268,10 +6300,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 108.aseprite": {
+    "ferrum_carrer 300.aseprite": {
       "frame": {
-        "x": 3188,
-        "y": 0,
+        "x": 2854,
+        "y": 360,
         "w": 19,
         "h": 42
       },
@@ -2289,10 +6321,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 109.aseprite": {
+    "ferrum_carrer 301.aseprite": {
       "frame": {
-        "x": 3137,
-        "y": 0,
+        "x": 2803,
+        "y": 360,
         "w": 17,
         "h": 46
       },
@@ -2310,10 +6342,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 110.aseprite": {
+    "ferrum_carrer 302.aseprite": {
       "frame": {
-        "x": 3084,
-        "y": 0,
+        "x": 1970,
+        "y": 360,
         "w": 17,
         "h": 51
       },
@@ -2331,10 +6363,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 111.aseprite": {
+    "ferrum_carrer 303.aseprite": {
       "frame": {
-        "x": 3171,
-        "y": 0,
+        "x": 2837,
+        "y": 360,
         "w": 17,
         "h": 44
       },
@@ -2352,10 +6384,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 112.aseprite": {
+    "ferrum_carrer 304.aseprite": {
       "frame": {
-        "x": 3118,
-        "y": 0,
+        "x": 2004,
+        "y": 360,
         "w": 19,
         "h": 48
       },
@@ -2373,10 +6405,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 113.aseprite": {
+    "ferrum_carrer 305.aseprite": {
       "frame": {
-        "x": 3207,
-        "y": 0,
+        "x": 2873,
+        "y": 360,
         "w": 17,
         "h": 41
       },
@@ -2394,10 +6426,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 114.aseprite": {
+    "ferrum_carrer 306.aseprite": {
       "frame": {
-        "x": 3154,
-        "y": 0,
+        "x": 2820,
+        "y": 360,
         "w": 17,
         "h": 45
       },
@@ -2415,10 +6447,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 115.aseprite": {
+    "ferrum_carrer 307.aseprite": {
       "frame": {
-        "x": 3101,
-        "y": 0,
+        "x": 1987,
+        "y": 360,
         "w": 17,
         "h": 49
       },
@@ -2436,10 +6468,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 116.aseprite": {
+    "ferrum_carrer 308.aseprite": {
       "frame": {
-        "x": 3501,
-        "y": 0,
+        "x": 3167,
+        "y": 360,
         "w": 103,
         "h": 19
       },
@@ -2457,10 +6489,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 117.aseprite": {
+    "ferrum_carrer 309.aseprite": {
       "frame": {
-        "x": 3604,
-        "y": 0,
+        "x": 3270,
+        "y": 360,
         "w": 106,
         "h": 19
       },
@@ -2478,10 +6510,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 118.aseprite": {
+    "ferrum_carrer 310.aseprite": {
       "frame": {
-        "x": 3291,
-        "y": 0,
+        "x": 2957,
+        "y": 360,
         "w": 106,
         "h": 21
       },
@@ -2499,10 +6531,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 119.aseprite": {
+    "ferrum_carrer 311.aseprite": {
       "frame": {
-        "x": 3710,
-        "y": 0,
+        "x": 3376,
+        "y": 360,
         "w": 104,
         "h": 19
       },
@@ -2520,10 +6552,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 120.aseprite": {
+    "ferrum_carrer 312.aseprite": {
       "frame": {
-        "x": 3814,
-        "y": 0,
+        "x": 3480,
+        "y": 360,
         "w": 106,
         "h": 19
       },
@@ -2541,10 +6573,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 121.aseprite": {
+    "ferrum_carrer 313.aseprite": {
       "frame": {
-        "x": 3920,
-        "y": 0,
+        "x": 3586,
+        "y": 360,
         "w": 106,
         "h": 19
       },
@@ -2562,94 +6594,94 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 122.aseprite": {
+    "ferrum_carrer 314.aseprite": {
+      "frame": {
+        "x": 3692,
+        "y": 360,
+        "w": 106,
+        "h": 19
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 345,
+        "y": 8,
+        "w": 106,
+        "h": 19
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 315.aseprite": {
+      "frame": {
+        "x": 3798,
+        "y": 360,
+        "w": 104,
+        "h": 19
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 345,
+        "y": 8,
+        "w": 104,
+        "h": 19
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 316.aseprite": {
+      "frame": {
+        "x": 3902,
+        "y": 360,
+        "w": 104,
+        "h": 19
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 345,
+        "y": 8,
+        "w": 104,
+        "h": 19
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 317.aseprite": {
+      "frame": {
+        "x": 3063,
+        "y": 360,
+        "w": 104,
+        "h": 21
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 345,
+        "y": 6,
+        "w": 104,
+        "h": 21
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_carrer 318.aseprite": {
       "frame": {
         "x": 0,
-        "y": 360,
-        "w": 106,
-        "h": 19
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 345,
-        "y": 8,
-        "w": 106,
-        "h": 19
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 123.aseprite": {
-      "frame": {
-        "x": 106,
-        "y": 360,
-        "w": 104,
-        "h": 19
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 345,
-        "y": 8,
-        "w": 104,
-        "h": 19
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 124.aseprite": {
-      "frame": {
-        "x": 210,
-        "y": 360,
-        "w": 104,
-        "h": 19
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 345,
-        "y": 8,
-        "w": 104,
-        "h": 19
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 125.aseprite": {
-      "frame": {
-        "x": 3397,
-        "y": 0,
-        "w": 104,
-        "h": 21
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 345,
-        "y": 6,
-        "w": 104,
-        "h": 21
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "ferrum_carrer 126.aseprite": {
-      "frame": {
-        "x": 314,
-        "y": 360,
+        "y": 415,
         "w": 103,
         "h": 19
       },
@@ -2667,10 +6699,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 127.aseprite": {
+    "ferrum_carrer 319.aseprite": {
       "frame": {
-        "x": 417,
-        "y": 360,
+        "x": 103,
+        "y": 415,
         "w": 104,
         "h": 19
       },
@@ -2688,10 +6720,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 128.aseprite": {
+    "ferrum_carrer 320.aseprite": {
       "frame": {
-        "x": 1842,
-        "y": 360,
+        "x": 1566,
+        "y": 415,
         "w": 1,
         "h": 1
       },
@@ -2709,10 +6741,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 129.aseprite": {
+    "ferrum_carrer 321.aseprite": {
       "frame": {
-        "x": 1842,
-        "y": 360,
+        "x": 1566,
+        "y": 415,
         "w": 1,
         "h": 1
       },
@@ -2730,10 +6762,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 130.aseprite": {
+    "ferrum_carrer 322.aseprite": {
       "frame": {
-        "x": 1842,
-        "y": 360,
+        "x": 1566,
+        "y": 415,
         "w": 1,
         "h": 1
       },
@@ -2751,10 +6783,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 131.aseprite": {
+    "ferrum_carrer 323.aseprite": {
       "frame": {
-        "x": 1837,
-        "y": 360,
+        "x": 1561,
+        "y": 415,
         "w": 1,
         "h": 2
       },
@@ -2772,10 +6804,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 132.aseprite": {
+    "ferrum_carrer 324.aseprite": {
       "frame": {
-        "x": 1837,
-        "y": 360,
+        "x": 1561,
+        "y": 415,
         "w": 1,
         "h": 2
       },
@@ -2793,10 +6825,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 133.aseprite": {
+    "ferrum_carrer 325.aseprite": {
       "frame": {
-        "x": 1838,
-        "y": 360,
+        "x": 1562,
+        "y": 415,
         "w": 1,
         "h": 2
       },
@@ -2814,10 +6846,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 134.aseprite": {
+    "ferrum_carrer 326.aseprite": {
       "frame": {
-        "x": 1839,
-        "y": 360,
+        "x": 1563,
+        "y": 415,
         "w": 1,
         "h": 2
       },
@@ -2835,10 +6867,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 135.aseprite": {
+    "ferrum_carrer 327.aseprite": {
       "frame": {
-        "x": 1840,
-        "y": 360,
+        "x": 1564,
+        "y": 415,
         "w": 1,
         "h": 2
       },
@@ -2856,10 +6888,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 136.aseprite": {
+    "ferrum_carrer 328.aseprite": {
       "frame": {
-        "x": 1843,
-        "y": 360,
+        "x": 1567,
+        "y": 415,
         "w": 5,
         "h": 1
       },
@@ -2877,10 +6909,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 137.aseprite": {
+    "ferrum_carrer 329.aseprite": {
       "frame": {
-        "x": 1848,
-        "y": 360,
+        "x": 1572,
+        "y": 415,
         "w": 7,
         "h": 1
       },
@@ -2898,9 +6930,9 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 138.aseprite": {
+    "ferrum_carrer 330.aseprite": {
       "frame": {
-        "x": 2648,
+        "x": 2430,
         "y": 0,
         "w": 80,
         "h": 62
@@ -2919,7 +6951,7 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 139.aseprite": {
+    "ferrum_carrer 331.aseprite": {
       "frame": {
         "x": 1425,
         "y": 0,
@@ -2940,7 +6972,7 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 140.aseprite": {
+    "ferrum_carrer 332.aseprite": {
       "frame": {
         "x": 1280,
         "y": 0,
@@ -2961,9 +6993,9 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 141.aseprite": {
+    "ferrum_carrer 333.aseprite": {
       "frame": {
-        "x": 1600,
+        "x": 1487,
         "y": 0,
         "w": 41,
         "h": 80
@@ -2982,20 +7014,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 142.aseprite": {
+    "ferrum_carrer 334.aseprite": {
       "frame": {
-        "x": 3057,
-        "y": 0,
-        "w": 27,
-        "h": 52
+        "x": 819,
+        "y": 415,
+        "w": 18,
+        "h": 13
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 521,
-        "y": 161,
-        "w": 27,
-        "h": 52
+        "x": 526,
+        "y": 198,
+        "w": 18,
+        "h": 13
       },
       "sourceSize": {
         "w": 640,
@@ -3003,20 +7035,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 143.aseprite": {
+    "ferrum_carrer 335.aseprite": {
       "frame": {
-        "x": 2227,
-        "y": 0,
-        "w": 19,
-        "h": 72
+        "x": 1565,
+        "y": 415,
+        "w": 1,
+        "h": 1
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 390,
-        "y": 146,
-        "w": 19,
-        "h": 72
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -3024,10 +7056,10 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 144.aseprite": {
+    "ferrum_carrer 336.aseprite": {
       "frame": {
-        "x": 3272,
-        "y": 0,
+        "x": 2938,
+        "y": 360,
         "w": 19,
         "h": 27
       },
@@ -3045,20 +7077,20 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 145.aseprite": {
+    "ferrum_carrer 337.aseprite": {
       "frame": {
-        "x": 2568,
-        "y": 0,
-        "w": 31,
-        "h": 63
+        "x": 248,
+        "y": 415,
+        "w": 20,
+        "h": 15
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 466,
-        "y": 174,
-        "w": 31,
-        "h": 63
+        "x": 468,
+        "y": 220,
+        "w": 20,
+        "h": 15
       },
       "sourceSize": {
         "w": 640,
@@ -3066,7 +7098,7 @@
       },
       "duration": 100
     },
-    "ferrum_carrer 146.aseprite": {
+    "ferrum_carrer 338.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -3094,8 +7126,8 @@
     "image": "ferrum_carrer.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4026,
-      "h": 379
+      "w": 4053,
+      "h": 434
     },
     "scale": "1",
     "frameTags": [
@@ -3130,119 +7162,140 @@
       {
         "name": "piquet_beu",
         "from": 4,
-        "to": 27,
+        "to": 51,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "arriben",
-        "from": 28,
-        "to": 49,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "mosca_vola",
-        "from": 50,
-        "to": 65,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "mosca_va",
-        "from": 66,
-        "to": 89,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "mosca_torna",
-        "from": 90,
+        "name": "nen0_viu",
+        "from": 52,
         "to": 107,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "foc",
+        "name": "nen1_viu",
         "from": 108,
-        "to": 115,
+        "to": 163,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "nen2_viu",
+        "from": 164,
+        "to": 219,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "arriben",
+        "from": 220,
+        "to": 241,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "mosca_vola",
+        "from": 242,
+        "to": 257,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "mosca_va",
+        "from": 258,
+        "to": 281,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "mosca_torna",
+        "from": 282,
+        "to": 299,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "foc",
+        "from": 300,
+        "to": 307,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "fum",
-        "from": 116,
-        "to": 127,
+        "from": 308,
+        "to": 319,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "goteig",
-        "from": 128,
-        "to": 137,
+        "from": 320,
+        "to": 329,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_rampa",
-        "from": 138,
-        "to": 138,
+        "from": 330,
+        "to": 330,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_condensador",
-        "from": 139,
-        "to": 139,
+        "from": 331,
+        "to": 331,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_pancarta",
-        "from": 140,
-        "to": 140,
+        "from": 332,
+        "to": 332,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_font",
-        "from": 141,
-        "to": 141,
+        "from": 333,
+        "to": 333,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_nen1",
-        "from": 142,
-        "to": 142,
+        "from": 334,
+        "to": 334,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_nen2",
-        "from": 143,
-        "to": 143,
+        "from": 335,
+        "to": 335,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_bido",
-        "from": 144,
-        "to": 144,
+        "from": 336,
+        "to": 336,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_nen0",
-        "from": 145,
-        "to": 145,
+        "from": 337,
+        "to": 337,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant",
-        "from": 146,
-        "to": 146,
+        "from": 338,
+        "to": 338,
         "direction": "forward",
         "color": "#000000ff"
       }

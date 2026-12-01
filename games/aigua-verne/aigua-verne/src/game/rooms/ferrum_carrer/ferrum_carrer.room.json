@@ -920,6 +920,51 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "nen0_viu",
+      "tag": "nen0_viu",
+      "zIndex": 35,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "nen0_viu": {
+          "loop": true,
+          "frameDuration": 180
+        }
+      },
+      "baseline": 235
+    },
+    {
+      "id": "nen1_viu",
+      "tag": "nen1_viu",
+      "zIndex": 29,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "nen1_viu": {
+          "loop": true,
+          "frameDuration": 180
+        }
+      },
+      "baseline": 211
+    },
+    {
+      "id": "nen2_viu",
+      "tag": "nen2_viu",
+      "zIndex": 31,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "nen2_viu": {
+          "loop": true,
+          "frameDuration": 180
+        }
+      },
+      "baseline": 216
     }
   ],
   "characters": [

@@ -8,17 +8,18 @@ portal gran i la xemeneia, i un magatzem), i a l'esquerra el carrer del costat, 
 en una plaça on hi ha aparcada de biaix la Cantimplora (el model canònic de cantimplora_comu.py: la popa amagada
 darrere el sindicat i la proa que fuig cap al fons; se'n veu el costat de babord, amb el nom CANTIMPLORA sencer i la
 porta de la bodega encesa) amb la **rampa** baixada fins a les llambordes; per sobre, la **Canonada**. Al mig del carrer, el
-**piquet** (la pancarta girada, el bidó amb la foguera, la canalla en caixes, i una nena dreta amb una garrafa que
+**piquet** (la pancarta girada, el bidó amb la foguera, la canalla, animada, en caixes, i una nena dreta amb una garrafa que
 mira la font); la **font** de Verne, amb el lector vermell i, a sota, la pantalla «VERNE S.A. CONTRACTA»; la pila de
 **comptadors** arrencats; el **condensador** vell, girat, amb el lector de targetes de Verne cargolat al costat. Primer pla: el fanal i unes caixes a l'esquerra, la
 vagoneta al carril a la dreta. El sol, baix a l'esquerra, fa ombres llargues en diagonal cap a la dreta. Es passa per
 darrere de la rampa (a banda i banda, arran del buc). El fanal és a la vora esquerra, gairebé fora de quadre.
 
-Tot el detall ve del carrer pla de sempre (ferrum_carrer_pla_comu.py): les façanes, el condensador, la font, el
-piquet i la canalla es dibuixen de cara i es projecten (textures i sprites). Decorats (PROPS): `barril_piquet`,
+Tot el detall ve del carrer pla de sempre (ferrum_carrer_pla_comu.py): les façanes, el condensador, la font i el
+piquet es dibuixen de cara i es projecten (textures i sprites). Decorats (PROPS): `barril_piquet`,
 `condensador_arreglat` (també el lector en verd, amb la targeta de la Mosca), `pantalla_mosca` (la pantalla de la font,
 «FELICITATS / MOSCA!»). ANIMS: `foc` (la foguera del bidó), `fum` (les xemeneies de les cases), `goteig` (l'aixeta
-del condensador arreglat).
+del condensador arreglat), `nen0_viu`, `nen1_viu` i `nen2_viu` (la canalla del piquet) i `piquet_beu` / `arriben` (la que beu
+al condensador): la canalla és de gent.py, el motor de figures dels personatges.
 
 El món: x al llarg de la fila de façanes, y amunt, z cap al fons (z = 660: les façanes); 1 unitat = 1 px de sala on
 un personatge fa la seva mida normal. Les façanes planes es posen a ×1,25 (al pla eren petites per a la gent).
@@ -41,6 +42,7 @@ from hd640.rooms.ferrum_comu import (
 from hd640.rooms.cantimplora_comu import Cantimplora
 from hd640.tres_d import Camera, Escena, Llum, llum_personatges
 from hd640 import mosca as M
+from hd640.rooms.gent import figura
 
 BOTTOM = 259
 HOR = 21                                           # l'horitzó a la pantalla (amagat darrere les cases)
@@ -123,7 +125,8 @@ def _textures():
         'comptadors': _pla(lambda cv: PL.pila_comptadors(cv, 402, 456, 230, 26, seed=3)),
         'pancarta': _pla(PL.pancarta),
         'bido': _pla(PL.bido),
-        'canalla': _pla(PL.canalla),
+        'caixa0': _pla(lambda c: PL.caixa(c, 214, 213, 232, 226, 1)),
+        'caixa1': _pla(lambda c: PL.caixa(c, 214, 213, 232, 226, 2)),
     }
 
 
@@ -379,10 +382,9 @@ def piquet(e, tex):
     B = (ax + ux * s1, yt, az + uz * s1)
     e.quad('pancarta', A, B, (B[0], yb, B[2]), (A[0], yb, A[2]), tex=(T['pancarta'], (x0f, 126, x1f, 218)),
            dues_cares=True)
-    # la canalla, en caixes, i el bidó
-    peus = ((204, 140, 242, 229, 224, 226), (262, 140, 298, 231, 282, 228), (298, 140, 320, 225, 308, 222))
-    for i, ((nx, nz), (x0, y0, x1, y1, fx, fy)) in enumerate(zip(NENS, peus)):
-        e.sprite(f'nen{i}', T['canalla'].crop((x0, y0, x1, y1)), (fx - x0, fy - y0), (nx, 0, nz), escala_img=KP)
+    # les caixes on seu la canalla (la canalla és animada: `CANALLA`, més avall), i el bidó
+    for i in (0, 1):
+        e.sprite(f'nen{i}', T[f'caixa{i}'].crop((214, 213, 233, 227)), (9, 13), (NENS[i][0] + (1, 0)[i], 0, NENS[i][1] + 2), escala_img=KP)
     e.sprite('bido', T['bido'].crop((236, 192, 268, 227)), (16, 32), (BIDO[0], 0, BIDO[1]), escala_img=KP)
 
 
@@ -742,9 +744,74 @@ def _frames_goteig():
     return frames
 
 
-# La canalla del piquet, que hi fa cua amb gots i beu (tasca 304): un decorat propi (`piquet_beu`, en bucle: l'un beu i
-# l'altra s'espera; després, al revés), amb una altra etiqueta per a quan hi arriben corrents (`arriben`).
-_CUA = (('nen', 4, 66, -44, -4), ('nena', 1, 62, -78, 0), ('nen', 2, 58, -112, -8))      # tipus, variant, alçada, lloc (des de l'aixeta)
+# ─── La canalla (hd640/rooms/gent.py: el mateix motor que els personatges) ────────────────────────────────────────────
+
+# La del piquet: dos asseguts vora el foc, que s'hi escalfen les mans i beuen, i una nena dreta que s'espera amb la garrafa.
+# Cadascuna és un decorat animat amb la línia base de la seva capa (FRONT): els personatges hi passen pel davant o pel darrere.
+CANALLA_N = 56
+_LLUM = (0.74, 0.64, 0.62)                          # el capvespre, al carrer
+_PIT = (0.0,) * 4 + (0.05,) * 3 + (0.1,) * 4 + (0.05,) * 3
+_PES = (0,) * 10 + (0.2, 0.4, 0.6, 0.8) + (1,) * 12 + (0.8, 0.6, 0.4, 0.2) + (0,) * 8 + (-0.3, -0.6) + (-1,) * 8 + (-0.6, -0.3)
+
+
+def _rampa(f, trams):
+    """El valor al fotograma `f` d'una línia de punts (fotograma, valor), amb passos d'1/5 perquè hi hagi pocs dibuixos."""
+    for (f0, v0), (f1, v1) in zip(trams, trams[1:]):
+        if f0 <= f <= f1:
+            return round((v0 + (v1 - v0) * (f - f0) / max(1, f1 - f0)) * 5) / 5
+    return trams[-1][1]
+
+
+def _posa(img, sid, x, z, y=0.0, **kw):
+    k = CAM.escala((x, 0, z))
+
+    def fn(e2):
+        im, peus = figura(esc=round(k * KP, 3), **kw)
+        e2.sprite(sid, im, peus, (x, y, z), escala_img=1 / k)
+    img.alpha_composite(_sobre(fn))
+
+
+def _foguera(f, costat):
+    """La llum d'algú vora el foc: càlida del costat del bidó (`costat`: 1, el té a la dreta), i que balla."""
+    return (_LLUM[0] * 1.12, _LLUM[1] * 1.04, _LLUM[2] * 0.96), costat * (1.3, 1.0, 1.5, 1.1)[f // 2 % 4]
+
+
+def _frames_nen0():
+    out = []
+    for f in range(CANALLA_N):
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        foc = _rampa(f, ((0, 0), (8, 0), (13, 1), (38, 1), (43, 0), (CANALLA_N, 0)))
+        _posa(img, 'nen0', NENS[0][0], NENS[0][1], qui='nen_casc', f='UL', mirall=True, seu=58, foc=foc, pit=_PIT[f % 14],
+              llum=_foguera(f, 1))
+        out.append(img)
+    return out
+
+
+def _frames_nen1():
+    out = []
+    for f in range(CANALLA_N):
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        got = _rampa(f, ((0, 0), (16, 0), (20, 1), (27, 1), (31, 0), (CANALLA_N, 0)))
+        _posa(img, 'nen1', NENS[1][0], NENS[1][1], qui='nena_vermella', f='DL', seu=58, got_=got, pit=_PIT[(f + 5) % 14],
+              closed=f in (9, 24, 40), talk=f in (51, 53, 55), llum=_foguera(f + 1, -1))
+        out.append(img)
+    return out
+
+
+def _frames_nen2():
+    out = []
+    for f in range(CANALLA_N):
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        _posa(img, 'nen2', NENS[2][0], NENS[2][1], qui='nena_garrafa', f='DL' if f < 30 or f > 44 else 'L',
+              k=_PES[f % len(_PES)] if f < 30 else 0, pit=_PIT[(f + 9) % 14], closed=f in (7, 22, 36), llum=(_LLUM, -0.5))
+        out.append(img)
+    return out
+
+
+# La que fa cua al condensador i hi beu per torns (tasca 304): un decorat propi (`piquet_beu`, en bucle), amb una altra
+# etiqueta per a quan hi arriben corrents (`arriben`).
+_CUA = (('nen_got', -44, -4), ('nena_got', -78, 0), ('nen_moss', -112, -8))      # qui, lloc (des de l'aixeta)
+_LLUM_CUA = (_LLUM, -0.4)
 
 
 def _aixeta():
@@ -752,36 +819,22 @@ def _aixeta():
     return _cond_punt(-(x1 - x0 + 2) * KP / 2 + 12.5, 12)
 
 
-@functools.lru_cache(maxsize=None)
-def _criatura(k, hold, pas=0):
-    """Una criatura de la cua (40×84, els peus a (20, 80)). `pas` 1: l'altra cama al davant."""
-    tipus, var, h, _, _ = _CUA[k]
-
-    def fn(c):
-        PL.persona_c(c, 100, 120, h=h, facing=1, var=var, tipus=tipus, light_from=1, hold=hold, cap=4.6, ample=0.085)
-    img = _pla(fn).crop((80, 40, 120, 124))
-    if pas:
-        cames = img.crop((0, 60, 40, 84)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-        img = img.copy()
-        img.paste(cames, (1, 60))
-    return img
+def _de_la_cua(img, k, x, z, y=0.0, **kw):
+    img.alpha_composite(_sobre(lambda e2: ombra(e2, x, z, 7, 10, 0.4)))
+    _posa(img, f'cua{k}', x, z, y, qui=_CUA[k][0], mirall=True, llum=_LLUM_CUA, **kw)
 
 
-def _posa_criatura(img, k, hold, x, z, pas=0, bot=0.0):
-    def fn(e2):
-        ombra(e2, x, z, 7, 10, 0.4)
-        e2.sprite(f'cua{k}', _criatura(k, hold, pas), (20, 80), (x, bot, z), escala_img=KP)
-    img.alpha_composite(_sobre(fn))
-
-
-def _frames_beu(n=24):
+def _frames_beu(n=48):
     tx, _, tz = _aixeta()
     out = []
     for i in range(n):
         img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         for k in (2, 1, 0):
-            beu = (2 <= i < 9 and k == 0) or (10 <= i < 16 and k == 1) or (18 <= i < 23 and k == 2)
-            _posa_criatura(img, k, 'beu' if beu else 'got', tx + _CUA[k][3], tz + _CUA[k][4], bot=1.0 if beu and i % 3 == 0 else 0.0)
+            t0 = 2 + k * 16                                          # a cadascú li toca un tros del bucle
+            got = _rampa(i, ((0, 0), (t0, 0), (t0 + 3, 1), (t0 + 10, 1), (t0 + 13, 0), (n, 0))) if t0 + 13 < n else \
+                _rampa(i, ((0, 0), (t0, 0), (t0 + 3, 1), (t0 + 9, 1), (n - 1, 0)))
+            mira = 'DL' if (i + k * 13) % n > n - 9 and not got else 'L'  # de tant en tant, es gira una mica
+            _de_la_cua(img, k, tx + _CUA[k][1], tz + _CUA[k][2], f=mira, got_=got, pit=_PIT[(i + k * 5) % 14], closed=(i + k * 7) % 19 == 3)
         out.append(img)
     return out
 
@@ -793,12 +846,13 @@ def _frames_arriben(n=22):
         img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         for k in (2, 1, 0):
             t = max(0.0, min(1.0, (i - k * 3) / (n - 1 - 6)))
-            x1, z1 = tx + _CUA[k][3], tz + _CUA[k][4]
+            x1, z1 = tx + _CUA[k][1], tz + _CUA[k][2]
             x0, z0 = tx - 250, tz - 70
             if t <= 0:
                 continue
-            _posa_criatura(img, k, 'got', x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, pas=(i // 2) % 2 if t < 1 else 0,
-                           bot=2.0 if t < 1 and i % 2 else 0.0)
+            corre = t < 1
+            _de_la_cua(img, k, x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, y=2.0 if corre and i % 2 else 0.0, f='L',
+                       **(dict(walk=(i + k) % 6) if corre else dict(got_=0.0)))
         out.append(img)
     return out
 
@@ -819,6 +873,7 @@ def _frames_mosca_torna():
 
 
 ANIMS = {'piquet_beu': {'frames': _frames_beu, 'frameDuration': 170, 'zIndex': 5},
+         **{f'nen{i}_viu': {'frames': fn, 'frameDuration': 180} for i, fn in enumerate((_frames_nen0, _frames_nen1, _frames_nen2))},
          'arriben': {'frames': _frames_arriben, 'frameDuration': 110, 'loop': False, 'prop': 'piquet_beu'},
          'mosca_vola': {'frames': lambda: M.quieta(_MIDA, *_DAVANT, n=16, girada=-1, llum=_LLUM_MOSCA, alcada=5),
                         'frameDuration': 90, 'zIndex': 40},
@@ -847,7 +902,9 @@ FRONT = [
     {'id': 'davant_font', 'mask': _amo({'font'}), 'baseline': _v(FONT[0], FONT[1]), 'zIndex': 20,
      'props': ('pantalla_mosca',)},                  # (si no, la capa tapava la pantalla nova: 304)
     {'id': 'davant_bido', 'mask': _amo({'bido'}), 'baseline': _v(*BIDO), 'zIndex': 20},
-    *[{'id': f'davant_nen{i}', 'mask': _amo({f'nen{i}'}), 'baseline': _v(*p), 'zIndex': 20} for i, p in enumerate(NENS)],
+    # (la caixa de cadascú, i a sobre, amb la mateixa línia base, la criatura animada; la tercera és dreta: cap caixa)
+    *[{'id': f'davant_nen{i}', 'mask': _amo({f'nen{i}'}), 'baseline': _v(*p), 'zIndex': 20, 'props': (f'nen{i}_viu',)}
+      for i, p in enumerate(NENS)],
     {'id': 'davant_pancarta', 'mask': _amo({'pancarta'}),
      'baseline': _v((PANC[0][0] + PANC[1][0]) / 2, (PANC[0][1] + PANC[1][1]) / 2), 'zIndex': 20},
     # la rampa de la Cantimplora: qui va entre la rampa i la vorera, cap al buc, hi passa per darrere

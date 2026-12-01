@@ -15,7 +15,7 @@ from PIL import Image
 from hd import personatges as P
 from hd.personatges import (M, hooks, hair_cap, coat, dot, _curls, HELMET, LAMP, HIVIS_D, WORN, TROUSER_G, HAIR_RED, HAIR_GREY,
                             CORD, WORK_BROWN, SHIRT_DARK, KNIT, TWEED, STEELB, STRAP, BOOT, LEATHER, OLIVE, APRON, COVERALL)
-from hd.characters import (person, pesos, SKIN_PALE, SKIN_OLD, SKIN_RUDDY, HAIR_BROWN, HAIR_WHITE, GRAY_SHOE)
+from hd.characters import (HIPY, person, pesos, SKIN_PALE, SKIN_OLD, SKIN_RUDDY, HAIR_BROWN, HAIR_WHITE, GRAY_SHOE)
 
 WINE = M((26, 10, 16), (46, 16, 26), (72, 26, 40), (100, 40, 54), (130, 58, 70), (160, 84, 92), dith=0.0)
 MUSTARD = M((44, 30, 8), (80, 58, 16), (120, 90, 28), (158, 122, 44), (190, 152, 66), (216, 184, 100), dith=0.0)
@@ -176,20 +176,25 @@ def got(fg, p, spec, i):
     fg.poly([(x - 1.8, y - 3.4), (x + 1.8, y - 3.4), (x + 1.5, y + 1.0), (x - 1.5, y + 1.0)], STEELB, 2.8, cont=(0.2, 0.8))
 
 
-def petita(factor=0.72, ample=0.86):
-    """La canalla: el mateix cap, i el cos més curt i estret (les files de sota el coll s'escurcen, amb els peus a lloc)."""
+def petita(factor=0.72, ample=0.86, cap=0.86):
+    """La canalla: el cos més curt i estret (les files de sota el coll s'escurcen, amb els peus a lloc) i el cap, una mica més
+    petit (`cap`; amb el d'adult semblaven capgrossos, i amb casc, encara més)."""
     def hook(fg, p):
         sc = fg.w / 49
-        coll_ = round(26 * sc)
+        coll_ = round((26 + (p.bob if 'seated' in p.spec or p.spec.get('seu') else 0)) * sc)
         peus = round(86 * sc)
         d = round((peus - coll_) * (1 - factor))
         vell = [r[:] for r in fg.buf]
         cx = (fg.w - 1) / 2
         nou = [[None] * fg.w for _ in range(fg.h)]
-        for Y in range(fg.h):
-            if Y < coll_:
-                if Y + d < fg.h:
-                    nou[Y + d] = vell[Y]
+        hx = (p.head[0] + 0.5) * sc - 0.5                  # el cap s'encongeix cap al coll, pel mig
+        for Y in range(coll_ + d):
+            src = round(coll_ - (coll_ + d - Y) / cap)
+            if 0 <= src < coll_:
+                for X in range(fg.w):
+                    xs = round(hx + (X - hx) / cap)
+                    if 0 <= xs < fg.w and vell[src][xs]:
+                        nou[Y][X] = vell[src][xs]
         for Y in range(coll_ + d, min(fg.h, peus + 1)):
             src = round(coll_ + (Y - coll_ - d) / factor)
             if src < fg.h:
@@ -197,12 +202,50 @@ def petita(factor=0.72, ample=0.86):
                     xs = round(cx + (X - cx) / ample)
                     if 0 <= xs < fg.w and vell[src][xs]:
                         nou[Y][X] = vell[src][xs]
+        for row in reversed(nou):                          # (el píxel solt de la punta d'una sabata)
+            n = sum(1 for v in row if v)
+            if n > 2:
+                break
+            row[:] = [None] * fg.w
         fg.buf = nou
     return hook
 
 
 def _hk(hair, **kw):
     return {'hair': hair, **kw}
+
+
+def mans_al_foc(t):
+    """Assegut: els dos braços endavant, cap al foc (t de 0, a la falda, a 1)."""
+    def pose(p):
+        sx, sy = p.shoulder
+        p.arms = [((sx, sy), _mig(a[1], (sx + e[0], sy + e[1]), t), _mig(a[2], (sx + w[0], sy + w[1]), t))
+                  for a, e, w in zip(p.arms, ((-5.0, 9.0), (-4.4, 8.6)), ((-13.6, 6.6), (-12.6, 4.6)))]
+        p.posa = p.posa or ({'gest': True} if t > 0.4 else None)
+    return pose
+
+
+def _mig(a, b, t):
+    return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+
+def beu(t):
+    """El got, del pit a la boca (t de 0 a 1)."""
+    def pose(p):
+        if p.f == 'L':
+            sx, sy = p.shoulder
+            p.arms[0] = ((sx, sy), _mig((sx - 0.6, sy + 10.4), (sx - 6.4, sy + 4.0), t), _mig((sx - 7.4, sy + 7.6), (sx - 8.6, sy - 5.4), t))
+            p.posa = p.posa or {'gest': True}
+        elif p.f == 'D':
+            p.elbow[1] = _mig(p.elbow[1], (37.4, 37.0 + p.bob), t)
+            p.wrist[1] = _mig(p.wrist[1], (26.6, 30.6 + p.bob), t)
+    return pose
+
+
+def got_a_la_boca(fg, p, spec):
+    hx, hy = p.head
+    fg.poly([(hx - 2.2, hy + 3.4), (hx + 2.4, hy + 3.4), (hx + 2.0, hy + 8.4), (hx - 1.8, hy + 8.4)], STEELB, 2.8, cont=(0.2, 0.8))
+    fg.ell(hx + 2.4, hy + 7.4, 2.2, 2.2, spec['skin'], 2.6, amp=1.2)
 
 
 _MINER = dict(legs=TROUSER_G, shoes=BOOT)
@@ -220,6 +263,9 @@ GENT = {
     'miner_gran': (dict(_MINER, skin=SKIN_RUDDY, top=WORN, thin=-1.2, hooks=_hk(casc(HAIR_DARK), over=hooks(banda, cremallera), collar=coll(WORN), arm=garrafa)), dict(_PORTA, **{k: O_[k] for k in ('kn', 'an')}), 1.02),
     'dona_toquilla': (dict(skin=SKIN_OLD, legs=WINE, top=WORK_BROWN, shoes=BOOT, lashes=True, hooks=_hk(mocador(SHIRT_DARK), torso=coat(WINE, 77, 3.2), over=toquilla(CLOTHES), arm=garrafa)), _PORTA, 0.96),
     'nena_got': (dict(skin=SKIN_PALE, legs=SHAWL, top=NAVY, shoes=BOOT, lashes=True, hooks=_hk(cua_cabell(HAIR_FAIR), torso=coat(NAVY, 64, 3.0), arm=got), final=petita(0.68)), _GOT, 'nen'),
+    'nena_vermella': (dict(skin=SKIN_PALE, legs=WINE, top=P.BANDANA, shoes=BOOT, lashes=True, hooks=_hk(cua_cabell(HAIR_DARK), over=cremallera, arm=got), final=petita(0.72)), _GOT, 'nen'),
+    'nena_garrafa': (dict(skin=SKIN_PALE, legs=SHIRT_DARK, top=NAVY, shoes=BOOT, lashes=True, hooks=_hk(cua_cabell(HAIR_RED), torso=coat(NAVY, 66, 3.0), arm=garrafa), final=petita(0.72)), _PORTA, 'nen'),
+    'nen_moss': (dict(skin=SKIN_RUDDY, legs=WORK_BROWN, top=MOSS, shoes=BOOT, hooks=_hk(hair_cap(HAIR_FAIR, curls=True), arm=got), final=petita(0.68)), _GOT, 'nen'),
     'nen_got': (dict(skin=SKIN_PALE, legs=TROUSER_G, top=RUST, shoes=BOOT, hooks=_hk(gorra(CORD, HAIR_BROWN), arm=got), final=petita()), _GOT, 'nen'),
 }
 MIDA = 1.2
@@ -251,12 +297,33 @@ def _tint(img, llum):
 
 
 @functools.lru_cache(maxsize=None)
-def figura(qui, f='DL', mirall=False, k=0.0, pit=0.0, talk=False, closed=False, esc=1.0, llum=None):
+def figura(qui, f='DL', mirall=False, k=0.0, pit=0.0, talk=False, closed=False, esc=1.0, llum=None, walk=None, seu=None, foc=0.0, got_=None):
     """La figura i on té els peus, dibuixada directament a l'escala `esc` (la de la càmera on és): no s'amplia ni s'encongeix."""
     import hd.characters as C
     spec, base, mida = GENT[qui]
     mig, gest, kk = _postura(base, k)
     sp = {**spec, 'posa': mig, 'pendent': True}
+    if seu and f == 'L':
+        sp['seated'] = seu                               # (l'alçada del maluc)
+        if foc:
+            sp['pose'] = mans_al_foc(foc)
+    elif seu:                                            # en 3/4
+        sp['seu'] = seu
+        if f == 'UL':                                    # d'esquena: els braços, davant del cos; amb el foc, els colzes s'obren
+            sp['posa'] = {**mig, 'junts': True, 'el': [(13.2 - 2.2 * foc, 41.6 - 2.0 * foc), (35.8 + 2.2 * foc, 41.6 - 2.0 * foc)],
+                          'wr': [(18, 46 - 3 * foc), (31, 46 - 3 * foc)]}
+            sp.pop('gest', None)
+            vora = sp['hooks'].get('hair_back')
+
+            def seient(fg, p, s, vora=vora):             # les anques i les cuixes, sobre el seient
+                if vora:
+                    vora(fg, p, s)
+                fg.ell(24.5, HIPY + p.bob + 3.0, 10.2, 4.4, s['legs'], 2.4, amp=1.6, cont=(0.2, 0.8))
+            sp['hooks'] = {**sp['hooks'], 'hair_back': seient}
+    if got_ is not None:
+        sp['pose'] = beu(got_)
+        if got_ >= 0.8 and f == 'DL':                    # el got a la boca, davant de la cara
+            sp['hooks'] = {**sp['hooks'], 'cara': got_a_la_boca}
     if gest:
         sp.update(gest=gest, k=kk)
     if closed:
@@ -267,7 +334,7 @@ def figura(qui, f='DL', mirall=False, k=0.0, pit=0.0, talk=False, closed=False, 
         with P.de_prop():
             if P.K < 1.12:                               # petita: la cara de píxel solt
                 C.front_face, C.side_face = P.front_face_1, P.side_face_1
-            img = person(sp, f, talk=talk)
+            img = person(sp, f, talk=talk, walk=walk)
         peus = (math.floor(P.f(25) + 0.5), math.floor(P.f(83) + 0.5))
     finally:
         P.K, C.front_face, C.side_face = vell
