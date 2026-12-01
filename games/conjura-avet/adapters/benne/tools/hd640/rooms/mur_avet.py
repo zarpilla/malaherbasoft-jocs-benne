@@ -20,9 +20,11 @@ variant `llum_mati`.
 import functools
 
 import numpy as np
+from PIL import Image
 
 import hd640  # noqa: F401
 from hd640.rooms import avet_comu as A
+from hd640.rooms import gent as G
 from hd640.rooms.avet_comu import Estat, CAM, HOR, CAMY, p, diff
 
 LIGHT = None
@@ -57,36 +59,39 @@ def _ple(e):
     return draw
 
 
-def _poble(v, e):
-    A.gent(v, e, POBLE_APLEGANT, 'poble')
-
-
-# La gent que s'aplega el matí del judici (acte 4): al fons del carrer, davant del mur i de l'absis
+# La gent que s'aplega el matí del judici (acte 4): al fons del carrer, davant del mur i de l'absis (hd640/rooms/gent.py).
+# (x, z, qui, com mira, quan es gira)
 POBLE_APLEGANT = [
-    (-60, 820, dict(roba=(96, 74, 54), cap='mocador', seed=1)), (-10, 840, dict(roba=(120, 96, 66), seed=2)),
-    (40, 800, dict(roba=(70, 62, 58), cap='caputxa', seed=3)), (95, 860, dict(roba=(88, 58, 46), cap='mocador', seed=4)),
-    (150, 820, dict(roba=(110, 100, 84), seed=5, mira=-1)), (200, 880, dict(roba=(64, 70, 60), cap='caputxa', seed=6)),
-    (-120, 860, dict(roba=(132, 110, 80), cap='mocador', seed=7)), (60, 900, dict(roba=(78, 54, 40), nen=True, seed=8)),
-    (250, 830, dict(roba=(100, 84, 70), cap='mocador', seed=9, mira=-1)), (-150, 790, dict(roba=(58, 52, 50), seed=10)),
+    (-60, 820, 'dona_torrada', 'D', ((6, 16, 'DR'),)), (-10, 840, 'home_cru', 'DL', ((24, 34, 'D'),)),
+    (40, 800, 'home_caputxa', 'DL', ()), (95, 860, 'dona_vi', 'D', ((14, 22, 'DL'),)),
+    (150, 820, 'home_torrat', 'DL', ((36, 44, 'DR'),)), (200, 880, 'home_caputxa2', 'DL', ()),
+    (-120, 860, 'dona_mel', 'DR', ()), (60, 900, 'nen', 'D', ((2, 12, 'DL'), (28, 36, 'DR'))),
+    (250, 830, 'dona_crua', 'DL', ((10, 18, 'D'),)), (-150, 790, 'home_molsa', 'DR', ((30, 40, 'D'),)),
 ]
 POBLE_E = Estat(llum='sol', branques='apartades', faristol=True, branca_trencada=True, cera_agafada=True,
                 extres=BASE.extres + ('poble',))
 
 
-def _poble_render():
-    return A.render(POBLE_E, _poble)[0]
+def _poble_ombres():
+    return diff(A.render(POBLE_E, lambda v, e: G.ombres(v, e, POBLE_APLEGANT))[0], A.render(POBLE_E)[0])
 
 
-def poble_aplegant(pc):
-    pc.img.alpha_composite(diff(_poble_render(), _r(MATI)[0]))
-    pc.P = pc.img.load()
+def _poble_frames():
+    terra = _poble_ombres()
+    out = []
+    for img in G.fotogrames(POBLE_APLEGANT, A, A.render(POBLE_E)[1]):
+        o = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        o.alpha_composite(terra)
+        o.alpha_composite(img)
+        out.append(o)
+    return out
 
 
 PROPS = {
     'branques_apartades': _prop(APARTADES, BASE),
     'cera_agafada': _prop(Estat(llum='pluja', branques='apartades', cera_agafada=True, extres=BASE.extres), APARTADES),
     'llum_mati': _ple(MATI),
-    'poble_aplegant': poble_aplegant,
+    'poble_aplegant': lambda pc: pc.img.alpha_composite(_poble_frames()[0]),
     'branca_trencada': _prop(Estat(llum='pluja', branques='apartades', branca_trencada=True, extres=BASE.extres), APARTADES),
     'cera': _prop(Estat(llum='pluja', branques='apartades', cera=True, extres=BASE.extres), APARTADES),
     'faristol': _prop(Estat(llum='pluja', faristol=True, extres=BASE.extres), BASE),
@@ -103,7 +108,8 @@ def _pluja():
     return A.pluja_frames(n=8, dens=420, alpha=110, ones=A.ones_bassals(v, n=36))
 
 
-ANIMS = {'pluja': {'frames': lambda: list(_pluja()), 'frameDuration': 90}}
+ANIMS = {'pluja': {'frames': lambda: list(_pluja()), 'frameDuration': 90},
+         'poble_aplegant': {'frames': _poble_frames, 'frameDuration': G.MS}}
 
 
 # ─── Capes del davant ──────────────────────────────────────────────────────

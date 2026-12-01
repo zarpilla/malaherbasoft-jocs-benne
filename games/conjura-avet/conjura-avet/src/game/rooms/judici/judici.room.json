@@ -332,6 +332,34 @@
           "frameDuration": 90
         }
       }
+    },
+    {
+      "id": "gent_poble",
+      "tag": "gent_poble",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "gent_poble": {
+          "loop": true,
+          "frameDuration": 200
+        }
+      }
+    },
+    {
+      "id": "gent_monges",
+      "tag": "gent_monges",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "gent_monges": {
+          "loop": true,
+          "frameDuration": 200
+        }
+      }
     }
   ],
   "characters": [

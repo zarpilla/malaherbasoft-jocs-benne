@@ -23,7 +23,7 @@
     },
     "placa_sant_pol 1.aseprite": {
       "frame": {
-        "x": 174,
+        "x": 2566,
         "y": 360,
         "w": 16,
         "h": 32
@@ -86,8 +86,8 @@
     },
     "placa_sant_pol 4.aseprite": {
       "frame": {
-        "x": 2189,
-        "y": 360,
+        "x": 629,
+        "y": 406,
         "w": 60,
         "h": 16
       },
@@ -107,8 +107,8 @@
     },
     "placa_sant_pol 5.aseprite": {
       "frame": {
-        "x": 3193,
-        "y": 360,
+        "x": 1633,
+        "y": 406,
         "w": 1,
         "h": 1
       },
@@ -128,7 +128,7 @@
     },
     "placa_sant_pol 6.aseprite": {
       "frame": {
-        "x": 651,
+        "x": 3043,
         "y": 360,
         "w": 26,
         "h": 23
@@ -149,7 +149,7 @@
     },
     "placa_sant_pol 7.aseprite": {
       "frame": {
-        "x": 463,
+        "x": 2855,
         "y": 360,
         "w": 26,
         "h": 24
@@ -170,7 +170,7 @@
     },
     "placa_sant_pol 8.aseprite": {
       "frame": {
-        "x": 651,
+        "x": 3043,
         "y": 360,
         "w": 26,
         "h": 23
@@ -191,8 +191,8 @@
     },
     "placa_sant_pol 9.aseprite": {
       "frame": {
-        "x": 3193,
-        "y": 360,
+        "x": 1633,
+        "y": 406,
         "w": 1,
         "h": 1
       },
@@ -212,7 +212,7 @@
     },
     "placa_sant_pol 10.aseprite": {
       "frame": {
-        "x": 677,
+        "x": 3069,
         "y": 360,
         "w": 26,
         "h": 23
@@ -233,7 +233,7 @@
     },
     "placa_sant_pol 11.aseprite": {
       "frame": {
-        "x": 489,
+        "x": 2881,
         "y": 360,
         "w": 26,
         "h": 24
@@ -254,7 +254,7 @@
     },
     "placa_sant_pol 12.aseprite": {
       "frame": {
-        "x": 677,
+        "x": 3069,
         "y": 360,
         "w": 26,
         "h": 23
@@ -275,18 +275,18 @@
     },
     "placa_sant_pol 13.aseprite": {
       "frame": {
-        "x": 3185,
+        "x": 2976,
         "y": 0,
-        "w": 102,
-        "h": 39
+        "w": 100,
+        "h": 46
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
       },
       "sourceSize": {
         "w": 960,
@@ -296,18 +296,18 @@
     },
     "placa_sant_pol 14.aseprite": {
       "frame": {
-        "x": 3287,
+        "x": 3076,
         "y": 0,
-        "w": 102,
-        "h": 39
+        "w": 100,
+        "h": 46
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
       },
       "sourceSize": {
         "w": 960,
@@ -317,18 +317,18 @@
     },
     "placa_sant_pol 15.aseprite": {
       "frame": {
-        "x": 3389,
+        "x": 3176,
         "y": 0,
-        "w": 102,
-        "h": 39
+        "w": 100,
+        "h": 46
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
       },
       "sourceSize": {
         "w": 960,
@@ -338,18 +338,18 @@
     },
     "placa_sant_pol 16.aseprite": {
       "frame": {
-        "x": 3491,
+        "x": 3276,
         "y": 0,
-        "w": 102,
-        "h": 39
+        "w": 100,
+        "h": 46
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
       },
       "sourceSize": {
         "w": 960,
@@ -359,18 +359,18 @@
     },
     "placa_sant_pol 17.aseprite": {
       "frame": {
-        "x": 3593,
+        "x": 3376,
         "y": 0,
-        "w": 102,
-        "h": 39
+        "w": 100,
+        "h": 46
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
       },
       "sourceSize": {
         "w": 960,
@@ -380,18 +380,18 @@
     },
     "placa_sant_pol 18.aseprite": {
       "frame": {
-        "x": 3695,
-        "y": 0,
-        "w": 102,
-        "h": 39
+        "x": 100,
+        "y": 360,
+        "w": 100,
+        "h": 45
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
       },
       "sourceSize": {
         "w": 960,
@@ -401,18 +401,18 @@
     },
     "placa_sant_pol 19.aseprite": {
       "frame": {
-        "x": 3797,
-        "y": 0,
-        "w": 102,
-        "h": 39
+        "x": 200,
+        "y": 360,
+        "w": 100,
+        "h": 45
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
       },
       "sourceSize": {
         "w": 960,
@@ -422,18 +422,18 @@
     },
     "placa_sant_pol 20.aseprite": {
       "frame": {
-        "x": 3899,
-        "y": 0,
-        "w": 102,
-        "h": 39
+        "x": 300,
+        "y": 360,
+        "w": 100,
+        "h": 45
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 443,
-        "y": 124,
-        "w": 102,
-        "h": 39
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
       },
       "sourceSize": {
         "w": 960,
@@ -443,7 +443,511 @@
     },
     "placa_sant_pol 21.aseprite": {
       "frame": {
-        "x": 703,
+        "x": 400,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 22.aseprite": {
+      "frame": {
+        "x": 500,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 23.aseprite": {
+      "frame": {
+        "x": 600,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 24.aseprite": {
+      "frame": {
+        "x": 700,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 25.aseprite": {
+      "frame": {
+        "x": 800,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 26.aseprite": {
+      "frame": {
+        "x": 900,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 27.aseprite": {
+      "frame": {
+        "x": 1000,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 28.aseprite": {
+      "frame": {
+        "x": 1100,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 29.aseprite": {
+      "frame": {
+        "x": 1200,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 30.aseprite": {
+      "frame": {
+        "x": 1300,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 31.aseprite": {
+      "frame": {
+        "x": 1400,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 32.aseprite": {
+      "frame": {
+        "x": 1500,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 33.aseprite": {
+      "frame": {
+        "x": 1600,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 34.aseprite": {
+      "frame": {
+        "x": 1700,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 35.aseprite": {
+      "frame": {
+        "x": 1800,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 36.aseprite": {
+      "frame": {
+        "x": 1900,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 37.aseprite": {
+      "frame": {
+        "x": 2000,
+        "y": 360,
+        "w": 100,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 120,
+        "w": 100,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 38.aseprite": {
+      "frame": {
+        "x": 3476,
+        "y": 0,
+        "w": 100,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 39.aseprite": {
+      "frame": {
+        "x": 3576,
+        "y": 0,
+        "w": 100,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 40.aseprite": {
+      "frame": {
+        "x": 3676,
+        "y": 0,
+        "w": 100,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 41.aseprite": {
+      "frame": {
+        "x": 3776,
+        "y": 0,
+        "w": 100,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 42.aseprite": {
+      "frame": {
+        "x": 3876,
+        "y": 0,
+        "w": 100,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 43.aseprite": {
+      "frame": {
+        "x": 3976,
+        "y": 0,
+        "w": 100,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 44.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 360,
+        "w": 100,
+        "h": 46
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 445,
+        "y": 119,
+        "w": 100,
+        "h": 46
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "placa_sant_pol 45.aseprite": {
+      "frame": {
+        "x": 3095,
         "y": 360,
         "w": 158,
         "h": 23
@@ -462,9 +966,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 22.aseprite": {
+    "placa_sant_pol 46.aseprite": {
       "frame": {
-        "x": 861,
+        "x": 3253,
         "y": 360,
         "w": 151,
         "h": 22
@@ -483,9 +987,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 23.aseprite": {
+    "placa_sant_pol 47.aseprite": {
       "frame": {
-        "x": 515,
+        "x": 2907,
         "y": 360,
         "w": 136,
         "h": 24
@@ -504,9 +1008,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 24.aseprite": {
+    "placa_sant_pol 48.aseprite": {
       "frame": {
-        "x": 1012,
+        "x": 3404,
         "y": 360,
         "w": 115,
         "h": 22
@@ -525,10 +1029,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 25.aseprite": {
+    "placa_sant_pol 49.aseprite": {
       "frame": {
-        "x": 2976,
-        "y": 0,
+        "x": 2100,
+        "y": 360,
         "w": 91,
         "h": 44
       },
@@ -546,10 +1050,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 26.aseprite": {
+    "placa_sant_pol 50.aseprite": {
       "frame": {
-        "x": 3118,
-        "y": 0,
+        "x": 2242,
+        "y": 360,
         "w": 67,
         "h": 40
       },
@@ -567,10 +1071,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 27.aseprite": {
+    "placa_sant_pol 51.aseprite": {
       "frame": {
-        "x": 3067,
-        "y": 0,
+        "x": 2191,
+        "y": 360,
         "w": 51,
         "h": 43
       },
@@ -588,10 +1092,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 28.aseprite": {
+    "placa_sant_pol 52.aseprite": {
       "frame": {
-        "x": 4001,
-        "y": 0,
+        "x": 2309,
+        "y": 360,
         "w": 36,
         "h": 39
       },
@@ -609,10 +1113,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 29.aseprite": {
+    "placa_sant_pol 53.aseprite": {
       "frame": {
-        "x": 4037,
-        "y": 0,
+        "x": 2345,
+        "y": 360,
         "w": 47,
         "h": 39
       },
@@ -630,9 +1134,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 30.aseprite": {
+    "placa_sant_pol 54.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 2392,
         "y": 360,
         "w": 73,
         "h": 34
@@ -651,9 +1155,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 31.aseprite": {
+    "placa_sant_pol 55.aseprite": {
       "frame": {
-        "x": 73,
+        "x": 2465,
         "y": 360,
         "w": 101,
         "h": 33
@@ -672,9 +1176,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 32.aseprite": {
+    "placa_sant_pol 56.aseprite": {
       "frame": {
-        "x": 190,
+        "x": 2582,
         "y": 360,
         "w": 126,
         "h": 27
@@ -693,9 +1197,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 33.aseprite": {
+    "placa_sant_pol 57.aseprite": {
       "frame": {
-        "x": 316,
+        "x": 2708,
         "y": 360,
         "w": 147,
         "h": 26
@@ -714,9 +1218,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 34.aseprite": {
+    "placa_sant_pol 58.aseprite": {
       "frame": {
-        "x": 1398,
+        "x": 3790,
         "y": 360,
         "w": 162,
         "h": 19
@@ -735,10 +1239,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 35.aseprite": {
+    "placa_sant_pol 59.aseprite": {
       "frame": {
-        "x": 1560,
-        "y": 360,
+        "x": 0,
+        "y": 406,
         "w": 173,
         "h": 19
       },
@@ -756,10 +1260,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 36.aseprite": {
+    "placa_sant_pol 60.aseprite": {
       "frame": {
-        "x": 2249,
-        "y": 360,
+        "x": 689,
+        "y": 406,
         "w": 175,
         "h": 13
       },
@@ -777,10 +1281,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 37.aseprite": {
+    "placa_sant_pol 61.aseprite": {
       "frame": {
-        "x": 2424,
-        "y": 360,
+        "x": 864,
+        "y": 406,
         "w": 172,
         "h": 13
       },
@@ -798,10 +1302,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 38.aseprite": {
+    "placa_sant_pol 62.aseprite": {
       "frame": {
-        "x": 2867,
-        "y": 360,
+        "x": 1307,
+        "y": 406,
         "w": 163,
         "h": 9
       },
@@ -819,10 +1323,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 39.aseprite": {
+    "placa_sant_pol 63.aseprite": {
       "frame": {
-        "x": 2611,
-        "y": 360,
+        "x": 1051,
+        "y": 406,
         "w": 148,
         "h": 12
       },
@@ -840,10 +1344,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 40.aseprite": {
+    "placa_sant_pol 64.aseprite": {
       "frame": {
-        "x": 3030,
-        "y": 360,
+        "x": 1470,
+        "y": 406,
         "w": 127,
         "h": 9
       },
@@ -861,10 +1365,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 41.aseprite": {
+    "placa_sant_pol 65.aseprite": {
       "frame": {
-        "x": 2759,
-        "y": 360,
+        "x": 1199,
+        "y": 406,
         "w": 108,
         "h": 11
       },
@@ -882,10 +1386,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 42.aseprite": {
+    "placa_sant_pol 66.aseprite": {
       "frame": {
-        "x": 3157,
-        "y": 360,
+        "x": 1597,
+        "y": 406,
         "w": 23,
         "h": 7
       },
@@ -903,10 +1407,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 43.aseprite": {
+    "placa_sant_pol 67.aseprite": {
       "frame": {
-        "x": 3180,
-        "y": 360,
+        "x": 1620,
+        "y": 406,
         "w": 5,
         "h": 3
       },
@@ -924,10 +1428,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 44.aseprite": {
+    "placa_sant_pol 68.aseprite": {
       "frame": {
-        "x": 3185,
-        "y": 360,
+        "x": 1625,
+        "y": 406,
         "w": 4,
         "h": 2
       },
@@ -945,10 +1449,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 45.aseprite": {
+    "placa_sant_pol 69.aseprite": {
       "frame": {
-        "x": 3189,
-        "y": 360,
+        "x": 1629,
+        "y": 406,
         "w": 4,
         "h": 2
       },
@@ -966,10 +1470,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 46.aseprite": {
+    "placa_sant_pol 70.aseprite": {
       "frame": {
-        "x": 2596,
-        "y": 360,
+        "x": 1036,
+        "y": 406,
         "w": 15,
         "h": 13
       },
@@ -987,10 +1491,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 47.aseprite": {
+    "placa_sant_pol 71.aseprite": {
       "frame": {
-        "x": 1733,
-        "y": 360,
+        "x": 173,
+        "y": 406,
         "w": 13,
         "h": 19
       },
@@ -1008,9 +1512,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 48.aseprite": {
+    "placa_sant_pol 72.aseprite": {
       "frame": {
-        "x": 1286,
+        "x": 3678,
         "y": 360,
         "w": 112,
         "h": 20
@@ -1029,10 +1533,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 49.aseprite": {
+    "placa_sant_pol 73.aseprite": {
       "frame": {
-        "x": 1908,
-        "y": 360,
+        "x": 348,
+        "y": 406,
         "w": 133,
         "h": 18
       },
@@ -1050,10 +1554,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 50.aseprite": {
+    "placa_sant_pol 74.aseprite": {
       "frame": {
-        "x": 2041,
-        "y": 360,
+        "x": 481,
+        "y": 406,
         "w": 148,
         "h": 18
       },
@@ -1071,9 +1575,9 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 51.aseprite": {
+    "placa_sant_pol 75.aseprite": {
       "frame": {
-        "x": 1127,
+        "x": 3519,
         "y": 360,
         "w": 159,
         "h": 21
@@ -1092,10 +1596,10 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 52.aseprite": {
+    "placa_sant_pol 76.aseprite": {
       "frame": {
-        "x": 1746,
-        "y": 360,
+        "x": 186,
+        "y": 406,
         "w": 162,
         "h": 19
       },
@@ -1113,7 +1617,7 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 53.aseprite": {
+    "placa_sant_pol 77.aseprite": {
       "frame": {
         "x": 1920,
         "y": 0,
@@ -1134,7 +1638,7 @@
       },
       "duration": 100
     },
-    "placa_sant_pol 54.aseprite": {
+    "placa_sant_pol 78.aseprite": {
       "frame": {
         "x": 2016,
         "y": 0,
@@ -1162,8 +1666,8 @@
     "image": "placa_sant_pol.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4084,
-      "h": 394
+      "w": 4076,
+      "h": 425
     },
     "scale": "1",
     "frameTags": [
@@ -1212,28 +1716,28 @@
       {
         "name": "dones",
         "from": 13,
-        "to": 20,
+        "to": 44,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "coloms",
-        "from": 21,
-        "to": 52,
+        "from": 45,
+        "to": 76,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_creu",
-        "from": 53,
-        "to": 53,
+        "from": 77,
+        "to": 77,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant",
-        "from": 54,
-        "to": 54,
+        "from": 78,
+        "to": 78,
         "direction": "forward",
         "color": "#000000ff"
       }

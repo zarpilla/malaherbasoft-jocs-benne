@@ -1959,7 +1959,7 @@ def ones_bassals(v, n=40, seed=5):
     return [(int(xs[i]), int(ys[i]), int(rng.integers(0, 8))) for i in sel]
 
 
-# ─── La gent de fons ────────────────────────────────────────────────────────
+# ─── Una figura de fons (la de la nit del pròleg; la gent del judici és a gent.py) ─
 
 ROBES = [(96, 74, 54), (70, 62, 58), (120, 96, 66), (88, 58, 46), (110, 100, 84), (64, 70, 60), (132, 110, 80),
          (78, 54, 40), (100, 84, 70), (58, 52, 50)]
@@ -2052,12 +2052,6 @@ def figura(v, e, P, alt=86.0, roba=(96, 74, 54), cap='nu', seed=1, sid='poble', 
     v.col[sub][mm] = out[mm]
     v.z[sub][mm] = z
     v.own[sub][mm] = v.idx(sid)
-
-
-def gent(v, e, llista, sid):
-    """Pinta una llista de figures (x, z, opcions), de lluny a prop."""
-    for (x, z, opt) in sorted(llista, key=lambda q: -q[1]):
-        figura(v, e, np.array((x, 0.0, z)), sid=sid, **opt)
 
 
 # ─── Els acabats ────────────────────────────────────────────────────────────

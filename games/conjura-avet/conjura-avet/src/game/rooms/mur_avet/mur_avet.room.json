@@ -495,7 +495,10 @@
       "id": "poble_aplegant",
       "tag": "poble_aplegant",
       "animations": {
-        "poble_aplegant": {}
+        "poble_aplegant": {
+          "loop": true,
+          "frameDuration": 200
+        }
       },
       "zIndex": 4,
       "visible": false,

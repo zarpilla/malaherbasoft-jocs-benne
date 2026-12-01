@@ -4,35 +4,38 @@ fins a y = 260). EN 3D: l'art de `mur_avet` (avet_comu.py) amb un altre estat.
 
 Matí de sol net després de la tempesta: cel blau, ombres llargues i dures cap a l'esquerra (el sol ve de la dreta,
 darrere l'absis), tot moll i brillant. Les branques, apartades; el faristol al mig del carrer. El poble al voltant,
-de fons i sense animar (només volen els coloms de l'absis: `coloms`), en dues colles: les dones de la Sança i la gent del poble a l'esquerra i al mig (`poble`),
-i les monges a la dreta, davant l'absis (`monges`). Les `arrels`, l'`avet` i el `faristol`, com a `mur_avet`.
+de fons, animat (`gent_poble` i `gent_monges`, amb gent.py; i els coloms de l'absis, `coloms`), en dues colles: les dones de
+la Sança i la gent del poble a l'esquerra i al mig (`poble`), i les monges a la dreta, davant l'absis (`monges`). Les `arrels`, l'`avet` i el `faristol`, com a `mur_avet`.
 Els personatges: tot el repartiment, al carrer (vegeu `spawns`).
 """
 import numpy as np
 
 import hd640  # noqa: F401
 from hd640.rooms import avet_comu as A
+from hd640.rooms import gent as G
 from hd640.rooms import mur_avet as MA
 from hd640.rooms.avet_comu import Estat, CAM, HOR, CAMY, p
 from hd640 import coloms
 
 LIGHT = None
 
-# La gent de fons: les dones (i algun home) a l'esquerra, davant el mur; més poble al mig; les monges a la dreta
+# La gent de fons (hd640/rooms/gent.py: el motor dels personatges, animada): les dones (i algun home) a l'esquerra, davant
+# el mur; més poble al mig; les monges a la dreta. (x, z, qui, com mira, quan es gira: [(del fotograma, al, com)])
 POBLE = [
-    (-520, 820, dict(roba=(150, 120, 90), cap='mocador', seed=21)), (-470, 860, dict(roba=(96, 74, 54), cap='mocador', seed=22)),
-    (-430, 800, dict(roba=(120, 96, 66), cap='mocador', seed=23, mira=1)), (-560, 880, dict(roba=(88, 58, 46), cap='mocador', seed=24)),
-    (-470, 780, dict(roba=(78, 54, 40), nen=True, seed=25)),
-    (-40, 870, dict(roba=(70, 62, 58), cap='caputxa', seed=26)), (10, 900, dict(roba=(110, 100, 84), seed=27)),
-    (60, 860, dict(roba=(132, 110, 80), cap='mocador', seed=28)), (110, 910, dict(roba=(64, 70, 60), seed=29)),
-    (150, 870, dict(roba=(100, 84, 70), cap='caputxa', seed=30, mira=1)), (-90, 910, dict(roba=(96, 74, 54), cap='mocador', seed=31)),
+    (-520, 820, 'dona_crua', 'DR', ((10, 18, 'D'),)), (-470, 860, 'dona_torrada', 'DR', ()),
+    (-430, 800, 'dona_blava', 'DR', ((28, 36, 'D'),)), (-560, 880, 'dona_vi', 'DR', ()),
+    (-470, 780, 'nen', 'DR', ((4, 12, 'DL'), (30, 38, 'D'))),
+    (-40, 870, 'home_caputxa', 'D', ((20, 28, 'DR'),)), (10, 900, 'home_torrat', 'D', ()),
+    (60, 860, 'dona_mel', 'DL', ((34, 42, 'D'),)), (110, 910, 'home_molsa', 'DL', ()),
+    (150, 870, 'home_caputxa2', 'DL', ((8, 16, 'DR'),)), (205, 905, 'dona_cendra', 'DL', ((36, 46, 'D'),)),
 ]
-MONGES = [(250 + k * 34, 830 + (k % 2) * 44, dict(monja=True, seed=40 + k, mira=-1)) for k in range(6)]
+MONGES = [(250 + k * 34, 830 + (k % 2) * 44, qui, 'DL', girs) for k, (qui, girs) in enumerate((
+    ('monja1', ()), ('monja2', ((12, 20, 'D'),)), ('monja3', ()), ('monja4', ((30, 40, 'DR'),)), ('monja5', ((2, 8, 'D'),)),
+    ('monja1', ())))]
 
 
 def _gent(v, e):
-    A.gent(v, e, POBLE, 'poble')
-    A.gent(v, e, MONGES, 'monges')
+    G.ombres(v, e, POBLE + MONGES)
 
 
 ESTAT = Estat(llum='sol', branques='apartades', faristol=True, branca_trencada=True, cera_agafada=True,
@@ -65,7 +68,9 @@ def _coloms_frames():
     return coloms.frames(img.width, img.height, vols, mask({'cel', 'muntanyes'}), mask(alt))
 
 
-ANIMS = {'coloms': {'frames': _coloms_frames, 'frameDuration': 90}}
+ANIMS = {'coloms': {'frames': _coloms_frames, 'frameDuration': 90},
+         'gent_poble': {'frames': lambda: G.fotogrames(POBLE, A, _r()[1]), 'frameDuration': G.MS, 'zIndex': 1},
+         'gent_monges': {'frames': lambda: G.fotogrames(MONGES, A, _r()[1]), 'frameDuration': G.MS, 'zIndex': 1}}
 
 
 def _amo(sids):
@@ -83,8 +88,8 @@ FRONT = [
 
 def _caixa_gent(llista, alt=86):
     pts = []
-    for (x, z, o) in llista:
-        pts += [np.array((x - 22, 0, z)), np.array((x + 22, alt * (0.62 if o.get('nen') else 1), z))]
+    for (x, z, qui, *_) in llista:
+        pts += [np.array((x - 22, 0, z)), np.array((x + 22, alt * G.MIDES.get(qui, 1), z))]
     return MA._rect(pts, 1)
 
 

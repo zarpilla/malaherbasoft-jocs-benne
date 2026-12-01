@@ -56,6 +56,15 @@ class FigYK(A.FigY):
     def span_y(self, j):
         return range(math.ceil(self.fy(j - 0.5)), math.ceil(self.fy(j + 0.5)))
 
+    def disseny_y(self, Y):
+        return self.prop.inv(self.gy(Y))
+
+    def disseny_x(self, X, y):
+        return self.prop.ix(self.gx(X), y)
+
+    def ample(self, y):
+        return self.prop.kx(y) * K
+
     def _m1(self, x, y):
         """Disseny → 1× (FigY)."""
         return A.FigY._m(self, x, y)

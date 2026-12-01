@@ -20,8 +20,8 @@ verticals). D'esquerra a dreta (la referència `sant-pol-sense-parets.png`):
 PROPS: `queixa` (el pergamí clavat a la porta, amb el segell de cera vermella), `dones` (les dones que filen a la
 gespa), `corda_campana` (la corda de cànem que penja de la finestra del campanar fins a terra), `llum_mati` (l'acte
 4: el sol net del matí, tota la sala), `dones_marxen` (les dones ja no hi són: les cadiretes i els cistells buits).
-ANIMS: `campana_toca` (la campana que es gronxa; és el decorat del mateix nom), `dones` (el fus que gira i la mà
-que estira el fil; és el prop del mateix nom) i `coloms` (tres coloms que volten el campanar).
+ANIMS: `campana_toca` (la campana que es gronxa; és el decorat del mateix nom), `dones` (gent.py: el fus que gira i la
+mà que estira el fil; és el prop del mateix nom) i `coloms` (tres coloms que volten el campanar).
 
 El món: x a la dreta, y amunt (0 = el terra de la plaça), z cap al fons; 1 unitat = 1 px de sala on un personatge fa
 la seva mida (l'Iri, 84 px).
@@ -36,10 +36,10 @@ import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360
 from hd.pix import Canvas, Light, W, hr
 from hd640.font import GLYPHS
 from hd640 import coloms
+from hd640.rooms import gent
 from hd640.tres_d import Camera, Escena, Llum
 from hd640.rooms.placa_pont_comu import (BOTTOM, PEDRA, TOSCA, TEULA, FUSTA, FERRO, GESPA, TERRA, NUVOL, LLUNY,
-                                         PAPER, CERA, FULLA, BRONZE, CANEM, PELL, LLANA, ROBA_BLAVA, ROBA_OCRE,
-                                         ROBA_VERDA, ESCORÇA, CEL, CEL_MATI, _diff, fbm, fbm_np, tramat, enganxa,
+                                         PAPER, CERA, FULLA, BRONZE, CANEM, LLANA, ESCORÇA, CEL, CEL_MATI, _diff, fbm, fbm_np, tramat, enganxa,
                                          nivells_carreus, nivells_paredat, lvl_carreus, lvl_paredat, cel_trencat,
                                          silueta_muntanyes, capcada)
 
@@ -798,62 +798,11 @@ def _base(mati=False, corda=False, campana=0.0, queixa=False):
 
 
 # ─── Les dones que filen ─────────────────────────────────────────────────────
-# Assegudes a la gespa de la nau (en coordenades del món: x, z i cap on miren), amb el fus i la filosa.
-DONES = ((470, 470, 1, ROBA_OCRE, LLANA), (530, 430, -1, ROBA_BLAVA, LLANA), (600, 560, -1, ROBA_VERDA, PAPER),
-         (420, 560, 1, ROBA_BLAVA, PAPER))
-
-
-def _dona(cv, u, v, k, costat, roba, toca, ids_ok, amo, ww, fase=0.0):
-    """Una dona asseguda a terra, filant (la filosa a l'espatlla, el fus que penja). Pintada en pantalla a
-    l'escala k (l'alçada asseguda ≈ 52·k). `fase` (0..1): el fus que gira i baixa, i la mà que estira el fil."""
-    def put(x, y, rmp, lvl):
-        x, y = int(round(x)), int(round(y))
-        if 0 <= x < cv.w and 0 <= y < cv.h and (ids_ok is None or amo[y * ww + x] in ids_ok):
-            cv.put(x, y, rmp, lvl, lit=0)
-    h = 52 * k
-    # la faldilla, estesa a terra
-    for y in range(int(v - h * 0.36), int(v) + 1):
-        t = (y - (v - h * 0.36)) / (h * 0.36)
-        amp = h * (0.22 + 0.2 * t)
-        for x in range(int(u - amp + costat * h * 0.08), int(u + amp + costat * h * 0.08) + 1):
-            put(x, y, roba, 2.6 - (x - u) * costat * 0.04 - t * 0.6 + ((x * 3) % 7 == 0) * -0.6)
-    # el cos
-    for y in range(int(v - h * 0.78), int(v - h * 0.3)):
-        t = (y - (v - h * 0.78)) / (h * 0.48)
-        amp = h * (0.12 + 0.07 * t)
-        for x in range(int(u - amp), int(u + amp) + 1):
-            put(x, y, roba, 3.0 - (x - u) * costat * -0.08 - 0.2)
-    # el cap (la cara de perfil cap al costat) i la toca blanca
-    cy = v - h * 0.88
-    r = h * 0.11
-    for y in range(int(cy - r * 1.4), int(cy + r * 1.3) + 1):
-        for x in range(int(u - r * 1.4), int(u + r * 1.4) + 1):
-            dx, dy = (x - u) / r, (y - cy) / r
-            if dx * dx + dy * dy <= 1.0 and dx * costat > -0.1:
-                put(x, y, PELL, 3.0 + dy * -0.4)
-            elif dx * dx + dy * dy <= 1.7 and dy < 0.9:
-                put(x, y, toca, 4.2 - dy * 0.6 + dx * costat * -0.3)
-    # la filosa (un pal a l'espatlla, amb el borrall de llana) i el fus
-    fx0, fy0 = u - costat * h * 0.1, v - h * 0.5
-    for i in range(int(h * 0.62)):
-        put(fx0 - costat * i * 0.25, fy0 - i, FUSTA, 3.4)
-    bx, by = fx0 - costat * h * 0.15, fy0 - h * 0.58
-    for y in range(int(by - h * 0.08), int(by + h * 0.08) + 1):
-        for x in range(int(bx - h * 0.05), int(bx + h * 0.05) + 1):
-            put(x, y, LLANA, 4.4 + (y - by) * -0.2)
-    hx = u + costat * h * 0.2
-    ona = math.sin(2 * math.pi * fase)
-    llarg = h * (0.3 + 0.05 * ona)                 # el fus baixa i puja una mica mentre gira
-    for i in range(int(llarg)):
-        put(hx, v - h * 0.55 + i, LLANA, 4.6)
-    fy = v - h * 0.55 + llarg
-    gir = int(fase * 4) % 4                        # el volant del fus, que gira: la cara clara va canviant
-    put(hx, fy, FUSTA, 3.0 + (gir % 2) * 1.2)
-    put(hx, fy + 1, FUSTA, 3.0)
-    put(hx + (1 if gir < 2 else -1), fy, FUSTA, 2.4 + (gir == 1) * 1.4)
-    # el braç que estira el fil (amunt i avall, amb el fus)
-    for i in range(int(h * 0.2)):
-        put(u + costat * (h * 0.08 + i * 0.6), v - h * 0.6 + i * 0.25 - ona * h * 0.05 * i / (h * 0.2), roba, 3.4)
+# Assegudes a la gespa de la nau (x, z i cap on miren), amb el fus i la filosa: hd640/rooms/gent.py, el motor dels personatges.
+DONES = ((470, 470, 1, 'fila_ocre', LLANA), (530, 430, -1, 'fila_blava', LLANA), (600, 560, -1, 'fila_verda', PAPER),
+         (420, 560, 1, 'fila_vi', PAPER))
+LLUM_DONES = ((0.93, 0.94, 0.95), -0.5)
+DONES_N = 32                                                  # quatre voltes de fus
 
 
 def _ids_dones(e):
@@ -861,15 +810,40 @@ def _ids_dones(e):
                                                          'terra', 'nau')}
 
 
-def dones(pc, mati=False):
-    img, e, _ = _base(mati)
-    cv = Canvas(ROOM_W, light=None, img=img.copy())
-    ok = _ids_dones(e)
-    for x, z, costat, roba, toca in DONES:
+def _ombra_dona(d, u, v, k):
+    for y in range(-2, 4):
+        for x in range(int(-13 * k), int(17 * k)):
+            if (x / (16 * k)) ** 2 + ((y - 0.5) / 3.0) ** 2 < 1:
+                d.putpixel((u + x, v + y), (14, 20, 14, 110))
+
+
+def _quadre_dones(i):
+    _, e, _ = _base()
+    ok = np.isin(np.asarray(e.amo, dtype=np.int64).reshape(-1, e.cv.w), list(_ids_dones(e)))
+    veu = np.zeros((e.cv.h, e.cv.w), np.uint8)
+    veu[:ok.shape[0]] = np.where(ok, 255, 0)[:e.cv.h]
+    mascara = Image.fromarray(veu, 'L')
+    out = Image.new('RGBA', (e.cv.w, e.cv.h), (0, 0, 0, 0))
+    for j, (x, z, costat, qui, _) in sorted(enumerate(DONES), key=lambda q: -q[1][1]):
         P = (x, NH, z)
         u, v, _ = CAM.projecta(P)
-        _dona(cv, u, v, CAM.escala(P), costat, roba, toca, ok, e.amo, e.cv.w)
-    pc.img.alpha_composite(_diff(cv.img, img))
+        u, v, k = round(u), round(v), CAM.escala(P)
+        fase = (round((i / 8 + j * 0.27) * 8) / 8) % 1.0
+        alt = 86 * k * MIDA_DONES
+        mira_fus = (i + j * 9) % DONES_N < 20
+        fig, peus = gent.figura(qui, alt, 'DL', mirall=costat > 0, fase=fase, mira_fus=mira_fus, llum=LLUM_DONES)
+        terra = Image.new('RGBA', out.size, (0, 0, 0, 0))
+        _ombra_dona(terra, u, v, k)
+        gent.enganxa(out, terra, (0, 0), mascara)
+        gent.enganxa(out, fig, (u - peus[0], v - peus[1]), mascara)
+    return out
+
+
+MIDA_DONES = 1.0
+
+
+def dones(pc):
+    pc.img.alpha_composite(_quadre_dones(0))
     pc.P = pc.img.load()
 
 
@@ -878,7 +852,7 @@ def dones_marxen(pc):
     img, e, _ = _base()
     cv = Canvas(ROOM_W, light=None, img=img.copy())
     ok = _ids_dones(e)
-    for x, z, costat, roba, toca in DONES[:3]:
+    for x, z, costat, _, toca in DONES[:3]:
         P = (x + 10 * costat, NH, z)
         u, v, _ = CAM.projecta(P)
         k = CAM.escala(P)
@@ -937,20 +911,9 @@ def _campana_frames():
 
 
 def _dones_frames():
-    """Les dones que filen: el fus que gira i la mà que estira (cadascuna amb el seu ritme). És l'animació del
-    prop `dones`, i se'n va amb elles."""
-    img, e, _ = _base()
-    ok = _ids_dones(e)
-    out = []
-    n = 8
-    for i in range(n):
-        cv = Canvas(ROOM_W, light=None, img=img.copy())
-        for j, (x, z, costat, roba, toca) in enumerate(DONES):
-            P = (x, NH, z)
-            u, v, _ = CAM.projecta(P)
-            _dona(cv, u, v, CAM.escala(P), costat, roba, toca, ok, e.amo, e.cv.w, fase=(i / n + j * 0.27) % 1.0)
-        out.append(_diff(cv.img, img))
-    return out
+    """Les dones que filen: el fus que gira, puja i baixa, i la mà que estira (cadascuna amb el seu ritme; de tant en tant,
+    aixequen el cap). És l'animació del prop `dones`, i se'n va amb elles."""
+    return [_quadre_dones(i) for i in range(DONES_N)]
 
 
 def _coloms_frames():
