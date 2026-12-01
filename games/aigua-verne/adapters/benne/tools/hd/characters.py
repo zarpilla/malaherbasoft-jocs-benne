@@ -827,6 +827,8 @@ def person(spec, facing, walk=None, talk=False):
         _person_front(fg, p, spec, S)
         if o and walk is None:
             _decanta(fg, o)
+    if 'final' in spec:
+        spec['final'](fg, p)     # l'últim retoc a la figura, abans de pintar-la (p. ex. la canalla, hd640/rooms/gent.py)
     return fg.render()
 
 

@@ -11,10 +11,10 @@ llambordes són molles i fan tolls que fan de mirall. Una tira de banderetes de 
 A la paret del fons, el rètol pintat a mà AIGUA PER A TOTES i el panell nou «AIGUA VESPER · 4 ▲». La font (la de
 Verne, blanca, amb el lector de targetes tapat amb un cartró i cinta) és al fons, a prop de la cantonada, i raja; la
 pica plena i el terra mullat, amb un rierol cap a la claveguera. La cua de la gent del barri que hi espera torn
-(miners, dones amb mocador, un vell, canalla: figures de fons de ferrum_gent.py, no sprites ni es cliquen) surt de la
+(miners, dones amb mocador, un vell, canalla: figures de fons, de gent.py, no sprites ni es cliquen) surt de la
 font i ve cap a la càmera, en diagonal: les figures del fons són petites i les de prop, grans; la primera omple una
-garrafa. Ningú no fa el mateix alhora (l'animació `cua`: un es gira a fer petar
-la xerrada, la canalla no s'està quieta, un altre canvia la garrafa de mà).
+garrafa. Ningú no fa el mateix alhora (l'animació `cua`: respiren, canvien el pes, es giren i fan petar
+la xerrada, i la canalla no s'està quieta).
 
 Al final de la cua hi van, com a sprites, la Rosa i en Verne (amb en Dividend): aquí no es dibuixen. Passen per
 darrere del fanal del mig de la plaça. Primer pla, fosc i tallat per la vora: un fanal de ferro a l'esquerra, i
@@ -42,7 +42,7 @@ from hd640.rooms.ferrum_comu import (
     smog_sky, canonada, far_skyline, brick_lvl, finestres_enceses, llum_finestra, bassa_fanal, con_fanal,
     fanal_paret, GLOWF)
 from hd640.rooms.ferrum_carrer import _maons
-from hd640.rooms.ferrum_gent import persona_c
+from hd640.rooms.gent import figura
 from hd640.rooms.ferrum_carrer_pla_comu import _smoke_loop
 from hd640.tres_d import Camera, Escena, Llum
 
@@ -348,40 +348,63 @@ def _lloc(i, n=8):
     return x, z
 
 
-# (a la mida dels personatges, que fan ≈98: els grans 93–99 i la canalla ≈0,7; el cap gran i el cos prim, com ells)
+# La cua: (x, z, qui (gent.GENT), com mira, què fa). El que fa: {fotograma: canvis de `figura`}, fins al canvi següent.
+CUA_N = 64                                         # (a 190 ms: un bucle de 12 s)
+
+
+def _gira(*trams):
+    """De [(fotograma, canvis)], què fa a cada fotograma."""
+    out, i = [{}] * CUA_N, 0
+    for (f0, c), f1 in zip(trams, [t[0] for t in trams[1:]] + [CUA_N]):
+        for f in range(f0, f1):
+            out[f] = c
+    return out
+
+
+def _parla(f0, f1, **kw):
+    return [(f, dict(kw, talk=(f // 1) % 3 != 0)) for f in range(f0, f1)]
+
+
 CUA = [
-    (FONT[0] - 32, FONT[1] - 4, 96, 0, dict(tipus='dona', facing=1, hold='bidon'), {}),                 # omple la garrafa
-    (*_lloc(0), 98, 0, dict(tipus='miner', hold='bidon'), {3: dict(facing=1), 4: dict(facing=1)}),
-    (*_lloc(1), 68, 1, dict(tipus='nen', lamp=False), {1: dict(facing=1), 6: dict(facing=1), 7: dict(facing=1)}),
-    (*_lloc(2), 95, 1, dict(tipus='dona', facing=1), {5: dict(facing=-1), 6: dict(facing=-1)}),     # fa petar la xerrada
-    (*_lloc(3), 96, 2, dict(tipus='miner', cua=True, hold='butxaca'), {}),
-    (*_lloc(4), 93, 1, dict(tipus='vell', hold='bidon'), {2: dict(hold='got'), 3: dict(hold='got')}),
-    (*_lloc(5), 64, 0, dict(tipus='nena'), {0: dict(facing=1), 4: dict(facing=1)}),
-    (*_lloc(6), 99, 3, dict(tipus='miner', hold='bidon', lamp=False), {7: dict(facing=1)}),
-    (*_lloc(7), 94, 3, dict(tipus='dona', hold='bidon'), {}),
+    (FONT[0] - 32, FONT[1] - 4, 'dona_font', dict(f='L', mirall=True), _gira((0, {}), (44, dict(f='DL', mirall=True)), (56, {}))),
+    (*_lloc(0), 'miner_garrafa', dict(f='DL'), _gira((0, {}), *_parla(50, 55, f='DL'), (55, {}))),
+    (*_lloc(1), 'nen_casc', dict(f='L'), _gira((0, {}), (10, dict(f='DL')), (16, dict(f='D')), (24, dict(f='DL')), (27, {}), (48, dict(f='UL')), (58, {}))),
+    (*_lloc(2), 'dona_verda', dict(f='DL', mirall=True), _gira((0, {}), *_parla(6, 14, f='DL', mirall=True), (14, {}), *_parla(36, 41, f='DL', mirall=True), (41, {}))),
+    (*_lloc(3), 'minera_rust', dict(f='DL'), _gira((0, {}), *_parla(18, 25, f='DL'), (25, {}))),
+    (*_lloc(4), 'vell', dict(f='L'), _gira((0, {}), (28, dict(f='DL')), (42, {}))),
+    (*_lloc(5), 'nena_wine', dict(f='DL'), _gira((0, {}), (20, dict(f='D')), (33, {}))),
+    (*_lloc(6), 'miner_gran', dict(f='UL'), _gira((0, {}))),
+    (*_lloc(7), 'dona_toquilla', dict(f='DL'), _gira((0, {}), (34, dict(f='L')), (50, {}))),
 ]
-CUA_N = 8
+LLUM_CUA = ((0.86, 0.76, 0.70), 0.7)               # el capvespre de Ferrum: càlid i fosc, amb el sol a la dreta
+_PES = (0,) * 14 + (0.2, 0.4, 0.6, 0.8) + (1,) * 12 + (0.8, 0.6, 0.4, 0.2) + (0,) * 16 + (-0.25, -0.5, -0.75) + (-1,) * 8 + (-0.75, -0.5, -0.25)
+_PIT = (0.0,) * 4 + (0.05,) * 3 + (0.1,) * 4 + (0.05,) * 3 + (0.0,) * 2
 
 
-@functools.lru_cache(maxsize=None)
-def _figura(h, var, kw):
-    cv = Canvas(70, 110, light=TEXL, transparent=True)
-    kw = dict(kw)
-    nen = kw.get('tipus') in ('nen', 'nena')
-    k = dict(facing=-1, light_from=1, cap=4.6 if nen else 4.8, ample=0.085 if nen else 0.08)
-    k.update(kw)
-    persona_c(cv, 35, 104, h=h, var=var, **k)
-    return cv.img
+def _de_la_cua(i, f):
+    x, z, qui, mira, fa = CUA[i]
+    kw = dict(mira)
+    if f is not None:
+        g = fa[f]
+        kw.update(g)
+        if 'f' in g and 'mirall' not in g:
+            kw['mirall'] = False
+        kw['k'] = _PES[(f + i * 19) % CUA_N]
+        kw['pit'] = _PIT[(f + i * 4) % len(_PIT)]
+        kw['closed'] = (f + i * 7) % 23 == 5
+    return figura(qui, esc=round(CAM.escala((x, 0, z)), 3), llum=LLUM_CUA, **kw)
 
 
 def cua(e, f=None):
-    for i, (x, z, h, var, ex, gestos) in sorted(enumerate(CUA), key=lambda p: -p[1][1]):
+    ordre = sorted(range(len(CUA)), key=lambda i: -CUA[i][1])
+    for i in ordre:
+        x, z, qui = CUA[i][:3]
+        h = 66 if 'nen' in qui or 'nena' in qui else 98
         ombra(e, x, z, 11 * h / 80, h, 0.45)
-    for i, (x, z, h, var, ex, gestos) in sorted(enumerate(CUA), key=lambda p: -p[1][1]):
-        kw = dict(ex)
-        if f is not None:
-            kw.update(gestos.get(f, {}))
-        e.sprite(f'cua{i}', _figura(h, var, tuple(sorted(kw.items()))), (35, 104), (x, 0, z))
+    for i in ordre:
+        x, z = CUA[i][:2]
+        img, peus = _de_la_cua(i, f)
+        e.sprite(f'cua{i}', img, peus, (x, 0, z), escala_img=1 / CAM.escala((x, 0, z)))   # (ja és a l'escala de la càmera)
 
 
 # ─── El primer pla i el fanal ───────────────────────────────────────────────────
@@ -578,7 +601,7 @@ def _frames_cua():
 
 ANIMS = {'aigua': {'frames': _frames_aigua, 'frameDuration': 90},
          'fum': {'frames': _frames_fum, 'frameDuration': 160},
-         'cua': {'frames': _frames_cua, 'frameDuration': 520}}
+         'cua': {'frames': _frames_cua, 'frameDuration': 190}}
 
 
 # ─── Capes del davant ─────────────────────────────────────────────────────────
