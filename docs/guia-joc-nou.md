@@ -30,7 +30,7 @@ Les ordres d'un joc s'executen des de `games/<joc>/` (o des de l'arrel amb `-w <
 | 12. Música, sons i font | `game/audio/`, la font del títol | L'usuari, escoltant-ho |
 | 13. Jugar-hi | Partides senceres al mòbil i a l'ordinador | L'usuari |
 | 14. Publicació | `malaherbasoft.cat/<joc>/` | — |
-| 15. A la web pública | Fitxa, portada, captures i full de sales | L'usuari |
+| 15. A la web pública | Fitxa, landing, portada, captures i full de sales | L'usuari |
 | 16. Estadístiques i README | El joc compta i surt a les llistes | — |
 
 ---
@@ -378,9 +378,16 @@ A les reduccions, NEAREST (amb `pixels.nearest` si el Pillow del sistema peta).
 
 - [ ] Les tres imatges de la fitxa (portada i dues captures) triades d'entre les sales que més expliquen el joc, i
       revisades per l'usuari. Si la frase de la captura és «Això no funciona», es torna a gravar.
-- [ ] La fitxa a `public/index.html`: títol, lema, gènere («Comèdia espacial especulativa»), **durada**, **edat**,
-      resolució, l'enllaç al joc, i un `alt` que descrigui cada imatge.
-- [ ] Primer «properament», i l'enllaç quan ja es pugui jugar.
+- [ ] El joc a `app/data/jocs.ts`: títol, lema, gènere («Comèdia espacial especulativa»), descripció, color, **durada**,
+      **edat**, les tres imatges amb un `alt` que descrigui cadascuna, i `metadesc` (la descripció per als cercadors). D'aquí
+      surten la fitxa de la home, la capçalera i la fitxa de la landing, i «Els altres jocs».
+- [ ] La landing a `app/pages/jocs/<joc>.vue` (copia'n una altra d'aventura i canvia el `joc('<joc>')`): l'escena que es
+      toca, les captures i les frases, literals del joc i sense res que reveli el final. Queda a `malaherbasoft.cat/jocs/<joc>/`;
+      el joc és a `/<joc>/`.
+- [ ] Les imatges de la landing a `public/img/<joc>/`: les captures i `og.jpg`, la imatge per compartir (1200×630).
+- [ ] Els recomptes escrits a mà de la home (`app/pages/index.vue`: «5 jocs»…), si canvien.
+- [ ] Primer `jugable: false` («Properament»), i `true` quan ja es pugui jugar: aleshores surt el botó que hi enllaça.
+- [ ] `npm run dev` per veure-ho i `npm run build` abans de pujar-ho (Node 24).
 
 ## 16. Estadístiques i llistes
 
