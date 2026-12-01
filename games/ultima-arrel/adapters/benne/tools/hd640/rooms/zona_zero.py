@@ -20,8 +20,9 @@ El bosc que queda (càlid, de tardor) envolta el clar; NaturaPlus hi ha plantat 
     (l'amagatall de les fades); la `urtica`, petita, n'ha sortit i s'hi està asseguda al costat.
   - Primer pla (FRONT): una soca gran acabada de tallar a l'esquerra, falgueres amb la cinta d'obra a la dreta, i la
     perxa de so de la TV, que entra per dalt a la dreta i apunta a la Pla.
-  - El públic té volum (`persona` de _comu_dia: llum rasant de l'esquerra, a tons plans com els fulls, ombres
-    llargues, i cada figura amb la seva roba i complements: motxilles, bufandes, gorros, mòbils gravant).
+  - El públic i el càmera són de gent.py (el motor de figures dels personatges), animats (ANIMS: `public_fons`,
+    `public_davant` i `camera_tv`), amb les ombres llargues al fons; cadascú amb la seva roba, la polsera de punts i
+    complements (motxilles, bufandes, gorros, mòbils gravant).
 """
 import functools
 import math
@@ -30,10 +31,11 @@ import random
 from PIL import Image
 
 from hd.pix import Canvas, Light
+from hd640.rooms.gent import figura
 from hd640.rooms._comu_dia import (
-    W, H, RH, Terra, fbm, hr, boira_px, smooth, lletres, ample, arrel, falguera, ombra, capcada, tronc, persona,
+    W, H, RH, Terra, fbm, hr, boira_px, smooth, lletres, ample, arrel, falguera, ombra, capcada, tronc,
     diferencia, mascara, HAZE, LEAVES, BARK, MOSS, EARTH, PLANK, IRONK, STONE, CREAM, PLASTIC, STEEL, NEON, SIGNK,
-    CONE, REDL, YELLOWM, SKYD, DRYG, CLAY, GREENL, WATER, FERN, LEAF, CLOTH)
+    CONE, REDL, YELLOWM, SKYD, DRYG, CLAY, GREENL, WATER, FERN, LEAF)
 
 T = Terra(hor=112, h=140, f=500)
 HOR = T.hor
@@ -371,34 +373,90 @@ def altaveu(cv):
 
 # ─── La gent ─────────────────────────────────────────────────────────────────
 
-FILA_FONS = [(22, 200, 72, 1), (46, 199, 66, 2), (70, 201, 76, 3), (124, 200, 70, 5), (148, 198, 52, 6),
-             (172, 200, 74, 7), (196, 199, 68, 8), (218, 201, 60, 9)]
-FILA_DAVANT = [(14, 224, 82, 11), (40, 226, 64, 12), (126, 225, 80, 14), (176, 223, 76, 15), (206, 226, 58, 16)]
+# El públic: hd640/rooms/gent.py, el motor de figures dels personatges. D'esquena, mirant l'escenari (a la dreta): respiren,
+# canvien el pes de cama i, de tant en tant, es giren una mica (3/4 d'esquena) a mirar l'escenari o qui tenen al costat.
+# (x, y, alçada, qui, com mira, quan es gira: [(del fotograma, al, com)]); com: 'U', 'UR' (cap a l'escenari), 'UL'.
+FILA_FONS = [(22, 200, 74, 'home_blau', 'UR', ()), (46, 199, 64, 'noia_groga', 'U', ((20, 34, 'UR'),)),
+             (70, 201, 78, 'home_boina', 'U', ((50, 64, 'UL'),)), (124, 200, 74, 'mobil_alt', 'UR', ()),
+             (148, 198, 50, 'nen_groc', 'U', ((6, 16, 'UL'), (40, 52, 'UR'))), (172, 200, 75, 'dona_verda', 'U', ((28, 42, 'UR'),)),
+             (196, 199, 70, 'dona_motxilla', 'UR', ((30, 44, 'UL'),)), (218, 201, 60, 'mobil_nena', 'UR', ())]
+FILA_DAVANT = [(14, 224, 79, 'dona_ocre', 'U', ((44, 60, 'UR'),)), (40, 226, 60, 'nen_gorra', 'UR', ((12, 24, 'UL'),)),
+               (126, 225, 79, 'dona_vermella', 'U', ((16, 32, 'UR'),)), (176, 223, 78, 'noi_motxilla', 'U', ((54, 68, 'UR'),)),
+               (206, 226, 57, 'nena_verda', 'UR', ((2, 12, 'UL'), (36, 44, 'U')))]
 VET, AVIA = (150, 214), (90, 213)
+CAMERA = (628, 242)
+GENT_N, GENT_MS = 72, 190                                                    # un bucle de 13,7 s
+LLUM_GENT = ((0.95, 0.87, 0.77), -0.7)                                        # el matí, amb el sol a l'esquerra
+_PES = (0,) * 16 + (0.2, 0.4, 0.6, 0.8) + (1,) * 14 + (0.8, 0.6, 0.4, 0.2) + (0,) * 18 + (-0.25, -0.5, -0.75) + (-1,) * 10 + (-0.75, -0.5, -0.25)
+_PIT = (0.0,) * 4 + (0.05,) * 3 + (0.1,) * 4 + (0.05,) * 3 + (0.0,) * 4
 
 
-def public_fons(cv):
-    for (x, y, alt, s) in FILA_FONS:
-        persona(cv, x, y, alt, s, cara=-1 if s % 3 else 1)
-        ombra(cv, x + 6, y + 1, 8, 1.6, k=0.6)
+def _ombra_llarga(cv, x, y, alt):
+    """L'ombra que surt dels peus cap a la dreta i s'esvaeix."""
+    mig, L, s = alt * 0.1, alt * 0.7, alt / 70
+
+    def om(xx, yy):
+        t = (xx - x + mig) / (L + mig)
+        if not 0 <= t <= 1:
+            return 0
+        return 0.6 * (1 - t) ** 0.7 if abs(yy - y - (xx - x) / 7) <= 2.2 * s * (1 - 0.6 * t) + 0.3 else 0
+    cv.darken(x - 2 * mig, y - 4, x + L + 2, y + L / 7 + 4, om)
 
 
-def public_davant(cv):
-    for (x, y, alt, s) in FILA_DAVANT:
-        persona(cv, x, y, alt, s, cara=-1 if s % 4 else 1, gorra=s == 12)
+def ombres_public(cv):
+    for (x, y, alt, *_) in FILA_FONS + FILA_DAVANT:
+        _ombra_llarga(cv, x, y, alt)
+        if y < 210:
+            ombra(cv, x + 6, y + 1, 8, 1.6, k=0.6)
 
 
-def camera(cv):
-    """El càmera de la TV Comarca (figura de fons), amb la càmera a l'espatlla."""
-    x, y = 628, 242
-    persona(cv, x, y, 84, 33, cara=1, polsera=False)
-    cv.rect(x - 14, y - 70, x + 4, y - 60, IRONK, lambda xx, yy: 2.0 + (xx - x + 14) * 0.03, lit=0.3)
-    cv.disc(x - 15, y - 65, 3, 4, IRONK, 3.2, lit=0)
-    cv.flat(x - 16, y - 66, (160, 200, 240))
-    cv.rect(x - 4, y - 74, x + 2, y - 71, IRONK, 2.0, lit=0)
-    cv.flat(x + 3, y - 69, (240, 40, 30))                                                           # gravant
-    lletres(cv, 'TV', x - 10, y - 68, (230, 230, 230))
+def _frames_fila(fila):
+    out = []
+    for i in range(GENT_N):
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        for x, y, alt, qui, mira, girs in fila:
+            n = sum(map(ord, qui))                                           # cadascú, al seu temps
+            com = next((c for a, b, c in girs if a <= i < b), mira)
+            fig, peus = figura(qui, alt, f=com[0] if com == 'U' else 'UL', mirall=com == 'UR', k=_PES[(i + n * 7) % GENT_N],
+                               pit=_PIT[(i + n * 5) % len(_PIT)], llum=LLUM_GENT)
+            img.alpha_composite(fig, *_on(fig, x, y, peus))
+        out.append(img)
+    return out
+
+
+def _on(fig, x, y, peus):
+    """On s'enganxa la figura (dest, source), encara que surti una mica de la sala."""
+    dx, dy = x - peus[0], y - peus[1]
+    return (max(0, dx), max(0, dy)), (max(0, -dx), max(0, -dy))
+
+
+def camera(cv, qui=None):
+    """El càmera de la TV Comarca, de 3/4 d'esquena (`qui`: 'camera', amb la càmera a l'espatlla, o 'camera_lliure'). Sense
+    `qui`, només l'ombra: aquí el dibuix és a l'animació `camera_tv`."""
+    x, y = CAMERA
+    _ombra_llarga(cv, x, y, 84)
     ombra(cv, x + 10, y + 1, 12, 2.2, k=0.7)
+    if qui:
+        fig, peus = figura(qui, 84, f='UL', llum=LLUM_GENT)
+        cv.img.alpha_composite(fig, *_on(fig, x, y, peus))
+        cv.P = cv.img.load()
+        if qui == 'camera':
+            retol_tv(cv)
+
+
+def retol_tv(cv):
+    lletres(cv, 'TV', CAMERA[0] - 13, CAMERA[1] - 69, (230, 230, 230))
+
+
+def _frames_camera(n=len(_PIT)):
+    out = []
+    for i in range(n):
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        fig, peus = figura('camera', 84, f='UL', pit=_PIT[i], llum=LLUM_GENT)
+        img.alpha_composite(fig, *_on(fig, *CAMERA, peus))
+        retol_tv(Canvas(W, H, img=img))
+        out.append(img)
+    return out
 
 
 def branques(cv):
@@ -492,23 +550,20 @@ def _base():
     sensors(cv)
     altaveu(cv)
     bassal(cv)
-    public_fons(cv)
+    ombres_public(cv)
     camera(cv)
     caseta_paper(cv)
     for y in range(RH, H):
         for x in range(W):
             cv.flat(x, y, (0, 0, 0))
     # les capes del davant
-    fila = Canvas(W, H, light=LIGHT, transparent=True)
-    public_davant(fila)
     pp = Canvas(W, H, light=LIGHT, transparent=True)
     primer_pla(pp)
-    for c in (fila, pp):
-        for y in range(RH, H):
-            for x in range(W):
-                c.P[x, y] = (0, 0, 0, 0)
-        cv.img.alpha_composite(c.img)
-    return cv.img, fila.img, pp.img
+    for y in range(RH, H):
+        for x in range(W):
+            pp.P[x, y] = (0, 0, 0, 0)
+    cv.img.alpha_composite(pp.img)
+    return cv.img, pp.img
 
 
 def bg(cv):
@@ -608,13 +663,16 @@ def _frames_formigonera():
 
 
 ANIMS = {'formigonera': {'frames': _frames_formigonera, 'frameDuration': 110},
+         'public_fons': {'frames': lambda: _frames_fila(FILA_FONS), 'frameDuration': GENT_MS, 'zIndex': 1},
+         'camera_tv': {'frames': _frames_camera, 'frameDuration': GENT_MS * 2, 'zIndex': 1},
+         'public_davant': {'frames': lambda: _frames_fila(FILA_DAVANT), 'frameDuration': GENT_MS},
          # el vol de les fades: una altra etiqueta del decorat `fades_sensors`, que una indicació d'escena hi posa
          'fades_vol': {'frames': _frames_fades_vol, 'frameDuration': 110, 'loop': False, 'prop': 'fades_sensors'}}
 
 FRONT = [
-    # la fila de davant del públic: la Vet i l'àvia (a y ≈ 213) hi queden darrere; l'Iri hi passa per davant
-    {'id': 'davant_public', 'mask': lambda x, y: mascara(_base()[1])(x, y), 'baseline': 222, 'zIndex': 20},
-    {'id': 'davant', 'mask': lambda x, y: mascara(_base()[2])(x, y), 'baseline': 999, 'zIndex': 22},
+    # la fila de davant del públic (animada): la Vet i l'àvia (a y ≈ 213) hi queden darrere; l'Iri hi passa per davant
+    {'id': 'davant_public', 'mask': lambda x, y: False, 'baseline': 222, 'zIndex': 20, 'props': ('public_davant',)},
+    {'id': 'davant', 'mask': lambda x, y: mascara(_base()[1])(x, y), 'baseline': 999, 'zIndex': 22},
 ]
 
 

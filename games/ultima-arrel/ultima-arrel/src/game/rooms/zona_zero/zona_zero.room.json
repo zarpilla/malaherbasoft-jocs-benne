@@ -478,6 +478,49 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "public_fons",
+      "tag": "public_fons",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "public_fons": {
+          "loop": true,
+          "frameDuration": 190
+        }
+      }
+    },
+    {
+      "id": "camera_tv",
+      "tag": "camera_tv",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "camera_tv": {
+          "loop": true,
+          "frameDuration": 380
+        }
+      }
+    },
+    {
+      "id": "public_davant",
+      "tag": "public_davant",
+      "zIndex": 21,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "public_davant": {
+          "loop": true,
+          "frameDuration": 190
+        }
+      },
+      "baseline": 222
     }
   ],
   "characters": [

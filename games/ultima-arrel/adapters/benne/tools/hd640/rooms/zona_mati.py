@@ -16,20 +16,17 @@ import functools
 
 from hd.pix import Canvas
 import hd640.rooms.zona_zero as Z
-from hd640.rooms._comu_dia import (W, H, RH, lletres, ample, ombra, persona, diferencia, mascara, IRONK, PLANK, CREAM,
+from hd640.rooms._comu_dia import (W, H, RH, lletres, ample, ombra, diferencia, mascara, IRONK, PLANK, CREAM,
                                    PLASTIC, NEON, STEEL, REDL, CLAY)
 
 LIGHT = Z.LIGHT
-CAMERA = (628, 242)                                # els peus del càmera (com a la presentació)
 TRIPODE = (606, 244)                               # el peu del trípode, davant del càmera
 PARADA = (96, 202)                                 # la parada de l'àvia: el mig de la taula, a terra
 
 
 def camera_tripode(cv):
     """El càmera, dret, amb les mans buides, i la càmera de la TV damunt el trípode, davant seu: el rètol «TV7»."""
-    x, y = CAMERA
-    persona(cv, x, y, 84, 33, cara=1, polsera=False)
-    ombra(cv, x + 10, y + 1, 12, 2.2, k=0.7)
+    Z.camera(cv, 'camera_lliure')
     tx, ty = TRIPODE
     for dx in (-9, 0, 8):                                                                     # les tres potes
         cv.line(tx, ty - 30, tx + dx, ty - (2 if dx == 0 else 0), STEEL, 2.6, lit=0.3)
@@ -80,7 +77,7 @@ def _render(espatlla=False, caseta=False):
     Z.bassal(cv)
     parada(cv)
     if espatlla:
-        Z.camera(cv)
+        Z.camera(cv, 'camera')
     else:
         camera_tripode(cv)
     if caseta:
