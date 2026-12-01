@@ -482,6 +482,15 @@ def capitana_over(fg, p, spec):
         fg.ell(22.6, 34 + b, 1.4, 1.5, M((80, 10, 10), (150, 24, 20), LOGO_RED, (240, 90, 70)), 2.4, amp=1.0)
 
 
+def sobre_la_cara(fn):
+    """El que va sobre la cara (unes ulleres, una boca): en 3/4 es pinta després de girar la figura (ganxo `cara`), no amb el
+    cabell, perquè hi caigui a lloc."""
+    def hook(fg, p, spec):
+        if not (getattr(p, 'q', None) == 'DL' and not getattr(p, 'despres', False)):
+            fn(fg, p, spec)
+    return hook
+
+
 def juana_hair(fg, p, spec):
     """Cabell castany fins a les espatlles, sota la gorra verda; ulleres."""
     hx, hy = p.head
@@ -493,7 +502,7 @@ def juana_hair(fg, p, spec):
     else:
         fg.ell(hx, hy + 3.0, 7.0, 7.4, HAIR_BROWN, 2.2, amp=1.4)
     beanie(WOOL_GREEN)(fg, p, spec)
-    glasses(fg, p, spec)
+    sobre_la_cara(glasses)(fg, p, spec)
 
 
 def anorak_over(fg, p, spec):
@@ -581,7 +590,7 @@ NPCS = {
                  'hooks': {'hair': capitana_hair, 'over': capitana_over}},
     'juana': {'skin': SKIN_PALE, 'legs': DENIM, 'top': ANORAK, 'shoes': BOOT, 'thin': 0.6, 'brow': (90, 60, 40),
               'iris': (70, 100, 60), 'lip': (170, 90, 90),
-              'hooks': {'hair': juana_hair, 'over': anorak_over}},
+              'hooks': {'hair': juana_hair, 'cara': lambda fg, p, s: glasses(fg, p, s), 'over': anorak_over}},
     'nadia': {'skin': SKIN_FOSCA, 'legs': DENIM, 'top': RAIN_RED, 'shoes': SNEAKER, 'thin': 0.6, 'lashes': True,
               'iris': (40, 26, 20), 'brow': (14, 10, 12), 'lip': (140, 60, 70),
               'hooks': {'hair': nadia_hair, 'over': raincoat_over}},
@@ -715,6 +724,13 @@ POSTURES = {
 }
 # De perfil, la roba que feia un prestatge davant del coll (`pendent`, a hd/characters.py).
 PENDENT = ('iri', 'vet', 'nadia', 'tomas', 'bastida')
+# Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal.
+CARACTER = {'iri': 'protagonista', 'vet': 'protagonista', 'nadia': 'nervios', 'marcel': 'nervios', 'tomas': 'nervios', 'juana': 'nervios',
+            'capitana': 'quiet'}
+# Els que no es poden emmirallar sense que es noti (un estampat, una cosa en una mà, la trena...): no fan els girs que hi van.
+SENSE_MIRALL = ('iri', 'capitana')
+# Els braços que passen per davant del cos, per sobre de la roba que es pinta a l'últim (el davantal, el pitet).
+MANS_DAVANT = ('tomas', 'marcel')
 
 
 # ─── Sprites ───────────────────────────────────────────────────────────────

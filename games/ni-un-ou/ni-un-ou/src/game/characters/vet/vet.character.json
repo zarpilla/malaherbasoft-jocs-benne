@@ -179,6 +179,33 @@
     "PesCUL": {
       "loop": false
     },
+    "GiraAL": {
+      "loop": false
+    },
+    "GiraAD": {
+      "loop": false
+    },
+    "GiraAU": {
+      "loop": false
+    },
+    "GiraADL": {
+      "loop": false
+    },
+    "GiraAUL": {
+      "loop": false
+    },
+    "GiraBL": {
+      "loop": false
+    },
+    "GiraBD": {
+      "loop": false
+    },
+    "GiraBU": {
+      "loop": false
+    },
+    "GiraBDL": {
+      "loop": false
+    },
     "SenseBataIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -309,6 +336,33 @@
     },
     "SenseBataPesCUL": {
       "loop": false
+    },
+    "SenseBataGiraAL": {
+      "loop": false
+    },
+    "SenseBataGiraAD": {
+      "loop": false
+    },
+    "SenseBataGiraAU": {
+      "loop": false
+    },
+    "SenseBataGiraADL": {
+      "loop": false
+    },
+    "SenseBataGiraAUL": {
+      "loop": false
+    },
+    "SenseBataGiraBL": {
+      "loop": false
+    },
+    "SenseBataGiraBD": {
+      "loop": false
+    },
+    "SenseBataGiraBU": {
+      "loop": false
+    },
+    "SenseBataGiraBDL": {
+      "loop": false
     }
   },
   "defaultVerb": "look",
@@ -359,6 +413,24 @@
         60
       ],
       "after": 4
+    },
+    {
+      "animation": "GiraA",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
+    },
+    {
+      "animation": "GiraB",
+      "every": [
+        14,
+        30
+      ],
+      "after": 8,
+      "pointer": 8
     }
   ],
   "speechColor": "#7fd8e6"

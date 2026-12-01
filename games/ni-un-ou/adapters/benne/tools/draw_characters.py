@@ -136,6 +136,35 @@ IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', '
                 {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},
                 {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 
+# Gira: tomba el cos a mig perfil (o de cara) una estona, com qui mira una altra cosa, i torna. Mai d'esquena. Són els
+# mateixos dibuixos de l'Idle: {animació: {com està: (com es posa, emmirallat)}}.
+GIRA = {
+    'GiraA': {'D': ('DL', False), 'DL': ('D', False), 'L': ('DL', False), 'UL': ('L', False), 'U': ('UL', False)},
+    'GiraB': {'D': ('DL', True), 'DL': ('L', False), 'L': ('D', False), 'U': ('UL', True)},
+}
+GIRA_MS = (650, 650, 650, 650)
+# El temps de cada fotograma de les animacions que el porten al full (sense `frameDuration` al .character.json).
+AL_FULL = {**{n: [x[4] for x in passos] for n, passos in GESTOS.items()}, **{n: list(GIRA_MS) for n in GIRA}}
+# Cada quant es gira, segons el caràcter (hd/personatges.py, CARACTER). Les protagonistes, només quan fa estona que són
+# quietes i que el ratolí no es mou (`pointer`; si es mou, tornen de seguida).
+CADA_QUANT = {
+    'nervios': {'every': [8, 18], 'after': 4}, 'normal': {'every': [16, 34], 'after': 6},
+    'quiet': {'every': [34, 70], 'after': 12}, 'protagonista': {'every': [14, 30], 'after': 8, 'pointer': 8},
+}
+
+
+def idle_actions(cid):
+    return IDLE_ACTIONS + [{'animation': n, **CADA_QUANT[personatges.CARACTER.get(cid, 'normal')]} for n in GIRA]
+
+
+def mirall(img):
+    """El fotograma emmirallat, amb l'eix del cos (x = 24,5 de disseny) al mateix lloc."""
+    d = round(2 * (25 * img.width / 49 - 0.5) - (img.width - 1))
+    out = Image.new('RGBA', img.size, CLEAR)
+    out.alpha_composite(img.transpose(Image.Transpose.FLIP_LEFT_RIGHT).crop((0, 0, img.width - d, img.height)), (d, 0))
+    return out
+
+
 _EXTRA = {}                                     # el que s'afegeix a l'especificació (ulls tancats, mirada)
 _POSA = {}                                      # i la postura del personatge que s'està dibuixant (amb_pesos)
 
@@ -181,7 +210,7 @@ def respira(img, k):
     return out
 
 
-def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True, gestos=None):
+def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True, gestos=None, emmiralla=True):
     """Idle (4: respira), Walk (6), Talk (2), Blink i Look per a `d(f, walk=None, talk=False)`. `pit`: si la
     clariana del pit és on toca (no ho és en un fotograma més gran, com el d'en Ballester)."""
     _person_amb_extra()
@@ -209,6 +238,12 @@ def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True, gestos=None):
                 if (quin, k, ulls) not in dib:
                     dib[quin, k, ulls] = _amb({'k': k, 'gest': gestos[quin], **({'closed': True} if ulls else {})}, lambda f=f: d(f))
             out.append((f'{pre}{nom}{f}', [respira(dib[quin, k, ulls], r) if pit else dib[quin, k, ulls] for quin, k, r, ulls, _ in passos]))
+    for nom, com in GIRA.items() if gestos else ():
+        for f in dirs:
+            if f in com and (emmiralla or not com[f][1]):
+                g, m = com[f]
+                img = mirall(d(g)) if m else d(g)
+                out.append((f'{pre}{nom}{f}', [respira(img, r) if pit else img for r in RESPIRA]))
     return out
 
 
@@ -216,7 +251,7 @@ def durations(tags, walk=(90, 100), talk=140, extra=None):
     anims = {}
     for t, _ in tags:
         a = {'loop': True}
-        if any(g in t for g in GESTOS):                    # el temps de cada fotograma és al full (GESTOS)
+        if any(g in t for g in AL_FULL):                    # el temps de cada fotograma és al full (GESTOS)
             a = {'loop': False}
         elif 'Blink' in t or 'Look' in t:                    # micro-accions: un sol cop i torna a l'Idle
             a = {'loop': False, 'frameDuration': 75 if 'Blink' in t else 260}
@@ -249,8 +284,8 @@ def write(cid, tags, size, extra):
     for i, img in zip(on, frames):
         sheet.paste(img, ((i % cols) * w, (i // cols) * h))
     def gest_de(nom):
-        return next((g for g in GESTOS if nom.rstrip('LDU').endswith(g)), None)
-    ms = [m for nom, imgs in tags for m in ([x[4] for x in GESTOS.get(gest_de(nom), ())] or [100] * len(imgs))]
+        return next((g for g in AL_FULL if nom.rstrip('LDU').endswith(g)), None)
+    ms = [m for nom, imgs in tags for m in (AL_FULL.get(gest_de(nom)) or [100] * len(imgs))]
     d = OUT / cid
     d.mkdir(parents=True, exist_ok=True)
     sheet.save(d / f'{cid}.png')
@@ -314,7 +349,7 @@ def amb_pesos(cid):
     base, gest = personatges.POSTURES[cid]
     mig, a, b = pesos(base)
     _POSA.clear()
-    _POSA.update({'posa': mig, 'pendent': cid in personatges.PENDENT})
+    _POSA.update({'posa': mig, 'pendent': cid in personatges.PENDENT, 'mans_davant': cid in personatges.MANS_DAVANT})
     return {'gest': sobre_els_peus(gest, mig), 'a': a, 'b': b}
 
 
@@ -326,14 +361,14 @@ def protagonist(cid, draw, feet=(25, 83), outfits=('',)):
     for o in outfits:
         d = (lambda f, walk=None, talk=False: draw(f, walk=walk, talk=talk)) if not o else \
             (lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o))
-        tags += quiet_tags(d, o, gestos=gestos)
+        tags += quiet_tags(d, o, gestos=gestos, emmiralla=cid not in personatges.SENSE_MIRALL)
     anims = durations(tags, walk=(90, 100))
     w, h = tags[0][1][0].size
     fx, fy = feet
     write(cid, tags, (w, h), {
         'walkSpeed': 110, 'walkToPoint': {'x': fx + 18, 'y': fy}, 'talkPoint': {'x': fx, 'y': -2}, 'feet': {'x': fx, 'y': fy},
         'collider': {'points': [{'x': 15, 'y': 2}, {'x': 35, 'y': 2}, {'x': 37, 'y': 50}, {'x': 33, 'y': 85}, {'x': 16, 'y': 85}, {'x': 12, 'y': 50}]},
-        'animations': anims, 'defaultVerb': 'look', 'idleActions': IDLE_ACTIONS,
+        'animations': anims, 'defaultVerb': 'look', 'idleActions': idle_actions(cid),
     })
 
 
@@ -343,7 +378,7 @@ def secundari(cid, draw=None, outfits=('',)):
     tags = []
     gestos = amb_pesos(cid)
     for o in outfits:
-        tags += quiet_tags(lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o), o, gestos=gestos)
+        tags += quiet_tags(lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o), o, gestos=gestos, emmiralla=cid not in personatges.SENSE_MIRALL)
     if cid in SEUEN:
         # Assegut (de perfil, amb la boca que es mou): `appearance` a characters.json.
         spec = personatges.NPCS.get(cid) or personatges.BASTIDA_ROBA['']
@@ -358,7 +393,7 @@ def secundari(cid, draw=None, outfits=('',)):
     write(cid, tags, (49, 87), {
         'walkSpeed': 86, 'walkToPoint': {'x': walk_x, 'y': 83}, 'talkPoint': {'x': 25, 'y': -2}, 'feet': {'x': 25, 'y': 83},
         'collider': {'points': [{'x': 15, 'y': 2}, {'x': 35, 'y': 2}, {'x': 37, 'y': 50}, {'x': 33, 'y': 85}, {'x': 16, 'y': 85}, {'x': 12, 'y': 50}]},
-        'animations': anims, 'defaultVerb': 'talkTo', 'idleActions': IDLE_ACTIONS,
+        'animations': anims, 'defaultVerb': 'talkTo', 'idleActions': idle_actions(cid),
     })
 
 
