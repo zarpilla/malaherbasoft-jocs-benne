@@ -212,7 +212,1519 @@
     },
     "cantimplora_bodega 10.aseprite": {
       "frame": {
+        "x": 91,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 110,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 11.aseprite": {
+      "frame": {
+        "x": 110,
+        "y": 360,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 467,
+        "y": 110,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 12.aseprite": {
+      "frame": {
+        "x": 127,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 111,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 13.aseprite": {
+      "frame": {
+        "x": 145,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 111,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 14.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 360,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 467,
+        "y": 111,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 15.aseprite": {
+      "frame": {
+        "x": 181,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 110,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 16.aseprite": {
+      "frame": {
+        "x": 91,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 110,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 17.aseprite": {
+      "frame": {
+        "x": 199,
+        "y": 360,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 467,
+        "y": 109,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 18.aseprite": {
+      "frame": {
+        "x": 216,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 108,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 19.aseprite": {
+      "frame": {
+        "x": 234,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 108,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 20.aseprite": {
+      "frame": {
+        "x": 253,
+        "y": 360,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 467,
+        "y": 108,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 21.aseprite": {
+      "frame": {
+        "x": 270,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 109,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 22.aseprite": {
+      "frame": {
+        "x": 599,
+        "y": 360,
+        "w": 15,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 460,
+        "y": 109,
+        "w": 15,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 23.aseprite": {
+      "frame": {
+        "x": 614,
+        "y": 360,
+        "w": 13,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 461,
+        "y": 110,
+        "w": 13,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 24.aseprite": {
+      "frame": {
+        "x": 627,
+        "y": 360,
+        "w": 14,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 460,
+        "y": 109,
+        "w": 14,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 25.aseprite": {
+      "frame": {
+        "x": 641,
+        "y": 360,
+        "w": 15,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 460,
+        "y": 108,
+        "w": 15,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 26.aseprite": {
+      "frame": {
+        "x": 656,
+        "y": 360,
+        "w": 13,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 460,
+        "y": 106,
+        "w": 13,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 27.aseprite": {
+      "frame": {
+        "x": 557,
+        "y": 360,
+        "w": 14,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 458,
+        "y": 104,
+        "w": 14,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 28.aseprite": {
+      "frame": {
+        "x": 571,
+        "y": 360,
+        "w": 14,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 458,
+        "y": 102,
+        "w": 14,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 29.aseprite": {
+      "frame": {
+        "x": 585,
+        "y": 360,
+        "w": 14,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 457,
+        "y": 100,
+        "w": 14,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 30.aseprite": {
+      "frame": {
+        "x": 507,
+        "y": 360,
+        "w": 16,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 454,
+        "y": 96,
+        "w": 16,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 31.aseprite": {
+      "frame": {
+        "x": 523,
+        "y": 360,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 451,
+        "y": 91,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 32.aseprite": {
+      "frame": {
+        "x": 541,
+        "y": 360,
+        "w": 16,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 449,
+        "y": 86,
+        "w": 16,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 33.aseprite": {
+      "frame": {
+        "x": 288,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 442,
+        "y": 81,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 34.aseprite": {
+      "frame": {
+        "x": 306,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 436,
+        "y": 77,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 35.aseprite": {
+      "frame": {
+        "x": 325,
+        "y": 360,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 428,
+        "y": 71,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 36.aseprite": {
+      "frame": {
+        "x": 342,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 417,
+        "y": 65,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 37.aseprite": {
+      "frame": {
+        "x": 361,
+        "y": 360,
+        "w": 20,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 405,
+        "y": 58,
+        "w": 20,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 38.aseprite": {
+      "frame": {
+        "x": 3777,
+        "y": 0,
+        "w": 18,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 392,
+        "y": 54,
+        "w": 18,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 39.aseprite": {
+      "frame": {
+        "x": 3795,
+        "y": 0,
+        "w": 19,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 375,
+        "y": 55,
+        "w": 19,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 40.aseprite": {
+      "frame": {
+        "x": 3814,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 357,
+        "y": 59,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 41.aseprite": {
+      "frame": {
+        "x": 3834,
+        "y": 0,
+        "w": 18,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 338,
+        "y": 63,
+        "w": 18,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 42.aseprite": {
+      "frame": {
+        "x": 3852,
+        "y": 0,
+        "w": 19,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 315,
+        "y": 65,
+        "w": 19,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 43.aseprite": {
+      "frame": {
+        "x": 3871,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 294,
+        "y": 63,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 44.aseprite": {
+      "frame": {
+        "x": 3891,
+        "y": 0,
+        "w": 18,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 272,
+        "y": 59,
+        "w": 18,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 45.aseprite": {
+      "frame": {
+        "x": 3909,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 247,
+        "y": 57,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 46.aseprite": {
+      "frame": {
+        "x": 3929,
+        "y": 0,
+        "w": 21,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 223,
+        "y": 57,
+        "w": 21,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 47.aseprite": {
+      "frame": {
+        "x": 3950,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 198,
+        "y": 64,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 48.aseprite": {
+      "frame": {
+        "x": 3970,
+        "y": 0,
+        "w": 21,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 169,
+        "y": 73,
+        "w": 21,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 49.aseprite": {
+      "frame": {
+        "x": 3731,
+        "y": 0,
+        "w": 23,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 146,
+        "y": 84,
+        "w": 23,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 50.aseprite": {
+      "frame": {
+        "x": 3637,
+        "y": 0,
+        "w": 23,
+        "h": 13
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 138,
+        "y": 99,
+        "w": 23,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 51.aseprite": {
+      "frame": {
+        "x": 3660,
+        "y": 0,
+        "w": 24,
+        "h": 13
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 143,
+        "y": 119,
+        "w": 24,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 52.aseprite": {
+      "frame": {
+        "x": 3610,
+        "y": 0,
+        "w": 27,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 158,
+        "y": 140,
+        "w": 27,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 53.aseprite": {
+      "frame": {
         "x": 3335,
+        "y": 0,
+        "w": 26,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 180,
+        "y": 158,
+        "w": 26,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 54.aseprite": {
+      "frame": {
+        "x": 3361,
+        "y": 0,
+        "w": 28,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 205,
+        "y": 170,
+        "w": 28,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 55.aseprite": {
+      "frame": {
+        "x": 3389,
+        "y": 0,
+        "w": 30,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 237,
+        "y": 178,
+        "w": 30,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 56.aseprite": {
+      "frame": {
+        "x": 3419,
+        "y": 0,
+        "w": 28,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 274,
+        "y": 183,
+        "w": 28,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 57.aseprite": {
+      "frame": {
+        "x": 3447,
+        "y": 0,
+        "w": 29,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 307,
+        "y": 184,
+        "w": 29,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 58.aseprite": {
+      "frame": {
+        "x": 3476,
+        "y": 0,
+        "w": 30,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 340,
+        "y": 180,
+        "w": 30,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 59.aseprite": {
+      "frame": {
+        "x": 3506,
+        "y": 0,
+        "w": 27,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 375,
+        "y": 172,
+        "w": 27,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 60.aseprite": {
+      "frame": {
+        "x": 3533,
+        "y": 0,
+        "w": 27,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 405,
+        "y": 160,
+        "w": 27,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 61.aseprite": {
+      "frame": {
+        "x": 3560,
+        "y": 0,
+        "w": 27,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 433,
+        "y": 150,
+        "w": 27,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 62.aseprite": {
+      "frame": {
+        "x": 3684,
+        "y": 0,
+        "w": 23,
+        "h": 13
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 462,
+        "y": 140,
+        "w": 23,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 63.aseprite": {
+      "frame": {
+        "x": 3707,
+        "y": 0,
+        "w": 24,
+        "h": 13
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 486,
+        "y": 127,
+        "w": 24,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 64.aseprite": {
+      "frame": {
+        "x": 3754,
+        "y": 0,
+        "w": 23,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 507,
+        "y": 115,
+        "w": 23,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 65.aseprite": {
+      "frame": {
+        "x": 3991,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 520,
+        "y": 105,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 66.aseprite": {
+      "frame": {
+        "x": 4011,
+        "y": 0,
+        "w": 21,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 523,
+        "y": 96,
+        "w": 21,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 67.aseprite": {
+      "frame": {
+        "x": 4032,
+        "y": 0,
+        "w": 22,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 520,
+        "y": 89,
+        "w": 22,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 68.aseprite": {
+      "frame": {
+        "x": 4054,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 515,
+        "y": 84,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 69.aseprite": {
+      "frame": {
+        "x": 4074,
+        "y": 0,
+        "w": 21,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 507,
+        "y": 81,
+        "w": 21,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 70.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 360,
+        "w": 21,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 502,
+        "y": 79,
+        "w": 21,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 71.aseprite": {
+      "frame": {
+        "x": 21,
+        "y": 360,
+        "w": 19,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 497,
+        "y": 81,
+        "w": 19,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 72.aseprite": {
+      "frame": {
+        "x": 40,
+        "y": 360,
+        "w": 19,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 491,
+        "y": 84,
+        "w": 19,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 73.aseprite": {
+      "frame": {
+        "x": 59,
+        "y": 360,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 485,
+        "y": 90,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 74.aseprite": {
+      "frame": {
+        "x": 381,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 481,
+        "y": 96,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 75.aseprite": {
+      "frame": {
+        "x": 399,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 476,
+        "y": 101,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 76.aseprite": {
+      "frame": {
+        "x": 417,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 472,
+        "y": 104,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 77.aseprite": {
+      "frame": {
+        "x": 436,
+        "y": 360,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 471,
+        "y": 106,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 78.aseprite": {
+      "frame": {
+        "x": 453,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 468,
+        "y": 107,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 79.aseprite": {
+      "frame": {
+        "x": 471,
+        "y": 360,
+        "w": 19,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 467,
+        "y": 109,
+        "w": 19,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 80.aseprite": {
+      "frame": {
+        "x": 490,
+        "y": 360,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 468,
+        "y": 110,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 81.aseprite": {
+      "frame": {
+        "x": 181,
+        "y": 360,
+        "w": 18,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 466,
+        "y": 110,
+        "w": 18,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cantimplora_bodega 82.aseprite": {
+      "frame": {
+        "x": 3587,
         "y": 0,
         "w": 5,
         "h": 15
@@ -231,9 +1743,9 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 11.aseprite": {
+    "cantimplora_bodega 83.aseprite": {
       "frame": {
-        "x": 3340,
+        "x": 3592,
         "y": 0,
         "w": 3,
         "h": 15
@@ -252,10 +1764,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 12.aseprite": {
+    "cantimplora_bodega 84.aseprite": {
       "frame": {
-        "x": 3370,
-        "y": 0,
+        "x": 669,
+        "y": 360,
         "w": 2,
         "h": 6
       },
@@ -273,10 +1785,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 13.aseprite": {
+    "cantimplora_bodega 85.aseprite": {
       "frame": {
-        "x": 3358,
-        "y": 0,
+        "x": 79,
+        "y": 360,
         "w": 2,
         "h": 11
       },
@@ -294,9 +1806,9 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 14.aseprite": {
+    "cantimplora_bodega 86.aseprite": {
       "frame": {
-        "x": 3343,
+        "x": 3595,
         "y": 0,
         "w": 5,
         "h": 15
@@ -315,10 +1827,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 15.aseprite": {
+    "cantimplora_bodega 87.aseprite": {
       "frame": {
-        "x": 3372,
-        "y": 0,
+        "x": 671,
+        "y": 360,
         "w": 3,
         "h": 6
       },
@@ -336,10 +1848,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 16.aseprite": {
+    "cantimplora_bodega 88.aseprite": {
       "frame": {
-        "x": 3360,
-        "y": 0,
+        "x": 81,
+        "y": 360,
         "w": 2,
         "h": 11
       },
@@ -357,9 +1869,9 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 17.aseprite": {
+    "cantimplora_bodega 89.aseprite": {
       "frame": {
-        "x": 3348,
+        "x": 3600,
         "y": 0,
         "w": 5,
         "h": 15
@@ -378,10 +1890,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 18.aseprite": {
+    "cantimplora_bodega 90.aseprite": {
       "frame": {
-        "x": 3362,
-        "y": 0,
+        "x": 83,
+        "y": 360,
         "w": 5,
         "h": 11
       },
@@ -399,10 +1911,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 19.aseprite": {
+    "cantimplora_bodega 91.aseprite": {
       "frame": {
-        "x": 3367,
-        "y": 0,
+        "x": 88,
+        "y": 360,
         "w": 3,
         "h": 11
       },
@@ -420,9 +1932,9 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 20.aseprite": {
+    "cantimplora_bodega 92.aseprite": {
       "frame": {
-        "x": 3353,
+        "x": 3605,
         "y": 0,
         "w": 5,
         "h": 15
@@ -441,10 +1953,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 21.aseprite": {
+    "cantimplora_bodega 93.aseprite": {
       "frame": {
-        "x": 3370,
-        "y": 0,
+        "x": 669,
+        "y": 360,
         "w": 2,
         "h": 6
       },
@@ -462,10 +1974,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 22.aseprite": {
+    "cantimplora_bodega 94.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -483,10 +1995,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 23.aseprite": {
+    "cantimplora_bodega 95.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -504,10 +2016,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 24.aseprite": {
+    "cantimplora_bodega 96.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -525,10 +2037,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 25.aseprite": {
+    "cantimplora_bodega 97.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -546,10 +2058,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 26.aseprite": {
+    "cantimplora_bodega 98.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -567,7 +2079,7 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 27.aseprite": {
+    "cantimplora_bodega 99.aseprite": {
       "frame": {
         "x": 1280,
         "y": 0,
@@ -588,10 +2100,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 28.aseprite": {
+    "cantimplora_bodega 100.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -609,7 +2121,7 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 29.aseprite": {
+    "cantimplora_bodega 101.aseprite": {
       "frame": {
         "x": 1280,
         "y": 0,
@@ -630,10 +2142,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 30.aseprite": {
+    "cantimplora_bodega 102.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -651,10 +2163,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 31.aseprite": {
+    "cantimplora_bodega 103.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -672,10 +2184,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 32.aseprite": {
+    "cantimplora_bodega 104.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -693,10 +2205,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 33.aseprite": {
+    "cantimplora_bodega 105.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -714,10 +2226,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 34.aseprite": {
+    "cantimplora_bodega 106.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -735,10 +2247,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 35.aseprite": {
+    "cantimplora_bodega 107.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -756,10 +2268,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 36.aseprite": {
+    "cantimplora_bodega 108.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -777,10 +2289,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 37.aseprite": {
+    "cantimplora_bodega 109.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -798,10 +2310,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 38.aseprite": {
+    "cantimplora_bodega 110.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -819,10 +2331,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 39.aseprite": {
+    "cantimplora_bodega 111.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -840,10 +2352,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 40.aseprite": {
+    "cantimplora_bodega 112.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -861,10 +2373,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 41.aseprite": {
+    "cantimplora_bodega 113.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -882,10 +2394,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 42.aseprite": {
+    "cantimplora_bodega 114.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -903,10 +2415,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 43.aseprite": {
+    "cantimplora_bodega 115.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -924,10 +2436,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 44.aseprite": {
+    "cantimplora_bodega 116.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -945,10 +2457,10 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 45.aseprite": {
+    "cantimplora_bodega 117.aseprite": {
       "frame": {
-        "x": 3375,
-        "y": 0,
+        "x": 674,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -966,7 +2478,7 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 46.aseprite": {
+    "cantimplora_bodega 118.aseprite": {
       "frame": {
         "x": 3236,
         "y": 0,
@@ -987,7 +2499,7 @@
       },
       "duration": 100
     },
-    "cantimplora_bodega 47.aseprite": {
+    "cantimplora_bodega 119.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -1015,8 +2527,8 @@
     "image": "cantimplora_bodega.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3376,
-      "h": 360
+      "w": 4095,
+      "h": 371
     },
     "scale": "1",
     "frameTags": [
@@ -1091,30 +2603,44 @@
         "color": "#000000ff"
       },
       {
-        "name": "vapor",
+        "name": "mosca_vola",
         "from": 10,
         "to": 21,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "bombeta",
+        "name": "mosca_va",
         "from": 22,
-        "to": 45,
+        "to": 81,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "vapor",
+        "from": 82,
+        "to": 93,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "bombeta",
+        "from": 94,
+        "to": 117,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_banc",
-        "from": 46,
-        "to": 46,
+        "from": 118,
+        "to": 118,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant",
-        "from": 47,
-        "to": 47,
+        "from": 119,
+        "to": 119,
         "direction": "forward",
         "color": "#000000ff"
       }

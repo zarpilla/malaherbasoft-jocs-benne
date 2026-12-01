@@ -171,7 +171,30 @@
           "text": "dlg.subhasta.c7788.6",
           "if": {
             "flag": "objeccio_7788"
-          }
+          },
+          "stage": [
+            {
+              "who": "holm",
+              "walk": {
+                "x": 150,
+                "y": 205
+              }
+            },
+            {
+              "who": "holm",
+              "face": "L"
+            },
+            {
+              "who": "holm",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "holm",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "holm",
@@ -236,7 +259,23 @@
           "text": "dlg.subhasta.anima.3",
           "if": {
             "flag": "objeccio_anima"
-          }
+          },
+          "stage": [
+            {
+              "who": "holm",
+              "face": "D"
+            },
+            {
+              "who": "holm",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "holm",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "holm",
@@ -310,7 +349,30 @@
           "text": "dlg.subhasta.peixos.3",
           "if": {
             "flag": "objeccio_peixos"
-          }
+          },
+          "stage": [
+            {
+              "who": "holm",
+              "walk": {
+                "x": 160,
+                "y": 185
+              }
+            },
+            {
+              "who": "holm",
+              "face": "U"
+            },
+            {
+              "who": "holm",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "holm",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "verne",

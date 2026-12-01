@@ -173,6 +173,8 @@ def persona(cv, x, yf, h=80, facing=-1, var=0, tipus='miner', hold=None, light_f
         hx, hy = x + f * sw * 0.45 + lean * 0.3, hip_y + 2 * s
     elif hold == 'got':
         hx, hy = x + f * sw * 0.9 + lean, sh_y + 9 * s
+    elif hold == 'beu':                                               # el got, a la boca
+        hx, hy = hcx + f * (head_rx + 0.6 * s), hcy + head_ry * 0.95
     elif seated:                                                      # la mà, sobre la cuixa
         hx, hy = x + f * h * 0.11, hip_y - 1.5 * s
     elif hold == 'butxaca':
@@ -187,7 +189,7 @@ def persona(cv, x, yf, h=80, facing=-1, var=0, tipus='miner', hold=None, light_f
         cv.rect(gx - 1.6 * s, gy - 0.6 * s, gx + 1.6 * s, gy + 0.6 * s, WHITEV, 2.2)   # la nansa
         cv.rect(gx - 3.0 * s + f * 2 * s, gy - 1.8 * s, gx - 1.2 * s + f * 2 * s, gy, BLUEV, 2.6)
         cv.disc(hx, hy, 1.6 * s, 1.8 * s, skin, 3.0)                  # la mà, a la nansa
-    elif hold == 'got':
+    elif hold in ('got', 'beu'):
         cv.rect(hx - 1.4 * s, hy - 4.2 * s, hx + 1.4 * s, hy - 0.8 * s, TIN, lambda xx, yy: 3.6 + lf * (xx - hx) * 0.4)
         cv.disc(hx, hy - 1.2 * s, 1.6 * s, 1.6 * s, skin, 3.0)
 

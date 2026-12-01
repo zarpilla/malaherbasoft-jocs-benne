@@ -235,7 +235,22 @@
             },
             {
               "who": "narrator",
-              "text": "sala.cantimplora_bodega.calaix.4"
+              "text": "sala.cantimplora_bodega.calaix.4",
+              "stage": [
+                {
+                  "prop": "mosca_vola",
+                  "anim": "mosca_va"
+                },
+                {
+                  "prop": "mosca_vola",
+                  "visible": true,
+                  "hold": 4.2
+                },
+                {
+                  "prop": "mosca_vola",
+                  "anim": "mosca_vola"
+                }
+              ]
             },
             {
               "who": "vet",
@@ -1143,6 +1158,19 @@
           },
           {
             "flag": "diu_aparta",
+            "is": false
+          }
+        ]
+      }
+    },
+    "mosca_vola": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "mosca_activa"
+          },
+          {
+            "flag": "mosca_activa",
             "is": false
           }
         ]

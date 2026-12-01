@@ -40,6 +40,7 @@ from hd640.rooms.ferrum_comu import (
     PANTALLA_BASE, PANTALLA_W, PANTALLA_H)
 from hd640.rooms.cantimplora_comu import Cantimplora
 from hd640.tres_d import Camera, Escena, Llum, llum_personatges
+from hd640 import mosca as M
 
 BOTTOM = 259
 HOR = 21                                           # l'horitzó a la pantalla (amagat darrere les cases)
@@ -672,21 +673,6 @@ def condensador_arreglat(cv):
                 (tap[0] - 18, 0.4, tap[2] - 16), ramp=WATER, lvl=lambda s, t, P: 2.0 + (1.6 if (s + t) % 9 < 1.5 else 0),
                 forma=lambda s, t: ((s - 18) / 18) ** 2 + ((t - 11) / 11) ** 2 <= 1)
     cv.img.alpha_composite(_sobre(toll))
-    # i la canalla del piquet hi fa cua amb gots: dos criatures dretes, de cara a l'aixeta
-    kw = dict(cap=4.6, ample=0.085)
-
-    def dues(c):
-        PL.persona_c(c, 100, 120, h=66, facing=1, var=4, tipus='nen', light_from=1, hold='got', **kw)
-        PL.persona_c(c, 160, 120, h=62, facing=1, var=1, tipus='nena', light_from=1, hold='got', **kw)
-    criatures = _pla(dues)
-    for n, (fx, dx, dz) in enumerate(((100, -44, -4), (160, -66, 0))):
-        img = criatures.crop((fx - 20, 40, fx + 20, 124))
-        peu = (tap[0] + dx, 0, tap[2] + dz)
-
-        def cua(e2, img=img, peu=peu, n=n):
-            ombra(e2, peu[0], peu[2], 7, 10, 0.4)
-            e2.sprite(f'cua{n}', img, (20, 80), peu, escala_img=KP)
-        cv.img.alpha_composite(_sobre(cua))
 
 
 def pantalla_mosca(cv):
@@ -756,7 +742,89 @@ def _frames_goteig():
     return frames
 
 
-ANIMS = {'foc': {'frames': _frames_foc, 'frameDuration': 110},
+# La canalla del piquet, que hi fa cua amb gots i beu (tasca 304): un decorat propi (`piquet_beu`, en bucle: l'un beu i
+# l'altra s'espera; després, al revés), amb una altra etiqueta per a quan hi arriben corrents (`arriben`).
+_CUA = (('nen', 4, 66, -44, -4), ('nena', 1, 62, -78, 0), ('nen', 2, 58, -112, -8))      # tipus, variant, alçada, lloc (des de l'aixeta)
+
+
+def _aixeta():
+    x0, x1, _ = PL.COND
+    return _cond_punt(-(x1 - x0 + 2) * KP / 2 + 12.5, 12)
+
+
+@functools.lru_cache(maxsize=None)
+def _criatura(k, hold, pas=0):
+    """Una criatura de la cua (40×84, els peus a (20, 80)). `pas` 1: l'altra cama al davant."""
+    tipus, var, h, _, _ = _CUA[k]
+
+    def fn(c):
+        PL.persona_c(c, 100, 120, h=h, facing=1, var=var, tipus=tipus, light_from=1, hold=hold, cap=4.6, ample=0.085)
+    img = _pla(fn).crop((80, 40, 120, 124))
+    if pas:
+        cames = img.crop((0, 60, 40, 84)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        img = img.copy()
+        img.paste(cames, (1, 60))
+    return img
+
+
+def _posa_criatura(img, k, hold, x, z, pas=0, bot=0.0):
+    def fn(e2):
+        ombra(e2, x, z, 7, 10, 0.4)
+        e2.sprite(f'cua{k}', _criatura(k, hold, pas), (20, 80), (x, bot, z), escala_img=KP)
+    img.alpha_composite(_sobre(fn))
+
+
+def _frames_beu(n=24):
+    tx, _, tz = _aixeta()
+    out = []
+    for i in range(n):
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        for k in (2, 1, 0):
+            beu = (2 <= i < 9 and k == 0) or (10 <= i < 16 and k == 1) or (18 <= i < 23 and k == 2)
+            _posa_criatura(img, k, 'beu' if beu else 'got', tx + _CUA[k][3], tz + _CUA[k][4], bot=1.0 if beu and i % 3 == 0 else 0.0)
+        out.append(img)
+    return out
+
+
+def _frames_arriben(n=22):
+    tx, _, tz = _aixeta()
+    out = []
+    for i in range(n):
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        for k in (2, 1, 0):
+            t = max(0.0, min(1.0, (i - k * 3) / (n - 1 - 6)))
+            x1, z1 = tx + _CUA[k][3], tz + _CUA[k][4]
+            x0, z0 = tx - 250, tz - 70
+            if t <= 0:
+                continue
+            _posa_criatura(img, k, 'got', x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, pas=(i // 2) % 2 if t < 1 else 0,
+                           bot=2.0 if t < 1 and i % 2 else 0.0)
+        out.append(img)
+    return out
+
+
+# La Mosca, a l'entrevista de feina: va fins a la pantalla de la font, s'hi planta (la pantalla la mira de dalt a baix)
+# i torna amb qui l'ha enviada.
+_MIDA = (W, H)
+_LLUM_MOSCA = (0.86, 0.78, 0.72)
+_DAVANT = (366, 134, 0.95)
+
+
+def _frames_mosca_va():
+    return M.vol(_MIDA, [(336, 150, 0.9), (322, 118, 0.95), (352, 96, 0.95), (388, 112, 1.0), _DAVANT], 24, _LLUM_MOSCA)
+
+
+def _frames_mosca_torna():
+    return M.vol(_MIDA, [_DAVANT, (392, 108, 1.0), (352, 94, 0.95), (324, 120, 0.95), (338, 152, 0.9)], 18, _LLUM_MOSCA)
+
+
+ANIMS = {'piquet_beu': {'frames': _frames_beu, 'frameDuration': 170, 'zIndex': 5},
+         'arriben': {'frames': _frames_arriben, 'frameDuration': 110, 'loop': False, 'prop': 'piquet_beu'},
+         'mosca_vola': {'frames': lambda: M.quieta(_MIDA, *_DAVANT, n=16, girada=-1, llum=_LLUM_MOSCA, alcada=5),
+                        'frameDuration': 90, 'zIndex': 40},
+         'mosca_va': {'frames': _frames_mosca_va, 'frameDuration': 80, 'loop': False, 'prop': 'mosca_vola'},
+         'mosca_torna': {'frames': _frames_mosca_torna, 'frameDuration': 80, 'loop': False, 'prop': 'mosca_vola'},
+         'foc': {'frames': _frames_foc, 'frameDuration': 110},
          'fum': {'frames': _frames_fum, 'frameDuration': 160},
          'goteig': {'frames': _frames_goteig, 'frameDuration': 120}}
 
@@ -776,7 +844,8 @@ def _v(x, z):
 
 FRONT = [
     {'id': 'davant', 'mask': _amo({'primer_pla', 'cables'}), 'baseline': 999, 'zIndex': 20},
-    {'id': 'davant_font', 'mask': _amo({'font'}), 'baseline': _v(FONT[0], FONT[1]), 'zIndex': 20},
+    {'id': 'davant_font', 'mask': _amo({'font'}), 'baseline': _v(FONT[0], FONT[1]), 'zIndex': 20,
+     'props': ('pantalla_mosca',)},                  # (si no, la capa tapava la pantalla nova: 304)
     {'id': 'davant_bido', 'mask': _amo({'bido'}), 'baseline': _v(*BIDO), 'zIndex': 20},
     *[{'id': f'davant_nen{i}', 'mask': _amo({f'nen{i}'}), 'baseline': _v(*p), 'zIndex': 20} for i, p in enumerate(NENS)],
     {'id': 'davant_pancarta', 'mask': _amo({'pancarta'}),
@@ -785,7 +854,7 @@ FRONT = [
     {'id': 'davant_rampa', 'mask': _amo({'rampa'}), 'baseline': _v(*NAU.terra(sum(PORTA_L) / 2, RAMPA_OUT * 0.75)),
      'zIndex': 20},
     {'id': 'davant_condensador', 'mask': _amo({'cond', 'cond_cos', 'cond_diposit'}), 'baseline': _v(COND[0], COND[1] - 14),
-     'zIndex': 20},
+     'zIndex': 20, 'props': ('condensador_arreglat', 'goteig', 'piquet_beu')},    # (la canalla que hi beu, davant: 304)
 ]
 
 

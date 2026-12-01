@@ -3335,7 +3335,22 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.cantimplora_bodega.calaix.4"
+                    "text": "sala.cantimplora_bodega.calaix.4",
+                    "stage": [
+                      {
+                        "prop": "mosca_vola",
+                        "anim": "mosca_va"
+                      },
+                      {
+                        "prop": "mosca_vola",
+                        "visible": true,
+                        "hold": 4.2
+                      },
+                      {
+                        "prop": "mosca_vola",
+                        "anim": "mosca_vola"
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -4243,6 +4258,19 @@
                 },
                 {
                   "flag": "diu_aparta",
+                  "is": false
+                }
+              ]
+            }
+          },
+          "mosca_vola": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "mosca_activa"
+                },
+                {
+                  "flag": "mosca_activa",
                   "is": false
                 }
               ]
@@ -5665,23 +5693,57 @@
                     "text": "sala.ferrum_carrer.font.mosca.1",
                     "if": {
                       "protagonist": "vet"
-                    }
+                    },
+                    "stage": [
+                      {
+                        "prop": "pantalla_mosca",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "player",
                     "text": "sala.ferrum_carrer.font.mosca.1.iri",
                     "if": {
                       "protagonist": "iri"
-                    }
+                    },
+                    "stage": [
+                      {
+                        "prop": "pantalla_mosca",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.ferrum_carrer.font.mosca.2"
+                    "text": "sala.ferrum_carrer.font.mosca.2",
+                    "stage": [
+                      {
+                        "prop": "mosca_vola",
+                        "anim": "mosca_va"
+                      },
+                      {
+                        "prop": "mosca_vola",
+                        "visible": true,
+                        "hold": 2
+                      },
+                      {
+                        "prop": "mosca_vola",
+                        "anim": "mosca_vola"
+                      }
+                    ],
+                    "sound": "mosca"
                   },
                   {
                     "who": "narrator",
                     "text": "sala.ferrum_carrer.font.mosca.3",
-                    "sound": "bip"
+                    "sound": "bip",
+                    "stage": [
+                      {
+                        "prop": "pantalla_mosca",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -5691,7 +5753,18 @@
                         "giveItem": "targeta_verne"
                       }
                     ],
-                    "itemsNow": true
+                    "itemsNow": true,
+                    "stageAfter": [
+                      {
+                        "prop": "mosca_vola",
+                        "anim": "mosca_torna",
+                        "hold": 1.5
+                      },
+                      {
+                        "prop": "mosca_vola",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -5803,16 +5876,57 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.ferrum_carrer.condensador.targeta.1"
+                    "text": "sala.ferrum_carrer.condensador.targeta.1",
+                    "stage": [
+                      {
+                        "prop": "condensador_arreglat",
+                        "visible": false
+                      },
+                      {
+                        "prop": "goteig",
+                        "visible": false
+                      },
+                      {
+                        "prop": "piquet_beu",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
                     "text": "sala.ferrum_carrer.condensador.targeta.2",
-                    "sound": "condensador"
+                    "sound": "condensador",
+                    "stage": [
+                      {
+                        "prop": "condensador_arreglat",
+                        "visible": true
+                      },
+                      {
+                        "prop": "goteig",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.ferrum_carrer.condensador.10"
+                    "text": "sala.ferrum_carrer.condensador.10",
+                    "stage": [
+                      {
+                        "prop": "piquet_beu",
+                        "anim": "arriben"
+                      },
+                      {
+                        "prop": "piquet_beu",
+                        "visible": true,
+                        "hold": 1.6
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "piquet_beu",
+                        "anim": "piquet_beu"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -6194,6 +6308,24 @@
           "goteig": {
             "visibleIf": {
               "flag": "condensador_arreglat"
+            }
+          },
+          "piquet_beu": {
+            "visibleIf": {
+              "flag": "condensador_arreglat"
+            }
+          },
+          "mosca_vola": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "mosca_activa"
+                },
+                {
+                  "flag": "mosca_activa",
+                  "is": false
+                }
+              ]
             }
           }
         }
@@ -20125,7 +20257,50 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.bru.promesa.5"
+                "text": "dlg.bru.promesa.5",
+                "stage": [
+                  {
+                    "who": "bru",
+                    "walk": {
+                      "x": 478,
+                      "y": 177
+                    }
+                  },
+                  {
+                    "who": "bru",
+                    "face": "U"
+                  },
+                  {
+                    "who": "bru",
+                    "gest": "Fa",
+                    "hold": 0.9
+                  },
+                  {
+                    "who": "bru",
+                    "gest": null
+                  },
+                  {
+                    "who": "bru",
+                    "walk": {
+                      "x": 309,
+                      "y": 169
+                    }
+                  },
+                  {
+                    "who": "bru",
+                    "face": "D"
+                  },
+                  {
+                    "who": "bru",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "bru",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "bru",
@@ -27797,7 +27972,30 @@
                 "text": "dlg.subhasta.c7788.6",
                 "if": {
                   "flag": "objeccio_7788"
-                }
+                },
+                "stage": [
+                  {
+                    "who": "holm",
+                    "walk": {
+                      "x": 150,
+                      "y": 205
+                    }
+                  },
+                  {
+                    "who": "holm",
+                    "face": "L"
+                  },
+                  {
+                    "who": "holm",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "holm",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "holm",
@@ -27862,7 +28060,23 @@
                 "text": "dlg.subhasta.anima.3",
                 "if": {
                   "flag": "objeccio_anima"
-                }
+                },
+                "stage": [
+                  {
+                    "who": "holm",
+                    "face": "D"
+                  },
+                  {
+                    "who": "holm",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "holm",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "holm",
@@ -27936,7 +28150,30 @@
                 "text": "dlg.subhasta.peixos.3",
                 "if": {
                   "flag": "objeccio_peixos"
-                }
+                },
+                "stage": [
+                  {
+                    "who": "holm",
+                    "walk": {
+                      "x": 160,
+                      "y": 185
+                    }
+                  },
+                  {
+                    "who": "holm",
+                    "face": "U"
+                  },
+                  {
+                    "who": "holm",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "holm",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "verne",

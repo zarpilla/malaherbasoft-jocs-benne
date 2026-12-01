@@ -35,6 +35,7 @@ from hd.personatges import diu
 from hd640.rooms import cantimplora_bodega_pla_comu as PL
 from hd640.rooms.nau_comu import OLIVE, SAFETY, STEELN, DECKP, BLACKT, REDK, WOODB
 from hd640.tres_d import Camera, Escena, Llum, llum_personatges
+from hd640 import mosca as M
 
 # Art a 1× (640×360), com el pont: les textures (la bodega plana) també són a 1×.
 from hd.pix import Canvas  # noqa: E402,F811
@@ -565,7 +566,21 @@ def _frames_bombeta():
     return [off if f in (5, 7) else buit for f in range(24)]
 
 
+# La Mosca es desperta (tasca 304): surt del calaix de la Vet, fa una volta a la bodega i se li atura a l'espatlla.
+_MIDA = (W, H)
+_LLUM_MOSCA = (0.92, 0.9, 0.82)
+_ESPATLLA = (476, 114, 0.75)
+
+
+def _frames_mosca_va():
+    return M.vol(_MIDA, [(468, 112, 0.6), (452, 86, 0.75), (400, 60, 0.8), (320, 70, 0.8), (232, 62, 0.85), (150, 100, 0.95),
+                         (200, 168, 1.15), (320, 190, 1.2), (440, 160, 1.1), (530, 110, 0.9), (512, 84, 0.85), _ESPATLLA], 60,
+                 _LLUM_MOSCA)
+
+
 ANIMS = {
+    'mosca_vola': {'frames': lambda: M.quieta(_MIDA, *_ESPATLLA, n=12, girada=-1, llum=_LLUM_MOSCA), 'frameDuration': 90, 'zIndex': 40},
+    'mosca_va': {'frames': _frames_mosca_va, 'frameDuration': 70, 'loop': False, 'prop': 'mosca_vola'},
     'vapor': {'frames': _frames_vapor, 'frameDuration': 140},
     'bombeta': {'frames': _frames_bombeta, 'frameDuration': 160},
 }

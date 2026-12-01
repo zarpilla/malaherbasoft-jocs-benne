@@ -711,10 +711,11 @@
       "animations": {
         "condensador_arreglat": {}
       },
-      "zIndex": 4,
+      "zIndex": 23,
       "visible": false,
       "alpha": 1,
-      "clickable": false
+      "clickable": false,
+      "baseline": 170
     },
     {
       "id": "goteig",
@@ -725,10 +726,11 @@
           "frameDuration": 120
         }
       },
-      "zIndex": 4,
+      "zIndex": 23,
       "visible": false,
       "alpha": 1,
-      "clickable": false
+      "clickable": false,
+      "baseline": 170
     },
     {
       "id": "foc",
@@ -872,7 +874,49 @@
       "animations": {
         "pantalla_mosca": {}
       },
-      "zIndex": 4,
+      "zIndex": 27,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 198
+    },
+    {
+      "id": "piquet_beu",
+      "tag": "piquet_beu",
+      "animations": {
+        "piquet_beu": {
+          "loop": true,
+          "frameDuration": 170
+        },
+        "arriben": {
+          "loop": false,
+          "frameDuration": 110
+        }
+      },
+      "zIndex": 23,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 170
+    },
+    {
+      "id": "mosca_vola",
+      "tag": "mosca_vola",
+      "animations": {
+        "mosca_vola": {
+          "loop": true,
+          "frameDuration": 90
+        },
+        "mosca_va": {
+          "loop": false,
+          "frameDuration": 80
+        },
+        "mosca_torna": {
+          "loop": false,
+          "frameDuration": 80
+        }
+      },
+      "zIndex": 40,
       "visible": false,
       "alpha": 1,
       "clickable": false

@@ -264,7 +264,50 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.bru.promesa.5"
+          "text": "dlg.bru.promesa.5",
+          "stage": [
+            {
+              "who": "bru",
+              "walk": {
+                "x": 478,
+                "y": 177
+              }
+            },
+            {
+              "who": "bru",
+              "face": "U"
+            },
+            {
+              "who": "bru",
+              "gest": "Fa",
+              "hold": 0.9
+            },
+            {
+              "who": "bru",
+              "gest": null
+            },
+            {
+              "who": "bru",
+              "walk": {
+                "x": 309,
+                "y": 169
+              }
+            },
+            {
+              "who": "bru",
+              "face": "D"
+            },
+            {
+              "who": "bru",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "bru",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "bru",

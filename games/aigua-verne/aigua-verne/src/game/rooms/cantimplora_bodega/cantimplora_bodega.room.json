@@ -704,6 +704,24 @@
         "y": 101
       },
       "description": "la llauna d'oli"
+    },
+    {
+      "id": "mosca_vola",
+      "tag": "mosca_vola",
+      "animations": {
+        "mosca_vola": {
+          "loop": true,
+          "frameDuration": 90
+        },
+        "mosca_va": {
+          "loop": false,
+          "frameDuration": 70
+        }
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
