@@ -517,7 +517,7 @@
       "animations": {
         "davant_piles": {}
       },
-      "zIndex": 21,
+      "zIndex": 22,
       "baseline": 155
     },
     {
@@ -529,7 +529,7 @@
       "animations": {
         "davant_aquari": {}
       },
-      "zIndex": 22,
+      "zIndex": 24,
       "baseline": 166
     },
     {
@@ -541,7 +541,7 @@
       "animations": {
         "davant_taula": {}
       },
-      "zIndex": 23,
+      "zIndex": 26,
       "baseline": 182
     },
     {
@@ -553,7 +553,7 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 25,
+      "zIndex": 30,
       "baseline": 999
     },
     {
@@ -565,7 +565,7 @@
       "animations": {
         "davant_piles2": {}
       },
-      "zIndex": 24,
+      "zIndex": 28,
       "baseline": 185
     }
   ],
@@ -593,8 +593,8 @@
     {
       "instanceId": "juana-1",
       "definition": "juana/juana.character.json",
-      "x": 440,
-      "y": 173,
+      "x": 446,
+      "y": 174,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

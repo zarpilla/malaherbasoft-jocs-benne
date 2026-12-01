@@ -1013,6 +1013,34 @@ WOOD = M((22, 12, 10), (46, 26, 18), (78, 46, 28), (112, 70, 40), (146, 98, 58),
 WOOD_PALE = M((34, 26, 22), (70, 54, 40), (110, 88, 62), (150, 124, 88), (188, 162, 118), (218, 198, 156), dith=0.0)
 
 
+def _chair_34(wood):
+    """La cadira en 3/4 (mirant a l'esquerra i a la càmera), darrere la figura: el seient, les potes i el respatller, a la dreta
+    i enrere. Coordenades d'abans de girar la figura."""
+    def hook(fg, p, spec):
+        sy = spec['seu'] + 3.4
+        for x, y0, y1, d in ((24.0, sy - 2, 78.5, -1.3), (36.6, sy - 1, 80.5, -0.8)):          # les potes del darrere
+            fg.limb((x, y0), (x, y1), 1.0, 1.0, wood, 2.0 + d, cont=(0.0, 0.6))
+        for x, dy in ((25.0, -23), (37.2, -22)):                                                # el respatller
+            fg.limb((x - 0.6, sy - 1), (x + 0.8, sy + dy), 1.1, 1.0, wood, 2.2, cont=(0.0, 0.6))
+        for dy in (-21, -15, -9):
+            fg.limb((25.4, sy + dy), (37.6, sy + dy + 1), 1.0, 1.0, wood, 2.6, cont=(0.0, 0.6))
+        fg.poly([(13.0, sy + 1.4), (23.0, sy - 2.2), (37.4, sy - 1.0), (33.0, sy + 3.4), (14.0, sy + 3.8)], wood, 2.9, amp=0.6,
+                cont=(0.0, 0.9))
+        for x, y1, d in ((14.6, 82.0, 0.1), (32.2, 83.0, -0.2)):                                # les del davant
+            fg.limb((x, sy + 2), (x, y1), 1.1, 1.0, wood, 2.3 + d, cont=(0.0, 0.6))
+        fg.limb((15.0, (sy + 84) / 2), (32.0, (sy + 85) / 2), 0.7, 0.7, wood, 1.9)
+    return hook
+
+
+def seated_34(spec, hipy, wood, **bracos):
+    """La mateixa persona, asseguda en 3/4 en una cadira (la cadira forma part del sprite)."""
+    hk = dict(spec.get('hooks', {}))
+    hk['hair_back'] = hooks(_chair_34(wood), *([hk['hair_back']] if 'hair_back' in hk else []))
+    posa = dict(_DRETA, hipx=0, shx=0, el=[(12.8, 41.2), (36.2, 41.2)], wr=[(18.0, 50.4), (28.4, 51.0)], cap=(0, 0))
+    posa.update(bracos)
+    return dict(spec, seu=hipy, hooks=hk, posa=posa, mans_davant=True)
+
+
 def seated(spec, hipy=61, wood=WOOD):
     """La mateixa persona, asseguda de perfil en una cadira (la cadira forma part del sprite)."""
     hk = dict(spec.get('hooks', {}))
@@ -1849,6 +1877,16 @@ def quim_over(fg, p, spec):
         fg.ell(24.5, 28.2 + b, 4.6, 2.4, KNIT, 2.8, amp=1.2, cont=(0.2, 0.8))
     if 'seated' in spec:
         _umbrella(fg, p)
+    elif 'seu' in spec:
+        _umbrella_34(fg, p)
+
+
+def _umbrella_34(fg, p):
+    """El paraigua tancat, dret davant dels genolls, amb les dues mans al mànec."""
+    x, y = (p.wrist[0][0] + p.wrist[1][0]) / 2 - 0.6, min(p.wrist[0][1], p.wrist[1][1])
+    fg.poly([(x - 1.4, y + 5), (x + 1.6, y + 5), (x + 1.0, 76), (x + 0.1, 83), (x - 0.8, 76)], UMBRELLA, 2.4, amp=0.6, cont=(0.0, 0.8))
+    fg.limb((x, y + 5), (x, y - 2.4), 0.9, 0.9, WOOD, 2.6)
+    fg.ell(x + 1.4, y - 2.8, 1.6, 1.3, WOOD, 2.8, amp=1.0)
 
 
 def _umbrella(fg, p):
@@ -1877,7 +1915,11 @@ NPCS = {
 ROBES = {'verne': VERNE_ROBA}
 # Qui seu: (la fusta de la cadira, l'alçada del maluc). La Juana, en un tamboret alt; en Quim, en una cadira baixa de
 # boga (tasca 358: amb la del tamboret feia tanta alçada com una persona dreta).
-SEUEN = {'juana': (WOOD_PALE, 61), 'quim': (WOOD, 69)}
+SEUEN = {'juana': (WOOD_PALE, 59), 'quim': (WOOD, 69)}
+
+
+# En Quim, amb les dues mans al mànec del paraigua; la Juana, a la falda.
+SEUEN_BRACOS = {'quim': dict(wr=[(20.6, 48.0), (25.8, 47.6)], el=[(12.4, 41.6), (35.0, 42.0)], shy=[1.4, 1.4], cap=(-0.4, 1.0), gepa=True)}
 
 
 def npc(cid, facing, talk=False, walk=None, roba=''):
@@ -1886,9 +1928,9 @@ def npc(cid, facing, talk=False, walk=None, roba=''):
 
 
 def npc_seu(cid, talk=False):
-    """Assegut de perfil (mirant a l'esquerra) en una cadira; la boca es mou."""
+    """Assegut en 3/4 (mirant a l'esquerra i a la càmera) en una cadira; la boca es mou."""
     fusta, maluc = SEUEN[cid]
-    return person(seated(NPCS[cid], maluc, fusta), 'L', talk=talk)
+    return person(seated_34(NPCS[cid], maluc, fusta, **SEUEN_BRACOS.get(cid, {})), 'DL', talk=talk)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

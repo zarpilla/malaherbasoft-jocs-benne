@@ -8,7 +8,8 @@ de la barca; a dalt, el fons de la barca fa de sostre, una volta baixa amb la qu
 pugen per la paret i s'hi corben com les d'una balena. A la paret del fons, la **prestatgeria** plena de llibres (un
 volum separat de la paret), l'**ull de bou** amb el raig de llum on balla la pols, i els **mapes** del mar clavats, amb
 el gràfic on la línia només baixa. Al mig, separada i girada, la taula de la Juana, amb la ràdio, papers i una tassa, i
-la **làmpada** de petroli penjada de la quilla; al costat, el tamboret. A la dreta, l'**aquari** buit damunt del moble,
+la **làmpada** de petroli penjada de la quilla; al costat hi seu la Juana (la cadira és
+al seu sprite). A la dreta, l'**aquari** buit damunt del moble,
 també girat, amb el rètol «PER QUAN TORNIN»; al racó, l'estufa i el tub que puja. Piles de llibres per terra, la
 catifa de drap, i en primer pla el puntal fosc que aguanta la quilla i una pila de llibres a contrallum.
 
@@ -42,7 +43,7 @@ SP = 150                                           # on la paret del fons comen�
 ZK, YK = 150.0, 206.0                              # la quilla (el cim de la volta)
 PORTA = (150.0, 214.0, 126.0)                      # la porta, al mirall de popa: z0, z1 i l'alçada
 TAULA = (282.0, 170.0, 0.3)                        # la taula: el centre (x, z) i el gir
-TW, TD, TH = 128.0, 58.0, 70.0
+TW, TD, TH = 128.0, 58.0, 48.0                         # (una persona dreta fa ≈98: a 70, la taula li arribava al pit)
 LAMP = (276.0, 150.0, 174.0)                       # el vidre de la làmpada (penja de la quilla)
 ULL = (240, 104)                                   # (al pla, x 300: la paret és 60 més a l'esquerra)
 DX = 60                                            # (la paret del pla, desplaçada cap a l'esquerra)                               # l'ull de bou, a la paret del fons (x, y)
@@ -237,13 +238,10 @@ def taula(e, tex):
                           'dreta': {'ramp': WOODI, 'lvl': 2.6}})
     r = P(28, 12, TH + 22)
     e.cable('taula', [r, (r[0] + 6, r[1] + 16, r[2] + 4)], STEELA, 4.6, gruix=0.8)
-    # el tamboret
+    # on seu la Juana: només l'ombra (la cadira és al seu sprite; un tamboret pintat aquí li quedava davant del pit)
     sx, sz = P(TW / 2 + 22, -6)[0], P(TW / 2 + 22, -6)[2]
     e.foscor('ombra', (sx - 18, 0.6, sz + 14), (sx + 18, 0.6, sz + 14), (sx + 18, 0.6, sz - 14), (sx - 18, 0.6, sz - 14),
              lambda s, t: 0.5 * max(0.0, 1 - ((s - 18) / 18) ** 2 - ((t - 14) / 14) ** 2) * 1.6)
-    for a, b in ((-8, -6), (8, -6), (0, 8)):
-        e.caixa('taula', sx + a - 1.5, sx + a + 1.5, 0, 40, sz + b - 1.5, sz + b + 1.5, RIB, 3.4)
-    e.caixa_girada('taula', sx, sz, 26, 22, 4, ang + 0.4, WOODI, 4.8, y0=40)
 
 
 def tamboret():
@@ -568,7 +566,7 @@ GEOMETRIA = {
         'finestra': {'rect': _rect_mon((ULL[0] - 22, ULL[1] + 22, ZW), (ULL[0] + 22, ULL[1] - 22, ZW)),
                      'walk': _p(ULL[0], 236)},
     },
-    'spawns': {'juana': _p(_TB[0] + 6, _TB[1] - 14), 'iri': _p(160, 120), 'vet': _p(230, 92)},
+    'spawns': {'juana': _p(_TB[0] + 12, _TB[1] - 16), 'iri': _p(160, 120), 'vet': _p(230, 92)},
     'walkable': _WALK,
     'forats': [_caixa_terra(TAULA[0], TAULA[1], TW, TD, TAULA[2], 6), _caixa_terra(AQUARI[0], AQUARI[1], 104, 44,
                                                                                 AQUARI[2], 8),
