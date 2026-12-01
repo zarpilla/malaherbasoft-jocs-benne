@@ -605,12 +605,250 @@ def _amunt(p, k):
         p.wrist[i] = lerp(p.wrist[i], (sx + side * 0.5, sy - 18.0))
 
 
+# ─── Postures de repòs (tasca 363) ──────────────────────────────────────────
+#
+# Sense postura, tothom és la mateixa silueta: dret, amb els braços enganxats i els peus junts. `spec['posa']` és una
+# d'aquestes (les posa draw_characters.py als fulls; les sales que pinten gent no en fan servir). Coordenades de disseny:
+#   el, wr, kn, an   colzes, canells, genolls i turmells de cara ([esquerra de la pantalla, dreta])
+#   hipx, shx        el pes en una cama: quant es desplacen de costat el maluc i les espatlles (_decanta)
+#   shy, cap         alçada de cada espatlla, i (dx, dy) del cap
+#   cos              amplades del tronc (torso_edges), també caminant
+#   back             el que canvia d'esquena (U i UL)
+#   side             de perfil: ((colze), (canell)) del braç del davant i del del fons, des de l'espatlla;
+#                    legs_side i cap_side, les cames i el cap
+#   junts            les mans són davant del cos (d'esquena no es veuen); agafa: una mà agafa l'altre braç
+#   baixa, gepa      espatlles caigudes, i l'esquena corbada (d'esquena, també caminant)
+POSES = {
+    'iri': dict(el=[(11.6, 40.5), (41.5, 39.0)], wr=[(12.2, 50), (35.0, 46.0)], kn=[(18.6, 66), (28.6, 66)],
+                an=[(18.6, 79.6), (28.6, 80)], hipx=1.5, shx=-0.8, shy=[0.9, -0.4], cap=(-0.6, 0),
+                side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))]),
+    # (la mà al clatell; abans, un braç creuat i un braç a la panxa: cap dels dos no s'entenia)
+    'vet': dict(el=[(13.0, 41.4), (40.2, 36.8)], wr=[(12.6, 50.8), (33.2, 28.6)], kn=[(21.0, 66), (29.0, 65.8)],
+                an=[(20.8, 80), (29.4, 79.7)], hipx=-0.7, shx=0.4, shy=[0.1, -0.6], cap=(0.6, 0.5),
+                cos=dict(chest=9.2, waist=7.0, hip=8.2),
+                back=dict(hipx=0.4, shx=0.0, shy=[0.4, -0.6], cap=(0.2, 0.3), kn=[(20.4, 65.8), (28.2, 66)],
+                          an=[(20.2, 79.7), (28.2, 80)], el=[(12.6, 41.6), (40.2, 36.8)], wr=[(12.4, 50.8), (32.0, 28.4)]),
+                side=[((-5.2, 8.6), (0.4, 0.6)), ((0.8, 10.4), (1.6, 19.8))],
+                legs_side=[(0, -1.0, -1.4), (0, 0.4, 0.8)], cap_side=(-0.2, 0.4)),
+    'directora': dict(el=[(12.6, 40.6), (36.4, 40.6)], wr=[(21.4, 46.8), (27.6, 46.8)], kn=[(22.2, 66), (27.0, 66)],
+                      an=[(22.6, 80), (27.2, 80)], hipx=0, shx=0, shy=[-0.4, -0.4], cap=(0, -1.0), junts=True,
+                      cos=dict(chest=9.2, waist=6.6, hip=8.0),
+                      back=dict(hipx=0.7, shx=-0.3, shy=[-0.2, -0.5], cap=(-0.5, -1.0), kn=[(20.8, 66), (27.8, 66)],
+                                an=[(20.4, 80), (28.2, 79.6)], el=[(11.8, 40.4), (37.2, 40.8)], wr=[(19.6, 47.8), (29.4, 48)]),
+                      side=[((1.0, 10.6), (-6.4, 17.0)), ((0.0, 10.4), (-7.0, 16.6))]),
+    'mos': dict(el=[(12.6, 42), (36.4, 42)], wr=[(21.4, 45.5), (27.4, 46.3)], kn=[(20.2, 66.3), (28.4, 66.3)],
+                an=[(20.4, 80), (28.4, 80)], hipx=0.3, shx=-0.4, shy=[1.2, 1.4], cap=(-0.1, 1.6), junts=True, baixa=True,
+                gepa=True, cos=dict(chest=8.8, waist=8.2, hip=8.8),
+                back=dict(hipx=-0.4, shx=0.4, cap=(0.3, 2.2), shy=[1.5, 1.1], kn=[(20.2, 66.2), (28.4, 66.4)],
+                          an=[(20.2, 80), (28.4, 80)], el=[(12.4, 42.4), (36.6, 42)], wr=[(17.5, 47), (31.5, 47)]),
+                side=[((-1.5, 10), (-7.5, 15.5)), ((-2.5, 10), (-8.5, 15))], cap_side=(-2.0, 1.4)),
+    # l'inspector: una mà a la solapa, l'altra penja; la mecànica: les dues mans als malucs; la guàrdia: al cinturó
+    'sic': dict(el=[(12.4, 41.0), (37.6, 41.2)], wr=[(11.8, 51.0), (30.6, 36.6)], kn=[(20.2, 66), (28.6, 66)],
+                an=[(20.0, 80), (28.8, 79.8)], hipx=0.4, shx=-0.2, shy=[0.2, 0.0], cap=(0, -0.3),
+                back=dict(el=[(12.2, 41.2), (37.0, 41.0)], wr=[(22, 44), (37.4, 51.0)], agafa=True),
+                side=[((0.6, 10.4), (-5.2, 5.4)), ((-1.2, 10.4), (-2.0, 20.2))]),
+    'mira': dict(el=[(8.6, 39.4), (40.6, 39.4)], wr=[(14.0, 46.2), (35.2, 46.2)], kn=[(19.2, 66), (29.8, 66)],
+                 an=[(18.4, 80), (30.4, 80)], hipx=0.5, shx=-0.3, shy=[-0.2, 0.2], cap=(-0.3, 0),
+                 side=[((5.4, 9.6), (0.4, 16.6)), ((4.6, 9.6), (0.0, 16.4))]),
+    'guardia': dict(el=[(10.0, 40.6), (39.2, 40.6)], wr=[(18.0, 45.8), (31.2, 45.8)], kn=[(19.0, 66), (30.0, 66)],
+                    an=[(17.8, 80), (31.0, 80)], hipx=0, shx=0, shy=[-0.3, -0.3], cap=(0, -0.4), junts=True,
+                    cos=dict(chest=10.2, waist=8.0, hip=8.8),
+                    back=dict(el=[(10.6, 39.2), (38.4, 39.2)], wr=[(17, 40.6), (32, 40.6)]),
+                    side=[((1.6, 10.4), (-5.2, 15.6)), ((0.8, 10.4), (-5.6, 15.2))]),
+}
+
+
+# Quiet no vol dir sempre igual: cada personatge té una postura de base (`posa`) i una altra que fa de tant en tant
+# (`gest`, l'animació `Posa` dels fulls, per `idleActions`). L'Iri i la Vet, de base, relaxades (REPOS), i el gest és la
+# postura de POSES; els secundaris, al revés: la de POSES de base, i de tant en tant la deixen anar (ALTRES).
+_PENJA = dict(el=[(13.0, 41.0), (36.0, 41.0)], wr=[(12.8, 50.4), (36.2, 50.4)],
+              side=[((1.5, 10.4), (0.0, 19.8)), ((-1.5, 10.4), (-2.2, 19.8))], junts=False, agafa=False)
+
+
+def _amb_bracos(o, **bracos):
+    """La postura `o` amb uns altres braços (també d'esquena)."""
+    b = {**_PENJA, **bracos}
+    n = {**o, **b}
+    if 'back' in o:
+        n['back'] = {k: v for k, v in o['back'].items() if k not in ('el', 'wr', 'agafa')}
+    return n
+
+
+REPOS = {
+    'iri': _amb_bracos({**POSES['iri'], 'hipx': 0.8, 'shx': -0.4, 'shy': [0.4, -0.2], 'cap': (-0.3, 0)},
+                       el=[(12.2, 41.0), (36.8, 40.8)], wr=[(11.8, 50.4), (37.4, 50.2)]),
+    'vet': _amb_bracos({**POSES['vet'], 'shy': [0.1, 0.5], 'cap': (0.4, 0.4)}, el=[(13.0, 41.4), (36.4, 41.2)], wr=[(12.6, 50.8), (36.2, 50.8)],
+                       side=[((1.4, 10.4), (0.2, 19.8)), ((0.8, 10.4), (1.6, 19.8))]),
+}
+ALTRES = {n: _amb_bracos(POSES[n]) for n in ('directora', 'sic', 'mira', 'guardia')}
+ALTRES['mos'] = {**POSES['mos'], 'el': [(12.6, 42), (36.2, 41.6)], 'wr': [(22.0, 46.2), (29.6, 33.6)],   # una mà a la barba
+                 'side': [((-1.8, 10.2), (-6.4, 2.6)), ((-2.5, 10), (-8.0, 15.4))],
+                 'back': {**POSES['mos']['back']}}
+
+
+def _barreja(a, b, k):
+    """La postura entre `a` i `b` (k de 0 a 1): braços, cames, pes i cap. El cos (cos, gepa...) és el d'`a`."""
+    def m(u, v):
+        if isinstance(u, (list, tuple)):
+            return type(u)(m(x, y) for x, y in zip(u, v))
+        return u + (v - u) * k
+    o = dict(a)
+    for c in ('el', 'wr', 'kn', 'an', 'hipx', 'shx', 'shy', 'cap', 'side'):
+        o[c] = m(a[c], b[c])
+    for c in ('junts', 'agafa'):
+        o[c] = (b if k >= 0.5 else a).get(c, False)
+    return o
+
+
+def pesos(o, minim=0.9):
+    """La postura `o` amb el pes (al mig, a la cama de la dreta de la pantalla, a l'altra). Els peus no es mouen mai, i els
+    braços són els d'`o`: canvien el maluc, els genolls, les espatlles (al revés del maluc) i el cap."""
+    def amb(q, costat):
+        def v(c):
+            return q.get(c, o[c])
+        n = dict(q)
+        (k0, l0), (k1, l1) = v('kn')
+        (a0, b0), (a1, b1) = v('an')
+        ka, aa = (k1 - k0) / 2, (a1 - a0) / 2            # les cames, simètriques respecte del mig (24.5)
+        dk = costat * 0.5
+        n['kn'] = [(24.5 - ka + dk, (l0 + l1) / 2), (24.5 + ka + dk, (l0 + l1) / 2)]
+        n['an'] = [(24.5 - aa, max(b0, b1)), (24.5 + aa, max(b0, b1))]
+        n['hipx'] = costat * max(abs(v('hipx')), minim)
+        n['shx'] = -costat * max(abs(v('shx')), minim * 0.45)
+        s0, s1 = v('shy')
+        m, d = (s0 + s1) / 2, max(abs(s1 - s0) / 2, 0.25)
+        n['shy'] = [m - costat * d, m + costat * d]
+        n['cap'] = (-costat * max(abs(v('cap')[0]), 0.3), v('cap')[1])
+        return n
+
+    def tot(costat):
+        n = amb(o, costat)
+        if 'back' in o:
+            n['back'] = amb(o['back'], costat)
+        return n
+    return tot(0), tot(1), tot(-1)
+
+
+def sobre_els_peus(gest, base):
+    """`gest` amb els peus de `base` (passant-hi, no llisquen)."""
+    n = {**gest, 'an': base['an'], 'kn': base['kn']}
+    if 'back' in gest or 'back' in base:
+        peus = base.get('back', {})
+        n['back'] = {**gest.get('back', {}), 'an': peus.get('an', base['an']), 'kn': peus.get('kn', base['kn'])}
+    return n
+
+
+def _posa_de(spec, facing):
+    def vista(o):
+        return {**o, **o['back']} if o and facing in ('U', 'UL') and 'back' in o else o
+    o = vista(spec.get('posa'))
+    if o and spec.get('gest') and spec.get('k'):
+        o = _barreja(o, vista(spec['gest']), spec['k'])
+    return o
+
+
+def _posa_front(p, o, estira=False):
+    """Les articulacions de la postura, de cara, d'esquena i en 3/4 (quiet)."""
+    for i, k in ((0, 1), (1, -1)):
+        x, y = p.sh[i]
+        p.sh[i] = (x + (0.9 * k if o.get('baixa') else 0), y + o['shy'][i])
+        p.knee[i], p.ankle[i] = o['kn'][i], o['an'][i]
+        if not estira:
+            p.elbow[i], p.wrist[i] = o['el'][i], o['wr'][i]
+            if p.q:                                     # en 3/4, els colzes una mica més oberts
+                d = {'DL': (-1.0, 0.0), 'UL': (-0.4, 0.4)}[p.q][i]
+                p.elbow[i] = (p.elbow[i][0] + d, p.elbow[i][1])
+    p.head = (p.head[0] + o['cap'][0], p.head[1] + o['cap'][1])
+
+
+def _posa_side(p, o, estira=False):
+    sx, sy = p.shoulder
+    if not estira:
+        p.arms = [((sx, sy + o['shy'][0]), (sx + e[0], sy + e[1]), (sx + w[0], sy + w[1])) for e, w in o['side']]
+    if 'legs_side' in o:
+        p.legs = [((25.5 + h, p.hip_y), (25.5 + k, p.hip_y + 14.4), (25.5 + a, 80), 0.0) for h, k, a in o['legs_side']]
+    dx, dy = o.get('cap_side', o['cap'])
+    p.head = (p.head[0] + dx, p.head[1] + dy)
+
+
+def _decanta(fg, o):
+    """El pes en una cama: cada fila es desplaça de costat (res als peus; hipx al maluc; shx de les espatlles amunt)."""
+    sc = fg.w / 49
+    for Y in range(fg.h):
+        y = (Y - (sc - 1) / 2) / sc
+        if y >= 79:
+            d = 0
+        elif y >= HIPY:
+            d = o['hipx'] * (79 - y) / (79 - HIPY)
+        elif y >= 29:
+            d = o['shx'] + (o['hipx'] - o['shx']) * (y - 29) / (HIPY - 29)
+        else:
+            d = o['shx']
+        n = int(round(d * sc))
+        row = fg.buf[Y]
+        if n > 0:
+            fg.buf[Y] = [None] * n + row[:-n]
+        elif n < 0:
+            fg.buf[Y] = row[-n:] + [None] * (-n)
+
+
+# De perfil, la roba (solapa, coll, bata) feia un prestatge davant del coll: amb `spec['pendent']`, el pit baixa en
+# pendent des del coll (la vora de davant i la de darrere, per fila, des de y = 27) i la roba s'hi retalla.
+PENDENT_DAVANT = (23.4, 22.6, 22.0, 21.5, 21.1, 20.7, 20.4, 20.1, 19.9, 19.7)
+PENDENT_DARRERE = (28.6, 29.8, 30.5, 30.9)
+
+
+def _pendent_edges(p, top=27):
+    e0 = side_torso_edges(p, top)
+
+    def e(y):
+        r = e0(y)
+        if not r:
+            return r
+        k = int(math.floor(y - p.bob - top + 1e-6))
+        a, b = r
+        if 0 <= k < len(PENDENT_DAVANT):
+            a = max(a, PENDENT_DAVANT[k])
+        if 0 <= k < len(PENDENT_DARRERE):
+            b = min(b, PENDENT_DARRERE[k])
+        return a, b
+    return e
+
+
+def _retalla_pendent(fg, p, spec):
+    sc = fg.w / 49
+    e = _pendent_edges(p)
+    for Y in range(fg.h):
+        y = (Y - (sc - 1) / 2) / sc
+        k = y - p.bob
+        if not 24 <= k < 37:
+            continue
+        lim = e(y) if k >= 27 else None
+        for X in range(fg.w):
+            x = (X - (sc - 1) / 2) / sc
+            if fg.buf[Y][X] and (lim is None or x < lim[0] - 0.4 or (k < 31 and x > lim[1] + 0.5)):
+                fg.buf[Y][X] = None
+    (sx, sy), el, wr = p.arms[0]
+    p.arms[0] = ((sx + 0.5, sy + 1.2), el, wr)
+    if 'coll_side' in spec.get('hooks', {}):            # el coll, dins de la línia nova
+        spec['hooks']['coll_side'](fg, p, spec)
+
+
 def person(spec, facing, walk=None, talk=False):
     """Persona de 49×87 (peus a (25, 83)). `spec`: materials i ganxos de cada personatge."""
     fg = Fig(49, 87)
-    p = Pose(facing, walk, talk, thin=spec.get('thin', 0), stoop=spec.get('stoop', 0))
-    p.spec = spec
+    o = _posa_de(spec, facing)
+    stoop = spec.get('stoop', 0)
+    if o and walk is not None and (o.get('gepa') or o['cap'][1] < 0):
+        stoop += o['cap'][1]                            # caminant, es conserva com porta el cap
+    p = Pose(facing, walk, talk, thin=spec.get('thin', 0), stoop=stoop)
+    p.spec, p.posa, p.quiet = spec, o, walk is None
     S = spec['skin']
+    if o and walk is None:
+        if p.f == 'L':
+            _posa_side(p, o, estira=bool(spec.get('estira')))
+        else:
+            _posa_front(p, o, estira=bool(spec.get('estira')))
     if spec.get('estira') and p.f == 'L':
         _estira(p, spec['estira'])
     elif spec.get('estira') and p.f == 'U' and not p.q:
@@ -619,9 +857,14 @@ def person(spec, facing, walk=None, talk=False):
         _person_side(fg, p, spec, S)
     elif p.q:
         _person_front(fg, p, spec, S, cara=False)
+        if o and walk is None:
+            _decanta(fg, o)
+            p.head = (p.head[0] + o['shx'], p.head[1])
         _gira(fg, p, spec, S)
     else:
         _person_front(fg, p, spec, S)
+        if o and walk is None:
+            _decanta(fg, o)
     return fg.render()
 
 
@@ -630,9 +873,9 @@ def person(spec, facing, walk=None, talk=False):
 # De cara (DL), el gir és asimètric: el costat de darrere (l'esquerra de la pantalla) s'encongeix molt més que el del
 # davant, i així el mig del pit (la cremallera, l'estampat) es desplaça cap on mira; el braç i la cama de darrere, més
 # foscos, i el peu de darrere una mica més amunt. Amb un sol factor, el DL semblava la figura de cara feta més prima.
-Q_COS, Q_CAP = 0.78, 0.90                       # amplada que queda del cos i del cap (UL, d'esquena)
-QL_COS, QR_COS, QL_CAP, QR_CAP = 0.60, 0.95, 0.86, 0.97   # DL: el costat de darrere (L) i el del davant (R)
-Q_DX_COS, Q_DX_CAP, Q_DX_CARA = -1.0, -1.6, -2.0  # desplaçaments (px de disseny) de la superfície que es veu
+Q_COS, Q_CAP = 0.91, 0.95                       # amplada que queda del cos i del cap (UL, d'esquena)
+QL_COS, QR_COS, QL_CAP, QR_CAP = 0.78, 1.0, 0.92, 1.0   # DL: el costat de darrere (L) i el del davant (R)
+Q_DX_COS, Q_DX_CAP, Q_DX_CARA = -1.0, -1.2, -1.6  # desplaçaments (px de disseny) de la superfície que es veu
 Q_FOSC_DARRERE = 0.6                            # quant s'enfosqueix el costat de darrere (DL), en nivells de llum
 Q_PEU_DARRERE = 1.0                             # quant puja el peu de darrere (DL, quiet), en px de disseny
 # (DL: la cara i el pit miren a l'esquerra, i s'hi desplacen; UL: d'esquena, el centre de l'esquena —la trena, el
@@ -716,6 +959,23 @@ def _gira(fg, p, spec, S):
     p.head = (hx, hy)
 
 
+def _brac_front(fg, p, spec, S, i, hk, ma=True):
+    """Un braç de cara o d'esquena, amb la mà (amb postura, la mà segueix l'avantbraç)."""
+    sleeve = spec.get('sleeve', spec['top'])
+    dl = 0.0 if i == 0 else -0.5
+    fg.limb(p.sh[i], p.elbow[i], 3.0, 2.7, sleeve, 2.7 + dl, cont=(0.3, 1.0))
+    fg.limb(p.elbow[i], p.wrist[i], 2.7, 2.4, spec.get('forearm', sleeve), 2.6 + dl, cont=(0.3, 1.0))
+    wx, wy = p.wrist[i]
+    if ma and getattr(p, 'posa', None) and p.quiet:
+        dx, dy = wx - p.elbow[i][0], wy - p.elbow[i][1]
+        n = math.hypot(dx, dy) or 1
+        fg.ell(wx + dx / n * 2.2, wy + dy / n * 2.2, 2.2, 2.3, S, 2.8 + dl, amp=1.4)
+    elif ma:
+        fg.ell(wx, wy + 2.2, 2.1, 2.5, S, 2.6 + dl, amp=1.4)
+    if 'arm' in hk:
+        hk['arm'](fg, p, spec, i)
+
+
 def _person_front(fg, p, spec, S, cara=True):
     back = p.f == 'U'
     legs, top, shoes = spec['legs'], spec['top'], spec['shoes']
@@ -723,6 +983,13 @@ def _person_front(fg, p, spec, S, cara=True):
     hk = spec.get('hooks', {})
     if 'hair_back' in hk:
         hk['hair_back'](fg, p, spec)
+    o = getattr(p, 'posa', None)
+    quiet = o is not None and p.quiet
+    amaga = []                                           # els braços que, d'esquena, queden davant del cos
+    if quiet and back and not spec.get('estira'):
+        amaga = [0, 1] if o.get('junts') else [0] if o.get('agafa') else []
+    for i in amaga:
+        _brac_front(fg, p, spec, S, i, hk, ma=False)
     # cames
     for i in (0, 1):
         dl = -0.2 if i == 0 else -0.5
@@ -732,27 +999,36 @@ def _person_front(fg, p, spec, S, cara=True):
             hk['leg_deco'](fg, p, spec, i)
         shoe_front(fg, p.ankle[i], shoes, spec.get('shoe_lvl', 2.6) + dl)
     # tronc
-    fg.lathe(27 + p.bob, HIPY + 3 + p.bob, torso_edges(p), top, 2.8, amp=1.6)
+    fg.lathe(27 + p.bob, HIPY + 3 + p.bob, torso_edges(p, **(o or {}).get('cos', {})), top, 2.8, amp=1.6)
     for y in range(HIPY + 1, HIPY + 4):
         fg.shade(24.5 - 0.5, y + p.bob, -1.2, legs)
         fg.shade(24.5 + 0.5, y + p.bob, -0.8, legs)
     if 'torso' in hk:
         hk['torso'](fg, p, spec)
+    if quiet and back and spec['top'] is spec.get('sleeve', spec['top']):   # la columna i els omòplats
+        for y in range(40, 50):
+            fg.shade(24.5, y, -0.6, top)
+        for k in range(4):
+            fg.shade(19 + k * 0.6, 31 + k, -0.5, top)
+            fg.shade(30 - k * 0.6, 31 + k, -0.6, top)
     # braços (amb la mà)
     for i in (0, 1):
-        dl = 0.0 if i == 0 else -0.5
-        fg.limb(p.sh[i], p.elbow[i], 3.0, 2.7, sleeve, 2.7 + dl, cont=(0.3, 1.0))
-        fg.limb(p.elbow[i], p.wrist[i], 2.7, 2.4, spec.get('forearm', sleeve), 2.6 + dl, cont=(0.3, 1.0))
-        wx, wy = p.wrist[i]
-        fg.ell(wx, wy + 2.2, 2.1, 2.5, S, 2.6 + dl, amp=1.4)
-        if 'arm' in hk:
-            hk['arm'](fg, p, spec, i)
+        if i not in amaga:
+            _brac_front(fg, p, spec, S, i, hk)
+    if quiet and not back and o.get('agafa') and not spec.get('estira'):   # l'ombra entre la mà i el braç que agafa
+        wx, wy = p.wrist[1]
+        for q in range(-3, 4):
+            fg.shade(wx - 1.5 + q, wy + 2.6, -1.3, S)
+        for q in range(0, 3):
+            fg.shade(wx - 4.4, wy - 0.6 + q, -1.0, S)
     if 'over' in hk:
         hk['over'](fg, p, spec)
     # cap
     neck(fg, p, S)
     if 'collar' in hk:
         hk['collar'](fg, p, spec)
+    if back and o and o.get('gepa'):
+        fg.ell(24.6, 29.8 + p.bob, 6.6, 2.8, top, 2.9, amp=1.2)
     if back:
         head_back(fg, p, S)
     else:
@@ -765,6 +1041,17 @@ def _person_front(fg, p, spec, S, cara=True):
             p.head = (hx, hy)
     if 'hair' in hk:
         hk['hair'](fg, p, spec)
+
+
+def _ma_side(fg, p, e, w, S, lvl):
+    """La mà de perfil: penja del canell si el braç penja; si l'avantbraç va endavant (postures, `Fa`), el segueix."""
+    dx, dy = w[0] - e[0], w[1] - e[1]
+    n = math.hypot(dx, dy) or 1
+    dx, dy = dx / n, dy / n
+    if not (getattr(p, 'posa', None) and p.quiet) or dy > 0.9:
+        fg.ell(w[0] - 0.4, w[1] + 2.2, 2.0, 2.4, S, lvl, amp=1.3)
+    else:                                                # palmell i dits, una mica més llarga que ampla
+        fg.limb((w[0] + dx * 0.8, w[1] + dy * 0.8), (w[0] + dx * 3.0, w[1] + dy * 3.0 + 0.3), 2.1, 1.6, S, lvl, amp=1.3)
 
 
 def _person_side(fg, p, spec, S):
@@ -780,7 +1067,7 @@ def _person_side(fg, p, spec, S):
     s, e, w = p.arms[1]
     fg.limb(s, e, 2.9, 2.6, sleeve, 1.8, cont=(0.3, 1.0))
     fg.limb(e, w, 2.6, 2.3, spec.get('forearm', sleeve), 1.7, cont=(0.3, 1.0))
-    fg.ell(w[0] - 0.4, w[1] + 2.2, 2.0, 2.4, S, 1.8, amp=1.3)
+    _ma_side(fg, p, e, w, S, 1.8)
     for leg, dl in ((far, -0.9), (near, 0.0)):
         h, k, a, pitch = leg
         fg.limb(h, k, 3.7 - p.thin * 0.4, 3.1 - p.thin * 0.3, legs, 2.6 + dl, cont=(0.2, 0.7))
@@ -789,9 +1076,12 @@ def _person_side(fg, p, spec, S):
             hk['leg_deco_side'](fg, p, spec, leg, dl)
         shoe_side(fg, a, pitch, shoes, spec.get('shoe_lvl', 2.6), far=dl < 0)
     # tronc
-    fg.lathe(27 + p.bob, round(p.hip_y) + 3, side_torso_edges(p), top, 2.8, amp=1.6)
+    pendent = spec.get('pendent')
+    fg.lathe(27 + p.bob, round(p.hip_y) + 3, (_pendent_edges if pendent else side_torso_edges)(p), top, 2.8, amp=1.6)
     if 'torso' in hk:
         hk['torso'](fg, p, spec)
+    if pendent:
+        _retalla_pendent(fg, p, spec)
     neck(fg, p, S)
     if 'collar' in hk:
         hk['collar'](fg, p, spec)
@@ -799,7 +1089,7 @@ def _person_side(fg, p, spec, S):
     s, e, w = p.arms[0]
     fg.limb(s, e, 3.0, 2.7, sleeve, 2.8, cont=(0.4, 1.2))
     fg.limb(e, w, 2.7, 2.4, spec.get('forearm', sleeve), 2.7, cont=(0.4, 1.2))
-    fg.ell(w[0] - 0.4, w[1] + 2.2, 2.1, 2.5, S, 2.7, amp=1.4)
+    _ma_side(fg, p, e, w, S, 2.7)
     if 'arm' in hk:
         hk['arm'](fg, p, spec, 0)
     if 'over' in hk:
@@ -1058,7 +1348,7 @@ def vet_suit(fg, p, spec):
 def vet_leg_front(fg, p, spec, i):
     h, k, a = p.hip[i], p.knee[i], p.ankle[i]
     side = -1 if i == 0 else 1
-    off = 2.6 * side
+    off = (2.6 - p.thin * 0.6) * side                    # (dins de la cama, també a en Mos, que les té més primes)
     fg.line(h[0] + off, h[1] + 2, k[0] + off * 0.9, k[1], SNEAKER, 3.6 if i == 0 else 2.8)
     fg.line(k[0] + off * 0.9, k[1], a[0] + off * 0.8, a[1] - 1, SNEAKER, 3.6 if i == 0 else 2.8)
 
@@ -1219,10 +1509,21 @@ def directora_suit(fg, p, spec):
         fg.px(21, 31 + b, GOLDPIN, 3)
 
 
+def directora_coll_side(fg, p, spec):
+    """De perfil: el coll blanc i el pin, dins del pendent del pit."""
+    b = p.bob
+    for row in fg.buf:
+        for X, v in enumerate(row):
+            if v and v[0] is GOLDPIN:
+                row[X] = (spec['top'], 2.8)
+    fg.poly([(23.2, 27 + b), (25.6, 27 + b), (23.0, 31.5 + b), (21.6, 30.6 + b)], CREAM, 3.6)
+    fg.px(22.8, 33 + b, GOLDPIN, 3)
+
+
 DIRECTORA = {
     'skin': SKIN_PALE, 'legs': SUIT_D, 'top': SUIT_D, 'shoes': BELT, 'shoe_lvl': 2.2,
     'iris': (60, 70, 90), 'brow': (120, 116, 130), 'lip': (140, 40, 56), 'lashes': True, 'brow_dy': 0,
-    'hooks': {'hair': directora_hair, 'torso': directora_suit},
+    'hooks': {'hair': directora_hair, 'torso': directora_suit, 'coll_side': directora_coll_side},
 }
 
 

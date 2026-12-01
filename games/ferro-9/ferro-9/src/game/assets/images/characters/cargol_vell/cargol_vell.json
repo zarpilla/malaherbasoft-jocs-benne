@@ -23,7 +23,7 @@
     },
     "cargol_vell 1.aseprite": {
       "frame": {
-        "x": 73,
+        "x": 0,
         "y": 0,
         "w": 73,
         "h": 84
@@ -44,7 +44,7 @@
     },
     "cargol_vell 2.aseprite": {
       "frame": {
-        "x": 146,
+        "x": 0,
         "y": 0,
         "w": 73,
         "h": 84
@@ -65,7 +65,7 @@
     },
     "cargol_vell 3.aseprite": {
       "frame": {
-        "x": 219,
+        "x": 73,
         "y": 0,
         "w": 73,
         "h": 84
@@ -86,7 +86,7 @@
     },
     "cargol_vell 4.aseprite": {
       "frame": {
-        "x": 292,
+        "x": 0,
         "y": 0,
         "w": 73,
         "h": 84
@@ -107,7 +107,7 @@
     },
     "cargol_vell 5.aseprite": {
       "frame": {
-        "x": 365,
+        "x": 146,
         "y": 0,
         "w": 73,
         "h": 84
@@ -128,7 +128,7 @@
     },
     "cargol_vell 6.aseprite": {
       "frame": {
-        "x": 438,
+        "x": 219,
         "y": 0,
         "w": 73,
         "h": 84
@@ -149,7 +149,7 @@
     },
     "cargol_vell 7.aseprite": {
       "frame": {
-        "x": 511,
+        "x": 219,
         "y": 0,
         "w": 73,
         "h": 84
@@ -170,7 +170,7 @@
     },
     "cargol_vell 8.aseprite": {
       "frame": {
-        "x": 584,
+        "x": 219,
         "y": 0,
         "w": 73,
         "h": 84
@@ -191,7 +191,7 @@
     },
     "cargol_vell 9.aseprite": {
       "frame": {
-        "x": 657,
+        "x": 292,
         "y": 0,
         "w": 73,
         "h": 84
@@ -212,7 +212,7 @@
     },
     "cargol_vell 10.aseprite": {
       "frame": {
-        "x": 730,
+        "x": 219,
         "y": 0,
         "w": 73,
         "h": 84
@@ -233,7 +233,7 @@
     },
     "cargol_vell 11.aseprite": {
       "frame": {
-        "x": 803,
+        "x": 365,
         "y": 0,
         "w": 73,
         "h": 84
@@ -254,7 +254,7 @@
     },
     "cargol_vell 12.aseprite": {
       "frame": {
-        "x": 876,
+        "x": 438,
         "y": 0,
         "w": 73,
         "h": 84
@@ -275,7 +275,7 @@
     },
     "cargol_vell 13.aseprite": {
       "frame": {
-        "x": 949,
+        "x": 438,
         "y": 0,
         "w": 73,
         "h": 84
@@ -296,7 +296,7 @@
     },
     "cargol_vell 14.aseprite": {
       "frame": {
-        "x": 1022,
+        "x": 438,
         "y": 0,
         "w": 73,
         "h": 84
@@ -317,7 +317,7 @@
     },
     "cargol_vell 15.aseprite": {
       "frame": {
-        "x": 1095,
+        "x": 511,
         "y": 0,
         "w": 73,
         "h": 84
@@ -338,7 +338,7 @@
     },
     "cargol_vell 16.aseprite": {
       "frame": {
-        "x": 1168,
+        "x": 438,
         "y": 0,
         "w": 73,
         "h": 84
@@ -359,7 +359,7 @@
     },
     "cargol_vell 17.aseprite": {
       "frame": {
-        "x": 1241,
+        "x": 584,
         "y": 0,
         "w": 73,
         "h": 84
@@ -385,7 +385,7 @@
     "image": "cargol_vell.png",
     "format": "RGBA8888",
     "size": {
-      "w": 1314,
+      "w": 657,
       "h": 84
     },
     "scale": "1",

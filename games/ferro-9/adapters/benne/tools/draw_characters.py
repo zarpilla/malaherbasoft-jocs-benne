@@ -25,7 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from escala import SCALE, box, pt  # noqa: E402
-from hd.characters import (IRI, VET, MOS, DIRECTORA, SIC, MIRA, GUARDIA,  # noqa: E402
+from hd.characters import (POSES, REPOS, ALTRES, pesos, sobre_els_peus, IRI, VET, MOS, DIRECTORA, SIC, MIRA, GUARDIA,  # noqa: E402
                            person as hd_person, cargol, capatas, mare)
 
 OUT = Path(__file__).resolve().parent.parent / 'placeholder-art'
@@ -115,7 +115,36 @@ IDLE_MS = 650                                   # cada fotograma: un cicle de 2,
 # Les direccions dels fulls: L, D, U i el 3/4 (DL de cara, UL d'esquena); R, DR i UR són el mirall.
 DIRS = ('L', 'D', 'U', 'DL', 'UL')
 # Quan és quiet, de tant en tant parpelleja i, si fa estona, mira al voltant (el motor salta la que no hi és).
-IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6}]
+# Posa: el gest de cada personatge (o, als secundaris, deixar-lo anar). PesA, PesB i PesC: de tenir el pes al mig (la base),
+# el passa a una cama, a l'altra, o a una i després a l'altra, hi és una estona i torna al mig. Tot a poc a poc, i
+# respirant i parpellejant mentre s'hi està. Cada animació és una llista de (quina postura, k, pit, ulls tancats, ms):
+# sense `frameDuration` al .character.json, valen aquests temps. De perfil, el pes no es veu: no n'hi ha.
+def _va(qui, ms=110, ks=(0.12, 0.3, 0.5, 0.7, 0.88)):
+    return [(qui, k, 0.0, False, ms) for k in ks]
+
+
+def _torna(qui, **kw):
+    return _va(qui, **kw)[::-1]
+
+
+def _s_hi_esta(qui, cicles=1):
+    out = []
+    for i in range(cicles):
+        out += [(qui, 1.0, k, False, 650) for k in RESPIRA]
+        if i == 0:
+            out.append((qui, 1.0, 0.0, True, 80))
+    return out
+
+
+GESTOS = {
+    'Posa': _va('gest', ms=85) + _s_hi_esta('gest', 2) + _torna('gest', ms=85),
+    'PesA': _va('a', ms=160) + _s_hi_esta('a', 3) + _torna('a', ms=160),
+    'PesB': _va('b', ms=160) + _s_hi_esta('b', 2) + _torna('b', ms=160),
+    'PesC': _va('b', ms=160) + _s_hi_esta('b') + _torna('b', ms=160) + _va('a', ms=160) + _s_hi_esta('a', 2) + _torna('a', ms=160),
+}
+IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
+                {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},
+                {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 
 _EXTRA = {}                                     # el que s'afegeix a l'especificació (ulls tancats, mirada)
 
@@ -160,7 +189,7 @@ def respira(img, k):
     return out
 
 
-def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True):
+def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True, gestos=None):
     """Idle (4: respira), Walk (6), Talk (2), Blink i Look per a `d(f, walk=None, talk=False)`. `pit`: si la
     clariana del pit és on toca (no ho és en un fotograma més gran, com el d'en Ballester)."""
     _person_amb_extra()
@@ -179,6 +208,15 @@ def quiet_tags(d, pre='', dirs=DIRS, pit=True, walk=True):
     for f in dirs:
         if f in ('D', 'DL'):                               # mirar al voltant: els ulls i la cara, a un costat i a l'altre
             out.append((f'{pre}Look{f}', [_amb({'mira': m}, lambda f=f: d(f)) for m in (-1, -1, -1, 0, 1, 1, 1, 0)]))
+    for nom, passos in GESTOS.items() if gestos else ():
+        for f in dirs:
+            if f == 'L' and nom != 'Posa':
+                continue
+            dib = {}
+            for quin, k, _, ulls, _ in passos:
+                if (quin, k, ulls) not in dib:
+                    dib[quin, k, ulls] = _amb({'k': k, 'gest': gestos[quin], **({'closed': True} if ulls else {})}, lambda f=f: d(f))
+            out.append((f'{pre}{nom}{f}', [respira(dib[quin, k, ulls], r) if pit else dib[quin, k, ulls] for quin, k, r, ulls, _ in passos]))
     return out
 
 
@@ -188,6 +226,8 @@ def durations(tags, walk=(90, 100), talk=140, extra=None):
         a = {'loop': True}
         if 'Blink' in t or 'Look' in t:                    # micro-accions: un sol cop i torna a l'Idle
             a = {'loop': False, 'frameDuration': 75 if 'Blink' in t else 260}
+        elif any(g in t for g in GESTOS):                  # el temps de cada fotograma és al full (GESTOS)
+            a = {'loop': False}
         elif t.startswith('Fa'):                           # el gest: un sol cop i s'hi queda (l'últim fotograma)
             a = {'loop': False, 'frameDuration': 90}
         elif 'Walk' in t:
@@ -208,23 +248,30 @@ def write(cid, tags, size, extra):
     frames = [img for _, imgs in tags for img in imgs]
     w, h = frames[0].size
     extra = scaled_extra(extra)
-    sheet = Image.new('RGBA', (w * len(frames), h), CLEAR)
-    for i, img in enumerate(frames):
-        sheet.paste(img, (i * w, 0))
+    # els fotogrames iguals comparteixen casella, i van en files de 30 com a molt: en una de sola, els fulls amb gestos
+    # passaven dels 8192 px que admeten moltes gràfiques, i el personatge sortia com un rectangle negre
+    caselles, on = {}, []
+    for img in frames:
+        on.append(caselles.setdefault(img.tobytes(), len(caselles)))
+    cols = min(30, len(caselles))
+    sheet = Image.new('RGBA', (w * cols, h * -(-len(caselles) // cols)), CLEAR)
+    for i, img in zip(on, frames):
+        sheet.paste(img, (i % cols * w, i // cols * h))
     d = OUT / cid
     d.mkdir(parents=True, exist_ok=True)
     sheet.save(d / f'{cid}.png')
+    ms = [m for name, imgs in tags for m in ([x[4] for x in GESTOS.get(name.rstrip('LDU'), ())] or [100] * len(imgs))]
     frame_tags, i = [], 0
     for name, imgs in tags:
         frame_tags.append({'name': name, 'from': i, 'to': i + len(imgs) - 1, 'direction': 'forward', 'color': '#000000ff'})
         i += len(imgs)
     meta = {
         'frames': {f'{cid} {n}.aseprite': {
-            'frame': {'x': n * w, 'y': 0, 'w': w, 'h': h}, 'rotated': False, 'trimmed': False,
-            'spriteSourceSize': {'x': 0, 'y': 0, 'w': w, 'h': h}, 'sourceSize': {'w': w, 'h': h}, 'duration': 100,
+            'frame': {'x': on[n] % cols * w, 'y': on[n] // cols * h, 'w': w, 'h': h}, 'rotated': False, 'trimmed': False,
+            'spriteSourceSize': {'x': 0, 'y': 0, 'w': w, 'h': h}, 'sourceSize': {'w': w, 'h': h}, 'duration': ms[n],
         } for n in range(len(frames))},
         'meta': {'app': 'https://www.aseprite.org/', 'version': 'provisional (draw_characters.py)', 'image': f'{cid}.png',
-                 'format': 'RGBA8888', 'size': {'w': sheet.width, 'h': h}, 'scale': '1',
+                 'format': 'RGBA8888', 'size': {'w': sheet.width, 'h': sheet.height}, 'scale': '1',
                  'frameTags': frame_tags, 'layers': [], 'slices': []},
     }
     (d / f'{cid}.json').write_text(json.dumps(meta, indent=2) + '\n')
@@ -241,8 +288,15 @@ def write(cid, tags, size, extra):
 GEST_FA = (0.35, 0.7, 1.0, 1.0)
 
 
+def amb_pesos(p):
+    """L'especificació amb la base amb el pes al mig, i les postures dels GESTOS."""
+    mig, a, b = pesos(p['posa'])
+    return {**p, 'posa': mig}, {'gest': sobre_els_peus(p['gest'], mig), 'a': a, 'b': b}
+
+
 def walker(cid, p):
-    tags = quiet_tags(lambda f, walk=None, talk=False: person(p, f, walk=walk, talk=talk))
+    p, gestos = amb_pesos(p)
+    tags = quiet_tags(lambda f, walk=None, talk=False: person(p, f, walk=walk, talk=talk), gestos=gestos)
     for f in ('L', 'U'):
         tags.append((f'Fa{f}', [_amb({'estira': k}, lambda f=f: person(p, f)) for k in GEST_FA]))
     write(cid, tags, (36, 64), {
@@ -255,23 +309,25 @@ def walker(cid, p):
 def standing(cid, p, thin=False, walks=False):
     """Un secundari de peu: Idle i Talk en D, L i U; amb `walks`, també Walk i el 3/4 (qui camina en un `stage`:
     sense Walk, Benne el faria lliscar)."""
+    p, gestos = amb_pesos(p)
     tags = quiet_tags(lambda f, walk=None, talk=False: person(p, f, walk=walk, talk=talk, thin=thin),
-                      dirs=DIRS if walks else ('D', 'L', 'U'), walk=walks)
+                      dirs=DIRS if walks else ('D', 'L', 'U'), walk=walks, gestos=gestos)
+    # la cadència va amb la velocitat: a 60 (109 px/s) els peus anaven més de pressa que el cos amb els 90 ms de les protagonistes
     write(cid, tags, (36, 64), {
         'walkSpeed': 60, 'walkToPoint': {'x': 44, 'y': 61}, 'talkPoint': {'x': 18, 'y': -2}, 'feet': {'x': 18, 'y': 61},
         'collider': {'points': [{'x': 11, 'y': 2}, {'x': 25, 'y': 2}, {'x': 27, 'y': 40}, {'x': 24, 'y': 63}, {'x': 11, 'y': 63}, {'x': 8, 'y': 40}]},
-        'animations': durations(tags, walk=(90, 80)), 'defaultVerb': 'talkTo', 'idleActions': IDLE_ACTIONS,
+        'animations': durations(tags, walk=(130, 115)), 'defaultVerb': 'talkTo', 'idleActions': IDLE_ACTIONS,
     })
 
 
 def main():
-    walker('iri', IRI)
-    walker('vet', VET)
-    standing('mos', MOS, thin=True)
-    standing('directora', DIRECTORA, walks=True)
-    standing('sic', SIC, walks=True)
-    standing('mira', MIRA)
-    standing('guardia', GUARDIA)
+    walker('iri', {**IRI, 'posa': REPOS['iri'], 'gest': POSES['iri'], 'pendent': True})
+    walker('vet', {**VET, 'posa': REPOS['vet'], 'gest': POSES['vet'], 'pendent': True})
+    standing('mos', {**MOS, 'posa': POSES['mos'], 'gest': ALTRES['mos']}, thin=True)
+    standing('directora', {**DIRECTORA, 'posa': POSES['directora'], 'gest': ALTRES['directora'], 'pendent': True}, walks=True)
+    standing('sic', {**SIC, 'posa': POSES['sic'], 'gest': ALTRES['sic'], 'pendent': True}, walks=True)
+    standing('mira', {**MIRA, 'posa': POSES['mira'], 'gest': ALTRES['mira']})
+    standing('guardia', {**GUARDIA, 'posa': POSES['guardia'], 'gest': ALTRES['guardia']})
 
     tags = []
     for f in 'DLU':
