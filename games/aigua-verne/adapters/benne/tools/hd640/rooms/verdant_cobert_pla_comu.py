@@ -1,16 +1,16 @@
 """
-El cobert d'en Nil PLA, vist de cara (com era abans de passar-lo a 3D): ara és la font de les textures de
+El cobert d'en Pep PLA, vist de cara (com era abans de passar-lo a 3D): ara és la font de les textures de
 verdant_cobert.py, que en projecta la paret, la porta, les eines, el calendari, la finestra, els sacs, la ràdio, el
 tamboret i la tomaquera en perspectiva. (`bg` encara dibuixa el cobert pla sencer, per comparar.)
 
-El cobert d'en Nil, el jardiner: l'únic lloc de Verdant que és vell i humà. Taulons de fusta amb escletxes per on
+El cobert d'en Pep, el jardiner: l'únic lloc de Verdant que és vell i humà. Taulons de fusta amb escletxes per on
 entra el sol de catàleg, bigues, una bombeta que penja. A l'esquerra, la **porta** oberta al jardí de plàstic (tot
 massa verd, massa blau). Les **eines** penjades a la paret (rascle, pala, aixada, tisores, serra, la mànega dels
 aspersors), un prestatge amb testos i pots de llavors, el banc de treball amb una ràdio vella i el calendari; el
 tamboret. Els **sacs d'adob de plàstic** (lluents, de colors de llaminadura: ningú sap per a què serveixen) i, al
 racó, darrere, amagada sota el raig de llum de la finestra, **la tomaquera**: de debò, en un test, mig seca.
 
-Props: `galleda` (la galleda de zinc d'en Nil, a terra: fins que s'agafa). Decorats: `reg_muntat` (la galleda penjada
+Props: `galleda` (la galleda de zinc d'en Pep, a terra: fins que s'agafa). Decorats: `reg_muntat` (la galleda penjada
 a la paret, i el reg gota a gota del pare fins al test) i `tomaquera_viva` (verda i amb tomàquets).
 ANIMS: `pols` (la pols que balla al raig de llum).
 """
@@ -178,7 +178,7 @@ def porta(cv, fulla=True):
 # ─── Les eines, el prestatge, el banc ──────────────────────────────────────
 
 def eines(cv):
-    """El tauler de les eines: cada una al seu clau, amb la silueta dibuixada (en Nil és endreçat)."""
+    """El tauler de les eines: cada una al seu clau, amb la silueta dibuixada (en Pep és endreçat)."""
     x0, y0, x1, y1 = 132, 58, 258, 196
     box(cv, x0, y0, x1, y1, PLANK, 1.9, grad=0.4)
     for y in range(y0 + 2, y1, 14):
@@ -235,7 +235,7 @@ def prestatge(cv):
                 lambda xx, yy: 1.8 + hr(xx, yy, i) * 1.2)
         cv.rect(x, y - 16, x + 9, y - 15, ZINC, 3.6)
         cv.rect(x + 2, y - 12, x + 7, y - 10, [(200, 190, 160), (240, 232, 210)], 1.0)
-    # l'ampolla d'aigua d'en Nil (la que fa servir per regar d'amagat), mig buida
+    # l'ampolla d'aigua d'en Pep (la que fa servir per regar d'amagat), mig buida
     cv.rect(236, y - 20, 245, y - 1, GLASSV, lambda xx, yy: 3.8 - (xx - 236) * 0.2)
     cv.rect(237, y - 9, 244, y - 2, [(30, 80, 140), (60, 130, 200), (120, 190, 240)], 1.4)
     cv.rect(239, y - 24, 242, y - 21, CYANF, 2.0)
@@ -288,7 +288,7 @@ def banc(cv, amb_calendari=True):
 
 
 def tamboret(cv):
-    """El tamboret d'en Nil, de tres potes, amb el seient gastat."""
+    """El tamboret d'en Pep, de tres potes, amb el seient gastat."""
     cx, sy = 334, 196
     ombra(cv, cx + 4, FLOOR_Y + 12, 16, 3, 0.7)
     for dx, x1 in ((-10, -14), (10, 14), (2, 3)):

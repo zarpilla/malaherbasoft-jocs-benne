@@ -68,7 +68,7 @@ SORRA «la sorra fina»
         JUGADORA: Ja en porto un sac.
     • pickUp — si lot9 i franja_vista
         JUGADORA: De la línia de dimarts cap avall. Aquesta sorra, dimarts, era sota l'aigua: no és del lot 9. No és de ningú.
-        JUGADORA: Un sac de sorra fina. La més fina de Vesper. En Bru en té prou per al motlle. ⟨si cal_sorra⟩
+        JUGADORA: Un sac de sorra fina. La més fina de Vesper. En Ramon en té prou per al motlle. ⟨si cal_sorra⟩
         JUGADORA: Un sac de sorra fina. Per si de cas. ⟨si NO cal_sorra⟩
         ⇒ +sorra_agafada, rep sorra
     • pickUp — si lot9
@@ -194,6 +194,7 @@ DECORAT llum_verdant — es veu si planeta = "verdant"
 DECORAT motor_obert — es veu si escena = 2 i NO injector_posat
 DECORAT sacs_carregats — es veu si sacs_carregats i NO juana_coneguda
 DECORAT diu_carmanyola — es veu si escena = 6 i NO diu_aparta
+DECORAT mosca_vola — es veu si mosca_activa i NO mosca_activa
 
 RAMPA «la rampa»
     • look — SEMPRE
@@ -311,15 +312,15 @@ MOTOR «el motor»
     • look — si juga vet i NO injector_posat
         JUGADORA: El motor de salt. L'injector té el broquet esquerdat. Sense injector, la Cantimplora és un dipòsit amb seients.
         JUGADORA: I a la mateixa fàbrica on el van fer, van fer el tractor de l'avi. Mateix broquet.
-        JUGADORA: I a terra, al costat, la llauna d'oli de motor. ⟨si NO oli_agafat⟩
+        JUGADORA: I damunt del barril del costat, una llauna d'oli de motor. ⟨si NO oli_agafat⟩
         ⇒ +injector_vist
     • look — si cap_condicions i NO injector_posat
         JUGADORA: El motor. La Vet diu que l'injector té el broquet esquerdat, i que el tractor de l'avi en té un d'igual.
-        JUGADORA: I a terra, al costat, la llauna d'oli de motor. ⟨si NO oli_agafat⟩
+        JUGADORA: I damunt del barril del costat, una llauna d'oli de motor. ⟨si NO oli_agafat⟩
         ⇒ +injector_vist
     • look — SEMPRE
         JUGADORA: El motor de la Cantimplora. Ronca, però vola.
-        JUGADORA: I a terra, al costat, la llauna d'oli de motor. ⟨si NO oli_agafat⟩
+        JUGADORA: I damunt del barril del costat, una llauna d'oli de motor. ⟨si NO oli_agafat⟩
 
 FUSIBLES «el quadre de fusibles»
     • look — SEMPRE
@@ -445,8 +446,8 @@ EN ENTRAR
         ⇒ +trucada_activa, diàleg trucada
     • * — si palau_tancat
         JUGADORA: Amb invitació o sense, el palau no deixa atracar ni un mosquit. I la Cantimplora és un mosquit molt gros.
-        IRI: Hi hem d'anar per una altra via: la llançadora d'en Nil. La invitació ja la tenim; el que em falta és un vestit de gala. ⟨si no (té vestit_arreglat (iri))⟩
-        IRI: Hi hem d'anar per una altra via: la llançadora d'en Nil. Invitació i vestit, ja els tinc. Abans, però, cal deixar la Cantimplora en ordre. ⟨si té vestit_arreglat (iri)⟩
+        IRI: Hi hem d'anar per una altra via: la llançadora d'en Pep. La invitació ja la tenim; el que em falta és un vestit de gala. ⟨si no (té vestit_arreglat (iri))⟩
+        IRI: Hi hem d'anar per una altra via: la llançadora d'en Pep. Invitació i vestit, ja els tinc. Abans, però, cal deixar la Cantimplora en ordre. ⟨si té vestit_arreglat (iri)⟩
         ⇒ −palau_tancat
     • * (una vegada) — si juga iri i escena ≤ 6
         CAPITANA OR: Les mans on les vegi, pilot. Al meu pont no es desmunta res.
@@ -561,6 +562,8 @@ DECORAT barril_piquet — es veu si barril_donat
 DECORAT condensador_arreglat — es veu si condensador_arreglat
 DECORAT pantalla_mosca — es veu si mosca_contractada
 DECORAT goteig — es veu si condensador_arreglat
+DECORAT piquet_beu — es veu si condensador_arreglat
+DECORAT mosca_vola — es veu si mosca_activa i NO mosca_activa
 
 RAMPA «la Cantimplora»
     • walkTo/use/open — SEMPRE
@@ -578,7 +581,7 @@ PORTA_FOSA «la foneria»
     • look — SEMPRE
         JUGADORA: La foneria de Ferrum. Aturada des de la vaga.
     • walkTo/use/open — si NO promesa_lia
-        JUGADORA: La foneria és del sindicat. Sense en Bru, no hi entra ningú.
+        JUGADORA: La foneria és del sindicat. Sense en Ramon, no hi entra ningú.
     • walkTo/use/open — si claus_fetes
         JUGADORA: La foneria està tancada. Ja hem fet el que hi havíem de fer.
     • walkTo/use/open — SEMPRE
@@ -592,12 +595,13 @@ FONT «la font de Verne»
     • use + mosca — si NO mosca_contractada
         JUGADORA: Mosca. Tens una entrevista de feina. ⟨si juga vet⟩
         JUGADORA: Mosca. Ves-hi tu, que tens el perfil. ⟨si juga iri⟩
-        NARRADOR: La Mosca s'atura davant de la pantalla. La pantalla la mira de dalt a baix.
+        [SO: mosca] NARRADOR: La Mosca s'atura davant de la pantalla. La pantalla la mira de dalt a baix.
         [SO: bip] NARRADOR: «Vaga: mai. Disponibilitat: vint-i-quatre hores. Necessitat d'aigua: cap. Felicitats. Benvinguda a la família Verne.»
         NARRADOR: La font escup una targeta de plàstic blau.
+          ⇒ rep targeta_verne
         JUGADORA: Targeta de treballador actiu. Titular: Mosca. Categoria: operària de càrrega.
         JUGADORA: Fa un minut que treballa per a Verne i ja té més drets que tot el piquet.
-        ⇒ +mosca_contractada, rep targeta_verne
+        ⇒ +mosca_contractada
     • use + mosca — SEMPRE
         JUGADORA: La Mosca ja hi treballa. Torn de vint-i-quatre hores, i encara no ha cobrat.
     • use + targeta_verne — SEMPRE
@@ -706,9 +710,9 @@ PISSARRA «la pissarra»
 
 MOTLLES «els motlles»
     • look — SEMPRE
-        JUGADORA: Motlles de fosa, en una prestatgeria. En Bru no deixa tocar-los a ningú.
+        JUGADORA: Motlles de fosa, en una prestatgeria. En Ramon no deixa tocar-los a ningú.
     • pickUp — SEMPRE
-        JUGADORA: En Bru em mira. No.
+        JUGADORA: En Ramon em mira. No.
 
 CARTELLS «els cartells»
     • look — SEMPRE
@@ -744,6 +748,7 @@ VET «—» — hi és si final_surten
 ## Sala La granja, sota la pluja · `final_pluja` — cinemàtica
 
 ```
+DECORAT barril_ple — es veu si NO barril_donat i NO final_barril
 DECORAT barril_pou — es veu si NO barril_donat i final_barril
 DECORAT caixa_ferrum — es veu si barril_donat
 DECORAT peix — es veu si final_diu
@@ -790,7 +795,7 @@ DECORAT termo_5 — es veu si sync_colada i temperatura = 5
 DECORAT termo_6 — es veu si sync_colada i temperatura = 6
 DECORAT termo_7 — es veu si sync_colada i temperatura = 7
 DECORAT termo_8 — es veu si sync_colada i temperatura = 8
-DECORAT termo_9 — es veu si sync_colada i temperatura = 9
+DECORAT termo_9 — es veu si sync_colada i temperatura ≥ 9
 
 PAS «el forn»
     • walkTo/use/open — SEMPRE
@@ -898,7 +903,7 @@ DECORAT termo_fred_5 — es veu si sync_colada i NO manxa_oberta i temperatura =
 DECORAT termo_fred_6 — es veu si sync_colada i NO manxa_oberta i temperatura = 6
 DECORAT termo_fred_7 — es veu si sync_colada i NO manxa_oberta i temperatura = 7
 DECORAT termo_fred_8 — es veu si sync_colada i NO manxa_oberta i temperatura = 8
-DECORAT termo_fred_9 — es veu si sync_colada i NO manxa_oberta i temperatura = 9
+DECORAT termo_fred_9 — es veu si sync_colada i NO manxa_oberta i temperatura ≥ 9
 DECORAT termo_1 — es veu si sync_colada i manxa_oberta i temperatura = 1
 DECORAT termo_2 — es veu si sync_colada i manxa_oberta i temperatura = 2
 DECORAT termo_3 — es veu si sync_colada i manxa_oberta i temperatura = 3
@@ -907,7 +912,7 @@ DECORAT termo_5 — es veu si sync_colada i manxa_oberta i temperatura = 5
 DECORAT termo_6 — es veu si sync_colada i manxa_oberta i temperatura = 6
 DECORAT termo_7 — es veu si sync_colada i manxa_oberta i temperatura = 7
 DECORAT termo_8 — es veu si sync_colada i manxa_oberta i temperatura = 8
-DECORAT termo_9 — es veu si sync_colada i manxa_oberta i temperatura = 9
+DECORAT termo_9 — es veu si sync_colada i manxa_oberta i temperatura ≥ 9
 
 PORTA «el carrer»
     • walkTo/use/open — si sync_colada
@@ -1177,7 +1182,7 @@ REG «el reg gota a gota» — hi és si NO reg_agafat
     • look — SEMPRE
         JUGADORA: El reg gota a gota del pare, enrotllat a la paret. Un reg sense aigua. És un acte de fe.
     • pickUp — si permis_reg
-        JUGADORA: Me l'emporto. Per a la tomaquera d'en Nil. ⟨si cal_reg⟩
+        JUGADORA: Me l'emporto. Per a la tomaquera d'en Pep. ⟨si cal_reg⟩
         JUGADORA: «Encara serveix», diu el pare. Doncs que serveixi. Me l'emporto. ⟨si NO cal_reg⟩
         ⇒ +reg_agafat, rep reg
     • pickUp — si cal_reg
@@ -1262,6 +1267,8 @@ PORTA_GRANER «el graner»
 CAMI_PORT «el camí del port»
     • look — SEMPRE
         JUGADORA: El camí del port. Allà hi ha la Cantimplora, aparcada i rovellant-se.
+    • walkTo/use/open — si escena = 1 i caixa_oberta
+        JUGADORA: L'escriptura ja la tinc. Però abans de vendre res, vull entendre per què el pou està sec.
     • walkTo/use/open — si escena = 1
         JUGADORA: Primer, l'escriptura. I potser entendre per què el pou està sec.
     • walkTo/use/open — SEMPRE
@@ -1270,6 +1277,8 @@ CAMI_PORT «el camí del port»
 SENYAL_PORT «el pal del port»
     • look — SEMPRE
         JUGADORA: «PORT», cap a la dreta. El camí passa per davant del graner i baixa fins al moll.
+    • walkTo/use/open — si escena = 1 i caixa_oberta
+        JUGADORA: L'escriptura ja la tinc. Però abans de vendre res, vull entendre per què el pou està sec.
     • walkTo/use/open — si escena = 1
         JUGADORA: Primer, l'escriptura. I potser entendre per què el pou està sec.
     • walkTo/use/open — SEMPRE
@@ -1525,7 +1534,7 @@ INTERFON «l'interfon»
 
 CAMERA «la càmera»
     • look — si subhasta_comencada
-        JUGADORA: Una càmera. En Nil hi ha posat unes flors de plàstic al davant. «Feien pols.»
+        JUGADORA: Una càmera. En Pep hi ha posat unes flors de plàstic al davant. «Feien pols.»
     • look — SEMPRE
         JUGADORA: Una càmera de vigilància. Mira els panys.
 
@@ -1676,7 +1685,7 @@ KESSEL «—»
 EN ENTRAR
     • * (una vegada) — SEMPRE
         NARRADOR: Els passadissos de servei del palau. Grisos. Aquí no hi ha piscines.
-        NIL: Jo vaig a treure la pols. Tu fes com si sabessis on vas.
+        PEP: Jo vaig a treure la pols. Tu fes com si sabessis on vas.
         VET: Ho faig cada dia.
 
 ASCENSOR «l'ascensor de servei»
@@ -1696,9 +1705,9 @@ SAFATES «les safates»
 
 CARRO «el carro de flors»
     • look — SEMPRE
-        JUGADORA: El carro de flors de plàstic d'en Nil.
+        JUGADORA: El carro de flors de plàstic d'en Pep.
     • pickUp — SEMPRE
-        JUGADORA: En Nil me les deixaria, però ja s'ocupa ell de les flors.
+        JUGADORA: En Pep me les deixaria, però ja s'ocupa ell de les flors.
 
 CANONADES «les canonades»
     • look — SEMPRE
@@ -1862,7 +1871,7 @@ GALLEDA «la galleda» — hi és si NO galleda_agafada
     • look — SEMPRE
         JUGADORA: Una galleda de zinc. Buida.
     • pickUp — SEMPRE
-        JUGADORA: Me l'emporto. En Nil no la fa servir: no té res per omplir-la.
+        JUGADORA: Me l'emporto. En Pep no la fa servir: no té res per omplir-la.
         ⇒ +galleda_agafada, rep galleda
 
 SACS «els sacs d'adob»
@@ -1905,7 +1914,7 @@ PORTA_COBERT «el cobert»
     • look — SEMPRE
         JUGADORA: El cobert del jardiner. L'única cosa de fusta de debò de tot Verdant.
     • walkTo/use/open — si juga iri
-        IRI: En Nil no es fia de les jaquetes de vol. Amb ell, millor que hi parli la Vet.
+        IRI: En Pep no es fia de les jaquetes de vol. Amb ell, millor que hi parli la Vet.
     • walkTo/use/open — SEMPRE
         ⇒ → verdant_cobert
 
@@ -1935,9 +1944,9 @@ LLANCADORA «la llançadora»
     • look — SEMPRE
         JUGADORA: La plataforma de la llançadora dels jardiners. Cada dijous puja al palau.
     • walkTo/use/open — si NO nil_ajuda
-        JUGADORA: Sense en Nil, la llançadora no s'enlaira. I en Nil no hi porta ningú que no conegui.
+        JUGADORA: Sense en Pep, la llançadora no s'enlaira. I en Pep no hi porta ningú que no conegui.
     • walkTo/use/open — SEMPRE
-        JUGADORA: Dijous. Demà. En Nil ens hi esperarà.
+        JUGADORA: Dijous. Demà. En Pep ens hi esperarà.
 
 PANELL_PREU «el panell del preu»
     • look — SEMPRE
@@ -2272,32 +2281,32 @@ COMENÇA A: inici
 
 ```
 
-## Diàleg `bru` amb Bru
+## Diàleg `bru` amb Ramon
 
 ```
 COMENÇA A: torna (si bru_set) · carta (si té carta_juana (iri) i iri a ferrum_sindicat) · estrany
 
 [estrany]
-    BRU: Una pilot. Que t'envia el Magnat?
-    BRU: No parlo amb desconegudes. I menys amb desconegudes de nau.
-    JUGADORA: (a part) Sense alguna cosa que digui qui som, en Bru no ens escoltarà. La Juana el coneix. ⟨si juana_claus i no (té carta_juana (vet))⟩
-    JUGADORA: (a part) La carta de la Juana la porta la Vet. Sense ella, en Bru no m'escoltarà. ⟨si té carta_juana (vet)⟩
+    RAMON: Una pilot. Que t'envia el Magnat?
+    RAMON: No parlo amb desconegudes. I menys amb desconegudes de nau.
+    JUGADORA: (a part) Sense alguna cosa que digui qui som, en Ramon no ens escoltarà. La Juana el coneix. ⟨si juana_claus i no (té carta_juana (vet))⟩
+    JUGADORA: (a part) La carta de la Juana la porta la Vet. Sense ella, en Ramon no m'escoltarà. ⟨si té carta_juana (vet)⟩
 
 [carta]
-    BRU: Una pilot. Que t'envia el Magnat?
+    RAMON: Una pilot. Que t'envia el Magnat?
     IRI: Ens envia la Juana. Té.
-    NARRADOR: En Bru llegeix la carta de la Juana. Dues vegades. Somriu, gairebé.
-    BRU: La Juana diu que sou de fiar. La Juana també diu que les pedres tenen memòria.
+    NARRADOR: En Ramon llegeix la carta de la Juana. Dues vegades. Somriu, gairebé.
+    RAMON: La Juana diu que sou de fiar. La Juana també diu que les pedres tenen memòria.
     IRI: La Juana diu que el Magnat viu del preu.
-    BRU: La ven gota a gota. Si en vengués més, el preu baixaria. I si el preu baixa, ell deixa de ser el Magnat.
-    BRU: És un home. I un home no vol ser un home. Vol ser el Magnat.
-    BRU: Voleu les claus de les vàlvules. Ho diu aquí.
-    BRU: Mentre la canalla del piquet tingui set, aquí no es parla de claus.
+    RAMON: La ven gota a gota. Si en vengués més, el preu baixaria. I si el preu baixa, ell deixa de ser el Magnat.
+    RAMON: És un home. I un home no vol ser un home. Vol ser el Magnat.
+    RAMON: Voleu les claus de les vàlvules. Ho diu aquí.
+    RAMON: Mentre la canalla del piquet tingui set, aquí no es parla de claus.
     ⇒ +bru_set, perd carta_juana (iri)
     ↪ menu
 
 [torna]
-    BRU: Què hi ha?
+    RAMON: Què hi ha?
     ↪ menu
 
 [menu]
@@ -2307,55 +2316,55 @@ COMENÇA A: torna (si bru_set) · carta (si té carta_juana (iri) i iri a ferrum
     ▸ Te la portarem a casa, la Lia. T'ho prometo. ⟨si bru_lia i NO promesa_lia⟩ → promesa
     ▸ Com es fan les claus? ⟨si promesa_lia i NO claus_fetes⟩ → colada
     ▸ Recorda'm què cal fer. → recorda
-    ▸ Fins ara, Bru. → (es queda) · FI
+    ▸ Fins ara, Ramon. → (es queda) · FI
 
 [canalla]
-    BRU: Ho he vist.
-    NARRADOR: En Bru mira per la finestra, una estona.
-    BRU: Una esquirola amb hèlices. Això, a l'assemblea, no ho explico. ⟨si mosca_contractada⟩
-    BRU: Bé. Ara parlem.
-    BRU: Els motlles, els tinc. Fondre les claus, sé fer-ho. Les vaig fondre fa vint anys.
-    BRU: Però la meva filla, la Lia, treballa al palau del Magnat. El Magnat contracta els fills dels que fem vaga. Diu que és per donar-nos feina.
-    BRU: És per tenir-los a prop. Si faig res, la Lia...
+    RAMON: Ho he vist.
+    NARRADOR: En Ramon mira per la finestra, una estona.
+    RAMON: Una esquirola amb hèlices. Això, a l'assemblea, no ho explico. ⟨si mosca_contractada⟩
+    RAMON: Bé. Ara parlem.
+    RAMON: Els motlles, els tinc. Fondre les claus, sé fer-ho. Les vaig fondre fa vint anys.
+    RAMON: Però la meva filla, la Lia, treballa al palau del Magnat. El Magnat contracta els fills dels que fem vaga. Diu que és per donar-nos feina.
+    RAMON: És per tenir-los a prop. Si faig res, la Lia...
     ⇒ +bru_lia
     ↪ menu
 
 [promesa]
-    BRU: Una pilot que promet. A Ferrum, les promeses de pilot les fem servir per encendre la foguera.
+    RAMON: Una pilot que promet. A Ferrum, les promeses de pilot les fem servir per encendre la foguera.
     IRI: No és un negoci. És una promesa. És nou per a mi també.
-    NARRADOR: En Bru la mira una bona estona.
-    BRU: ...Bé.
-    NARRADOR: En Bru agafa un motlle de la prestatgeria i el deixa a la taula. Després, al dors de la carta de la Juana, escriu unes línies amb lletra gran.
-    BRU: El motlle de les tres claus. I això, per a la Lia, perquè us faci cas. Ella coneix la meva lletra.
-    BRU: La foneria és vostra. La teva germana al forn i tu a la colada.
+    NARRADOR: En Ramon la mira una bona estona.
+    RAMON: ...Bé.
+    NARRADOR: En Ramon agafa un motlle de la prestatgeria i el deixa a la taula. Després, al dors de la carta de la Juana, escriu unes línies amb lletra gran.
+    RAMON: El motlle de les tres claus. I això, per a la Lia, perquè us faci cas. Ella coneix la meva lletra.
+    RAMON: La foneria és vostra. La teva germana al forn i tu a la colada.
     ⇒ +promesa_lia, rep motlle, rep nota_lia (iri)
     ↪ menu
 
 [colada]
-    BRU: Primer, el motlle al llit de colada, preparat amb sorra fina. Fina de debò: si no, les claus surten amb grava.
-    BRU: Sorra fina, aquí no en tenim: tot és pedra picada. ⟨si NO sorra_agafada⟩
-    BRU: Després, la teva germana al forn i tu a la colada. Al forn: manxa, metall, i fora l'escòria. A la colada: abocar el gresol i tapar amb sorra.
-    BRU: Si l'escòria va al motlle, les claus surten amb bombolles. I el forn es refreda de pressa: no badeu.
+    RAMON: Primer, el motlle al llit de colada, preparat amb sorra fina. Fina de debò: si no, les claus surten amb grava.
+    RAMON: Sorra fina, aquí no en tenim: tot és pedra picada. ⟨si NO sorra_agafada⟩
+    RAMON: Després, la teva germana al forn i tu a la colada. Al forn: manxa, metall, i fora l'escòria. A la colada: abocar el gresol i tapar amb sorra.
+    RAMON: Si l'escòria va al motlle, les claus surten amb bombolles. I el forn es refreda de pressa: no badeu.
     ⇒ +cal_sorra_bru
     ↪ menu
 
 [lia]
-    BRU: Té el meu nas i el geni de la seva mare. Neteja piscines buides.
-    BRU: Diu que és la feina més fàcil del món, i la més trista.
+    RAMON: Té el meu nas i el geni de la seva mare. Neteja piscines buides.
+    RAMON: Diu que és la feina més fàcil del món, i la més trista.
     ↪ menu
 
 [recorda]
-    BRU: Que la canalla del piquet begui. Avui. Tenim tres garrafes per a quaranta. ⟨si NO canalla_beu⟩
-    BRU: El condensador de la mina, Verne el va tancar amb un lector de targetes. Sense targeta de Verne, no fa res. ⟨si cal_targeta i NO canalla_beu⟩
-    BRU: El motlle, preparat amb sorra fina al llit de colada. Metall al forn, manxa, i fora l'escòria abans d'abocar. ⟨si promesa_lia i NO claus_fetes⟩
-    BRU: Sorra fina, aquí no en tenim: tot és pedra picada. ⟨si promesa_lia i NO sorra_agafada⟩
-    BRU: La teva germana al forn i tu a la colada. A la vegada. ⟨si promesa_lia i NO claus_fetes⟩
-    BRU: Ara, al palau: busqueu en Nil, el jardiner de Verdant. Cada dijous hi puja. ⟨si claus_fetes⟩
+    RAMON: Que la canalla del piquet begui. Avui. Tenim tres garrafes per a quaranta. ⟨si NO canalla_beu⟩
+    RAMON: El condensador de la mina, Verne el va tancar amb un lector de targetes. Sense targeta de Verne, no fa res. ⟨si cal_targeta i NO canalla_beu⟩
+    RAMON: El motlle, preparat amb sorra fina al llit de colada. Metall al forn, manxa, i fora l'escòria abans d'abocar. ⟨si promesa_lia i NO claus_fetes⟩
+    RAMON: Sorra fina, aquí no en tenim: tot és pedra picada. ⟨si promesa_lia i NO sorra_agafada⟩
+    RAMON: La teva germana al forn i tu a la colada. A la vegada. ⟨si promesa_lia i NO claus_fetes⟩
+    RAMON: Ara, al palau: busqueu en Pep, el jardiner de Verdant. Cada dijous hi puja. ⟨si claus_fetes⟩
     ↪ menu
 
 [juana]
-    BRU: Ha! Aquesta dona. Li va guanyar una aposta a la meva dona sobre el pes d'un peix. Fa vint anys.
-    BRU: El peix era meu.
+    RAMON: Ha! Aquesta dona. Li va guanyar una aposta a la meva dona sobre el pes d'un peix. Fa vint anys.
+    RAMON: El peix era meu.
     ↪ menu
 
 ```
@@ -2469,7 +2478,7 @@ COMENÇA A: nit (si escena = 6 i trucada_feta i NO capitana_si) · torna (si ha 
     ↪ menu
 
 [pla]
-    CAPITANA OR: Vosaltres, a dalt amb la llançadora d'en Nil i la invitació. Jo, al moll de càrrega, a fer de vella i bòrnia.
+    CAPITANA OR: Vosaltres, a dalt amb la llançadora d'en Pep i la invitació. Jo, al moll de càrrega, a fer de vella i bòrnia.
     CAPITANA OR: I si cal, perdo els frens. Sé perdre els frens molt bé.
     ↪ menu
 
@@ -2546,8 +2555,8 @@ COMENÇA A: inici
     IRI: Baixar al fons del mar d'Aqua: jo a la cistella i tu a la grua. ⟨si juga vet i (escena = 3 i NO baixada_feta)⟩
     VET: Parlar amb la Juana, al fons del mar. ⟨si juga iri i (escena = 3 i baixada_feta i NO juana_fet)⟩
     IRI: Parlar amb la Juana, al fons del mar. Hi baixo jo. ⟨si juga vet i (escena = 3 i baixada_feta i NO juana_fet)⟩
-    VET: Ferrum: trobar en Bru, al sindicat, i donar-li la carta de la Juana. ⟨si juga iri i (escena = 4 i NO bru_set)⟩
-    IRI: Ferrum: trobar en Bru, al sindicat, i donar-li la carta de la Juana. Les assemblees, per a mi. ⟨si juga vet i (escena = 4 i NO bru_set)⟩
+    VET: Ferrum: trobar en Ramon, al sindicat, i donar-li la carta de la Juana. ⟨si juga iri i (escena = 4 i NO bru_set)⟩
+    IRI: Ferrum: trobar en Ramon, al sindicat, i donar-li la carta de la Juana. Les assemblees, per a mi. ⟨si juga vet i (escena = 4 i NO bru_set)⟩
     VET: Aigua per a la canalla del piquet de Ferrum. ⟨si juga iri i (escena = 4 i bru_set i NO canalla_beu)⟩
     IRI: Aigua per a la canalla del piquet de Ferrum. ⟨si juga vet i (escena = 4 i bru_set i NO canalla_beu)⟩
     VET: El condensador del carrer s'engega amb una targeta de treballador actiu de Verne. ⟨si juga iri i (escena = 4 i cal_targeta i NO mosca_contractada i NO canalla_beu)⟩
@@ -2556,8 +2565,8 @@ COMENÇA A: inici
     IRI: La font de Verne contracta: vint-i-quatre hores, cap vaga i cap aigua. ⟨si juga vet i (escena = 4 i contractacio_vista i NO mosca_contractada i NO canalla_beu)⟩
     VET: La Mosca té feina i targeta. El condensador és al carrer. ⟨si juga iri i (escena = 4 i mosca_contractada i NO canalla_beu)⟩
     IRI: La Mosca té feina i targeta. El condensador és al carrer. ⟨si juga vet i (escena = 4 i mosca_contractada i NO canalla_beu)⟩
-    VET: Tornar a parlar amb en Bru. ⟨si juga iri i (escena = 4 i canalla_beu i NO promesa_lia)⟩
-    IRI: Tornar a parlar amb en Bru. Hi vaig jo. ⟨si juga vet i (escena = 4 i canalla_beu i NO promesa_lia)⟩
+    VET: Tornar a parlar amb en Ramon. ⟨si juga iri i (escena = 4 i canalla_beu i NO promesa_lia)⟩
+    IRI: Tornar a parlar amb en Ramon. Hi vaig jo. ⟨si juga vet i (escena = 4 i canalla_beu i NO promesa_lia)⟩
     VET: Preparar el motlle de les claus al llit de colada de la foneria. ⟨si juga iri i (escena = 4 i promesa_lia i NO motlle_preparat i NO cal_sorra)⟩
     IRI: Preparar el motlle de les claus al llit de colada de la foneria. ⟨si juga vet i (escena = 4 i promesa_lia i NO motlle_preparat i NO cal_sorra)⟩
     VET: Sorra fina per al motlle: a Ferrum només n'hi ha de pedra picada. ⟨si juga iri i (escena = 4 i cal_sorra i NO motlle_preparat)⟩
@@ -2566,8 +2575,8 @@ COMENÇA A: inici
     IRI: La platja d'Aqua ara és el lot 9 de Verne: de la línia de l'aigua de dimarts cap amunt. ⟨si juga vet i (escena = 4 i cal_sorra i lot9_vist i NO sorra_agafada)⟩
     VET: La colada: jo al forn i tu a la colada. ⟨si juga iri i (escena = 4 i motlle_preparat i NO claus_fetes)⟩
     IRI: La colada: tu al forn i jo a la colada. ⟨si juga vet i (escena = 4 i motlle_preparat i NO claus_fetes)⟩
-    VET: Verdant: el jardiner Nil puja al palau cada dijous. Hi parlo jo. ⟨si juga iri i (escena = 5 i NO nil_palau)⟩
-    IRI: Verdant: el jardiner Nil puja al palau cada dijous. ⟨si juga vet i (escena = 5 i NO nil_palau)⟩
+    VET: Verdant: el jardiner Pep puja al palau cada dijous. Hi parlo jo. ⟨si juga iri i (escena = 5 i NO nil_palau)⟩
+    IRI: Verdant: el jardiner Pep puja al palau cada dijous. ⟨si juga vet i (escena = 5 i NO nil_palau)⟩
     VET: Mirar què guarda el Magnat a la residència d'estiu de Verdant. ⟨si juga iri i (escena = 5 i NO fidel_admet i no (ha vist fidel.hola))⟩
     IRI: Mirar què guarda el Magnat a la residència d'estiu de Verdant. ⟨si juga vet i (escena = 5 i NO fidel_admet i no (ha vist fidel.hola))⟩
     VET: Entrar al despatx del Magnat: el robot de la porta només deixa passar gent «solvent». ⟨si juga iri i (escena = 5 i NO fidel_admet i ha vist fidel.hola)⟩
@@ -2576,10 +2585,10 @@ COMENÇA A: inici
     IRI: Un aval d'un milió per a en Fidel. La granja, diu, val un crèdit. ⟨si juga vet i (escena = 5 i cal_aval i NO fidel_admet)⟩
     VET: Remenar el despatx del Magnat. ⟨si juga iri i (escena = 5 i fidel_admet i no (carta_banc i invitacio_agafada i contracte_agafat))⟩
     IRI: Remenar el despatx del Magnat. ⟨si juga vet i (escena = 5 i fidel_admet i no (carta_banc i invitacio_agafada i contracte_agafat))⟩
-    VET: Que en Nil ens porti al palau com a ajudants. ⟨si juga iri i (escena = 5 i nil_palau i NO nil_ajuda)⟩
-    IRI: Que en Nil ens porti al palau com a ajudants. ⟨si juga vet i (escena = 5 i nil_palau i NO nil_ajuda)⟩
-    VET: Un reg gota a gota per a la tomaquera d'en Nil: el del pare, al graner de Terra-2. ⟨si juga iri i (escena = 5 i cal_reg i NO reg_agafat)⟩
-    IRI: Un reg gota a gota per a la tomaquera d'en Nil: el del pare, al graner de Terra-2. ⟨si juga vet i (escena = 5 i cal_reg i NO reg_agafat)⟩
+    VET: Que en Pep ens porti al palau com a ajudants. ⟨si juga iri i (escena = 5 i nil_palau i NO nil_ajuda)⟩
+    IRI: Que en Pep ens porti al palau com a ajudants. ⟨si juga vet i (escena = 5 i nil_palau i NO nil_ajuda)⟩
+    VET: Un reg gota a gota per a la tomaquera d'en Pep: el del pare, al graner de Terra-2. ⟨si juga iri i (escena = 5 i cal_reg i NO reg_agafat)⟩
+    IRI: Un reg gota a gota per a la tomaquera d'en Pep: el del pare, al graner de Terra-2. ⟨si juga vet i (escena = 5 i cal_reg i NO reg_agafat)⟩
     VET: El graner de Terra-2 té un cadenat de Verne: només hi pot entrar la propietat. ⟨si juga iri i (escena = 5 i precinte_vist i NO graner_obert)⟩
     IRI: El graner de Terra-2 té un cadenat de Verne: només hi pot entrar la propietat. ⟨si juga vet i (escena = 5 i precinte_vist i NO graner_obert)⟩
     VET: Qui informa el Magnat? Algú de la nau. ⟨si juga iri i (escena = 6 i cal_espia i NO tomas_girat)⟩
@@ -2893,7 +2902,7 @@ COMENÇA A: torna (si ha vist juana.hola) · hola
     ▸ On és el mar d'Aqua? ⟨si NO juana_mar⟩ → mar
     ▸ I on va a parar, l'aigua? ⟨si juana_mar i NO juana_diposits⟩ → on
     ▸ Es pot fer tornar? ⟨si juana_diposits i NO juana_claus⟩ → tornar
-    ▸ Com convencem en Bru perquè ens doni les claus? ⟨si juana_claus i NO juana_fet⟩ → bru
+    ▸ Com convencem en Ramon perquè ens doni les claus? ⟨si juana_claus i NO juana_fet⟩ → bru
     ▸ Tu també ens vols preguntar alguna cosa? ⟨una vegada, si juana_claus⟩ → q1
     ▸ Juana, a la platja hi ha estaques de Verne. ⟨si lot9_vist i NO sorra_agafada⟩ → lot9
     ▸ Recorda'm el que ens has explicat. ⟨si juana_claus⟩ → recorda
@@ -2920,15 +2929,15 @@ COMENÇA A: torna (si ha vist juana.hola) · hola
     VET: (pel comunicador) I on s'obren, aquestes vàlvules?
     JUANA: A la sala de control del palau del Magnat, sota la piscina central: ho vol tot sota els peus. Amb tres claus.
     IRI: I on són, les claus?
-    JUANA: Les va fondre en Bru, a Ferrum, quan van fer els dipòsits. Ell m'ho va explicar. Encara en té els motlles.
-    JUANA: Ara en Bru és el cap de la vaga de Ferrum. I no es fia de ningú.
+    JUANA: Les va fondre en Ramon, a Ferrum, quan van fer els dipòsits. Ell m'ho va explicar. Encara en té els motlles.
+    JUANA: Ara en Ramon és el cap de la vaga de Ferrum. I no es fia de ningú.
     ⇒ +juana_claus
     ↪ menu
 
 [bru]
     JUANA: No es fia de ningú. De mi, una mica. Us escric una carta. Té, Iri: tu que parles.
     NARRADOR: La Juana escriu una carta, la plega i la tanca amb un segell de cera amb un peix.
-    JUANA: Aneu a Ferrum. I si veieu en Bru, digueu-li que encara li dec una cervesa. D'aigua.
+    JUANA: Aneu a Ferrum. I si veieu en Ramon, digueu-li que encara li dec una cervesa. D'aigua.
     ⇒ +juana_fet, rep carta_juana (iri)
 
 [peixos]
@@ -2990,8 +2999,8 @@ COMENÇA A: torna (si ha vist juana.hola) · hola
 [recorda]
     JUANA: El mar d'Aqua el bomben cap a l'òrbita, i es glaça en tres dipòsits: el de Terra-2, el de Ferrum i el d'Aqua, que és el gros.
     JUANA: Tenen vàlvules d'emergència. Si s'obren, el gel cau a trossets, es fon i plou.
-    JUANA: S'obren des de la sala de control del palau del Magnat, sota la piscina central. Amb tres claus que va fondre en Bru, a Ferrum.
-    JUANA: La carta per a en Bru ja la porteu. ⟨si juana_fet⟩
+    JUANA: S'obren des de la sala de control del palau del Magnat, sota la piscina central. Amb tres claus que va fondre en Ramon, a Ferrum.
+    JUANA: La carta per a en Ramon ja la porteu. ⟨si juana_fet⟩
     ↪ menu
 
 [adeu]
@@ -3037,7 +3046,7 @@ COMENÇA A: aliada (si lia_avisada) · torna (si ha vist lia.hola) · hola
 [pare]
     LIA: Aquí tothom diu coses. El Magnat diu que el meu pare és un perill per a ell mateix.
     LIA: Si de debò t'envia el meu pare, porta'm alguna cosa de la seva mà.
-    VET: (a part) La nota d'en Bru. La porta l'Iri. Que me la passi per la safata del saló. ⟨si no (té nota_lia)⟩
+    VET: (a part) La nota d'en Ramon. La porta l'Iri. Que me la passi per la safata del saló. ⟨si no (té nota_lia)⟩
     ⇒ +lia_prova
     ↪ menu
 
@@ -3064,19 +3073,19 @@ COMENÇA A: aliada (si lia_avisada) · torna (si ha vist lia.hola) · hola
 
 ```
 
-## Diàleg `nil` amb Nil
+## Diàleg `nil` amb Pep
 
 ```
 COMENÇA A: torna (si ha vist nil.hola) · hola
 
 [hola]
-    NIL: ...i tu, rosa, no t'arronsis, que avui ve visita.
+    PEP: ...i tu, rosa, no t'arronsis, que avui ve visita.
     JUGADORA: Hola?
-    NIL: Ah. Una persona. Les flors no em contesten, però escolten.
+    PEP: Ah. Una persona. Les flors no em contesten, però escolten.
     ↪ menu
 
 [torna]
-    NIL: Ah, tu. Digues.
+    PEP: Ah, tu. Digues.
     ↪ menu
 
 [menu]
@@ -3086,56 +3095,56 @@ COMENÇA A: torna (si ha vist nil.hola) · hola
     ▸ He vist la tomaquera del cobert. ⟨si tomaquera_vista i NO tomaquera_regada⟩ → tomaquera
     ▸ La tomaquera ja beu. Gota a gota. ⟨si tomaquera_regada i NO nil_ajuda⟩ → regada
     ▸ Quan pugem? ⟨si nil_ajuda⟩ → quan
-    ▸ Que vagi bé, Nil. → (es queda) · FI
+    ▸ Que vagi bé, Pep. → (es queda) · FI
 
 [flors]
-    NIL: Aquestes no necessiten aigua. Són de plàstic. Per això duren.
+    PEP: Aquestes no necessiten aigua. Són de plàstic. Per això duren.
     ↪ menu
 
 [palau]
-    NIL: Cada dijous. A treure la pols de les plantes de plàstic del palau. Les plantes de plàstic també fan pols.
-    NIL: El Magnat fa totes les festes en dijous. Vol la pols acabada de treure.
-    NIL: Hi puc portar dos ajudants. Però no m'hi jugo la feina per desconegudes.
+    PEP: Cada dijous. A treure la pols de les plantes de plàstic del palau. Les plantes de plàstic també fan pols.
+    PEP: El Magnat fa totes les festes en dijous. Vol la pols acabada de treure.
+    PEP: Hi puc portar dos ajudants. Però no m'hi jugo la feina per desconegudes.
     ⇒ +nil_palau
     ↪ menu
 
 [magnat]
-    NIL: El Magnat ho sap tot. Però prefereix les flors de plàstic. No es moren.
-    NIL: I ell no vol que res es mori. Vol que tot duri. Que tot sigui seu.
+    PEP: El Magnat ho sap tot. Però prefereix les flors de plàstic. No es moren.
+    PEP: I ell no vol que res es mori. Vol que tot duri. Que tot sigui seu.
     ↪ menu
 
 [tomaquera]
-    NIL: ...Shhh. El Magnat no vol plantes de veritat. «Gasten aigua, es moren i no es revaloren.»
-    NIL: La rego amb la meva aigua de beure. Mig got al dia. Ella en vol dos.
+    PEP: ...Shhh. El Magnat no vol plantes de veritat. «Gasten aigua, es moren i no es revaloren.»
+    PEP: La rego amb la meva aigua de beure. Mig got al dia. Ella en vol dos.
     JUGADORA: I l'aigua que llença l'aire condicionat, a la reixa del jardí?
-    NIL: Si l'hi tires de cop, la negues: la terra està seca com una teula. Li caldria un reg de veritat. Gota a gota.
+    PEP: Si l'hi tires de cop, la negues: la terra està seca com una teula. Li caldria un reg de veritat. Gota a gota.
     JUGADORA: ...El pare en té un, al graner. «Que encara serveix.» ⟨si NO reg_agafat⟩
     JUGADORA: ...Un reg gota a gota. En portem un, el del graner del pare. ⟨si reg_agafat⟩
     ⇒ +cal_reg
     ↪ menu
 
 [regada]
-    NARRADOR: En Nil va al cobert. Quan torna, té els ulls molls.
-    NIL: Dijous us porto al palau. Com a ajudants. Porteu guants: les plantes de plàstic piquen.
-    NIL: I al palau no hi digueu el meu nom. Ni el de la tomaquera.
+    NARRADOR: En Pep va al cobert. Quan torna, té els ulls molls.
+    PEP: Dijous us porto al palau. Com a ajudants. Porteu guants: les plantes de plàstic piquen.
+    PEP: I al palau no hi digueu el meu nom. Ni el de la tomaquera.
     ⇒ +nil_ajuda
     ↪ menu
 
 [quan]
-    NIL: Dijous. Demà. Us espero a la llançadora.
+    PEP: Dijous. Demà. Us espero a la llançadora.
     ↪ menu
 
 ```
 
-## Diàleg `nil_palau` amb Nil
+## Diàleg `nil_palau` amb Pep
 
 ```
 COMENÇA A: hola
 
 [hola]
-    NIL: Jo trec la pols. Tu fes la teva.
-    NIL: Ah: a la sala de control hi ha una càmera. Hi posaré unes flors al davant. Fan pols.
-    NIL: La noia de la fregona és la Lia. La filla d'en Bru. No parla amb ningú. ⟨si NO lia_avisada⟩
+    PEP: Jo trec la pols. Tu fes la teva.
+    PEP: Ah: a la sala de control hi ha una càmera. Hi posaré unes flors al davant. Fan pols.
+    PEP: La noia de la fregona és la Lia. La filla d'en Ramon. No parla amb ningú. ⟨si NO lia_avisada⟩
 
 ```
 
@@ -3380,23 +3389,23 @@ COMENÇA A: inici
     NARRADOR: Rumb a Aqua: el mapa del pont. ⟨si escena = 2 i capitana_accepta⟩
     NARRADOR: Baixar al fons del mar d'Aqua: l'Iri a la cistella i la Vet a la grua. ⟨si escena = 3 i NO baixada_feta⟩
     NARRADOR: L'Iri ha de parlar amb la Juana, al fons del mar. ⟨si escena = 3 i baixada_feta i NO juana_fet⟩
-    NARRADOR: Ferrum: l'Iri ha de trobar en Bru (el sindicat) i donar-li la carta de la Juana. ⟨si escena = 4 i NO bru_set⟩
+    NARRADOR: Ferrum: l'Iri ha de trobar en Ramon (el sindicat) i donar-li la carta de la Juana. ⟨si escena = 4 i NO bru_set⟩
     NARRADOR: Aigua per a la canalla del piquet de Ferrum. ⟨si escena = 4 i bru_set i NO canalla_beu⟩
     NARRADOR: El condensador del carrer s'engega amb una targeta de treballador actiu de Verne. ⟨si escena = 4 i cal_targeta i NO mosca_contractada i NO canalla_beu⟩
     NARRADOR: La font de Verne contracta: vint-i-quatre hores, cap vaga i cap aigua. ⟨si escena = 4 i contractacio_vista i NO mosca_contractada i NO canalla_beu⟩
     NARRADOR: La Mosca té feina i targeta. El condensador és al carrer. ⟨si escena = 4 i mosca_contractada i NO canalla_beu⟩
-    NARRADOR: L'Iri ha de tornar a parlar amb en Bru. ⟨si escena = 4 i canalla_beu i NO promesa_lia⟩
+    NARRADOR: L'Iri ha de tornar a parlar amb en Ramon. ⟨si escena = 4 i canalla_beu i NO promesa_lia⟩
     NARRADOR: Preparar el motlle de les claus al llit de colada de la foneria. ⟨si escena = 4 i promesa_lia i NO motlle_preparat i NO cal_sorra⟩
     NARRADOR: Sorra fina per al motlle: a Ferrum només n'hi ha de pedra picada. ⟨si escena = 4 i cal_sorra i NO motlle_preparat⟩
     NARRADOR: La platja d'Aqua ara és el lot 9 de Verne: de la línia de l'aigua de dimarts cap amunt. ⟨si escena = 4 i cal_sorra i lot9_vist i NO sorra_agafada⟩
     NARRADOR: La colada: la Vet al forn i l'Iri a la colada. ⟨si escena = 4 i motlle_preparat i NO claus_fetes⟩
-    NARRADOR: Verdant: el jardiner Nil puja al palau cada dijous. Que hi parli la Vet. ⟨si escena = 5 i NO nil_palau⟩
+    NARRADOR: Verdant: el jardiner Pep puja al palau cada dijous. Que hi parli la Vet. ⟨si escena = 5 i NO nil_palau⟩
     NARRADOR: Mirar què guarda el Magnat a la residència d'estiu de Verdant. ⟨si escena = 5 i NO fidel_admet i no (ha vist fidel.hola)⟩
     NARRADOR: Entrar al despatx del Magnat: el robot de la porta només deixa passar gent «solvent». ⟨si escena = 5 i NO fidel_admet i ha vist fidel.hola⟩
     NARRADOR: Un aval d'un milió per a en Fidel. La granja, diu, val un crèdit. ⟨si escena = 5 i cal_aval i NO fidel_admet⟩
     NARRADOR: Remenar el despatx del Magnat. ⟨si escena = 5 i fidel_admet i no (carta_banc i invitacio_agafada i contracte_agafat)⟩
-    NARRADOR: Que en Nil ens porti al palau com a ajudants. ⟨si escena = 5 i nil_palau i NO nil_ajuda⟩
-    NARRADOR: Un reg gota a gota per a la tomaquera d'en Nil: el del pare, al graner de Terra-2. ⟨si escena = 5 i cal_reg i NO reg_agafat⟩
+    NARRADOR: Que en Pep ens porti al palau com a ajudants. ⟨si escena = 5 i nil_palau i NO nil_ajuda⟩
+    NARRADOR: Un reg gota a gota per a la tomaquera d'en Pep: el del pare, al graner de Terra-2. ⟨si escena = 5 i cal_reg i NO reg_agafat⟩
     NARRADOR: El graner de Terra-2 té un cadenat de Verne: només hi pot entrar la propietat. ⟨si escena = 5 i precinte_vist i NO graner_obert⟩
     NARRADOR: Qui informa el Magnat? Algú de la nau. ⟨si escena = 6 i cal_espia i NO tomas_girat⟩
     NARRADOR: Ensenyar el contracte a la Capitana. ⟨si escena = 6 i NO capitana_si⟩
@@ -3435,60 +3444,61 @@ COMENÇA A: inici
     ⇒ +caixa_oberta, rep escriptura, rep contracte_7788
 
 [casella1]
-    ▸ M → casella2
+    ▸ M···· → casella2
         ⇒ teclat_1 := "M"
-    ▸ V → casella2
+    ▸ V···· → casella2
         ⇒ teclat_1 := "V"
-    ▸ T → casella2
+    ▸ T···· → casella2
         ⇒ teclat_1 := "T"
-    ▸ B → casella2
+    ▸ B···· → casella2
         ⇒ teclat_1 := "B"
 
 [casella2]
-    ▸ A → casella3
+    ▸ {teclat_1}A··· → casella3
         ⇒ teclat_2 := "A"
-    ▸ E → casella3
+    ▸ {teclat_1}E··· → casella3
         ⇒ teclat_2 := "E"
-    ▸ I → casella3
+    ▸ {teclat_1}I··· → casella3
         ⇒ teclat_2 := "I"
-    ▸ O → casella3
+    ▸ {teclat_1}O··· → casella3
         ⇒ teclat_2 := "O"
 
 [casella3]
-    ▸ R → casella4
+    ▸ {teclat_1}{teclat_2}R·· → casella4
         ⇒ teclat_3 := "R"
-    ▸ T → casella4
+    ▸ {teclat_1}{teclat_2}T·· → casella4
         ⇒ teclat_3 := "T"
-    ▸ N → casella4
+    ▸ {teclat_1}{teclat_2}N·· → casella4
         ⇒ teclat_3 := "N"
-    ▸ L → casella4
+    ▸ {teclat_1}{teclat_2}L·· → casella4
         ⇒ teclat_3 := "L"
 
 [casella4]
-    ▸ I → casella5
+    ▸ {teclat_1}{teclat_2}{teclat_3}I· → casella5
         ⇒ teclat_4 := "I"
-    ▸ N → casella5
+    ▸ {teclat_1}{teclat_2}{teclat_3}N· → casella5
         ⇒ teclat_4 := "N"
-    ▸ U → casella5
+    ▸ {teclat_1}{teclat_2}{teclat_3}U· → casella5
         ⇒ teclat_4 := "U"
-    ▸ E → casella5
+    ▸ {teclat_1}{teclat_2}{teclat_3}E· → casella5
         ⇒ teclat_4 := "E"
 
 [casella5]
-    ▸ A → comprova
+    ▸ {teclat_1}{teclat_2}{teclat_3}{teclat_4}A → comprova
         ⇒ teclat_5 := "A"
-    ▸ E → comprova
+    ▸ {teclat_1}{teclat_2}{teclat_3}{teclat_4}E → comprova
         ⇒ teclat_5 := "E"
-    ▸ S → comprova
+    ▸ {teclat_1}{teclat_2}{teclat_3}{teclat_4}S → comprova
         ⇒ teclat_5 := "S"
-    ▸ O → comprova
+    ▸ {teclat_1}{teclat_2}{teclat_3}{teclat_4}O → comprova
         ⇒ teclat_5 := "O"
 
 [comprova]
-    ▸ Premo «D'acord». ⟨si teclat_1 = "T" i teclat_2 = "I" i teclat_3 = "T" i teclat_4 = "U" i teclat_5 = "S"⟩ → titus
-    ▸ Premo «D'acord». ⟨si no (teclat_1 = "T" i teclat_2 = "I" i teclat_3 = "T" i teclat_4 = "U" i teclat_5 = "S")⟩ → malament
+    ▸ Premo «D'acord»: {teclat_1}{teclat_2}{teclat_3}{teclat_4}{teclat_5}. ⟨si teclat_1 = "T" i teclat_2 = "I" i teclat_3 = "T" i teclat_4 = "U" i teclat_5 = "S"⟩ → titus
+    ▸ Premo «D'acord»: {teclat_1}{teclat_2}{teclat_3}{teclat_4}{teclat_5}. ⟨si no (teclat_1 = "T" i teclat_2 = "I" i teclat_3 = "T" i teclat_4 = "U" i teclat_5 = "S")⟩ → malament
     ▸ Ho esborro. → casella1
         ⇒ teclat_1 := "·", teclat_2 := "·", teclat_3 := "·", teclat_4 := "·", teclat_5 := "·"
+    ▸ Ho deixo estar. → (es queda) · FI
 
 [malament]
     [SO: teclat] JUGADORA: La mare. No. ⟨si teclat_1 = "M" i teclat_2 = "A" i teclat_3 = "R" i teclat_4 = "I" i teclat_5 = "A"⟩
@@ -3838,19 +3848,27 @@ baixar — quan grua_arreglada i NO baixada_feta · fins que baixada_feta
 juana — quan baixada_feta i NO juana_fet · fins que juana_fet
     1. La Juana viu al fons del mar, a la caseta del vaixell bolcat.
     2. Pregunta-li on és el mar, on va l'aigua i si es pot fer tornar.
-    3. Amb l'Iri, parla amb la Juana i fes-li totes les preguntes fins que t'escrigui una carta per a en Bru.
+    3. Amb l'Iri, parla amb la Juana i fes-li totes les preguntes fins que t'escrigui una carta per a en Ramon.
 bru — quan escena = 4 i NO bru_set · fins que bru_set
-    1. La Juana ens ha enviat a Ferrum, a buscar en Bru.
-    2. En Bru és al sindicat. No es fia de ningú, però la carta de la Juana l'ajudarà.
-    3. Amb l'Iri, ves a Ferrum (amb el mapa del pont, si no hi sou), entra al sindicat i parla amb en Bru.
-targeta — quan cal_targeta i NO mosca_contractada i NO canalla_beu i juga iri · fins que mosca_contractada o canalla_beu
+    1. La Juana ens ha enviat a Ferrum, a buscar en Ramon.
+    2. En Ramon és al sindicat. No es fia de ningú, però la carta de la Juana l'ajudarà.
+    3. Amb l'Iri, ves a Ferrum (amb el mapa del pont, si no hi sou), entra al sindicat i parla amb en Ramon.
+targeta — quan cal_targeta i mosca_activa i NO mosca_contractada i NO canalla_beu i juga iri · fins que mosca_contractada o canalla_beu
     1. Què tinc: un condensador que només s'engega amb una targeta de treballador actiu de Verne. Qui en dona, de targetes? Verne, quan contracta.
     2. La pantalla de la font de Verne contracta. Però no vol ningú que faci vaga, que plegui a les cinc o que begui. Qui treballa tot el dia i no beu?
     3. Fes servir la Mosca amb la font de Verne: que s'hi presenti ella.
-targeta_vet — quan cal_targeta i NO mosca_contractada i NO canalla_beu i juga vet · fins que mosca_contractada o canalla_beu
+targeta_vet — quan cal_targeta i mosca_activa i NO mosca_contractada i NO canalla_beu i juga vet · fins que mosca_contractada o canalla_beu
     1. Símptoma: el condensador no arrenca. Causa: no és una peça, és un permís. Una targeta de treballador actiu de Verne. On en fan?
     2. A la font de Verne hi ha una pantalla que contracta. Requisits: zero vagues, vint-i-quatre hores, zero aigua. Cap persona no els passa. Una màquina, potser.
     3. Fes servir la Mosca amb la font: que s'hi presenti ella.
+mosca_targeta — quan cal_targeta i NO mosca_activa i NO mosca_contractada i NO canalla_beu i juga iri · fins que mosca_activa o mosca_contractada o canalla_beu
+    1. Qui treballa vint-i-quatre hores i no beu? Cap persona. Una màquina, potser... I la Vet en té una a mig fer.
+    2. Al calaix de la Vet, a la bodega de la Cantimplora, hi ha la Mosca, el seu dron. Li falta un cargol de cap de flor.
+    3. Que la Vet posi la punta de flor al tornavís i obri el seu calaix de la bodega: la Mosca es despertarà.
+mosca_targeta_vet — quan cal_targeta i NO mosca_activa i NO mosca_contractada i NO canalla_beu i juga vet · fins que mosca_activa o mosca_contractada o canalla_beu
+    1. Zero vagues, vint-i-quatre hores, zero aigua. Cap persona no ho passa. Una màquina, sí. I jo en tinc una al calaix.
+    2. La Mosca, el meu dron, és al calaix de la bodega de la Cantimplora. Només li falta un cargol de cap de flor.
+    3. Posa la punta de flor al tornavís i obre el calaix de la bodega amb el tornavís de flor.
 targeta2 — quan (té targeta_verne (iri) o té targeta_verne (vet)) i NO canalla_beu · fins que canalla_beu
     1. La Mosca té feina, i targeta de treballador actiu.
     2. Fes servir la targeta de la Mosca amb el condensador del carrer.
@@ -3860,18 +3878,18 @@ canalla — quan bru_set i NO canalla_beu · fins que canalla_beu
     3. Baixa al piquet el barril de la bodega, o mira què li passa al condensador del carrer.
 bru2 — quan canalla_beu i NO bru_lia · fins que bru_lia
     1. La canalla ja beu.
-    2. En Bru volia veure-ho.
-    3. Amb l'Iri, torna a parlar amb en Bru, al sindicat.
+    2. En Ramon volia veure-ho.
+    3. Amb l'Iri, torna a parlar amb en Ramon, al sindicat.
 promesa — quan bru_lia i NO promesa_lia i juga vet · fins que promesa_lia
-    1. En Bru té por per la seva filla, la Lia, que treballa al palau.
+    1. En Ramon té por per la seva filla, la Lia, que treballa al palau.
     2. Algú li ha de fer una promesa. La que negocia és l'Iri.
-    3. Amb l'Iri, parla amb en Bru, al sindicat, i promet-li que li portareu la Lia a casa.
+    3. Amb l'Iri, parla amb en Ramon, al sindicat, i promet-li que li portareu la Lia a casa.
 promesa_iri — quan bru_lia i NO promesa_lia i juga iri · fins que promesa_lia
-    1. En Bru té por per la seva filla, la Lia, que treballa al palau.
+    1. En Ramon té por per la seva filla, la Lia, que treballa al palau.
     2. Algú li ha de fer una promesa. I negociar és cosa de l'Iri.
-    3. Parla amb en Bru i promet-li que li portareu la Lia a casa.
+    3. Parla amb en Ramon i promet-li que li portareu la Lia a casa.
 motlle — quan promesa_lia i NO motlle_preparat i NO cal_sorra i NO motlle_posat · fins que motlle_posat o cal_sorra o motlle_preparat
-    1. En Bru ens ha donat el motlle de les claus.
+    1. En Ramon ens ha donat el motlle de les claus.
     2. El motlle va al llit de colada, a la foneria.
     3. Amb l'Iri, entra a la foneria, passa a la colada i fes servir el motlle amb el llit de colada.
 lot9 — quan cal_sorra i lot9_vist i NO franja_vista i NO sorra_agafada i juga iri · fins que franja_vista o sorra_agafada
@@ -3923,20 +3941,20 @@ c_gresol — quan sync_colada i NO colat i gresol_ple i (gresol = "llit" i greso
 c_sorra — quan sync_colada i colat i NO claus_fetes · fins que claus_fetes
     1. A la colada, l'Iri: tapa el motlle amb la sorra (fes servir la sorra amb el llit).
 verdant — quan escena = 5 i NO nil_palau i NO fidel_admet · fins que nil_palau o fidel_admet
-    1. En Bru ha dit: en Nil, el jardiner de la residència de Verdant, puja al palau cada dijous. I que el Magnat hi guarda papers.
-    2. En Nil és a Verdant: s'hi va amb el mapa del pont.
-    3. A Verdant, amb la Vet, parla amb en Nil, al jardí.
+    1. En Ramon ha dit: en Pep, el jardiner de la residència de Verdant, puja al palau cada dijous. I que el Magnat hi guarda papers.
+    2. En Pep és a Verdant: s'hi va amb el mapa del pont.
+    3. A Verdant, amb la Vet, parla amb en Pep, al jardí.
 nil — quan escena = 5 i NO nil_palau · fins que nil_palau
-    1. En Nil és al jardí, parlant amb les flors.
-    2. Amb la Vet, parla amb en Nil.
+    1. En Pep és al jardí, parlant amb les flors.
+    2. Amb la Vet, parla amb en Pep.
 tomaquera — quan nil_palau i NO tomaquera_vista · fins que tomaquera_vista
-    1. En Nil no s'hi juga la feina per desconegudes. Què li importa, a en Nil?
+    1. En Pep no s'hi juga la feina per desconegudes. Què li importa, a en Pep?
     2. Mira el seu cobert.
     3. Amb la Vet, entra al cobert del jardí i mira la tomaquera.
 tomaquera2 — quan tomaquera_vista i NO cal_reg · fins que cal_reg
     1. Una tomaquera de veritat, mig seca.
-    2. En Nil la rega d'amagat.
-    3. Amb la Vet, parla amb en Nil de la tomaquera.
+    2. En Pep la rega d'amagat.
+    3. Amb la Vet, parla amb en Pep de la tomaquera.
 precinte — quan (precinte_vist i NO graner_obert i ((cal_reg i NO reg_agafat) o (cal_aval i NO fidel_admet i NO sac4_agafat))) i juga iri · fins que graner_obert
     1. Què tinc: un cadenat de Verne que només s'obre a la propietat. Què vol: que demostri que la finca és nostra. Amb què?
     2. Un paper que digui de qui és la finca. Per a en Fidel no val res; per a un cadenat de Verne, potser sí.
@@ -3989,7 +4007,7 @@ regar — quan (té galleda_plena (iri) o té galleda_plena (vet)) i NO tomaquer
     3. Amb la Vet, fes servir la galleda plena amb la tomaquera (si la porta l'Iri, que l'hi doni al jardí: a la Mosca no hi cap aigua).
 nil2 — quan tomaquera_regada i NO nil_ajuda · fins que nil_ajuda
     1. La tomaquera beu.
-    2. Amb la Vet, digues-ho a en Nil.
+    2. Amb la Vet, digues-ho a en Pep.
 fidel — quan escena = 5 i NO fidel_admet i NO cal_aval i juga vet · fins que fidel_admet o cal_aval
     1. Al despatx del Magnat, a la residència, hi pot haver coses que ens convinguin.
     2. El robot de la porta només deixa passar gent «solvent». Una inversora, per exemple. L'Iri sap fer-ne.
@@ -4074,27 +4092,27 @@ gala4_iri — quan cal_gala i té vestit_arreglat (vet) i juga iri · fins que t
     1. El vestit és per a l'Iri, però el té la Vet.
     2. Que te'l doni o que te l'enviï amb la Mosca.
 lia — quan escena = 7 i NO lia_prova i juga iri · fins que lia_prova
-    1. Al palau, la Vet ha de trobar la Lia, la filla d'en Bru.
+    1. Al palau, la Vet ha de trobar la Lia, la filla d'en Ramon.
     2. És als passadissos de servei, amb una fregona.
     3. Amb la Vet, parla amb la Lia.
 lia_vet — quan escena = 7 i NO lia_prova i juga vet · fins que lia_prova
-    1. Al palau, la Vet ha de trobar la Lia, la filla d'en Bru.
+    1. Al palau, la Vet ha de trobar la Lia, la filla d'en Ramon.
     2. És als passadissos de servei, amb una fregona.
     3. Parla amb la Lia.
 holm — quan escena = 7 i NO holm_parlat i (lia_prova o no (té claus (vet))) i juga vet · fins que holm_parlat
-    1. L'Iri porta les claus i la nota d'en Bru. I la Vet les necessita.
+    1. L'Iri porta les claus i la nota d'en Ramon. I la Vet les necessita.
     2. La safata de les copes del saló baixa al servei. Però en Holm, el del banc, no treu els ulls de sobre a l'Iri.
     3. Amb l'Iri, parla amb en Holm al saló.
 holm_iri — quan escena = 7 i NO holm_parlat i (lia_prova o no (té claus (vet))) i juga iri · fins que holm_parlat
-    1. L'Iri porta les claus i la nota d'en Bru. La Vet les necessita.
+    1. L'Iri porta les claus i la nota d'en Ramon. La Vet les necessita.
     2. La safata de les copes del saló baixa al servei. Però en Holm, el del banc, no treu els ulls de sobre a l'Iri.
     3. Parla amb en Holm, al saló.
 safata_nota — quan holm_parlat i lia_prova i té nota_lia (iri) i juga vet · fins que no (té nota_lia (iri))
-    1. La Lia vol la nota d'en Bru.
+    1. La Lia vol la nota d'en Ramon.
     2. La safata de les copes.
     3. Amb l'Iri, fes servir la nota amb la safata del saló.
 safata_nota_iri — quan holm_parlat i lia_prova i té nota_lia (iri) i juga iri · fins que no (té nota_lia (iri))
-    1. La Lia vol la nota d'en Bru.
+    1. La Lia vol la nota d'en Ramon.
     2. La safata de les copes.
     3. Fes servir la nota amb la safata del saló.
 safata_claus — quan holm_parlat i té claus (iri) i juga iri · fins que no (té claus (iri))
@@ -4178,18 +4196,18 @@ plou «Plou» — quan reserva_oberta
     IRI: Que no obre cap tornavís del món.
     VET: Excepte el meu. Fins que el Banc se'n compri un.
     NARRADOR: La Vet porta l'últim barril fins al pou. El mira. I l'hi buida. ⟨si NO barril_donat⟩
-      ⇒ +final_barril
     VET: Ja no cal per si de cas. ⟨si NO barril_donat⟩
+      ⇒ +final_barril
     VET: Ni una paraula. ⟨si NO barril_donat⟩
     IRI: No he dit res. ⟨si NO barril_donat⟩
     VET: Ho has pensat. ⟨si NO barril_donat⟩
-    NARRADOR: Arriba una caixa de Ferrum. A dins, un barril ple d'aigua del condensador i una nota d'en Bru: «Per si de cas.» ⟨si barril_donat⟩
+    NARRADOR: Arriba una caixa de Ferrum. A dins, un barril ple d'aigua del condensador i una nota d'en Ramon: «Per si de cas.» ⟨si barril_donat⟩
     VET: Una mica de per si de cas està bé. ⟨si barril_donat⟩
     VET: Saps què és el pitjor?
     IRI: Què?
     VET: Que jo també tinc un calaix ple de coses que no faig servir. I no les llenço.
     IRI: Tu no tens vint-i-tres piscines buides.
-    VET: No. Però l'entenc. I no m'agrada entendre'l.
+    VET: No. Però l'entenc. I no m'agrada entendre'l. Les persones som avaricioses.
     NARRADOR: En Diu entra al pati, xop, amb un peix platejat a la boca. El deixa als peus de l'Iri.
       ⇒ +final_diu
     IRI: Diu. Això és un peix.

@@ -176,7 +176,7 @@ def camera(cv):
 
 
 def flors_camera(cv):
-    """En Nil hi ha posat flors de plàstic al davant («Feien pols. Les poso aquí.»)."""
+    """En Pep hi ha posat flors de plàstic al davant («Feien pols. Les poso aquí.»)."""
     cx, cy = CAM
     # el gerro, falcat al braç
     cv.poly([(cx - 4, cy + 4), (cx + 8, cy + 4), (cx + 6, cy + 16), (cx - 2, cy + 16)], BLANC,

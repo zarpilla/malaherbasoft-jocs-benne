@@ -191,7 +191,7 @@ def pissarra(cv):
     # els torns de l'aigua, en guix
     text(cv, 'TORNS AIGUA', x0 + 6, y0 + 4, CHALK, 1.4, lit=0)
     cv.rect(x0 + 6, y0 + 10, x0 + 48, y0 + 10, CHALK, 0.6, lit=0)
-    rows = ('DL ROSA', 'DM PERE', 'DC ANNA', 'DJ BRU', 'DV MARTA')
+    rows = ('DL ROSA', 'DM PERE', 'DC ANNA', 'DJ RAMON', 'DV MARTA')
     for i, r in enumerate(rows):
         text(cv, r, x0 + 6, y0 + 15 + i * 9, CHALK, 1.0, lit=0)
         for k in range(1 + int(hr(i, 3) * 4)):                                             # palets de recompte

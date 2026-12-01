@@ -120,7 +120,7 @@ describe('Aigua Verne: arreglos de la passada tàctil', () => {
     expect(n.flag('caixa_oberta')).toBe(true);
     expect(p.inventory('iri')).toContain('escriptura');
   });
-  it('donar o fer servir la carta de la Juana amb en Bru obre la conversa (tasca 114)', () => {
+  it('donar o fer servir la carta de la Juana amb en Ramon obre la conversa (tasca 114)', () => {
     const { n, p, world } = partida();
     acte1(p, n);
     viatjar(p, n, 'ferrum');

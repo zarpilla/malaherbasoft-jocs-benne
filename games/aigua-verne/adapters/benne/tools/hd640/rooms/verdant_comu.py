@@ -165,8 +165,26 @@ def rotul(cv, s, cx, y, col):
     return w
 
 
+def _ple(cv, x0, y0, x1, y1, col):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            cv.flat(x, y, col)
+
+
+def retol_pep(cv, x, y, col, h=10):
+    """«PEP» amb traç de 2 px (25 d'amplada): la lletra petita, projectada en 3D, perd píxels i es llegia «PEF»."""
+    m = h // 2
+    for k, ch in enumerate('PEP'):
+        x0 = x + k * 9
+        _ple(cv, x0, y, x0 + 1, y + h - 1, col)
+        for j in (0, m - 1) + ((h - 2,) if ch == 'E' else ()):
+            _ple(cv, x0, y + j, x0 + (6 if ch == 'E' and j != m - 1 else 5), y + j + 1, col)
+        if ch == 'P':
+            _ple(cv, x0 + 5, y + 1, x0 + 6, y + m - 1, col)
+
+
 def galleda(cv, x, y, s=1.0, lit=1.0, plena=False):
-    """La galleda d'en Nil: zinc vell, abonyegada, amb la nansa. (x, y) és el centre de la base."""
+    """La galleda d'en Pep: zinc vell, abonyegada, amb la nansa. (x, y) és el centre de la base."""
     top_w, bot_w, h = 12 * s, 9 * s, 20 * s
     ytop = y - h
     for yy in range(int(ytop), int(y) + 1):

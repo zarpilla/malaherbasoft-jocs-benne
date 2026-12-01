@@ -8,8 +8,8 @@ veuràs a la pantalla. Els passos amb **✦** tenen una novetat: la llista és a
 - Un clic passa la línia. **Esc** salta les escenes que es juguen soles.
 - Canvies de protagonista amb el retrat rodó de l'altra. Canviar no costa res.
 - Algunes sales i converses són només d'una de les dues. L'**Iri**: el fons d'Aqua i la Juana, la colada, el
-  sindicat i en Bru, el videotelèfon i la caixa forta, la ràdio del pont i el despatx de Verdant. La **Vet**: el cobert
-  i en Nil. Si hi vas amb l'altra, et diu que no i per què.
+  sindicat i en Ramon, el videotelèfon i la caixa forta, la ràdio del pont i el despatx de Verdant. La **Vet**: el cobert
+  i en Pep. Si hi vas amb l'altra, et diu que no i per què.
 - La **Mosca** (a partir de l'Escena 2): **Usa** un objecte **amb Mosca** i l'hi porta a l'altra, si sou al mateix
   planeta i pesa poc.
 - Per viatjar: l'Iri, al **pont de la Cantimplora**, **Usa mapa de navegació** i toca el planeta.
@@ -51,7 +51,7 @@ veuràs a la pantalla. Els passos amb **✦** tenen una novetat: la llista és a
 20. **Parla amb Tomàs**: «Em dones el paper de plata del teu entrepà?» Fixa-t'hi: està escrit per dins.
 21. **Usa fusible de deu amb paper de plata**. Al **port**, **Usa fusible apanyat amb grua**.
 22. **Iri**: **Ves a cistella**: baixes al **fons del mar**. Entra a la **casa de la Juana** i **Parla amb Juana**: «On
-    és el mar d'Aqua?» → «I on va a parar, l'aigua?» → «Es pot fer tornar?» → «Com convencem en Bru perquè ens doni les
+    és el mar d'Aqua?» → «I on va a parar, l'aigua?» → «Es pot fer tornar?» → «Com convencem en Ramon perquè ens doni les
     claus?» En pujar amb la cistella, mira on queda l'Iri ✦. **Fi de l'Acte 1.**
 
 *(Per si de cas: si al **fons del mar** fas **Agafa sorra fina** dues vegades, et quedes un sac i t'estalvies tornar-hi
@@ -62,11 +62,11 @@ a l'Escena 4. Vegeu «Camins alternatius».)*
 ## Acte 2: «Qui no treballa no beu»
 
 ### Escena 4: Ferrum
-1. **Iri**: viatja a **Ferrum**. Al **carrer**, **Mira piquet** ✦. Al **sindicat**, **Parla amb Bru** ✦ i dona-li la carta de la Juana. Abans de res,
+1. **Iri**: viatja a **Ferrum**. Al **carrer**, **Mira piquet** ✦. Al **sindicat**, **Parla amb Ramon** ✦ i dona-li la carta de la Juana. Abans de res,
    vol que la canalla del piquet begui.
 2. **Vet**: a la **bodega**, **Empeny l'últim barril**: «(Donar el barril a la canalla.)» *(O bé el condensador: vegeu
    «Camins alternatius».)*
-3. **Iri**: **Parla amb Bru**: «La canalla ja beu.» → «Te la portarem a casa, la Lia. T'ho prometo.» Et dona el
+3. **Iri**: **Parla amb Ramon**: «La canalla ja beu.» → «Te la portarem a casa, la Lia. T'ho prometo.» Et dona el
    **motlle** i una **nota per a la Lia**.
 4. Ves a la **foneria**, passa a **la colada** i **Usa motlle amb llit de colada**. Diu que la sorra d'aquí és pedra
    picada: cal sorra fina.
@@ -88,8 +88,8 @@ El forn comença a 8 graus i cada acció el refreda un grau. La Vet és al **for
 ### Escena 5: Verdant
 13. **Iri**: viatja a **Verdant**. Al **jardí**, **Ves a residència** (en Fidel guarda la porta): «Soc inversora. Vinc
     a comprar Aqua.» → «No porto res a sobre.» Et demana un aval.
-14. **Vet**: al **jardí**, **Parla amb Nil**: «Vostè puja al palau del Magnat?»
-15. Al **cobert**, **Mira tomaquera** i **Agafa galleda**. Al jardí, **Parla amb Nil**: «He vist la tomaquera del
+14. **Vet**: al **jardí**, **Parla amb Pep**: «Vostè puja al palau del Magnat?»
+15. Al **cobert**, **Mira tomaquera** i **Agafa galleda**. Al jardí, **Parla amb Pep**: «He vist la tomaquera del
     cobert.» Cal un reg.
 16. **Iri**: viatja a **Terra-2**. A la **casa del pare**, **Usa videotelèfon**: «Papa, ens deixes el reg gota a gota del
     graner?»
@@ -105,7 +105,7 @@ El forn comença a 8 graus i cada acció el refreda un grau. La Vet és al **for
 23. A la **bodega**, **Obre calaix de la Vet** (l'agulla) i **Usa agulla amb reg gota a gota**.
 24. Al **cobert**, **Usa reg foradat amb tomaquera**. Al **jardí**, **Usa galleda amb reixa** i, al cobert, **Usa galleda
     plena amb tomaquera**.
-25. Al **jardí**, **Parla amb Nil**: «La tomaquera ja beu. Gota a gota.»
+25. Al **jardí**, **Parla amb Pep**: «La tomaquera ja beu. Gota a gota.»
 
 ### Escena 6: la trucada
 26. **Vet**: el Magnat truca al pont i us ofereix un tracte: «No.» Ho sap tot de vosaltres: algú l'informa.
@@ -151,7 +151,7 @@ final. Cada objecció de l'Iri para el martell tres torns, però només al seu l
 
 El final és un de sol, «Plou». El que canvia és com resols alguns passos:
 
-- **Perquè en Bru parli (Escena 4)**: en lloc de donar l'últim barril, la Vet pot engegar el **condensador** del carrer
+- **Perquè en Ramon parli (Escena 4)**: en lloc de donar l'últim barril, la Vet pot engegar el **condensador** del carrer
   de Ferrum. **Mira condensador** (cal una targeta de Verne), **Usa font de Verne**: «No.» → «Vint-i-quatre hores.» →
   «Sí.» Cap persona no passa el formulari, però la Mosca sí: **Usa Mosca amb font de Verne** ✦ i **Usa targeta de la
   Mosca amb condensador**. Al final, l'escena del barril canvia.
@@ -185,11 +185,11 @@ El final és un de sol, «Plou». El que canvia és com resols alguns passos:
 - [ ] **El panell del preu** (1.7): l'Iri i la Vet no queden amb els caps apilats. I **el camí del port**, amb l'escriptura
   ja trobada, parla del pou.
 - [ ] **La llauna d'oli** (1.12): més grossa i damunt del barril.
-- [ ] **En Tomàs** parla en rosa i **en Bru** en groc; la Sra. Pell i en Holm ja no van de gris.
+- [ ] **En Tomàs** parla en rosa i **en Ramon** en groc; la Sra. Pell i en Holm ja no van de gris.
 - [ ] **La pista en aterrar a Aqua** (1.17): parla de la grua.
 - [ ] **El moll d'Aqua** (1.22): en tornar amb la cistella, l'Iri no queda dreta damunt de les caixes.
 - [ ] **El piquet** (2.1): l'Iri s'atura a la dreta del foc i no tapa la minaire.
-- [ ] **En Bru i la Capitana** (2.1): «Recorda'm…» no surt en gris quan tenen una resposta nova.
+- [ ] **En Ramon i la Capitana** (2.1): «Recorda'm…» no surt en gris quan tenen una resposta nova.
 - [ ] **La colada** (2.8 a 2.12): el termòmetre es veu sempre, també amb el gresol ple.
 - [ ] **La palanca de la reserva** (3.12): la Vet l'estira des del costat i es veu baixar.
 - [ ] **La targeta de la Mosca** (camí alternatiu del condensador): arriba a l'inventari quan la font l'escup. Si no has

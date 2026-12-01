@@ -299,7 +299,7 @@ def _barril_pla(cv):
 
 def _caixa_pla(cv):
     """La caixa de fusta que arriba de Ferrum: taules clavades, el segell de Ferrum cremat (l'engranatge i el
-    martell) i, al damunt, la nota d'en Bru («Per si de cas.») sota una pedra."""
+    martell) i, al damunt, la nota d'en Ramon («Per si de cas.») sota una pedra."""
     x0, x1, base, h = 380, 416, 228, 22
     top = base - h
     cv.poly([(x0, top), (x1, top), (x1 - 4, top - 6), (x0 - 4, top - 6)], WOODF,
@@ -319,7 +319,7 @@ def _caixa_pla(cv):
     cv.rect(cx + 1, cy - 3, cx + 3, cy - 2, BLACKT, 1.0)
     text(cv, 'FERRUM', cx - text_width('FERRUM') // 2, base - 6, BLACKT, 1.0, lit=0, flat=(40, 28, 20))
     cv.poly([(x0 + 8, top - 3), (x0 + 20, top - 4), (x0 + 22, top - 1), (x0 + 9, top)],
-            [(150, 140, 120), (196, 188, 166), (226, 220, 200)], 1.8)       # la nota d'en Bru, sota una pedra
+            [(150, 140, 120), (196, 188, 166), (226, 220, 200)], 1.8)       # la nota d'en Ramon, sota una pedra
     cv.disc(x0 + 15, top - 4, 3, 2, [(60, 56, 50), (90, 84, 76), (120, 114, 104)], lambda nx, ny: 1.6 + nx - ny)
 
 

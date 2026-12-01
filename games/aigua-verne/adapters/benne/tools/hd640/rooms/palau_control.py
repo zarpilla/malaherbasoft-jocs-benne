@@ -390,7 +390,7 @@ def reserva_oberta(cv):
 
 
 def flors_camera(cv):
-    """Les flors de plàstic d'en Nil davant la càmera: el mateix sprite, amb les flors."""
+    """Les flors de plàstic d'en Pep davant la càmera: el mateix sprite, amb les flors."""
     _, e = _base()
     lx, ly = PL.CAM
     fl = _flat(lambda c: (PL.camera(c), PL.flors_camera(c)))

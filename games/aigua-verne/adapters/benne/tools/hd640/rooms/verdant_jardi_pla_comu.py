@@ -12,7 +12,7 @@ una **reixa** a terra (l'única aigua de veritat del jardí, i la llencen). A la
 fusta pintada de verd, vella, humana. A l'esquerra, la **Cantimplora** (nau cisterna vella) amb la rampa abaixada, i
 la **plataforma de la llançadora** dels jardiners. El **panell del preu** (64 ▲), polit, com tot aquí.
 
-Decorat: `galleda_reixa` (la galleda d'en Nil sota el degoteig). ANIMS: `boira` (els aspersors), `degoteig`.
+Decorat: `galleda_reixa` (la galleda d'en Pep sota el degoteig). ANIMS: `boira` (els aspersors), `degoteig`.
 """
 import hd640  # noqa: F401  (abans que cap hd.rooms: posa la llibreria a 640×360)
 
@@ -24,7 +24,8 @@ from hd.rooms.comu import text
 from hd.rooms.exterior import fbm
 from hd640.rooms.verdant_comu import (SKYV, CLOUDV, TURF, HILLV, WHITEV, MARBLE, GOLDV, GLASSV, FLOWERS, MAGENTA,
                                       CYANF, YELLOWF, VIOLETF, ORANGEF, PLANK, WOODG, SHEDG, ZINC, BLACKT, OLIVE, SAFETY,
-                                      RUSTV, gota, panell_preu, flor, arbre_rodo, bola_boix, ombra, rotul, galleda)
+                                      RUSTV, gota, panell_preu, flor, arbre_rodo, bola_boix, ombra, rotul, galleda,
+                                      retol_pep)
 
 # A 1× (hd.pix.Canvas): és la font de les textures de verdant_jardi.py (la sala en 3D), que és a 1×.
 
@@ -429,10 +430,10 @@ def cobert(cv):
     cv.line(dx0 + 3, dy1 - 13, dx1 - 1, dy0 + 14, SHEDG, 2.4)
     cv.disc(dx1 - 7, 162, 2, 2, RUSTV, 3.6)
     cv.rect(dx1 - 12, 160, dx1 - 9, 161, RUSTV, 3.0)
-    # el rètol a mà, «NIL», i una ferradura
-    box(cv, 556, 104, 584, 112, PLANK, 3.8)
-    text(cv, 'NIL', 564, 106, None, 0, flat=(240, 236, 214))
+    # el rètol a mà, «PEP», i una ferradura
     cv.ring(570, 99, 3, RUSTV, 3.0, step=30)
+    box(cv, 554, 100, 586, 113, PLANK, 3.8)
+    retol_pep(cv, 558, 102, (240, 236, 214))
     # la finestreta, bruta
     box(cv, 602, 140, 624, 160, PLANK, 3.6)
     cv.rect(605, 143, 621, 157, GLASSV, lambda x, y: 1.6 + (0.6 if (x + y) % 9 < 2 else 0) +
@@ -541,7 +542,7 @@ def bg(cv):
 
 
 def galleda_reixa(cv):
-    """La galleda d'en Nil sota el tub del climatitzador, damunt la reixa, recollint les gotes."""
+    """La galleda d'en Pep sota el tub del climatitzador, damunt la reixa, recollint les gotes."""
     ombra(cv, DRIP[0] + 5, GRATE[3] + 1, 10, 2, 0.6)
     galleda(cv, DRIP[0], GRATE[3], s=0.62, plena=True)
 

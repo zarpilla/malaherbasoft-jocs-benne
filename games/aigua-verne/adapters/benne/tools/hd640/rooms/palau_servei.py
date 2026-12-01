@@ -10,7 +10,7 @@ l'esquerra, veu un tros de passadís en L:
   - a la dreta, el passadís que gira i fuig cap al fons, fins al moll de càrrega, il·luminat;
   - a dalt, les **canonades** del palau (aigua «només per a piscines», vapor, aire), que fan la cantonada i
     travessen el passadís; la vàlvula vermella baixa cap a l'ascensor;
-  - al mig, separat de tot i girat, el **carro** de flors de plàstic d'en Nil (s'hi passa per darrere), i a la
+  - al mig, separat de tot i girat, el **carro** de flors de plàstic d'en Pep (s'hi passa per darrere), i a la
     dreta el carro de neteja de la Lia, amb la galleda i el pal de fregar (ANIMS `gota`: la canonada hi goteja);
   - primer pla: unes caixes de cartró a baix a l'esquerra i una canonada gruixuda que travessa per dalt, fosques.
 
@@ -237,7 +237,7 @@ def escena(cv, tex):
     e.sprite('canonades', tex['valvula'], (12, 12), (VALV_X, 166, ZW - 14))
     for x in range(70, XR, 130):                                               # els suports
         e.caixa('canonades', x, x + 3, TUBS[2][0] - 6, HW, ZW - 4, ZW, GRIS, 2.6)
-    # ── el carro de flors d'en Nil, al mig, girat ──
+    # ── el carro de flors d'en Pep, al mig, girat ──
     cx, cz, ang = CARRO
     cw, cd = CARRO_WD
     e.foscor('ombra', (cx - 60, 0.6, cz + 40), (cx + 50, 0.6, cz + 40), (cx + 50, 0.6, cz - 30), (cx - 60, 0.6, cz - 30),
@@ -263,7 +263,7 @@ def escena(cv, tex):
 
 def _carro_flors(e, tex, cx, cz, cw, cd, ang):
     """El carro de flors: dos pisos de reixa verda, quatre pals, la nansa, les rodes; les galledes de flors i les
-    capses d'«en Nil», dibuixades planes i posades dretes a sobre."""
+    capses d'«en Pep», dibuixades planes i posades dretes a sobre."""
     VERDC = [(10, 30, 14), (20, 60, 28), (40, 100, 50), (70, 150, 80), (120, 200, 120)]
     c, s_ = math.cos(ang), math.sin(ang)
 
@@ -279,7 +279,7 @@ def _carro_flors(e, tex, cx, cz, cw, cd, ang):
     for y0 in (12, 50):
         e.caixa_girada('carro', cx, cz, cw, cd, 3, ang, VERDC, 3.0, y0=y0,
                        cares={'dalt': grid, 'davant': side, 'esquerra': side, 'dreta': side})
-    # les capses d'en Nil, al pis de baix, i les galledes de flors, al de dalt (dretes, com el dibuix pla)
+    # les capses d'en Pep, al pis de baix, i les galledes de flors, al de dalt (dretes, com el dibuix pla)
     cr = tex['carros']
     e.sprite('carro', cr.crop((420, 194, 478, 220)), (29, 25), P(-4, 15, 0))
     e.sprite('carro', cr.crop((420, 128, 506, 185)), (43, 56), P(-2, 53, 0))

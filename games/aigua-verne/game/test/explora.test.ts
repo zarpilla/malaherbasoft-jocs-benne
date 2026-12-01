@@ -12,7 +12,7 @@ it.skipIf(!process.env.EXPLORA)('exploració', () => {
   const marca = (s: string) => p.transcript.push(`\n=== ${s} ===`);
   const prova = (f: () => void) => { try { f(); } catch (e) { p.transcript.push(`!! ${(e as Error).message}`); } };
   acte1(p, n);
-  marca('E4: abans de parlar amb en Bru');
+  marca('E4: abans de parlar amb en Ramon');
   viatjar(p, n, 'ferrum');
   anar(p, n, 'ferrum_carrer');
   prova(() => p.do('walkTo', 'porta_fosa'));

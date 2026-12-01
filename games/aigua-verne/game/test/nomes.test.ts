@@ -64,7 +64,7 @@ describe('Aigua Verne: sales i converses d\'una sola', () => {
       if (e.salaOn.length && e.salaOn.every((s) => salaDe(s) === qui)) continue;
       const x = e.llista[e.i]!;
       if (nomesDe(x.if, qui)) continue;
-      // Una interacció que només hi és en una sala d'ella (en Nil al palau, el Magnat a la galeria).
+      // Una interacció que només hi és en una sala d'ella (en Pep al palau, el Magnat a la galeria).
       if (parts(x.if).some((c) => { const s = (JSON.parse(c) as { inRoom?: unknown }).inRoom; return typeof s === 'string' && salaDe(s) === qui; })) continue;
       const propies = parts(x.if);
       for (const v of verbs(x)) {
@@ -145,7 +145,7 @@ describe('Aigua Verne: sales i converses d\'una sola', () => {
   const vet = { kind: 'character' as const, id: 'vet' };
   const textos = (ls: { text: string }[]) => ls.map((l) => l.text).join('\n');
 
-  it('la carta de la Juana, si la porta la Vet: en Bru no escolta l\'Iri, i la Mosca l\'hi porta', () => {
+  it('la carta de la Juana, si la porta la Vet: en Ramon no escolta l\'Iri, i la Mosca l\'hi porta', () => {
     const { n, p } = partida();
     n.apply([{ setVar: 'escena', value: 4 }, { setVar: 'planeta', value: 'ferrum' }, { setFlag: 'juana_claus' }, { setFlag: 'juana_fet' },
       { giveItem: 'carta_juana', who: 'vet' }]);

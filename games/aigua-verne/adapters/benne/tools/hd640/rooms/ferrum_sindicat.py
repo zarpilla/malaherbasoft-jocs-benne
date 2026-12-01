@@ -1,5 +1,5 @@
 """
-Aigua Verne — `ferrum_sindicat` (P): el local del sindicat miner de Ferrum (el despatx d'en Bru). EN 3D
+Aigua Verne — `ferrum_sindicat` (P): el local del sindicat miner de Ferrum (el despatx d'en Ramon). EN 3D
 (hd640/tres_d.py), a 1×.
 
 Una sala baixa i fumada, vista de biaix i una mica des de dalt: la paret de la **porta** del carrer (amb el penjador de
@@ -157,7 +157,7 @@ def taula(e):
     e.foscor('ombres', (P0[0], 0.6, P0[1]), (P1[0], 0.6, P1[1]), (P2[0], 0.6, P2[1]), (P3[0], 0.6, P3[1]),
              lambda s, t: 0.6 * min(1.0, min(s, t, 2 * a[0] - s, 2 * a[1] - t) / 18))
     # el banc de darrere i el de davant
-    for side in (-1,):                                              # (el banc de darrere, en Bru el té apartat)
+    for side in (-1,):                                              # (el banc de darrere, en Ramon el té apartat)
         bx, bz = _gira(cx, cz, ang, 0, side * (A / 2 + 16))
         for lx in (-L / 2 + 20, L / 2 - 20):
             px, pz = _gira(bx, bz, ang, lx, 0)
@@ -378,7 +378,7 @@ def _frames_estufa():
 
 # ─── Animació: el vapor de la tassa ──────────────────────────────────────────
 
-_TASSA = _gira(TAULA[0], TAULA[1], TAULA[5], -18, 8)               # la tassa de l'esquerra (la d'en Bru fa nosa)
+_TASSA = _gira(TAULA[0], TAULA[1], TAULA[5], -18, 8)               # la tassa de l'esquerra (la d'en Ramon fa nosa)
 VAPOR_N = 16
 
 

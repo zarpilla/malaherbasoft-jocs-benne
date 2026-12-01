@@ -447,7 +447,7 @@ def paperera(cv):
 
 def finestral(cv):
     """El finestral al jardí: cel d'anunci, gespa a franges, el parterre, un arbre de piruleta i, al fons, el
-    cobert verd d'en Nil. Marc d'or, cortines blanques recollides amb borles."""
+    cobert verd d'en Pep. Marc d'or, cortines blanques recollides amb borles."""
     x0, y0, x1, y1 = WIN
     hz = 132
     for y in range(y0, y1 + 1):

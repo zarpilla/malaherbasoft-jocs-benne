@@ -19,7 +19,7 @@ l'ombra. Es passa per darrere de la rampa (entre la rampa i la proa, arran del b
 El detall (la façana, el cobert, el climatitzador, el panell, el rètol de la llançadora, les boles de boix, els
 aspersors i el flamenc) ve del jardí pla de sempre (verdant_jardi_pla_comu.py), dibuixat de cara i projectat.
 
-Decorat: `galleda_reixa` (la galleda d'en Nil sota el degoteig). ANIMS: `boira` (els aspersors), `degoteig`.
+Decorat: `galleda_reixa` (la galleda d'en Pep sota el degoteig). ANIMS: `boira` (els aspersors), `degoteig`.
 
 El món: x a la dreta (0 = la càmera), y amunt, z endavant; 1 unitat = 1 px a la distància on un personatge fa la
 seva mida normal (z = 500). Al terra, l'escala d'un personatge és (v − 100) / 140, exacta.
@@ -82,7 +82,7 @@ BOIX = [_facana(304, FY1, 22), _facana(400, FY1, 22)]
 AC = _facana(PL.RX0 + 30, FY1, 16)                 # el climatitzador, a l'esquerra del pòrtic, arran de la façana
 REIXA = _add(AC, NF, 26)
 
-# El cobert d'en Nil: girat 24° cap a l'altra banda, la façana mira cap a la dreta; la paret de l'esquerra fuig
+# El cobert d'en Pep: girat 24° cap a l'altra banda, la façana mira cap a la dreta; la paret de l'esquerra fuig
 CK = 1.3
 THC = 0.42
 TFC = (math.cos(THC), 0.0, math.sin(THC))
@@ -483,7 +483,7 @@ def bg(cv):
 
 
 def galleda_reixa(cv):
-    """La galleda d'en Nil sota el tub del climatitzador, damunt la reixa, recollint les gotes."""
+    """La galleda d'en Pep sota el tub del climatitzador, damunt la reixa, recollint les gotes."""
     c2 = Canvas(light=LIGHT, transparent=True)
     e2 = Escena(c2, CAM, LLUMS, ambient=AMBIENT)
     P = _tub_fi()

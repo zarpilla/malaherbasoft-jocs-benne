@@ -232,7 +232,7 @@ condicionat (decorat `galleda_reixa`), el panell del preu, i a l'esquerra, la ra
 - Personatges: `nil` (entre les flors), `fidel` (a la porta).
 
 ### `verdant_cobert` (P)
-El cobert d'en Nil: eines de jardí, sacs d'adob de plàstic, un tamboret, i al racó, amagada, **la tomaquera**: una
+El cobert d'en Pep: eines de jardí, sacs d'adob de plàstic, un tamboret, i al racó, amagada, **la tomaquera**: una
 mata de tomàquet de debò, mig seca, en un test. Decorats `reg_muntat` (els tubs del reg fins al test) i
 `tomaquera_viva` (verda, amb tomàquets). Una galleda (prop: fins que s'agafa).
 - `porta` → `verdant_jardi` · `tomaquera` · `galleda` · `sacs` · `eines`
@@ -268,7 +268,7 @@ taula amb copes de cava i la **safata**. El gràfic fa el camí de l'ordre en qu
 ### `palau_servei` (P)
 Els passadissos de servei: parets llises grises, canonades, carros de neteja, l'**ascensor de servei** (porta d'acer
 amb lector de targetes), el passaplats on els cambrers deixen les **safates** (prop: `safates`, sempre), el carro de
-flors de plàstic d'en Nil.
+flors de plàstic d'en Pep.
 - `ascensor` → `palau_control` (amb la targeta) · `safates` · `carro` · `canonades`
 - Personatges: `lia` (amb un pal de fregar), `nil` (al costat del carro).
 
@@ -294,10 +294,10 @@ la de lluny (≈83 px). L'Iri té, a més, la roba `Gala` (el vestit de reina i 
 | `capitana` | Capitana Or, 60 | Alta, cabell blanc curt, **pegat a l'ull**, abric llarg de capità blau fosc amb botons de llautó, gorra vella. |
 | `tomas` | Tomàs, 22 | Prim, cabell negre arrissat, granota taronja de mecànic massa gran, mocador vermell al coll. |
 | `juana` | Juana, 45 | Cabell gris recollit amb un llapis, ulleres rodones, armilla de pescador amb butxaques, botes d'aigua. |
-| `bru` | Bru, 58 | Corpulent, calb, bigoti gris, davantal de cuir de fonedor, braços forts. |
+| `bru` | Ramon, 58 | Corpulent, calb, bigoti gris, davantal de cuir de fonedor, braços forts. |
 | `lia` | Lia, 24 | Uniforme blanc de servei del palau, cabell negre curt, pal de fregar. |
 | `rosa` | Rosa, 55 | Minera: casc amb llum, jaqueta de treball gastada, cabell vermellós. |
-| `nil` | Nil, 70 | Jardiner: barret de palla, granota verda, barba blanca, tisores de podar. |
+| `nil` | Pep, 70 | Jardiner: barret de palla, granota verda, barba blanca, tisores de podar. |
 | `verne` | Aurelià Verne, 67 | Alt i prim, vestit blanc impecable, cabell blanc pentinat enrere, ungles perfectes, somriure. Roba `Brut` (postcrèdits): el mateix vestit brut i arrugat. |
 | `dividend` | El gos | Petit, blanc, pentinat, amb un banyador de ratlles. Roba `Moll`: xop. |
 | `fidel` | El majordom robot | Cos de cilindre blanc amb llacet, cap de pantalla amb dos ulls, braços prims. |

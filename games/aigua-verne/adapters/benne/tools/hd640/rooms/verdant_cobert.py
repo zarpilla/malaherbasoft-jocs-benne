@@ -1,7 +1,7 @@
 """
 Aigua Verne — `verdant_cobert` (P, de prop: persones de ≈100 px). Escena 5. EN 3D (hd640/tres_d.py), a 1×.
 
-El cobert d'en Nil, el jardiner: l'únic lloc de Verdant que és vell i humà. Vist de biaix i una mica des de dalt,
+El cobert d'en Pep, el jardiner: l'únic lloc de Verdant que és vell i humà. Vist de biaix i una mica des de dalt,
 com el pont de la Cantimplora: la paret de la **porta** (oberta al jardí de plàstic, tot massa verd, massa blau) fuig
 cap a la cantonada, amb la fulla oberta cap endins; a la paret del fons, el tauler de les **eines**, el prestatge, el
 calendari i la finestra bruta. El banc de treball, separat de la paret i una mica girat, amb la ràdio vella; el
@@ -13,7 +13,7 @@ Primer pla: el pal de la quadra a la dreta, una caixa de testos a baix a l'esque
 El detall ve del cobert pla de sempre (verdant_cobert_pla_comu.py), dibuixat de cara i projectat: la paret, la porta,
 les eines, el prestatge, el calendari, la finestra, els sacs, la ràdio, el tamboret i la tomaquera.
 
-Props: `galleda` (la galleda de zinc d'en Nil, a terra: fins que s'agafa). Decorats: `reg_muntat` (el reg gota a gota del pare, del clau
+Props: `galleda` (la galleda de zinc d'en Pep, a terra: fins que s'agafa). Decorats: `reg_muntat` (el reg gota a gota del pare, del clau
 de la paret del fons fins al test), `galleda_penjada` (la galleda plena, penjada del clau quan s'hi posa) i
 `tomaquera_viva` (verda i amb tomàquets).
 ANIMS: `pols` (la pols que balla al raig de llum).
@@ -48,7 +48,7 @@ BANC = (222, 276, 104, 30, 0.1)                    # el banc: centre (x, z), amp
 TOMA = (452, 262)                                  # el test de la tomaquera (x, z)
 SACS = ((310, 214, 0, 0.42), (368, 206, 0, -0.18), (334, 214, 34, 0.12))   # (x, z, y0, gir)
 TAMB = (252, 234)                                  # el tamboret
-GALLEDA = (124, 178)                               # la galleda d'en Nil, a terra
+GALLEDA = (124, 178)                               # la galleda d'en Pep, a terra
 BULB = (214, 222)                                  # la bombeta (x, z), penjada del tirant
 
 CAM = Camera(pos=(290, 185, -190), yaw=-0.12, pitch=0.16, f=380, centre=(330, 72))

@@ -8,6 +8,7 @@ import math
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
 from hd.pix import Canvas, Light, hr, mix
 from hd.rooms.arenga import box, bolt, hpipe, vpipe
+from hd640.rooms.verdant_comu import retol_pep
 from hd640.rooms.palau_comu import (GRIS, CROM, BLANC, BLAU, VERMELL, VERD, LED, ORP, NEGRE, RH, _diff, lletres,
                                     lletres_c, espai, estrelles_frames, gota, ombra, negre_barra, fbm)
 
@@ -281,11 +282,11 @@ def carro_flors(cv):
             fx = bx + 2 + int(hr(k, j, 1) * 16)
             fy = base - 70 - int(hr(k, j, 2) * 26)
             flor(cv, fx, fy, cols[(j + k * 2) % 6], s=1.1)
-    for bx in (x0 + 4, x0 + 40):                                         # capses d'«en Nil» a baix
+    for bx in (x0 + 4, x0 + 40):                                         # capses d'«en Pep» a baix
         box(cv, bx, base - 34, bx + 32, base - 15, [(60, 40, 20), (100, 72, 40), (150, 112, 66), (196, 156, 100)], 2.6)
         flor(cv, bx + 8, base - 36, 'r')
         flor(cv, bx + 20, base - 37, 'y')
-    lletres(cv, 'NIL', x0 + 10, base - 27, (60, 36, 16))
+    retol_pep(cv, x0 + 8, base - 30, (60, 36, 16), 12)
 
 
 def carro_neteja(cv):

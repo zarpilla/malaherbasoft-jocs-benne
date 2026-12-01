@@ -408,7 +408,7 @@ def albara(f):
 
 def carta_juana(f):
     """La carta de la Juana: un sobre blanc blavós vist pel darrere, amb la solapa i el segell blau d'Aqua (una
-    ona), i lletra a llapis d'en Bru escrita de través."""
+    ona), i lletra a llapis d'en Ramon escrita de través."""
     S = f.R(8, 6, 56, 31)
     paper(f, S, PAPV, 4.4, w=49, h=26)
     for x in range(8, 57):                                                # la solapa
@@ -417,7 +417,7 @@ def carta_juana(f):
         f.px(x, round(y) + 1, PAPV, 3.4)
     for (a, b) in (((8, 31), (26, 18)), ((56, 31), (38, 18))):
         f.line(a[0], a[1], b[0], b[1], PAPV, 3.2)
-    for y in (22, 25, 28):                                                # la lletra d'en Bru
+    for y in (22, 25, 28):                                                # la lletra d'en Ramon
         f.scrib(12, 26 if y == 22 else 30, y, GRAPH, 1.0, seed=y + 40, dens=0.9, tall=0.3)
         f.scrib(36, 52, y, GRAPH, 1.0, seed=y + 50, dens=0.9, tall=0.3)
     S = f.E(32, 17, 4.6, 4.2)                                             # el segell d'Aqua
@@ -562,7 +562,7 @@ def sorra(f):
 
 
 def motlle(f):
-    """El motlle de fosa d'en Bru: la caixa de ferro (el marc) plena de sorra de fosa, amb tres forats en forma
+    """El motlle de fosa d'en Ramon: la caixa de ferro (el marc) plena de sorra de fosa, amb tres forats en forma
     de clau, el canal de colada i les dues guies; la cara de davant a l'ombra."""
     top = f.R(4, 4, 60, 25)
     front = f.R(4, 26, 60, 32)

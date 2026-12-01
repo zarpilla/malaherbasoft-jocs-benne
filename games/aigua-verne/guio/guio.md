@@ -118,9 +118,9 @@ i es barallen com a tals.
 | **Capitana Or** | 60 anys. Propietària de la Cantimplora. Pegat a l'ull, humor de ferro. Era amiga del pare. Fa dotze anys va demanar un préstec a Verne per arreglar la nau. **L'interès va lligat al preu de l'aigua**: com més puja, més deu. Al contracte hi ha una casella, «Ànima (opcional)», que va marcar per fer broma. | El transport. Té por del Magnat perquè la nau és la garantia del préstec. Quan descobreix com la té lligada (Escenes 5–6), s'hi posa: a la subhasta, distreu seguretat amb la nau. |
 | **Tomàs** | 22 anys. El mecànic nou de la Cantimplora: el va contractar la Capitana fa dues setmanes, quan la nau ja no tenia feina. Admira l'Iri (vol ser pilot), té por de la Vet (li revisa els cargols). **Espia del Magnat**, molt dolent: informa cada nit a les nou per un comunicador amagat a la carmanyola. Verne li ha promès una llicència de pilot. És de Ferrum: la seva mare, la **Rosa**, és minera i és de vaga. | El fals amic. Quan l'Iri el descobreix i el gira (Escena 6), passa informació falsa al Magnat. |
 | **Juana** | 45 anys. Científica d'Aqua. Viu al fons de l'antic mar, «per estar a prop de l'aigua que queda» (un bassal). Fa anys que mesura com baixa el mar. | Sap on és l'aigua i com tornar-la: les vàlvules d'emergència dels dipòsits. Pregunta molt i recorda les respostes. |
-| **Bru** | 58 anys. Fonedor i cap de la vaga de Ferrum. Fa vint anys, va fondre les claus de les vàlvules d'emergència dels dipòsits orbitals. Encara en té els motlles. | Les claus. Només les fon si confia en elles i si algú li porta la filla a casa. |
-| **Lia** | 24 anys. Filla d'en Bru. Treballa al palau orbital netejant piscines buides («La feina més fàcil del món, i la més trista»). Verne contracta els fills dels sindicalistes. | La de dins. Coneix els passadissos de servei i la sala de control. |
-| **Nil** | 70 anys. Jardiner de la residència d'estiu de Verne, a Verdant. Parla amb les flors, que són de plàstic. Cada dijous puja al palau a treure la pols de les plantes de plàstic. **Secret:** al cobert hi té una tomaquera de veritat, que rega amb la seva aigua de beure. | El camí al palau (la llançadora dels jardiners), quan la Vet li salva la tomaquera. |
+| **Ramon** | 58 anys. Fonedor i cap de la vaga de Ferrum. Fa vint anys, va fondre les claus de les vàlvules d'emergència dels dipòsits orbitals. Encara en té els motlles. | Les claus. Només les fon si confia en elles i si algú li porta la filla a casa. |
+| **Lia** | 24 anys. Filla d'en Ramon. Treballa al palau orbital netejant piscines buides («La feina més fàcil del món, i la més trista»). Verne contracta els fills dels sindicalistes. | La de dins. Coneix els passadissos de servei i la sala de control. |
+| **Pep** | 70 anys. Jardiner de la residència d'estiu de Verne, a Verdant. Parla amb les flors, que són de plàstic. Cada dijous puja al palau a treure la pols de les plantes de plàstic. **Secret:** al cobert hi té una tomaquera de veritat, que rega amb la seva aigua de beure. | El camí al palau (la llançadora dels jardiners), quan la Vet li salva la tomaquera. |
 | **Aurelià Verne** | El Magnat. 67 anys, l'home més ric de Vesper. Vestit blanc, ungles perfectes, veu suau. Beu aigua reciclada amb orgull: «Jo no em bec l'estoc.» El seu gos, **Dividend**, no ha nedat mai. Té un aquari amb els últims trenta-tres peixos d'Aqua. | El dolent. Surt als anuncis (pròleg i panells), per pantalla a l'Escena 6 i en persona a l'Acte 3. |
 | **Dividend** | El gos del Magnat. Petit, pentinat, porta un banyador que no ha mullat mai. «El vaig comprar quan valia poc.» | L'única cosa que el Magnat estima. Al final, neda. |
 | **Fidel** | El majordom robot de la residència de Verdant. Només deixa entrar «persones solvents». | Escena 5: l'Iri hi entra fent veure que és inversora. |
@@ -172,7 +172,7 @@ i es barallen com a tals.
   | Es veu | No s'agafa perquè... | A la segona | Es necessita | Quan s'hi torna |
   |---|---|---|---|---|
   | La **sorra fina** del fons d'Aqua (Escena 3) | «Per què voldria sorra? En porto mig quilo a les botes.» | «Mig quilo a les botes i un sac a l'esquena. Per si de cas.» | Per preparar i tapar el motlle de la colada (Escena 4) | **El lot 9.** Verne ha fet amidar la platja per subhastar-la (els lots 9 a 11 de l'Escena 8): estaques, una cinta i un cartell: «MAR D'AQUA · LOT 9. De la línia de l'aigua, amidada dimarts, cap amunt. Prohibit endur-se'n res.» Però el mar baixa dos metres al mes: les boies diuen que des de dimarts ha baixat uns dits, i la franja nova, de sota la línia, no és del lot. Mirar les boies i agafar-ne la sorra: «Aquesta sorra, dimarts, era sota l'aigua. No és de ningú.» La Juana ho torna a dir: «El mar no s'està quiet perquè l'amidin.» |
-  | El **reg gota a gota** vell del pare, al graner (Escena 1) | VET: «Un reg sense aigua. És un acte de fe.» I: «El pare sempre diu: el reg no es toca, que encara serveix.» | «Algun dia servirà. Li ho demanaré al pare: "per si de cas" és un argument que entén.» (Si és la Vet: «Que l'Iri li ho demani al pare».) L'Iri li ho demana. PARE (videotelèfon): «...Per si de cas? Això ho heu après de mi. Endueu-vos-el.» | La tomaquera d'en Nil (Escena 5) | **El graner precintat** (vegeu la fila següent). |
+  | El **reg gota a gota** vell del pare, al graner (Escena 1) | VET: «Un reg sense aigua. És un acte de fe.» I: «El pare sempre diu: el reg no es toca, que encara serveix.» | «Algun dia servirà. Li ho demanaré al pare: "per si de cas" és un argument que entén.» (Si és la Vet: «Que l'Iri li ho demani al pare».) L'Iri li ho demana. PARE (videotelèfon): «...Per si de cas? Això ho heu après de mi. Endueu-vos-el.» | La tomaquera d'en Pep (Escena 5) | **El graner precintat** (vegeu la fila següent). |
   | El **quart sac de llavors**, al graner (Escena 2) | «El quart sac es queda aquí. El pare ha dit que en guardem un.» | «El pare va dir que en guardéssim un. No va dir on. A la nau també és guardat. Per si de cas.» | L'aval per a en Fidel (Escena 5), si no se li ofereix el tractor | **El graner precintat.** Les germanes no han respost a l'oferta d'un crèdit, i Verne hi ha posat un cadenat amb una ranura i un paper groc: «PRECINTE PREVENTIU... Només hi pot entrar la propietat.» L'escriptura de la granja, que per a en Fidel no val res, per al cadenat és la propietat: «Benvinguda, propietat. Verne S.A. li recorda que l'oferta de compra continua vigent.» (El contracte 7.788, no: «diu de qui és l'aigua, no de qui és la finca». La Vet el pot desmuntar: va amb cargols de cap de flor.) |
   | El **vestit de reina de la Festa Major**, al bagul del sindicat de Ferrum (Escena 4) | IRI: «No em posaria això ni morta. I no és meu.» | «Ni morta, he dit. Però viva i de gala, potser. Per si de cas.» Però és de la Rosa: cal demanar-l'hi. ROSA: «Per si de cas de què? De ser reina?» «Per si de cas.» «Fa trenta anys que espera un cas. Endueu-vos-el.» | L'Iri, de gala, per entrar a la subhasta (final de l'Escena 6) | **El favor de la Rosa.** Set dies després, el deixa, però: «Fa una setmana que en Tomàs és a la vostra nau i encara no ha baixat la rampa. Que el vingui a buscar ell.» Cal parlar amb en Tomàs, amb la nau a Ferrum: baixa, parla amb la seva mare i torna amb el vestit. És el primer que fa per elles. |
 
@@ -185,8 +185,8 @@ i es barallen com a tals.
 - **Algunes sales i converses són d'una sola** (per estalviar veus: vegeu l'annex D, 19). L'altra no hi entra o no hi
   parla, i ho diu amb una excusa; la sala continua sent de les dues per al motor (no es tria `protagonist`), i és a
   `game/audio/veus.json` (`jugadora`) on es diu qui hi parla. Són: el fons d'Aqua, la casa de la Juana i la Juana, la
-  colada, el sindicat i en Bru, el videotelèfon (el pare) i el teclat de la caixa forta, la ràdio del pont (la Juana)
-  i la residència, de l'Iri; el cobert i en Nil, de la Vet.
+  colada, el sindicat i en Ramon, el videotelèfon (el pare) i el teclat de la caixa forta, la ràdio del pont (la Juana)
+  i la residència, de l'Iri; el cobert i en Pep, de la Vet.
 - El comunicador i la Mosca, vegeu més amunt. La Mosca va i torna sola: l'objecte arriba a l'inventari de l'altra,
   i l'altra ho diu.
 - **La Mosca no hi és tota l'estona:** s'estrena a l'Escena 2 (la Vet l'acaba d'arreglar: era la tasca pendent del
@@ -215,7 +215,7 @@ l'ascensor de servei (vegeu l'Escena 7). Al motor, com `logic/separades.ts` de N
 ### 6. Qui ho sap, ho torna a dir
 
 Ho vam aprendre a Ni un ou (annex D): les converses que es poden repetir (la Capitana, el comunicador, la Juana, en
-Bru) diuen **l'objectiu del moment i les pistes que ja es tenen**, en boca dels personatges. No donen cap solució
+Ramon) diuen **l'objectiu del moment i les pistes que ja es tenen**, en boca dels personatges. No donen cap solució
 nova. A la Cantimplora, el **tauler de la cuina** (paperets enganxats amb cinta) fa de diari de missions.
 
 ### 7. L'horari
@@ -233,7 +233,7 @@ nova. A la Cantimplora, el **tauler de la cuina** (paperets enganxats amb cinta)
 | Tres setmanes després | Final, a la granja | |
 
 \* La colada demana una setmana per refredar i polir les claus. Un títol ho diu: «Set dies després». Així arriben a
-Verdant el dimecres, la vigília del dijous que en Nil puja al palau, que és el dia de la subhasta.
+Verdant el dimecres, la vigília del dijous que en Pep puja al palau, que és el dia de la subhasta.
 
 ---
 
@@ -450,7 +450,7 @@ en vengués més?», «I on s'obren, aquestes vàlvules?»):
   l'atmosfera, es fon, i plou. «El deixen anar a trossets, perquè es fongui abans de tocar a terra. Tres setmanes de
   pluja a cada planeta. Ho he calculat.»
 - **On s'obren:** a la sala de control del palau, sota la piscina central («ho vol tot sota els peus»). Amb
-  **tres claus** que es van fondre a Ferrum. «En Bru les va fondre. Ell m'ho va explicar. I ell en té els motlles.»
+  **tres claus** que es van fondre a Ferrum. «En Ramon les va fondre. Ell m'ho va explicar. I ell en té els motlles.»
 - **Els peixos:** «Els últims peixos d'Aqua se'ls va endur el Magnat. En un aquari. Diu que valdran més quan en
   quedi un.»
 
@@ -467,7 +467,7 @@ les diu a la seva manera.
    salvar el món. Però el meu pou, primer.»
 
 **Final de l'escena.** La Juana paga les llavors amb l'única cosa que té: el mapa de les òrbites i una carta per a
-en Bru. «No es fia de ningú. De mi, una mica.»
+en Ramon. «No es fia de ningú. De mi, una mica.»
 
 > TÍTOL: Acte 2 · Qui no treballa no beu
 
@@ -479,32 +479,32 @@ S'obre **Ferrum** al mapa.
 
 **Objectiu:** aconseguir les tres claus, trobar com entrar al palau i descobrir què fa mal de debò al Magnat.
 
-### Escena 4 — Ferrum (les dues, primera sincronia; en Bru, l'Iri)
+### Escena 4 — Ferrum (les dues, primera sincronia; en Ramon, l'Iri)
 
 **Sales:** `ferrum_carrer` (el piquet, la font seca amb lector de targetes, el condensador vell de la mina, el
-panell: 64 ₡ ▲), `ferrum_sindicat` (el despatx d'en Bru, i el bagul de la colla de teatre de la Festa Major), `fosa_forn` i `fosa_colada` (la foneria, aturada).
+panell: 64 ₡ ▲), `ferrum_sindicat` (el despatx d'en Ramon, i el bagul de la colla de teatre de la Festa Major), `fosa_forn` i `fosa_colada` (la foneria, aturada).
 
 Verne ha tallat l'aigua als vaguistes: la font del carrer només raja amb **targeta de treballador actiu**. Els
 miners fan torns per beure de l'aigua que els porten de fora. En Tomàs, en baixar de la nau, veu la seva mare al
 piquet. No diu res. La Rosa tampoc.
 
-**En Bru no es fia.** Al sindicat hi entra l'Iri. VET: «Les assemblees, per a tu. Jo vaig a veure per què no raja la
+**En Ramon no es fia.** Al sindicat hi entra l'Iri. VET: «Les assemblees, per a tu. Jo vaig a veure per què no raja la
 font.»
 
-> BRU: Una pilot. Que t'envia el Magnat? *(llegeix la carta de la Juana)* La Juana diu que sou de fiar. La Juana
+> RAMON: Una pilot. Que t'envia el Magnat? *(llegeix la carta de la Juana)* La Juana diu que sou de fiar. La Juana
 > també diu que les pedres tenen memòria.
 > IRI: La Juana diu que el Magnat viu del preu.
-> BRU: La ven. Gota a gota. Si en vengués més, el preu baixaria. I si el preu baixa, ell deixa de ser el Magnat.
+> RAMON: La ven. Gota a gota. Si en vengués més, el preu baixaria. I si el preu baixa, ell deixa de ser el Magnat.
 > És un home. I un home no vol ser un home. Vol ser el Magnat.
 
 **El bagul.** Al sindicat, sota les pancartes, hi ha el bagul de la colla de teatre de la Festa Major de la Foneria. A
 dalt de tot, un vestit de reina de vellut granat, amb lluentons de llautó i una corona feta amb un engranatge fos. Si
 l'Iri el mira: «Això és el més lleig que he vist mai. I he estat a Verdant.» Si el vol agafar: «No em posaria això ni
-morta. I no és meu.» BRU (si hi és): «És de la Rosa. Va ser reina fa trenta anys. Encara en parla.» A la segona: «Ni
+morta. I no és meu.» RAMON (si hi és): «És de la Rosa. Va ser reina fa trenta anys. Encara en parla.» A la segona: «Ni
 morta, he dit. Però viva i de gala, potser. Per si de cas.» I l'hi demana a la Rosa, al piquet (regles del món, 2). (Es
 necessitarà al final de l'Escena 6.)
 
-**Trencaclosques 4.1 — Beure (dos camins; un de sol n'hi ha prou).** En Bru no parlarà de claus mentre la canalla
+**Trencaclosques 4.1 — Beure (dos camins; un de sol n'hi ha prou).** En Ramon no parlarà de claus mentre la canalla
 del piquet tingui set.
 - **L'últim barril.** Portar l'últim barril de la Cantimplora al piquet. La Vet s'hi resisteix: és una conversa
   entre germanes, i el jugador tria qui insisteix i com. VET: «És el nostre. Per si de cas.» IRI: «Això és el cas.»
@@ -523,16 +523,16 @@ del piquet tingui set.
   Disponibilitat: vint-i-quatre hores. Necessitat d'aigua: cap. Benvinguda a la família Verne.» VET: «Fa un minut que
   treballa per a Verne i ja té més drets que tot el piquet.» La targeta de la Mosca, al lector del condensador. (A la
   font, la mateixa targeta dona la ració de la titular: «zero litres. La titular no en necessita».) Fa poca aigua,
-  però en fa cada dia, i la Cantimplora es queda el barril. BRU: «Una esquirola amb hèlices. Això, a l'assemblea, no
+  però en fa cada dia, i la Cantimplora es queda el barril. RAMON: «Una esquirola amb hèlices. Això, a l'assemblea, no
   ho explico.»
 
-> BRU *(mirant la canalla beure)*: Bé. Ara parlem.
+> RAMON *(mirant la canalla beure)*: Bé. Ara parlem.
 
-**Trencaclosques 4.2 — La filla (Iri, conversa).** En Bru té els motlles. No els vol fer servir: «La meva filla, la
+**Trencaclosques 4.2 — La filla (Iri, conversa).** En Ramon té els motlles. No els vol fer servir: «La meva filla, la
 Lia, treballa al palau. El Magnat contracta els fills dels que fem vaga. Diu que és per donar-nos feina. És per
 tenir-los a prop. Si faig res, la Lia...» L'Iri li ha de **prometre que la portarà a casa** (`flags.promesa_lia`).
-Sense promesa no hi ha claus (BRU: «Primer la Lia. Després, el que vulgueu.»). Ho diu l'Iri, i és el primer cop que
-fa una promesa que no és un negoci. En Bru escriu una nota per a la Lia al darrere de la carta de la Juana: «Fes-los
+Sense promesa no hi ha claus (RAMON: «Primer la Lia. Després, el que vulgueu.»). Ho diu l'Iri, i és el primer cop que
+fa una promesa que no és un negoci. En Ramon escriu una nota per a la Lia al darrere de la carta de la Juana: «Fes-los
 cas. Et vinc a buscar al moll. Papa.»
 
 **Trencaclosques 4.3 — La colada (SINCRONIA 1).** La foneria és freda des de la vaga. Per fondre les tres claus cal el
@@ -541,12 +541,12 @@ forn ple i a punt, i abocar al motlle de tres de cop. **Ara necessites les dues.
   no em moc del forn. Si baixa la temperatura, adéu claus.» (I la sincronia només comença així, no a l'inrevés.)
 - **L'Iri a la colada** (`fosa_colada`): posar el motlle, inclinar el gresol amb la grua, tapar amb sorra.
 - **Abans de la sincronia, la sorra.** El motlle de tres s'ha de preparar amb sorra fina, i a Ferrum no n'hi ha:
-  «La d'aquí és pedra picada. Les claus sortirien amb grava.» (BRU) L'Iri se'n recorda: «Al fons d'Aqua n'hi
+  «La d'aquí és pedra picada. Les claus sortirien amb grava.» (RAMON) L'Iri se'n recorda: «Al fons d'Aqua n'hi
   havia una platja. Fina com farina.» Cal tornar a Aqua, on ara la platja és el lot 9 de Verne (regles del món, 2), i
   omplir-ne un sac. Són dues accions: el motlle al llit («Ara, colgar-lo de sorra») i després la sorra al llit. Si ja
   en porten un sac, «per si de cas», l'Iri ho diu en colgar-lo: «La d'aquí és pedra picada. Sort del sac del fons
   d'Aqua.» La sincronia no comença fins que el motlle és preparat.
-- **El metall:** els miners hi tiren els **comptadors d'aigua de Verne** que han arrencat de les cases. BRU: «Que
+- **El metall:** els miners hi tiren els **comptadors d'aigua de Verne** que han arrencat de les cases. RAMON: «Que
   serveixin per a alguna cosa.»
 - **Rellotge:** la temperatura (10). Cada torn baixa un grau; atiar el forn (Vet) en torna dos.
 - **L'ordre importa:** si l'Iri aboca abans que la Vet tregui l'escòria, les claus surten amb bombolles. IRI: «Això
@@ -556,32 +556,32 @@ forn ple i a punt, i abocar al motlle de tres de cop. **Ara necessites les dues.
 **En Tomàs**, a la nit, és a la bodega amb la carmanyola. En Diu s'hi asseu a sobre. La carmanyola fa *bip*. (Segona
 pista.)
 
-S'obre **Verdant** al mapa. En Bru: «La Juana diu que les claus van a la sala de control del palau. Al palau no hi
-entra ningú que no sigui ric o que no treballi per a ell. Busqueu en Nil, el jardiner. Cada dijous hi puja.»
+S'obre **Verdant** al mapa. En Ramon: «La Juana diu que les claus van a la sala de control del palau. Al palau no hi
+entra ningú que no sigui ric o que no treballi per a ell. Busqueu en Pep, el jardiner. Cada dijous hi puja.»
 
 ### Escena 5 — Verdant (Vet al jardí, Iri a la residència)
 
 **Sales:** `verdant_jardi` (gespa artificial, flors de plàstic, aspersors que reguen amb perfum de gespa),
-`verdant_cobert` (el cobert d'en Nil, amb la tomaquera amagada), `verdant_residencia` (el vestíbul amb en Fidel, el
+`verdant_cobert` (el cobert d'en Pep, amb la tomaquera amagada), `verdant_residencia` (el vestíbul amb en Fidel, el
 despatx del Magnat). La Vet i l'Iri hi baixen per separat (els veïns de Verdant no saluden la gent amb granota).
 
-**Trencaclosques 5.1 — En Nil (Vet).** Amb en Nil hi parla la Vet, i al cobert hi entra ella. IRI: «En Nil no es
-fia de les jaquetes de vol. Amb ell, millor que hi parli la Vet.» En Nil parla amb les flors. «Aquestes no necessiten aigua. Són de plàstic.
+**Trencaclosques 5.1 — En Pep (Vet).** Amb en Pep hi parla la Vet, i al cobert hi entra ella. IRI: «En Pep no es
+fia de les jaquetes de vol. Amb ell, millor que hi parli la Vet.» En Pep parla amb les flors. «Aquestes no necessiten aigua. Són de plàstic.
 Per això duren.» Cada dijous puja al palau amb la llançadora dels jardiners i hi pot portar dos ajudants. «El Magnat fa
 totes les festes en dijous. Vol la pols acabada de treure.» (Així la subhasta cau en dijous, i no és casualitat.) No
 s'hi juga la feina per dues desconegudes.
 
 Al cobert, darrere de sacs d'adob de plàstic (ningú no sap per a què), hi ha una tomaquera de veritat, mig seca. En
-Nil la rega amb la seva aigua de beure. El Magnat no vol plantes de veritat: «Gasten aigua, es moren i no es
+Pep la rega amb la seva aigua de beure. El Magnat no vol plantes de veritat: «Gasten aigua, es moren i no es
 revaloren.» La Vet la vol salvar amb l'aigua que degota de l'aire condicionat de la residència (que es llença a una
-reixa), recollida amb la galleda d'en Nil. Però li cal un reg de veritat: els tubs dels aspersors de Verdant només
+reixa), recollida amb la galleda d'en Pep. Però li cal un reg de veritat: els tubs dels aspersors de Verdant només
 fan boira de perfum. VET: «Necessito un reg gota a gota. *(pausa)* El pare en té un al graner. "Que encara
 serveix."» **Cal tornar a Terra-2**, on Verne ha precintat el graner (regles del món, 2). Si ja el porten: «En portem
 un, el del graner del pare.» (Si el porta l'Iri, l'hi envia amb la Mosca.) Amb el reg, la galleda i una agulla de cosir del seu
-calaix «per si de cas» (per foradar els goters), la Vet el munta. En Nil plora una mica i les porta al palau com a
+calaix «per si de cas» (per foradar els goters), la Vet el munta. En Pep plora una mica i les porta al palau com a
 ajudants.
 
-> NIL: El Magnat ho sap tot. Però prefereix les flors de plàstic. No es moren. I ell no vol que res es mori. Vol que
+> PEP: El Magnat ho sap tot. Però prefereix les flors de plàstic. No es moren. I ell no vol que res es mori. Vol que
 > tot duri. Que tot sigui seu.
 
 (Prendre-li el passi, la tercera via del primer guió, s'ha tret: vegeu l'annex A.)
@@ -624,7 +624,7 @@ obrir: la calaixera, la paperera, el quadre del Magnat amb en Dividend):
 - **El contracte de la Capitana** (obligatori, al calaix de «Deutors»): l'interès va lligat al preu de l'aigua. I
   la casella: «Ànima (opcional)» ☑. IRI: «Per això té tanta por.»
 
-**Final de l'escena.** En Nil: «La llançadora puja demà, que és dijous.» IRI (pel
+**Final de l'escena.** En Pep: «La llançadora puja demà, que és dijous.» IRI (pel
 comunicador): «I la subhasta és demà al vespre. El Magnat ens ho ha posat fàcil.» VET: «Ningú no ens ho posa fàcil.
 Desconfia.»
 
@@ -671,7 +671,7 @@ sé què feu. Feu-ho bé.»
 **Trencaclosques 6.1 — Qui li ho diu? (Iri i Vet).** El Magnat sabia coses que només s'han dit a bord. Les pistes
 (apuntades al tauler a mesura que es veuen): en Tomàs pregunta on aneu (Escena 2) · el paper de plata del seu dinar
 (Escena 3) · la carmanyola fa *bip* a les nou (Escena 4) · i a la trucada, el Magnat ha dit «comptador fos», que
-només ho va dir en Bru a la foneria, on en Tomàs era l'únic de fora. Cal **obrir la carmanyola** (en Diu no s'hi deixa
+només ho va dir en Ramon a la foneria, on en Tomàs era l'únic de fora. Cal **obrir la carmanyola** (en Diu no s'hi deixa
 treure de sobre si no li dones el pernil del dinar d'en Tomàs). A dins, el comunicador i els informes en paperets:
 «Avui la Vet ha dit "collons" tres vegades.» «L'Iri és molt bona pilot.» «Hem menjat llenties.»
 
@@ -723,7 +723,7 @@ escenari, la pantalla del preu, els inversors, en Holm, la Kessel, en Dividend),
 servei, l'ascensor de servei, la Lia), `palau_control` (sota la piscina central: el tauler amb tres panys i la
 reserva).
 
-L'Iri hi entra per la porta gran, de gala, amb la invitació de la Sra. Pruna. La Vet, per la de servei, amb en Nil i les flors
+L'Iri hi entra per la porta gran, de gala, amb la invitació de la Sra. Pruna. La Vet, per la de servei, amb en Pep i les flors
 de plàstic. **Regla del palau: que no us vegin juntes.**
 
 **El palau.** Es pot explorar i és on el Magnat és més ell mateix:
@@ -741,7 +741,7 @@ de plàstic. **Regla del palau: que no us vegin juntes.**
 **Trencaclosques 7.1 — La Lia (Vet).** La sala de control és sota la piscina central i només s'hi baixa per
 l'ascensor de servei, amb la targeta de la Lia. La Lia no es fia de ningú del palau.
 - La Vet li diu: «El teu pare diu que tornes a casa.» La Lia no s'ho creu: «Aquí tothom diu coses.» Vol una prova
-  de la mà d'en Bru: **la nota del darrere de la carta de la Juana** (Escena 4), que l'Iri ha donat a la Vet abans de
+  de la mà d'en Ramon: **la nota del darrere de la carta de la Juana** (Escena 4), que l'Iri ha donat a la Vet abans de
   pujar (si no, l'Iri l'hi ha de passar per la safata, com les claus). LIA: «És la seva lletra. Escriu "cas" amb
   dues esses quan està nerviós.»
 - La Lia els dona la targeta i diu on és tot. Ella es queda a fer veure que neteja, i als controls del Magnat contestarà ella.
@@ -815,7 +815,7 @@ deutors (després de la segona vàlvula, en el bon ordre) i els peixos quan arri
   - **A la tercera**, amb el preu a 31, el Magnat truca al seu home. En Tomàs, pel canal del Magnat: «Aquí el
     mecànic. Les germanes han plegat. Són a Verdant, plorant. Hem menjat llenties.» El Magnat penja content, i per
     això creu que és un error tècnic.
-  - En Nil ha tapat la càmera de la sala de control amb flors de plàstic: «Feien pols. Les poso aquí.»
+  - En Pep ha tapat la càmera de la sala de control amb flors de plàstic: «Feien pols. Les poso aquí.»
 
 **Cada vàlvula que s'obre** surt a la pantalla gran del saló: el dipòsit s'obre i, a sota, el planeta es tapa de
 núvols. El preu cau en directe (el gràfic té un fotograma per a cada preu possible). El Magnat diu una cosa diferent
@@ -888,7 +888,7 @@ Terra-2, però aquesta bomba no.)
 - Si la Cantimplora encara el té (`barril_donat` és fals): la Vet el porta al pou, el mira, i l'hi buida. «Ja no cal
   per si de cas.» L'Iri no diu res. La Vet: «Ni una paraula.» IRI: «No he dit res.» VET: «Ho has pensat.»
 - Si el van donar a Ferrum: arriba una caixa de Ferrum. Dins, un barril ple d'aigua del condensador i una nota d'en
-  Bru: «Per si de cas.» La Vet riu. El guarda. («Una mica de per si de cas està bé.»)
+  Ramon: «Per si de cas.» La Vet riu. El guarda. («Una mica de per si de cas està bé.»)
 
 **Pausa.**
 
@@ -909,14 +909,14 @@ En Diu entra al pati, xop, amb un peix platejat a la boca. El deixa als peus de 
 
 El Magnat cau i plou, però l'especulació no s'acaba: **els dipòsits canvien d'amo**.
 
-- **Els dipòsits.** En Bru i la Juana organitzen la **Junta de l'Aigua** dels tres planetes i, a la subhasta de
+- **Els dipòsits.** En Ramon i la Juana organitzen la **Junta de l'Aigua** dels tres planetes i, a la subhasta de
   liquidació, compren el dipòsit d'Aqua amb crèdits de tothom. El mar d'Aqua torna a pujar. Els de Terra-2 i Ferrum
   se'ls queda el Banc de Vesper, que torna a bombar, més a poc a poc. El preu és baix. De moment.
-- **La Lia** torna a Ferrum. En Bru l'espera al moll, amb la Rosa i la canalla del piquet.
+- **La Lia** torna a Ferrum. En Ramon l'espera al moll, amb la Rosa i la canalla del piquet.
 - **En Tomàs** fa el primer vol sol. Aterra malament. L'Iri: «Aprovat.» Al quadern de vol hi apunta l'hora, el rumb i el
   menú: llenties.
 - **La Capitana** paga el deute amb l'aigua a 4 ₡: «Ara li dec quatre duros.» Ratlla la casella de l'ànima.
-- **En Nil** planta un hort de veritat al jardí de Verdant, entre les flors de plàstic. Els veïns s'hi queixen.
+- **En Pep** planta un hort de veritat al jardí de Verdant, entre les flors de plàstic. Els veïns s'hi queixen.
 - **La Juana** retorna l'aquari al mar d'Aqua: «Trenta-dos. N'hi havia trenta-tres.» I diu una de les respostes de
   l'Escena 3 (la que es va triar): «Encara rumio el que em vas dir...»
 
@@ -939,7 +939,7 @@ Fosc. A sota, petit: «Kessel S.A. · Aire Kessel. Perquè respirar no espera.»
 Tres bromes que tornen en moments tranquils i es tanquen al final (cap no toca els moments agredolços):
 
 - **«Per si de cas».** Ja hi era per tot arreu (els pots del pare, el rètol del barril, la reserva del Magnat) i es
-  tanca al final (el paraigua del pare, el barril buidat al pou o la nota d'en Bru). Ara també surt a les frases per
+  tanca al final (el paraigua del pare, el barril buidat al pou o la nota d'en Ramon). Ara també surt a les frases per
   defecte de la Vet (agafar, donar): la manera de ser de la Vet, no una pista. I és la tornada de les quatre coses que
   no es volen agafar (regles del món, 2): a la segona, cadascuna s'agafa «per si de cas», amb una frase pròpia (el
   pare: «Això ho heu après de mi»; la Rosa: «Fa trenta anys que espera un cas»).
@@ -962,7 +962,7 @@ es resol un pas:
 
 | Pas | Camins | Què canvia |
 |---|---|---|
-| Que en Bru parli (Escena 4) | Donar l'últim barril al piquet · engegar el condensador amb la targeta de la Mosca, contractada per Verne | L'escena del barril al final. |
+| Que en Ramon parli (Escena 4) | Donar l'últim barril al piquet · engegar el condensador amb la targeta de la Mosca, contractada per Verne | L'escena del barril al final. |
 | L'aval per a en Fidel (Escena 5) | El quart sac de llavors · el tractor de l'avi (després que en Fidel digui com valora: per l'última operació) | Si cal anar a Terra-2 pel sac; què en diu el Magnat a la trucada i el paperet de la carmanyola. |
 | El que no es vol agafar la primera vegada (Escenes 1–4) | Agafar-ho a la segona, «per si de cas» · tornar-hi quan cal | Qui ho preveu s'estalvia el viatge i el trencaclosques de la tornada (el lot 9, el graner precintat, el favor de la Rosa); la protagonista ho diu en veu alta quan ho fa servir. |
 | L'ordre de les vàlvules (Escena 8) | Sis ordres: dos de bons (els petits primer, Aqua l'últim), dos de justos, i amb Aqua primer no s'hi arriba | Què diu el Magnat a la primera vàlvula, i quants lots corre (vegeu «Comptes de les sincronies»). |
@@ -1023,21 +1023,21 @@ ACTE 1
    de la Rosa; a la segona, «per si de cas», sí: el reg, amb permís del pare; el vestit, amb el de la Rosa)
   [oli + clau anglesa d'en Tomàs → injector del tractor → Mosca] → injector → la Cantimplora vola
   [fusible + paper de plata (Vet) → grua (Vet)] → el fons (Iri) · [boies en ordre] → la Juana
-      → dipòsits, vàlvules d'emergència, claus a Ferrum, carta per a en Bru
+      → dipòsits, vàlvules d'emergència, claus a Ferrum, carta per a en Ramon
 ACTE 2
   [l'últim barril | condensador: lector de Verne → formulari de la font (cap persona no el passa)
-      → la Mosca, contractada → la seva targeta al lector] → en Bru parla
+      → la Mosca, contractada → la seva targeta al lector] → en Ramon parla
   [promesa (Iri)] → motlles + nota per a la Lia
   [sorra fina: ja a bord | TORNAR A AQUA: lot 9 → les boies (el mar ha baixat) → la franja nova] → motlle preparat → [SINCRONIA DE LA COLADA] → tres claus (set dies)
   [reg del pare (+ 4t sac): ja a bord | TORNAR A TERRA-2: cadenat de Verne → escriptura (o tornavís de cap de flor)] →
-      [reg + agulla + galleda + degoteig de l'aire condicionat] → tomaquera → la llançadora d'en Nil
+      [reg + agulla + galleda + degoteig de l'aire condicionat] → tomaquera → la llançadora d'en Pep
       [sac de llavors | escriptura (en Fidel diu com valora) → tractor del 7.788] → Fidel → despatx → carta del Banc + invitació + contracte de la Capitana
   [trucada] → [pistes + pernil per a en Diu → carmanyola] → en Tomàs, girat
   [contracte → Capitana] → la Cantimplora anirà al moll del palau
   [invitació: «etiqueta rigorosa»] → [vestit: ja a bord | TORNAR A FERRUM: la Rosa vol que baixi en Tomàs → en Tomàs]
       → [agulla + fil de pescar (Vet)] → l'Iri, de gala
 ACTE 3
-  [nota d'en Bru → la Lia] → targeta de servei
+  [nota d'en Ramon → la Lia] → targeta de servei
   [l'Iri parla amb en Holm → safata de les copes → ascensor de servei] → claus a la Vet
   [SINCRONIA DE LA SUBHASTA: 3 vàlvules, de petit a gran (indicadors dels panys, la Juana: Aqua és el gros)
       + objeccions de l'Iri al seu lot (contracte 7.788 → Terra-2, contracte de la Capitana → deutors,
@@ -1075,7 +1075,7 @@ ACTE 3
 - **Exteriors:** el pati de la granja (pols, i pluja al final), el port de Terra-2, el port i el fons d'Aqua, el carrer
   de Ferrum, el jardí de Verdant. Cada planeta, un cel diferent; les Canonades es veuen des de tots.
 - **14 personatges** amb sprite: l'Iri i la Vet (totes les animacions), en Diu, la Capitana, en Tomàs, la Juana, en
-  Bru, la Lia, en Nil, el Magnat, en Dividend, en Fidel, en Holm i la Kessel. El pare, la Rosa i la Sra. Pell, només
+  Ramon, la Lia, en Pep, el Magnat, en Dividend, en Fidel, en Holm i la Kessel. El pare, la Rosa i la Sra. Pell, només
   veu (o pantalla); la Rosa surt al postcrèdits, i pot ser un sprite de miner genèric.
 - **El viatge enrere** a qualsevol planeta obert multiplica les frases: cal una línia nova, per personatge, per
   acte. És el cost més gran del guió.
@@ -1123,8 +1123,8 @@ Les marcades amb «-> fixat» les ha confirmat l'usuari; la resta són provision
    preu de l'aigua), no per un bon argument.
 6. **Tot és aigua.** Els tres magatzems del primer guió (aigua, menjar, minerals) són tres dipòsits d'aigua, un per
    planeta. El menjar i els minerals hi surten com a conseqüència (la granja, la mina), no com a botí.
-7. **Les claus** són les de les vàlvules d'emergència, que va fondre en Bru. Ni el jardiner ni la Juana no en tenen:
-   en Nil dona l'entrada al palau, i la Juana, la ciència.
+7. **Les claus** són les de les vàlvules d'emergència, que va fondre en Ramon. Ni el jardiner ni la Juana no en tenen:
+   en Pep dona l'entrada al palau, i la Juana, la ciència.
 8. **Tres actes** (no quatre): la tornada a Aqua de l'antic Acte III desapareix; les preguntes de la Juana passen a
    l'Escena 3, sense ser una prova.
 9. **Sincronia per torns**, sense temps real, com a Suma Zero i Ni un ou.
@@ -1138,7 +1138,7 @@ Les marcades amb «-> fixat» les ha confirmat l'usuari; la resta són provision
     sales grans) amb els personatges de 75–90 px. Vegeu «Art: dues mides de càmera» i `art/mostra/`. -> en prova
 12. **La reserva del Magnat és obligatòria**: és el que el fa caure (el preu queda a 31 fins que la Vet la buida a
     les piscines). -> fixat
-13. **Sense aliats.** Ningú no és opcional: la Capitana, en Tomàs, en Nil i la Lia fan sempre la seva part, i hi ha
+13. **Sense aliats.** Ningú no és opcional: la Capitana, en Tomàs, en Pep i la Lia fan sempre la seva part, i hi ha
     un sol final. Hi ha camins alternatius en alguns passos, però no canvien el final. -> fixat
 
 ## Preguntes obertes
@@ -1151,10 +1151,10 @@ Les marcades amb «-> fixat» les ha confirmat l'usuari; la resta són provision
 
 | # | Problema del primer guió | Canvi |
 |---|---|---|
-| 1 | El Magnat era un vell trist i cansat que plorava, entenia la lliçó i només perdia una piscina. L'usuari el volia més dolent. | Dolent de debò: asseca planetes a propòsit, trenca la vaga amb set, té la filla d'en Bru al palau, endeuta la Capitana amb interès lligat al preu, amenaça l'aigua del pare i col·lecciona els últims peixos perquè valguin més. Educat i graciós, però no es penedeix. |
+| 1 | El Magnat era un vell trist i cansat que plorava, entenia la lliçó i només perdia una piscina. L'usuari el volia més dolent. | Dolent de debò: asseca planetes a propòsit, trenca la vaga amb set, té la filla d'en Ramon al palau, endeuta la Capitana amb interès lligat al preu, amenaça l'aigua del pare i col·lecciona els últims peixos perquè valguin més. Educat i graciós, però no es penedeix. |
 | 2 | La premissa deia «el Magnat arruïnat per la seva pròpia especulació», però al final era el segon més ric i es quedava els magatzems. | Ho té tot garantit sobre el preu de l'aigua; quan plou, el preu cau i el Banc ho executa tot. L'especulació continua: el Banc i la Kessel. |
 | 3 | El Magnat «no ven l'aigua» però «es ven a preus absurdament alts». | La ven gota a gota: la justa perquè la gent visqui i pagui. La resta, la guarda. |
-| 4 | Qui tenia les claus no tenia lògica: un miner i un jardiner, de magatzems orbitals; la Juana no donava la seva clau tot i que volia entrar-hi. | Tres claus de vàlvules d'emergència, que va fondre en Bru. En Nil dona l'entrada; la Juana, el que sap. |
+| 4 | Qui tenia les claus no tenia lògica: un miner i un jardiner, de magatzems orbitals; la Juana no donava la seva clau tot i que volia entrar-hi. | Tres claus de vàlvules d'emergència, que va fondre en Ramon. En Pep dona l'entrada; la Juana, el que sap. |
 | 5 | Tres magatzems d'aigua, menjar i minerals, en un joc sobre l'aigua. | Tres dipòsits d'aigua, un per planeta. |
 | 6 | «Les tres funcionen», a tots els trencaclosques; la prova de confiança de la Juana dona la clau sempre. | Cada trencaclosques demana alguna cosa. Hi ha camins alternatius (barril o condensador), però cap no és gratis. Les preguntes de la Juana ja no són una prova. |
 | 7 | L'Iri hackejava (l'ordinador del pare, la piscina), però és pilot; i a Suma Zero ja era la hacker. | L'Iri parla, negocia i fa veure. La caixa forta té una contrasenya que se sap, no que es pirata. |
@@ -1174,8 +1174,8 @@ Les marcades amb «-> fixat» les ha confirmat l'usuari; la resta són provision
 
 **Es mantenen del primer guió:** la granja seca i el contracte 7.788, «mira darrere del quadre de la mare», Titus,
 «és un home que confon tenir amb ser», la trampa de peixos que fa pudor, la llista de dipòsits de la Juana, les tres
-preguntes de la Juana, la vaga de Ferrum i la filla d'en Bru al palau, «un home no vol ser un home: vol ser el
-Magnat», en Nil i les flors de plàstic («per això duren»), l'ordre
+preguntes de la Juana, la vaga de Ferrum i la filla d'en Ramon al palau, «un home no vol ser un home: vol ser el
+Magnat», en Pep i les flors de plàstic («per això duren»), l'ordre
 d'alliberament i les frases del Magnat, les vint-i-tres piscines buides, el gos que no pot nedar, el calaix de la
 Vet, el gat Diu que no participa en l'economia i el peix del final.
 
@@ -1186,7 +1186,7 @@ Vet, el gat Diu que no participa en l'economia i el peix del final.
 | 1 | Germanes d'acollida: d'acord. | Fixat. |
 | 2 | Es pot tornar lliurement a qualsevol planeta obert, i alguns trencaclosques ho han de demanar: cosa vista abans que aleshores no volies agafar. | Tres objectes que es veuen i no s'agafen: la sorra fina d'Aqua (per a la colada), el reg gota a gota del pare i el quart sac de llavors (per a Verdant). Regles del món, 2. |
 | 3 | Obrir la reserva és obligatori. | Les tres vàlvules deixen el preu a 31, per sobre del llindar: el Magnat presumeix de la seva reserva, i la Vet l'ha de buidar a les piscines perquè baixi a 29. |
-| 4 | Fora el tema d'haver de fer aliats. | La Capitana, en Tomàs, en Nil i la Lia fan sempre la seva part a la subhasta. El contracte de la Capitana és obligatori; en Tomàs sempre es gira; s'ha tret prendre el passi a en Nil. Un sol final (el que abans era «La Junta»). La sincronia final s'ha refet perquè l'Iri sigui imprescindible: el Magnat corre a cada vàlvula. |
+| 4 | Fora el tema d'haver de fer aliats. | La Capitana, en Tomàs, en Pep i la Lia fan sempre la seva part a la subhasta. El contracte de la Capitana és obligatori; en Tomàs sempre es gira; s'ha tret prendre el passi a en Pep. Un sol final (el que abans era «La Junta»). La sincronia final s'ha refet perquè l'Iri sigui imprescindible: el Magnat corre a cada vàlvula. |
 
 ## Annex C: segones decisions de l'usuari (novembre de 2026)
 
@@ -1207,9 +1207,9 @@ En construir-lo, el guió ha canviat en això:
 |---|---|---|
 | 1 | El camí de boies del fons d'Aqua (Escena 3) | No és un trencaclosques: les boies diuen com baixa el mar, i la caseta de la Juana s'hi arriba caminant (amb la trampa de peixos com a gag). |
 | 2 | La grua d'Aqua | Cal que les dues siguin al port la primera vegada: una a la cistella i l'altra als comandaments. Després, la cistella té botó. |
-| 3 | La carta de la Juana | Sempre la porta l'Iri («Té, Iri: tu que parles»), que és qui negocia amb en Bru. La nota per a la Lia, en Bru l'escriu al dors. |
+| 3 | La carta de la Juana | Sempre la porta l'Iri («Té, Iri: tu que parles»), que és qui negocia amb en Ramon. La nota per a la Lia, en Ramon l'escriu al dors. |
 | 4 | Com sap tant en Tomàs | Els comunicadors de canell passen per la ràdio de la nau, i des de la bodega ho sent tot. Ho diu ell quan el descobreixen. |
-| 5 | Qui envia a la residència | En Bru, en acabar la colada: «El que el Magnat no guarda al palau, ho guarda a la residència. Papers.» |
+| 5 | Qui envia a la residència | En Ramon, en acabar la colada: «El que el Magnat no guarda al palau, ho guarda a la residència. Papers.» |
 | 6 | La colada | El forn comença a 8 i cada acció el refreda un grau; la manxa el fa pujar. Si l'escòria va al motlle, surten bombolles i es torna a començar. El motlle es prepara amb la sorra abans de la sincronia, i la mateixa sorra el tapa al final. |
 | 7 | Les sincronies comencen soles | En entrar a la sala, quan totes dues són al seu lloc (no després d'una acció). |
 | 8 | La subhasta | Comença quan la Vet és a la sala de control amb les claus i l'Iri al saló. (Refeta: vegeu el 14.) |
@@ -1217,10 +1217,10 @@ En construir-lo, el guió ha canviat en això:
 | 10 | El vestit de gala | Es demana a la Rosa, al piquet (no cal en Tomàs). La Vet l'estreny amb l'agulla, i ha d'arribar a l'Iri (en mà o amb la Mosca). |
 | 11 | El final al palau | Una cinemàtica pròpia (`final_palau`): la galeria amb totes les piscines plenes. |
 | 12 | El comunicador | Diu què toca fer ara; és el mateix que els paperets del tauler de la cuina de la nau. |
-| 13 | Forats de coherència | El Magnat no reconeix l'Iri al palau: a la trucada no les mira («Mirar la gent és feina del servei»), i a la galeria només mira el vestit. El final tanca el pou (el contracte 7.788 és del Banc, però la Vet ha tancat la bomba amb cargols de cap de flor) i el suplement de la residència (el pare torna a casa). La pluja: les vàlvules deixen anar el gel a trossets, perquè es fongui abans de tocar a terra (era una pregunta oberta). En Nil: el Magnat fa les festes en dijous. La sala de control, sota la piscina: «ho vol tot sota els peus». |
+| 13 | Forats de coherència | El Magnat no reconeix l'Iri al palau: a la trucada no les mira («Mirar la gent és feina del servei»), i a la galeria només mira el vestit. El final tanca el pou (el contracte 7.788 és del Banc, però la Vet ha tancat la bomba amb cargols de cap de flor) i el suplement de la residència (el pare torna a casa). La pluja: les vàlvules deixen anar el gel a trossets, perquè es fongui abans de tocar a terra (era una pregunta oberta). En Pep: el Magnat fa les festes en dijous. La sala de control, sota la piscina: «ho vol tot sota els peus». |
 | 14 | La subhasta, refeta (novembre de 2026) | No hi havia cap decisió: l'ordre de les vàlvules només canviava la frase del Magnat, i l'Iri guanyava temps amb un menú de +3/+3/+2/+2 (aritmètica). Ara **l'ordre compta**: cada dipòsit fa baixar el preu segons el gel que té (T2 10, Ferrum 16, Aqua 55: ho diuen els indicadors dels panys i la Juana), i el Magnat corre 2 lots si el preu queda per sobre de 60 i 4 si queda per sota; amb Aqua l'últim n'hi ha prou, amb Aqua primer no s'hi arriba. I l'Iri **para el martell amb el que sap**: el contracte 7.788 quan es ven el subsòl de Terra-2, l'ànima de la Capitana quan es venen els deutors, i els peixos del lot 12 quan es ven el mar d'Aqua (cada una, 3 torns; fora del seu lot no fa res). El catàleg de 12 lots és a la pantalla. La Lia, seguretat i en Tomàs van lligats a la primera, la segona i la tercera vàlvula (abans, als lots 6 i 3, i amb marge no sempre hi arribaven). El gràfic de la pantalla fa el camí de l'ordre en què s'han obert les vàlvules (un fotograma per a cada ordre). Fora la Kessel pujant ofertes i el cava damunt del martell. |
 | 15 | Tornar-hi era un viatge buit | Les quatre coses que no es volen agafar (la sorra, el reg, el quart sac, el vestit) **s'agafen a la segona, «per si de cas»**, cadascuna amb una frase d'acord amb per què no es volia: la sorra i el sac, directament («No va dir on»); el reg, demanant-lo al pare («Això ho heu après de mi»); el vestit, demanant-lo a la Rosa («Fa trenta anys que espera un cas»). Si ja el porten, el trencaclosques de després el fa servir i ho diuen en veu alta, i les pistes no en parlen fins que cal. |
 | 16 | Quan s'hi torna, el lloc és igual | **Cada tornada té un trencaclosques petit** causat per la història: a Aqua, la platja és el lot 9 de Verne «fins a la línia de l'aigua de dimarts», i el mar ha baixat (les boies); a Terra-2, Verne ha precintat el graner perquè no han respost a l'oferta, i el cadenat obre a «la propietat» (l'escriptura); a Ferrum, la Rosa vol que en Tomàs, que fa una setmana que no baixa la rampa, vingui ell a buscar el vestit. Tres pistes a cada pas. Les estaques, el cadenat i la pantalla de la font (i el lector del condensador) són dibuixats. |
 | 17 | El condensador era un encàrrec (corretja de la font + filtre de la cafetera) | Ara és la lògica de Verne contra Verne: el condensador és sencer, però Verne hi ha posat un lector de «treballadors actius»; la pantalla de la font contracta, però cap persona no passa el formulari (sense vagues, vint-i-quatre hores, sense beure). **Contracten la Mosca**, i la seva targeta engega el condensador. Fora la corretja, el filtre i la cafetera com a peces. |
 | 18 | En Fidel només tenia una sortida (el sac) | **Segon camí: el tractor de l'avi.** En Fidel valora per l'última operació registrada (la granja, un crèdit: l'oferta de Verne); el contracte 7.788 diu que Verne va pagar el tractor amb l'aigua d'una finca a perpetuïtat. «Els actius no arrenquen. Valen.» |
-| 19 | Sales i converses d'una sola (novembre de 2026) | Per estalviar veus d'ElevenLabs (cada línia de protagonista d'una sala compartida es grava dues vegades), algunes sales i converses les fa només una, i l'altra s'excusa a la porta o davant del personatge: **l'Iri** baixa al fons d'Aqua i parla amb la Juana (VET: «Jo condueixo grues. Si baixem les dues, qui ens puja?»), fa la colada (VET: «Jo no em moc del forn. Si baixa la temperatura, adéu claus.»), entra al sindicat i parla amb en Bru (VET: «Les assemblees, per a tu. Jo vaig a veure per què no raja la font.»), truca al pare i obre el teclat de la caixa forta (VET: «Truca-li tu. A mi em fa repassar els noms de les vaques.»; «Les lletres, per a l'Iri...»), parla per la ràdio amb la Juana (VET: «Jo sé com funciona la ràdio. No com es parla.») i entra a la residència; **la Vet** entra al cobert i parla amb en Nil (IRI: «Avui faig d'inversora. En Nil no es fia de les jaquetes de vol.»). La Vet hi diu la seva pel comunicador (a la Juana), i les preguntes que eren de la Vet passen a l'Iri (a en Bru: «La Juana diu que el Magnat viu del preu»); en Bru demana «la teva germana al forn i tu a la colada». La colada ja no es pot fer amb els papers girats. El que porta l'altra hi arriba amb la Mosca (la carta, la sorra, el reg) o en mà (el motlle, la galleda plena). Les sales continuen sent de les dues per al motor; qui hi parla ho diu `jugadora` de `game/audio/veus.json`, i `test/nomes.test.ts` comprova que l'altra no hi entra per cap porta. Les pistes ho diuen («Amb l'Iri, ...»), i el comunicador i el tauler, també. Les línies de protagonista que es gravaven amb les dues veus passen de 492 a 300. |
+| 19 | Sales i converses d'una sola (novembre de 2026) | Per estalviar veus d'ElevenLabs (cada línia de protagonista d'una sala compartida es grava dues vegades), algunes sales i converses les fa només una, i l'altra s'excusa a la porta o davant del personatge: **l'Iri** baixa al fons d'Aqua i parla amb la Juana (VET: «Jo condueixo grues. Si baixem les dues, qui ens puja?»), fa la colada (VET: «Jo no em moc del forn. Si baixa la temperatura, adéu claus.»), entra al sindicat i parla amb en Ramon (VET: «Les assemblees, per a tu. Jo vaig a veure per què no raja la font.»), truca al pare i obre el teclat de la caixa forta (VET: «Truca-li tu. A mi em fa repassar els noms de les vaques.»; «Les lletres, per a l'Iri...»), parla per la ràdio amb la Juana (VET: «Jo sé com funciona la ràdio. No com es parla.») i entra a la residència; **la Vet** entra al cobert i parla amb en Pep (IRI: «Avui faig d'inversora. En Pep no es fia de les jaquetes de vol.»). La Vet hi diu la seva pel comunicador (a la Juana), i les preguntes que eren de la Vet passen a l'Iri (a en Ramon: «La Juana diu que el Magnat viu del preu»); en Ramon demana «la teva germana al forn i tu a la colada». La colada ja no es pot fer amb els papers girats. El que porta l'altra hi arriba amb la Mosca (la carta, la sorra, el reg) o en mà (el motlle, la galleda plena). Les sales continuen sent de les dues per al motor; qui hi parla ho diu `jugadora` de `game/audio/veus.json`, i `test/nomes.test.ts` comprova que l'altra no hi entra per cap porta. Les pistes ho diuen («Amb l'Iri, ...»), i el comunicador i el tauler, també. Les línies de protagonista que es gravaven amb les dues veus passen de 492 a 300. |
