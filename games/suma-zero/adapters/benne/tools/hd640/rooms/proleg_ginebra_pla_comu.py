@@ -315,8 +315,13 @@ def screen(cv, state='logo', talk=False, smile=True, look=False, fx=None):
     if state == 'logo':
         cv.glow((x0 + x1) // 2, y0 + 36, 40, (240, 200, 90), 0.2)
         big_word(cv, 'BCMU', (x0 + x1) // 2, y0 + 22, 4)
-        slogan = 'EL FUTUR DE TOTHOM'
-        text(cv, slogan, (x0 + x1) // 2 - text_width(slogan) // 2, y0 + 52, [(250, 230, 160)], 0, lit=0, flat=(250, 230, 160))
+        # el lema, a doble mida i en dues línies: amb la lletra petita, en posar la pantalla a la façana en
+        # perspectiva, les O es llegien com a 4 («T4THOM»; tasca 367)
+        for k, line in enumerate(('EL FUTUR', 'DE TOTHOM')):
+            tmp = Canvas1x(w=60, h=10, transparent=True)
+            text(tmp, line, 0, 0, [(250, 230, 160)], 0, lit=0, flat=(250, 230, 160))
+            big = nearest(tmp.img, (tmp.img.width * 2, tmp.img.height * 2))
+            cv.blit(big, ((x0 + x1) // 2 - text_width(line), y0 + 52 + k * 14))
         cv.hline(x0 + 22, x1 - 22, y0 + 47, GOLD, 2.6, lit=0)
     else:
         # el fons de l'estudi: el logotip del banc, desenfocat

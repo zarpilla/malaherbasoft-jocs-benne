@@ -23,7 +23,7 @@
     },
     "proleg_ginebra 1.aseprite": {
       "frame": {
-        "x": 2749,
+        "x": 2829,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -44,7 +44,7 @@
     },
     "proleg_ginebra 2.aseprite": {
       "frame": {
-        "x": 1715,
+        "x": 2033,
         "y": 1353,
         "w": 631,
         "h": 173
@@ -86,7 +86,7 @@
     },
     "proleg_ginebra 4.aseprite": {
       "frame": {
-        "x": 2346,
+        "x": 2664,
         "y": 1353,
         "w": 637,
         "h": 173
@@ -107,7 +107,7 @@
     },
     "proleg_ginebra 5.aseprite": {
       "frame": {
-        "x": 2983,
+        "x": 3301,
         "y": 1353,
         "w": 637,
         "h": 173
@@ -149,7 +149,7 @@
     },
     "proleg_ginebra 7.aseprite": {
       "frame": {
-        "x": 2749,
+        "x": 2829,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -170,18 +170,18 @@
     },
     "proleg_ginebra 8.aseprite": {
       "frame": {
-        "x": 308,
+        "x": 386,
         "y": 1569,
-        "w": 146,
-        "h": 148
+        "w": 151,
+        "h": 142
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 310,
         "y": 116,
-        "w": 146,
-        "h": 148
+        "w": 151,
+        "h": 142
       },
       "sourceSize": {
         "w": 640,
@@ -233,18 +233,18 @@
     },
     "proleg_ginebra 11.aseprite": {
       "frame": {
-        "x": 147,
-        "y": 1569,
-        "w": 161,
-        "h": 159
+        "x": 1390,
+        "y": 1353,
+        "w": 165,
+        "h": 183
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 300,
         "y": 105,
-        "w": 161,
-        "h": 159
+        "w": 165,
+        "h": 183
       },
       "sourceSize": {
         "w": 640,
@@ -254,18 +254,18 @@
     },
     "proleg_ginebra 12.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 1569,
-        "w": 147,
-        "h": 160
+        "x": 1237,
+        "y": 1353,
+        "w": 153,
+        "h": 186
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 314,
-        "y": 104,
-        "w": 147,
-        "h": 160
+        "x": 312,
+        "y": 102,
+        "w": 153,
+        "h": 186
       },
       "sourceSize": {
         "w": 640,
@@ -569,7 +569,7 @@
     },
     "proleg_ginebra 27.aseprite": {
       "frame": {
-        "x": 2749,
+        "x": 2829,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -590,7 +590,7 @@
     },
     "proleg_ginebra 28.aseprite": {
       "frame": {
-        "x": 2749,
+        "x": 2829,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -611,7 +611,7 @@
     },
     "proleg_ginebra 29.aseprite": {
       "frame": {
-        "x": 1612,
+        "x": 1922,
         "y": 1569,
         "w": 91,
         "h": 105
@@ -632,7 +632,7 @@
     },
     "proleg_ginebra 30.aseprite": {
       "frame": {
-        "x": 1265,
+        "x": 1343,
         "y": 1569,
         "w": 96,
         "h": 117
@@ -653,7 +653,7 @@
     },
     "proleg_ginebra 31.aseprite": {
       "frame": {
-        "x": 582,
+        "x": 665,
         "y": 1569,
         "w": 115,
         "h": 123
@@ -674,7 +674,7 @@
     },
     "proleg_ginebra 32.aseprite": {
       "frame": {
-        "x": 697,
+        "x": 780,
         "y": 1569,
         "w": 119,
         "h": 123
@@ -695,7 +695,7 @@
     },
     "proleg_ginebra 33.aseprite": {
       "frame": {
-        "x": 816,
+        "x": 899,
         "y": 1569,
         "w": 125,
         "h": 123
@@ -716,7 +716,7 @@
     },
     "proleg_ginebra 34.aseprite": {
       "frame": {
-        "x": 454,
+        "x": 537,
         "y": 1569,
         "w": 128,
         "h": 127
@@ -737,7 +737,7 @@
     },
     "proleg_ginebra 35.aseprite": {
       "frame": {
-        "x": 1361,
+        "x": 1439,
         "y": 1569,
         "w": 125,
         "h": 117
@@ -758,7 +758,7 @@
     },
     "proleg_ginebra 36.aseprite": {
       "frame": {
-        "x": 1486,
+        "x": 1796,
         "y": 1569,
         "w": 126,
         "h": 109
@@ -779,18 +779,18 @@
     },
     "proleg_ginebra 37.aseprite": {
       "frame": {
-        "x": 1703,
+        "x": 1226,
         "y": 1569,
-        "w": 120,
-        "h": 105
+        "w": 117,
+        "h": 119
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 337,
+        "x": 340,
         "y": 39,
-        "w": 120,
-        "h": 105
+        "w": 117,
+        "h": 119
       },
       "sourceSize": {
         "w": 640,
@@ -800,10 +800,10 @@
     },
     "proleg_ginebra 38.aseprite": {
       "frame": {
-        "x": 1823,
+        "x": 1564,
         "y": 1569,
         "w": 110,
-        "h": 103
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
@@ -811,7 +811,7 @@
         "x": 351,
         "y": 41,
         "w": 110,
-        "h": 103
+        "h": 117
       },
       "sourceSize": {
         "w": 640,
@@ -821,10 +821,10 @@
     },
     "proleg_ginebra 39.aseprite": {
       "frame": {
-        "x": 941,
+        "x": 1674,
         "y": 1569,
         "w": 122,
-        "h": 123
+        "h": 115
       },
       "rotated": false,
       "trimmed": true,
@@ -832,7 +832,7 @@
         "x": 353,
         "y": 45,
         "w": 122,
-        "h": 123
+        "h": 115
       },
       "sourceSize": {
         "w": 640,
@@ -842,7 +842,7 @@
     },
     "proleg_ginebra 40.aseprite": {
       "frame": {
-        "x": 2749,
+        "x": 2829,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -1031,7 +1031,7 @@
     },
     "proleg_ginebra 49.aseprite": {
       "frame": {
-        "x": 2750,
+        "x": 2830,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -1220,7 +1220,7 @@
     },
     "proleg_ginebra 58.aseprite": {
       "frame": {
-        "x": 2312,
+        "x": 2392,
         "y": 1569,
         "w": 51,
         "h": 65
@@ -1241,8 +1241,8 @@
     },
     "proleg_ginebra 59.aseprite": {
       "frame": {
-        "x": 3620,
-        "y": 1353,
+        "x": 0,
+        "y": 1569,
         "w": 235,
         "h": 173
       },
@@ -1388,8 +1388,8 @@
     },
     "proleg_ginebra 66.aseprite": {
       "frame": {
-        "x": 3855,
-        "y": 1353,
+        "x": 235,
+        "y": 1569,
         "w": 151,
         "h": 171
       },
@@ -1556,7 +1556,7 @@
     },
     "proleg_ginebra 74.aseprite": {
       "frame": {
-        "x": 1063,
+        "x": 1024,
         "y": 1569,
         "w": 101,
         "h": 120
@@ -1577,7 +1577,7 @@
     },
     "proleg_ginebra 75.aseprite": {
       "frame": {
-        "x": 1237,
+        "x": 1555,
         "y": 1353,
         "w": 239,
         "h": 179
@@ -1640,7 +1640,7 @@
     },
     "proleg_ginebra 78.aseprite": {
       "frame": {
-        "x": 1164,
+        "x": 1125,
         "y": 1569,
         "w": 101,
         "h": 120
@@ -1661,7 +1661,7 @@
     },
     "proleg_ginebra 79.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1794,
         "y": 1353,
         "w": 239,
         "h": 179
@@ -1682,7 +1682,7 @@
     },
     "proleg_ginebra 80.aseprite": {
       "frame": {
-        "x": 2749,
+        "x": 2829,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -1703,7 +1703,7 @@
     },
     "proleg_ginebra 81.aseprite": {
       "frame": {
-        "x": 1933,
+        "x": 2013,
         "y": 1569,
         "w": 78,
         "h": 102
@@ -1724,7 +1724,7 @@
     },
     "proleg_ginebra 82.aseprite": {
       "frame": {
-        "x": 2363,
+        "x": 2443,
         "y": 1569,
         "w": 73,
         "h": 59
@@ -1745,7 +1745,7 @@
     },
     "proleg_ginebra 83.aseprite": {
       "frame": {
-        "x": 2635,
+        "x": 2715,
         "y": 1569,
         "w": 29,
         "h": 23
@@ -1766,7 +1766,7 @@
     },
     "proleg_ginebra 84.aseprite": {
       "frame": {
-        "x": 2718,
+        "x": 2798,
         "y": 1569,
         "w": 31,
         "h": 14
@@ -1787,7 +1787,7 @@
     },
     "proleg_ginebra 85.aseprite": {
       "frame": {
-        "x": 2664,
+        "x": 2744,
         "y": 1569,
         "w": 27,
         "h": 17
@@ -1808,7 +1808,7 @@
     },
     "proleg_ginebra 86.aseprite": {
       "frame": {
-        "x": 2691,
+        "x": 2771,
         "y": 1569,
         "w": 27,
         "h": 17
@@ -1829,7 +1829,7 @@
     },
     "proleg_ginebra 87.aseprite": {
       "frame": {
-        "x": 2523,
+        "x": 2603,
         "y": 1569,
         "w": 61,
         "h": 37
@@ -1850,7 +1850,7 @@
     },
     "proleg_ginebra 88.aseprite": {
       "frame": {
-        "x": 2584,
+        "x": 2664,
         "y": 1569,
         "w": 51,
         "h": 35
@@ -1871,7 +1871,7 @@
     },
     "proleg_ginebra 89.aseprite": {
       "frame": {
-        "x": 2481,
+        "x": 2561,
         "y": 1569,
         "w": 42,
         "h": 55
@@ -1892,7 +1892,7 @@
     },
     "proleg_ginebra 90.aseprite": {
       "frame": {
-        "x": 2436,
+        "x": 2516,
         "y": 1569,
         "w": 45,
         "h": 57
@@ -1913,7 +1913,7 @@
     },
     "proleg_ginebra 91.aseprite": {
       "frame": {
-        "x": 2011,
+        "x": 2091,
         "y": 1569,
         "w": 81,
         "h": 97
@@ -1934,7 +1934,7 @@
     },
     "proleg_ginebra 92.aseprite": {
       "frame": {
-        "x": 2092,
+        "x": 2172,
         "y": 1569,
         "w": 73,
         "h": 93
@@ -1955,7 +1955,7 @@
     },
     "proleg_ginebra 93.aseprite": {
       "frame": {
-        "x": 2165,
+        "x": 2245,
         "y": 1569,
         "w": 57,
         "h": 90
@@ -1976,7 +1976,7 @@
     },
     "proleg_ginebra 94.aseprite": {
       "frame": {
-        "x": 2222,
+        "x": 2302,
         "y": 1569,
         "w": 49,
         "h": 86
@@ -1997,7 +1997,7 @@
     },
     "proleg_ginebra 95.aseprite": {
       "frame": {
-        "x": 2271,
+        "x": 2351,
         "y": 1569,
         "w": 41,
         "h": 82
@@ -2018,7 +2018,7 @@
     },
     "proleg_ginebra 96.aseprite": {
       "frame": {
-        "x": 2749,
+        "x": 2829,
         "y": 1569,
         "w": 1,
         "h": 1
@@ -2045,7 +2045,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 4007,
-      "h": 1729
+      "h": 1742
     },
     "scale": "1",
     "frameTags": [

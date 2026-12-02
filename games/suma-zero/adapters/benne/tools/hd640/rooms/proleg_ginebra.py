@@ -267,10 +267,11 @@ def torre(e, variant='pròleg', screen_kw=None):
     e.quad('facana', tp(-a, y0 + TH, -b), tp(a, y0 + TH, -b), tp(a, y0, -b), tp(-a, y0, -b), tex=(tex_d, (0, 0, FW, FH)))
     # el coronament de pedra
     yc = y0 + TH
-    e.caixa_girada('coronament', TX, TZ, TW + 24, TD + 24, 34, TA, STONE, 3.2, y0=yc,
-                   cares={'dalt': {'ramp': STONE, 'lvl': 2.4}, 'davant': {'ramp': STONE, 'lvl': lambda s, t, P: 3.6 - t * 0.04
-                                                                          + (0.6 if int(s) % 22 < 3 else 0)},
-                          'esquerra': {'ramp': STONE, 'lvl': 2.2}})
+    # (fosc i prim: clar i gruixut, des de baix es llegia com el terrat vist des de dalt; tasca 367)
+    e.caixa_girada('coronament', TX, TZ, TW + 6, TD + 6, 22, TA, STONE, 1.6, y0=yc,
+                   cares={'dalt': {'ramp': STONE, 'lvl': 0.6}, 'davant': {'ramp': STONE, 'lvl': lambda s, t, P: 1.6 - t * 0.03
+                                                                          + (0.3 if int(s) % 22 < 3 else 0)},
+                          'esquerra': {'ramp': STONE, 'lvl': 0.6}})
     # les lletres, dretes damunt del coronament, i l'antena
     li = _lletres_img()
     lh = LW * li.height / li.width
