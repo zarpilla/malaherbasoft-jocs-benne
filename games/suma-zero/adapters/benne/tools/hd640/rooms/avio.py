@@ -11,8 +11,8 @@ La càmera és a la cuina de davant, una mica alta, i mira el passadís de biaix
     mampara de la cuina de davant, en silueta; el seient buit de la primera fila de la dreta, gran, amb tres cares;
   - la gent, cada una a l'escala de la seva fila: el **tècnic** de la granota taronja dorm amb la gorra a la cara i
     el cap contra la finestreta (la fila més a prop), l'**Iri** amb els auriculars al seient del passadís, la
-    **Rius** dreta al passadís amb l'armilla reflectant i la tauleta, mirant-la, i la **Vet** a la fila de darrere
-    amb l'acreditació nova penjada al coll (la més lluny); els asseguts, de cara (en 3/4), i els respatllers de la
+    **Rius** dreta al passadís amb l'armilla reflectant i la tauleta, mirant-la, i la **Vet** al seu costat, a la
+    finestreta, amb l'acreditació nova penjada al coll; els asseguts, de cara (en 3/4), i els respatllers de la
     fila de davant els tapen les cames;
   - la llum: el sol de l'alba entra rasant per les finestretes i fa taques i raigs en diagonal pel passadís.
 Animació: `enlairament` (12 fotogrames): els llums de la pista corren enrere i un núvol travessa cada finestreta.
@@ -78,8 +78,8 @@ CAM = Camera(pos=(134, 146, -110), yaw=-0.3, pitch=0.3, f=340, centre=(320, 96))
 R0 = 2                                     # (ROWS[R0] és la primera fila de davant la càmera)
 TECNIC = (R0 + 1, SEAT_L[0] + 22)            # al seient de la finestreta, amb el cap contra el vidre
 IRI = (R0 + 2, SEAT_L[1] - 22)
-VET = (R0 + 3, SEAT_L[1] - 22)
-RIUS = (126, ROWS[R0 + 2] + 44)                # dreta al passadís, entre la fila de l'Iri i la de la Vet
+VET = (R0 + 2, SEAT_L[0] + 22)              # al costat de l'Iri, a la finestreta: s'hi veuen totes dues
+RIUS = (126, ROWS[R0 + 2] + 44)                # dreta al passadís, just darrere la fila de les germanes
 
 LIGHT = Light(ambient=0.0, vignette=None, floor_fade=None)   # (la llum és la del món: la de l'Escena)
 
