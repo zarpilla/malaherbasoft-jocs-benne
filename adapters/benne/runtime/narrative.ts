@@ -743,8 +743,9 @@ export function offstageLine(who: string, text: string): string | null {
   const width = file?.size?.width ?? AMPLADA;
   const height = file?.size?.height ?? AMPLADA * 9 / 16;
   // Al mig de la pantalla; a una sala més ampla que la pantalla, la càmera segueix qui juga: al mig, més o menys, ella.
+  // Si el joc diu d'on ve la veu en aquesta sala (`offstage` al mapping), d'allà (l'Espora, darrere la porta del roure).
   const x = width <= AMPLADA ? width / 2 : Math.min(width - AMPLADA / 2, Math.max(AMPLADA / 2, player.position.x));
-  handle.speechPosition = { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
+  handle.speechPosition = offstagePoints[room]?.[who] ?? { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
   // La marca de veu (`|n| `), si n'hi ha, ha de quedar davant de tot.
   const m = /^(\|\d+\| )?([\s\S]*)$/.exec(text)!;
   return `${m[1] ?? ''}${narrative.characterName(who)}: ${m[2]}`;
@@ -758,6 +759,12 @@ export function endOffstageLine(who: string) {
 
 /** A quina alçada de la sala surten les línies de qui no es veu (la part de baix del text). */
 const OFFSTAGE_Y = 0.24;
+
+/**
+ * D'on surten, a una sala concreta, les línies de qui parla sense veure's (`offstage` al mapping.json del joc: sala →
+ * personatge → punt de la sala, la part de baix del text): qui parla des de darrere una porta, per exemple.
+ */
+const offstagePoints = (mapping as { offstage?: Record<string, Record<string, Point>> }).offstage ?? {};
 
 /** Les capes de l'art lligades a la cosa `id` d'una sala (props `<id>__<capa>`): es mostren i s'amaguen amb ella. */
 function linkedLayers(room: string, id: string): PropHandle[] {

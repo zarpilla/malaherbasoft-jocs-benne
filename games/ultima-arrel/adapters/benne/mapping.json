@@ -98,5 +98,14 @@
     ]
   },
   "fosc": [],
-  "doors": {}
+  "doors": {},
+  "offstage": {
+    "$comment": "D'on surten les línies de qui parla sense veure's, a cada sala (sala → personatge → punt; la part de baix del text). Si no, a dalt i al mig.",
+    "vora_bosc": {
+      "espora": {
+        "x": 222,
+        "y": 150
+      }
+    }
+  }
 }
