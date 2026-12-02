@@ -4075,7 +4075,24 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.bcmu_contenidor.cau2"
+                    "text": "sala.bcmu_contenidor.cau2",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "at": {
+                          "x": 338,
+                          "y": 214
+                        }
+                      },
+                      {
+                        "who": "iri",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "iri"
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -4161,7 +4178,24 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.bcmu_contenidor.cau2"
+                    "text": "sala.bcmu_contenidor.cau2",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "at": {
+                          "x": 338,
+                          "y": 214
+                        }
+                      },
+                      {
+                        "who": "iri",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "iri"
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -4242,7 +4276,24 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.bcmu_contenidor.cau2"
+                    "text": "sala.bcmu_contenidor.cau2",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "at": {
+                          "x": 338,
+                          "y": 214
+                        }
+                      },
+                      {
+                        "who": "iri",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "iri"
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
