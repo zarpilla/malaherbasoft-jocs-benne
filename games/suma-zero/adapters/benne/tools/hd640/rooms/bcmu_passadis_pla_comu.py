@@ -309,8 +309,9 @@ def extintor_buit(cv):
 
 
 def adhesiu(cv):
-    """L'adhesiu de sota la càmera 1: «ZONA NETEJA · NO ES GRAVA»."""
-    x0, y0, w = 97, 52, 94
+    """L'adhesiu de sota la càmera 1: «ZONA NETEJA · NO ES GRAVA» (prou avall perquè el cartell que hi penja
+    l'Iri, davant la càmera, no el tapi)."""
+    x0, y0, w = 97, 70, 94
     obox(cv, x0, y0, x0 + w, y0 + 33, YELS, 3.4)
     cv.hline(x0 + 1, x0 + w - 1, y0 + 1, YELS, 4.4)
     for k, s in enumerate(('ZONA NETEJA', 'NO ES GRAVA')):
@@ -379,8 +380,8 @@ def bg(cv, a1=0, a2=0, led=True):
 
 # ─── Props ──────────────────────────────────────────────────────────────────
 
-def _cartell(cv, cx, base):
-    """El cartell groc de terra «NETEJA EN CURS», en forma de A (vist de cara)."""
+def _cartell(cv, cx, base, ombra=True):
+    """El cartell groc de terra «NETEJA EN CURS», en forma de A (vist de cara). `ombra`: la de terra."""
     top = base - 40
     pts = [(cx - 5, top), (cx + 5, top), (cx + 13, base), (cx - 13, base)]
     cv.poly(pts, YELS, lambda x, y: 3.6 - (x - cx) * 0.045 - (y - top) * 0.015)
@@ -401,7 +402,8 @@ def _cartell(cv, cx, base):
     for dx in (-6, 7):
         cv.flat(cx + dx, top + 35, ink)
         cv.flat(cx + dx, top + 34, ink)
-    cv.darken(cx - 16, base + 1, cx + 16, base + 4, 0.5)
+    if ombra:
+        cv.darken(cx - 16, base + 1, cx + 16, base + 4, 0.5)
 
 
 def cartell(cv):
@@ -448,31 +450,32 @@ def extintor(cv):
 
 
 def camera1_tapada(cv):
-    """El cartell de «NETEJA EN CURS» penjat davant la càmera 1, amb cinta adhesiva: la tapa sencera."""
-    x0, y0, x1, y1 = 130, 23, 194, 63
-    pts = [(x0, y0 + 3), (x1, y0), (x1 - 1, y1), (x0 + 1, y1 - 1)]
-    cv.poly(pts, YELS, lambda x, y: 3.6 - (x - x0) * 0.015)
-    outline_poly(cv, pts, YELS)
-    for k, s in enumerate(('NETEJA', 'EN CURS')):
-        text2(cv, s, (x0 + x1) // 2 - text_width(s), y0 + 8 + k * 15, (30, 22, 6))
-    for (tx, ty) in ((x0 + 3, y0 + 1), (x1 - 8, y0 - 1)):               # la cinta
-        cv.rect(tx, ty - 3, tx + 6, ty + 2, [(200, 196, 180), (230, 226, 210)], lambda x, y: 1.0 if (x + y) % 3 else 0.6)
-    cv.darken(x0 + 3, y1 + 1, x1, y1 + 3, 0.4)
+    """El cartell de terra «NETEJA EN CURS» (el mateix que l'Iri ha agafat), penjat amb cinta davant la càmera 1: en
+    tapa la lent, i per l'esquerra en sobresurten el cos i el suport."""
+    cx, base = CAM1[0] + 6, CAM1[1] + 45
+    _cartell(cv, cx, base, ombra=False)
+    for tx in (cx - 9, cx + 5):                                         # la cinta, a les dues bandes del cap
+        cv.rect(tx, base - 36, tx + 4, base - 33, [(200, 196, 180), (230, 226, 210)],
+                lambda x, y: 1.0 if (x + y) % 3 else 0.6)
+    cv.darken(cx + 9, base - 30, cx + 15, base + 1, 0.3)                # l'ombra a la paret
 
 
 def camera2_tapada(cv):
-    """La galleda blava de barret a la càmera 2 (cap per avall, la nansa penjant)."""
-    cx, top = CAM2[0], CAM2[1] + 5
-    base = top + 29
-    pts = [(cx - 20, top), (cx + 20, top), (cx + 24, base), (cx - 24, base)]
-    cv.poly(pts, BLUE, lambda x, y: 3.4 - (x - cx) * 0.06 + (y - top) * 0.015)
+    """La galleda blava de terra (la mateixa mida), cap per avall damunt la càmera 2: en tapa la lent, i per la
+    dreta en sobresurten el cos i el LED vermell. La nansa penja per sota."""
+    cx, top = CAM2[0] - 6, CAM2[1] + 10
+    base = top + 20
+    pts = [(cx - 8, top), (cx + 8, top), (cx + 11, base), (cx - 11, base)]
+    cv.poly(pts, BLUE, lambda x, y: 3.4 - (x - cx) * 0.09 + (y - top) * 0.02)
     outline_poly(cv, pts, BLUE)
-    cv.hline(cx - 24, cx + 24, base, BLUE, 5.0)
-    cv.hline(cx - 23, cx + 23, base - 5, BLUE, 4.2)
-    cv.hline(cx - 23, cx + 23, base - 4, BLUE, 2.4)
-    cv.line(cx - 12, top + 2, cx - 15, base - 7, BLUE, 4.6)              # la llum
-    for i in range(-20, 21):                                            # la nansa, penjant per sota
-        cv.put(cx + i, base + 1 + round(7 * (1 - (i / 20) ** 2)), CHROME, 3.6)
+    cv.hline(cx - 11, cx + 11, base, BLUE, 5.0)                         # la vora
+    cv.hline(cx - 9, cx + 9, top + 7, BLUE, 4.2)                        # el reforç
+    cv.hline(cx - 9, cx + 9, top + 8, BLUE, 2.4)
+    cv.vline(cx - 5, top + 2, base - 3, BLUE, 4.6)                      # la llum
+    for i in range(-10, 11):                                            # la nansa, penjant per sota
+        cv.put(cx + i, base + 1 + round(5 * (1 - (i / 10) ** 2)), CHROME, 3.6)
+    for sx in (-1, 1):
+        cv.disc(cx + sx * 10, base - 1, 1.2, 1.2, CHROME, 3.0)
 
 
 PROPS = {'cartell': cartell, 'galleda': galleda, 'extintor': extintor,

@@ -23,7 +23,7 @@
     },
     "bcmu_passadis 1.aseprite": {
       "frame": {
-        "x": 1957,
+        "x": 1915,
         "y": 360,
         "w": 23,
         "h": 25
@@ -44,7 +44,7 @@
     },
     "bcmu_passadis 2.aseprite": {
       "frame": {
-        "x": 1557,
+        "x": 1167,
         "y": 360,
         "w": 26,
         "h": 36
@@ -65,7 +65,7 @@
     },
     "bcmu_passadis 3.aseprite": {
       "frame": {
-        "x": 2279,
+        "x": 2186,
         "y": 0,
         "w": 53,
         "h": 67
@@ -86,18 +86,18 @@
     },
     "bcmu_passadis 4.aseprite": {
       "frame": {
-        "x": 2186,
+        "x": 2239,
         "y": 0,
-        "w": 93,
-        "h": 68
+        "w": 77,
+        "h": 65
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 324,
-        "y": 0,
-        "w": 93,
-        "h": 68
+        "x": 336,
+        "y": 1,
+        "w": 77,
+        "h": 65
       },
       "sourceSize": {
         "w": 960,
@@ -107,18 +107,18 @@
     },
     "bcmu_passadis 5.aseprite": {
       "frame": {
-        "x": 2332,
+        "x": 2316,
         "y": 0,
-        "w": 81,
-        "h": 65
+        "w": 65,
+        "h": 49
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 648,
-        "y": 15,
-        "w": 81,
-        "h": 65
+        "x": 652,
+        "y": 23,
+        "w": 65,
+        "h": 49
       },
       "sourceSize": {
         "w": 960,
@@ -149,7 +149,7 @@
     },
     "bcmu_passadis 7.aseprite": {
       "frame": {
-        "x": 2352,
+        "x": 2290,
         "y": 360,
         "w": 1,
         "h": 1
@@ -170,18 +170,18 @@
     },
     "bcmu_passadis 8.aseprite": {
       "frame": {
-        "x": 1583,
+        "x": 1193,
         "y": 360,
-        "w": 374,
-        "h": 36
+        "w": 361,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 347,
-        "y": 7,
-        "w": 374,
-        "h": 36
+        "x": 360,
+        "y": 15,
+        "w": 361,
+        "h": 34
       },
       "sourceSize": {
         "w": 960,
@@ -191,18 +191,18 @@
     },
     "bcmu_passadis 9.aseprite": {
       "frame": {
-        "x": 3161,
+        "x": 3465,
         "y": 0,
-        "w": 377,
-        "h": 47
+        "w": 361,
+        "h": 39
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 7,
-        "w": 377,
-        "h": 47
+        "x": 360,
+        "y": 15,
+        "w": 361,
+        "h": 39
       },
       "sourceSize": {
         "w": 960,
@@ -212,7 +212,7 @@
     },
     "bcmu_passadis 10.aseprite": {
       "frame": {
-        "x": 374,
+        "x": 361,
         "y": 360,
         "w": 359,
         "h": 38
@@ -233,7 +233,7 @@
     },
     "bcmu_passadis 11.aseprite": {
       "frame": {
-        "x": 733,
+        "x": 720,
         "y": 360,
         "w": 359,
         "h": 38
@@ -254,18 +254,18 @@
     },
     "bcmu_passadis 12.aseprite": {
       "frame": {
-        "x": 3538,
-        "y": 0,
-        "w": 360,
-        "h": 47
+        "x": 0,
+        "y": 360,
+        "w": 361,
+        "h": 39
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 361,
-        "y": 7,
-        "w": 360,
-        "h": 47
+        "x": 360,
+        "y": 15,
+        "w": 361,
+        "h": 39
       },
       "sourceSize": {
         "w": 960,
@@ -275,18 +275,18 @@
     },
     "bcmu_passadis 13.aseprite": {
       "frame": {
-        "x": 1180,
+        "x": 1554,
         "y": 360,
-        "w": 377,
-        "h": 37
+        "w": 361,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 7,
-        "w": 377,
-        "h": 37
+        "x": 360,
+        "y": 15,
+        "w": 361,
+        "h": 34
       },
       "sourceSize": {
         "w": 960,
@@ -296,18 +296,18 @@
     },
     "bcmu_passadis 14.aseprite": {
       "frame": {
-        "x": 1980,
+        "x": 1938,
         "y": 360,
-        "w": 372,
-        "h": 25
+        "w": 352,
+        "h": 20
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 11,
-        "w": 372,
-        "h": 25
+        "x": 364,
+        "y": 16,
+        "w": 352,
+        "h": 20
       },
       "sourceSize": {
         "w": 960,
@@ -317,18 +317,18 @@
     },
     "bcmu_passadis 15.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
-        "w": 374,
-        "h": 45
+        "x": 3109,
+        "y": 0,
+        "w": 356,
+        "h": 40
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 11,
-        "w": 374,
-        "h": 45
+        "x": 362,
+        "y": 16,
+        "w": 356,
+        "h": 40
       },
       "sourceSize": {
         "w": 960,
@@ -338,18 +338,18 @@
     },
     "bcmu_passadis 16.aseprite": {
       "frame": {
-        "x": 2413,
+        "x": 2381,
         "y": 0,
-        "w": 374,
-        "h": 57
+        "w": 358,
+        "h": 49
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 7,
-        "w": 374,
-        "h": 57
+        "x": 360,
+        "y": 15,
+        "w": 358,
+        "h": 49
       },
       "sourceSize": {
         "w": 960,
@@ -359,18 +359,18 @@
     },
     "bcmu_passadis 17.aseprite": {
       "frame": {
-        "x": 2787,
+        "x": 2739,
         "y": 0,
-        "w": 374,
-        "h": 53
+        "w": 370,
+        "h": 45
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 7,
-        "w": 374,
-        "h": 53
+        "x": 348,
+        "y": 15,
+        "w": 370,
+        "h": 45
       },
       "sourceSize": {
         "w": 960,
@@ -380,18 +380,18 @@
     },
     "bcmu_passadis 18.aseprite": {
       "frame": {
-        "x": 2787,
+        "x": 2739,
         "y": 0,
-        "w": 374,
-        "h": 53
+        "w": 370,
+        "h": 45
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 7,
-        "w": 374,
-        "h": 53
+        "x": 348,
+        "y": 15,
+        "w": 370,
+        "h": 45
       },
       "sourceSize": {
         "w": 960,
@@ -401,18 +401,18 @@
     },
     "bcmu_passadis 19.aseprite": {
       "frame": {
-        "x": 2413,
+        "x": 2381,
         "y": 0,
-        "w": 374,
-        "h": 57
+        "w": 358,
+        "h": 49
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 7,
-        "w": 374,
-        "h": 57
+        "x": 360,
+        "y": 15,
+        "w": 358,
+        "h": 49
       },
       "sourceSize": {
         "w": 960,
@@ -422,18 +422,18 @@
     },
     "bcmu_passadis 20.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
-        "w": 374,
-        "h": 45
+        "x": 3109,
+        "y": 0,
+        "w": 356,
+        "h": 40
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 344,
-        "y": 11,
-        "w": 374,
-        "h": 45
+        "x": 362,
+        "y": 16,
+        "w": 356,
+        "h": 40
       },
       "sourceSize": {
         "w": 960,
@@ -443,7 +443,7 @@
     },
     "bcmu_passadis 21.aseprite": {
       "frame": {
-        "x": 1092,
+        "x": 1079,
         "y": 360,
         "w": 88,
         "h": 38
@@ -532,8 +532,8 @@
     "image": "bcmu_passadis.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3898,
-      "h": 405
+      "w": 3826,
+      "h": 399
     },
     "scale": "1",
     "frameTags": [
