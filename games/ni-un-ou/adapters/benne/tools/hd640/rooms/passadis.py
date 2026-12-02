@@ -161,16 +161,17 @@ def escena(cv, estat=frozenset(), eng=0.35):
            lvl=lambda s, t, P: 1.0 + eng * 3 * max(0.0, 1 - t / D) + (0.6 if int(s) % 26 < 2 else 0))
     e.quad('pou', (x0, 0, z0), (x0, 0, z1), (x0, -D, z1), (x0, -D, z0), ramp=ENGG, lvl=lambda s, t, P: 0.8 + eng * 2)
     e.quad('pou', (x1, 0, z1), (x1, 0, z0), (x1, -D, z0), (x1, -D, z1), ramp=ENGG, lvl=lambda s, t, P: 0.6 + eng * 2)
-    for k in range(7):                                              # els graons, que baixen cap a la paret
-        yk, zk = -9 * (k + 1), z0 + 4 + 5 * k
-        e.caixa('pou', x0 + 10, x1 - 10, yk - 2, yk, zk, zk + 6, PL.ENGG + [(80, 90, 80)], 1.0,
-                cares={'dalt': {'ramp': [(20, 22, 18), (40, 44, 36), (70, 76, 60), (120, 110, 40), (180, 150, 50)],
-                                'lvl': lambda s, t, P, k=k: (3.6 if t > 4.5 else 2.0) - k * 0.35 + eng * 1.5},
-                       'davant': {'ramp': CAB, 'lvl': 1.2 - k * 0.15}})
+    # els graons baixen de dreta a esquerra, de costat a la càmera (si baixaven cap a la paret, només se'n veia el
+    # primer, i el pou semblava una taca: 444), amb el cantell groc
+    G = [(20, 22, 18), (40, 44, 36), (70, 76, 60), (120, 110, 40), (180, 150, 50), (226, 196, 80)]
+    for k in range(6, -1, -1):
+        xk, yk = x1 - 11 * (k + 1), -2.5 - 3.2 * k
+        e.caixa('pou', xk, xk + 11.5, yk - 3.4, yk, z0 + 1, z1 - 1, G, 1.0,
+                cares={'dalt': {'ramp': G, 'lvl': lambda s, t, P, xk=xk, k=k: (4.6 if P[0] - xk < 2.2 else 2.4) - k * 0.2 + eng * 0.5},
+                       'esquerra': {'ramp': CAB, 'lvl': 0.8}})
     # el terra, amb el forat del pou
     e.quad('terra', (XL, 0, ZW), (XP, 0, ZW), (XP, 0, zn), (XL, 0, zn), ramp=LINO, lvl=_terra,
            forma=lambda s, t: not (x0 < XL + s < x1 and z0 < ZW - t < z1))
-    e.quad('pou', (x0, 0, z0), (x1, 0, z0), (x1, -6, z0), (x0, -6, z0), ramp=CAB, lvl=2.4)     # la brazola
     # la llum: els bassals dels llums (la reflexió al linòleum), la claror del menjador i la verda del pou
     for lx in PL.LAMPS:
         e.claror((lx - 90, 0.4, ZW), (lx + 90, 0.4, ZW), (lx + 90, 0.4, ZW - 160), (lx - 90, 0.4, ZW - 160),
@@ -208,6 +209,8 @@ def escena(cv, estat=frozenset(), eng=0.35):
         for k in range(8):
             xa = x0 + 4 + k * 10
             e.cable('barana', [(xa, hy, z0), (xa + 4, hy, z0)], [(4, 4, 4), (14, 14, 14), (30, 30, 30)], 1.6, gruix=2.6)
+    for pz in (z0 + 4, z1 - 4):                                     # els passamans, que baixen amb els graons
+        e.cable('barana', [(x1 - 2, 30, pz), (x0 + 22, -2, pz)], YB, 3.2, gruix=2.0)
     # el carretó de la cuina, aparcat i girat (s'hi passa per darrere)
     tx, tz, tl, ta, tg = TROLLEY
     e.foscor('ombra_carreto', (tx - 40, 0.6, tz + 30), (tx + 40, 0.6, tz + 30), (tx + 40, 0.6, tz - 30),
@@ -384,7 +387,7 @@ def _talla(poly, vmax):
 
 # El terra on es camina (al món): el passadís, arran de la paret de les portes, fins a la porta de proa; el pou de
 # l'escala de baix no es trepitja.
-WALK_MON = [(-40, 292), (HOLE[0] - 6, 292), (HOLE[0] - 6, HOLE[2] - 6), (HOLE[1] + 6, HOLE[2] - 6),
+WALK_MON = [(-40, 292), (HOLE[0] - 6, 292), (HOLE[0] - 6, HOLE[2] - 14), (HOLE[1] + 6, HOLE[2] - 14),
             (HOLE[1] + 6, 292), (XP - 6, 292), (XP - 6, 150), (300, 120), (60, 110), (-40, 110)]
 V_MAX = 232                                        # més a prop, el personatge passaria d'1,2: és per al primer pla
 _WALK = _talla([_p(x, z) for x, z in WALK_MON], V_MAX)
@@ -427,10 +430,10 @@ GEOMETRIA = {
         'escala_amunt': {'rect': _wall(376, 5, 459, PL.FLOOR_Y), 'walk': _p(436, 278)},
         'escala_avall': {'rect': _rect_mon((HOLE[0] - 4, 44, HOLE[2] - 4), (HOLE[1] + 4, 44, HOLE[3]),
                                            (HOLE[0] - 4, 0, HOLE[2] - 4), (HOLE[1] + 4, 0, HOLE[2] - 4)),
-                         'walk': _p((HOLE[0] + HOLE[1]) / 2, HOLE[2] - 14)},
+                         'walk': _p((HOLE[0] + HOLE[1]) / 2, HOLE[2] - 22)},
         'porta_proa': {'rect': _rect_mon((XP, _y(59), _wz(573)), (XP, 0, _wz(632))),
                        'walk': _p(XP - 16, _wz((PL.D_PROA[0] + PL.D_PROA[2]) / 2))},
-        'planol': {'rect': _wall(474, 64, 554, 132), 'walk': _p(514, HOLE[2] - 14)},
+        'planol': {'rect': _wall(474, 64, 554, 132), 'walk': (380, 172)},
     },
     'spawns': {'iri': _p(300, 262), 'vet': _p(370, 240)},
     'walkable': _WALK,
