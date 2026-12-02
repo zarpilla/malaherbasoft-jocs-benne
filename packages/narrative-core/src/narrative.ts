@@ -499,7 +499,7 @@ export class Narrative {
     let end = false;
     for (const hook of this.afterHooks) {
       const r = hook(action, this) ?? {};
-      for (const l of r.lines ?? []) lines.push({ who: l.who, key: l.text, text: this.t(l.text, l.params), ...(l.sound && { sound: l.sound }) });
+      for (const l of r.lines ?? []) lines.push(this.ruleLine(l));
       end ||= !!r.endDialogue;
     }
     return { lines, end };
@@ -605,7 +605,7 @@ export class Narrative {
     return this.batch(() => {
       const before: ResolvedLine[] = [];
       for (const hook of this.enterHooks) {
-        for (const l of hook(room, this)?.lines ?? []) before.push({ who: l.who, key: l.text, text: this.t(l.text, l.params), ...(l.sound && { sound: l.sound }) });
+        for (const l of hook(room, this)?.lines ?? []) before.push(this.ruleLine(l));
       }
       // L'`onEnter` es tria després de les regles: el que acaben de fer ja hi compta.
       const found = this.findInteraction(`${room}/@enter`, list, '*');
@@ -693,10 +693,15 @@ export class Narrative {
     const action = this.actions.get(name);
     if (!action) throw new Error(`Acció de joc no registrada: ${name}`);
     const result = action({ narrative: this, args, request }) ?? {};
-    return (result.lines ?? []).map((l) => ({
+    return (result.lines ?? []).map((l) => this.ruleLine(l));
+  }
+
+  /** Una línia de la lògica del joc (una acció o una regla), com les del JSON: amb el so i el moviment. */
+  private ruleLine(l: NonNullable<ActionResult['lines']>[number]): ResolvedLine {
+    return {
       who: l.who, key: l.text, text: this.t(l.text, l.params), ...(l.sound && { sound: l.sound }),
       ...(l.stage && { stage: l.stage }), ...(l.stageAfter && { stageAfter: l.stageAfter }),
-    }));
+    };
   }
 
   /** `"molla_{molla_tensio}"` → `"molla_3"`, amb les variables d'ara. */
