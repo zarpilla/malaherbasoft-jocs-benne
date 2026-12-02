@@ -254,7 +254,7 @@
     },
     "urtica 12.aseprite": {
       "frame": {
-        "x": 324,
+        "x": 0,
         "y": 0,
         "w": 27,
         "h": 42
@@ -275,7 +275,7 @@
     },
     "urtica 13.aseprite": {
       "frame": {
-        "x": 27,
+        "x": 324,
         "y": 0,
         "w": 27,
         "h": 42
@@ -317,7 +317,7 @@
     },
     "urtica 15.aseprite": {
       "frame": {
-        "x": 81,
+        "x": 378,
         "y": 0,
         "w": 27,
         "h": 42
@@ -338,7 +338,7 @@
     },
     "urtica 16.aseprite": {
       "frame": {
-        "x": 378,
+        "x": 405,
         "y": 0,
         "w": 27,
         "h": 42
@@ -359,7 +359,7 @@
     },
     "urtica 17.aseprite": {
       "frame": {
-        "x": 135,
+        "x": 54,
         "y": 0,
         "w": 27,
         "h": 42
@@ -380,7 +380,7 @@
     },
     "urtica 18.aseprite": {
       "frame": {
-        "x": 405,
+        "x": 108,
         "y": 0,
         "w": 27,
         "h": 42
@@ -401,7 +401,7 @@
     },
     "urtica 19.aseprite": {
       "frame": {
-        "x": 189,
+        "x": 432,
         "y": 0,
         "w": 27,
         "h": 42
@@ -422,7 +422,7 @@
     },
     "urtica 20.aseprite": {
       "frame": {
-        "x": 216,
+        "x": 459,
         "y": 0,
         "w": 27,
         "h": 42
@@ -443,7 +443,7 @@
     },
     "urtica 21.aseprite": {
       "frame": {
-        "x": 243,
+        "x": 486,
         "y": 0,
         "w": 27,
         "h": 42
@@ -464,7 +464,7 @@
     },
     "urtica 22.aseprite": {
       "frame": {
-        "x": 270,
+        "x": 513,
         "y": 0,
         "w": 27,
         "h": 42
@@ -485,7 +485,7 @@
     },
     "urtica 23.aseprite": {
       "frame": {
-        "x": 297,
+        "x": 162,
         "y": 0,
         "w": 27,
         "h": 42
@@ -506,7 +506,7 @@
     },
     "urtica 24.aseprite": {
       "frame": {
-        "x": 432,
+        "x": 216,
         "y": 0,
         "w": 27,
         "h": 42
@@ -527,7 +527,7 @@
     },
     "urtica 25.aseprite": {
       "frame": {
-        "x": 432,
+        "x": 540,
         "y": 0,
         "w": 27,
         "h": 42
@@ -548,7 +548,7 @@
     },
     "urtica 26.aseprite": {
       "frame": {
-        "x": 459,
+        "x": 567,
         "y": 0,
         "w": 27,
         "h": 42
@@ -569,7 +569,385 @@
     },
     "urtica 27.aseprite": {
       "frame": {
-        "x": 459,
+        "x": 594,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 28.aseprite": {
+      "frame": {
+        "x": 621,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 29.aseprite": {
+      "frame": {
+        "x": 270,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 30.aseprite": {
+      "frame": {
+        "x": 648,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 31.aseprite": {
+      "frame": {
+        "x": 27,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 32.aseprite": {
+      "frame": {
+        "x": 675,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 33.aseprite": {
+      "frame": {
+        "x": 81,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 34.aseprite": {
+      "frame": {
+        "x": 702,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 35.aseprite": {
+      "frame": {
+        "x": 135,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 36.aseprite": {
+      "frame": {
+        "x": 729,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 37.aseprite": {
+      "frame": {
+        "x": 189,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 38.aseprite": {
+      "frame": {
+        "x": 216,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 39.aseprite": {
+      "frame": {
+        "x": 243,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 40.aseprite": {
+      "frame": {
+        "x": 270,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 41.aseprite": {
+      "frame": {
+        "x": 297,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 42.aseprite": {
+      "frame": {
+        "x": 756,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 43.aseprite": {
+      "frame": {
+        "x": 756,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 44.aseprite": {
+      "frame": {
+        "x": 783,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 42
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 42
+      },
+      "duration": 100
+    },
+    "urtica 45.aseprite": {
+      "frame": {
+        "x": 783,
         "y": 0,
         "w": 27,
         "h": 42
@@ -595,7 +973,7 @@
     "image": "urtica.png",
     "format": "RGBA8888",
     "size": {
-      "w": 486,
+      "w": 810,
       "h": 42
     },
     "scale": "1",
@@ -622,37 +1000,58 @@
         "color": "#000000ff"
       },
       {
-        "name": "TalkL",
+        "name": "WalkL",
         "from": 12,
-        "to": 15,
+        "to": 17,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "TalkD",
-        "from": 16,
-        "to": 19,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "TalkU",
-        "from": 20,
+        "name": "WalkD",
+        "from": 18,
         "to": 23,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "BlinkD",
+        "name": "WalkU",
         "from": 24,
-        "to": 25,
+        "to": 29,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "TalkL",
+        "from": 30,
+        "to": 33,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "TalkD",
+        "from": 34,
+        "to": 37,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "TalkU",
+        "from": 38,
+        "to": 41,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "BlinkD",
+        "from": 42,
+        "to": 43,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "BlinkL",
-        "from": 26,
-        "to": 27,
+        "from": 44,
+        "to": 45,
         "direction": "forward",
         "color": "#000000ff"
       }

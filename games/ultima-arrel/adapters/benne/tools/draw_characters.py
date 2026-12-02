@@ -19,7 +19,8 @@ Animacions (L, D, U; Benne fa el mirall per a R):
     mirall), perquè les sales tenen la càmera arran de terra i una mica de biaix.
   - **l'Espora**: IdleL/D/U (4: respira), WalkL/D/U (6: passes curtes; al pròleg torna a casa), TalkL/D/U (2: la
     barba i la mà amunt), BlinkD/L (darrere les ulleres).
-  - **les fades** (urtica, pica, card): IdleL/D/U (4: les ales baten i el cos sura), TalkL/D/U (4), BlinkD/L.
+  - **les fades** (urtica, pica, card): IdleL/D/U (4: les ales baten i el cos sura), TalkL/D/U (4), BlinkD/L; la
+    Urtica, que es desplaça, també WalkL/D/U (6: vola, `fada_vola`).
   - **els gripaus** (bufo, gripau): IdleL/D/U (4: la gola s'infla), TalkL/D/U (2), BlinkD/L.
 Els fotogrames es retallen al que ocupa el personatge (tots els d'un full, la mateixa capsa), i els peus, el punt
 de parlar i el col·lisionador es calculen a partir del dibuix.
@@ -439,6 +440,22 @@ def fada_draw(qui):
     return lambda f, talk=False, closed=False, k=0: A.fada(qui, f, talk=talk, closed=closed, k=k)
 
 
+VOL = (0, 1, 2, 2, 1, 0)                            # quant puja la fada a cada fotograma del vol (la Walk)
+
+
+def fada_vola(qui):
+    """La fada que es desplaça volant (412: la Urtica baixa en picat a la zona del matí): les ales baten el doble de
+    de pressa que a l'Idle (els quatre batecs, dues vegades en sis fotogrames) i el cos puja i baixa `VOL` píxels."""
+    def dr(f, talk=False, closed=False, k=0, walk=None):
+        if walk is None:
+            return A.fada(qui, f, talk=talk, closed=closed, k=k)
+        img = A.fada(qui, f, k=(walk * 2) % 4 + (walk // 2) % 2)
+        out = Image.new('RGBA', img.size, CLEAR)
+        out.paste(img.crop((0, VOL[walk], img.width, img.height)), (0, 0))
+        return out
+    return dr
+
+
 def gripau_draw(qui):
     return lambda f, talk=False, closed=False, k=0: A.gripau(qui, f, talk=talk, closed=closed, k=k)
 
@@ -475,8 +492,9 @@ def repartiment():
         'txell': lambda: persona('txell', A.TXELL, 138, 'talkTo'),
         'espora': lambda: criatura('espora', espora_draw, A.ESPORA_FEET, (0, 1, 2, 3), [(False, 0), (True, 0)],
                                    IDLE_MS, 150, 'talkTo', 20, walk_speed=48, camina=True),
-        'urtica': lambda: criatura('urtica', fada_draw('urtica'), A.FADA_FEET, (0, 1, 2, 3),
-                                   [(True, 0), (False, 1), (True, 2), (False, 3)], 110, 110, 'talkTo', 22),
+        'urtica': lambda: criatura('urtica', fada_vola('urtica'), A.FADA_FEET, (0, 1, 2, 3),
+                                   [(True, 0), (False, 1), (True, 2), (False, 3)], 110, 110, 'talkTo', 22,
+                                   camina=True, walk_ms=(70, 80)),
         'pica': lambda: criatura('pica', fada_draw('pica'), A.FADA_FEET, (1, 2, 3, 0),
                                  [(True, 0), (False, 1), (True, 2), (False, 3)], 120, 110, 'look', 22),
         'card': lambda: criatura('card', fada_draw('card'), A.FADA_FEET, (2, 3, 0, 1),
