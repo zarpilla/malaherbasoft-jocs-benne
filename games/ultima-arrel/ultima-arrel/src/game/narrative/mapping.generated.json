@@ -127,6 +127,21 @@
         "x": 587,
         "y": 88
       }
+    },
+    "zona_mati": {
+      "$comment": "Les fades, dins de la caseta de paper de dalt de la pantalla (431): el text hi surt arran, sense tapar el «BOSC 2.0».",
+      "urtica": {
+        "x": 548,
+        "y": 34
+      },
+      "card": {
+        "x": 548,
+        "y": 34
+      },
+      "pica": {
+        "x": 548,
+        "y": 34
+      }
     }
   }
 }

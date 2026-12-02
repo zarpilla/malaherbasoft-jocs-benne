@@ -34,19 +34,11 @@
   ],
   "hotspots": {
     "urtica": {
+      "visibleIf": {
+        "flag": "amagatall_fades",
+        "is": false
+      },
       "interactions": [
-        {
-          "verb": "talkTo",
-          "if": {
-            "flag": "amagatall_fades"
-          },
-          "lines": [
-            {
-              "who": "urtica",
-              "text": "sala.zona_mati.urtica.feta"
-            }
-          ]
-        },
         {
           "verb": "talkTo",
           "if": {
@@ -68,7 +60,14 @@
               "stage": [
                 {
                   "who": "urtica",
-                  "walk": "vet"
+                  "walk": {
+                    "x": 110,
+                    "y": 236
+                  }
+                },
+                {
+                  "who": "urtica",
+                  "face": "L"
                 }
               ]
             },
@@ -86,7 +85,23 @@
             },
             {
               "who": "urtica",
-              "text": "sala.zona_mati.urtica.5"
+              "text": "sala.zona_mati.urtica.5",
+              "stageAfter": [
+                {
+                  "who": "urtica",
+                  "visible": false,
+                  "hold": 0.3
+                },
+                {
+                  "who": "urtica",
+                  "at": {
+                    "x": 96,
+                    "y": 52
+                  },
+                  "face": "D",
+                  "visible": true
+                }
+              ]
             }
           ],
           "effects": [
@@ -136,6 +151,18 @@
       "name": "sala.zona_mati.bastida.nom",
       "interactions": [
         {
+          "verb": "talkTo",
+          "if": {
+            "flag": "amagatall_fades"
+          },
+          "lines": [
+            {
+              "who": "urtica",
+              "text": "sala.zona_mati.urtica.feta"
+            }
+          ]
+        },
+        {
           "verb": "use",
           "item": "caseta_paper",
           "lines": [
@@ -172,6 +199,11 @@
                 {
                   "who": "player",
                   "visible": true
+                },
+                {
+                  "who": "urtica",
+                  "visible": false,
+                  "hold": 0.5
                 }
               ]
             },
@@ -507,6 +539,18 @@
     "sensors": {
       "name": "sala.zona_zero.sensors.nom",
       "interactions": [
+        {
+          "verb": "talkTo",
+          "if": {
+            "flag": "amagatall_fades"
+          },
+          "lines": [
+            {
+              "who": "urtica",
+              "text": "sala.zona_mati.urtica.feta"
+            }
+          ]
+        },
         {
           "verb": "use",
           "item": "walkie",
