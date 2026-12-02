@@ -18,12 +18,40 @@
         "active": true,
         "points": [
           {
-            "x": 0,
-            "y": 211
+            "x": 90,
+            "y": 256
           },
           {
-            "x": 490,
-            "y": 175
+            "x": 84,
+            "y": 222
+          },
+          {
+            "x": 112,
+            "y": 215
+          },
+          {
+            "x": 121,
+            "y": 207
+          },
+          {
+            "x": 124,
+            "y": 202
+          },
+          {
+            "x": 412,
+            "y": 181
+          },
+          {
+            "x": 420,
+            "y": 191
+          },
+          {
+            "x": 495,
+            "y": 218
+          },
+          {
+            "x": 601,
+            "y": 206
           },
           {
             "x": 639,
@@ -32,86 +60,9 @@
           {
             "x": 639,
             "y": 256
-          },
-          {
-            "x": 60,
-            "y": 256
-          },
-          {
-            "x": 0,
-            "y": 245
           }
         ],
-        "holes": [
-          {
-            "id": "forat-1",
-            "active": true,
-            "points": [
-              {
-                "x": 119,
-                "y": 207
-              },
-              {
-                "x": 115,
-                "y": 204
-              },
-              {
-                "x": 100,
-                "y": 203
-              },
-              {
-                "x": 81,
-                "y": 204
-              },
-              {
-                "x": 63,
-                "y": 207
-              },
-              {
-                "x": 52,
-                "y": 212
-              },
-              {
-                "x": 55,
-                "y": 216
-              },
-              {
-                "x": 71,
-                "y": 217
-              },
-              {
-                "x": 93,
-                "y": 216
-              },
-              {
-                "x": 112,
-                "y": 212
-              }
-            ]
-          },
-          {
-            "id": "forat-2",
-            "active": true,
-            "points": [
-              {
-                "x": 495,
-                "y": 218
-              },
-              {
-                "x": 601,
-                "y": 206
-              },
-              {
-                "x": 510,
-                "y": 184
-              },
-              {
-                "x": 420,
-                "y": 191
-              }
-            ]
-          }
-        ]
+        "holes": []
       }
     ]
   },
@@ -302,8 +253,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 296,
-        "y": 204
+        "x": 300,
+        "y": 230
       },
       "lookAtPoint": {
         "x": 256,
@@ -334,8 +285,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 40,
-        "y": 252
+        "x": 104,
+        "y": 250
       },
       "lookAtPoint": {
         "x": 32,
@@ -366,8 +317,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 450,
-        "y": 182
+        "x": 410,
+        "y": 212
       },
       "lookAtPoint": {
         "x": 441,
@@ -661,14 +612,43 @@
       },
       "zIndex": 27,
       "baseline": 999
+    },
+    {
+      "id": "nus_corda",
+      "tag": "nus_corda",
+      "animations": {
+        "nus_corda": {
+          "loop": true,
+          "frameDuration": 160
+        }
+      },
+      "zIndex": 23,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 212
+    },
+    {
+      "id": "negre",
+      "tag": "negre",
+      "animations": {
+        "negre": {
+          "loop": true,
+          "frameDuration": 1000
+        }
+      },
+      "zIndex": 60,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 280,
-      "y": 231,
+      "x": 256,
+      "y": 226,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -697,8 +677,8 @@
     {
       "instanceId": "capitana-1",
       "definition": "capitana/capitana.character.json",
-      "x": 368,
-      "y": 196,
+      "x": 336,
+      "y": 188,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -707,8 +687,8 @@
     {
       "instanceId": "marcel-1",
       "definition": "marcel/marcel.character.json",
-      "x": 628,
-      "y": 207,
+      "x": 414,
+      "y": 210,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -717,8 +697,8 @@
     {
       "instanceId": "nadia-1",
       "definition": "nadia/nadia.character.json",
-      "x": 236,
-      "y": 213,
+      "x": 296,
+      "y": 190,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -727,7 +707,7 @@
     {
       "instanceId": "tomas-1",
       "definition": "tomas/tomas.character.json",
-      "x": 386,
+      "x": 374,
       "y": 189,
       "initialFacing": "D",
       "initialAnimation": "Idle",

@@ -18,7 +18,37 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "sala.coberta_popa.3"
+          "text": "sala.coberta_popa.3",
+          "stage": [
+            {
+              "who": "vet",
+              "face": "R"
+            },
+            {
+              "who": "bastida",
+              "face": "R"
+            },
+            {
+              "who": "nadia",
+              "face": "R"
+            },
+            {
+              "who": "iri",
+              "face": "R"
+            },
+            {
+              "who": "tomas",
+              "face": "L"
+            },
+            {
+              "who": "marcel",
+              "face": "L"
+            },
+            {
+              "who": "capitana",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -34,11 +64,23 @@
         },
         {
           "who": "bastida",
-          "text": "sala.coberta_popa.7"
+          "text": "sala.coberta_popa.7",
+          "stage": [
+            {
+              "who": "iri",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "capitana",
-          "text": "sala.coberta_popa.8"
+          "text": "sala.coberta_popa.8",
+          "stage": [
+            {
+              "who": "iri",
+              "face": "R"
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -80,7 +122,11 @@
             },
             {
               "who": "bastida",
-              "face": "U"
+              "face": "L"
+            },
+            {
+              "prop": "nus_corda",
+              "visible": true
             },
             {
               "who": "vet",
@@ -98,7 +144,17 @@
         },
         {
           "who": "bastida",
-          "text": "sala.coberta_popa.14"
+          "text": "sala.coberta_popa.14",
+          "stage": [
+            {
+              "prop": "nus_corda",
+              "visible": false
+            },
+            {
+              "who": "bastida",
+              "face": "R"
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -122,6 +178,11 @@
             {
               "who": "marcel",
               "walk": "proa",
+              "wait": false
+            },
+            {
+              "who": "bastida",
+              "walk": "porta",
               "wait": false
             }
           ]
@@ -163,6 +224,14 @@
               "visible": false
             },
             {
+              "who": "bastida",
+              "walk": "porta"
+            },
+            {
+              "who": "bastida",
+              "visible": false
+            },
+            {
               "who": "vet",
               "walk": {
                 "x": 552,
@@ -172,12 +241,24 @@
             {
               "who": "vet",
               "face": "R"
+            },
+            {
+              "prop": "negre",
+              "visible": true,
+              "fade": 0.8,
+              "hold": 1
             }
           ]
         },
         {
           "who": "vet",
-          "text": "sala.coberta_popa.21"
+          "text": "sala.coberta_popa.21",
+          "stage": [
+            {
+              "prop": "negre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "iri",
@@ -201,7 +282,18 @@
         },
         {
           "who": "iri",
-          "text": "sala.coberta_popa.20"
+          "text": "sala.coberta_popa.20",
+          "stageAfter": [
+            {
+              "who": "bastida",
+              "at": "porta",
+              "visible": true
+            },
+            {
+              "who": "bastida",
+              "walk": "grua"
+            }
+          ]
         }
       ],
       "effects": [
@@ -808,6 +900,32 @@
         ]
       },
       "sota": true
+    },
+    "nus_corda": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "bomba_engegada"
+          },
+          {
+            "flag": "bomba_engegada",
+            "is": false
+          }
+        ]
+      }
+    },
+    "negre": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "bomba_engegada"
+          },
+          {
+            "flag": "bomba_engegada",
+            "is": false
+          }
+        ]
+      }
     }
   }
 }

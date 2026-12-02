@@ -24,6 +24,7 @@ import functools
 import math
 
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
+from PIL import Image
 from hd.pix import Canvas, Light, W, H, hr, mix, B4
 from hd.rooms.arenga import YELL, REDP
 from hd.rooms.comu import _diff
@@ -48,6 +49,7 @@ CHT = round((PL.FLOOR_Y - 29) * K)                 # l'alçada de la caseta (el 
 GRUA = (-200, 620)                                 # el peu de la grua (x, z)
 GRUA_R, GRUA_H = 15, 150
 PUNTA = (-110, 252, 800)                           # la punta del braç, per damunt del mar
+CORNAMUSA = (GRUA[0] + GRUA_R, 62, GRUA[1] - 8)      # on es lliga la trinca: al costat del peu de la grua
 ZODIAC = (-110, 112, 810)                          # on penja la zòdiac (el punt de sota del ganxo)
 TAULA = (80, 520, 112, 56, 46, 0.3)                # la taula: x, z, ample, fons, alçada, gir
 BITES = (170, 668)
@@ -303,6 +305,14 @@ def grua(e, tex, dia):
     for dxs in (-36, 28):
         e.cable('grua', [(zx + dxs, zy - 6, zz - 4), (zx + dxs * 0.8, BH + 2, ZS + 4)], ROPE, 3.2, gruix=1.2)
     e.caixa('grua', zx + 18, zx + 26, BH, BH + 7, ZS, ZS + 7, ROPE, 3.6)
+    # la trinca que en Bastida lliga a l'esmorzar (454): de la zòdiac a la cornamusa del peu de la grua, a l'altura de
+    # les mans, amb el cap que penja i un rotllo a terra
+    cx, cy, cz = CORNAMUSA
+    e.cable('grua_peu', [(zx - 46, zy - 8, zz - 4), (cx + 4, cy + 2, cz)], ROPE, 3.4, gruix=1.4)
+    e.caixa('grua_peu', cx - 1, cx + 8, cy - 1.5, cy + 1.5, cz - 3, cz, STEELX, 4.2)
+    for k in range(4):
+        e.cable('grua_peu', [(cx, cy + 3 - 2 * k, cz - 3), (cx + 7, cy + 1 - 2 * k, cz - 3)], ROPE, 3.8, gruix=1.4)
+    e.cable('grua_peu', [(cx + 5, cy - 4, cz - 3), (cx + 8, 8, cz - 8)], ROPE, 3.2, gruix=1.2)
 
 
 def _ombra_caixa(e, x0, x1, z0, z1, h, d, k=0.5):
@@ -451,7 +461,7 @@ def primer_pla(e, dia):
 def taula(e, tex):
     """La taula plegable de l'esmorzar, girada: la tapa, les potes en X i les coses de damunt (el dibuix pla)."""
     tx, tz, tw, td, th, ta = TAULA
-    _ombra(e, tx, tz, tw * 0.6, td * 0.7, 0.5, *_desp(tx, tz, 46, True))
+    _ombra(e, tx, tz, tw * 0.6, td * 0.75, 0.5, *(k * 0.35 for k in _desp(tx, tz, 46, True)))   # a sota, tocant les potes
     TOPR = [(60, 60, 58), (96, 94, 90), (134, 132, 124), (170, 166, 156), (200, 196, 184), (226, 222, 210)]
     c, s_ = math.cos(ta), math.sin(ta)
 
@@ -459,7 +469,7 @@ def taula(e, tex):
         return (tx + lx * c - lz * s_, y, tz + lx * s_ + lz * c)
     for lx in (-tw / 2 + 10, tw / 2 - 10):
         for lz0, lz1 in ((-td / 2 + 4, td / 2 - 4), (td / 2 - 4, -td / 2 + 4)):
-            e.cable('taula', [P(lx, 1, lz0), P(lx, th - 2, lz1)], STEELX, 3.2, gruix=2.0)
+            e.cable('taula', [P(lx, 0, lz0), P(lx, th - 2, lz1)], STEELX, 7.0, gruix=8.0)
     e.caixa_girada('taula', tx, tz, tw, td, 3, ta, TOPR, 3.6, y0=th - 3,
                    cares={'dalt': {'ramp': TOPR, 'lvl': lambda s_, t, P_: 4.2 - t * 0.01}, 'davant': {'ramp': TOPR, 'lvl': 1.6},
                           'esquerra': {'ramp': TOPR, 'lvl': 1.4}, 'dreta': {'ramp': TOPR, 'lvl': 1.2}})
@@ -643,9 +653,34 @@ def _frames_plataforma():
     return [_plataforma_img(i / 16) for i in range(16)]
 
 
+def _frames_nus():
+    """El cap de la trinca mentre en Bastida fa el nus, a poc a poc (454): de la cornamusa a les seves mans."""
+    out = []
+    u, v, _ = CAM.projecta((CORNAMUSA[0] + 4, CORNAMUSA[1], CORNAMUSA[2]))
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        c = Canvas(light=LIGHT, transparent=True)
+        mx, my = 119 + 2.5 * math.cos(a), 170 + 4 * math.sin(a)
+        ant = (u, v)
+        for k in range(1, 11):
+            t = k / 10
+            p = (u + (mx - u) * t, v + (my - v) * t + 5 * math.sin(math.pi * t) * (1 + 0.5 * math.cos(a)))
+            c.line(round(ant[0]), round(ant[1]), round(p[0]), round(p[1]), [(214, 190, 130)], 0, lit=0)
+            ant = p
+        c.line(round(mx), round(my), round(mx + 2), round(my + 12 + 2 * math.sin(a)), [(176, 150, 96)], 0, lit=0)
+        out.append(c.img)
+    return out
+
+
+def _negre():
+    return [Image.new('RGBA', (W, BOTTOM + 1), (0, 0, 0, 255))]
+
+
 ANIMS = {'mar': {'frames': _frames_mar, 'frameDuration': 260},
          'dia_mar': {'frames': _frames_dia_mar, 'frameDuration': 260},
-         'plataforma': {'frames': _frames_plataforma, 'frameDuration': 180}}
+         'plataforma': {'frames': _frames_plataforma, 'frameDuration': 180},
+         'nus_corda': {'frames': _frames_nus, 'frameDuration': 160, 'zIndex': 40},
+         'negre': {'frames': _negre, 'frameDuration': 1000, 'zIndex': 60}}
 
 
 # ─── Geometria (coordenades de sala, projectades) ────────────────────────────
@@ -694,8 +729,12 @@ def _cercle(cx, cz, r, n=10):
     return [_p(cx + r * math.cos(2 * math.pi * i / n), cz + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
-_FORATS = [_cercle(GRUA[0], GRUA[1], GRUA_R + 22, 10),
-           [_p(CX0 - 14, CZ0 - 14), _p(CX1 + 14, CZ0 - 14), _p(CX1 + 14, CZ1 + 14), _p(CX0 - 14, CZ1 + 14)]]
+# Ni per darrere del peu de la grua i el bidó, ni per darrere de la caseta: qui hi anava no es veia (458).
+_VORA = [p for p in _WALK if p[0] > 70]
+_i = _VORA.index(min(_VORA, key=lambda p: p[1]))
+_WALK = ([(90, 256), (84, 222), (112, 215), (121, 207), (124, 202), (412, 181), (420, 191), (495, 218), (601, 206)] +
+         [p for p in _VORA if p[0] == W - 1])
+_FORATS = []
 
 _PLAT = (272 + PLAT_DX, 35 + PLAT_DY, 371 + PLAT_DX, 123 + PLAT_DY)
 
@@ -716,8 +755,9 @@ GEOMETRIA = {
                                         for dx in (-160, 160)]),
                     'walk': _p(20, ZS - 50)},
     },
-    'spawns': {'iri': _p(0, 450), 'vet': _p(-110, 440), 'bastida': _p(-40, ZS - 50),
-               'capitana': _p(160, 570), 'tomas': _p(210, 610), 'nadia': _p(-30, 540), 'marcel': _p(440, 400)},
+    'spawns': {'iri': (256, 226), 'vet': _p(-110, 440), 'bastida': _p(-40, ZS - 50),
+               # l'esmorzar (Escena 2): al voltant de la taula, sense tapar-se (tasca 455)
+               'capitana': (336, 188), 'tomas': (374, 189), 'nadia': (296, 190), 'marcel': (414, 210)},
     'walkable': _WALK,
     'forats': _FORATS,
     # La càmera no mira avall: el terra es veu aixafat com (alçada de la càmera) / (fons on es camina).
@@ -746,7 +786,7 @@ GEOMETRIA = {
 # Coses per mirar (tasca 061), en píxels de pantalla.
 GEOMETRIA['things'].update({
     'galleda': {'rect': (210, 182, 222, 196), 'walk': (216, 208)},
-    'caixa': {'rect': (234, 165, 278, 193), 'walk': (296, 204)},
-    'bido': {'rect': (0, 160, 64, 260), 'walk': (40, 252)},
-    'salvavides': {'rect': (434, 108, 448, 128), 'walk': (450, 182)},
+    'caixa': {'rect': (234, 165, 278, 193), 'walk': (300, 230)},
+    'bido': {'rect': (0, 160, 64, 260), 'walk': (104, 250)},
+    'salvavides': {'rect': (434, 108, 448, 128), 'walk': (410, 212)},
 })
