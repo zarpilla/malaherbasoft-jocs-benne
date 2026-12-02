@@ -44,6 +44,7 @@ export class Localizer {
   }
 
   t(key: TextKey, params?: TextParams): string {
+    if (key === '') return '';                       // un silenci del narrador (només les indicacions d'escena)
     const raw = this.tables.get(this._locale)?.[key] ?? this.tables.get(this.defaultLocale)?.[key];
     if (raw === undefined) {
       this.missing.add(`${this._locale}:${key}`);

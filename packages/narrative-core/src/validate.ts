@@ -33,7 +33,7 @@ export function validateContent(
   };
   const usedKeys = new Map<TextKey, string>();
   const text = (where: string, key: TextKey | undefined) => {
-    if (key !== undefined) usedKeys.set(key, where);
+    if (key !== undefined && key !== '') usedKeys.set(key, where);   // '' = un silenci del narrador
   };
   const id = (where: string, value: string) => {
     if (!ID_RE.test(value)) err(where, `Identificador "${value}" no vàlid: minúscules, xifres i "_", començant per lletra.`);
