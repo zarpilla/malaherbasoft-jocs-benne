@@ -142,8 +142,9 @@ def _paret_oberta():
     return _paret(obert=True)
 
 
-def _escriptori(frame=0, disc=False, router=False):
-    """Els monitors, la torre i el router, dibuixats plans sobre transparent (en surten els retalls)."""
+def _escriptori(frame=0, disc=False, router=False, leds=()):
+    """Els monitors, la torre i el router, dibuixats plans sobre transparent (en surten els retalls). `leds`: els
+    ports del router amb el cable endollat (0 xarxa, 1 alimentació, 2 fibra), amb la llumeta verda; `router`, tots."""
     cv = Canvas(light=PL.LIGHT, transparent=True)
     PL.monitors(cv, frame)
     obox(cv, 315, 131, 325, 141, YEL, 3.0)                       # el pòsit a la vora de la pantalla
@@ -165,11 +166,12 @@ def _escriptori(frame=0, disc=False, router=False):
     cv.line(536, 152, 540, 136, PLASTIC, 2.2)
     cv.flat(503, 135, PLASTIC[3])
     cv.flat(540, 135, PLASTIC[3])
-    for x in PL.PORTS:
+    for i, x in enumerate(PL.PORTS):
         cv.rect(x, 160, x + 4, 164, PLASTIC, 0.4)
-        on = (120, 255, 150) if router else (90, 30, 30)
+        lit = router or i in leds
+        on = (120, 255, 150) if lit else (90, 30, 30)
         cv.flat(x + 1, 156, on)
-        cv.flat(x + 2, 156, on if router else (70, 24, 24))
+        cv.flat(x + 2, 156, on if lit else (70, 24, 24))
     for x in range(533, 539, 2):
         cv.vline(x, 157, 164, PLASTIC, 0.6)
     # el moble del router (el davant): dos calaixos d'acer
@@ -574,7 +576,47 @@ def _decorat(*estat, tex=None, retall=None):
 
 def _amb_router(cv):
     tex = {'paret': _paret_base(), 'escriptori': _escriptori(router=True)}
-    _decorat(tex=tex)(cv)
+    capa = Canvas(light=LIGHT, transparent=True)
+    _decorat(tex=tex)(capa)
+    cv.img.alpha_composite(_halo(capa.img))
+    cv.P = cv.img.load()
+
+
+LED = {'xarxa': 0, 'alimentacio': 1, 'fibra': 2}       # el port de cada cable (el de l'esquerra, el del mig...)
+
+
+def _halo(img, k=0.45, r=5):
+    """Un halo verd, mig transparent, al voltant de les llumetes enceses del decorat (els píxels verds del router):
+    sense el bloom de tota la sala, que també retocaria les altres llumetes i taparia les dels altres cables."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    a = np.asarray(img, dtype=np.int16)
+    x0, y0, x1, y1 = 440, 120, 600, 220                          # (on queda el router a la sala)
+    zona = np.zeros(a.shape[:2], bool)
+    zona[y0:y1, x0:x1] = True
+    led = zona & (a[..., 3] > 0) & (a[..., 1] > 150) & (a[..., 1] > a[..., 0] + 50) & (a[..., 1] > a[..., 2] + 20)
+    if not led.any():
+        return img
+    m = Image.fromarray((led * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r / 2))
+    al = np.asarray(m, dtype=np.float32) / 255
+    al = np.clip(al / max(al.max(), 1e-6), 0, 1) * k * 255
+    glow = np.zeros(a.shape, np.uint8)
+    glow[..., 0], glow[..., 1], glow[..., 2] = 90, 255, 140
+    glow[..., 3] = al.astype(np.uint8)
+    out = Image.fromarray(glow, 'RGBA')
+    out.alpha_composite(img)                                      # la llumeta, neta, damunt del seu halo
+    return out
+
+
+def _cable(nom):
+    """Un cable endollat: el cable i la llumeta del seu port, encesa."""
+    def draw(cv):
+        tex = {'paret': _paret_base(), 'escriptori': _escriptori(leds={LED[nom]})}
+        capa = Canvas(light=LIGHT, transparent=True)
+        _decorat(nom, tex=tex)(capa)
+        cv.img.alpha_composite(_halo(capa.img))
+        cv.P = cv.img.load()
+    return draw
 
 
 def _obert(cv):
@@ -623,9 +665,9 @@ PROPS = {
     'pantalles_cerca': lambda cv: _pantalles_cerca(cv),
     'caixa': _decorat('caixa'),
     'router_connectat': _amb_router,
-    'fibra_connectada': _decorat('fibra'),
-    'xarxa_connectada': _decorat('xarxa'),
-    'alimentacio_connectada': _decorat('alimentacio'),
+    'fibra_connectada': _cable('fibra'),
+    'xarxa_connectada': _cable('xarxa'),
+    'alimentacio_connectada': _cable('alimentacio'),
 }
 
 
