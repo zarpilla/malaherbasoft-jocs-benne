@@ -113,15 +113,15 @@
     },
     "BlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LookD": {
       "loop": false,
@@ -285,15 +285,15 @@
     },
     "FranelaBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "FranelaBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "FranelaBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "FranelaLookD": {
       "loop": false,
@@ -437,15 +437,15 @@
     },
     "BomberBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BomberBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BomberBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BomberLookD": {
       "loop": false,
@@ -589,15 +589,15 @@
     },
     "AuditoraBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "AuditoraBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "AuditoraBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "AuditoraLookD": {
       "loop": false,
@@ -761,15 +761,15 @@
     },
     "CalaveraBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "CalaveraBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "CalaveraBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "CalaveraLookD": {
       "loop": false,
@@ -913,15 +913,15 @@
     },
     "BomberUlleresBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BomberUlleresBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BomberUlleresBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BomberUlleresLookD": {
       "loop": false,
@@ -1065,15 +1065,15 @@
     },
     "AuditoraUlleresBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "AuditoraUlleresBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "AuditoraUlleresBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "AuditoraUlleresLookD": {
       "loop": false,
@@ -1237,15 +1237,15 @@
     },
     "LlunyBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyLookD": {
       "loop": false,
@@ -1317,15 +1317,15 @@
     },
     "LlunyAuditoraBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyAuditoraBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyAuditoraBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyAuditoraLookD": {
       "loop": false,
@@ -1397,15 +1397,15 @@
     },
     "LlunyAuditoraUlleresBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyAuditoraUlleresBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyAuditoraUlleresBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyAuditoraUlleresLookD": {
       "loop": false,
@@ -1422,8 +1422,9 @@
       "animation": "Blink",
       "every": [
         3,
-        8
-      ]
+        7
+      ],
+      "anytime": true
     },
     {
       "animation": "Look",

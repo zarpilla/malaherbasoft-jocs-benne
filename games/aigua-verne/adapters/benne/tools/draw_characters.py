@@ -95,7 +95,7 @@ def durations(tags, walk=(90, 90), talk=140, idle=None, extra=None):
         if re.search(r'(%s)(L|D|U|DL|UL)$' % '|'.join(AL_FULL), base):  # el temps de cada fotograma és al full (GESTOS)
             a = {'loop': False}
         elif 'Blink' in base or 'Look' in base or 'Consola' in base:   # micro-accions: un sol cop i torna a l'Idle
-            a = {'loop': False, 'frameDuration': 75 if 'Blink' in base else 260}
+            a = {'loop': False, 'frameDuration': 90 if 'Blink' in base else 260}
         elif re.search(r'Agafa(L|D|U|DL|UL)$', base):                 # el gest d'acció: un sol cop (el runtime el treu)
             a = {'loop': False, 'frameDuration': AGAFA_MS}
         elif 'Walk' in base:
@@ -213,7 +213,7 @@ GESTOS = {
     'PesB': _va('b', ms=160) + _s_hi_esta('b', 2) + _torna('b', ms=160),
     'PesC': _va('b', ms=160) + _s_hi_esta('b') + _torna('b', ms=160) + _va('a', ms=160) + _s_hi_esta('a', 2) + _torna('a', ms=160),
 }
-IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
+IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 7], 'anytime': True}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
                 {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},
                 {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 

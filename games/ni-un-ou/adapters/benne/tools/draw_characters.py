@@ -132,7 +132,7 @@ GESTOS = {
     'PesB': _va('b', ms=160) + _s_hi_esta('b', 2) + _torna('b', ms=160),
     'PesC': _va('b', ms=160) + _s_hi_esta('b') + _torna('b', ms=160) + _va('a', ms=160) + _s_hi_esta('a', 2) + _torna('a', ms=160),
 }
-IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
+IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 7], 'anytime': True}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
                 {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},
                 {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 
@@ -254,7 +254,7 @@ def durations(tags, walk=(90, 100), talk=140, extra=None):
         if any(g in t for g in AL_FULL):                    # el temps de cada fotograma és al full (GESTOS)
             a = {'loop': False}
         elif 'Blink' in t or 'Look' in t:                    # micro-accions: un sol cop i torna a l'Idle
-            a = {'loop': False, 'frameDuration': 75 if 'Blink' in t else 260}
+            a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
         elif 'Walk' in t:
             a['frameDuration'] = walk[0] if t.endswith('L') else walk[1]
         elif 'Talk' in t:

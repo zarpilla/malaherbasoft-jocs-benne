@@ -124,7 +124,7 @@ GESTOS = {
     'PesB': _va('b', ms=160) + _s_hi_esta('b', 2) + _torna('b', ms=160),
     'PesC': _va('b', ms=160) + _s_hi_esta('b') + _torna('b', ms=160) + _va('a', ms=160) + _s_hi_esta('a', 2) + _torna('a', ms=160),
 }
-IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
+IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 7], 'anytime': True}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
                 {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},
                 {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 
@@ -171,7 +171,7 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
         if al_full(t):                                  # el temps de cada fotograma és al full (GESTOS)
             a = {'loop': False}
         elif 'Blink' in t or 'Look' in t:               # micro-accions: un sol cop i torna a l'Idle
-            a = {'loop': False, 'frameDuration': 75 if 'Blink' in t else 260}
+            a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
         elif 'Agafa' in t:                              # el gest: un sol cop (el runtime el treu en acabar)
             a = {'loop': False, 'frameDuration': AGAFA_MS}
         elif 'Walk' in t:
@@ -420,7 +420,7 @@ def criatura(cid, draw, feet, idle, talk, idle_ms, talk_ms, verb, davant, walk_s
     return write(cid, tags, feet, {
         'walkSpeed': walk_speed, 'davant': davant, 'defaultVerb': verb,
         'animations': durations(tags, walk=walk_ms, talk=talk_ms, idle=idle_ms),
-        'idleActions': [{'animation': 'Blink', 'every': [3, 7]}],
+        'idleActions': [{'animation': 'Blink', 'every': [3, 7], 'anytime': True}],
     })
 
 

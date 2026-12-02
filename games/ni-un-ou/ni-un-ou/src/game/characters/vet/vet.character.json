@@ -110,15 +110,15 @@
     },
     "BlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LookD": {
       "loop": false,
@@ -268,15 +268,15 @@
     },
     "SenseBataBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "SenseBataBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "SenseBataBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "SenseBataLookD": {
       "loop": false,
@@ -371,8 +371,9 @@
       "animation": "Blink",
       "every": [
         3,
-        8
-      ]
+        7
+      ],
+      "anytime": true
     },
     {
       "animation": "Look",

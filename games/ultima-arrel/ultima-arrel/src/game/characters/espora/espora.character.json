@@ -87,11 +87,11 @@
     },
     "BlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     }
   },
   "idleActions": [
@@ -100,7 +100,8 @@
       "every": [
         3,
         7
-      ]
+      ],
+      "anytime": true
     }
   ],
   "speechColor": "#c8a4ff"

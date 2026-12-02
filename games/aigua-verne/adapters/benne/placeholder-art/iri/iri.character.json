@@ -110,15 +110,15 @@
     },
     "BlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "BlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LookD": {
       "loop": false,
@@ -302,15 +302,15 @@
     },
     "LlunyBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyLookD": {
       "loop": false,
@@ -494,15 +494,15 @@
     },
     "GalaBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "GalaBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "GalaBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "GalaLookD": {
       "loop": false,
@@ -686,15 +686,15 @@
     },
     "LlunyGalaBlinkL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyGalaBlinkD": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyGalaBlinkDL": {
       "loop": false,
-      "frameDuration": 75
+      "frameDuration": 90
     },
     "LlunyGalaLookD": {
       "loop": false,
@@ -823,8 +823,9 @@
       "animation": "Blink",
       "every": [
         3,
-        8
-      ]
+        7
+      ],
+      "anytime": true
     },
     {
       "animation": "Look",

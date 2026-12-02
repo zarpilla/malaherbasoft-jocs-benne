@@ -121,8 +121,9 @@
       "animation": "Blink",
       "every": [
         3,
-        8
-      ]
+        7
+      ],
+      "anytime": true
     },
     {
       "animation": "Look",
