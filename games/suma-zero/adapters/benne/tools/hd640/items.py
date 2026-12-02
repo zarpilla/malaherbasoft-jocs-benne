@@ -477,9 +477,9 @@ def compte_nomines(f):
         if (14, y) in S:
             f.px(14, y, STAMP, 3.6)
     f.text(16, 10, 'ES76', INKB, 1.4)
-    f.text(16, 18, '2100', INKB, 1.4)
+    f.text(16, 18, '7707', INKB, 1.4)
     f.text(33, 18, '48', INKB, 1.4)
-    f.text(16, 26, '0099', INKB, 1.4)
+    f.text(16, 26, '0001', INKB, 1.4)
     f.text(33, 26, '!', STAMP, 2.0)
     f.text(36, 26, '!', STAMP, 2.0)
     f.scrib(16, 45, 32, INKB, 1.6, seed=6, dens=1.0, tall=0)

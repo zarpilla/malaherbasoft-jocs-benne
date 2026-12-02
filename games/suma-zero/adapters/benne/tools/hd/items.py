@@ -674,9 +674,9 @@ def compte_nomines(f):
             if (x, y) in S:
                 f.px(x, y, RULE, 1.4)
     f.text(11, 7, 'ES76', INKB, 1.4)
-    f.text(11, 13, '2100', INKB, 1.4)
+    f.text(11, 13, '7707', INKB, 1.4)
     f.text(30, 13, '48', INKB, 1.4)
-    f.text(11, 19, '0099', INKB, 1.4)
+    f.text(11, 19, '0001', INKB, 1.4)
     f.text(28, 19, '!', STAMP, 2.0)
     f.scrib(11, 34, 25, INKB, 1.6, seed=6, dens=1.0, tall=0)
     f.fill(f.P([(33, 3), (40, 5), (38, 10)]), PAP_C, 2.6, rim=(0.4, -1.0))   # el cantó doblegat
