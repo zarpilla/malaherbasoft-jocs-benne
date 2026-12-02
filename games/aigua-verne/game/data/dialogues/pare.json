@@ -344,6 +344,16 @@
         {
           "who": "quim",
           "text": "dlg.pare.adeu.1"
+        },
+        {
+          "who": "narrator",
+          "text": "",
+          "stage": [
+            {
+              "prop": "pantalla_pare",
+              "visible": false
+            }
+          ]
         }
       ],
       "effects": [

@@ -81,11 +81,31 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.granja_pati.porta_graner.precinte.3"
+              "text": "sala.granja_pati.porta_graner.precinte.3",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ]
             },
             {
               "who": "narrator",
-              "text": "sala.granja_pati.porta_graner.precinte.4"
+              "text": "sala.granja_pati.porta_graner.precinte.4",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "prop": "precinte",
+                  "visible": true
+                },
+                {
+                  "prop": "precinte_verd",
+                  "visible": true
+                }
+              ]
             },
             {
               "who": "player",
@@ -93,7 +113,17 @@
             },
             {
               "who": "narrator",
-              "text": "sala.granja_pati.porta_graner.precinte.11"
+              "text": "sala.granja_pati.porta_graner.precinte.11",
+              "stage": [
+                {
+                  "prop": "precinte",
+                  "visible": false
+                },
+                {
+                  "prop": "precinte_verd",
+                  "visible": false
+                }
+              ]
             }
           ],
           "effects": [
@@ -159,11 +189,31 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.granja_pati.porta_graner.precinte.7"
+              "text": "sala.granja_pati.porta_graner.precinte.7",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "prop": "precinte",
+                  "visible": true
+                }
+              ]
             },
             {
               "who": "player",
-              "text": "sala.granja_pati.porta_graner.precinte.8"
+              "text": "sala.granja_pati.porta_graner.precinte.8",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "prop": "precinte",
+                  "visible": false
+                }
+              ]
             }
           ],
           "effects": [
@@ -608,6 +658,88 @@
             "push"
           ],
           "if": {
+            "all": [
+              {
+                "flag": "bomba_llegida",
+                "is": false
+              },
+              {
+                "hasItem": "tornavis_flor"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.granja_pati.bomba.1",
+              "sound": "cargols",
+              "stage": [
+                {
+                  "prop": "bomba_oberta",
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "who": "player",
+              "text": "sala.granja_pati.bomba.2"
+            },
+            {
+              "who": "player",
+              "text": "sala.granja_pati.bomba.3"
+            },
+            {
+              "who": "narrator",
+              "text": "sala.granja_pati.bomba.4",
+              "sound": "bomba"
+            },
+            {
+              "who": "iri",
+              "text": "sala.granja_pati.bomba.5",
+              "if": {
+                "all": [
+                  {
+                    "inRoom": "granja_pati",
+                    "who": "iri"
+                  },
+                  {
+                    "inRoom": "granja_pati",
+                    "who": "vet"
+                  }
+                ]
+              }
+            },
+            {
+              "who": "vet",
+              "text": "sala.granja_pati.bomba.6",
+              "if": {
+                "all": [
+                  {
+                    "inRoom": "granja_pati",
+                    "who": "iri"
+                  },
+                  {
+                    "inRoom": "granja_pati",
+                    "who": "vet"
+                  }
+                ]
+              }
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "bomba_llegida"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "open",
+            "use",
+            "pull",
+            "push"
+          ],
+          "if": {
             "flag": "bomba_llegida",
             "is": false
           },
@@ -845,6 +977,17 @@
     "bomba_oberta": {
       "visibleIf": {
         "flag": "bomba_llegida"
+      }
+    },
+    "precinte_verd": {
+      "visibleIf": {
+        "all": [
+          {
+            "var": "escena",
+            "op": "<",
+            "value": 0
+          }
+        ]
       }
     }
   },

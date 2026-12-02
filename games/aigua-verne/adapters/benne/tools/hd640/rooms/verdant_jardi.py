@@ -112,8 +112,8 @@ PAL = (-96.0, 744.0)
 PANELL = (-214.0, 1000.0)
 PARTERRE = (14.0, 610.0, 60.0)
 SPRINK = ((236.0, 560.0), (-74.0, 520.0))
-FLAMENC = (96.0, 770.0)
-CAMI_X = (150.0, 168.0)                            # el camí de marbre: el mig a la porta i a baix
+FLAMENC = (150.0, 800.0)
+CAMI_X = (DOOR_C[0] + NF[0] * 30, 176.0)           # el camí de marbre: el mig a la porta i a baix (a la porta, tasca 499)
 
 
 # ─── Les textures: el jardí pla de sempre ────────────────────────────────────
@@ -132,7 +132,7 @@ def _textures():
         'clima': _pla(PL.climatitzador),
         # (els sprites: el retall i el punt que toca a terra)
         'panell': (_pla(lambda cv: panell_preu(cv, 186, 112, '', post=46, w=44)).crop((180, 104, 238, 186)), (28, 80)),
-        'llanc': (_pla(PL.llancadora).crop((90, 116, 146, 187)), (24, 76)),
+        'llanc': (_pla(PL.llancadora).crop((84, 116, 145, 187)), (30, 71)),
         'boix': (_pla(lambda cv: PL.bola_boix(cv, 40, 40, 7)).crop((28, 20, 52, 42)), (12, 20)),
         'aspersor': (_pla(lambda cv: PL.aspersor(cv, 20, 20)).crop((12, 8, 28, 24)), (8, 12)),
         'flamenc': (_pla(lambda cv: PL.flamenc(cv, 30, 40)).crop((18, 6, 44, 44)), (12, 34)),
@@ -261,9 +261,6 @@ def residencia(e, tex):
         v = 3.6 + (fbm(s / 30, y / 20, 21) - 0.5) * 0.3
         if y < (208 - 100) * FK and int(y) % 13 < 1:
             v -= 0.8
-        for wx in (70, 170):
-            if wx < s < wx + 40 and 30 < y < 110:
-                return 1.8 + (1.4 if (s - wx + (110 - y) * 0.6) % 34 < 5 else 0)
         return v
     # (arrenca al cantó de la casa dibuixada, no a la vora del retall: el marge del retall és transparent i, entre la
     # façana i la paret, s'hi veia el fons: tasca 104)
@@ -271,6 +268,13 @@ def residencia(e, tex):
     e.quad('residencia', _up(RW, hw), _up(_add(RW, BK), hw), _add(RW, BK), RW, ramp=WHITEV, lvl=paret)
     e.quad('residencia', _up(RW, (208 - 44) * FK), _up(_add(RW, BK), (208 - 44) * FK), _up(_add(RW, BK), (208 - 49) * FK),
            _up(RW, (208 - 49) * FK), ramp=GOLDV, lvl=lambda s, t, P: 3.6 - t * 0.2)
+    # les dues finestres del costat: el marc daurat i el vidre amb els barrots
+    for wx in (40, 140):
+        A, B = _add(RW, BK, wx / 240), _add(RW, BK, (wx + 56) / 240)
+        e.quad('residencia', _up(A, 112), _up(B, 112), _up(B, 26), _up(A, 26), ramp=GOLDV, lvl=3.8)
+        A, B = _add(RW, BK, (wx + 5) / 240), _add(RW, BK, (wx + 51) / 240)
+        e.quad('residencia', _up(A, 108), _up(B, 108), _up(B, 30), _up(A, 30), ramp=GLASSV,
+               lvl=lambda s, t, P: 5.4 if 20 < s < 26 or 34 < t < 38 else 3.4 - t * 0.012)
     # la façana: el dibuix pla
     e.quad('residencia', _up(LC, (FY1 - FY0) * FK), _up(R, (FY1 - FY0) * FK), R, LC,
            tex=(tex['facana'], (FX0, FY0, FX1, FY1)))
@@ -380,7 +384,8 @@ def llancadora(e, tex):
            forma=lambda s, t: (11 < s < 15 and t < 18) or (15 < t < 22 and 4 < s < 15) or (t > 12 and 3 < s < 7 and t < 20))
     # el pal amb el rètol i l'horari
     ombra(e, PAL[0] + 14, PAL[1] - 8, 16, 6, 0.4)
-    e.sprite('llancadora_pal', *tex['llanc'], (PAL[0], 0, PAL[1]), escala_img=FK)
+    # (a 1:1: més petit, es menjava lletres i l'hora: tasca 499)
+    e.sprite('llancadora_pal', *tex['llanc'], (PAL[0], 0, PAL[1]), escala_img=1 / CAM.escala((PAL[0], 0, PAL[1])))
 
 
 def panell(e, tex):
@@ -498,7 +503,17 @@ def galleda_reixa(cv):
     cv.img.alpha_composite(c2.img)
 
 
-PROPS = {'galleda_reixa': galleda_reixa}
+def _preu(n):
+    """El número del panell del preu (a 1:1, damunt de la pantalla negra, a la dreta de la fletxa)."""
+    def prop(cv):
+        u, v, _ = CAM.projecta((PANELL[0], 0, PANELL[1]))
+        x0, y0 = round(u) - 4, round(v) - 51
+        cv.rect(x0, y0 - 1, x0 + 15, y0 + 7, BLACKT, 1.2, lit=0)
+        PL.text(cv, str(n), x0 + 2, y0, None, 0, flat=(255, 150, 60))
+    return prop
+
+
+PROPS = {'galleda_reixa': galleda_reixa, 'preu_64': _preu(64), 'preu_97': _preu(97)}
 
 PERFUM = [(255, 214, 240), (240, 200, 255), (255, 255, 255), (214, 240, 255)]
 
@@ -639,6 +654,9 @@ _C_R = _cobert(CX1, CY1, 22)                       # davant el cantó de la dret
 WALK_MON = [(_NAU_W[-1][0], Z_PROP), (380, Z_PROP), (_C_R[0], _C_R[2]), (_C_L[0], _C_L[2]), (_C_LB[0], _C_LB[2]),
             (_F_R[0], _F_R[2]), (_F_L[0], _F_L[2]), *_NAU_W]
 _WALK = [_p(x, z) for x, z in WALK_MON]
+# (498) el peu del panell del preu: la protagonista s'hi atura a l'esquerra, i no darrere del rètol de la llançadora
+_i = _WALK.index((228, 192))
+_WALK[_i:_i + 1] = [(238, 178), (202, 178), (200, 194)]
 _V_FONS, _V_PROP = min(v for _, v in _WALK), max(v for _, v in _WALK)
 
 
@@ -661,19 +679,19 @@ GEOMETRIA = {
                                 (PARTERRE[0] + PARTERRE[2] + 4, 0, PARTERRE[1] + PARTERRE[2])),
                   'walk': _p(PARTERRE[0] + 30, PARTERRE[1] - PARTERRE[2] - 20)},
         'aspersors': {'rect': _rect((SPRINK[1][0] - 10, 18, SPRINK[1][1]), (SPRINK[0][0] + 10, 0, SPRINK[0][1])),
-                      'walk': _p(SPRINK[0][0] - 30, SPRINK[0][1] - 26)},
+                      'walk': _p(SPRINK[0][0] - 30, SPRINK[0][1] - 26), 'mira': (531, 226)},
         'reixa': {'rect': _rect(_up(_add(AC, TF, -22), 76), _add(REIXA, TF, 22), _add(REIXA, NF, 10)),
-                  'walk': _pP(_add(REIXA, NF, 30))},
+                  'walk': (304, 173), 'mira': (291, 166)},           # (a la dreta: el rètol la tapava, 498)
         'panell_preu': {'rect': _rect((PANELL[0] - 44, 140, PANELL[1]), (PANELL[0] + 44, 0, PANELL[1])),
-                        'walk': _p(-140, 960)},
+                        'walk': (205, 183), 'mira': (213, 168)},
         'llancadora': {'rect': _rect((PAL[0] - 30, 126, PAL[1]), (LLANC[0] + LLANC[2], 0, LLANC[1] - LLANC[2])),
-                       'walk': _p(LLANC[0] + 20, LLANC[1] - LLANC[2] - 20)},
+                       'walk': (222, 212), 'mira': (217, 198)},
     },
     'spawns': {
-        'nil': _p(PARTERRE[0] + 52, PARTERRE[1] - 40),
+        'nil': (398, 226),
         'fidel': _pP(_add(DOOR_C, NF, 20)),
-        'iri': _p(20, 500),
-        'vet': _p(-110, 560),
+        'iri': (222, 240),                             # (ni davant d'en Fidel ni d'en Pep: 498)
+        'vet': (178, 226),
     },
     'walkable': _WALK,
     'forats': [_cercle(PARTERRE[0], PARTERRE[1], PARTERRE[2] + 8), _ac_forat(), _cercle(FLAMENC[0], FLAMENC[1], 10, 6)]

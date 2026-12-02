@@ -122,28 +122,28 @@
             "active": true,
             "points": [
               {
-                "x": 524,
-                "y": 220
+                "x": 527,
+                "y": 240
               },
               {
-                "x": 504,
-                "y": 216
+                "x": 505,
+                "y": 235
               },
               {
                 "x": 489,
-                "y": 219
+                "y": 239
               },
               {
-                "x": 494,
-                "y": 227
+                "x": 495,
+                "y": 248
               },
               {
-                "x": 515,
-                "y": 232
+                "x": 518,
+                "y": 253
               },
               {
-                "x": 530,
-                "y": 228
+                "x": 535,
+                "y": 249
               }
             ]
           },
@@ -485,12 +485,12 @@
         }
       ],
       "walkToPoint": {
-        "x": 339,
-        "y": 212
+        "x": 318,
+        "y": 222
       },
       "lookAtPoint": {
-        "x": 357,
-        "y": 194
+        "x": 360,
+        "y": 216
       }
     },
     {
@@ -517,12 +517,12 @@
         }
       ],
       "walkToPoint": {
-        "x": 619,
-        "y": 182
+        "x": 548,
+        "y": 190
       },
       "lookAtPoint": {
-        "x": 587,
-        "y": 171
+        "x": 590,
+        "y": 185
       }
     },
     {
@@ -829,8 +829,8 @@
       "animations": {
         "davant_bido": {}
       },
-      "zIndex": 32,
-      "baseline": 224
+      "zIndex": 34,
+      "baseline": 244
     },
     {
       "id": "davant_nen0",
@@ -841,7 +841,7 @@
       "animations": {
         "davant_nen0": {}
       },
-      "zIndex": 34,
+      "zIndex": 32,
       "baseline": 235
     },
     {
@@ -924,7 +924,7 @@
     {
       "id": "nen0_viu",
       "tag": "nen0_viu",
-      "zIndex": 35,
+      "zIndex": 33,
       "visible": true,
       "alpha": 1,
       "clickable": false,
@@ -997,6 +997,17 @@
       "initialAnimation": "Idle",
       "visible": true,
       "zIndex": 9
+    },
+    {
+      "instanceId": "tomas-veu",
+      "definition": "tomas/tomas.character.json",
+      "x": 73,
+      "y": 127,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": false,
+      "clickable": false,
+      "zIndex": 9
     }
   ],
   "characterShadow": {
@@ -1024,9 +1035,9 @@
         "intensity": 0.25
       },
       {
-        "x": 511,
-        "y": 191,
-        "radius": 111,
+        "x": 514,
+        "y": 208,
+        "radius": 122,
         "color": "#ff9040",
         "intensity": 0.7
       }

@@ -43,16 +43,48 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.aqua_fons.porta_juana.2"
+              "text": "sala.aqua_fons.porta_juana.2",
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 550,
+                    "y": 225
+                  }
+                }
+              ]
             },
             {
               "who": "narrator",
               "text": "sala.aqua_fons.porta_juana.3",
-              "sound": "trampa"
+              "sound": "trampa",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "shake": 0.25
+                }
+              ]
             },
             {
               "who": "player",
-              "text": "sala.aqua_fons.porta_juana.4"
+              "text": "sala.aqua_fons.porta_juana.4",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "who": "player",
+                  "face": "D"
+                }
+              ]
             }
           ],
           "goTo": "casa_juana",
@@ -285,14 +317,39 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.aqua_fons.sorra.franja.1"
+              "text": "sala.aqua_fons.sorra.franja.1",
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 474,
+                    "y": 251
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                }
+              ]
             },
             {
               "who": "player",
               "text": "sala.aqua_fons.sorra.2",
               "if": {
                 "flag": "cal_sorra"
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -300,7 +357,19 @@
               "if": {
                 "flag": "cal_sorra",
                 "is": false
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [

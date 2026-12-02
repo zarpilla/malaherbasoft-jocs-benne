@@ -17,7 +17,7 @@ i sota els mobles.
 
 Tot el detall ve de la casa plana de sempre (granja_casa_pla_comu.py), dibuixada de cara i projectada. Els decorats
 `quadre`, `caixa_forta` i `caixa_oberta` es projecten per la paret del fons; `quadre_apartat` és el quadre recolzat a
-terra contra la paret del finestró. ANIMS: `pols` (les volves de pols dins el feix de sol).
+terra contra la paret del fons, al costat de l'escriptori. ANIMS: `pols` (les volves de pols dins el feix de sol).
 
 El món: x a la dreta (0 = la paret de la llar de foc), y amunt (0 = el terra), z cap al fons (300 = la paret de la
 porta); 1 unitat = 1 píxel de sala a la distància on un personatge fa 100 px (escala 1).
@@ -407,6 +407,7 @@ def mobles(e, tex):
     X0, X1 = PL.DESK[0], PL.DESK[2]
     _ombra(e, cx, cz, 76, 30, 0.6, dx=-22, dz=-10)
     tap = {'ramp': PLANK, 'lvl': lambda s, t, P: 4.0 + (fbm(s / 24, t / 2, 3) - 0.5) * 0.7 - (1.0 if t < 1.2 else 0)}
+    e.caixa_girada('taula', cx, cz, w - 3, d - 3, h - 2, ang, BLACKT, 0.8)   # (el cos, fosc: per les juntes no es veu el terra)
     e.caixa_girada('taula', cx, cz, w, d, h, ang, PLANK, 2.6,
                    cares={'davant': {'tex': (tex['taula'], (X0, PL.DESK[1] + 10, X1 + 1, PL.DESK[3] + 1))},
                           'dalt': tap, 'esquerra': {'ramp': PLANK, 'lvl': _fusta(2.2, 4)},
@@ -420,8 +421,13 @@ def mobles(e, tex):
         e.quad('taula', L(lx, lz + pd, h + 0.3 + k * 0.1), L(lx + pw, lz + pd, h + 0.3 + k * 0.1),
                L(lx + pw, lz, h + 0.3 + k * 0.1), L(lx, lz, h + 0.3 + k * 0.1), ramp=PAPER,
                lvl=lambda s, t, P: 4.4 - (0.8 if t < 1 else 0))
-    dalt = tex['taula'].crop((X0, 118, X1 + 1, PL.DESK[1]))
-    e.sprite('taula', dalt, ((X1 - X0) / 2, PL.DESK[1] - 118), L(0, 6, h))
+    # la pila de diaris vells, en volum damunt del tauler (dreta, amb la resta, quedava a l'aire: tasca 446)
+    for k in range(7):
+        px, _, pz = L(-46 + (k % 2) * 0.8, 4 + (k % 3) * 0.6)
+        e.caixa_girada('taula', px, pz, 26, 17, 2, ang + (0.0, 0.05, -0.04)[k % 3], PAPER, 3.2 - (k % 2) * 0.7, y0=h + k * 2,
+                       cares={'dalt': {'ramp': PAPER, 'lvl': lambda s, t, P: 4.4 - (1.6 if int(t) % 3 == 0 and 2 < s < 24 else 0)}})
+    dalt = tex['taula'].crop((X0 + 46, 118, X1 + 1, PL.DESK[1]))
+    e.sprite('taula', dalt, ((X1 - X0) / 2 - 46, PL.DESK[1] - 118), L(0, 6, h))
     # la bombeta del sostre (apagada), amb el cable
     bxw, bzw = 200, 214
     e.linia((bxw, HS, bzw), (bxw, 150, bzw), BLACKT, 1.6)
@@ -481,11 +487,11 @@ def escena(cv, tex, quadre_apartat=None):
     e = Escena(cv, CAM, LLUMS, ambient=AMBIENT)
     parets(e, tex)
     if quadre_apartat is not None:
-        # el quadre de la mare, recolzat a terra contra la paret del finestró (sota l'ampit), una mica inclinat
-        z0, z1 = WIN_Z + 26, WIN_Z - 20
+        # el quadre de la mare, recolzat a terra contra la paret del fons, entre la porta i l'escriptori: al costat d'on penjava (446)
+        x0, x1 = 226, 262
         img, (fx0, fy0, fx1, fy1) = quadre_apartat
-        _ombra(e, XR - 10, (z0 + z1) / 2, 10, 26, 0.6)
-        e.quad('quadre_apartat', (XR - 3, 56, z0), (XR - 3, 56, z1), (XR - 14, 0, z1), (XR - 14, 0, z0),
+        _ombra(e, (x0 + x1) / 2 - 4, ZW - 10, 24, 8, 0.6)
+        e.quad('quadre_apartat', (x0, 48, ZW - 3), (x1, 48, ZW - 3), (x1, 0, ZW - 13), (x0, 0, ZW - 13),
                tex=(img, (fx0, fy0, fx1, fy1)))
     mobles(e, tex)
     primer_pla(e)
@@ -507,6 +513,8 @@ def bg(cv):
     img, _ = _base()
     cv.img.paste(img)
     cv.P = cv.img.load()
+    x0, _, x1, y1 = _rect_fons(*PL.TELE)                            # el rètol, a 1:1 (projectat no es llegia)
+    PL.text(cv, 'TELE', (x0 + x1 - PL.text_width('TELE')) // 2 + 1, y1 - 7, PL.CREAM, 1.0, lit=0, flat=(58, 48, 38))
 
 
 def _paret_fons(fn):
@@ -530,12 +538,17 @@ def quadre_apartat(cv):
     cv.img.alpha_composite(_diff(c2.img, base))
 
 
+def pantalla_pare(cv):
+    x0, y0, x1, y1 = _rect_fons(PL.TELE[0] + 5, PL.TELE[1] + 5, PL.TELE[2] - 5, PL.TELE[1] + 33)
+    PL.pantalla_pare(cv, x0, y0, x1, y1)
+
+
 PROPS = {
     'quadre': _paret_fons(PL.quadre),
     'caixa_forta': _paret_fons(PL.caixa_forta),
     'caixa_oberta': _paret_fons(PL.caixa_oberta),
     'quadre_apartat': quadre_apartat,
-    'pantalla_pare': _paret_fons(PL.pantalla_pare),
+    'pantalla_pare': pantalla_pare,
 }
 
 
@@ -627,11 +640,11 @@ GEOMETRIA = {
                   'walk': _p((PL.DOOR[0] + PL.DOOR[2]) / 2 - FX, ZW - 24)},
         'calaix': {'rect': _rect_mon(*[(x, TAULA[4] + 4, z) for x, z in _T], *[(x, 0, z) for x, z in _T]),
                    'walk': _p(TAULA[0] + 12, TAULA[1] - 58)},
-        'videotelefon': {'rect': _rect_fons(360, 92, 410, 150), 'walk': _p(190, ZW - 26)},   # (al costat: no tapa la pantalla)
+        'videotelefon': {'rect': _rect_fons(356, 86, 412, 150), 'walk': (322, 199), 'mira': _p(238, ZW - 2)},   # (al costat: no tapa la pantalla)
         'quadre': {'rect': _rect_fons(PL.PIC[0] - 2, PL.PIC[1] - 8, PL.PIC[2] + 2, PL.PIC[3] + 2),
-                   'walk': _p(TAULA[0] - 20, TAULA[1] - 62)},
+                   'walk': (316, 203), 'mira': _p(316, ZW - 2)},
         'caixa_forta': {'rect': _rect_fons(PL.SAFE[0] - 2, PL.SAFE[1] - 2, PL.SAFE[2] + 2, PL.SAFE[3] + 2),
-                        'walk': _p(TAULA[0] - 20, TAULA[1] - 62)},
+                        'walk': (316, 203), 'mira': _p(316, ZW - 2)},
         'bol': {'rect': _rect_mon((BOL[0] - 14, 10, BOL[1]), (BOL[0] + 14, 0, BOL[1])),
                 'walk': _p(BOL[0] + 36, BOL[1] - 14)},
         'pots': {'rect': _rect_fons(150, 36, 288, 125), 'walk': _p(112, ZW - 46)},

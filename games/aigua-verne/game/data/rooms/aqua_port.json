@@ -612,6 +612,10 @@
       "lines": [
         {
           "who": "narrator",
+          "text": "dlg.mapa.aqua.3"
+        },
+        {
+          "who": "narrator",
           "text": "sala.aqua_port.entra.1"
         },
         {
@@ -644,7 +648,17 @@
                 "who": "vet"
               }
             ]
-          }
+          },
+          "stage": [
+            {
+              "who": "iri",
+              "face": "U"
+            },
+            {
+              "who": "vet",
+              "face": "U"
+            }
+          ]
         },
         {
           "who": "player",
@@ -680,7 +694,13 @@
                 }
               ]
             }
-          }
+          },
+          "stage": [
+            {
+              "who": "player",
+              "face": "U"
+            }
+          ]
         }
       ]
     }

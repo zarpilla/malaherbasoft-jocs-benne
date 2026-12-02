@@ -244,8 +244,8 @@ def bales(e):
 def banc(e, tex):
     x0, x1, z0, z1, h = BANC
     e.foscor('ombra_banc', (x0 - 20, 0.5, z1), (x1, 0.5, z1), (x1, 0.5, z0 - 10), (x0 - 20, 0.5, z0 - 10),
-             lambda s, t: 0.55 * min(1.0, s / 20))
-    for lx, lz in ((x0 + 3, z0 + 3), (x0 + 3, z1 - 3)):
+             lambda s, t: 0.55 * min(1.0, s / 20, (z1 - z0 + 10 - t) / 16))
+    for lx, lz in ((x0 + 3, z1 - 3), (x1 - 4, z1 - 3), (x0 + 3, (z0 + z1) / 2), (x0 + 3, z0 + 3), (x1 - 4, z0 + 3)):
         e.caixa('banc', lx - 2.5, lx + 2.5, 0, h - 4, lz - 2.5, lz + 2.5, WOOD, 2.8)
     e.caixa('banc', x0, x1, h - 4, h, z0, z1, WOOD, 3.6, cares={'dalt': {'ramp': WOOD, 'lvl': 4.4}})
     # la caixa d'eines, damunt: el davant amb el dibuix pla
@@ -408,18 +408,19 @@ def feixos(e, mapa):
 def primer_pla(e):
     x0, x1, z0, z1 = PILAR
     e.caixa('primer_pla', x0, x1, 0, HW, z0, z1, WOOD, 1.0,
-            cares={'davant': {'ramp': WOOD, 'lvl': lambda s, t, P: 1.0 + (fbm(s / 3, t / 40, 6) - 0.5) * 0.8
+            cares={'davant': {'ramp': WOOD, 'lvl': lambda s, t, P: 1.7 + (fbm(s / 3, t / 40, 6) - 0.5) * 0.8
                               + (0.8 if s > x1 - x0 - 3 else 0)},
-                   'esquerra': {'ramp': WOOD, 'lvl': lambda s, t, P: 1.6 + (fbm(s / 3, t / 40, 7) - 0.5) * 0.8}})
+                   'esquerra': {'ramp': WOOD, 'lvl': lambda s, t, P: 2.3 + (fbm(s / 3, t / 40, 7) - 0.5) * 0.8}})
     # la biga del davant, de banda a banda, i el tornapuntes del pilar
     e.caixa('primer_pla', -200, XR + 200, HW - 20, HW - 6, z0 + 2, z1 - 2, WOOD, 1.2,
-            cares={'sota': {'ramp': WOOD, 'lvl': 0.6}, 'davant': {'ramp': WOOD, 'lvl': 1.2}})
-    for k in range(8):
-        t0, t1 = k / 8, (k + 1) / 8
-        A = (x0 - 70 * t0, HW - 70 + 56 * t0, (z0 + z1) / 2)
-        B = (x0 - 70 * t1, HW - 70 + 56 * t1, (z0 + z1) / 2)
-        e.caixa('primer_pla', min(A[0], B[0]) - 4, max(A[0], B[0]) + 4, min(A[1], B[1]) - 4, max(A[1], B[1]) + 4,
-                z0 + 5, z1 - 5, WOOD, 1.2)
+            cares={'sota': {'ramp': WOOD, 'lvl': 1.2},
+                   'davant': {'ramp': WOOD, 'lvl': lambda s, t, P: 1.8 + (fbm(s / 40, t / 3, 10) - 0.5) * 0.8}})
+    # (tasca 447) una sola biga recta, del pilar a la biga de dalt: en trossos feia graons
+    zt = z0 + 4
+    def biga(s, t, P):
+        return 1.4 + (fbm(s / 40, t / 3, 9) - 0.5) * 0.8 + (0.8 if t < 1.5 else 0)
+    e.quad('primer_pla', (x0 - 74, HW - 14, zt), (x0 + 2, HW - 78, zt), (x0 + 2, HW - 92, zt), (x0 - 90, HW - 14, zt),
+           ramp=WOOD, lvl=biga, dues_cares=True)
 
 
 def escena(cv, tex, obert=False, mapa=None):
@@ -452,7 +453,7 @@ def escena(cv, tex, obert=False, mapa=None):
                 cares={'sota': {'ramp': WOOD, 'lvl': 1.2}, 'esquerra': {'ramp': WOOD, 'lvl': 2.2},
                        'dreta': {'ramp': WOOD, 'lvl': 1.6}})
     # el terra
-    e.quad('terra', (-200, 0, ZW), (XR + 200, 0, ZW), (XR + 200, 0, zn), (-200, 0, zn), ramp=DIRT, lvl=_palla)
+    e.quad('terra', (-200, 0, ZW), (XR, 0, ZW), (XR, 0, zn), (-200, 0, zn), ramp=DIRT, lvl=_palla)
     # la foscor dels racons
     e.foscor('racons', (0, 0.5, ZW), (XR, 0.5, ZW), (XR, 0.5, zn), (0, 0.5, zn),
              lambda s, t: max(0.55 * max(0.0, 1 - t / 30), 0.6 * max(0.0, 1 - (XR - s) / 60),
@@ -663,7 +664,7 @@ GEOMETRIA = {
         'porta': {'rect': _rect_mon((DOOR[0] - 7, DOOR[2] + 7, ZW), (DOOR[1] + 7, 0, ZW)),
                   'walk': _p(DOOR_C[0], ZW - 12)},
         'tractor': {'rect': _rect_mon(*[_T(lx, y, lz) for lx in (-100, 104) for y in (0, 120) for lz in (-40, 40)]),
-                    'walk': _p(*_T(-10, 0, -78)[::2])},
+                    'walk': (343, 211), 'mira': (395, 206)},
         'llavors': {'rect': _rect_mon((SHELF[0], SHELF_H + 4, SHELF[1] + 40), (SHELF[0], 0, SHELF[2])),
                     # (davant dels sacs de terra, a la dreta: abans, damunt seu; tasca 225)
                     'walk': (150, 224)},

@@ -475,5 +475,20 @@
       ]
     }
   ],
-  "decor": {}
+  "decor": {
+    "preu_64": {
+      "visibleIf": {
+        "var": "preu_aigua",
+        "op": "==",
+        "value": 64
+      }
+    },
+    "preu_97": {
+      "visibleIf": {
+        "var": "preu_aigua",
+        "op": "==",
+        "value": 97
+      }
+    }
+  }
 }

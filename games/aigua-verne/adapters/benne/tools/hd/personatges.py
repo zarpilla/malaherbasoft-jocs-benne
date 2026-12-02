@@ -1379,19 +1379,19 @@ def bru_over(fg, p, spec):
     lift = getattr(p, 'lift', [0, 0])
     if p.f == 'D':
         sway = (lift[1] - lift[0]) * 0.3
-        fg.poly([(18.0, 33 + b), (31.0, 33 + b), (32.6, 46 + b), (33.0 + sway, 69 + b), (16.0 + sway, 69 + b),
+        fg.poly([(18.0, 33 + b), (31.0, 33 + b), (32.6, 46 + b), (33.0 + sway, 59 + b), (16.0 + sway, 59 + b),
                  (16.4, 46 + b)], APRON, 2.6, amp=0.8, cont=(0.2, 0.9),
                 normal=lambda x, y: (max(-1, min(1, (x - 24.5) / 10)), 0.0, 0.8))
         fg.line(19, 33 + b, 21, 27 + b, APRON, 1.8); fg.line(30, 33 + b, 28, 27 + b, APRON, 1.8)
-        for y in range(48 + b, 69 + b):                                             # rascades i cremades
+        for y in range(48 + b, 59 + b):                                             # rascades i cremades
             fg.shade(21, y, -0.5, APRON)
-        for x, y in ((27, 52), (20, 60), (29, 63)):
+        for x, y in ((27, 52), (20, 54), (29, 56)):
             fg.px(x, y + b, APRON, 1.0)
         for x in range(17, 33):
             fg.px(x, 47 + b, BELT, 1.8)
     elif p.f == 'L':
         k = min(leg[1][0] for leg in p.legs)
-        fg.poly([(19.4, 33 + b), (22.0, 33 + b), (22.0, 69 + b), (min(18.0, k - 1.0), 69 + b), (18.6, 46 + b)],
+        fg.poly([(19.4, 33 + b), (22.0, 33 + b), (22.0, 59 + b), (min(18.0, k - 1.0), 59 + b), (18.6, 46 + b)],
                 APRON, 2.6, amp=0.8, cont=(0.2, 0.9))
         fg.line(20, 33 + b, 27, 27 + b, APRON, 1.8)
         for x in range(19, 32):

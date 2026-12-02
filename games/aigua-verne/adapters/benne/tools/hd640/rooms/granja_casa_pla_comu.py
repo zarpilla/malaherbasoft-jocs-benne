@@ -28,8 +28,9 @@ VP = (320, 112)                   # el punt de fuga
 DOOR = (292, 81, 352, FLOOR_Y)    # la porta del pati
 WIN = (572, 50, 624, 128)         # el finestró del despatx
 DESK = (430, 167, 562, 220)       # la taula del despatx (x0, dalt de la part de darrere, x1, peus del davant)
-PIC = (464, 74, 512, 134)         # el quadre de la mare
-SAFE = (474, 88, 502, 120)        # la caixa forta (a la paret, darrere el quadre)
+PIC = (442, 74, 490, 134)         # el quadre de la mare
+SAFE = (452, 88, 480, 120)        # la caixa forta (a la paret, darrere el quadre)
+TELE = (366, 88, 410, 148)        # el videotelèfon
 HEARTH = (20, 144)                # la campana del foc a terra (x0, x1 de baix)
 MANTEL_Y = 96
 SINK = (194, 238)
@@ -347,21 +348,20 @@ def door(cv):
 def videotelefon(cv):
     """El videotelèfon vell: una caixa de plàstic crema groguenc, amb la pantalla de tub, el teclat i l'auricular
     penjat al costat amb el fil d'espiral."""
-    x0, y0, x1, y1 = 370, 96, 406, 146
+    x0, y0, x1, y1 = TELE
     cv.rect(x0 + 2, y0 + 2, x1 + 2, y1 + 2, BLACKT, 1.0)                     # l'ombra a la paret
     cv.darken(x0 + 2, y1 + 1, x1 + 3, y1 + 3, 0.6)
     cv.rect(x0, y0, x1, y1, CREAM, lambda x, y: 3.4 + (x - x0) * 0.02 + (0.8 if y == y0 else 0) - (1.0 if x == x1 else 0))
     outline(cv, x0, y0, x1, y1, CREAM[0])
-    cv.rect(x0 + 4, y0 + 4, x1 - 4, y0 + 24, BLACKT, 1.4)                    # la pantalla
-    cv.rect(x0 + 5, y0 + 5, x1 - 5, y0 + 23, CRT, lambda x, y: 1.4 + 0.8 * (1 - ((x - x0 - 18) / 14) ** 2 - ((y - y0 - 14) / 10) ** 2))
+    cv.rect(x0 + 3, y0 + 3, x1 - 3, y0 + 35, BLACKT, 1.4)                    # la pantalla
+    cv.rect(x0 + 4, y0 + 4, x1 - 4, y0 + 34, CRT, lambda x, y: 1.4 + 0.8 * (1 - ((x - x0 - 22) / 18) ** 2 - ((y - y0 - 19) / 15) ** 2))
     cv.put(x0 + 7, y0 + 7, CRT, 4.4)
     cv.put(x0 + 8, y0 + 7, CRT, 3.6)
-    for j in range(3):                                                       # el teclat
+    for j in range(2):                                                       # el teclat
         for i in range(3):
-            cv.rect(x0 + 6 + i * 6, y0 + 29 + j * 5, x0 + 9 + i * 6, y0 + 31 + j * 5, CREAM,
-                    lambda x, y: 4.4 - (y - y0 - 29 - j * 5) * 0.6)
-    cv.rect(x1 - 7, y0 + 29, x1 - 5, y0 + 31, REDT, 3.6)                    # el botó vermell
-    text(cv, 'TELE', x0 + 6, y1 - 6, CREAM, 1.0, lit=0, flat=(110, 100, 84))
+            cv.rect(x0 + 6 + i * 7, y0 + 38 + j * 5, x0 + 10 + i * 7, y0 + 41 + j * 5, CREAM,
+                    lambda x, y: 4.6 - (y - y0 - 38 - j * 5) * 0.7)
+    cv.rect(x1 - 9, y0 + 38, x1 - 6, y0 + 41, REDT, 3.6)                    # el botó vermell
     # l'auricular, penjat a l'esquerra, i el fil d'espiral
     cv.rect(x0 - 7, y0 + 6, x0 - 2, y0 + 38, CREAM, lambda x, y: 3.6 + (x - x0 + 7) * 0.2)
     cv.rect(x0 - 8, y0 + 4, x0 - 2, y0 + 9, CREAM, 4.2)
@@ -378,26 +378,26 @@ def videotelefon(cv):
 SCRN = [(16, 34, 38), (30, 62, 66), (52, 98, 100), (88, 144, 140), (142, 196, 184), (204, 236, 220)]
 
 
-def pantalla_pare(cv):
+def pantalla_pare(cv, x0, y0, x1, y1):
     """La pantalla del videotelèfon encesa, mentre s'hi parla amb el pare: la llum verdosa del tub i, a dins, en
-    Quim a la residència: el cap calb, amb dues bandes de cabell blanc, ulleres i la jaqueta de punt fosca."""
-    x0, y0, x1, y1 = 375, 101, 401, 119
-    cx = (x0 + x1) // 2
-    cv.rect(x0, y0, x1, y1, SCRN, lambda x, y: 2 if abs(x - cx) < 9 and y < y1 - 3 else 1)   # el fons de la residència
-    fx, fy = cx, y0 + 8
-    cv.poly([(fx - 11, y1 + 1), (fx + 11, y1 + 1), (fx + 7, fy + 6), (fx - 7, fy + 6)], SCRN, 0)   # la jaqueta
-    cv.rect(fx - 1, fy + 6, fx + 1, y1, SCRN, 3)                                # la camisa
-    cv.disc(fx, fy, 5, 6, SCRN, lambda nx, ny: 4 if nx > -0.4 else 3)            # la cara
-    for sx in (fx - 6, fx - 5, fx + 5, fx + 6):                                 # el cabell blanc dels costats
-        cv.rect(sx, fy - 3, sx, fy + 1, SCRN, 5)
-    cv.rect(fx - 4, fy - 1, fx - 1, fy - 1, SCRN, 0)                            # les ulleres
-    cv.rect(fx + 1, fy - 1, fx + 4, fy - 1, SCRN, 0)
-    cv.flat(fx - 2, fy, (14, 30, 30))
-    cv.flat(fx + 2, fy, (14, 30, 30))
-    cv.rect(fx - 1, fy + 3, fx + 1, fy + 3, SCRN, 1)                            # la boca
+    Quim de prop: el cap calb, amb dues bandes de cabell blanc, celles i bigoti blancs, ulleres i la jaqueta fosca.
+    A 1:1, en coordenades de sala (projectat, no s'entenia: tasca 442)."""
+    cx, fy = (x0 + x1) // 2, (y0 + y1) // 2
+    cv.rect(x0, y0, x1, y1, SCRN, lambda x, y: 2 if abs(x - cx) < 10 else 1, lit=0)            # el fons de la residència
+    cv.rect(cx - 9, fy + 8, cx + 9, y1, SCRN, 0, lit=0)                          # la jaqueta
+    cv.rect(cx - 2, fy + 7, cx + 2, y1, SCRN, 3, lit=0)                           # la camisa
+    cv.disc(cx, fy, 6, 8, SCRN, lambda nx, ny: 4 if nx > -0.5 else 3, lit=0)       # la cara
+    for sx in (cx - 7, cx - 6, cx + 6, cx + 7):                                   # el cabell blanc dels costats
+        cv.rect(sx, fy - 3, sx, fy + 2, SCRN, 5, lit=0)
+    for ex in (cx - 3, cx + 3):                                                   # les ulleres
+        cv.rect(ex - 2, fy - 2, ex + 2, fy + 1, SCRN, 0, lit=0)
+        cv.rect(ex - 1, fy - 1, ex + 1, fy, SCRN, 5, lit=0)
+        cv.flat(ex, fy, (14, 30, 30))
+    cv.rect(cx, fy + 1, cx, fy + 3, SCRN, 3, lit=0)                               # el nas
+    cv.rect(cx - 3, fy + 4, cx + 3, fy + 4, SCRN, 5, lit=0)                       # el bigoti
+    cv.rect(cx - 2, fy + 6, cx + 2, fy + 6, SCRN, 1, lit=0)                       # la boca
     cv.put(x0 + 2, y0 + 2, SCRN, 5)                                             # la lluentor del vidre
     cv.put(x0 + 3, y0 + 2, SCRN, 5)
-
 
 
 def desk(cv):
@@ -502,7 +502,7 @@ def sunbeam(cv):
 
 def calendari(cv):
     """Un calendari de fa sis anys, amb un núvol dibuixat a mà sobre un dia."""
-    x0, y0 = 420, 64
+    x0, y0 = 415, 64
     cv.rect(x0, y0, x0 + 24, y0 + 34, PAPER, lambda x, y: 4.6 - (y - y0) * 0.01)
     cv.rect(x0, y0, x0 + 24, y0 + 12, BLUE, lambda x, y: 2.4 + (fbm(x / 4, y / 4, 2) - 0.5), lit=1.0)
     cv.disc(x0 + 12, y0 + 6, 4, 3, PAPER, 5.0)

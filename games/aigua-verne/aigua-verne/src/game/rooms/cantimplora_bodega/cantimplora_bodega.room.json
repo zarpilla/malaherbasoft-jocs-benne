@@ -164,12 +164,12 @@
         }
       ],
       "walkToPoint": {
-        "x": 467,
-        "y": 159
+        "x": 500,
+        "y": 162
       },
       "lookAtPoint": {
-        "x": 466,
-        "y": 155
+        "x": 464,
+        "y": 154
       }
     },
     {
@@ -748,8 +748,8 @@
     {
       "instanceId": "tomas-1",
       "definition": "tomas/tomas.character.json",
-      "x": 453,
-      "y": 183,
+      "x": 588,
+      "y": 195,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

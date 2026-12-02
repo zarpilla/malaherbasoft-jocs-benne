@@ -173,6 +173,7 @@
         "trucada_activa": false,
         "trucada_feta": false,
         "trucant_pare": false,
+        "aval_deduit": false,
         "verdant_oberta": false,
         "verne_brut": false,
         "vestit_agafat": false,
@@ -2039,16 +2040,48 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.aqua_fons.porta_juana.2"
+                    "text": "sala.aqua_fons.porta_juana.2",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 550,
+                          "y": 225
+                        }
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
                     "text": "sala.aqua_fons.porta_juana.3",
-                    "sound": "trampa"
+                    "sound": "trampa",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "shake": 0.25
+                      }
+                    ]
                   },
                   {
                     "who": "player",
-                    "text": "sala.aqua_fons.porta_juana.4"
+                    "text": "sala.aqua_fons.porta_juana.4",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "who": "player",
+                        "face": "D"
+                      }
+                    ]
                   }
                 ],
                 "goTo": "casa_juana",
@@ -2281,14 +2314,39 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.aqua_fons.sorra.franja.1"
+                    "text": "sala.aqua_fons.sorra.franja.1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 474,
+                          "y": 251
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
                     "text": "sala.aqua_fons.sorra.2",
                     "if": {
                       "flag": "cal_sorra"
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -2296,7 +2354,19 @@
                     "if": {
                       "flag": "cal_sorra",
                       "is": false
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -3018,6 +3088,10 @@
             "lines": [
               {
                 "who": "narrator",
+                "text": "dlg.mapa.aqua.3"
+              },
+              {
+                "who": "narrator",
                 "text": "sala.aqua_port.entra.1"
               },
               {
@@ -3050,7 +3124,17 @@
                       "who": "vet"
                     }
                   ]
-                }
+                },
+                "stage": [
+                  {
+                    "who": "iri",
+                    "face": "U"
+                  },
+                  {
+                    "who": "vet",
+                    "face": "U"
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -3086,7 +3170,13 @@
                       }
                     ]
                   }
-                }
+                },
+                "stage": [
+                  {
+                    "who": "player",
+                    "face": "U"
+                  }
+                ]
               }
             ]
           }
@@ -6284,7 +6374,46 @@
               },
               {
                 "who": "narrator",
-                "text": "sala.ferrum_carrer.entra.4"
+                "text": "sala.ferrum_carrer.entra.4",
+                "stage": [
+                  {
+                    "who": "player",
+                    "walk": {
+                      "x": 150,
+                      "y": 226
+                    }
+                  },
+                  {
+                    "who": "player",
+                    "face": "R"
+                  },
+                  {
+                    "who": "rosa",
+                    "face": "L"
+                  },
+                  {
+                    "who": "tomas",
+                    "at": {
+                      "x": 88,
+                      "y": 163
+                    },
+                    "visible": true
+                  },
+                  {
+                    "who": "tomas",
+                    "face": "R"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "tomas",
+                    "face": "U"
+                  },
+                  {
+                    "who": "tomas",
+                    "visible": false
+                  }
+                ]
               }
             ]
           }
@@ -10608,11 +10737,31 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.granja_pati.porta_graner.precinte.3"
+                    "text": "sala.granja_pati.porta_graner.precinte.3",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.granja_pati.porta_graner.precinte.4"
+                    "text": "sala.granja_pati.porta_graner.precinte.4",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "prop": "precinte",
+                        "visible": true
+                      },
+                      {
+                        "prop": "precinte_verd",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -10620,7 +10769,17 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.granja_pati.porta_graner.precinte.11"
+                    "text": "sala.granja_pati.porta_graner.precinte.11",
+                    "stage": [
+                      {
+                        "prop": "precinte",
+                        "visible": false
+                      },
+                      {
+                        "prop": "precinte_verd",
+                        "visible": false
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -10686,11 +10845,31 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.granja_pati.porta_graner.precinte.7"
+                    "text": "sala.granja_pati.porta_graner.precinte.7",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "precinte",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "player",
-                    "text": "sala.granja_pati.porta_graner.precinte.8"
+                    "text": "sala.granja_pati.porta_graner.precinte.8",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "prop": "precinte",
+                        "visible": false
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -11135,6 +11314,88 @@
                   "push"
                 ],
                 "if": {
+                  "all": [
+                    {
+                      "flag": "bomba_llegida",
+                      "is": false
+                    },
+                    {
+                      "hasItem": "tornavis_flor"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.granja_pati.bomba.1",
+                    "sound": "cargols",
+                    "stage": [
+                      {
+                        "prop": "bomba_oberta",
+                        "visible": true
+                      }
+                    ]
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.granja_pati.bomba.2"
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.granja_pati.bomba.3"
+                  },
+                  {
+                    "who": "narrator",
+                    "text": "sala.granja_pati.bomba.4",
+                    "sound": "bomba"
+                  },
+                  {
+                    "who": "iri",
+                    "text": "sala.granja_pati.bomba.5",
+                    "if": {
+                      "all": [
+                        {
+                          "inRoom": "granja_pati",
+                          "who": "iri"
+                        },
+                        {
+                          "inRoom": "granja_pati",
+                          "who": "vet"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "text": "sala.granja_pati.bomba.6",
+                    "if": {
+                      "all": [
+                        {
+                          "inRoom": "granja_pati",
+                          "who": "iri"
+                        },
+                        {
+                          "inRoom": "granja_pati",
+                          "who": "vet"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "bomba_llegida"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "open",
+                  "use",
+                  "pull",
+                  "push"
+                ],
+                "if": {
                   "flag": "bomba_llegida",
                   "is": false
                 },
@@ -11372,6 +11633,17 @@
           "bomba_oberta": {
             "visibleIf": {
               "flag": "bomba_llegida"
+            }
+          },
+          "precinte_verd": {
+            "visibleIf": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": "<",
+                  "value": 0
+                }
+              ]
             }
           }
         },
@@ -13958,7 +14230,7 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.mapa.aqua.3",
+                "text": "",
                 "stage": [
                   {
                     "who": "player",
@@ -14903,7 +15175,22 @@
             ]
           }
         ],
-        "decor": {}
+        "decor": {
+          "preu_64": {
+            "visibleIf": {
+              "var": "preu_aigua",
+              "op": "==",
+              "value": 64
+            }
+          },
+          "preu_97": {
+            "visibleIf": {
+              "var": "preu_aigua",
+              "op": "==",
+              "value": 97
+            }
+          }
+        }
       },
       "verdant_residencia": {
         "name": "sala.verdant_residencia.nom",
@@ -20204,18 +20491,36 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.bru.canalla.2"
+                "text": "dlg.bru.canalla.2",
+                "stage": [
+                  {
+                    "who": "bru",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "bru",
                 "text": "dlg.bru.canalla.mosca",
                 "if": {
                   "flag": "mosca_contractada"
-                }
+                },
+                "stage": [
+                  {
+                    "who": "bru",
+                    "lookAt": "player"
+                  }
+                ]
               },
               {
                 "who": "bru",
-                "text": "dlg.bru.canalla.3"
+                "text": "dlg.bru.canalla.3",
+                "stage": [
+                  {
+                    "who": "bru",
+                    "lookAt": "player"
+                  }
+                ]
               },
               {
                 "who": "bru",
@@ -24388,9 +24693,18 @@
                     {
                       "flag": "sac4_agafat",
                       "is": false
+                    },
+                    {
+                      "flag": "aval_deduit",
+                      "is": false
                     }
                   ]
-                }
+                },
+                "effects": [
+                  {
+                    "setFlag": "aval_deduit"
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -24404,9 +24718,18 @@
                     },
                     {
                       "flag": "sac4_agafat"
+                    },
+                    {
+                      "flag": "aval_deduit",
+                      "is": false
                     }
                   ]
-                }
+                },
+                "effects": [
+                  {
+                    "setFlag": "aval_deduit"
+                  }
+                ]
               }
             ],
             "effects": [
@@ -24438,9 +24761,18 @@
                     {
                       "flag": "sac4_agafat",
                       "is": false
+                    },
+                    {
+                      "flag": "aval_deduit",
+                      "is": false
                     }
                   ]
-                }
+                },
+                "effects": [
+                  {
+                    "setFlag": "aval_deduit"
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -24454,9 +24786,18 @@
                     },
                     {
                       "flag": "sac4_agafat"
+                    },
+                    {
+                      "flag": "aval_deduit",
+                      "is": false
                     }
                   ]
-                }
+                },
+                "effects": [
+                  {
+                    "setFlag": "aval_deduit"
+                  }
+                ]
               }
             ],
             "effects": [
@@ -24485,9 +24826,18 @@
                     {
                       "flag": "sac4_agafat",
                       "is": false
+                    },
+                    {
+                      "flag": "aval_deduit",
+                      "is": false
                     }
                   ]
-                }
+                },
+                "effects": [
+                  {
+                    "setFlag": "aval_deduit"
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -24501,9 +24851,18 @@
                     },
                     {
                       "flag": "sac4_agafat"
+                    },
+                    {
+                      "flag": "aval_deduit",
+                      "is": false
                     }
                   ]
-                }
+                },
+                "effects": [
+                  {
+                    "setFlag": "aval_deduit"
+                  }
+                ]
               }
             ],
             "effects": [
@@ -26797,15 +27156,33 @@
             "lines": [
               {
                 "who": "nil",
-                "text": "dlg.nil.hola.1"
+                "text": "dlg.nil.hola.1",
+                "stage": [
+                  {
+                    "who": "nil",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "player",
-                "text": "dlg.nil.hola.2"
+                "text": "dlg.nil.hola.2",
+                "stage": [
+                  {
+                    "who": "nil",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "nil",
-                "text": "dlg.nil.hola.3"
+                "text": "dlg.nil.hola.3",
+                "stage": [
+                  {
+                    "who": "nil",
+                    "lookAt": "player"
+                  }
+                ]
               }
             ],
             "goto": "menu"
@@ -27382,6 +27759,16 @@
               {
                 "who": "quim",
                 "text": "dlg.pare.adeu.1"
+              },
+              {
+                "who": "narrator",
+                "text": "",
+                "stage": [
+                  {
+                    "prop": "pantalla_pare",
+                    "visible": false
+                  }
+                ]
               }
             ],
             "effects": [
@@ -30909,19 +31296,19 @@
       "dlg.juana.recorda.4": "La carta per a en Ramon ja la porteu.",
       "dlg.juana.adeu.1": "Si torneu, porteu-me sorra de Terra-2. Per comparar.",
       "dlg.mapa.inici.1": "On anem?",
-      "dlg.mapa.terra2.1": "Rumb a Terra-2 · tres hores",
+      "dlg.mapa.terra2.1": "Rumb a Terra-2",
       "dlg.mapa.terra2.2": "La Cantimplora tus, tremola, s'enlaira...",
       "dlg.mapa.terra2.3": "...i aterra al port, entre una nuvolada de pols.",
       "dlg.mapa.terra2.4": "La Vet ja és a bord: puja sempre abans d'enlairar-se.",
-      "dlg.mapa.aqua.1": "Rumb a Aqua · nou hores",
+      "dlg.mapa.aqua.1": "Rumb a Aqua",
       "dlg.mapa.aqua.2": "La Cantimplora tus, tremola, s'enlaira...",
       "dlg.mapa.aqua.3": "...i aterra al port d'Aqua, entre una nuvolada de sal.",
       "dlg.mapa.aqua.4": "La Vet ja és a bord: puja sempre abans d'enlairar-se.",
-      "dlg.mapa.ferrum.1": "Rumb a Ferrum · sis hores",
+      "dlg.mapa.ferrum.1": "Rumb a Ferrum",
       "dlg.mapa.ferrum.2": "La Cantimplora tus, tremola, s'enlaira...",
       "dlg.mapa.ferrum.3": "...i aterra a Ferrum, entre fum i xemeneies.",
       "dlg.mapa.ferrum.4": "La Vet ja és a bord: puja sempre abans d'enlairar-se.",
-      "dlg.mapa.verdant.1": "Rumb a Verdant · cinc hores",
+      "dlg.mapa.verdant.1": "Rumb a Verdant",
       "dlg.mapa.verdant.2": "La Cantimplora tus, tremola, s'enlaira...",
       "dlg.mapa.verdant.3": "...i aterra a Verdant, en una pista de gespa artificial.",
       "dlg.mapa.verdant.4": "La Vet ja és a bord: puja sempre abans d'enlairar-se.",
@@ -31121,7 +31508,7 @@
       "dlg.bru.opt.juana": "La Juana diu que et deu una cervesa. D'aigua.",
       "dlg.bru.opt.adeu": "Fins ara, Ramon.",
       "dlg.bru.canalla.1": "Ho he vist.",
-      "dlg.bru.canalla.2": "En Ramon mira per la finestra, una estona.",
+      "dlg.bru.canalla.2": "En Ramon mira pel vidre de la porta, una estona.",
       "dlg.bru.canalla.3": "Bé. Ara parlem.",
       "dlg.bru.canalla.4": "Els motlles, els tinc. Fondre les claus, sé fer-ho. Les vaig fondre fa vint anys.",
       "dlg.bru.canalla.5": "Però la meva filla, la Lia, treballa al palau del Magnat. El Magnat contracta els fills dels que fem vaga. Diu que és per donar-nos feina.",
@@ -31816,7 +32203,7 @@
       "preu.comunicador.112": "112 crèdits el litre. I pujant.",
       "preu.panell": "AIGUA VERNE. Un litre, i la fletxa. Avui, cap avall.",
       "preu.comunicador": "Baixant. Que no pari.",
-      "preu.xifra": "AIGUA VERNE · {preu_aigua} ₡",
+      "preu.xifra": "AIGUA VERNE · {preu_aigua} crèdits",
       "ui.verb.give": "Dona",
       "ui.verb.give.prep": "a",
       "ui.verb.pickUp": "Agafa",
@@ -32622,7 +33009,7 @@
       "sala.granja_pati.entra.7": "Per vendre-la cal l'escriptura. Que és en algun racó de la casa del pare.",
       "sala.granja_pati.entra.8": "Del pare, que ho guarda tot.",
       "sala.granja_pati.entra.9": "Tot.",
-      "sala.granja_pati.entra.10": "(El retrat rodó, amb la cara de qui jugues, canvia de protagonista. Totes dues poden fer coses, i es poden donar el que porten.)",
+      "sala.granja_pati.entra.10": "(El retrat rodó, amb la cara de l'altra protagonista, hi canvia. Totes dues poden fer coses, i es poden donar el que porten.)",
       "sala.granja_pati.porta_casa.1": "La porta de casa. El pare no la tancava mai: «Si algú vol entrar, que entri, que no hi ha res a robar.»",
       "sala.granja_pati.porta_graner.1": "El graner. Hi dormen el tractor de l'avi i les llavors del pare.",
       "sala.granja_pati.cami_port.1": "El camí del port. Allà hi ha la Cantimplora, aparcada i rovellant-se.",
@@ -32749,7 +33136,7 @@
       "sala.aqua_fons.nanses.1": "Nanses. Trampes de peixos. Esperant peixos des de fa anys. Com nosaltres l'aigua.",
       "sala.aqua_fons.nanses.2": "Ja n'he trepitjat una. Prou.",
       "sala.aqua_fons.nanses.3": "Millor no tocar-les. Fan cara de mossegar.",
-      "sala.aqua_fons.boies.1": "Boies de mesurar, clavades a la sorra, amb números pintats: 40, 38, 36, 34... Cada una, més avall que l'anterior.",
+      "sala.aqua_fons.boies.1": "Boies de mesurar, clavades a la sorra, amb números pintats: 36, 34, 32. Cada una, més avall que l'anterior.",
       "sala.aqua_fons.boies.2": "Algú mesura com baixa el mar. Dos metres cada vegada.",
       "sala.aqua_fons.bassal.1": "L'última aigua del mar d'Aqua. Hi cap una gavina. Si s'aprima.",
       "sala.aqua_fons.bassal.2": "No. És l'última. Que es quedi on és.",

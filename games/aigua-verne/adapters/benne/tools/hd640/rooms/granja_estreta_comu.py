@@ -248,7 +248,7 @@ def graner(cv, wet=False, tancat=False):
     # la porta gran, oberta: dins, la penombra, i el tractor vermell de l'avi
     dx0, dx1, dtop = 516, 600, 118
     if tancat:
-        precinte(cv, dx0, dx1, dtop, base, dw)
+        precinte(cv, dx0, dx1, dtop, base, dw, verd=tancat == 'verd')
     else:
         _porta_oberta(cv, dx0, dx1, dtop, base, dw)
     cv.rect(dx1 + 1, dtop, dx1 + 3, base, GREYW, 2.2)                              # el marc
@@ -268,7 +268,7 @@ def graner(cv, wet=False, tancat=False):
         cv.line(504 + k, 128, 504 + k * 1.4, 120, IRONR, 3.6)
 
 
-def precinte(cv, dx0, dx1, dtop, base, dw=0.0):
+def precinte(cv, dx0, dx1, dtop, base, dw=0.0, verd=False):
     """La porta del graner tancada (les dues fulles de taulons, amb la Z), i el precinte de Verne: un cadenat blanc
     amb la ranura i el llum vermell, a la balda del mig, i el paper groc enganxat a la fulla de la dreta."""
     xm = (dx0 + dx1) // 2
@@ -290,8 +290,9 @@ def precinte(cv, dx0, dx1, dtop, base, dw=0.0):
     cv.disc(xm, cy + 7, 1.6, 2, BLUE, 2.6, lit=0)                                   # la gota
     for y in range(cy + 9, cy + 12):                                                 # el llum, vermell
         for x in range(xm + 3, xm + 6):
-            cv.flat(x, y, (255, 70, 50) if (x, y) != (xm + 3, cy + 9) else (255, 190, 170))
-    cv.glow(xm + 4, cy + 10, 5, (255, 60, 40), 0.5)
+            cv.flat(x, y, ((60, 255, 90) if verd else (255, 70, 50)) if (x, y) != (xm + 3, cy + 9) else
+                    (200, 255, 210) if verd else (255, 190, 170))
+    cv.glow(xm + 4, cy + 10, 8 if verd else 5, (60, 255, 90) if verd else (255, 60, 40), 0.7 if verd else 0.5)
     # el paper groc del precinte, a la fulla de la dreta (amb les ratlles de lletra i la signatura)
     px0, py0, px1, py1 = xm + 12, dtop + 14, xm + 30, dtop + 38
     cv.rect(px0 + 1, py0 + 1, px1 + 1, py1 + 1, BLACKT, 1.0)                        # l'ombra

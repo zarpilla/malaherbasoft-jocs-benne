@@ -407,7 +407,14 @@ def bomba_oberta(cv):
     cv.img.alpha_composite(_diff(c2.img, base))
 
 
-PROPS = {'precinte': precinte, 'bomba_oberta': bomba_oberta}
+def precinte_verd(cv):
+    """El mateix, mentre el cadenat acaba de llegir l'escriptura: el llum, verd (tasca 505)."""
+    _, e = _base()
+    tancat = _pla(lambda c: G.graner(c, tancat='verd'))
+    cv.img.alpha_composite(e.capa(G._diff(tancat, _textures()['graner']), {'graner'}))
+
+
+PROPS = {'precinte': precinte, 'precinte_verd': precinte_verd, 'bomba_oberta': bomba_oberta}
 
 
 def _frames_pols():
@@ -508,7 +515,7 @@ GEOMETRIA = {
                        'walk': _p(_PORTA[0] + NF[0] * 26, _PORTA[2] + NF[2] * 26)},
         # tot el graner (de lluny, la porta sola és massa petita per encertar-la)
         'porta_graner': {'rect': _rect((GRANER_X - 140, 120, GRANER_Z), (GRANER_X + 84, 0, GRANER_Z)),
-                         'walk': _p(GRANER_X, 1272)},
+                         'walk': (948, 169), 'mira': (934, 163)},   # (a la dreta del paper i del cadenat, mirant-los: 505)
         # el rètol PORT i el tros del camí de terra que hi arriba (tasca 221: el rètol sol era massa petit)
         'cami_port': {'rect': (1190, 180, ROOM_W - 1, 258), 'walk': _p(760, 640)},
         'senyal_port': {'rect': _rect((SENYAL_PORT[0] - 22, 40, SENYAL_PORT[2]), (SENYAL_PORT[0] + 22, 0, SENYAL_PORT[2])),

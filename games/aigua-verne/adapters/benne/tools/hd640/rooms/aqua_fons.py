@@ -96,7 +96,7 @@ def _a_z(u, z, y=0.0):
 
 ZCAMI = 740.0                                      # fins on es camina (més enllà, el personatge seria massa petit)
 CIST = (_a_z(205, 790), 790.0)                     # la cistella, penjada de la grua (que treu el braç per damunt)
-BOIES = [(*_mon(272, 226), '1', 1.0, 0.06), (*_mon(352, 203), '2', 0.95, -0.08), (*_mon(424, 213), '3', 1.0, 0.04)]
+BOIES = [(*_mon(272, 226), '36', 1.0, 0.06), (*_mon(352, 203), '34', 0.95, -0.08), (*_mon(430, 229), '32', 1.0, 0.04)]
 POOL = (*_mon(398, 238), 58.0, 30.0)               # el bassal: el centre (x, z) i els semieixos
 BEACH = (*_mon(500, 245), 44.0, 24.0)              # la platja de sorra fina
 OSSOS = _mon(280, 246)
@@ -119,6 +119,7 @@ def casa_mon(fx, fy):
 
 
 BARRIL = _add(casa_mon(F.DOOR[0] - 30, F.GUNWALE), CASA_N, 26)
+TRAMPES = (_mon(572, 221), _mon(604, 214))          # dues nanses al costat de la porta de la Juana
 BANC = _add(casa_mon(F.DOOR[2] + 30, F.GUNWALE), CASA_N, 22)
 
 
@@ -186,7 +187,6 @@ def _casa_pla(cv, llum=True):
         F.casa(cv)
     finally:
         F.W = w0
-    F.antena(cv)
     F.xemeneia(cv)
     F.porta(cv)
     if llum:
@@ -198,9 +198,10 @@ def _textures():
     return {
         'casa': _pla(_casa_pla, CASA_X1 + 4),
         'cistella': _pla(lambda cv: amb_contorn(cv, F.cistella)),
-        'boies': [_pla(lambda cv, n=n, h=h, l=l: amb_contorn(cv, lambda c: F.boia(c, 100, 150, n, h=round(46 * h), lean=l)))
+        'boies': [_pla(lambda cv, n=n, h=h, l=l: amb_contorn(cv, lambda c: F.boia(c, 100, 150, '', h=round(46 * h), lean=l)))
                   for (_, _, n, h, l) in BOIES],
         'nanses': _pla(F.nanses),
+        'trampes': [_pla(lambda cv, w=w, a=a: F.nansa(cv, 60 - w // 2, 50, w, 15, ang=a), 120) for w, a in ((36, -0.08), (30, 0.1))],
         'ossos': _pla(F.ossos),
         'regla': _pla(lambda cv: F.regla(cv, 100)),
         'defenses': _pla(F.defenses),
@@ -480,6 +481,15 @@ def boies(e, tex):
     for k, (bx, bz, n, h, lean) in enumerate(BOIES):
         _ombra(e, bx, bz, 14, 8, 0.6)
         e.sprite(f'boia{k}', tex['boies'][k], (100, 150), (bx, 0, bz), escala_img=1.15)
+        # el número, a 1:1 damunt de la franja blanca (dibuixat amb la boia, la perspectiva el desfeia)
+        cv = Canvas(12, 8, light=LIGHT, transparent=True)
+        text(cv, n, 1, 1, None, 0, flat=BLACKT[0])
+        num = cv.img.crop(cv.img.getbbox())
+        y = (round(46 * h) - 16) * 1.15
+        c, s_ = math.cos(CAM.yaw), math.sin(CAM.yaw)
+        dx = lean * y
+        peu = (bx + dx * c, y, bz - dx * s_)
+        e.sprite(f'boia{k}', num, (num.width / 2 / e.S, num.height / 2 / e.S), peu, escala_img=1 / CAM.escala(peu))
 
 
 def ossos(e, tex):
@@ -496,6 +506,28 @@ def casa(e, tex):
     P0, P1 = casa_mon(CASA_X0, CASA_Y0), casa_mon(CASA_X1, CASA_Y0)
     P2, P3 = casa_mon(CASA_X1, CASA_Y1), casa_mon(CASA_X0, CASA_Y1)
     e.quad('casa', P0, P1, P2, P3, tex=(tex['casa'], (CASA_X0, CASA_Y0, CASA_X1, CASA_Y1)))
+    # el cantell de popa: una taula dreta, que tanca el casc
+    xf = CASA_X1 - 1
+    e.cable('casa', [casa_mon(xf, F._keel(xf) - 1), casa_mon(xf, F.GUNWALE)], WOODG, 2.2, gruix=6.0)
+    # l'antena (d'una peça, clavada a la quilla) i el cable fins al capell de la xemeneia
+    xa, ya = 560, 34
+    e.cable('casa', [casa_mon(xa, F._keel(xa) + 1), casa_mon(xa, ya)], STEELA, 2.6, gruix=3.0)
+    for k in range(4):
+        y, w = ya + 4 + k * 10, 4 + k * 1.6
+        e.cable('casa', [casa_mon(xa - w, y), casa_mon(xa + w, y)], STEELA, 2.8, gruix=2.0)
+    e.cable('casa', [casa_mon(xa, 46), casa_mon((xa + F.CHIMNEY[0]) / 2, 59), casa_mon(*F.CHIMNEY)], STEELA, 2.2, gruix=1.2)
+    # el marc de la porta, de gruix: surt del casc i en segueix la fuga; a sota, el graó de pedra
+    dx0, dy0, dx1, dy1 = F.DOOR
+    X0, X1 = casa_mon(dx0, 0)[0], casa_mon(dx1, 0)[0]
+    zc, y1 = B0[1], casa_mon(0, dy0)[1]
+    for a, b, y0_, y1_ in ((X0 - 5, X0, 0, y1), (X1, X1 + 5, 0, y1), (X0 - 8, X1 + 8, y1, y1 + 6)):
+        e.caixa('casa', a, b, y0_, y1_, zc - 7, zc, WOODG, 4.4,
+                cares={'esquerra': {'ramp': WOODG, 'lvl': 5.2}, 'dreta': {'ramp': WOODG, 'lvl': 2.0}, 'dalt': {'ramp': WOODG, 'lvl': 5.6}})
+    e.caixa('casa', X0 - 4, X1 + 4, 0, 4, zc - 16, zc, STONEA, 4.4, cares={'dalt': {'ramp': STONEA, 'lvl': 5.4}})
+    # dues nanses a tocar de la porta: la trampa que es trepitja (tasca 464)
+    for (nx_, nz_), im, ample in zip(TRAMPES, tex['trampes'], (34, 28)):
+        _ombra(e, nx_, nz_, 18, 7, 0.55)
+        e.sprite('trampes', im, (60, 56), (nx_, 0, nz_), escala_img=1.0)
     # el barril de pluja i el banc, separats del casc
     bx, _, bz = BARRIL
     _ombra(e, bx, bz, 14, 9, 0.6)
@@ -585,35 +617,13 @@ def _nomes(img, base, e, ids):
 
 # ─── El lot 9 (Acte 2): les estaques i la cinta de Verne al voltant de la platja de sorra fina ───────────────
 
-# La línia de l'aigua «amidada dimarts»: la ratlla de sal al voltant del bassal (bassal_vora, ≈1,45 vegades el bassal
-# d'ara). Les estaques tanquen la platja d'aquesta línia cap amunt; entre la cinta i l'aigua d'avui queda una franja
-# de sorra que dimarts era sota l'aigua. Coordenades locals de la platja (a: cap a la dreta de la pantalla, b: cap al
-# fons; vegeu _ell).
-LOT9_A0 = POOL[2] * 1.45 - _loc(BEACH[0] - POOL[0], BEACH[1] - POOL[1])[0]     # la cinta de l'esquerra (dimarts)
-LOT9 = (LOT9_A0, BEACH[2] * 1.3, -BEACH[3] * 1.4, BEACH[3] * 1.3)              # a0, a1, b0 (davant), b1 (darrere)
+# La línia de l'aigua «amidada dimarts»: al voltant del bassal, la sorra que dimarts era sota l'aigua (encara molla), i
+# les estaques amb la cinta, que la segueixen pel darrere i pels costats. El lot és tot el mar d'aquesta línia cap
+# amunt (per això no tanca res: és una ratlla); la franja molla, entre la cinta i l'aigua d'avui (tasca 486).
+LOT9_K = 1.62                                      # la línia de dimarts: tantes vegades el bassal d'ara
+LOT9_ANGLES = [-0.3 + 3.6 * i / 9 for i in range(10)]      # de la dreta, pel darrere, fins a l'esquerra
 ESTACA_H, CINTA_Y = 15.0, 11.0
-CARTELL_H = 20.0
-
-
-def _lot9_mon(a, b):
-    cx, cz = BEACH[0], BEACH[1]
-    c, s_ = math.cos(CAM.yaw), math.sin(CAM.yaw)
-    return cx + a * c + b * s_, cz - a * s_ + b * c
-
-
-def _lot9_tram(a0, b0, a1, b1, n):
-    return [(a0 + (a1 - a0) * i / n, b0 + (b1 - b0) * i / n) for i in range(n + 1)]
-
-
-def _lot9_estaques():
-    """Les estaques, de darrere (la cinta del fons) a davant, en tres trams: el fons, la dreta i el davant; i la línia
-    de dimarts, a l'esquerra (que és la que toca l'aigua)."""
-    a0, a1, b0, b1 = LOT9
-    fons = _lot9_tram(a0, b1, a1, b1, 4)
-    dreta = _lot9_tram(a1, b1, a1, b0, 2)[1:]
-    davant = _lot9_tram(a1, b0, a0, b0, 4)[1:]
-    dimarts = _lot9_tram(a0, b0, a0, b1, 2)[1:-1]
-    return fons, dreta, davant, dimarts
+CARTELL_H = 22.0
 
 
 def _cartell_img():
@@ -630,44 +640,48 @@ def _cartell_img():
     return cv.img.crop(cv.img.getbbox())
 
 
-def _lot9_peces(e, quines):
-    """Pinta les estaques i la cinta dels trams `quines` ('fons' o 'davant')."""
-    fons, dreta, davant, dimarts = _lot9_estaques()
-    trams = {'fons': [fons], 'davant': [[fons[0]] + dimarts + [davant[-1]], [fons[-1]] + dreta, [dreta[-1]] + davant]}
-    for punts in trams[quines]:
-        P = [(*_lot9_mon(a, b),) for a, b in punts]
-        for (xa, za), (xb, zb) in zip(P, P[1:]):                                   # la cinta, a ratlles blau i blanc
-            e.quad('lot9', (xa, CINTA_Y + 1.6, za), (xb, CINTA_Y + 1.6, zb), (xb, CINTA_Y, zb), (xa, CINTA_Y, za),
-                   ramp=BLUEV, lvl=lambda s, t, P_: 2.4 if int(P_[0] / 4 + P_[2] / 4) % 2 else 4.4,
-                   dues_cares=True)
-        for x, z in P:
+def _cartell_peu():
+    return _ell(POOL, -0.15, LOT9_K + 0.1)
+
+
+def _lot9_peces(e):
+    """La sorra molla, i les estaques i la cinta (de darrere cap a davant), amb el cartell a la dreta del bassal."""
+    cx, cz, rx, rz = POOL
+    Q = max(rx, rz) * 1.8
+
+    def d(x, z):
+        a, b = _loc(x - cx, z - cz)
+        return (a / rx) ** 2 + (b / rz) ** 2 + (fbm(x / 40, z / 24, 40) - 0.5) * 0.5
+    e.quad('lot9_molla', (cx - Q, 0.25, cz + Q), (cx + Q, 0.25, cz + Q), (cx + Q, 0.25, cz - Q), (cx - Q, 0.25, cz - Q),
+           ramp=SAND, lvl=lambda s, t, P: 2.7 + (d(P[0], P[2]) - 1) * 0.35 + (hr(int(P[0]), int(P[2]), 45) > 0.85) * 0.5,
+           forma=lambda s, t: 1.0 <= d(cx - Q + s, cz + Q - t) < LOT9_K ** 2 - 0.25)
+    P = [_ell(POOL, a, LOT9_K) for a in LOT9_ANGLES]
+    trams = sorted(zip(P, P[1:]), key=lambda t: -(t[0][1] + t[1][1]))
+    for (xa, za), (xb, zb) in trams:                                               # la cinta, a ratlles blau i blanc
+        e.quad('lot9', (xa, CINTA_Y + 1.8, za), (xb, CINTA_Y + 1.8, zb), (xb, CINTA_Y, zb), (xa, CINTA_Y, za),
+               ramp=BLUEV, lvl=lambda s, t, P_: 2.4 if int(P_[0] / 4 + P_[2] / 4) % 2 else 4.4, dues_cares=True)
+        for x, z in ((xa, za), (xb, zb)):
             _ombra(e, x, z, 3, 2, 0.4, sid='lot9_ombra')
             e.caixa('lot9', x - 1, x + 1, 0, ESTACA_H, z - 1, z + 1, WOODG, 4.4,
                     cares={'dalt': {'ramp': WOODG, 'lvl': 6.0}, 'esquerra': {'ramp': WOODG, 'lvl': 3.0}})
-    if quines == 'davant':                                                         # el cartell, a la cantonada
-        x, z = _lot9_mon(LOT9[0], LOT9[2])
-        x, z = x + 3, z - 3
-        e.caixa('lot9', x - 1.2, x + 1.2, 0, CARTELL_H, z - 1.2, z + 1.2, WOODG, 4.0,
-                cares={'esquerra': {'ramp': WOODG, 'lvl': 2.8}})
-        img = _cartell_img()
-        peu = (x, CARTELL_H - 2, z - 1.5)
-        e.sprite('lot9', img, (img.width // 2, img.height - 1), peu, escala_img=1 / CAM.escala(peu))
+    x, z = _cartell_peu()
+    e.caixa('lot9', x - 1.2, x + 1.2, 0, CARTELL_H, z - 1.2, z + 1.2, WOODG, 4.0,
+            cares={'esquerra': {'ramp': WOODG, 'lvl': 2.8}})
+    img = _cartell_img()
+    peu = (x, CARTELL_H - 2, z - 1.5)
+    e.sprite('lot9', img, (img.width // 2, img.height - 1), peu, escala_img=1 / CAM.escala(peu))
 
 
 def prop_lot9(cv):
-    """Les estaques i la cinta de Verne del lot 9, amb el cartell: les del fons, darrere la lloma de sorra fina, i les
-    de davant, per davant (es torna a pintar la lloma entre les unes i les altres, i es queda la diferència)."""
+    """La línia del lot 9 de Verne, amb el cartell i la franja de sorra molla (menys on hi ha la boia 32, davant)."""
     base, e = _base()
     amb = Canvas(light=LIGHT, img=base.copy())
-    e2 = Escena(amb, CAM, LLUMS, ambient=AMBIENT)
-    _lot9_peces(e2, 'fons')
-    sorra(e2)
-    _lot9_peces(e2, 'davant')
+    _lot9_peces(Escena(amb, CAM, LLUMS, ambient=AMBIENT))
     out = diff(amb.img, base)
     o = out.load()
-    for i, a in enumerate(e.amo):                                  # no per sobre del primer pla
+    for i, a in enumerate(e.amo):                                  # no per sobre del primer pla ni de la boia
         X, Y = i % W, i // W
-        if o[X, Y][3] and e.ids[a] in ('nanses', 'primer_pla'):
+        if o[X, Y][3] and e.ids[a] in ('nanses', 'primer_pla', 'boia2', 'bassal', 'ossos'):
             o[X, Y] = (0, 0, 0, 0)
     cv.img.alpha_composite(out)
 
@@ -811,25 +825,23 @@ GEOMETRIA = {
                             BOTTOM),
                    'walk': _p(*_mon(170, 232))},
         'boies': {'rect': _rect(*[(bx - 12, 0, bz) for bx, bz, *_ in BOIES], *[(bx + 12, 56, bz) for bx, bz, *_ in BOIES]),
-                  'walk': _p(BOIES[1][0] - 10, BOIES[1][1] - 40)},
+                  'walk': (312, 217), 'mira': (350, 212)},
         'bassal': {'rect': _rect(*[(*_ell(POOL, a)[:1], 0, _ell(POOL, a)[1]) for a in (0, 1.57, 3.14, 4.71)]),
-                   'walk': _p(*_ell(POOL, 1.9, 1.3))},
+                   'walk': _p(*_ell(POOL, 1.9, 1.6))},
         # (la lloma i, a l'Acte 2, les estaques i el cartell del lot 9 al seu voltant)
         'sorra': {'rect': _rect(*[(_ell(BEACH, a)[0], 10, _ell(BEACH, a)[1]) for a in (0, 1.57, 3.14, 4.71)],
                                 (_ell(BEACH, 4.71)[0], 0, _ell(BEACH, 4.71)[1]),
-                                *[(*_lot9_mon(a, b)[:1], y, _lot9_mon(a, b)[1]) for a in LOT9[:2] for b in LOT9[2:]
-                                  for y in (0, ESTACA_H)],
-                                (_lot9_mon(LOT9[0], LOT9[2])[0] + 3, CARTELL_H + 8, _lot9_mon(LOT9[0], LOT9[2])[1] - 3)),
-                  'walk': _p(*_ell(BEACH, 4.4, 1.4))},
+                                (_cartell_peu()[0] - 10, CARTELL_H + 8, _cartell_peu()[1])),
+                  'walk': (507, 252), 'mira': (470, 240)},        # (a la dreta del cartell, que es llegeixi: 486)
         'ossos': {'rect': _rect((OSSOS[0] - 52, 0, OSSOS[1]), (OSSOS[0] + 56, 24, OSSOS[1])),
                   'walk': _p(OSSOS[0] + 70, OSSOS[1] + 10)},
     },
     'spawns': {'iri': _p(CIST[0] + 50, CIST[1] - 110), 'vet': _p(CIST[0] - 20, CIST[1] - 170)},
     'walkable': _WALK,
     'forats': [_cercle(*CIST, 30), *[_cercle(bx, bz, 12, 6) for bx, bz, *_ in BOIES],
-               [_p(*_ell(POOL, a, 0.85))
+               [_p(*_ell(POOL, a, 1.3))
                 for a in [2 * math.pi * i / 10 for i in range(10)]],
-               _cercle(BARRIL[0], BARRIL[2], 18, 6)],
+               _cercle(BARRIL[0], BARRIL[2], 18, 6), *[_cercle(x, z, 16, 6) for x, z in TRAMPES]],
     'floorSquash': 0.3,
     'characterShadow': {'enabled': True, 'color': '#2a3040', 'alpha': 0.4, 'squash': 0.3, 'core': 0.6,
                         'light': {'x': -0.5, 'y': 0.4, 'direction': True, 'stretch': 0.35}},

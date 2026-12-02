@@ -211,18 +211,36 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.bru.canalla.2"
+          "text": "dlg.bru.canalla.2",
+          "stage": [
+            {
+              "who": "bru",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "bru",
           "text": "dlg.bru.canalla.mosca",
           "if": {
             "flag": "mosca_contractada"
-          }
+          },
+          "stage": [
+            {
+              "who": "bru",
+              "lookAt": "player"
+            }
+          ]
         },
         {
           "who": "bru",
-          "text": "dlg.bru.canalla.3"
+          "text": "dlg.bru.canalla.3",
+          "stage": [
+            {
+              "who": "bru",
+              "lookAt": "player"
+            }
+          ]
         },
         {
           "who": "bru",

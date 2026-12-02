@@ -73,7 +73,7 @@ PORTA_L, PORTA_T, RAMPA_OUT = NAU.PORTA_L, NAU.PORTA_T, NAU.RAMPA_OUT
 ZE, ZF = ZR + 190, 1100.0                          # el carrer del costat s'eixampla en una plaça just darrere el
                                                    # sindicat (la nau); les cases tornen a començar més enllà
 # el piquet, la font, els comptadors, el condensador (x, z)
-BIDO = (X0 + 266, ZR - 196)
+BIDO = (X0 + 232, ZR - 232)                        # (davant de la galleda del pal, sense tocar-la: tasca 475)
 NENS = ((X0 + 218, ZR - 204), (X0 + 318, ZR - 182), (X0 + 180, ZR - 130))   # (la nena dreta, a la dreta de la font)
 PANC = ((X0 + 186, ZR - 92), (X0 + 346, ZR - 126))  # els dos pals de la pancarta
 FONT = (X0 + 168, ZR - 62)
@@ -966,10 +966,10 @@ GEOMETRIA = {
         'porta_sindicat': {'rect': _rect_mon(*_PORTA_S), 'walk': _p(_PORTA_S[0][0] + 26, ZR - 46)},
         'porta_fosa': {'rect': _rect_mon(*_PORTAL), 'walk': _p((_PORTAL[0][0] + _PORTAL[1][0]) / 2, FZ - 44)},
         'font': {'rect': _rect_mon((FONT[0] - 26, FONT_ALT + 6, FONT[1]), (FONT[0] + 26, 0, FONT[1])),
-                 'walk': _p(FONT[0] - 40, FONT[1] - 30)},
+                 'walk': (318, 222), 'mira': (360, 216)},
         'condensador': {'rect': _rect_mon(_cond_punt(-36, 128), _cond_punt(36, 0), _cond_punt(36, 0, 17),
                                           _cond_punt(-36, 0, 17), (_cond_punt(30, 118)[0], 118, FZ)),
-                        'walk': _p(COND[0] - 30, COND[1] - 60)},
+                        'walk': (548, 190), 'mira': (590, 185)},
         'piquet': {'rect': _rect_mon((PANC[0][0], 120, PANC[0][1]), (PANC[1][0], 120, PANC[1][1]),
                                      (NENS[0][0] - 20, 0, NENS[0][1]), (NENS[2][0] + 10, 0, NENS[2][1])),
                    'walk': (560, 250)},   # a la dreta del foc: davant del bidó tapava la minaire asseguda

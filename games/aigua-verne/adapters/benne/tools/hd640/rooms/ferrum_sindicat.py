@@ -180,12 +180,12 @@ def taula(e):
                           'davant': {'ramp': PL.WOOD, 'lvl': 2.4}, 'esquerra': {'ramp': PL.WOOD, 'lvl': 2.0},
                           'dreta': {'ramp': PL.WOOD, 'lvl': 1.8}})
     # damunt: dues tasses de llauna, el cendrer i un casc
-    for lx, lz in ((-18, 8), (70, -10)):
+    for lx, lz in ((-18, 8), (40, -14)):
         px, pz = _gira(cx, cz, ang, lx, lz)
         e.caixa_girada('taula', px, pz, 6, 6, 8, ang, TIN, 4.0, y0=Ht)
     px, pz = _gira(cx, cz, ang, 10, 4)
     e.caixa_girada('taula', px, pz, 12, 12, 2, ang, IRONF, 3.0, y0=Ht)
-    px, pz = _gira(cx, cz, ang, 96, 6)
+    px, pz = _gira(cx, cz, ang, 74, 4)
     e.roca('taula_casc', (px, Ht, pz), 9, HELM, 3.4, llum_dir=(-0.6, -0.8), aplana=0.75, seed=4)
 
 

@@ -23,17 +23,17 @@
     },
     "granja_casa 1.aseprite": {
       "frame": {
-        "x": 312,
+        "x": 288,
         "y": 709,
-        "w": 37,
+        "w": 38,
         "h": 53
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 357,
+        "x": 341,
         "y": 81,
-        "w": 37,
+        "w": 38,
         "h": 53
       },
       "sourceSize": {
@@ -44,7 +44,7 @@
     },
     "granja_casa 2.aseprite": {
       "frame": {
-        "x": 349,
+        "x": 361,
         "y": 709,
         "w": 24,
         "h": 28
@@ -52,7 +52,7 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 363,
+        "x": 347,
         "y": 95,
         "w": 24,
         "h": 28
@@ -65,18 +65,18 @@
     },
     "granja_casa 3.aseprite": {
       "frame": {
-        "x": 407,
+        "x": 420,
         "y": 709,
-        "w": 21,
-        "h": 15
+        "w": 27,
+        "h": 22
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 290,
-        "y": 107,
-        "w": 21,
-        "h": 15
+        "x": 287,
+        "y": 101,
+        "w": 27,
+        "h": 22
       },
       "sourceSize": {
         "w": 640,
@@ -86,18 +86,18 @@
     },
     "granja_casa 4.aseprite": {
       "frame": {
-        "x": 288,
+        "x": 326,
         "y": 709,
-        "w": 24,
-        "h": 57
+        "w": 35,
+        "h": 40
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 439,
-        "y": 148,
-        "w": 24,
-        "h": 57
+        "x": 286,
+        "y": 151,
+        "w": 35,
+        "h": 40
       },
       "sourceSize": {
         "w": 640,
@@ -107,17 +107,17 @@
     },
     "granja_casa 5.aseprite": {
       "frame": {
-        "x": 373,
+        "x": 385,
         "y": 709,
-        "w": 34,
+        "w": 35,
         "h": 28
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 351,
-        "y": 96,
-        "w": 34,
+        "x": 335,
+        "y": 97,
+        "w": 35,
         "h": 28
       },
       "sourceSize": {

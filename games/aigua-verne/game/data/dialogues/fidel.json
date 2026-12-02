@@ -197,9 +197,18 @@
               {
                 "flag": "sac4_agafat",
                 "is": false
+              },
+              {
+                "flag": "aval_deduit",
+                "is": false
               }
             ]
-          }
+          },
+          "effects": [
+            {
+              "setFlag": "aval_deduit"
+            }
+          ]
         },
         {
           "who": "player",
@@ -213,9 +222,18 @@
               },
               {
                 "flag": "sac4_agafat"
+              },
+              {
+                "flag": "aval_deduit",
+                "is": false
               }
             ]
-          }
+          },
+          "effects": [
+            {
+              "setFlag": "aval_deduit"
+            }
+          ]
         }
       ],
       "effects": [
@@ -247,9 +265,18 @@
               {
                 "flag": "sac4_agafat",
                 "is": false
+              },
+              {
+                "flag": "aval_deduit",
+                "is": false
               }
             ]
-          }
+          },
+          "effects": [
+            {
+              "setFlag": "aval_deduit"
+            }
+          ]
         },
         {
           "who": "player",
@@ -263,9 +290,18 @@
               },
               {
                 "flag": "sac4_agafat"
+              },
+              {
+                "flag": "aval_deduit",
+                "is": false
               }
             ]
-          }
+          },
+          "effects": [
+            {
+              "setFlag": "aval_deduit"
+            }
+          ]
         }
       ],
       "effects": [
@@ -294,9 +330,18 @@
               {
                 "flag": "sac4_agafat",
                 "is": false
+              },
+              {
+                "flag": "aval_deduit",
+                "is": false
               }
             ]
-          }
+          },
+          "effects": [
+            {
+              "setFlag": "aval_deduit"
+            }
+          ]
         },
         {
           "who": "player",
@@ -310,9 +355,18 @@
               },
               {
                 "flag": "sac4_agafat"
+              },
+              {
+                "flag": "aval_deduit",
+                "is": false
               }
             ]
-          }
+          },
+          "effects": [
+            {
+              "setFlag": "aval_deduit"
+            }
+          ]
         }
       ],
       "effects": [

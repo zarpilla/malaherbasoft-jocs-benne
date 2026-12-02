@@ -569,7 +569,7 @@ def _frames_bombeta():
 # La Mosca es desperta (tasca 304): surt del calaix de la Vet, fa una volta a la bodega i se li atura a l'espatlla.
 _MIDA = (W, H)
 _LLUM_MOSCA = (0.92, 0.9, 0.82)
-_ESPATLLA = (476, 114, 0.75)
+_ESPATLLA = (509, 114, 0.75)
 
 
 def _frames_mosca_va():
@@ -676,7 +676,7 @@ GEOMETRIA = {
                                         FY - PL.FUSE[1] + 1, ZW - 6, ZW),
                      'walk': _p((PL.FUSE[0] + PL.FUSE[2]) / 2 - OFF, 254)},
         'calaix': {'rect': _caixa_mon(CAL[0], CAL[1], 0, CAL[2] + 10, CAL[3], CAL[3]),
-                   'walk': _p((CAL[0] + CAL[1]) / 2, 256)},
+                   'walk': (500, 162), 'mira': _p((CAL[0] + CAL[1]) / 2, CAL[3])},
         'tauler': {'rect': _rect_mon((PL.BOARD[0] - OFF - 4, FY - PL.BOARD[1] + 4, ZW),
                                      (PL.BOARD[2] - OFF + 4, FY - PL.BOARD[3] - 4, ZW)),
                    'walk': _p((PL.BOARD[0] + PL.BOARD[2]) / 2 - OFF, 256)},
@@ -691,8 +691,8 @@ GEOMETRIA = {
                                           BENCH[1] - 14 * math.sin(BENCH[2]))),
                        'walk': _p(BENCH[0] - 40, BENCH[1] - 34)},
     },
-    # En Tomàs, a l'esquerra del banc: ni davant de la nevera ni de la carmanyola (es quedaria els clics).
-    'spawns': {'tomas': _p(BENCH[0] - 70, BENCH[1] - 16), 'diu': (round(_DIU_UV[0]), round(_DIU_UV[1])),
+    # En Tomàs, a la dreta del banc: ni davant del calaix i els fusibles (436), ni de la nevera, ni de la carmanyola.
+    'spawns': {'tomas': (588, 195), 'diu': (round(_DIU_UV[0]), round(_DIU_UV[1])),
                'iri': _p(250, 170), 'vet': _p(380, 150)},
     'walkable': _WALK,
     'forats': [[_p(x, z) for x, z in _banc_peus()]],

@@ -224,9 +224,9 @@ def llancadora(cv):
     # el pal amb el rètol i l'horari
     px = 114
     cv.rect(px - 1, 132, px + 1, 192, ZINC, lambda x, y: 4.6 - (x - px + 1) * 1.1)
-    box(cv, 94, 124, 142, 146, [(10, 40, 24), (16, 64, 36), (24, 96, 52), (40, 130, 72), (70, 170, 100)], 2.4)
-    rotul(cv, 'LLANÇADORA', 118, 128, (236, 250, 236))
-    rotul(cv, 'DIJOUS · 7H', 118, 137, (250, 230, 120))
+    box(cv, 87, 124, 141, 146, [(10, 40, 24), (16, 64, 36), (24, 96, 52), (40, 130, 72), (70, 170, 100)], 2.4)
+    rotul(cv, 'LLANÇADORA', 114, 128, (236, 250, 236))
+    rotul(cv, 'DIJOUS · 7H', 114, 137, (250, 230, 120))
     cv.flat(px, 120, (255, 80, 60))
     cv.glow(px, 120, 5, (255, 90, 60), 0.5)
     cv.rect(px, 121, px, 123, ZINC, 3.0)
@@ -238,7 +238,7 @@ def residencia(cv, boix=True):
     """La façana de la residència. `boix`: també les dues boles de boix del portal (a la sala en 3D, a part)."""
     # el cos, blanc, amb carreus marcats a la planta baixa
     def wall(x, y):
-        lvl = 4.9 - (x - RX0) * 0.002
+        lvl = 4.0 - (x - RX0) * 0.002                                  # (no del tot blanca: s'hi veuen el pòrtic i les columnes, 499)
         if y > 100 and (y - 100) % 9 == 0:
             lvl -= 0.9
         return lvl
@@ -307,6 +307,8 @@ def portic(cv):
     x0, x1 = 308, 396
     # el frontó amb el medalló daurat de la V
     cv.poly([(x0 - 4, 86), (352, 60), (x1 + 4, 86)], WHITEV, lambda x, y: 5.2 - (y - 60) * 0.02)
+    cv.line(x0 - 3, 87, 352, 62, WHITEV, 2.8)
+    cv.line(352, 62, x1 + 3, 87, WHITEV, 2.4)
     cv.line(x0 - 4, 86, 352, 60, GOLDV, 5.0)
     cv.line(352, 60, x1 + 4, 86, GOLDV, 4.0)
     cv.disc(352, 76, 7, 7, GOLDV, lambda nx, ny: 4.6 - nx * 0.8 - ny * 0.8)
@@ -335,6 +337,8 @@ def portic(cv):
                 u = (x - cx) / 5.5
                 flute = 0.7 if (x - cx) % 3 == 0 else 0
                 cv.put(x, y, WHITEV, 5.0 - u * 1.8 - u * u * 0.8 - flute)
+        cv.rect(cx - 6, 97, cx - 6, 192, WHITEV, 2.6)
+        cv.rect(cx + 6, 97, cx + 7, 192, WHITEV, 1.8)
         cv.rect(cx - 7, 93, cx + 7, 97, GOLDV, lambda x, y: 4.8 - (y - 93) * 0.4)
         cv.rect(cx - 7, 192, cx + 7, 196, GOLDV, lambda x, y: 4.6 - (y - 192) * 0.4)
     # l'escalinata de marbre

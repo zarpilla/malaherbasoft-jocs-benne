@@ -21,15 +21,33 @@
       "lines": [
         {
           "who": "nil",
-          "text": "dlg.nil.hola.1"
+          "text": "dlg.nil.hola.1",
+          "stage": [
+            {
+              "who": "nil",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "player",
-          "text": "dlg.nil.hola.2"
+          "text": "dlg.nil.hola.2",
+          "stage": [
+            {
+              "who": "nil",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "nil",
-          "text": "dlg.nil.hola.3"
+          "text": "dlg.nil.hola.3",
+          "stage": [
+            {
+              "who": "nil",
+              "lookAt": "player"
+            }
+          ]
         }
       ],
       "goto": "menu"

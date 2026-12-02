@@ -743,7 +743,46 @@
         },
         {
           "who": "narrator",
-          "text": "sala.ferrum_carrer.entra.4"
+          "text": "sala.ferrum_carrer.entra.4",
+          "stage": [
+            {
+              "who": "player",
+              "walk": {
+                "x": 150,
+                "y": 226
+              }
+            },
+            {
+              "who": "player",
+              "face": "R"
+            },
+            {
+              "who": "rosa",
+              "face": "L"
+            },
+            {
+              "who": "tomas",
+              "at": {
+                "x": 88,
+                "y": 163
+              },
+              "visible": true
+            },
+            {
+              "who": "tomas",
+              "face": "R"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "tomas",
+              "face": "U"
+            },
+            {
+              "who": "tomas",
+              "visible": false
+            }
+          ]
         }
       ]
     }

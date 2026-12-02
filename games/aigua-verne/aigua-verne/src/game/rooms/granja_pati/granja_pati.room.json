@@ -241,12 +241,12 @@
         }
       ],
       "walkToPoint": {
-        "x": 930,
-        "y": 165
+        "x": 948,
+        "y": 169
       },
       "lookAtPoint": {
-        "x": 915,
-        "y": 164
+        "x": 934,
+        "y": 163
       },
       "defaultVerb": "open"
     },
@@ -694,6 +694,17 @@
       "alpha": 1,
       "clickable": false,
       "baseline": 206
+    },
+    {
+      "id": "precinte_verd",
+      "tag": "precinte_verd",
+      "animations": {
+        "precinte_verd": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
