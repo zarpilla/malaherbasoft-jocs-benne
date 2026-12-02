@@ -183,6 +183,28 @@ def _ulleres():
     return cv.img.crop((580, 170, 615, 182))
 
 
+def _ulleres_dretes():
+    """Les ulleres de pasta negra, plegades i dretes damunt la taula, vistes de cara: la pasta gruixuda, els vidres
+    clars amb un reflex i les potes plegades per sota."""
+    from PIL import Image
+    img = Image.new('RGBA', (22, 10), (0, 0, 0, 0))
+    P = img.load()
+    for cx in (5.5, 15.5):
+        for y in range(10):
+            for x in range(22):
+                d = ((x + 0.5 - cx) ** 2 / 25 + (y + 0.5 - 4.5) ** 2 / 16) ** 0.5
+                if d <= 0.62:
+                    hi = x + 0.5 < cx - 0.5 and y < 4
+                    P[x, y] = (235, 245, 255, 255) if hi else (150, 185, 215, 255)
+                elif d <= 1.0:
+                    P[x, y] = (10, 10, 14, 255)
+    for x in range(9, 13):                                            # el pont
+        P[x, 3] = P[x, 4] = (10, 10, 14, 255)
+    for x in range(2, 20):                                            # les potes, plegades per sota
+        P[x, 9] = (22, 22, 28, 255)
+    return img
+
+
 @functools.lru_cache(maxsize=None)
 def _textures():
     return {'parets': _parets(), 'coses': _coses(), 'atrezzo': _atrezzo_tex()}
@@ -436,8 +458,11 @@ def escena(cv, tex, estat=frozenset()):
                                                                     (240, 236, 230)], 2.8,
             cares={'dalt': {'ramp': [(20, 12, 6), (70, 40, 20)], 'lvl': 1.0}})                            # el got
     if 'ulleres' in estat:
-        e.quad('ulleres', (tx - 16, th + 0.4, tz + 2), (tx + 12, th + 0.4, tz + 2), (tx + 12, th + 0.4, tz - 8),
-               (tx - 16, th + 0.4, tz - 8), tex=(_ulleres(), (0, 0, 35, 12)))
+        # plegades i dretes, de cara: la taula és a l'alçada dels ulls i, planes damunt el tauler, quedaven en una
+        # ratlla d'un píxel (tasca 375)
+        peu = (tx - 4, th + 0.4, tz - 4)
+        img = _ulleres_dretes()
+        e.sprite('ulleres', img, (img.width / 2, img.height - 1), peu, escala_img=15 / (img.width * e.cam.escala(peu)))
     atrezzo(e, tex)
     if 'sense_primer_pla' in estat:
         return e
@@ -631,7 +656,9 @@ FRONT = [
     {'id': 'davant_seients2', 'mask': _amo({'seients2'}), 'baseline': _p(SEATS2[0], SEATS2[1] - 16)[1], 'zIndex': 20},
     # (la línia base, la de la vora més llunyana d'on es pot parar la gent davant la garita: l'empleat queda més amunt)
     {'id': 'davant_garita', 'mask': _amo({'garita'}), 'baseline': _p(GARITA[0], ZG)[1] + 1, 'zIndex': 20},
-    {'id': 'davant_taula', 'mask': _amo({'taula'}), 'baseline': _p(TAULA[0], TAULA[1] - 6)[1], 'zIndex': 20},
+    # (les ulleres, damunt la taula: per sobre de la capa, o la capa, un retall del fons sense elles, les taparia)
+    {'id': 'davant_taula', 'mask': _amo({'taula'}), 'baseline': _p(TAULA[0], TAULA[1] - 6)[1], 'zIndex': 20,
+     'props': ('ulleres',)},
 ]
 
 

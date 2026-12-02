@@ -242,7 +242,7 @@
       "animations": {
         "ulleres": {}
       },
-      "zIndex": 3,
+      "zIndex": 23,
       "visible": true,
       "alpha": 1,
       "clickable": true,
@@ -274,7 +274,8 @@
         "x": 577,
         "y": 146
       },
-      "description": "les ulleres"
+      "description": "les ulleres",
+      "baseline": 198
     },
     {
       "id": "cigarreta_mitja",
@@ -426,8 +427,8 @@
     {
       "instanceId": "nen-1",
       "definition": "nen/nen.character.json",
-      "x": 408,
-      "y": 168,
+      "x": 448,
+      "y": 170,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
