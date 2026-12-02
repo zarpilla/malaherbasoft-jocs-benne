@@ -478,11 +478,10 @@ def _bp(lx, lz):
     return P[0], P[2]
 
 
-# El terra on es camina (al món): de la porta fins al banc, i per darrere del cap del banc; el davant, on el
+# El terra on es camina (al món): de la porta fins al cap del banc (no per darrere: no hi ha lloc, 432); el davant, on el
 # personatge arriba a 1,2 (v ≈ 226).
 V_DAVANT = 226
-WALK_MON = ([(14, ZW - 26), (_w(420), ZW - 26), _bp(-BANC[2] / 2 + 30, BANC[3] / 2 + 14),
-             _bp(-BANC[2] / 2 - 14, BANC[3] / 2 + 6), _bp(-BANC[2] / 2 - 14, -BANC[3] / 2 - 18),
+WALK_MON = ([(14, ZW - 26), (_w(380), ZW - 26), _bp(-BANC[2] / 2 - 14, BANC[3] / 2 + 6), _bp(-BANC[2] / 2 - 14, -BANC[3] / 2 - 18),
              _bp(-BANC[2] / 2 + 90, -BANC[3] / 2 - 18), (380, _z_a_v(380, V_DAVANT))] +
             [(x, _z_a_v(x, V_DAVANT)) for x in (300, 200, 100)] + [(40, _z_a_v(40, V_DAVANT - 6)), (14, 110)])
 _WALK = [_p(x, z) for x, z in WALK_MON]
@@ -535,6 +534,6 @@ GEOMETRIA = {
 
 # Coses per mirar (tasca 061), en píxels de pantalla.
 GEOMETRIA['things'].update({
-    'pots': {'rect': (415, 45, 610, 90), 'walk': (430, 188)},
+    'pots': {'rect': (415, 45, 610, 90), 'walk': (386, 208)},   # al cap del banc, no al darrere (432)
     'bido': {'rect': (295, 148, 330, 197), 'walk': (352, 206)},   # al costat, no davant (309)
 })
