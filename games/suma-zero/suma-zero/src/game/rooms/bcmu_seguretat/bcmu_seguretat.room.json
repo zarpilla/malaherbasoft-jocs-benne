@@ -480,8 +480,30 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 21,
+      "zIndex": 22,
       "baseline": 999
+    },
+    {
+      "id": "camera1_tapada",
+      "tag": "camera1_tapada",
+      "animations": {
+        "camera1_tapada": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "camera2_tapada",
+      "tag": "camera2_tapada",
+      "animations": {
+        "camera2_tapada": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -536,7 +558,7 @@
         "y": 77,
         "radius": 320,
         "color": "#50dce6",
-        "intensity": 1
+        "intensity": 1.0
       },
       {
         "x": 194,

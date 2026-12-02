@@ -644,6 +644,16 @@
     }
   },
   "decor": {
+    "camera1_tapada": {
+      "visibleIf": {
+        "flag": "camera1_tapada"
+      }
+    },
+    "camera2_tapada": {
+      "visibleIf": {
+        "flag": "camera2_tapada"
+      }
+    },
     "got_trencat": {
       "visibleIf": {
         "flag": "got_trencat"

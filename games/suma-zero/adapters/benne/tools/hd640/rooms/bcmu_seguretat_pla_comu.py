@@ -135,7 +135,9 @@ def _fig(cv, x, y, col=(10, 30, 36)):
 
 
 def view(cv, i, kind, t=0):
-    """Una pantalla: `kind` = vestibul, moll, passadis, caixes, buida, escala, neu, senyal, ascensor."""
+    """Una pantalla: `kind` = vestibul, moll, passadis, caixes, buida, escala, neu, senyal, ascensor, i les càmeres del
+    passadís del tercer pis tapades: cartell (el groc del cartell de «Neteja en curs», de prop) i galleda (el blau de la
+    galleda, per dins)."""
     x0, y0, x1, y1 = _cell(i)
     if kind == 'neu':
         for y in range(y0, y1 + 1):
@@ -202,6 +204,21 @@ def view(cv, i, kind, t=0):
         _scr(cv, x0, y0, x1, y1, 1.0)
         for k, word in enumerate(('SENSE', 'SENYAL')):
             text(cv, word, mx - text_width(word) // 2, my - 7 + k * 8, [light], 0, lit=0, flat=light)
+    elif kind == 'cartell':
+        yl = [(60, 48, 6), (140, 112, 18), (214, 178, 36), (246, 218, 84)]
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                cv.put(x, y, yl, 2.2 + (x - x0) * 0.02 - (0.4 if y % 2 else 0), lit=0)
+        cv.poly([(mx - 2, y0 + 3), (mx + 3, y0 + 3), (mx + 2, my + 2), (mx - 1, my + 2)], [yl[0]], 0, lit=0)   # l'admiració
+        cv.rect(mx - 1, my + 4, mx + 2, my + 6, [yl[0]], 0, lit=0)
+        text(cv, 'NETEJA', mx - text_width('NETEJA') // 2, y1 - 8, [yl[0]], 0, lit=0, flat=yl[0])
+    elif kind == 'galleda':
+        bl = [(6, 14, 40), (16, 40, 96), (34, 76, 160), (80, 130, 220)]
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                d = math.hypot((x - mx) / ((x1 - x0) / 2), (y - my) / ((y1 - y0) / 2))
+                cv.put(x, y, bl, 2.6 - d * 1.6 - (0.4 if y % 2 else 0) + (0.8 if 0.78 < d < 0.86 else 0), lit=0)
+        cv.line(x0 + 3, y0 + 4, x0 + 9, y1 - 4, [bl[3]], 0, lit=0)       # la llum que entra per la vora
     elif kind == 'ascensor':
         cv.rect(mx - 11, y0 + 4, mx + 11, y1, [mid], 0, lit=0)
         cv.vline(mx, y0 + 4, y1, [dark], 0, lit=0)
@@ -217,6 +234,7 @@ def view(cv, i, kind, t=0):
 VIEWS = ['vestibul', 'moll', 'passadis', 'caixes', 'buida',
          'passadis', 'senyal', 'escala', 'ascensor', 'passadis',
          'caixes', 'buida', 'moll', 'neu', 'vestibul']
+CAM_TERCER = (5, 9)     # les pantalles de les dues càmeres del passadís del tercer pis (no canvien de pla)
 
 
 def _glass(cv, a, b, c, d):
@@ -544,7 +562,7 @@ def _frames():
         views = list(VIEWS)
         views[13] = 'neu'
         if t >= 4:                                                       # canvien de càmera
-            views[2], views[9] = 'escala', 'buida'
+            views[2], views[10] = 'escala', 'buida'
             views[11] = 'passadis'
         if t in (3, 7):
             views[6] = 'neu'

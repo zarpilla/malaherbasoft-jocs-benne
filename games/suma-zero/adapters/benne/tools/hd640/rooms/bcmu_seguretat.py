@@ -23,6 +23,8 @@ monitors); 1 unitat = 1 píxel de sala a la distància on un personatge fa ≈11
 import functools
 import math
 
+from PIL import Image, ImageChops, ImageDraw
+
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
 from hd640 import llum
 from hd.pix import Canvas, Light, W, H, hr
@@ -424,7 +426,27 @@ def _prop_got_trencat(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {'entrepa': _prop_sobre(PL.entrepa, ENTREPA), 'clauer': _prop_sobre(PL.clauer, CLAUER),
+def _camera_tapada(k, kind):
+    """La pantalla de la càmera k del tercer pis, tapada (el cartell o la galleda): per sobre de l'animació."""
+    def draw(cv):
+        _, e = _base()
+        c = Canvas(light=LIGHT_TEX, img=_paret_base().copy())
+        i = PL.CAM_TERCER[k]
+        PL.view(c, i, kind)
+        a, b, cc, d = PL._cell(i)
+        PL._glass(c, a, b, cc, d)
+        out = _fotograma([e.capa(c.img, {'paret_fons'})])
+        # només la pantalla: el canvi de llum que fa a la resta de la paret taparia l'animació dels altres monitors
+        m = Image.new('RGBA', c.img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(m).rectangle((a - 1, b - 1, cc + 1, d + 1), fill=(255, 255, 255, 255))
+        out.putalpha(ImageChops.darker(out.getchannel('A'), e.capa(m, {'paret_fons'}).getchannel('A')))
+        cv.img.alpha_composite(out)
+        cv.P = cv.img.load()
+    return draw
+
+
+PROPS = {'camera1_tapada': _camera_tapada(0, 'cartell'), 'camera2_tapada': _camera_tapada(1, 'galleda'),
+         'entrepa': _prop_sobre(PL.entrepa, ENTREPA), 'clauer': _prop_sobre(PL.clauer, CLAUER),
          'collaret': _prop_sobre(PL.collaret, COLLARET), 'got_trencat': _prop_got_trencat,
          'collaret_taula': _prop_sobre(PL.collaret_taula, COLLARET)}
 
@@ -437,8 +459,8 @@ def _frames():
     for t in range(8):
         views = list(PL.VIEWS)
         views[13] = 'neu'
-        if t >= 4:                                                       # canvien de càmera
-            views[2], views[9] = 'escala', 'buida'
+        if t >= 4:                                                       # canvien de càmera (les del tercer pis, no)
+            views[2], views[10] = 'escala', 'buida'
             views[11] = 'passadis'
         if t in (3, 7):
             views[6] = 'neu'
