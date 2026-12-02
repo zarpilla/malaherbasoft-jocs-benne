@@ -1300,7 +1300,7 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 90
     },
     "sanca 62.aseprite": {
       "frame": {
@@ -1388,7 +1388,7 @@
     },
     "sanca 66.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 1551,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1405,11 +1405,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 90
     },
     "sanca 67.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 1363,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1430,7 +1430,7 @@
     },
     "sanca 68.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 1316,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1451,7 +1451,7 @@
     },
     "sanca 69.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 1269,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1472,7 +1472,7 @@
     },
     "sanca 70.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 1222,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1493,7 +1493,7 @@
     },
     "sanca 71.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 1175,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1514,7 +1514,7 @@
     },
     "sanca 72.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 1598,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1535,7 +1535,7 @@
     },
     "sanca 73.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1645,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1556,7 +1556,7 @@
     },
     "sanca 74.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 1692,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1577,7 +1577,7 @@
     },
     "sanca 75.aseprite": {
       "frame": {
-        "x": 1786,
+        "x": 1739,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1598,7 +1598,7 @@
     },
     "sanca 76.aseprite": {
       "frame": {
-        "x": 1833,
+        "x": 1786,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1615,11 +1615,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 85
     },
     "sanca 77.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 1833,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1640,7 +1640,7 @@
     },
     "sanca 78.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 1880,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1661,7 +1661,7 @@
     },
     "sanca 79.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 1927,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1682,6 +1682,27 @@
     },
     "sanca 80.aseprite": {
       "frame": {
+        "x": 1880,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 81.aseprite": {
+      "frame": {
         "x": 1974,
         "y": 0,
         "w": 47,
@@ -1699,9 +1720,9 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 90
     },
-    "sanca 81.aseprite": {
+    "sanca 82.aseprite": {
       "frame": {
         "x": 1833,
         "y": 0,
@@ -1722,30 +1743,9 @@
       },
       "duration": 650
     },
-    "sanca 82.aseprite": {
-      "frame": {
-        "x": 1880,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
     "sanca 83.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 1880,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1766,7 +1766,7 @@
     },
     "sanca 84.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 1927,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1787,7 +1787,7 @@
     },
     "sanca 85.aseprite": {
       "frame": {
-        "x": 1786,
+        "x": 1880,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1804,11 +1804,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 650
     },
     "sanca 86.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 1974,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1825,11 +1825,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 90
     },
     "sanca 87.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1786,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1850,7 +1850,7 @@
     },
     "sanca 88.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 1739,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1871,7 +1871,7 @@
     },
     "sanca 89.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 1692,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1892,7 +1892,7 @@
     },
     "sanca 90.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 1645,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1913,7 +1913,7 @@
     },
     "sanca 91.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 1598,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1934,7 +1934,7 @@
     },
     "sanca 92.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 2021,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1955,7 +1955,7 @@
     },
     "sanca 93.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 2068,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1976,7 +1976,7 @@
     },
     "sanca 94.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 2115,
         "y": 0,
         "w": 47,
         "h": 85
@@ -1997,7 +1997,7 @@
     },
     "sanca 95.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 2162,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2014,11 +2014,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 85
     },
     "sanca 96.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 2209,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2035,11 +2035,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 85
     },
     "sanca 97.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 2256,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2081,28 +2081,7 @@
     },
     "sanca 99.aseprite": {
       "frame": {
-        "x": 2256,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 80
-    },
-    "sanca 100.aseprite": {
-      "frame": {
-        "x": 2256,
+        "x": 2350,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2121,7 +2100,7 @@
       },
       "duration": 650
     },
-    "sanca 101.aseprite": {
+    "sanca 100.aseprite": {
       "frame": {
         "x": 2303,
         "y": 0,
@@ -2142,9 +2121,30 @@
       },
       "duration": 650
     },
+    "sanca 101.aseprite": {
+      "frame": {
+        "x": 2256,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
     "sanca 102.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 2256,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2186,7 +2186,7 @@
     },
     "sanca 104.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 2350,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2203,11 +2203,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 650
     },
     "sanca 105.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 2303,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2224,11 +2224,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 650
     },
     "sanca 106.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 2256,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2245,11 +2245,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 90
     },
     "sanca 107.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 2209,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2270,7 +2270,7 @@
     },
     "sanca 108.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 2162,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2291,7 +2291,7 @@
     },
     "sanca 109.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 2115,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2312,7 +2312,7 @@
     },
     "sanca 110.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 2068,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2333,7 +2333,7 @@
     },
     "sanca 111.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 2021,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2354,7 +2354,7 @@
     },
     "sanca 112.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 2397,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2375,7 +2375,7 @@
     },
     "sanca 113.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 2444,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2396,7 +2396,7 @@
     },
     "sanca 114.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 2491,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2413,11 +2413,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 85
     },
     "sanca 115.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 2538,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2434,11 +2434,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 85
     },
     "sanca 116.aseprite": {
       "frame": {
-        "x": 2726,
+        "x": 2585,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2455,11 +2455,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 85
     },
     "sanca 117.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 2632,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2480,7 +2480,7 @@
     },
     "sanca 118.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 2679,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2497,11 +2497,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 650
     },
     "sanca 119.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 2726,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2543,7 +2543,7 @@
     },
     "sanca 121.aseprite": {
       "frame": {
-        "x": 2726,
+        "x": 2773,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2560,11 +2560,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 122.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 2632,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2585,7 +2585,7 @@
     },
     "sanca 123.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 2679,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2602,11 +2602,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 650
     },
     "sanca 124.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 2726,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2623,11 +2623,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 650
     },
     "sanca 125.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 2679,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2644,11 +2644,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 650
     },
     "sanca 126.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 2773,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2665,11 +2665,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 85
+      "duration": 90
     },
     "sanca 127.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 2585,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2690,7 +2690,7 @@
     },
     "sanca 128.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 2538,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2711,7 +2711,7 @@
     },
     "sanca 129.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 2491,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2732,7 +2732,7 @@
     },
     "sanca 130.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2444,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2753,7 +2753,7 @@
     },
     "sanca 131.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2397,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2774,7 +2774,7 @@
     },
     "sanca 132.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 2820,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2795,7 +2795,7 @@
     },
     "sanca 133.aseprite": {
       "frame": {
-        "x": 3055,
+        "x": 2867,
         "y": 0,
         "w": 47,
         "h": 85
@@ -2812,219 +2812,9 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 85
     },
     "sanca 134.aseprite": {
-      "frame": {
-        "x": 3102,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 135.aseprite": {
-      "frame": {
-        "x": 3149,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 136.aseprite": {
-      "frame": {
-        "x": 3102,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 137.aseprite": {
-      "frame": {
-        "x": 3055,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 80
-    },
-    "sanca 138.aseprite": {
-      "frame": {
-        "x": 3055,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 139.aseprite": {
-      "frame": {
-        "x": 3102,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 140.aseprite": {
-      "frame": {
-        "x": 3149,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 141.aseprite": {
-      "frame": {
-        "x": 3102,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 142.aseprite": {
-      "frame": {
-        "x": 3008,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 85
-    },
-    "sanca 143.aseprite": {
-      "frame": {
-        "x": 2961,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 85
-    },
-    "sanca 144.aseprite": {
       "frame": {
         "x": 2914,
         "y": 0,
@@ -3045,7 +2835,322 @@
       },
       "duration": 85
     },
+    "sanca 135.aseprite": {
+      "frame": {
+        "x": 2961,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 85
+    },
+    "sanca 136.aseprite": {
+      "frame": {
+        "x": 3008,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 85
+    },
+    "sanca 137.aseprite": {
+      "frame": {
+        "x": 3055,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 138.aseprite": {
+      "frame": {
+        "x": 3102,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 139.aseprite": {
+      "frame": {
+        "x": 3149,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 140.aseprite": {
+      "frame": {
+        "x": 3102,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 141.aseprite": {
+      "frame": {
+        "x": 3055,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
+    "sanca 142.aseprite": {
+      "frame": {
+        "x": 3055,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 143.aseprite": {
+      "frame": {
+        "x": 3102,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 144.aseprite": {
+      "frame": {
+        "x": 3149,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
     "sanca 145.aseprite": {
+      "frame": {
+        "x": 3102,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 146.aseprite": {
+      "frame": {
+        "x": 3055,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
+    "sanca 147.aseprite": {
+      "frame": {
+        "x": 3008,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 85
+    },
+    "sanca 148.aseprite": {
+      "frame": {
+        "x": 2961,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 85
+    },
+    "sanca 149.aseprite": {
+      "frame": {
+        "x": 2914,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 85
+    },
+    "sanca 150.aseprite": {
       "frame": {
         "x": 2867,
         "y": 0,
@@ -3066,7 +3171,7 @@
       },
       "duration": 85
     },
-    "sanca 146.aseprite": {
+    "sanca 151.aseprite": {
       "frame": {
         "x": 2820,
         "y": 0,
@@ -3087,7 +3192,7 @@
       },
       "duration": 85
     },
-    "sanca 147.aseprite": {
+    "sanca 152.aseprite": {
       "frame": {
         "x": 3196,
         "y": 0,
@@ -3108,7 +3213,7 @@
       },
       "duration": 160
     },
-    "sanca 148.aseprite": {
+    "sanca 153.aseprite": {
       "frame": {
         "x": 3243,
         "y": 0,
@@ -3129,7 +3234,7 @@
       },
       "duration": 160
     },
-    "sanca 149.aseprite": {
+    "sanca 154.aseprite": {
       "frame": {
         "x": 3290,
         "y": 0,
@@ -3150,7 +3255,7 @@
       },
       "duration": 160
     },
-    "sanca 150.aseprite": {
+    "sanca 155.aseprite": {
       "frame": {
         "x": 0,
         "y": 85,
@@ -3171,7 +3276,7 @@
       },
       "duration": 160
     },
-    "sanca 151.aseprite": {
+    "sanca 156.aseprite": {
       "frame": {
         "x": 47,
         "y": 85,
@@ -3191,111 +3296,6 @@
         "h": 85
       },
       "duration": 160
-    },
-    "sanca 152.aseprite": {
-      "frame": {
-        "x": 94,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 153.aseprite": {
-      "frame": {
-        "x": 141,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 154.aseprite": {
-      "frame": {
-        "x": 188,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 155.aseprite": {
-      "frame": {
-        "x": 141,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 156.aseprite": {
-      "frame": {
-        "x": 235,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 80
     },
     "sanca 157.aseprite": {
       "frame": {
@@ -3383,7 +3383,7 @@
     },
     "sanca 161.aseprite": {
       "frame": {
-        "x": 94,
+        "x": 235,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3400,11 +3400,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 162.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 94,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3425,7 +3425,7 @@
     },
     "sanca 163.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 141,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3446,7 +3446,7 @@
     },
     "sanca 164.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 188,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3467,7 +3467,7 @@
     },
     "sanca 165.aseprite": {
       "frame": {
-        "x": 47,
+        "x": 141,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3484,11 +3484,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 166.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 235,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3505,12 +3505,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 167.aseprite": {
       "frame": {
-        "x": 3290,
-        "y": 0,
+        "x": 94,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -3526,12 +3526,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 168.aseprite": {
       "frame": {
-        "x": 3243,
-        "y": 0,
+        "x": 141,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -3547,12 +3547,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 169.aseprite": {
       "frame": {
-        "x": 3196,
-        "y": 0,
+        "x": 188,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -3568,11 +3568,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 170.aseprite": {
       "frame": {
-        "x": 282,
+        "x": 141,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3589,11 +3589,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 171.aseprite": {
       "frame": {
-        "x": 329,
+        "x": 235,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3610,11 +3610,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 172.aseprite": {
       "frame": {
-        "x": 376,
+        "x": 47,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3635,7 +3635,7 @@
     },
     "sanca 173.aseprite": {
       "frame": {
-        "x": 423,
+        "x": 0,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3656,8 +3656,8 @@
     },
     "sanca 174.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 85,
+        "x": 3290,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -3677,8 +3677,8 @@
     },
     "sanca 175.aseprite": {
       "frame": {
-        "x": 517,
-        "y": 85,
+        "x": 3243,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -3694,12 +3694,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 176.aseprite": {
       "frame": {
-        "x": 564,
-        "y": 85,
+        "x": 3196,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -3715,11 +3715,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 177.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 282,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3736,11 +3736,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 178.aseprite": {
       "frame": {
-        "x": 564,
+        "x": 329,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3757,11 +3757,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 179.aseprite": {
       "frame": {
-        "x": 517,
+        "x": 376,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3778,11 +3778,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 160
     },
     "sanca 180.aseprite": {
       "frame": {
-        "x": 517,
+        "x": 423,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3799,11 +3799,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 181.aseprite": {
       "frame": {
-        "x": 564,
+        "x": 470,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3820,11 +3820,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 182.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3866,7 +3866,7 @@
     },
     "sanca 184.aseprite": {
       "frame": {
-        "x": 517,
+        "x": 611,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3908,7 +3908,7 @@
     },
     "sanca 186.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3925,11 +3925,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 187.aseprite": {
       "frame": {
-        "x": 564,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3950,7 +3950,7 @@
     },
     "sanca 188.aseprite": {
       "frame": {
-        "x": 470,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3967,11 +3967,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 189.aseprite": {
       "frame": {
-        "x": 423,
+        "x": 611,
         "y": 85,
         "w": 47,
         "h": 85
@@ -3988,11 +3988,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 190.aseprite": {
       "frame": {
-        "x": 376,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4009,11 +4009,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 191.aseprite": {
       "frame": {
-        "x": 329,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4030,11 +4030,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 192.aseprite": {
       "frame": {
-        "x": 282,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4051,11 +4051,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 193.aseprite": {
       "frame": {
-        "x": 658,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4072,11 +4072,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 194.aseprite": {
       "frame": {
-        "x": 705,
+        "x": 611,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4093,11 +4093,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 195.aseprite": {
       "frame": {
-        "x": 752,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4114,11 +4114,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 196.aseprite": {
       "frame": {
-        "x": 799,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4135,11 +4135,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 197.aseprite": {
       "frame": {
-        "x": 846,
+        "x": 470,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4160,7 +4160,7 @@
     },
     "sanca 198.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 423,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4177,11 +4177,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 199.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 376,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4198,11 +4198,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 200.aseprite": {
       "frame": {
-        "x": 987,
+        "x": 329,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4219,11 +4219,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 201.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 282,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4240,11 +4240,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 202.aseprite": {
       "frame": {
-        "x": 1034,
+        "x": 658,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4261,11 +4261,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 160
     },
     "sanca 203.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 705,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4282,11 +4282,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 204.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 752,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4303,11 +4303,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 205.aseprite": {
       "frame": {
-        "x": 987,
+        "x": 799,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4324,11 +4324,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 206.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 846,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4345,7 +4345,7 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 207.aseprite": {
       "frame": {
@@ -4433,6 +4433,237 @@
     },
     "sanca 211.aseprite": {
       "frame": {
+        "x": 1034,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
+    "sanca 212.aseprite": {
+      "frame": {
+        "x": 893,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 213.aseprite": {
+      "frame": {
+        "x": 940,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 214.aseprite": {
+      "frame": {
+        "x": 987,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 215.aseprite": {
+      "frame": {
+        "x": 940,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 216.aseprite": {
+      "frame": {
+        "x": 1034,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
+    "sanca 217.aseprite": {
+      "frame": {
+        "x": 893,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 218.aseprite": {
+      "frame": {
+        "x": 940,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 219.aseprite": {
+      "frame": {
+        "x": 987,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 220.aseprite": {
+      "frame": {
+        "x": 940,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 221.aseprite": {
+      "frame": {
+        "x": 1034,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
+    "sanca 222.aseprite": {
+      "frame": {
         "x": 846,
         "y": 85,
         "w": 47,
@@ -4452,7 +4683,7 @@
       },
       "duration": 160
     },
-    "sanca 212.aseprite": {
+    "sanca 223.aseprite": {
       "frame": {
         "x": 799,
         "y": 85,
@@ -4473,7 +4704,7 @@
       },
       "duration": 160
     },
-    "sanca 213.aseprite": {
+    "sanca 224.aseprite": {
       "frame": {
         "x": 752,
         "y": 85,
@@ -4494,7 +4725,7 @@
       },
       "duration": 160
     },
-    "sanca 214.aseprite": {
+    "sanca 225.aseprite": {
       "frame": {
         "x": 705,
         "y": 85,
@@ -4515,7 +4746,7 @@
       },
       "duration": 160
     },
-    "sanca 215.aseprite": {
+    "sanca 226.aseprite": {
       "frame": {
         "x": 658,
         "y": 85,
@@ -4536,7 +4767,7 @@
       },
       "duration": 160
     },
-    "sanca 216.aseprite": {
+    "sanca 227.aseprite": {
       "frame": {
         "x": 1081,
         "y": 85,
@@ -4557,7 +4788,7 @@
       },
       "duration": 160
     },
-    "sanca 217.aseprite": {
+    "sanca 228.aseprite": {
       "frame": {
         "x": 1128,
         "y": 85,
@@ -4578,7 +4809,7 @@
       },
       "duration": 160
     },
-    "sanca 218.aseprite": {
+    "sanca 229.aseprite": {
       "frame": {
         "x": 1175,
         "y": 85,
@@ -4599,7 +4830,7 @@
       },
       "duration": 160
     },
-    "sanca 219.aseprite": {
+    "sanca 230.aseprite": {
       "frame": {
         "x": 1222,
         "y": 85,
@@ -4620,7 +4851,7 @@
       },
       "duration": 160
     },
-    "sanca 220.aseprite": {
+    "sanca 231.aseprite": {
       "frame": {
         "x": 1269,
         "y": 85,
@@ -4641,240 +4872,9 @@
       },
       "duration": 160
     },
-    "sanca 221.aseprite": {
-      "frame": {
-        "x": 1316,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 222.aseprite": {
-      "frame": {
-        "x": 1363,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 223.aseprite": {
-      "frame": {
-        "x": 1410,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 224.aseprite": {
-      "frame": {
-        "x": 1363,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 225.aseprite": {
-      "frame": {
-        "x": 1316,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 80
-    },
-    "sanca 226.aseprite": {
-      "frame": {
-        "x": 1316,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 227.aseprite": {
-      "frame": {
-        "x": 1363,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 228.aseprite": {
-      "frame": {
-        "x": 1410,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 229.aseprite": {
-      "frame": {
-        "x": 1363,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 230.aseprite": {
-      "frame": {
-        "x": 1316,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 231.aseprite": {
-      "frame": {
-        "x": 1363,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
     "sanca 232.aseprite": {
       "frame": {
-        "x": 1410,
+        "x": 1316,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4916,7 +4916,7 @@
     },
     "sanca 234.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 1410,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4933,11 +4933,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 235.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 1363,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4954,11 +4954,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 236.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 1316,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4975,11 +4975,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 237.aseprite": {
       "frame": {
-        "x": 1128,
+        "x": 1316,
         "y": 85,
         "w": 47,
         "h": 85
@@ -4996,11 +4996,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 238.aseprite": {
       "frame": {
-        "x": 1081,
+        "x": 1363,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5017,11 +5017,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 239.aseprite": {
       "frame": {
-        "x": 1457,
+        "x": 1410,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5038,11 +5038,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 240.aseprite": {
       "frame": {
-        "x": 1504,
+        "x": 1363,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5059,11 +5059,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 241.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1316,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5080,11 +5080,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 242.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 1316,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5101,11 +5101,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 243.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 1363,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5122,11 +5122,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 244.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1410,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5147,7 +5147,7 @@
     },
     "sanca 245.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 1363,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5168,7 +5168,7 @@
     },
     "sanca 246.aseprite": {
       "frame": {
-        "x": 1786,
+        "x": 1316,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5185,11 +5185,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 247.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 1269,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5206,11 +5206,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 248.aseprite": {
       "frame": {
-        "x": 1833,
+        "x": 1222,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5227,11 +5227,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 160
     },
     "sanca 249.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1175,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5248,11 +5248,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 250.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 1128,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5269,11 +5269,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 251.aseprite": {
       "frame": {
-        "x": 1786,
+        "x": 1081,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5290,114 +5290,9 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 252.aseprite": {
-      "frame": {
-        "x": 1739,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 650
-    },
-    "sanca 253.aseprite": {
-      "frame": {
-        "x": 1645,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 254.aseprite": {
-      "frame": {
-        "x": 1598,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 255.aseprite": {
-      "frame": {
-        "x": 1551,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 256.aseprite": {
-      "frame": {
-        "x": 1504,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 257.aseprite": {
       "frame": {
         "x": 1457,
         "y": 85,
@@ -5418,9 +5313,9 @@
       },
       "duration": 160
     },
-    "sanca 258.aseprite": {
+    "sanca 253.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 1504,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5438,10 +5333,115 @@
         "h": 85
       },
       "duration": 160
+    },
+    "sanca 254.aseprite": {
+      "frame": {
+        "x": 1551,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 160
+    },
+    "sanca 255.aseprite": {
+      "frame": {
+        "x": 1598,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 160
+    },
+    "sanca 256.aseprite": {
+      "frame": {
+        "x": 1645,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 160
+    },
+    "sanca 257.aseprite": {
+      "frame": {
+        "x": 1692,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 258.aseprite": {
+      "frame": {
+        "x": 1739,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
     },
     "sanca 259.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 1786,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5458,11 +5458,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 260.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 1739,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5479,11 +5479,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 261.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 1833,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5500,11 +5500,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 262.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 1692,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5521,11 +5521,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 263.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 1739,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5546,7 +5546,7 @@
     },
     "sanca 264.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 1786,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5567,7 +5567,7 @@
     },
     "sanca 265.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 1739,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5588,7 +5588,7 @@
     },
     "sanca 266.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 1833,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5605,11 +5605,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 267.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 1645,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5626,11 +5626,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 160
     },
     "sanca 268.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 1598,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5647,11 +5647,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 269.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 1551,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5668,11 +5668,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 270.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 1504,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5689,11 +5689,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 271.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 1457,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5710,11 +5710,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 272.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 1880,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5735,7 +5735,7 @@
     },
     "sanca 273.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 1927,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5777,7 +5777,7 @@
     },
     "sanca 275.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 2021,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5798,7 +5798,7 @@
     },
     "sanca 276.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 2068,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5819,7 +5819,7 @@
     },
     "sanca 277.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 2115,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5836,11 +5836,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 278.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 2162,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5857,11 +5857,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 279.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 2209,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5878,11 +5878,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 280.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 2162,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5899,11 +5899,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 281.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 2115,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5920,11 +5920,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 282.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 2115,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5945,7 +5945,7 @@
     },
     "sanca 283.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 2162,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5966,7 +5966,7 @@
     },
     "sanca 284.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 2209,
         "y": 85,
         "w": 47,
         "h": 85
@@ -5987,7 +5987,7 @@
     },
     "sanca 285.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 2162,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6008,7 +6008,7 @@
     },
     "sanca 286.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 2115,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6025,11 +6025,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 90
     },
     "sanca 287.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 2068,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6046,11 +6046,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 288.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 2021,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6067,11 +6067,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 289.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 1974,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6088,11 +6088,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 290.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 1927,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6109,11 +6109,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 291.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 1880,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6134,7 +6134,7 @@
     },
     "sanca 292.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 2256,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6155,7 +6155,7 @@
     },
     "sanca 293.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 2303,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6176,7 +6176,7 @@
     },
     "sanca 294.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 2350,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6197,7 +6197,7 @@
     },
     "sanca 295.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 2397,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6218,7 +6218,7 @@
     },
     "sanca 296.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 2444,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6239,91 +6239,7 @@
     },
     "sanca 297.aseprite": {
       "frame": {
-        "x": 2726,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 298.aseprite": {
-      "frame": {
-        "x": 2773,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 299.aseprite": {
-      "frame": {
-        "x": 2820,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 300.aseprite": {
-      "frame": {
-        "x": 2867,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 301.aseprite": {
-      "frame": {
-        "x": 2914,
+        "x": 2491,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6342,9 +6258,93 @@
       },
       "duration": 650
     },
+    "sanca 298.aseprite": {
+      "frame": {
+        "x": 2538,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 299.aseprite": {
+      "frame": {
+        "x": 2585,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 300.aseprite": {
+      "frame": {
+        "x": 2538,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 301.aseprite": {
+      "frame": {
+        "x": 2632,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
     "sanca 302.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2491,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6365,7 +6365,7 @@
     },
     "sanca 303.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 2538,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6386,7 +6386,7 @@
     },
     "sanca 304.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2585,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6407,7 +6407,7 @@
     },
     "sanca 305.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2538,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6424,11 +6424,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 650
     },
     "sanca 306.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2632,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6445,11 +6445,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 307.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2444,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6466,11 +6466,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 308.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 2397,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6487,11 +6487,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 309.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2350,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6508,11 +6508,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 310.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 2303,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6533,7 +6533,7 @@
     },
     "sanca 311.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 2256,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6554,7 +6554,7 @@
     },
     "sanca 312.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 2679,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6596,7 +6596,7 @@
     },
     "sanca 314.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 2773,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6617,7 +6617,7 @@
     },
     "sanca 315.aseprite": {
       "frame": {
-        "x": 1457,
+        "x": 2820,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6638,7 +6638,7 @@
     },
     "sanca 316.aseprite": {
       "frame": {
-        "x": 1504,
+        "x": 2867,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6659,7 +6659,7 @@
     },
     "sanca 317.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 2914,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6676,11 +6676,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 318.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 2961,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6697,11 +6697,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 319.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 3008,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6718,11 +6718,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 320.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 2961,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6743,7 +6743,7 @@
     },
     "sanca 321.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 2914,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6760,11 +6760,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 322.aseprite": {
       "frame": {
-        "x": 1786,
+        "x": 2914,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6785,7 +6785,7 @@
     },
     "sanca 323.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 2961,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6806,7 +6806,7 @@
     },
     "sanca 324.aseprite": {
       "frame": {
-        "x": 1833,
+        "x": 3008,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6823,11 +6823,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 650
     },
     "sanca 325.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 2961,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6844,11 +6844,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 326.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 2914,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6865,11 +6865,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 327.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 2867,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6890,7 +6890,7 @@
     },
     "sanca 328.aseprite": {
       "frame": {
-        "x": 1504,
+        "x": 2820,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6911,7 +6911,7 @@
     },
     "sanca 329.aseprite": {
       "frame": {
-        "x": 1457,
+        "x": 2773,
         "y": 85,
         "w": 47,
         "h": 85
@@ -6932,8 +6932,8 @@
     },
     "sanca 330.aseprite": {
       "frame": {
-        "x": 3196,
-        "y": 0,
+        "x": 2726,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -6953,8 +6953,8 @@
     },
     "sanca 331.aseprite": {
       "frame": {
-        "x": 3243,
-        "y": 0,
+        "x": 2679,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -6974,8 +6974,8 @@
     },
     "sanca 332.aseprite": {
       "frame": {
-        "x": 3290,
-        "y": 0,
+        "x": 1457,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -6995,7 +6995,7 @@
     },
     "sanca 333.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 1504,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7016,7 +7016,7 @@
     },
     "sanca 334.aseprite": {
       "frame": {
-        "x": 47,
+        "x": 1551,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7037,7 +7037,7 @@
     },
     "sanca 335.aseprite": {
       "frame": {
-        "x": 94,
+        "x": 1598,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7054,11 +7054,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 336.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 1645,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7075,11 +7075,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 337.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 1692,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7100,7 +7100,7 @@
     },
     "sanca 338.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 1739,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7121,7 +7121,7 @@
     },
     "sanca 339.aseprite": {
       "frame": {
-        "x": 235,
+        "x": 1786,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7138,11 +7138,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 650
     },
     "sanca 340.aseprite": {
       "frame": {
-        "x": 94,
+        "x": 1739,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7163,7 +7163,7 @@
     },
     "sanca 341.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 1833,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7180,11 +7180,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 342.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 1645,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7201,11 +7201,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 343.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 1598,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7222,11 +7222,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 344.aseprite": {
       "frame": {
-        "x": 47,
+        "x": 1551,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7247,7 +7247,7 @@
     },
     "sanca 345.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 1504,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7268,8 +7268,8 @@
     },
     "sanca 346.aseprite": {
       "frame": {
-        "x": 3290,
-        "y": 0,
+        "x": 1457,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -7288,27 +7288,6 @@
       "duration": 160
     },
     "sanca 347.aseprite": {
-      "frame": {
-        "x": 3243,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 160
-    },
-    "sanca 348.aseprite": {
       "frame": {
         "x": 3196,
         "y": 0,
@@ -7329,10 +7308,31 @@
       },
       "duration": 160
     },
+    "sanca 348.aseprite": {
+      "frame": {
+        "x": 3243,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 160
+    },
     "sanca 349.aseprite": {
       "frame": {
-        "x": 1880,
-        "y": 85,
+        "x": 3290,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -7352,7 +7352,7 @@
     },
     "sanca 350.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 0,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7373,7 +7373,7 @@
     },
     "sanca 351.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 47,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7394,7 +7394,7 @@
     },
     "sanca 352.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 94,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7411,11 +7411,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 353.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 141,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7432,11 +7432,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 354.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 188,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7457,7 +7457,7 @@
     },
     "sanca 355.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 141,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7478,7 +7478,7 @@
     },
     "sanca 356.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 235,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7495,11 +7495,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 357.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 94,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7520,7 +7520,7 @@
     },
     "sanca 358.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 141,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7537,11 +7537,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 650
     },
     "sanca 359.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 188,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7558,11 +7558,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 360.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 141,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7579,11 +7579,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 361.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 235,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7600,11 +7600,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 362.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 47,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7625,7 +7625,7 @@
     },
     "sanca 363.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 0,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7646,8 +7646,8 @@
     },
     "sanca 364.aseprite": {
       "frame": {
-        "x": 282,
-        "y": 85,
+        "x": 3290,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -7667,8 +7667,8 @@
     },
     "sanca 365.aseprite": {
       "frame": {
-        "x": 329,
-        "y": 85,
+        "x": 3243,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -7688,8 +7688,8 @@
     },
     "sanca 366.aseprite": {
       "frame": {
-        "x": 376,
-        "y": 85,
+        "x": 3196,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -7709,7 +7709,7 @@
     },
     "sanca 367.aseprite": {
       "frame": {
-        "x": 423,
+        "x": 1880,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7730,7 +7730,7 @@
     },
     "sanca 368.aseprite": {
       "frame": {
-        "x": 470,
+        "x": 1927,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7751,7 +7751,7 @@
     },
     "sanca 369.aseprite": {
       "frame": {
-        "x": 517,
+        "x": 1974,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7768,11 +7768,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 370.aseprite": {
       "frame": {
-        "x": 564,
+        "x": 2021,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7789,11 +7789,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 371.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 2068,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7810,11 +7810,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 372.aseprite": {
       "frame": {
-        "x": 564,
+        "x": 2115,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7835,7 +7835,7 @@
     },
     "sanca 373.aseprite": {
       "frame": {
-        "x": 517,
+        "x": 2162,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7852,11 +7852,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 650
     },
     "sanca 374.aseprite": {
       "frame": {
-        "x": 517,
+        "x": 2209,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7877,7 +7877,7 @@
     },
     "sanca 375.aseprite": {
       "frame": {
-        "x": 564,
+        "x": 2162,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7898,7 +7898,7 @@
     },
     "sanca 376.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 2115,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7915,11 +7915,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 377.aseprite": {
       "frame": {
-        "x": 564,
+        "x": 2068,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7936,11 +7936,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 378.aseprite": {
       "frame": {
-        "x": 470,
+        "x": 2021,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7961,7 +7961,7 @@
     },
     "sanca 379.aseprite": {
       "frame": {
-        "x": 423,
+        "x": 1974,
         "y": 85,
         "w": 47,
         "h": 85
@@ -7982,7 +7982,7 @@
     },
     "sanca 380.aseprite": {
       "frame": {
-        "x": 376,
+        "x": 1927,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8003,7 +8003,7 @@
     },
     "sanca 381.aseprite": {
       "frame": {
-        "x": 329,
+        "x": 1880,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8045,7 +8045,7 @@
     },
     "sanca 383.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 329,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8066,7 +8066,7 @@
     },
     "sanca 384.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 376,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8087,7 +8087,7 @@
     },
     "sanca 385.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 423,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8108,7 +8108,7 @@
     },
     "sanca 386.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 470,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8129,7 +8129,7 @@
     },
     "sanca 387.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8146,11 +8146,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 388.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8171,7 +8171,7 @@
     },
     "sanca 389.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 611,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8192,7 +8192,7 @@
     },
     "sanca 390.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8213,7 +8213,28 @@
     },
     "sanca 391.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 517,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 90
+    },
+    "sanca 392.aseprite": {
+      "frame": {
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8232,30 +8253,9 @@
       },
       "duration": 650
     },
-    "sanca 392.aseprite": {
-      "frame": {
-        "x": 2632,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 80
-    },
     "sanca 393.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8272,11 +8272,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 394.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 611,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8293,11 +8293,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 395.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 564,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8314,11 +8314,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 396.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 517,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8335,11 +8335,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 397.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 470,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8360,7 +8360,7 @@
     },
     "sanca 398.aseprite": {
       "frame": {
-        "x": 658,
+        "x": 423,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8381,7 +8381,7 @@
     },
     "sanca 399.aseprite": {
       "frame": {
-        "x": 705,
+        "x": 376,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8402,7 +8402,7 @@
     },
     "sanca 400.aseprite": {
       "frame": {
-        "x": 752,
+        "x": 329,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8423,7 +8423,7 @@
     },
     "sanca 401.aseprite": {
       "frame": {
-        "x": 799,
+        "x": 282,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8444,7 +8444,7 @@
     },
     "sanca 402.aseprite": {
       "frame": {
-        "x": 846,
+        "x": 2256,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8465,7 +8465,7 @@
     },
     "sanca 403.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 2303,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8482,11 +8482,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 404.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 2350,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8503,11 +8503,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 405.aseprite": {
       "frame": {
-        "x": 987,
+        "x": 2397,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8524,11 +8524,32 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 406.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 2444,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 160
+    },
+    "sanca 407.aseprite": {
+      "frame": {
+        "x": 2491,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8547,30 +8568,9 @@
       },
       "duration": 650
     },
-    "sanca 407.aseprite": {
-      "frame": {
-        "x": 1034,
-        "y": 85,
-        "w": 47,
-        "h": 85
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 85
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 85
-      },
-      "duration": 80
-    },
     "sanca 408.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 2538,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8591,7 +8591,7 @@
     },
     "sanca 409.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 2585,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8612,7 +8612,7 @@
     },
     "sanca 410.aseprite": {
       "frame": {
-        "x": 987,
+        "x": 2538,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8633,7 +8633,7 @@
     },
     "sanca 411.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 2632,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8650,11 +8650,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 412.aseprite": {
       "frame": {
-        "x": 846,
+        "x": 2444,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8675,7 +8675,7 @@
     },
     "sanca 413.aseprite": {
       "frame": {
-        "x": 799,
+        "x": 2397,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8696,7 +8696,7 @@
     },
     "sanca 414.aseprite": {
       "frame": {
-        "x": 752,
+        "x": 2350,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8717,7 +8717,7 @@
     },
     "sanca 415.aseprite": {
       "frame": {
-        "x": 705,
+        "x": 2303,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8738,7 +8738,7 @@
     },
     "sanca 416.aseprite": {
       "frame": {
-        "x": 658,
+        "x": 2256,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8759,7 +8759,7 @@
     },
     "sanca 417.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 658,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8780,7 +8780,7 @@
     },
     "sanca 418.aseprite": {
       "frame": {
-        "x": 2726,
+        "x": 705,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8801,7 +8801,7 @@
     },
     "sanca 419.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 752,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8822,7 +8822,7 @@
     },
     "sanca 420.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 799,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8843,7 +8843,7 @@
     },
     "sanca 421.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 846,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8864,7 +8864,7 @@
     },
     "sanca 422.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 893,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8885,7 +8885,7 @@
     },
     "sanca 423.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 940,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8906,7 +8906,7 @@
     },
     "sanca 424.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 987,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8927,7 +8927,7 @@
     },
     "sanca 425.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 940,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8948,7 +8948,7 @@
     },
     "sanca 426.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 1034,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8965,11 +8965,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 90
     },
     "sanca 427.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 893,
         "y": 85,
         "w": 47,
         "h": 85
@@ -8986,11 +8986,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 428.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 940,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9007,11 +9007,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 429.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 987,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9028,11 +9028,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 430.aseprite": {
       "frame": {
-        "x": 2726,
+        "x": 940,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9049,11 +9049,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 650
     },
     "sanca 431.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 1034,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9070,11 +9070,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 432.aseprite": {
       "frame": {
-        "x": 1081,
+        "x": 846,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9095,7 +9095,7 @@
     },
     "sanca 433.aseprite": {
       "frame": {
-        "x": 1128,
+        "x": 799,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9116,7 +9116,7 @@
     },
     "sanca 434.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 752,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9137,7 +9137,7 @@
     },
     "sanca 435.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 705,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9158,7 +9158,7 @@
     },
     "sanca 436.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 658,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9179,7 +9179,7 @@
     },
     "sanca 437.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 2679,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9196,11 +9196,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 438.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 2726,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9217,11 +9217,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 439.aseprite": {
       "frame": {
-        "x": 1410,
+        "x": 2773,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9238,11 +9238,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 440.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 2820,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9259,11 +9259,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 441.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 2867,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9280,11 +9280,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 80
+      "duration": 160
     },
     "sanca 442.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 2914,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9305,7 +9305,7 @@
     },
     "sanca 443.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 2961,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9326,7 +9326,7 @@
     },
     "sanca 444.aseprite": {
       "frame": {
-        "x": 1410,
+        "x": 3008,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9347,7 +9347,7 @@
     },
     "sanca 445.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 2961,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9368,7 +9368,7 @@
     },
     "sanca 446.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 2914,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9385,11 +9385,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 160
+      "duration": 90
     },
     "sanca 447.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 2867,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9410,7 +9410,7 @@
     },
     "sanca 448.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 2820,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9431,7 +9431,7 @@
     },
     "sanca 449.aseprite": {
       "frame": {
-        "x": 1128,
+        "x": 2773,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9452,7 +9452,7 @@
     },
     "sanca 450.aseprite": {
       "frame": {
-        "x": 1081,
+        "x": 2726,
         "y": 85,
         "w": 47,
         "h": 85
@@ -9473,8 +9473,8 @@
     },
     "sanca 451.aseprite": {
       "frame": {
-        "x": 423,
-        "y": 0,
+        "x": 2679,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9490,12 +9490,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 452.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 1081,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9511,12 +9511,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 453.aseprite": {
       "frame": {
-        "x": 517,
-        "y": 0,
+        "x": 1128,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9532,12 +9532,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 454.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 1175,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9553,12 +9553,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 455.aseprite": {
       "frame": {
-        "x": 423,
-        "y": 0,
+        "x": 1222,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9574,12 +9574,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 456.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 1269,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9595,12 +9595,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 457.aseprite": {
       "frame": {
-        "x": 517,
-        "y": 0,
+        "x": 1316,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9620,8 +9620,8 @@
     },
     "sanca 458.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 1363,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9641,8 +9641,8 @@
     },
     "sanca 459.aseprite": {
       "frame": {
-        "x": 564,
-        "y": 0,
+        "x": 1410,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9662,8 +9662,8 @@
     },
     "sanca 460.aseprite": {
       "frame": {
-        "x": 611,
-        "y": 0,
+        "x": 1363,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9683,8 +9683,8 @@
     },
     "sanca 461.aseprite": {
       "frame": {
-        "x": 658,
-        "y": 0,
+        "x": 1316,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9700,12 +9700,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 462.aseprite": {
       "frame": {
-        "x": 611,
-        "y": 0,
+        "x": 1316,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9725,8 +9725,8 @@
     },
     "sanca 463.aseprite": {
       "frame": {
-        "x": 141,
-        "y": 0,
+        "x": 1363,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9746,8 +9746,8 @@
     },
     "sanca 464.aseprite": {
       "frame": {
-        "x": 188,
-        "y": 0,
+        "x": 1410,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9767,8 +9767,8 @@
     },
     "sanca 465.aseprite": {
       "frame": {
-        "x": 235,
-        "y": 0,
+        "x": 1363,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9788,8 +9788,8 @@
     },
     "sanca 466.aseprite": {
       "frame": {
-        "x": 188,
-        "y": 0,
+        "x": 1316,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9805,12 +9805,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 90
     },
     "sanca 467.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 0,
+        "x": 1269,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9826,12 +9826,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 468.aseprite": {
       "frame": {
-        "x": 47,
-        "y": 0,
+        "x": 1222,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9847,12 +9847,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 469.aseprite": {
       "frame": {
-        "x": 94,
-        "y": 0,
+        "x": 1175,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9868,12 +9868,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 470.aseprite": {
       "frame": {
-        "x": 47,
-        "y": 0,
+        "x": 1128,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9889,12 +9889,12 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 471.aseprite": {
       "frame": {
-        "x": 141,
-        "y": 0,
+        "x": 1081,
+        "y": 85,
         "w": 47,
         "h": 85
       },
@@ -9910,11 +9910,11 @@
         "w": 47,
         "h": 85
       },
-      "duration": 650
+      "duration": 160
     },
     "sanca 472.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 423,
         "y": 0,
         "w": 47,
         "h": 85
@@ -9935,7 +9935,7 @@
     },
     "sanca 473.aseprite": {
       "frame": {
-        "x": 235,
+        "x": 470,
         "y": 0,
         "w": 47,
         "h": 85
@@ -9956,7 +9956,7 @@
     },
     "sanca 474.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 517,
         "y": 0,
         "w": 47,
         "h": 85
@@ -9977,8 +9977,8 @@
     },
     "sanca 475.aseprite": {
       "frame": {
-        "x": 3055,
-        "y": 85,
+        "x": 470,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -9998,8 +9998,8 @@
     },
     "sanca 476.aseprite": {
       "frame": {
-        "x": 3102,
-        "y": 85,
+        "x": 423,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -10019,8 +10019,8 @@
     },
     "sanca 477.aseprite": {
       "frame": {
-        "x": 3149,
-        "y": 85,
+        "x": 470,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -10040,8 +10040,8 @@
     },
     "sanca 478.aseprite": {
       "frame": {
-        "x": 3102,
-        "y": 85,
+        "x": 517,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -10061,8 +10061,8 @@
     },
     "sanca 479.aseprite": {
       "frame": {
-        "x": 3196,
-        "y": 85,
+        "x": 470,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -10082,8 +10082,8 @@
     },
     "sanca 480.aseprite": {
       "frame": {
-        "x": 3243,
-        "y": 85,
+        "x": 564,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -10103,8 +10103,8 @@
     },
     "sanca 481.aseprite": {
       "frame": {
-        "x": 3290,
-        "y": 85,
+        "x": 611,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -10124,8 +10124,8 @@
     },
     "sanca 482.aseprite": {
       "frame": {
-        "x": 3243,
-        "y": 85,
+        "x": 658,
+        "y": 0,
         "w": 47,
         "h": 85
       },
@@ -10145,7 +10145,7 @@
     },
     "sanca 483.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 611,
         "y": 0,
         "w": 47,
         "h": 85
@@ -10166,7 +10166,7 @@
     },
     "sanca 484.aseprite": {
       "frame": {
-        "x": 47,
+        "x": 141,
         "y": 0,
         "w": 47,
         "h": 85
@@ -10187,7 +10187,7 @@
     },
     "sanca 485.aseprite": {
       "frame": {
-        "x": 94,
+        "x": 188,
         "y": 0,
         "w": 47,
         "h": 85
@@ -10207,6 +10207,447 @@
       "duration": 650
     },
     "sanca 486.aseprite": {
+      "frame": {
+        "x": 235,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 487.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 488.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 489.aseprite": {
+      "frame": {
+        "x": 47,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 490.aseprite": {
+      "frame": {
+        "x": 94,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 491.aseprite": {
+      "frame": {
+        "x": 47,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 492.aseprite": {
+      "frame": {
+        "x": 141,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 493.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 494.aseprite": {
+      "frame": {
+        "x": 235,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 495.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 496.aseprite": {
+      "frame": {
+        "x": 3055,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 497.aseprite": {
+      "frame": {
+        "x": 3102,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 498.aseprite": {
+      "frame": {
+        "x": 3149,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 499.aseprite": {
+      "frame": {
+        "x": 3102,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 500.aseprite": {
+      "frame": {
+        "x": 3196,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 501.aseprite": {
+      "frame": {
+        "x": 3243,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 502.aseprite": {
+      "frame": {
+        "x": 3290,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 503.aseprite": {
+      "frame": {
+        "x": 3243,
+        "y": 85,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 504.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 505.aseprite": {
+      "frame": {
+        "x": 47,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 506.aseprite": {
+      "frame": {
+        "x": 94,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 85
+      },
+      "duration": 650
+    },
+    "sanca 507.aseprite": {
       "frame": {
         "x": 47,
         "y": 0,
@@ -10347,182 +10788,182 @@
       {
         "name": "PosaL",
         "from": 52,
-        "to": 70,
+        "to": 71,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaD",
-        "from": 71,
-        "to": 89,
+        "from": 72,
+        "to": 91,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaU",
-        "from": 90,
-        "to": 108,
+        "from": 92,
+        "to": 111,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaDL",
-        "from": 109,
-        "to": 127,
+        "from": 112,
+        "to": 131,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaUL",
-        "from": 128,
-        "to": 146,
+        "from": 132,
+        "to": 151,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAD",
-        "from": 147,
-        "to": 169,
+        "from": 152,
+        "to": 176,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAU",
-        "from": 170,
-        "to": 192,
+        "from": 177,
+        "to": 201,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesADL",
-        "from": 193,
-        "to": 215,
+        "from": 202,
+        "to": 226,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAUL",
-        "from": 216,
-        "to": 238,
+        "from": 227,
+        "to": 251,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBD",
-        "from": 239,
-        "to": 257,
+        "from": 252,
+        "to": 271,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBU",
-        "from": 258,
-        "to": 276,
+        "from": 272,
+        "to": 291,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBDL",
-        "from": 277,
-        "to": 295,
+        "from": 292,
+        "to": 311,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBUL",
-        "from": 296,
-        "to": 314,
+        "from": 312,
+        "to": 331,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCD",
-        "from": 315,
-        "to": 348,
+        "from": 332,
+        "to": 366,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCU",
-        "from": 349,
-        "to": 382,
+        "from": 367,
+        "to": 401,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCDL",
-        "from": 383,
-        "to": 416,
+        "from": 402,
+        "to": 436,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCUL",
-        "from": 417,
-        "to": 450,
+        "from": 437,
+        "to": 471,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAL",
-        "from": 451,
-        "to": 454,
+        "from": 472,
+        "to": 475,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAD",
-        "from": 455,
-        "to": 458,
+        "from": 476,
+        "to": 479,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAU",
-        "from": 459,
-        "to": 462,
+        "from": 480,
+        "to": 483,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraADL",
-        "from": 463,
-        "to": 466,
+        "from": 484,
+        "to": 487,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAUL",
-        "from": 467,
-        "to": 470,
+        "from": 488,
+        "to": 491,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBL",
-        "from": 471,
-        "to": 474,
+        "from": 492,
+        "to": 495,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBD",
-        "from": 475,
-        "to": 478,
+        "from": 496,
+        "to": 499,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBU",
-        "from": 479,
-        "to": 482,
+        "from": 500,
+        "to": 503,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBDL",
-        "from": 483,
-        "to": 486,
+        "from": 504,
+        "to": 507,
         "direction": "forward",
         "color": "#000000ff"
       }

@@ -1930,7 +1930,7 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
     "ermessenda 92.aseprite": {
       "frame": {
@@ -2018,7 +2018,7 @@
     },
     "ermessenda 96.aseprite": {
       "frame": {
-        "x": 2419,
+        "x": 2583,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2035,11 +2035,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "ermessenda 97.aseprite": {
       "frame": {
-        "x": 2378,
+        "x": 2419,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2060,7 +2060,7 @@
     },
     "ermessenda 98.aseprite": {
       "frame": {
-        "x": 2337,
+        "x": 2378,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2081,7 +2081,7 @@
     },
     "ermessenda 99.aseprite": {
       "frame": {
-        "x": 2296,
+        "x": 2337,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2102,7 +2102,7 @@
     },
     "ermessenda 100.aseprite": {
       "frame": {
-        "x": 2255,
+        "x": 2296,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2123,7 +2123,7 @@
     },
     "ermessenda 101.aseprite": {
       "frame": {
-        "x": 2624,
+        "x": 2255,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2144,7 +2144,7 @@
     },
     "ermessenda 102.aseprite": {
       "frame": {
-        "x": 2665,
+        "x": 2624,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2165,7 +2165,7 @@
     },
     "ermessenda 103.aseprite": {
       "frame": {
-        "x": 2706,
+        "x": 2665,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2186,7 +2186,7 @@
     },
     "ermessenda 104.aseprite": {
       "frame": {
-        "x": 2747,
+        "x": 2706,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2207,7 +2207,7 @@
     },
     "ermessenda 105.aseprite": {
       "frame": {
-        "x": 2788,
+        "x": 2747,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2228,7 +2228,7 @@
     },
     "ermessenda 106.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 2788,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2245,11 +2245,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "ermessenda 107.aseprite": {
       "frame": {
-        "x": 2870,
+        "x": 2829,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2270,7 +2270,7 @@
     },
     "ermessenda 108.aseprite": {
       "frame": {
-        "x": 2911,
+        "x": 2870,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2291,7 +2291,7 @@
     },
     "ermessenda 109.aseprite": {
       "frame": {
-        "x": 2870,
+        "x": 2911,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2312,6 +2312,27 @@
     },
     "ermessenda 110.aseprite": {
       "frame": {
+        "x": 2870,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 111.aseprite": {
+      "frame": {
         "x": 2952,
         "y": 0,
         "w": 41,
@@ -2329,9 +2350,9 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
-    "ermessenda 111.aseprite": {
+    "ermessenda 112.aseprite": {
       "frame": {
         "x": 2829,
         "y": 0,
@@ -2352,30 +2373,9 @@
       },
       "duration": 650
     },
-    "ermessenda 112.aseprite": {
-      "frame": {
-        "x": 2870,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
     "ermessenda 113.aseprite": {
       "frame": {
-        "x": 2911,
+        "x": 2870,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2396,7 +2396,7 @@
     },
     "ermessenda 114.aseprite": {
       "frame": {
-        "x": 2870,
+        "x": 2911,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2417,7 +2417,7 @@
     },
     "ermessenda 115.aseprite": {
       "frame": {
-        "x": 2788,
+        "x": 2870,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2434,11 +2434,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "ermessenda 116.aseprite": {
       "frame": {
-        "x": 2747,
+        "x": 2952,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2455,11 +2455,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "ermessenda 117.aseprite": {
       "frame": {
-        "x": 2706,
+        "x": 2788,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2480,7 +2480,7 @@
     },
     "ermessenda 118.aseprite": {
       "frame": {
-        "x": 2665,
+        "x": 2747,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2501,7 +2501,7 @@
     },
     "ermessenda 119.aseprite": {
       "frame": {
-        "x": 2624,
+        "x": 2706,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2522,7 +2522,7 @@
     },
     "ermessenda 120.aseprite": {
       "frame": {
-        "x": 2993,
+        "x": 2665,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2543,7 +2543,7 @@
     },
     "ermessenda 121.aseprite": {
       "frame": {
-        "x": 3034,
+        "x": 2624,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2564,7 +2564,7 @@
     },
     "ermessenda 122.aseprite": {
       "frame": {
-        "x": 3075,
+        "x": 2993,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2585,7 +2585,7 @@
     },
     "ermessenda 123.aseprite": {
       "frame": {
-        "x": 3116,
+        "x": 3034,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2606,7 +2606,7 @@
     },
     "ermessenda 124.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 3075,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2627,7 +2627,7 @@
     },
     "ermessenda 125.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 3116,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2644,11 +2644,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "ermessenda 126.aseprite": {
       "frame": {
-        "x": 3239,
+        "x": 3157,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2665,11 +2665,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "ermessenda 127.aseprite": {
       "frame": {
-        "x": 3280,
+        "x": 3198,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2711,28 +2711,7 @@
     },
     "ermessenda 129.aseprite": {
       "frame": {
-        "x": 3198,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 80
-    },
-    "ermessenda 130.aseprite": {
-      "frame": {
-        "x": 3198,
+        "x": 3280,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2751,7 +2730,7 @@
       },
       "duration": 650
     },
-    "ermessenda 131.aseprite": {
+    "ermessenda 130.aseprite": {
       "frame": {
         "x": 3239,
         "y": 0,
@@ -2772,9 +2751,30 @@
       },
       "duration": 650
     },
+    "ermessenda 131.aseprite": {
+      "frame": {
+        "x": 3198,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
     "ermessenda 132.aseprite": {
       "frame": {
-        "x": 3280,
+        "x": 3198,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2816,7 +2816,7 @@
     },
     "ermessenda 134.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 3280,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2833,11 +2833,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "ermessenda 135.aseprite": {
       "frame": {
-        "x": 3116,
+        "x": 3239,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2854,11 +2854,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "ermessenda 136.aseprite": {
       "frame": {
-        "x": 3075,
+        "x": 3198,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2875,11 +2875,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "ermessenda 137.aseprite": {
       "frame": {
-        "x": 3034,
+        "x": 3157,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2900,7 +2900,7 @@
     },
     "ermessenda 138.aseprite": {
       "frame": {
-        "x": 2993,
+        "x": 3116,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2921,7 +2921,7 @@
     },
     "ermessenda 139.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 3075,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2942,7 +2942,7 @@
     },
     "ermessenda 140.aseprite": {
       "frame": {
-        "x": 3362,
+        "x": 3034,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2963,7 +2963,7 @@
     },
     "ermessenda 141.aseprite": {
       "frame": {
-        "x": 3403,
+        "x": 2993,
         "y": 0,
         "w": 41,
         "h": 83
@@ -2984,7 +2984,7 @@
     },
     "ermessenda 142.aseprite": {
       "frame": {
-        "x": 3444,
+        "x": 3321,
         "y": 0,
         "w": 41,
         "h": 83
@@ -3005,7 +3005,7 @@
     },
     "ermessenda 143.aseprite": {
       "frame": {
-        "x": 3485,
+        "x": 3362,
         "y": 0,
         "w": 41,
         "h": 83
@@ -3026,8 +3026,8 @@
     },
     "ermessenda 144.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 83,
+        "x": 3403,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -3043,12 +3043,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "ermessenda 145.aseprite": {
       "frame": {
-        "x": 41,
-        "y": 83,
+        "x": 3444,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -3064,12 +3064,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "ermessenda 146.aseprite": {
       "frame": {
-        "x": 82,
-        "y": 83,
+        "x": 3485,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -3085,11 +3085,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "ermessenda 147.aseprite": {
       "frame": {
-        "x": 41,
+        "x": 0,
         "y": 83,
         "w": 41,
         "h": 83
@@ -3110,7 +3110,7 @@
     },
     "ermessenda 148.aseprite": {
       "frame": {
-        "x": 123,
+        "x": 41,
         "y": 83,
         "w": 41,
         "h": 83
@@ -3127,11 +3127,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "ermessenda 149.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 82,
         "y": 83,
         "w": 41,
         "h": 83
@@ -3173,7 +3173,7 @@
     },
     "ermessenda 151.aseprite": {
       "frame": {
-        "x": 82,
+        "x": 123,
         "y": 83,
         "w": 41,
         "h": 83
@@ -3190,11 +3190,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 152.aseprite": {
       "frame": {
-        "x": 41,
+        "x": 0,
         "y": 83,
         "w": 41,
         "h": 83
@@ -3215,8 +3215,8 @@
     },
     "ermessenda 153.aseprite": {
       "frame": {
-        "x": 3485,
-        "y": 0,
+        "x": 41,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -3232,12 +3232,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "ermessenda 154.aseprite": {
       "frame": {
-        "x": 3444,
-        "y": 0,
+        "x": 82,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -3253,12 +3253,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "ermessenda 155.aseprite": {
       "frame": {
-        "x": 3403,
-        "y": 0,
+        "x": 41,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -3274,12 +3274,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "ermessenda 156.aseprite": {
       "frame": {
-        "x": 3362,
-        "y": 0,
+        "x": 123,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -3295,11 +3295,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "ermessenda 157.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 3485,
         "y": 0,
         "w": 41,
         "h": 83
@@ -3320,8 +3320,8 @@
     },
     "ermessenda 158.aseprite": {
       "frame": {
-        "x": 164,
-        "y": 83,
+        "x": 3444,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -3341,8 +3341,8 @@
     },
     "ermessenda 159.aseprite": {
       "frame": {
-        "x": 205,
-        "y": 83,
+        "x": 3403,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -3362,8 +3362,8 @@
     },
     "ermessenda 160.aseprite": {
       "frame": {
-        "x": 246,
-        "y": 83,
+        "x": 3362,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -3383,8 +3383,8 @@
     },
     "ermessenda 161.aseprite": {
       "frame": {
-        "x": 287,
-        "y": 83,
+        "x": 3321,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -3404,7 +3404,7 @@
     },
     "ermessenda 162.aseprite": {
       "frame": {
-        "x": 328,
+        "x": 164,
         "y": 83,
         "w": 41,
         "h": 83
@@ -3425,7 +3425,7 @@
     },
     "ermessenda 163.aseprite": {
       "frame": {
-        "x": 369,
+        "x": 205,
         "y": 83,
         "w": 41,
         "h": 83
@@ -3442,219 +3442,9 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "ermessenda 164.aseprite": {
-      "frame": {
-        "x": 410,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 165.aseprite": {
-      "frame": {
-        "x": 451,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 166.aseprite": {
-      "frame": {
-        "x": 410,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 167.aseprite": {
-      "frame": {
-        "x": 369,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 80
-    },
-    "ermessenda 168.aseprite": {
-      "frame": {
-        "x": 369,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 169.aseprite": {
-      "frame": {
-        "x": 410,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 170.aseprite": {
-      "frame": {
-        "x": 451,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 171.aseprite": {
-      "frame": {
-        "x": 410,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 172.aseprite": {
-      "frame": {
-        "x": 328,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 85
-    },
-    "ermessenda 173.aseprite": {
-      "frame": {
-        "x": 287,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 85
-    },
-    "ermessenda 174.aseprite": {
       "frame": {
         "x": 246,
         "y": 83,
@@ -3675,7 +3465,322 @@
       },
       "duration": 85
     },
+    "ermessenda 165.aseprite": {
+      "frame": {
+        "x": 287,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "ermessenda 166.aseprite": {
+      "frame": {
+        "x": 328,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "ermessenda 167.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 168.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 169.aseprite": {
+      "frame": {
+        "x": 451,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 170.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 171.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "ermessenda 172.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 173.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 174.aseprite": {
+      "frame": {
+        "x": 451,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
     "ermessenda 175.aseprite": {
+      "frame": {
+        "x": 410,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 176.aseprite": {
+      "frame": {
+        "x": 369,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "ermessenda 177.aseprite": {
+      "frame": {
+        "x": 328,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "ermessenda 178.aseprite": {
+      "frame": {
+        "x": 287,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "ermessenda 179.aseprite": {
+      "frame": {
+        "x": 246,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "ermessenda 180.aseprite": {
       "frame": {
         "x": 205,
         "y": 83,
@@ -3696,7 +3801,7 @@
       },
       "duration": 85
     },
-    "ermessenda 176.aseprite": {
+    "ermessenda 181.aseprite": {
       "frame": {
         "x": 164,
         "y": 83,
@@ -3717,7 +3822,7 @@
       },
       "duration": 85
     },
-    "ermessenda 177.aseprite": {
+    "ermessenda 182.aseprite": {
       "frame": {
         "x": 492,
         "y": 83,
@@ -3738,7 +3843,7 @@
       },
       "duration": 160
     },
-    "ermessenda 178.aseprite": {
+    "ermessenda 183.aseprite": {
       "frame": {
         "x": 533,
         "y": 83,
@@ -3759,7 +3864,7 @@
       },
       "duration": 160
     },
-    "ermessenda 179.aseprite": {
+    "ermessenda 184.aseprite": {
       "frame": {
         "x": 574,
         "y": 83,
@@ -3780,7 +3885,7 @@
       },
       "duration": 160
     },
-    "ermessenda 180.aseprite": {
+    "ermessenda 185.aseprite": {
       "frame": {
         "x": 615,
         "y": 83,
@@ -3801,7 +3906,7 @@
       },
       "duration": 160
     },
-    "ermessenda 181.aseprite": {
+    "ermessenda 186.aseprite": {
       "frame": {
         "x": 656,
         "y": 83,
@@ -3821,111 +3926,6 @@
         "h": 83
       },
       "duration": 160
-    },
-    "ermessenda 182.aseprite": {
-      "frame": {
-        "x": 697,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 183.aseprite": {
-      "frame": {
-        "x": 738,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 184.aseprite": {
-      "frame": {
-        "x": 779,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 185.aseprite": {
-      "frame": {
-        "x": 738,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 186.aseprite": {
-      "frame": {
-        "x": 820,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 80
     },
     "ermessenda 187.aseprite": {
       "frame": {
@@ -4013,7 +4013,7 @@
     },
     "ermessenda 191.aseprite": {
       "frame": {
-        "x": 697,
+        "x": 820,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4030,11 +4030,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 192.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 697,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4055,7 +4055,7 @@
     },
     "ermessenda 193.aseprite": {
       "frame": {
-        "x": 779,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4076,7 +4076,7 @@
     },
     "ermessenda 194.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 779,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4097,7 +4097,7 @@
     },
     "ermessenda 195.aseprite": {
       "frame": {
-        "x": 656,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4114,11 +4114,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 196.aseprite": {
       "frame": {
-        "x": 615,
+        "x": 820,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4135,11 +4135,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 197.aseprite": {
       "frame": {
-        "x": 574,
+        "x": 697,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4156,11 +4156,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 198.aseprite": {
       "frame": {
-        "x": 533,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4177,11 +4177,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 199.aseprite": {
       "frame": {
-        "x": 492,
+        "x": 779,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4198,11 +4198,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 200.aseprite": {
       "frame": {
-        "x": 861,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4219,11 +4219,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 201.aseprite": {
       "frame": {
-        "x": 902,
+        "x": 820,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4240,11 +4240,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 202.aseprite": {
       "frame": {
-        "x": 943,
+        "x": 656,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4265,7 +4265,7 @@
     },
     "ermessenda 203.aseprite": {
       "frame": {
-        "x": 984,
+        "x": 615,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4286,7 +4286,7 @@
     },
     "ermessenda 204.aseprite": {
       "frame": {
-        "x": 1025,
+        "x": 574,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4307,7 +4307,7 @@
     },
     "ermessenda 205.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 533,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4324,11 +4324,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 206.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 492,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4345,11 +4345,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 207.aseprite": {
       "frame": {
-        "x": 1148,
+        "x": 861,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4366,11 +4366,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 208.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 902,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4387,11 +4387,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 209.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 943,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4408,11 +4408,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "ermessenda 210.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 984,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4429,11 +4429,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 211.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1025,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4450,11 +4450,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 212.aseprite": {
       "frame": {
-        "x": 1148,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4496,7 +4496,7 @@
     },
     "ermessenda 214.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 1148,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4538,7 +4538,7 @@
     },
     "ermessenda 216.aseprite": {
       "frame": {
-        "x": 1148,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4555,11 +4555,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 217.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4580,7 +4580,7 @@
     },
     "ermessenda 218.aseprite": {
       "frame": {
-        "x": 1025,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4597,11 +4597,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 219.aseprite": {
       "frame": {
-        "x": 984,
+        "x": 1148,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4618,11 +4618,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 220.aseprite": {
       "frame": {
-        "x": 943,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4639,11 +4639,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 221.aseprite": {
       "frame": {
-        "x": 902,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4660,11 +4660,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 222.aseprite": {
       "frame": {
-        "x": 861,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4681,11 +4681,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 223.aseprite": {
       "frame": {
-        "x": 1189,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4702,11 +4702,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 224.aseprite": {
       "frame": {
-        "x": 1230,
+        "x": 1148,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4723,11 +4723,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 225.aseprite": {
       "frame": {
-        "x": 1271,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4744,11 +4744,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 226.aseprite": {
       "frame": {
-        "x": 1312,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4765,11 +4765,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 227.aseprite": {
       "frame": {
-        "x": 1353,
+        "x": 1025,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4790,7 +4790,7 @@
     },
     "ermessenda 228.aseprite": {
       "frame": {
-        "x": 1394,
+        "x": 984,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4807,11 +4807,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 229.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 943,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4828,11 +4828,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 230.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 902,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4849,11 +4849,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 231.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 861,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4870,11 +4870,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 232.aseprite": {
       "frame": {
-        "x": 1517,
+        "x": 1189,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4891,11 +4891,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "ermessenda 233.aseprite": {
       "frame": {
-        "x": 1394,
+        "x": 1230,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4912,11 +4912,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 234.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 1271,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4933,11 +4933,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 235.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1312,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4954,11 +4954,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 236.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 1353,
         "y": 83,
         "w": 41,
         "h": 83
@@ -4975,7 +4975,7 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 237.aseprite": {
       "frame": {
@@ -5063,6 +5063,237 @@
     },
     "ermessenda 241.aseprite": {
       "frame": {
+        "x": 1517,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "ermessenda 242.aseprite": {
+      "frame": {
+        "x": 1394,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 243.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 244.aseprite": {
+      "frame": {
+        "x": 1476,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 245.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 246.aseprite": {
+      "frame": {
+        "x": 1517,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "ermessenda 247.aseprite": {
+      "frame": {
+        "x": 1394,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 248.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 249.aseprite": {
+      "frame": {
+        "x": 1476,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 250.aseprite": {
+      "frame": {
+        "x": 1435,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 251.aseprite": {
+      "frame": {
+        "x": 1517,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "ermessenda 252.aseprite": {
+      "frame": {
         "x": 1353,
         "y": 83,
         "w": 41,
@@ -5082,7 +5313,7 @@
       },
       "duration": 160
     },
-    "ermessenda 242.aseprite": {
+    "ermessenda 253.aseprite": {
       "frame": {
         "x": 1312,
         "y": 83,
@@ -5103,7 +5334,7 @@
       },
       "duration": 160
     },
-    "ermessenda 243.aseprite": {
+    "ermessenda 254.aseprite": {
       "frame": {
         "x": 1271,
         "y": 83,
@@ -5124,7 +5355,7 @@
       },
       "duration": 160
     },
-    "ermessenda 244.aseprite": {
+    "ermessenda 255.aseprite": {
       "frame": {
         "x": 1230,
         "y": 83,
@@ -5145,7 +5376,7 @@
       },
       "duration": 160
     },
-    "ermessenda 245.aseprite": {
+    "ermessenda 256.aseprite": {
       "frame": {
         "x": 1189,
         "y": 83,
@@ -5166,7 +5397,7 @@
       },
       "duration": 160
     },
-    "ermessenda 246.aseprite": {
+    "ermessenda 257.aseprite": {
       "frame": {
         "x": 1558,
         "y": 83,
@@ -5187,7 +5418,7 @@
       },
       "duration": 160
     },
-    "ermessenda 247.aseprite": {
+    "ermessenda 258.aseprite": {
       "frame": {
         "x": 1599,
         "y": 83,
@@ -5208,7 +5439,7 @@
       },
       "duration": 160
     },
-    "ermessenda 248.aseprite": {
+    "ermessenda 259.aseprite": {
       "frame": {
         "x": 1640,
         "y": 83,
@@ -5229,7 +5460,7 @@
       },
       "duration": 160
     },
-    "ermessenda 249.aseprite": {
+    "ermessenda 260.aseprite": {
       "frame": {
         "x": 1681,
         "y": 83,
@@ -5250,7 +5481,7 @@
       },
       "duration": 160
     },
-    "ermessenda 250.aseprite": {
+    "ermessenda 261.aseprite": {
       "frame": {
         "x": 1722,
         "y": 83,
@@ -5271,240 +5502,9 @@
       },
       "duration": 160
     },
-    "ermessenda 251.aseprite": {
-      "frame": {
-        "x": 1763,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 252.aseprite": {
-      "frame": {
-        "x": 1804,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 253.aseprite": {
-      "frame": {
-        "x": 1845,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 254.aseprite": {
-      "frame": {
-        "x": 1804,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 255.aseprite": {
-      "frame": {
-        "x": 1763,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 80
-    },
-    "ermessenda 256.aseprite": {
-      "frame": {
-        "x": 1763,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 257.aseprite": {
-      "frame": {
-        "x": 1804,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 258.aseprite": {
-      "frame": {
-        "x": 1845,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 259.aseprite": {
-      "frame": {
-        "x": 1804,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 260.aseprite": {
-      "frame": {
-        "x": 1763,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 261.aseprite": {
-      "frame": {
-        "x": 1804,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
     "ermessenda 262.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1763,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5546,7 +5546,7 @@
     },
     "ermessenda 264.aseprite": {
       "frame": {
-        "x": 1722,
+        "x": 1845,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5563,11 +5563,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 265.aseprite": {
       "frame": {
-        "x": 1681,
+        "x": 1804,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5584,11 +5584,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 266.aseprite": {
       "frame": {
-        "x": 1640,
+        "x": 1763,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5605,11 +5605,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 267.aseprite": {
       "frame": {
-        "x": 1599,
+        "x": 1763,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5626,11 +5626,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 268.aseprite": {
       "frame": {
-        "x": 1558,
+        "x": 1804,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5647,11 +5647,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 269.aseprite": {
       "frame": {
-        "x": 1886,
+        "x": 1845,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5668,11 +5668,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 270.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 1804,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5689,11 +5689,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 271.aseprite": {
       "frame": {
-        "x": 1968,
+        "x": 1763,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5710,11 +5710,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 272.aseprite": {
       "frame": {
-        "x": 2009,
+        "x": 1763,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5731,11 +5731,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 273.aseprite": {
       "frame": {
-        "x": 2050,
+        "x": 1804,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5752,11 +5752,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 274.aseprite": {
       "frame": {
-        "x": 2091,
+        "x": 1845,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5777,7 +5777,7 @@
     },
     "ermessenda 275.aseprite": {
       "frame": {
-        "x": 2132,
+        "x": 1804,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5798,7 +5798,7 @@
     },
     "ermessenda 276.aseprite": {
       "frame": {
-        "x": 2173,
+        "x": 1763,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5815,11 +5815,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 277.aseprite": {
       "frame": {
-        "x": 2132,
+        "x": 1722,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5836,11 +5836,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 278.aseprite": {
       "frame": {
-        "x": 2214,
+        "x": 1681,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5857,11 +5857,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "ermessenda 279.aseprite": {
       "frame": {
-        "x": 2091,
+        "x": 1640,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5878,11 +5878,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 280.aseprite": {
       "frame": {
-        "x": 2132,
+        "x": 1599,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5899,11 +5899,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 281.aseprite": {
       "frame": {
-        "x": 2173,
+        "x": 1558,
         "y": 83,
         "w": 41,
         "h": 83
@@ -5920,114 +5920,9 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 282.aseprite": {
-      "frame": {
-        "x": 2132,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "ermessenda 283.aseprite": {
-      "frame": {
-        "x": 2050,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 284.aseprite": {
-      "frame": {
-        "x": 2009,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 285.aseprite": {
-      "frame": {
-        "x": 1968,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 286.aseprite": {
-      "frame": {
-        "x": 1927,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 287.aseprite": {
       "frame": {
         "x": 1886,
         "y": 83,
@@ -6048,9 +5943,9 @@
       },
       "duration": 160
     },
-    "ermessenda 288.aseprite": {
+    "ermessenda 283.aseprite": {
       "frame": {
-        "x": 2255,
+        "x": 1927,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6068,10 +5963,115 @@
         "h": 83
       },
       "duration": 160
+    },
+    "ermessenda 284.aseprite": {
+      "frame": {
+        "x": 1968,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "ermessenda 285.aseprite": {
+      "frame": {
+        "x": 2009,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "ermessenda 286.aseprite": {
+      "frame": {
+        "x": 2050,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "ermessenda 287.aseprite": {
+      "frame": {
+        "x": 2091,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 288.aseprite": {
+      "frame": {
+        "x": 2132,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
     },
     "ermessenda 289.aseprite": {
       "frame": {
-        "x": 2296,
+        "x": 2173,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6088,11 +6088,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 290.aseprite": {
       "frame": {
-        "x": 2337,
+        "x": 2132,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6109,11 +6109,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 291.aseprite": {
       "frame": {
-        "x": 2378,
+        "x": 2214,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6130,11 +6130,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 292.aseprite": {
       "frame": {
-        "x": 2419,
+        "x": 2091,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6151,11 +6151,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 293.aseprite": {
       "frame": {
-        "x": 2460,
+        "x": 2132,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6176,7 +6176,7 @@
     },
     "ermessenda 294.aseprite": {
       "frame": {
-        "x": 2501,
+        "x": 2173,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6197,7 +6197,7 @@
     },
     "ermessenda 295.aseprite": {
       "frame": {
-        "x": 2542,
+        "x": 2132,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6218,7 +6218,7 @@
     },
     "ermessenda 296.aseprite": {
       "frame": {
-        "x": 2501,
+        "x": 2214,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6235,11 +6235,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 297.aseprite": {
       "frame": {
-        "x": 2460,
+        "x": 2050,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6256,11 +6256,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "ermessenda 298.aseprite": {
       "frame": {
-        "x": 2460,
+        "x": 2009,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6277,11 +6277,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 299.aseprite": {
       "frame": {
-        "x": 2501,
+        "x": 1968,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6298,11 +6298,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 300.aseprite": {
       "frame": {
-        "x": 2542,
+        "x": 1927,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6319,11 +6319,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 301.aseprite": {
       "frame": {
-        "x": 2501,
+        "x": 1886,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6340,11 +6340,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 302.aseprite": {
       "frame": {
-        "x": 2419,
+        "x": 2255,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6365,7 +6365,7 @@
     },
     "ermessenda 303.aseprite": {
       "frame": {
-        "x": 2378,
+        "x": 2296,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6407,7 +6407,7 @@
     },
     "ermessenda 305.aseprite": {
       "frame": {
-        "x": 2296,
+        "x": 2378,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6428,7 +6428,7 @@
     },
     "ermessenda 306.aseprite": {
       "frame": {
-        "x": 2255,
+        "x": 2419,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6449,7 +6449,7 @@
     },
     "ermessenda 307.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2460,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6466,11 +6466,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 308.aseprite": {
       "frame": {
-        "x": 2624,
+        "x": 2501,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6487,11 +6487,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 309.aseprite": {
       "frame": {
-        "x": 2665,
+        "x": 2542,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6508,11 +6508,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 310.aseprite": {
       "frame": {
-        "x": 2706,
+        "x": 2501,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6529,11 +6529,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 311.aseprite": {
       "frame": {
-        "x": 2747,
+        "x": 2460,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6550,11 +6550,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 312.aseprite": {
       "frame": {
-        "x": 2788,
+        "x": 2460,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6575,7 +6575,7 @@
     },
     "ermessenda 313.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 2501,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6596,7 +6596,7 @@
     },
     "ermessenda 314.aseprite": {
       "frame": {
-        "x": 2870,
+        "x": 2542,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6617,7 +6617,7 @@
     },
     "ermessenda 315.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 2501,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6638,7 +6638,7 @@
     },
     "ermessenda 316.aseprite": {
       "frame": {
-        "x": 2911,
+        "x": 2460,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6655,11 +6655,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
     "ermessenda 317.aseprite": {
       "frame": {
-        "x": 2788,
+        "x": 2419,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6676,11 +6676,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 318.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 2378,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6697,11 +6697,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 319.aseprite": {
       "frame": {
-        "x": 2870,
+        "x": 2337,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6718,11 +6718,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 320.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 2296,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6739,11 +6739,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 321.aseprite": {
       "frame": {
-        "x": 2747,
+        "x": 2255,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6764,7 +6764,7 @@
     },
     "ermessenda 322.aseprite": {
       "frame": {
-        "x": 2706,
+        "x": 2583,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6785,7 +6785,7 @@
     },
     "ermessenda 323.aseprite": {
       "frame": {
-        "x": 2665,
+        "x": 2624,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6806,7 +6806,7 @@
     },
     "ermessenda 324.aseprite": {
       "frame": {
-        "x": 2624,
+        "x": 2665,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6827,7 +6827,7 @@
     },
     "ermessenda 325.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2706,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6848,7 +6848,7 @@
     },
     "ermessenda 326.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2747,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6869,91 +6869,7 @@
     },
     "ermessenda 327.aseprite": {
       "frame": {
-        "x": 2993,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 328.aseprite": {
-      "frame": {
-        "x": 3034,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 329.aseprite": {
-      "frame": {
-        "x": 3075,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 330.aseprite": {
-      "frame": {
-        "x": 3116,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "ermessenda 331.aseprite": {
-      "frame": {
-        "x": 3157,
+        "x": 2788,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6972,9 +6888,93 @@
       },
       "duration": 650
     },
+    "ermessenda 328.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 329.aseprite": {
+      "frame": {
+        "x": 2870,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 330.aseprite": {
+      "frame": {
+        "x": 2829,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 331.aseprite": {
+      "frame": {
+        "x": 2911,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
     "ermessenda 332.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 2788,
         "y": 83,
         "w": 41,
         "h": 83
@@ -6995,7 +6995,7 @@
     },
     "ermessenda 333.aseprite": {
       "frame": {
-        "x": 3239,
+        "x": 2829,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7016,7 +7016,7 @@
     },
     "ermessenda 334.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 2870,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7037,7 +7037,7 @@
     },
     "ermessenda 335.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 2829,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7054,11 +7054,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "ermessenda 336.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 2911,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7075,11 +7075,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 337.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 2747,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7096,11 +7096,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 338.aseprite": {
       "frame": {
-        "x": 3239,
+        "x": 2706,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7117,11 +7117,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 339.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 2665,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7138,11 +7138,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 340.aseprite": {
       "frame": {
-        "x": 3116,
+        "x": 2624,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7163,7 +7163,7 @@
     },
     "ermessenda 341.aseprite": {
       "frame": {
-        "x": 3075,
+        "x": 2583,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7184,7 +7184,7 @@
     },
     "ermessenda 342.aseprite": {
       "frame": {
-        "x": 3034,
+        "x": 2952,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7226,7 +7226,7 @@
     },
     "ermessenda 344.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 3034,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7247,7 +7247,7 @@
     },
     "ermessenda 345.aseprite": {
       "frame": {
-        "x": 1886,
+        "x": 3075,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7268,7 +7268,7 @@
     },
     "ermessenda 346.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 3116,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7289,7 +7289,7 @@
     },
     "ermessenda 347.aseprite": {
       "frame": {
-        "x": 1968,
+        "x": 3157,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7306,11 +7306,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 348.aseprite": {
       "frame": {
-        "x": 2009,
+        "x": 3198,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7327,11 +7327,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 349.aseprite": {
       "frame": {
-        "x": 2050,
+        "x": 3239,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7348,11 +7348,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 350.aseprite": {
       "frame": {
-        "x": 2091,
+        "x": 3198,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7373,7 +7373,7 @@
     },
     "ermessenda 351.aseprite": {
       "frame": {
-        "x": 2132,
+        "x": 3157,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7390,11 +7390,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 352.aseprite": {
       "frame": {
-        "x": 2173,
+        "x": 3157,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7415,7 +7415,7 @@
     },
     "ermessenda 353.aseprite": {
       "frame": {
-        "x": 2132,
+        "x": 3198,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7436,7 +7436,7 @@
     },
     "ermessenda 354.aseprite": {
       "frame": {
-        "x": 2214,
+        "x": 3239,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7453,11 +7453,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "ermessenda 355.aseprite": {
       "frame": {
-        "x": 2050,
+        "x": 3198,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7474,11 +7474,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 356.aseprite": {
       "frame": {
-        "x": 2009,
+        "x": 3157,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7495,11 +7495,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 357.aseprite": {
       "frame": {
-        "x": 1968,
+        "x": 3116,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7520,7 +7520,7 @@
     },
     "ermessenda 358.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 3075,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7541,7 +7541,7 @@
     },
     "ermessenda 359.aseprite": {
       "frame": {
-        "x": 1886,
+        "x": 3034,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7562,7 +7562,7 @@
     },
     "ermessenda 360.aseprite": {
       "frame": {
-        "x": 492,
+        "x": 2993,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7583,7 +7583,7 @@
     },
     "ermessenda 361.aseprite": {
       "frame": {
-        "x": 533,
+        "x": 2952,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7604,7 +7604,7 @@
     },
     "ermessenda 362.aseprite": {
       "frame": {
-        "x": 574,
+        "x": 1886,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7625,7 +7625,7 @@
     },
     "ermessenda 363.aseprite": {
       "frame": {
-        "x": 615,
+        "x": 1927,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7646,7 +7646,7 @@
     },
     "ermessenda 364.aseprite": {
       "frame": {
-        "x": 656,
+        "x": 1968,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7667,7 +7667,7 @@
     },
     "ermessenda 365.aseprite": {
       "frame": {
-        "x": 697,
+        "x": 2009,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7684,11 +7684,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 366.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 2050,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7705,11 +7705,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 367.aseprite": {
       "frame": {
-        "x": 779,
+        "x": 2091,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7730,7 +7730,7 @@
     },
     "ermessenda 368.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 2132,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7751,7 +7751,7 @@
     },
     "ermessenda 369.aseprite": {
       "frame": {
-        "x": 820,
+        "x": 2173,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7768,11 +7768,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "ermessenda 370.aseprite": {
       "frame": {
-        "x": 697,
+        "x": 2132,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7793,7 +7793,7 @@
     },
     "ermessenda 371.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 2214,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7810,11 +7810,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 372.aseprite": {
       "frame": {
-        "x": 779,
+        "x": 2050,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7831,11 +7831,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 373.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 2009,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7852,11 +7852,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 374.aseprite": {
       "frame": {
-        "x": 656,
+        "x": 1968,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7877,7 +7877,7 @@
     },
     "ermessenda 375.aseprite": {
       "frame": {
-        "x": 615,
+        "x": 1927,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7898,7 +7898,7 @@
     },
     "ermessenda 376.aseprite": {
       "frame": {
-        "x": 574,
+        "x": 1886,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7919,7 +7919,7 @@
     },
     "ermessenda 377.aseprite": {
       "frame": {
-        "x": 533,
+        "x": 492,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7940,7 +7940,7 @@
     },
     "ermessenda 378.aseprite": {
       "frame": {
-        "x": 492,
+        "x": 533,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7961,7 +7961,7 @@
     },
     "ermessenda 379.aseprite": {
       "frame": {
-        "x": 2255,
+        "x": 574,
         "y": 83,
         "w": 41,
         "h": 83
@@ -7982,7 +7982,7 @@
     },
     "ermessenda 380.aseprite": {
       "frame": {
-        "x": 2296,
+        "x": 615,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8003,7 +8003,7 @@
     },
     "ermessenda 381.aseprite": {
       "frame": {
-        "x": 2337,
+        "x": 656,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8024,7 +8024,7 @@
     },
     "ermessenda 382.aseprite": {
       "frame": {
-        "x": 2378,
+        "x": 697,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8041,11 +8041,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 383.aseprite": {
       "frame": {
-        "x": 2419,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8062,11 +8062,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 384.aseprite": {
       "frame": {
-        "x": 2460,
+        "x": 779,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8087,7 +8087,7 @@
     },
     "ermessenda 385.aseprite": {
       "frame": {
-        "x": 2501,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8108,7 +8108,7 @@
     },
     "ermessenda 386.aseprite": {
       "frame": {
-        "x": 2542,
+        "x": 820,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8125,11 +8125,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 387.aseprite": {
       "frame": {
-        "x": 2501,
+        "x": 697,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8150,7 +8150,7 @@
     },
     "ermessenda 388.aseprite": {
       "frame": {
-        "x": 2460,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8167,11 +8167,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "ermessenda 389.aseprite": {
       "frame": {
-        "x": 2419,
+        "x": 779,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8188,11 +8188,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 390.aseprite": {
       "frame": {
-        "x": 2378,
+        "x": 738,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8209,11 +8209,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 391.aseprite": {
       "frame": {
-        "x": 2337,
+        "x": 820,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8230,11 +8230,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 392.aseprite": {
       "frame": {
-        "x": 2296,
+        "x": 656,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8255,7 +8255,7 @@
     },
     "ermessenda 393.aseprite": {
       "frame": {
-        "x": 2255,
+        "x": 615,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8276,7 +8276,7 @@
     },
     "ermessenda 394.aseprite": {
       "frame": {
-        "x": 861,
+        "x": 574,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8297,7 +8297,7 @@
     },
     "ermessenda 395.aseprite": {
       "frame": {
-        "x": 902,
+        "x": 533,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8318,7 +8318,7 @@
     },
     "ermessenda 396.aseprite": {
       "frame": {
-        "x": 943,
+        "x": 492,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8339,7 +8339,7 @@
     },
     "ermessenda 397.aseprite": {
       "frame": {
-        "x": 984,
+        "x": 2255,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8360,7 +8360,7 @@
     },
     "ermessenda 398.aseprite": {
       "frame": {
-        "x": 1025,
+        "x": 2296,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8381,7 +8381,7 @@
     },
     "ermessenda 399.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 2337,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8398,11 +8398,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 400.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 2378,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8419,11 +8419,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 401.aseprite": {
       "frame": {
-        "x": 1148,
+        "x": 2419,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8440,11 +8440,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 402.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 2460,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8465,7 +8465,7 @@
     },
     "ermessenda 403.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 2501,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8482,11 +8482,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "ermessenda 404.aseprite": {
       "frame": {
-        "x": 1066,
+        "x": 2542,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8507,7 +8507,7 @@
     },
     "ermessenda 405.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 2501,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8528,7 +8528,7 @@
     },
     "ermessenda 406.aseprite": {
       "frame": {
-        "x": 1148,
+        "x": 2460,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8545,11 +8545,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 407.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 2419,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8566,11 +8566,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 408.aseprite": {
       "frame": {
-        "x": 1025,
+        "x": 2378,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8591,7 +8591,7 @@
     },
     "ermessenda 409.aseprite": {
       "frame": {
-        "x": 984,
+        "x": 2337,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8612,7 +8612,7 @@
     },
     "ermessenda 410.aseprite": {
       "frame": {
-        "x": 943,
+        "x": 2296,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8633,7 +8633,7 @@
     },
     "ermessenda 411.aseprite": {
       "frame": {
-        "x": 902,
+        "x": 2255,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8675,7 +8675,7 @@
     },
     "ermessenda 413.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 902,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8696,7 +8696,7 @@
     },
     "ermessenda 414.aseprite": {
       "frame": {
-        "x": 2624,
+        "x": 943,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8717,7 +8717,7 @@
     },
     "ermessenda 415.aseprite": {
       "frame": {
-        "x": 2665,
+        "x": 984,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8738,7 +8738,7 @@
     },
     "ermessenda 416.aseprite": {
       "frame": {
-        "x": 2706,
+        "x": 1025,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8759,7 +8759,7 @@
     },
     "ermessenda 417.aseprite": {
       "frame": {
-        "x": 2747,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8776,11 +8776,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 418.aseprite": {
       "frame": {
-        "x": 2788,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8801,7 +8801,7 @@
     },
     "ermessenda 419.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 1148,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8822,7 +8822,7 @@
     },
     "ermessenda 420.aseprite": {
       "frame": {
-        "x": 2870,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8843,7 +8843,28 @@
     },
     "ermessenda 421.aseprite": {
       "frame": {
-        "x": 2829,
+        "x": 1066,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "ermessenda 422.aseprite": {
+      "frame": {
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8862,30 +8883,9 @@
       },
       "duration": 650
     },
-    "ermessenda 422.aseprite": {
-      "frame": {
-        "x": 2911,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 80
-    },
     "ermessenda 423.aseprite": {
       "frame": {
-        "x": 2747,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8902,11 +8902,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 424.aseprite": {
       "frame": {
-        "x": 2706,
+        "x": 1148,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8923,11 +8923,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 425.aseprite": {
       "frame": {
-        "x": 2665,
+        "x": 1107,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8944,11 +8944,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 426.aseprite": {
       "frame": {
-        "x": 2624,
+        "x": 1066,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8965,11 +8965,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 427.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 1025,
         "y": 83,
         "w": 41,
         "h": 83
@@ -8990,7 +8990,7 @@
     },
     "ermessenda 428.aseprite": {
       "frame": {
-        "x": 1189,
+        "x": 984,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9011,7 +9011,7 @@
     },
     "ermessenda 429.aseprite": {
       "frame": {
-        "x": 1230,
+        "x": 943,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9032,7 +9032,7 @@
     },
     "ermessenda 430.aseprite": {
       "frame": {
-        "x": 1271,
+        "x": 902,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9053,7 +9053,7 @@
     },
     "ermessenda 431.aseprite": {
       "frame": {
-        "x": 1312,
+        "x": 861,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9074,7 +9074,7 @@
     },
     "ermessenda 432.aseprite": {
       "frame": {
-        "x": 1353,
+        "x": 2583,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9095,7 +9095,7 @@
     },
     "ermessenda 433.aseprite": {
       "frame": {
-        "x": 1394,
+        "x": 2624,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9112,11 +9112,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 434.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 2665,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9133,11 +9133,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 435.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 2706,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9154,11 +9154,32 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 436.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 2747,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "ermessenda 437.aseprite": {
+      "frame": {
+        "x": 2788,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9177,30 +9198,9 @@
       },
       "duration": 650
     },
-    "ermessenda 437.aseprite": {
-      "frame": {
-        "x": 1517,
-        "y": 83,
-        "w": 41,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 41,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 41,
-        "h": 83
-      },
-      "duration": 80
-    },
     "ermessenda 438.aseprite": {
       "frame": {
-        "x": 1394,
+        "x": 2829,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9221,7 +9221,7 @@
     },
     "ermessenda 439.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 2870,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9242,7 +9242,7 @@
     },
     "ermessenda 440.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 2829,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9263,7 +9263,7 @@
     },
     "ermessenda 441.aseprite": {
       "frame": {
-        "x": 1435,
+        "x": 2911,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9280,11 +9280,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 442.aseprite": {
       "frame": {
-        "x": 1353,
+        "x": 2747,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9305,7 +9305,7 @@
     },
     "ermessenda 443.aseprite": {
       "frame": {
-        "x": 1312,
+        "x": 2706,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9326,7 +9326,7 @@
     },
     "ermessenda 444.aseprite": {
       "frame": {
-        "x": 1271,
+        "x": 2665,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9347,7 +9347,7 @@
     },
     "ermessenda 445.aseprite": {
       "frame": {
-        "x": 1230,
+        "x": 2624,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9368,7 +9368,7 @@
     },
     "ermessenda 446.aseprite": {
       "frame": {
-        "x": 1189,
+        "x": 2583,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9389,7 +9389,7 @@
     },
     "ermessenda 447.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 1189,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9410,7 +9410,7 @@
     },
     "ermessenda 448.aseprite": {
       "frame": {
-        "x": 2993,
+        "x": 1230,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9431,7 +9431,7 @@
     },
     "ermessenda 449.aseprite": {
       "frame": {
-        "x": 3034,
+        "x": 1271,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9452,7 +9452,7 @@
     },
     "ermessenda 450.aseprite": {
       "frame": {
-        "x": 3075,
+        "x": 1312,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9473,7 +9473,7 @@
     },
     "ermessenda 451.aseprite": {
       "frame": {
-        "x": 3116,
+        "x": 1353,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9494,7 +9494,7 @@
     },
     "ermessenda 452.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 1394,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9515,7 +9515,7 @@
     },
     "ermessenda 453.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 1435,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9536,7 +9536,7 @@
     },
     "ermessenda 454.aseprite": {
       "frame": {
-        "x": 3239,
+        "x": 1476,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9557,7 +9557,7 @@
     },
     "ermessenda 455.aseprite": {
       "frame": {
-        "x": 3198,
+        "x": 1435,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9578,7 +9578,7 @@
     },
     "ermessenda 456.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 1517,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9595,11 +9595,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
     "ermessenda 457.aseprite": {
       "frame": {
-        "x": 3116,
+        "x": 1394,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9616,11 +9616,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 458.aseprite": {
       "frame": {
-        "x": 3075,
+        "x": 1435,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9637,11 +9637,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 459.aseprite": {
       "frame": {
-        "x": 3034,
+        "x": 1476,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9658,11 +9658,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 460.aseprite": {
       "frame": {
-        "x": 2993,
+        "x": 1435,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9679,11 +9679,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "ermessenda 461.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 1517,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9700,11 +9700,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 462.aseprite": {
       "frame": {
-        "x": 1558,
+        "x": 1353,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9725,7 +9725,7 @@
     },
     "ermessenda 463.aseprite": {
       "frame": {
-        "x": 1599,
+        "x": 1312,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9746,7 +9746,7 @@
     },
     "ermessenda 464.aseprite": {
       "frame": {
-        "x": 1640,
+        "x": 1271,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9767,7 +9767,7 @@
     },
     "ermessenda 465.aseprite": {
       "frame": {
-        "x": 1681,
+        "x": 1230,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9788,7 +9788,7 @@
     },
     "ermessenda 466.aseprite": {
       "frame": {
-        "x": 1722,
+        "x": 1189,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9809,7 +9809,7 @@
     },
     "ermessenda 467.aseprite": {
       "frame": {
-        "x": 1763,
+        "x": 2952,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9826,11 +9826,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 468.aseprite": {
       "frame": {
-        "x": 1804,
+        "x": 2993,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9847,11 +9847,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 469.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 3034,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9868,11 +9868,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 470.aseprite": {
       "frame": {
-        "x": 1804,
+        "x": 3075,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9889,11 +9889,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 471.aseprite": {
       "frame": {
-        "x": 1763,
+        "x": 3116,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9910,11 +9910,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "ermessenda 472.aseprite": {
       "frame": {
-        "x": 1763,
+        "x": 3157,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9935,7 +9935,7 @@
     },
     "ermessenda 473.aseprite": {
       "frame": {
-        "x": 1804,
+        "x": 3198,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9956,7 +9956,7 @@
     },
     "ermessenda 474.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 3239,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9977,7 +9977,7 @@
     },
     "ermessenda 475.aseprite": {
       "frame": {
-        "x": 1804,
+        "x": 3198,
         "y": 83,
         "w": 41,
         "h": 83
@@ -9998,7 +9998,7 @@
     },
     "ermessenda 476.aseprite": {
       "frame": {
-        "x": 1722,
+        "x": 3157,
         "y": 83,
         "w": 41,
         "h": 83
@@ -10015,11 +10015,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "ermessenda 477.aseprite": {
       "frame": {
-        "x": 1681,
+        "x": 3116,
         "y": 83,
         "w": 41,
         "h": 83
@@ -10040,7 +10040,7 @@
     },
     "ermessenda 478.aseprite": {
       "frame": {
-        "x": 1640,
+        "x": 3075,
         "y": 83,
         "w": 41,
         "h": 83
@@ -10061,7 +10061,7 @@
     },
     "ermessenda 479.aseprite": {
       "frame": {
-        "x": 1599,
+        "x": 3034,
         "y": 83,
         "w": 41,
         "h": 83
@@ -10082,7 +10082,7 @@
     },
     "ermessenda 480.aseprite": {
       "frame": {
-        "x": 1558,
+        "x": 2993,
         "y": 83,
         "w": 41,
         "h": 83
@@ -10103,8 +10103,8 @@
     },
     "ermessenda 481.aseprite": {
       "frame": {
-        "x": 369,
-        "y": 0,
+        "x": 2952,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10120,12 +10120,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 482.aseprite": {
       "frame": {
-        "x": 410,
-        "y": 0,
+        "x": 1558,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10141,12 +10141,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 483.aseprite": {
       "frame": {
-        "x": 451,
-        "y": 0,
+        "x": 1599,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10162,12 +10162,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 484.aseprite": {
       "frame": {
-        "x": 410,
-        "y": 0,
+        "x": 1640,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10183,12 +10183,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 485.aseprite": {
       "frame": {
-        "x": 369,
-        "y": 0,
+        "x": 1681,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10204,12 +10204,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 486.aseprite": {
       "frame": {
-        "x": 410,
-        "y": 0,
+        "x": 1722,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10225,12 +10225,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 487.aseprite": {
       "frame": {
-        "x": 451,
-        "y": 0,
+        "x": 1763,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10250,8 +10250,8 @@
     },
     "ermessenda 488.aseprite": {
       "frame": {
-        "x": 410,
-        "y": 0,
+        "x": 1804,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10271,8 +10271,8 @@
     },
     "ermessenda 489.aseprite": {
       "frame": {
-        "x": 492,
-        "y": 0,
+        "x": 1845,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10292,8 +10292,8 @@
     },
     "ermessenda 490.aseprite": {
       "frame": {
-        "x": 533,
-        "y": 0,
+        "x": 1804,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10313,8 +10313,8 @@
     },
     "ermessenda 491.aseprite": {
       "frame": {
-        "x": 574,
-        "y": 0,
+        "x": 1763,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10330,12 +10330,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 492.aseprite": {
       "frame": {
-        "x": 533,
-        "y": 0,
+        "x": 1763,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10355,8 +10355,8 @@
     },
     "ermessenda 493.aseprite": {
       "frame": {
-        "x": 123,
-        "y": 0,
+        "x": 1804,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10376,8 +10376,8 @@
     },
     "ermessenda 494.aseprite": {
       "frame": {
-        "x": 164,
-        "y": 0,
+        "x": 1845,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10397,8 +10397,8 @@
     },
     "ermessenda 495.aseprite": {
       "frame": {
-        "x": 205,
-        "y": 0,
+        "x": 1804,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10418,8 +10418,8 @@
     },
     "ermessenda 496.aseprite": {
       "frame": {
-        "x": 164,
-        "y": 0,
+        "x": 1763,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10435,12 +10435,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "ermessenda 497.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 0,
+        "x": 1722,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10456,12 +10456,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 498.aseprite": {
       "frame": {
-        "x": 41,
-        "y": 0,
+        "x": 1681,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10477,12 +10477,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 499.aseprite": {
       "frame": {
-        "x": 82,
-        "y": 0,
+        "x": 1640,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10498,12 +10498,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 500.aseprite": {
       "frame": {
-        "x": 41,
-        "y": 0,
+        "x": 1599,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10519,12 +10519,12 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 501.aseprite": {
       "frame": {
-        "x": 123,
-        "y": 0,
+        "x": 1558,
+        "y": 83,
         "w": 41,
         "h": 83
       },
@@ -10540,11 +10540,11 @@
         "w": 41,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "ermessenda 502.aseprite": {
       "frame": {
-        "x": 164,
+        "x": 369,
         "y": 0,
         "w": 41,
         "h": 83
@@ -10565,7 +10565,7 @@
     },
     "ermessenda 503.aseprite": {
       "frame": {
-        "x": 205,
+        "x": 410,
         "y": 0,
         "w": 41,
         "h": 83
@@ -10586,7 +10586,7 @@
     },
     "ermessenda 504.aseprite": {
       "frame": {
-        "x": 164,
+        "x": 451,
         "y": 0,
         "w": 41,
         "h": 83
@@ -10607,8 +10607,8 @@
     },
     "ermessenda 505.aseprite": {
       "frame": {
-        "x": 3280,
-        "y": 83,
+        "x": 410,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10628,8 +10628,8 @@
     },
     "ermessenda 506.aseprite": {
       "frame": {
-        "x": 3321,
-        "y": 83,
+        "x": 369,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10649,8 +10649,8 @@
     },
     "ermessenda 507.aseprite": {
       "frame": {
-        "x": 3362,
-        "y": 83,
+        "x": 410,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10670,8 +10670,8 @@
     },
     "ermessenda 508.aseprite": {
       "frame": {
-        "x": 3321,
-        "y": 83,
+        "x": 451,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10691,8 +10691,8 @@
     },
     "ermessenda 509.aseprite": {
       "frame": {
-        "x": 3403,
-        "y": 83,
+        "x": 410,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10712,8 +10712,8 @@
     },
     "ermessenda 510.aseprite": {
       "frame": {
-        "x": 3444,
-        "y": 83,
+        "x": 492,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10733,8 +10733,8 @@
     },
     "ermessenda 511.aseprite": {
       "frame": {
-        "x": 3485,
-        "y": 83,
+        "x": 533,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10754,8 +10754,8 @@
     },
     "ermessenda 512.aseprite": {
       "frame": {
-        "x": 3444,
-        "y": 83,
+        "x": 574,
+        "y": 0,
         "w": 41,
         "h": 83
       },
@@ -10775,7 +10775,7 @@
     },
     "ermessenda 513.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 533,
         "y": 0,
         "w": 41,
         "h": 83
@@ -10796,7 +10796,7 @@
     },
     "ermessenda 514.aseprite": {
       "frame": {
-        "x": 41,
+        "x": 123,
         "y": 0,
         "w": 41,
         "h": 83
@@ -10817,7 +10817,7 @@
     },
     "ermessenda 515.aseprite": {
       "frame": {
-        "x": 82,
+        "x": 164,
         "y": 0,
         "w": 41,
         "h": 83
@@ -10837,6 +10837,447 @@
       "duration": 650
     },
     "ermessenda 516.aseprite": {
+      "frame": {
+        "x": 205,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 517.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 518.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 519.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 520.aseprite": {
+      "frame": {
+        "x": 82,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 521.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 522.aseprite": {
+      "frame": {
+        "x": 123,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 523.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 524.aseprite": {
+      "frame": {
+        "x": 205,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 525.aseprite": {
+      "frame": {
+        "x": 164,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 526.aseprite": {
+      "frame": {
+        "x": 3280,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 527.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 528.aseprite": {
+      "frame": {
+        "x": 3362,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 529.aseprite": {
+      "frame": {
+        "x": 3321,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 530.aseprite": {
+      "frame": {
+        "x": 3403,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 531.aseprite": {
+      "frame": {
+        "x": 3444,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 532.aseprite": {
+      "frame": {
+        "x": 3485,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 533.aseprite": {
+      "frame": {
+        "x": 3444,
+        "y": 83,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 534.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 535.aseprite": {
+      "frame": {
+        "x": 41,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 536.aseprite": {
+      "frame": {
+        "x": 82,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 41,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "ermessenda 537.aseprite": {
       "frame": {
         "x": 41,
         "y": 0,
@@ -11012,182 +11453,182 @@
       {
         "name": "PosaL",
         "from": 82,
-        "to": 100,
+        "to": 101,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaD",
-        "from": 101,
-        "to": 119,
+        "from": 102,
+        "to": 121,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaU",
-        "from": 120,
-        "to": 138,
+        "from": 122,
+        "to": 141,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaDL",
-        "from": 139,
-        "to": 157,
+        "from": 142,
+        "to": 161,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaUL",
-        "from": 158,
-        "to": 176,
+        "from": 162,
+        "to": 181,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAD",
-        "from": 177,
-        "to": 199,
+        "from": 182,
+        "to": 206,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAU",
-        "from": 200,
-        "to": 222,
+        "from": 207,
+        "to": 231,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesADL",
-        "from": 223,
-        "to": 245,
+        "from": 232,
+        "to": 256,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAUL",
-        "from": 246,
-        "to": 268,
+        "from": 257,
+        "to": 281,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBD",
-        "from": 269,
-        "to": 287,
+        "from": 282,
+        "to": 301,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBU",
-        "from": 288,
-        "to": 306,
+        "from": 302,
+        "to": 321,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBDL",
-        "from": 307,
-        "to": 325,
+        "from": 322,
+        "to": 341,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBUL",
-        "from": 326,
-        "to": 344,
+        "from": 342,
+        "to": 361,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCD",
-        "from": 345,
-        "to": 378,
+        "from": 362,
+        "to": 396,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCU",
-        "from": 379,
-        "to": 412,
+        "from": 397,
+        "to": 431,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCDL",
-        "from": 413,
-        "to": 446,
+        "from": 432,
+        "to": 466,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCUL",
-        "from": 447,
-        "to": 480,
+        "from": 467,
+        "to": 501,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAL",
-        "from": 481,
-        "to": 484,
+        "from": 502,
+        "to": 505,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAD",
-        "from": 485,
-        "to": 488,
+        "from": 506,
+        "to": 509,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAU",
-        "from": 489,
-        "to": 492,
+        "from": 510,
+        "to": 513,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraADL",
-        "from": 493,
-        "to": 496,
+        "from": 514,
+        "to": 517,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAUL",
-        "from": 497,
-        "to": 500,
+        "from": 518,
+        "to": 521,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBL",
-        "from": 501,
-        "to": 504,
+        "from": 522,
+        "to": 525,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBD",
-        "from": 505,
-        "to": 508,
+        "from": 526,
+        "to": 529,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBU",
-        "from": 509,
-        "to": 512,
+        "from": 530,
+        "to": 533,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBDL",
-        "from": 513,
-        "to": 516,
+        "from": 534,
+        "to": 537,
         "direction": "forward",
         "color": "#000000ff"
       }

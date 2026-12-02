@@ -1930,7 +1930,7 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 90
     },
     "bonfill 92.aseprite": {
       "frame": {
@@ -2018,7 +2018,7 @@
     },
     "bonfill 96.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 2773,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2035,7 +2035,7 @@
         "w": 47,
         "h": 94
       },
-      "duration": 85
+      "duration": 90
     },
     "bonfill 97.aseprite": {
       "frame": {
@@ -2081,7 +2081,7 @@
     },
     "bonfill 99.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 2632,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2102,7 +2102,7 @@
     },
     "bonfill 100.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 2585,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2123,7 +2123,7 @@
     },
     "bonfill 101.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 0,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2144,7 +2144,7 @@
     },
     "bonfill 102.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 2820,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2165,7 +2165,7 @@
     },
     "bonfill 103.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2867,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2186,7 +2186,7 @@
     },
     "bonfill 104.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2914,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2207,7 +2207,7 @@
     },
     "bonfill 105.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 2961,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2228,7 +2228,7 @@
     },
     "bonfill 106.aseprite": {
       "frame": {
-        "x": 3055,
+        "x": 3008,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2245,11 +2245,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 85
     },
     "bonfill 107.aseprite": {
       "frame": {
-        "x": 3102,
+        "x": 3055,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2270,7 +2270,7 @@
     },
     "bonfill 108.aseprite": {
       "frame": {
-        "x": 3149,
+        "x": 3102,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2291,7 +2291,7 @@
     },
     "bonfill 109.aseprite": {
       "frame": {
-        "x": 3102,
+        "x": 3149,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2312,6 +2312,27 @@
     },
     "bonfill 110.aseprite": {
       "frame": {
+        "x": 3102,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 111.aseprite": {
+      "frame": {
         "x": 3196,
         "y": 0,
         "w": 47,
@@ -2329,9 +2350,9 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 90
     },
-    "bonfill 111.aseprite": {
+    "bonfill 112.aseprite": {
       "frame": {
         "x": 3055,
         "y": 0,
@@ -2352,30 +2373,9 @@
       },
       "duration": 650
     },
-    "bonfill 112.aseprite": {
-      "frame": {
-        "x": 3102,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
     "bonfill 113.aseprite": {
       "frame": {
-        "x": 3149,
+        "x": 3102,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2396,7 +2396,7 @@
     },
     "bonfill 114.aseprite": {
       "frame": {
-        "x": 3102,
+        "x": 3149,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2417,7 +2417,7 @@
     },
     "bonfill 115.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 3102,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2434,11 +2434,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 85
+      "duration": 650
     },
     "bonfill 116.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 3196,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2455,11 +2455,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 85
+      "duration": 90
     },
     "bonfill 117.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 3008,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2480,7 +2480,7 @@
     },
     "bonfill 118.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 2961,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2501,7 +2501,7 @@
     },
     "bonfill 119.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 2914,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2522,7 +2522,7 @@
     },
     "bonfill 120.aseprite": {
       "frame": {
-        "x": 3243,
+        "x": 2867,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2543,7 +2543,7 @@
     },
     "bonfill 121.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 2820,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2564,7 +2564,7 @@
     },
     "bonfill 122.aseprite": {
       "frame": {
-        "x": 3337,
+        "x": 3243,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2585,7 +2585,7 @@
     },
     "bonfill 123.aseprite": {
       "frame": {
-        "x": 3384,
+        "x": 3290,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2606,7 +2606,7 @@
     },
     "bonfill 124.aseprite": {
       "frame": {
-        "x": 3431,
+        "x": 3337,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2627,7 +2627,7 @@
     },
     "bonfill 125.aseprite": {
       "frame": {
-        "x": 3478,
+        "x": 3384,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2644,11 +2644,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 85
     },
     "bonfill 126.aseprite": {
       "frame": {
-        "x": 3525,
+        "x": 3431,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2665,11 +2665,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 85
     },
     "bonfill 127.aseprite": {
       "frame": {
-        "x": 3572,
+        "x": 3478,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2711,28 +2711,7 @@
     },
     "bonfill 129.aseprite": {
       "frame": {
-        "x": 3478,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 80
-    },
-    "bonfill 130.aseprite": {
-      "frame": {
-        "x": 3478,
+        "x": 3572,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2751,7 +2730,7 @@
       },
       "duration": 650
     },
-    "bonfill 131.aseprite": {
+    "bonfill 130.aseprite": {
       "frame": {
         "x": 3525,
         "y": 0,
@@ -2772,9 +2751,30 @@
       },
       "duration": 650
     },
+    "bonfill 131.aseprite": {
+      "frame": {
+        "x": 3478,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
     "bonfill 132.aseprite": {
       "frame": {
-        "x": 3572,
+        "x": 3478,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2816,7 +2816,7 @@
     },
     "bonfill 134.aseprite": {
       "frame": {
-        "x": 3431,
+        "x": 3572,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2833,11 +2833,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 85
+      "duration": 650
     },
     "bonfill 135.aseprite": {
       "frame": {
-        "x": 3384,
+        "x": 3525,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2854,11 +2854,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 85
+      "duration": 650
     },
     "bonfill 136.aseprite": {
       "frame": {
-        "x": 3337,
+        "x": 3478,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2875,11 +2875,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 85
+      "duration": 90
     },
     "bonfill 137.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 3431,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2900,7 +2900,7 @@
     },
     "bonfill 138.aseprite": {
       "frame": {
-        "x": 3243,
+        "x": 3384,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2921,7 +2921,7 @@
     },
     "bonfill 139.aseprite": {
       "frame": {
-        "x": 3619,
+        "x": 3337,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2942,7 +2942,7 @@
     },
     "bonfill 140.aseprite": {
       "frame": {
-        "x": 3666,
+        "x": 3290,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2963,7 +2963,7 @@
     },
     "bonfill 141.aseprite": {
       "frame": {
-        "x": 3713,
+        "x": 3243,
         "y": 0,
         "w": 47,
         "h": 94
@@ -2984,7 +2984,7 @@
     },
     "bonfill 142.aseprite": {
       "frame": {
-        "x": 3760,
+        "x": 3619,
         "y": 0,
         "w": 47,
         "h": 94
@@ -3005,8 +3005,8 @@
     },
     "bonfill 143.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 94,
+        "x": 3666,
+        "y": 0,
         "w": 47,
         "h": 94
       },
@@ -3026,8 +3026,8 @@
     },
     "bonfill 144.aseprite": {
       "frame": {
-        "x": 47,
-        "y": 94,
+        "x": 3713,
+        "y": 0,
         "w": 47,
         "h": 94
       },
@@ -3043,12 +3043,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 85
     },
     "bonfill 145.aseprite": {
       "frame": {
-        "x": 94,
-        "y": 94,
+        "x": 3760,
+        "y": 0,
         "w": 47,
         "h": 94
       },
@@ -3064,11 +3064,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 85
     },
     "bonfill 146.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 0,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3085,11 +3085,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 85
     },
     "bonfill 147.aseprite": {
       "frame": {
-        "x": 94,
+        "x": 47,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3110,7 +3110,7 @@
     },
     "bonfill 148.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 94,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3127,11 +3127,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 650
     },
     "bonfill 149.aseprite": {
       "frame": {
-        "x": 47,
+        "x": 141,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3173,7 +3173,7 @@
     },
     "bonfill 151.aseprite": {
       "frame": {
-        "x": 141,
+        "x": 188,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3190,11 +3190,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 152.aseprite": {
       "frame": {
-        "x": 94,
+        "x": 47,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3215,6 +3215,90 @@
     },
     "bonfill 153.aseprite": {
       "frame": {
+        "x": 94,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 154.aseprite": {
+      "frame": {
+        "x": 141,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 155.aseprite": {
+      "frame": {
+        "x": 94,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 156.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
+    "bonfill 157.aseprite": {
+      "frame": {
         "x": 0,
         "y": 94,
         "w": 47,
@@ -3234,7 +3318,7 @@
       },
       "duration": 85
     },
-    "bonfill 154.aseprite": {
+    "bonfill 158.aseprite": {
       "frame": {
         "x": 3760,
         "y": 0,
@@ -3255,7 +3339,7 @@
       },
       "duration": 85
     },
-    "bonfill 155.aseprite": {
+    "bonfill 159.aseprite": {
       "frame": {
         "x": 3713,
         "y": 0,
@@ -3276,7 +3360,7 @@
       },
       "duration": 85
     },
-    "bonfill 156.aseprite": {
+    "bonfill 160.aseprite": {
       "frame": {
         "x": 3666,
         "y": 0,
@@ -3297,7 +3381,7 @@
       },
       "duration": 85
     },
-    "bonfill 157.aseprite": {
+    "bonfill 161.aseprite": {
       "frame": {
         "x": 3619,
         "y": 0,
@@ -3318,93 +3402,9 @@
       },
       "duration": 85
     },
-    "bonfill 158.aseprite": {
-      "frame": {
-        "x": 235,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 85
-    },
-    "bonfill 159.aseprite": {
-      "frame": {
-        "x": 282,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 85
-    },
-    "bonfill 160.aseprite": {
-      "frame": {
-        "x": 329,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 85
-    },
-    "bonfill 161.aseprite": {
-      "frame": {
-        "x": 376,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 85
-    },
     "bonfill 162.aseprite": {
       "frame": {
-        "x": 423,
+        "x": 235,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3425,7 +3425,7 @@
     },
     "bonfill 163.aseprite": {
       "frame": {
-        "x": 470,
+        "x": 282,
         "y": 94,
         "w": 47,
         "h": 94
@@ -3442,219 +3442,9 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 85
     },
     "bonfill 164.aseprite": {
-      "frame": {
-        "x": 517,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 165.aseprite": {
-      "frame": {
-        "x": 564,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 166.aseprite": {
-      "frame": {
-        "x": 517,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 167.aseprite": {
-      "frame": {
-        "x": 470,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 80
-    },
-    "bonfill 168.aseprite": {
-      "frame": {
-        "x": 470,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 169.aseprite": {
-      "frame": {
-        "x": 517,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 170.aseprite": {
-      "frame": {
-        "x": 564,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 171.aseprite": {
-      "frame": {
-        "x": 517,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 172.aseprite": {
-      "frame": {
-        "x": 423,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 85
-    },
-    "bonfill 173.aseprite": {
-      "frame": {
-        "x": 376,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 85
-    },
-    "bonfill 174.aseprite": {
       "frame": {
         "x": 329,
         "y": 94,
@@ -3675,7 +3465,322 @@
       },
       "duration": 85
     },
+    "bonfill 165.aseprite": {
+      "frame": {
+        "x": 376,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 85
+    },
+    "bonfill 166.aseprite": {
+      "frame": {
+        "x": 423,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 85
+    },
+    "bonfill 167.aseprite": {
+      "frame": {
+        "x": 470,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 168.aseprite": {
+      "frame": {
+        "x": 517,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 169.aseprite": {
+      "frame": {
+        "x": 564,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 170.aseprite": {
+      "frame": {
+        "x": 517,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 171.aseprite": {
+      "frame": {
+        "x": 470,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
+    "bonfill 172.aseprite": {
+      "frame": {
+        "x": 470,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 173.aseprite": {
+      "frame": {
+        "x": 517,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 174.aseprite": {
+      "frame": {
+        "x": 564,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
     "bonfill 175.aseprite": {
+      "frame": {
+        "x": 517,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 176.aseprite": {
+      "frame": {
+        "x": 470,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
+    "bonfill 177.aseprite": {
+      "frame": {
+        "x": 423,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 85
+    },
+    "bonfill 178.aseprite": {
+      "frame": {
+        "x": 376,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 85
+    },
+    "bonfill 179.aseprite": {
+      "frame": {
+        "x": 329,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 85
+    },
+    "bonfill 180.aseprite": {
       "frame": {
         "x": 282,
         "y": 94,
@@ -3696,7 +3801,7 @@
       },
       "duration": 85
     },
-    "bonfill 176.aseprite": {
+    "bonfill 181.aseprite": {
       "frame": {
         "x": 235,
         "y": 94,
@@ -3717,7 +3822,7 @@
       },
       "duration": 85
     },
-    "bonfill 177.aseprite": {
+    "bonfill 182.aseprite": {
       "frame": {
         "x": 611,
         "y": 94,
@@ -3738,7 +3843,7 @@
       },
       "duration": 160
     },
-    "bonfill 178.aseprite": {
+    "bonfill 183.aseprite": {
       "frame": {
         "x": 658,
         "y": 94,
@@ -3759,7 +3864,7 @@
       },
       "duration": 160
     },
-    "bonfill 179.aseprite": {
+    "bonfill 184.aseprite": {
       "frame": {
         "x": 705,
         "y": 94,
@@ -3780,7 +3885,7 @@
       },
       "duration": 160
     },
-    "bonfill 180.aseprite": {
+    "bonfill 185.aseprite": {
       "frame": {
         "x": 752,
         "y": 94,
@@ -3801,7 +3906,7 @@
       },
       "duration": 160
     },
-    "bonfill 181.aseprite": {
+    "bonfill 186.aseprite": {
       "frame": {
         "x": 799,
         "y": 94,
@@ -3821,111 +3926,6 @@
         "h": 94
       },
       "duration": 160
-    },
-    "bonfill 182.aseprite": {
-      "frame": {
-        "x": 846,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 183.aseprite": {
-      "frame": {
-        "x": 893,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 184.aseprite": {
-      "frame": {
-        "x": 940,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 185.aseprite": {
-      "frame": {
-        "x": 893,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 186.aseprite": {
-      "frame": {
-        "x": 987,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 80
     },
     "bonfill 187.aseprite": {
       "frame": {
@@ -4013,7 +4013,7 @@
     },
     "bonfill 191.aseprite": {
       "frame": {
-        "x": 846,
+        "x": 987,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4030,11 +4030,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 192.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 846,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4055,7 +4055,7 @@
     },
     "bonfill 193.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4076,7 +4076,7 @@
     },
     "bonfill 194.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 940,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4097,7 +4097,7 @@
     },
     "bonfill 195.aseprite": {
       "frame": {
-        "x": 799,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4114,11 +4114,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 196.aseprite": {
       "frame": {
-        "x": 752,
+        "x": 987,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4135,11 +4135,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 197.aseprite": {
       "frame": {
-        "x": 705,
+        "x": 846,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4156,11 +4156,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 198.aseprite": {
       "frame": {
-        "x": 658,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4177,11 +4177,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 199.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 940,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4198,11 +4198,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 200.aseprite": {
       "frame": {
-        "x": 1034,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4219,11 +4219,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 201.aseprite": {
       "frame": {
-        "x": 1081,
+        "x": 987,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4240,11 +4240,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 202.aseprite": {
       "frame": {
-        "x": 1128,
+        "x": 799,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4265,7 +4265,7 @@
     },
     "bonfill 203.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 752,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4286,7 +4286,7 @@
     },
     "bonfill 204.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 705,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4307,7 +4307,7 @@
     },
     "bonfill 205.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 658,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4324,11 +4324,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 206.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 611,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4345,11 +4345,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 207.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 1034,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4366,11 +4366,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 208.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 1081,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4387,11 +4387,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 209.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 1128,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4408,11 +4408,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 160
     },
     "bonfill 210.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 1175,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4429,11 +4429,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 211.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 1222,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4450,11 +4450,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 212.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4496,7 +4496,7 @@
     },
     "bonfill 214.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 1363,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4538,7 +4538,7 @@
     },
     "bonfill 216.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4555,11 +4555,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 217.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4580,7 +4580,7 @@
     },
     "bonfill 218.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4597,11 +4597,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 219.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 1363,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4618,11 +4618,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 220.aseprite": {
       "frame": {
-        "x": 1128,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4639,11 +4639,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 221.aseprite": {
       "frame": {
-        "x": 1081,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4660,11 +4660,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 222.aseprite": {
       "frame": {
-        "x": 1034,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4681,11 +4681,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 223.aseprite": {
       "frame": {
-        "x": 1410,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4702,11 +4702,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 224.aseprite": {
       "frame": {
-        "x": 1457,
+        "x": 1363,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4723,11 +4723,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 225.aseprite": {
       "frame": {
-        "x": 1504,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4744,11 +4744,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 226.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4765,11 +4765,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 227.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 1222,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4790,7 +4790,7 @@
     },
     "bonfill 228.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 1175,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4807,11 +4807,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 229.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1128,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4828,11 +4828,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 230.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 1081,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4849,11 +4849,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 231.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1034,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4870,11 +4870,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 232.aseprite": {
       "frame": {
-        "x": 1786,
+        "x": 1410,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4891,11 +4891,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 160
     },
     "bonfill 233.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 1457,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4912,11 +4912,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 234.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1504,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4933,11 +4933,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 235.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 1551,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4954,11 +4954,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 236.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 1598,
         "y": 94,
         "w": 47,
         "h": 94
@@ -4975,7 +4975,7 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 237.aseprite": {
       "frame": {
@@ -5063,6 +5063,237 @@
     },
     "bonfill 241.aseprite": {
       "frame": {
+        "x": 1786,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
+    "bonfill 242.aseprite": {
+      "frame": {
+        "x": 1645,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 243.aseprite": {
+      "frame": {
+        "x": 1692,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 244.aseprite": {
+      "frame": {
+        "x": 1739,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 245.aseprite": {
+      "frame": {
+        "x": 1692,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 246.aseprite": {
+      "frame": {
+        "x": 1786,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
+    "bonfill 247.aseprite": {
+      "frame": {
+        "x": 1645,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 248.aseprite": {
+      "frame": {
+        "x": 1692,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 249.aseprite": {
+      "frame": {
+        "x": 1739,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 250.aseprite": {
+      "frame": {
+        "x": 1692,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 251.aseprite": {
+      "frame": {
+        "x": 1786,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
+    "bonfill 252.aseprite": {
+      "frame": {
         "x": 1598,
         "y": 94,
         "w": 47,
@@ -5082,7 +5313,7 @@
       },
       "duration": 160
     },
-    "bonfill 242.aseprite": {
+    "bonfill 253.aseprite": {
       "frame": {
         "x": 1551,
         "y": 94,
@@ -5103,7 +5334,7 @@
       },
       "duration": 160
     },
-    "bonfill 243.aseprite": {
+    "bonfill 254.aseprite": {
       "frame": {
         "x": 1504,
         "y": 94,
@@ -5124,7 +5355,7 @@
       },
       "duration": 160
     },
-    "bonfill 244.aseprite": {
+    "bonfill 255.aseprite": {
       "frame": {
         "x": 1457,
         "y": 94,
@@ -5145,7 +5376,7 @@
       },
       "duration": 160
     },
-    "bonfill 245.aseprite": {
+    "bonfill 256.aseprite": {
       "frame": {
         "x": 1410,
         "y": 94,
@@ -5166,7 +5397,7 @@
       },
       "duration": 160
     },
-    "bonfill 246.aseprite": {
+    "bonfill 257.aseprite": {
       "frame": {
         "x": 1833,
         "y": 94,
@@ -5187,7 +5418,7 @@
       },
       "duration": 160
     },
-    "bonfill 247.aseprite": {
+    "bonfill 258.aseprite": {
       "frame": {
         "x": 1880,
         "y": 94,
@@ -5208,7 +5439,7 @@
       },
       "duration": 160
     },
-    "bonfill 248.aseprite": {
+    "bonfill 259.aseprite": {
       "frame": {
         "x": 1927,
         "y": 94,
@@ -5229,7 +5460,7 @@
       },
       "duration": 160
     },
-    "bonfill 249.aseprite": {
+    "bonfill 260.aseprite": {
       "frame": {
         "x": 1974,
         "y": 94,
@@ -5250,7 +5481,7 @@
       },
       "duration": 160
     },
-    "bonfill 250.aseprite": {
+    "bonfill 261.aseprite": {
       "frame": {
         "x": 2021,
         "y": 94,
@@ -5271,240 +5502,9 @@
       },
       "duration": 160
     },
-    "bonfill 251.aseprite": {
-      "frame": {
-        "x": 2068,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 252.aseprite": {
-      "frame": {
-        "x": 2115,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 253.aseprite": {
-      "frame": {
-        "x": 2162,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 254.aseprite": {
-      "frame": {
-        "x": 2115,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 255.aseprite": {
-      "frame": {
-        "x": 2068,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 80
-    },
-    "bonfill 256.aseprite": {
-      "frame": {
-        "x": 2068,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 257.aseprite": {
-      "frame": {
-        "x": 2115,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 258.aseprite": {
-      "frame": {
-        "x": 2162,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 259.aseprite": {
-      "frame": {
-        "x": 2115,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 260.aseprite": {
-      "frame": {
-        "x": 2068,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 261.aseprite": {
-      "frame": {
-        "x": 2115,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
     "bonfill 262.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 2068,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5546,7 +5546,7 @@
     },
     "bonfill 264.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 2162,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5563,11 +5563,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 265.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 2115,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5584,11 +5584,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 266.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 2068,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5605,11 +5605,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 267.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 2068,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5626,11 +5626,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 268.aseprite": {
       "frame": {
-        "x": 1833,
+        "x": 2115,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5647,11 +5647,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 269.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 2162,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5668,11 +5668,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 270.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 2115,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5689,11 +5689,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 271.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 2068,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5710,11 +5710,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 272.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 2068,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5731,11 +5731,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 273.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 2115,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5752,11 +5752,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 274.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 2162,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5777,7 +5777,7 @@
     },
     "bonfill 275.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 2115,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5798,7 +5798,7 @@
     },
     "bonfill 276.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 2068,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5815,11 +5815,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 277.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 2021,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5836,11 +5836,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 278.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 1974,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5857,11 +5857,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 160
     },
     "bonfill 279.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 1927,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5878,11 +5878,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 280.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 1880,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5899,11 +5899,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 281.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 1833,
         "y": 94,
         "w": 47,
         "h": 94
@@ -5920,114 +5920,9 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 282.aseprite": {
-      "frame": {
-        "x": 2491,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 650
-    },
-    "bonfill 283.aseprite": {
-      "frame": {
-        "x": 2397,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 284.aseprite": {
-      "frame": {
-        "x": 2350,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 285.aseprite": {
-      "frame": {
-        "x": 2303,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 286.aseprite": {
-      "frame": {
-        "x": 2256,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 287.aseprite": {
       "frame": {
         "x": 2209,
         "y": 94,
@@ -6048,9 +5943,9 @@
       },
       "duration": 160
     },
-    "bonfill 288.aseprite": {
+    "bonfill 283.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 2256,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6068,10 +5963,115 @@
         "h": 94
       },
       "duration": 160
+    },
+    "bonfill 284.aseprite": {
+      "frame": {
+        "x": 2303,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 160
+    },
+    "bonfill 285.aseprite": {
+      "frame": {
+        "x": 2350,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 160
+    },
+    "bonfill 286.aseprite": {
+      "frame": {
+        "x": 2397,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 160
+    },
+    "bonfill 287.aseprite": {
+      "frame": {
+        "x": 2444,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 288.aseprite": {
+      "frame": {
+        "x": 2491,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
     },
     "bonfill 289.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 2538,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6088,11 +6088,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 290.aseprite": {
       "frame": {
-        "x": 2726,
+        "x": 2491,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6109,11 +6109,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 291.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 2585,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6130,11 +6130,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 292.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 2444,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6151,11 +6151,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 293.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 2491,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6176,7 +6176,7 @@
     },
     "bonfill 294.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2538,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6197,7 +6197,7 @@
     },
     "bonfill 295.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2491,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6218,7 +6218,7 @@
     },
     "bonfill 296.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2585,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6235,11 +6235,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 297.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 2397,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6256,11 +6256,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 160
     },
     "bonfill 298.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 2350,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6277,11 +6277,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 299.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2303,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6298,11 +6298,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 300.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 2256,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6319,11 +6319,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 301.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2209,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6340,11 +6340,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 302.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 2632,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6365,7 +6365,7 @@
     },
     "bonfill 303.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 2679,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6407,7 +6407,7 @@
     },
     "bonfill 305.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 2773,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6428,7 +6428,7 @@
     },
     "bonfill 306.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 2820,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6449,7 +6449,7 @@
     },
     "bonfill 307.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 2867,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6466,11 +6466,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 308.aseprite": {
       "frame": {
-        "x": 3055,
+        "x": 2914,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6487,11 +6487,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 309.aseprite": {
       "frame": {
-        "x": 3102,
+        "x": 2961,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6508,11 +6508,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 310.aseprite": {
       "frame": {
-        "x": 3149,
+        "x": 2914,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6529,11 +6529,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 311.aseprite": {
       "frame": {
-        "x": 3196,
+        "x": 2867,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6550,11 +6550,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 312.aseprite": {
       "frame": {
-        "x": 3243,
+        "x": 2867,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6575,7 +6575,7 @@
     },
     "bonfill 313.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 2914,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6596,7 +6596,7 @@
     },
     "bonfill 314.aseprite": {
       "frame": {
-        "x": 3337,
+        "x": 2961,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6617,7 +6617,7 @@
     },
     "bonfill 315.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 2914,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6638,7 +6638,7 @@
     },
     "bonfill 316.aseprite": {
       "frame": {
-        "x": 3384,
+        "x": 2867,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6655,11 +6655,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 90
     },
     "bonfill 317.aseprite": {
       "frame": {
-        "x": 3243,
+        "x": 2820,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6676,11 +6676,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 318.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 2773,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6697,11 +6697,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 319.aseprite": {
       "frame": {
-        "x": 3337,
+        "x": 2726,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6718,11 +6718,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 320.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 2679,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6739,11 +6739,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 321.aseprite": {
       "frame": {
-        "x": 3196,
+        "x": 2632,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6764,7 +6764,7 @@
     },
     "bonfill 322.aseprite": {
       "frame": {
-        "x": 3149,
+        "x": 3008,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6785,7 +6785,7 @@
     },
     "bonfill 323.aseprite": {
       "frame": {
-        "x": 3102,
+        "x": 3055,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6806,7 +6806,7 @@
     },
     "bonfill 324.aseprite": {
       "frame": {
-        "x": 3055,
+        "x": 3102,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6827,7 +6827,7 @@
     },
     "bonfill 325.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 3149,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6848,7 +6848,7 @@
     },
     "bonfill 326.aseprite": {
       "frame": {
-        "x": 3431,
+        "x": 3196,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6869,91 +6869,7 @@
     },
     "bonfill 327.aseprite": {
       "frame": {
-        "x": 3478,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 328.aseprite": {
-      "frame": {
-        "x": 3525,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 329.aseprite": {
-      "frame": {
-        "x": 3572,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 330.aseprite": {
-      "frame": {
-        "x": 3619,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 160
-    },
-    "bonfill 331.aseprite": {
-      "frame": {
-        "x": 3666,
+        "x": 3243,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6972,9 +6888,93 @@
       },
       "duration": 650
     },
+    "bonfill 328.aseprite": {
+      "frame": {
+        "x": 3290,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 329.aseprite": {
+      "frame": {
+        "x": 3337,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 330.aseprite": {
+      "frame": {
+        "x": 3290,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 331.aseprite": {
+      "frame": {
+        "x": 3384,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
     "bonfill 332.aseprite": {
       "frame": {
-        "x": 3713,
+        "x": 3243,
         "y": 94,
         "w": 47,
         "h": 94
@@ -6995,7 +6995,7 @@
     },
     "bonfill 333.aseprite": {
       "frame": {
-        "x": 3760,
+        "x": 3290,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7016,7 +7016,7 @@
     },
     "bonfill 334.aseprite": {
       "frame": {
-        "x": 3713,
+        "x": 3337,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7037,7 +7037,7 @@
     },
     "bonfill 335.aseprite": {
       "frame": {
-        "x": 3666,
+        "x": 3290,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7054,11 +7054,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 650
     },
     "bonfill 336.aseprite": {
       "frame": {
-        "x": 3666,
+        "x": 3384,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7075,11 +7075,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 337.aseprite": {
       "frame": {
-        "x": 3713,
+        "x": 3196,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7096,11 +7096,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 338.aseprite": {
       "frame": {
-        "x": 3760,
+        "x": 3149,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7117,11 +7117,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 339.aseprite": {
       "frame": {
-        "x": 3713,
+        "x": 3102,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7138,11 +7138,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 340.aseprite": {
       "frame": {
-        "x": 3619,
+        "x": 3055,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7163,7 +7163,7 @@
     },
     "bonfill 341.aseprite": {
       "frame": {
-        "x": 3572,
+        "x": 3008,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7184,7 +7184,7 @@
     },
     "bonfill 342.aseprite": {
       "frame": {
-        "x": 3525,
+        "x": 3431,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7226,7 +7226,7 @@
     },
     "bonfill 344.aseprite": {
       "frame": {
-        "x": 3431,
+        "x": 3525,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7247,7 +7247,7 @@
     },
     "bonfill 345.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 3572,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7268,7 +7268,7 @@
     },
     "bonfill 346.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 3619,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7289,7 +7289,7 @@
     },
     "bonfill 347.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 3666,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7306,11 +7306,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 348.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 3713,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7327,11 +7327,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 349.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 3760,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7348,11 +7348,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 350.aseprite": {
       "frame": {
-        "x": 2444,
+        "x": 3713,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7373,7 +7373,7 @@
     },
     "bonfill 351.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 3666,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7390,11 +7390,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 352.aseprite": {
       "frame": {
-        "x": 2538,
+        "x": 3666,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7415,7 +7415,7 @@
     },
     "bonfill 353.aseprite": {
       "frame": {
-        "x": 2491,
+        "x": 3713,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7436,7 +7436,7 @@
     },
     "bonfill 354.aseprite": {
       "frame": {
-        "x": 2585,
+        "x": 3760,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7453,11 +7453,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 650
     },
     "bonfill 355.aseprite": {
       "frame": {
-        "x": 2397,
+        "x": 3713,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7474,11 +7474,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 356.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 3666,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7495,11 +7495,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 357.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 3619,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7520,7 +7520,7 @@
     },
     "bonfill 358.aseprite": {
       "frame": {
-        "x": 2256,
+        "x": 3572,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7541,7 +7541,7 @@
     },
     "bonfill 359.aseprite": {
       "frame": {
-        "x": 2209,
+        "x": 3525,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7562,7 +7562,7 @@
     },
     "bonfill 360.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 3478,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7583,7 +7583,7 @@
     },
     "bonfill 361.aseprite": {
       "frame": {
-        "x": 658,
+        "x": 3431,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7604,7 +7604,7 @@
     },
     "bonfill 362.aseprite": {
       "frame": {
-        "x": 705,
+        "x": 2209,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7625,7 +7625,7 @@
     },
     "bonfill 363.aseprite": {
       "frame": {
-        "x": 752,
+        "x": 2256,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7646,7 +7646,7 @@
     },
     "bonfill 364.aseprite": {
       "frame": {
-        "x": 799,
+        "x": 2303,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7667,7 +7667,7 @@
     },
     "bonfill 365.aseprite": {
       "frame": {
-        "x": 846,
+        "x": 2350,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7684,11 +7684,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 366.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 2397,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7705,11 +7705,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 367.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 2444,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7730,7 +7730,7 @@
     },
     "bonfill 368.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 2491,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7751,7 +7751,7 @@
     },
     "bonfill 369.aseprite": {
       "frame": {
-        "x": 987,
+        "x": 2538,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7768,11 +7768,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 650
     },
     "bonfill 370.aseprite": {
       "frame": {
-        "x": 846,
+        "x": 2491,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7793,7 +7793,7 @@
     },
     "bonfill 371.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 2585,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7810,11 +7810,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 372.aseprite": {
       "frame": {
-        "x": 940,
+        "x": 2397,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7831,11 +7831,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 373.aseprite": {
       "frame": {
-        "x": 893,
+        "x": 2350,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7852,11 +7852,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 374.aseprite": {
       "frame": {
-        "x": 799,
+        "x": 2303,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7877,7 +7877,7 @@
     },
     "bonfill 375.aseprite": {
       "frame": {
-        "x": 752,
+        "x": 2256,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7898,7 +7898,7 @@
     },
     "bonfill 376.aseprite": {
       "frame": {
-        "x": 705,
+        "x": 2209,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7919,7 +7919,7 @@
     },
     "bonfill 377.aseprite": {
       "frame": {
-        "x": 658,
+        "x": 611,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7940,7 +7940,7 @@
     },
     "bonfill 378.aseprite": {
       "frame": {
-        "x": 611,
+        "x": 658,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7961,7 +7961,7 @@
     },
     "bonfill 379.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 705,
         "y": 94,
         "w": 47,
         "h": 94
@@ -7982,7 +7982,7 @@
     },
     "bonfill 380.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 752,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8003,7 +8003,7 @@
     },
     "bonfill 381.aseprite": {
       "frame": {
-        "x": 2726,
+        "x": 799,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8024,7 +8024,7 @@
     },
     "bonfill 382.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 846,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8041,11 +8041,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 383.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8062,11 +8062,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 384.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 940,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8087,7 +8087,7 @@
     },
     "bonfill 385.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8108,7 +8108,7 @@
     },
     "bonfill 386.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 987,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8125,11 +8125,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 387.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 846,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8150,7 +8150,7 @@
     },
     "bonfill 388.aseprite": {
       "frame": {
-        "x": 2867,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8167,11 +8167,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 650
     },
     "bonfill 389.aseprite": {
       "frame": {
-        "x": 2820,
+        "x": 940,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8188,11 +8188,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 390.aseprite": {
       "frame": {
-        "x": 2773,
+        "x": 893,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8209,11 +8209,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 391.aseprite": {
       "frame": {
-        "x": 2726,
+        "x": 987,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8230,11 +8230,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 392.aseprite": {
       "frame": {
-        "x": 2679,
+        "x": 799,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8255,7 +8255,7 @@
     },
     "bonfill 393.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 752,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8276,7 +8276,7 @@
     },
     "bonfill 394.aseprite": {
       "frame": {
-        "x": 1034,
+        "x": 705,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8297,7 +8297,7 @@
     },
     "bonfill 395.aseprite": {
       "frame": {
-        "x": 1081,
+        "x": 658,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8318,7 +8318,7 @@
     },
     "bonfill 396.aseprite": {
       "frame": {
-        "x": 1128,
+        "x": 611,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8339,7 +8339,7 @@
     },
     "bonfill 397.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 2632,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8360,7 +8360,7 @@
     },
     "bonfill 398.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 2679,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8381,7 +8381,7 @@
     },
     "bonfill 399.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 2726,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8398,11 +8398,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 400.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 2773,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8419,11 +8419,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 401.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 2820,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8440,11 +8440,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 402.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 2867,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8465,7 +8465,7 @@
     },
     "bonfill 403.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 2914,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8482,11 +8482,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 650
     },
     "bonfill 404.aseprite": {
       "frame": {
-        "x": 1269,
+        "x": 2961,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8507,7 +8507,7 @@
     },
     "bonfill 405.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 2914,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8528,7 +8528,7 @@
     },
     "bonfill 406.aseprite": {
       "frame": {
-        "x": 1363,
+        "x": 2867,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8545,11 +8545,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 407.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 2820,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8566,11 +8566,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 408.aseprite": {
       "frame": {
-        "x": 1222,
+        "x": 2773,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8591,7 +8591,7 @@
     },
     "bonfill 409.aseprite": {
       "frame": {
-        "x": 1175,
+        "x": 2726,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8612,7 +8612,7 @@
     },
     "bonfill 410.aseprite": {
       "frame": {
-        "x": 1128,
+        "x": 2679,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8633,7 +8633,7 @@
     },
     "bonfill 411.aseprite": {
       "frame": {
-        "x": 1081,
+        "x": 2632,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8675,7 +8675,7 @@
     },
     "bonfill 413.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 1081,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8696,7 +8696,7 @@
     },
     "bonfill 414.aseprite": {
       "frame": {
-        "x": 3055,
+        "x": 1128,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8717,7 +8717,7 @@
     },
     "bonfill 415.aseprite": {
       "frame": {
-        "x": 3102,
+        "x": 1175,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8738,7 +8738,7 @@
     },
     "bonfill 416.aseprite": {
       "frame": {
-        "x": 3149,
+        "x": 1222,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8759,7 +8759,7 @@
     },
     "bonfill 417.aseprite": {
       "frame": {
-        "x": 3196,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8776,11 +8776,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 418.aseprite": {
       "frame": {
-        "x": 3243,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8801,7 +8801,7 @@
     },
     "bonfill 419.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 1363,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8822,7 +8822,7 @@
     },
     "bonfill 420.aseprite": {
       "frame": {
-        "x": 3337,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8843,7 +8843,28 @@
     },
     "bonfill 421.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 1269,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 90
+    },
+    "bonfill 422.aseprite": {
+      "frame": {
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8862,30 +8883,9 @@
       },
       "duration": 650
     },
-    "bonfill 422.aseprite": {
-      "frame": {
-        "x": 3384,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 80
-    },
     "bonfill 423.aseprite": {
       "frame": {
-        "x": 3196,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8902,11 +8902,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 424.aseprite": {
       "frame": {
-        "x": 3149,
+        "x": 1363,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8923,11 +8923,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 425.aseprite": {
       "frame": {
-        "x": 3102,
+        "x": 1316,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8944,11 +8944,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 426.aseprite": {
       "frame": {
-        "x": 3055,
+        "x": 1269,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8965,11 +8965,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 427.aseprite": {
       "frame": {
-        "x": 3008,
+        "x": 1222,
         "y": 94,
         "w": 47,
         "h": 94
@@ -8990,7 +8990,7 @@
     },
     "bonfill 428.aseprite": {
       "frame": {
-        "x": 1410,
+        "x": 1175,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9011,7 +9011,7 @@
     },
     "bonfill 429.aseprite": {
       "frame": {
-        "x": 1457,
+        "x": 1128,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9032,7 +9032,7 @@
     },
     "bonfill 430.aseprite": {
       "frame": {
-        "x": 1504,
+        "x": 1081,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9053,7 +9053,7 @@
     },
     "bonfill 431.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1034,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9074,7 +9074,7 @@
     },
     "bonfill 432.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 3008,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9095,7 +9095,7 @@
     },
     "bonfill 433.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 3055,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9112,11 +9112,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 434.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 3102,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9133,11 +9133,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 435.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 3149,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9154,11 +9154,32 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 436.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 3196,
+        "y": 94,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 160
+    },
+    "bonfill 437.aseprite": {
+      "frame": {
+        "x": 3243,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9177,30 +9198,9 @@
       },
       "duration": 650
     },
-    "bonfill 437.aseprite": {
-      "frame": {
-        "x": 1786,
-        "y": 94,
-        "w": 47,
-        "h": 94
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 47,
-        "h": 94
-      },
-      "sourceSize": {
-        "w": 47,
-        "h": 94
-      },
-      "duration": 80
-    },
     "bonfill 438.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 3290,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9221,7 +9221,7 @@
     },
     "bonfill 439.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 3337,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9242,7 +9242,7 @@
     },
     "bonfill 440.aseprite": {
       "frame": {
-        "x": 1739,
+        "x": 3290,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9263,7 +9263,7 @@
     },
     "bonfill 441.aseprite": {
       "frame": {
-        "x": 1692,
+        "x": 3384,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9280,11 +9280,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 442.aseprite": {
       "frame": {
-        "x": 1598,
+        "x": 3196,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9305,7 +9305,7 @@
     },
     "bonfill 443.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 3149,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9326,7 +9326,7 @@
     },
     "bonfill 444.aseprite": {
       "frame": {
-        "x": 1504,
+        "x": 3102,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9347,7 +9347,7 @@
     },
     "bonfill 445.aseprite": {
       "frame": {
-        "x": 1457,
+        "x": 3055,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9368,7 +9368,7 @@
     },
     "bonfill 446.aseprite": {
       "frame": {
-        "x": 1410,
+        "x": 3008,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9389,7 +9389,7 @@
     },
     "bonfill 447.aseprite": {
       "frame": {
-        "x": 3431,
+        "x": 1410,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9410,7 +9410,7 @@
     },
     "bonfill 448.aseprite": {
       "frame": {
-        "x": 3478,
+        "x": 1457,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9431,7 +9431,7 @@
     },
     "bonfill 449.aseprite": {
       "frame": {
-        "x": 3525,
+        "x": 1504,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9452,7 +9452,7 @@
     },
     "bonfill 450.aseprite": {
       "frame": {
-        "x": 3572,
+        "x": 1551,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9473,7 +9473,7 @@
     },
     "bonfill 451.aseprite": {
       "frame": {
-        "x": 3619,
+        "x": 1598,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9494,7 +9494,7 @@
     },
     "bonfill 452.aseprite": {
       "frame": {
-        "x": 3666,
+        "x": 1645,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9515,7 +9515,7 @@
     },
     "bonfill 453.aseprite": {
       "frame": {
-        "x": 3713,
+        "x": 1692,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9536,7 +9536,7 @@
     },
     "bonfill 454.aseprite": {
       "frame": {
-        "x": 3760,
+        "x": 1739,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9557,7 +9557,7 @@
     },
     "bonfill 455.aseprite": {
       "frame": {
-        "x": 3713,
+        "x": 1692,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9578,7 +9578,7 @@
     },
     "bonfill 456.aseprite": {
       "frame": {
-        "x": 3666,
+        "x": 1786,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9595,11 +9595,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 90
     },
     "bonfill 457.aseprite": {
       "frame": {
-        "x": 3619,
+        "x": 1645,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9616,11 +9616,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 458.aseprite": {
       "frame": {
-        "x": 3572,
+        "x": 1692,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9637,11 +9637,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 459.aseprite": {
       "frame": {
-        "x": 3525,
+        "x": 1739,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9658,11 +9658,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 460.aseprite": {
       "frame": {
-        "x": 3478,
+        "x": 1692,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9679,11 +9679,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 650
     },
     "bonfill 461.aseprite": {
       "frame": {
-        "x": 3431,
+        "x": 1786,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9700,11 +9700,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 462.aseprite": {
       "frame": {
-        "x": 1833,
+        "x": 1598,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9725,7 +9725,7 @@
     },
     "bonfill 463.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 1551,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9746,7 +9746,7 @@
     },
     "bonfill 464.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 1504,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9767,7 +9767,7 @@
     },
     "bonfill 465.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 1457,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9788,7 +9788,7 @@
     },
     "bonfill 466.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 1410,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9809,7 +9809,7 @@
     },
     "bonfill 467.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 3431,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9826,11 +9826,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 468.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 3478,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9847,11 +9847,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 469.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 3525,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9868,11 +9868,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 470.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 3572,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9889,11 +9889,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 471.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 3619,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9910,11 +9910,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 80
+      "duration": 160
     },
     "bonfill 472.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 3666,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9935,7 +9935,7 @@
     },
     "bonfill 473.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 3713,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9956,7 +9956,7 @@
     },
     "bonfill 474.aseprite": {
       "frame": {
-        "x": 2162,
+        "x": 3760,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9977,7 +9977,7 @@
     },
     "bonfill 475.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 3713,
         "y": 94,
         "w": 47,
         "h": 94
@@ -9998,7 +9998,7 @@
     },
     "bonfill 476.aseprite": {
       "frame": {
-        "x": 2021,
+        "x": 3666,
         "y": 94,
         "w": 47,
         "h": 94
@@ -10015,11 +10015,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 160
+      "duration": 90
     },
     "bonfill 477.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 3619,
         "y": 94,
         "w": 47,
         "h": 94
@@ -10040,7 +10040,7 @@
     },
     "bonfill 478.aseprite": {
       "frame": {
-        "x": 1927,
+        "x": 3572,
         "y": 94,
         "w": 47,
         "h": 94
@@ -10061,7 +10061,7 @@
     },
     "bonfill 479.aseprite": {
       "frame": {
-        "x": 1880,
+        "x": 3525,
         "y": 94,
         "w": 47,
         "h": 94
@@ -10082,7 +10082,7 @@
     },
     "bonfill 480.aseprite": {
       "frame": {
-        "x": 1833,
+        "x": 3478,
         "y": 94,
         "w": 47,
         "h": 94
@@ -10103,8 +10103,8 @@
     },
     "bonfill 481.aseprite": {
       "frame": {
-        "x": 423,
-        "y": 0,
+        "x": 3431,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10120,12 +10120,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 482.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 1833,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10141,12 +10141,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 483.aseprite": {
       "frame": {
-        "x": 517,
-        "y": 0,
+        "x": 1880,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10162,12 +10162,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 484.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 1927,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10183,12 +10183,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 485.aseprite": {
       "frame": {
-        "x": 423,
-        "y": 0,
+        "x": 1974,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10204,12 +10204,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 486.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 2021,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10225,12 +10225,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 487.aseprite": {
       "frame": {
-        "x": 517,
-        "y": 0,
+        "x": 2068,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10250,8 +10250,8 @@
     },
     "bonfill 488.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 0,
+        "x": 2115,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10271,8 +10271,8 @@
     },
     "bonfill 489.aseprite": {
       "frame": {
-        "x": 564,
-        "y": 0,
+        "x": 2162,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10292,8 +10292,8 @@
     },
     "bonfill 490.aseprite": {
       "frame": {
-        "x": 611,
-        "y": 0,
+        "x": 2115,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10313,8 +10313,8 @@
     },
     "bonfill 491.aseprite": {
       "frame": {
-        "x": 658,
-        "y": 0,
+        "x": 2068,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10330,12 +10330,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 492.aseprite": {
       "frame": {
-        "x": 611,
-        "y": 0,
+        "x": 2068,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10355,8 +10355,8 @@
     },
     "bonfill 493.aseprite": {
       "frame": {
-        "x": 141,
-        "y": 0,
+        "x": 2115,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10376,8 +10376,8 @@
     },
     "bonfill 494.aseprite": {
       "frame": {
-        "x": 188,
-        "y": 0,
+        "x": 2162,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10397,8 +10397,8 @@
     },
     "bonfill 495.aseprite": {
       "frame": {
-        "x": 235,
-        "y": 0,
+        "x": 2115,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10418,8 +10418,8 @@
     },
     "bonfill 496.aseprite": {
       "frame": {
-        "x": 188,
-        "y": 0,
+        "x": 2068,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10435,12 +10435,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 90
     },
     "bonfill 497.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 0,
+        "x": 2021,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10456,12 +10456,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 498.aseprite": {
       "frame": {
-        "x": 47,
-        "y": 0,
+        "x": 1974,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10477,12 +10477,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 499.aseprite": {
       "frame": {
-        "x": 94,
-        "y": 0,
+        "x": 1927,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10498,12 +10498,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 500.aseprite": {
       "frame": {
-        "x": 47,
-        "y": 0,
+        "x": 1880,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10519,12 +10519,12 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 501.aseprite": {
       "frame": {
-        "x": 141,
-        "y": 0,
+        "x": 1833,
+        "y": 94,
         "w": 47,
         "h": 94
       },
@@ -10540,11 +10540,11 @@
         "w": 47,
         "h": 94
       },
-      "duration": 650
+      "duration": 160
     },
     "bonfill 502.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 423,
         "y": 0,
         "w": 47,
         "h": 94
@@ -10565,7 +10565,7 @@
     },
     "bonfill 503.aseprite": {
       "frame": {
-        "x": 235,
+        "x": 470,
         "y": 0,
         "w": 47,
         "h": 94
@@ -10586,7 +10586,7 @@
     },
     "bonfill 504.aseprite": {
       "frame": {
-        "x": 188,
+        "x": 517,
         "y": 0,
         "w": 47,
         "h": 94
@@ -10607,7 +10607,7 @@
     },
     "bonfill 505.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 470,
         "y": 0,
         "w": 47,
         "h": 94
@@ -10628,7 +10628,7 @@
     },
     "bonfill 506.aseprite": {
       "frame": {
-        "x": 47,
+        "x": 423,
         "y": 0,
         "w": 47,
         "h": 94
@@ -10649,7 +10649,7 @@
     },
     "bonfill 507.aseprite": {
       "frame": {
-        "x": 94,
+        "x": 470,
         "y": 0,
         "w": 47,
         "h": 94
@@ -10669,6 +10669,447 @@
       "duration": 650
     },
     "bonfill 508.aseprite": {
+      "frame": {
+        "x": 517,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 509.aseprite": {
+      "frame": {
+        "x": 470,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 510.aseprite": {
+      "frame": {
+        "x": 564,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 511.aseprite": {
+      "frame": {
+        "x": 611,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 512.aseprite": {
+      "frame": {
+        "x": 658,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 513.aseprite": {
+      "frame": {
+        "x": 611,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 514.aseprite": {
+      "frame": {
+        "x": 141,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 515.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 516.aseprite": {
+      "frame": {
+        "x": 235,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 517.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 518.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 519.aseprite": {
+      "frame": {
+        "x": 47,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 520.aseprite": {
+      "frame": {
+        "x": 94,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 521.aseprite": {
+      "frame": {
+        "x": 47,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 522.aseprite": {
+      "frame": {
+        "x": 141,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 523.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 524.aseprite": {
+      "frame": {
+        "x": 235,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 525.aseprite": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 526.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 527.aseprite": {
+      "frame": {
+        "x": 47,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 528.aseprite": {
+      "frame": {
+        "x": 94,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 47,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 47,
+        "h": 94
+      },
+      "duration": 650
+    },
+    "bonfill 529.aseprite": {
       "frame": {
         "x": 47,
         "y": 0,
@@ -10844,168 +11285,168 @@
       {
         "name": "PosaL",
         "from": 82,
-        "to": 100,
+        "to": 101,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaD",
-        "from": 101,
-        "to": 119,
+        "from": 102,
+        "to": 121,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaU",
-        "from": 120,
-        "to": 138,
+        "from": 122,
+        "to": 141,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaDL",
-        "from": 139,
-        "to": 157,
+        "from": 142,
+        "to": 161,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaUL",
-        "from": 158,
-        "to": 176,
+        "from": 162,
+        "to": 181,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAD",
-        "from": 177,
-        "to": 199,
+        "from": 182,
+        "to": 206,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAU",
-        "from": 200,
-        "to": 222,
+        "from": 207,
+        "to": 231,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesADL",
-        "from": 223,
-        "to": 245,
+        "from": 232,
+        "to": 256,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAUL",
-        "from": 246,
-        "to": 268,
+        "from": 257,
+        "to": 281,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBD",
-        "from": 269,
-        "to": 287,
+        "from": 282,
+        "to": 301,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBU",
-        "from": 288,
-        "to": 306,
+        "from": 302,
+        "to": 321,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBDL",
-        "from": 307,
-        "to": 325,
+        "from": 322,
+        "to": 341,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBUL",
-        "from": 326,
-        "to": 344,
+        "from": 342,
+        "to": 361,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCD",
-        "from": 345,
-        "to": 378,
+        "from": 362,
+        "to": 396,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCU",
-        "from": 379,
-        "to": 412,
+        "from": 397,
+        "to": 431,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCDL",
-        "from": 413,
-        "to": 446,
+        "from": 432,
+        "to": 466,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCUL",
-        "from": 447,
-        "to": 480,
+        "from": 467,
+        "to": 501,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAL",
-        "from": 481,
-        "to": 484,
+        "from": 502,
+        "to": 505,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAD",
-        "from": 485,
-        "to": 488,
+        "from": 506,
+        "to": 509,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAU",
-        "from": 489,
-        "to": 492,
+        "from": 510,
+        "to": 513,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraADL",
-        "from": 493,
-        "to": 496,
+        "from": 514,
+        "to": 517,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAUL",
-        "from": 497,
-        "to": 500,
+        "from": 518,
+        "to": 521,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBL",
-        "from": 501,
-        "to": 504,
+        "from": 522,
+        "to": 525,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBDL",
-        "from": 505,
-        "to": 508,
+        "from": 526,
+        "to": 529,
         "direction": "forward",
         "color": "#000000ff"
       }

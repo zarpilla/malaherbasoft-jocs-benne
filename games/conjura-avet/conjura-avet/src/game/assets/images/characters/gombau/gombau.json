@@ -1930,7 +1930,7 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
     "gombau 92.aseprite": {
       "frame": {
@@ -2018,7 +2018,7 @@
     },
     "gombau 96.aseprite": {
       "frame": {
-        "x": 2655,
+        "x": 2835,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2035,11 +2035,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "gombau 97.aseprite": {
       "frame": {
-        "x": 2610,
+        "x": 2655,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2060,7 +2060,7 @@
     },
     "gombau 98.aseprite": {
       "frame": {
-        "x": 2565,
+        "x": 2610,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2081,7 +2081,7 @@
     },
     "gombau 99.aseprite": {
       "frame": {
-        "x": 2520,
+        "x": 2565,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2102,7 +2102,7 @@
     },
     "gombau 100.aseprite": {
       "frame": {
-        "x": 2475,
+        "x": 2520,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2123,7 +2123,7 @@
     },
     "gombau 101.aseprite": {
       "frame": {
-        "x": 2880,
+        "x": 2475,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2144,7 +2144,7 @@
     },
     "gombau 102.aseprite": {
       "frame": {
-        "x": 2925,
+        "x": 2880,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2165,7 +2165,7 @@
     },
     "gombau 103.aseprite": {
       "frame": {
-        "x": 2970,
+        "x": 2925,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2186,7 +2186,7 @@
     },
     "gombau 104.aseprite": {
       "frame": {
-        "x": 3015,
+        "x": 2970,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2207,7 +2207,7 @@
     },
     "gombau 105.aseprite": {
       "frame": {
-        "x": 3060,
+        "x": 3015,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2228,7 +2228,7 @@
     },
     "gombau 106.aseprite": {
       "frame": {
-        "x": 3105,
+        "x": 3060,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2245,11 +2245,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "gombau 107.aseprite": {
       "frame": {
-        "x": 3150,
+        "x": 3105,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2270,7 +2270,7 @@
     },
     "gombau 108.aseprite": {
       "frame": {
-        "x": 3195,
+        "x": 3150,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2291,7 +2291,7 @@
     },
     "gombau 109.aseprite": {
       "frame": {
-        "x": 3150,
+        "x": 3195,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2312,6 +2312,27 @@
     },
     "gombau 110.aseprite": {
       "frame": {
+        "x": 3150,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 111.aseprite": {
+      "frame": {
         "x": 3240,
         "y": 0,
         "w": 45,
@@ -2329,9 +2350,9 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
-    "gombau 111.aseprite": {
+    "gombau 112.aseprite": {
       "frame": {
         "x": 3105,
         "y": 0,
@@ -2352,30 +2373,9 @@
       },
       "duration": 650
     },
-    "gombau 112.aseprite": {
-      "frame": {
-        "x": 3150,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
     "gombau 113.aseprite": {
       "frame": {
-        "x": 3195,
+        "x": 3150,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2396,7 +2396,7 @@
     },
     "gombau 114.aseprite": {
       "frame": {
-        "x": 3150,
+        "x": 3195,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2417,7 +2417,7 @@
     },
     "gombau 115.aseprite": {
       "frame": {
-        "x": 3060,
+        "x": 3150,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2434,11 +2434,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "gombau 116.aseprite": {
       "frame": {
-        "x": 3015,
+        "x": 3240,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2455,11 +2455,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "gombau 117.aseprite": {
       "frame": {
-        "x": 2970,
+        "x": 3060,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2480,7 +2480,7 @@
     },
     "gombau 118.aseprite": {
       "frame": {
-        "x": 2925,
+        "x": 3015,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2501,7 +2501,7 @@
     },
     "gombau 119.aseprite": {
       "frame": {
-        "x": 2880,
+        "x": 2970,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2522,7 +2522,7 @@
     },
     "gombau 120.aseprite": {
       "frame": {
-        "x": 3285,
+        "x": 2925,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2543,7 +2543,7 @@
     },
     "gombau 121.aseprite": {
       "frame": {
-        "x": 3330,
+        "x": 2880,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2564,7 +2564,7 @@
     },
     "gombau 122.aseprite": {
       "frame": {
-        "x": 3375,
+        "x": 3285,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2585,7 +2585,7 @@
     },
     "gombau 123.aseprite": {
       "frame": {
-        "x": 3420,
+        "x": 3330,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2606,7 +2606,7 @@
     },
     "gombau 124.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 3375,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2627,7 +2627,7 @@
     },
     "gombau 125.aseprite": {
       "frame": {
-        "x": 3510,
+        "x": 3420,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2644,11 +2644,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "gombau 126.aseprite": {
       "frame": {
-        "x": 3555,
+        "x": 3465,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2665,11 +2665,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "gombau 127.aseprite": {
       "frame": {
-        "x": 3600,
+        "x": 3510,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2711,28 +2711,7 @@
     },
     "gombau 129.aseprite": {
       "frame": {
-        "x": 3510,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 80
-    },
-    "gombau 130.aseprite": {
-      "frame": {
-        "x": 3510,
+        "x": 3600,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2751,7 +2730,7 @@
       },
       "duration": 650
     },
-    "gombau 131.aseprite": {
+    "gombau 130.aseprite": {
       "frame": {
         "x": 3555,
         "y": 0,
@@ -2772,9 +2751,30 @@
       },
       "duration": 650
     },
+    "gombau 131.aseprite": {
+      "frame": {
+        "x": 3510,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
     "gombau 132.aseprite": {
       "frame": {
-        "x": 3600,
+        "x": 3510,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2816,7 +2816,7 @@
     },
     "gombau 134.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 3600,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2833,11 +2833,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "gombau 135.aseprite": {
       "frame": {
-        "x": 3420,
+        "x": 3555,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2854,11 +2854,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "gombau 136.aseprite": {
       "frame": {
-        "x": 3375,
+        "x": 3510,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2875,11 +2875,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "gombau 137.aseprite": {
       "frame": {
-        "x": 3330,
+        "x": 3465,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2900,7 +2900,7 @@
     },
     "gombau 138.aseprite": {
       "frame": {
-        "x": 3285,
+        "x": 3420,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2921,7 +2921,7 @@
     },
     "gombau 139.aseprite": {
       "frame": {
-        "x": 3645,
+        "x": 3375,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2942,7 +2942,7 @@
     },
     "gombau 140.aseprite": {
       "frame": {
-        "x": 3690,
+        "x": 3330,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2963,7 +2963,7 @@
     },
     "gombau 141.aseprite": {
       "frame": {
-        "x": 3735,
+        "x": 3285,
         "y": 0,
         "w": 45,
         "h": 83
@@ -2984,7 +2984,7 @@
     },
     "gombau 142.aseprite": {
       "frame": {
-        "x": 3780,
+        "x": 3645,
         "y": 0,
         "w": 45,
         "h": 83
@@ -3005,7 +3005,7 @@
     },
     "gombau 143.aseprite": {
       "frame": {
-        "x": 3825,
+        "x": 3690,
         "y": 0,
         "w": 45,
         "h": 83
@@ -3026,8 +3026,8 @@
     },
     "gombau 144.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 83,
+        "x": 3735,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -3043,12 +3043,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "gombau 145.aseprite": {
       "frame": {
-        "x": 45,
-        "y": 83,
+        "x": 3780,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -3064,12 +3064,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "gombau 146.aseprite": {
       "frame": {
-        "x": 90,
-        "y": 83,
+        "x": 3825,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -3085,11 +3085,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "gombau 147.aseprite": {
       "frame": {
-        "x": 45,
+        "x": 0,
         "y": 83,
         "w": 45,
         "h": 83
@@ -3110,7 +3110,7 @@
     },
     "gombau 148.aseprite": {
       "frame": {
-        "x": 135,
+        "x": 45,
         "y": 83,
         "w": 45,
         "h": 83
@@ -3127,11 +3127,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "gombau 149.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 90,
         "y": 83,
         "w": 45,
         "h": 83
@@ -3173,7 +3173,7 @@
     },
     "gombau 151.aseprite": {
       "frame": {
-        "x": 90,
+        "x": 135,
         "y": 83,
         "w": 45,
         "h": 83
@@ -3190,11 +3190,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 152.aseprite": {
       "frame": {
-        "x": 45,
+        "x": 0,
         "y": 83,
         "w": 45,
         "h": 83
@@ -3215,8 +3215,8 @@
     },
     "gombau 153.aseprite": {
       "frame": {
-        "x": 3825,
-        "y": 0,
+        "x": 45,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -3232,12 +3232,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "gombau 154.aseprite": {
       "frame": {
-        "x": 3780,
-        "y": 0,
+        "x": 90,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -3253,12 +3253,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "gombau 155.aseprite": {
       "frame": {
-        "x": 3735,
-        "y": 0,
+        "x": 45,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -3274,12 +3274,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 650
     },
     "gombau 156.aseprite": {
       "frame": {
-        "x": 3690,
-        "y": 0,
+        "x": 135,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -3295,11 +3295,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 85
+      "duration": 90
     },
     "gombau 157.aseprite": {
       "frame": {
-        "x": 3645,
+        "x": 3825,
         "y": 0,
         "w": 45,
         "h": 83
@@ -3320,8 +3320,8 @@
     },
     "gombau 158.aseprite": {
       "frame": {
-        "x": 180,
-        "y": 83,
+        "x": 3780,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -3341,8 +3341,8 @@
     },
     "gombau 159.aseprite": {
       "frame": {
-        "x": 225,
-        "y": 83,
+        "x": 3735,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -3362,8 +3362,8 @@
     },
     "gombau 160.aseprite": {
       "frame": {
-        "x": 270,
-        "y": 83,
+        "x": 3690,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -3383,8 +3383,8 @@
     },
     "gombau 161.aseprite": {
       "frame": {
-        "x": 315,
-        "y": 83,
+        "x": 3645,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -3404,7 +3404,7 @@
     },
     "gombau 162.aseprite": {
       "frame": {
-        "x": 360,
+        "x": 180,
         "y": 83,
         "w": 45,
         "h": 83
@@ -3425,7 +3425,7 @@
     },
     "gombau 163.aseprite": {
       "frame": {
-        "x": 405,
+        "x": 225,
         "y": 83,
         "w": 45,
         "h": 83
@@ -3442,219 +3442,9 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 85
     },
     "gombau 164.aseprite": {
-      "frame": {
-        "x": 450,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 165.aseprite": {
-      "frame": {
-        "x": 495,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 166.aseprite": {
-      "frame": {
-        "x": 450,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 167.aseprite": {
-      "frame": {
-        "x": 405,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 80
-    },
-    "gombau 168.aseprite": {
-      "frame": {
-        "x": 405,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 169.aseprite": {
-      "frame": {
-        "x": 450,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 170.aseprite": {
-      "frame": {
-        "x": 495,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 171.aseprite": {
-      "frame": {
-        "x": 450,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 172.aseprite": {
-      "frame": {
-        "x": 360,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 85
-    },
-    "gombau 173.aseprite": {
-      "frame": {
-        "x": 315,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 85
-    },
-    "gombau 174.aseprite": {
       "frame": {
         "x": 270,
         "y": 83,
@@ -3675,7 +3465,322 @@
       },
       "duration": 85
     },
+    "gombau 165.aseprite": {
+      "frame": {
+        "x": 315,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "gombau 166.aseprite": {
+      "frame": {
+        "x": 360,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "gombau 167.aseprite": {
+      "frame": {
+        "x": 405,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 168.aseprite": {
+      "frame": {
+        "x": 450,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 169.aseprite": {
+      "frame": {
+        "x": 495,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 170.aseprite": {
+      "frame": {
+        "x": 450,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 171.aseprite": {
+      "frame": {
+        "x": 405,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "gombau 172.aseprite": {
+      "frame": {
+        "x": 405,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 173.aseprite": {
+      "frame": {
+        "x": 450,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 174.aseprite": {
+      "frame": {
+        "x": 495,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
     "gombau 175.aseprite": {
+      "frame": {
+        "x": 450,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 176.aseprite": {
+      "frame": {
+        "x": 405,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "gombau 177.aseprite": {
+      "frame": {
+        "x": 360,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "gombau 178.aseprite": {
+      "frame": {
+        "x": 315,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "gombau 179.aseprite": {
+      "frame": {
+        "x": 270,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 85
+    },
+    "gombau 180.aseprite": {
       "frame": {
         "x": 225,
         "y": 83,
@@ -3696,7 +3801,7 @@
       },
       "duration": 85
     },
-    "gombau 176.aseprite": {
+    "gombau 181.aseprite": {
       "frame": {
         "x": 180,
         "y": 83,
@@ -3717,7 +3822,7 @@
       },
       "duration": 85
     },
-    "gombau 177.aseprite": {
+    "gombau 182.aseprite": {
       "frame": {
         "x": 540,
         "y": 83,
@@ -3738,7 +3843,7 @@
       },
       "duration": 160
     },
-    "gombau 178.aseprite": {
+    "gombau 183.aseprite": {
       "frame": {
         "x": 585,
         "y": 83,
@@ -3759,7 +3864,7 @@
       },
       "duration": 160
     },
-    "gombau 179.aseprite": {
+    "gombau 184.aseprite": {
       "frame": {
         "x": 630,
         "y": 83,
@@ -3780,7 +3885,7 @@
       },
       "duration": 160
     },
-    "gombau 180.aseprite": {
+    "gombau 185.aseprite": {
       "frame": {
         "x": 675,
         "y": 83,
@@ -3801,7 +3906,7 @@
       },
       "duration": 160
     },
-    "gombau 181.aseprite": {
+    "gombau 186.aseprite": {
       "frame": {
         "x": 720,
         "y": 83,
@@ -3821,111 +3926,6 @@
         "h": 83
       },
       "duration": 160
-    },
-    "gombau 182.aseprite": {
-      "frame": {
-        "x": 765,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 183.aseprite": {
-      "frame": {
-        "x": 810,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 184.aseprite": {
-      "frame": {
-        "x": 855,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 185.aseprite": {
-      "frame": {
-        "x": 810,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 186.aseprite": {
-      "frame": {
-        "x": 900,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 80
     },
     "gombau 187.aseprite": {
       "frame": {
@@ -4013,7 +4013,7 @@
     },
     "gombau 191.aseprite": {
       "frame": {
-        "x": 765,
+        "x": 900,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4030,11 +4030,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 192.aseprite": {
       "frame": {
-        "x": 810,
+        "x": 765,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4055,7 +4055,7 @@
     },
     "gombau 193.aseprite": {
       "frame": {
-        "x": 855,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4076,7 +4076,7 @@
     },
     "gombau 194.aseprite": {
       "frame": {
-        "x": 810,
+        "x": 855,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4097,7 +4097,7 @@
     },
     "gombau 195.aseprite": {
       "frame": {
-        "x": 720,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4114,11 +4114,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 196.aseprite": {
       "frame": {
-        "x": 675,
+        "x": 900,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4135,11 +4135,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 197.aseprite": {
       "frame": {
-        "x": 630,
+        "x": 765,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4156,11 +4156,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 198.aseprite": {
       "frame": {
-        "x": 585,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4177,11 +4177,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 199.aseprite": {
       "frame": {
-        "x": 540,
+        "x": 855,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4198,11 +4198,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 200.aseprite": {
       "frame": {
-        "x": 945,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4219,11 +4219,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 201.aseprite": {
       "frame": {
-        "x": 990,
+        "x": 900,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4240,11 +4240,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 202.aseprite": {
       "frame": {
-        "x": 1035,
+        "x": 720,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4265,7 +4265,7 @@
     },
     "gombau 203.aseprite": {
       "frame": {
-        "x": 1080,
+        "x": 675,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4286,7 +4286,7 @@
     },
     "gombau 204.aseprite": {
       "frame": {
-        "x": 1125,
+        "x": 630,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4307,7 +4307,7 @@
     },
     "gombau 205.aseprite": {
       "frame": {
-        "x": 1170,
+        "x": 585,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4324,11 +4324,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 206.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 540,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4345,11 +4345,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 207.aseprite": {
       "frame": {
-        "x": 1260,
+        "x": 945,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4366,11 +4366,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 208.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 990,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4387,11 +4387,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 209.aseprite": {
       "frame": {
-        "x": 1170,
+        "x": 1035,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4408,11 +4408,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "gombau 210.aseprite": {
       "frame": {
-        "x": 1170,
+        "x": 1080,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4429,11 +4429,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 211.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 1125,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4450,11 +4450,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 212.aseprite": {
       "frame": {
-        "x": 1260,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4496,7 +4496,7 @@
     },
     "gombau 214.aseprite": {
       "frame": {
-        "x": 1170,
+        "x": 1260,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4538,7 +4538,7 @@
     },
     "gombau 216.aseprite": {
       "frame": {
-        "x": 1260,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4555,11 +4555,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 217.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4580,7 +4580,7 @@
     },
     "gombau 218.aseprite": {
       "frame": {
-        "x": 1125,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4597,11 +4597,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 219.aseprite": {
       "frame": {
-        "x": 1080,
+        "x": 1260,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4618,11 +4618,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 220.aseprite": {
       "frame": {
-        "x": 1035,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4639,11 +4639,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 221.aseprite": {
       "frame": {
-        "x": 990,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4660,11 +4660,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 222.aseprite": {
       "frame": {
-        "x": 945,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4681,11 +4681,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 223.aseprite": {
       "frame": {
-        "x": 1305,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4702,11 +4702,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 224.aseprite": {
       "frame": {
-        "x": 1350,
+        "x": 1260,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4723,11 +4723,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 225.aseprite": {
       "frame": {
-        "x": 1395,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4744,11 +4744,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 226.aseprite": {
       "frame": {
-        "x": 1440,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4765,11 +4765,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 227.aseprite": {
       "frame": {
-        "x": 1485,
+        "x": 1125,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4790,7 +4790,7 @@
     },
     "gombau 228.aseprite": {
       "frame": {
-        "x": 1530,
+        "x": 1080,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4807,11 +4807,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 229.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 1035,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4828,11 +4828,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 230.aseprite": {
       "frame": {
-        "x": 1620,
+        "x": 990,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4849,11 +4849,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 231.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 945,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4870,11 +4870,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 232.aseprite": {
       "frame": {
-        "x": 1665,
+        "x": 1305,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4891,11 +4891,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "gombau 233.aseprite": {
       "frame": {
-        "x": 1530,
+        "x": 1350,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4912,11 +4912,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 234.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 1395,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4933,11 +4933,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 235.aseprite": {
       "frame": {
-        "x": 1620,
+        "x": 1440,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4954,11 +4954,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 236.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 1485,
         "y": 83,
         "w": 45,
         "h": 83
@@ -4975,7 +4975,7 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 237.aseprite": {
       "frame": {
@@ -5063,6 +5063,237 @@
     },
     "gombau 241.aseprite": {
       "frame": {
+        "x": 1665,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "gombau 242.aseprite": {
+      "frame": {
+        "x": 1530,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 243.aseprite": {
+      "frame": {
+        "x": 1575,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 244.aseprite": {
+      "frame": {
+        "x": 1620,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 245.aseprite": {
+      "frame": {
+        "x": 1575,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 246.aseprite": {
+      "frame": {
+        "x": 1665,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "gombau 247.aseprite": {
+      "frame": {
+        "x": 1530,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 248.aseprite": {
+      "frame": {
+        "x": 1575,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 249.aseprite": {
+      "frame": {
+        "x": 1620,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 250.aseprite": {
+      "frame": {
+        "x": 1575,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 251.aseprite": {
+      "frame": {
+        "x": 1665,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "gombau 252.aseprite": {
+      "frame": {
         "x": 1485,
         "y": 83,
         "w": 45,
@@ -5082,7 +5313,7 @@
       },
       "duration": 160
     },
-    "gombau 242.aseprite": {
+    "gombau 253.aseprite": {
       "frame": {
         "x": 1440,
         "y": 83,
@@ -5103,7 +5334,7 @@
       },
       "duration": 160
     },
-    "gombau 243.aseprite": {
+    "gombau 254.aseprite": {
       "frame": {
         "x": 1395,
         "y": 83,
@@ -5124,7 +5355,7 @@
       },
       "duration": 160
     },
-    "gombau 244.aseprite": {
+    "gombau 255.aseprite": {
       "frame": {
         "x": 1350,
         "y": 83,
@@ -5145,7 +5376,7 @@
       },
       "duration": 160
     },
-    "gombau 245.aseprite": {
+    "gombau 256.aseprite": {
       "frame": {
         "x": 1305,
         "y": 83,
@@ -5166,7 +5397,7 @@
       },
       "duration": 160
     },
-    "gombau 246.aseprite": {
+    "gombau 257.aseprite": {
       "frame": {
         "x": 1710,
         "y": 83,
@@ -5187,7 +5418,7 @@
       },
       "duration": 160
     },
-    "gombau 247.aseprite": {
+    "gombau 258.aseprite": {
       "frame": {
         "x": 1755,
         "y": 83,
@@ -5208,7 +5439,7 @@
       },
       "duration": 160
     },
-    "gombau 248.aseprite": {
+    "gombau 259.aseprite": {
       "frame": {
         "x": 1800,
         "y": 83,
@@ -5229,7 +5460,7 @@
       },
       "duration": 160
     },
-    "gombau 249.aseprite": {
+    "gombau 260.aseprite": {
       "frame": {
         "x": 1845,
         "y": 83,
@@ -5250,7 +5481,7 @@
       },
       "duration": 160
     },
-    "gombau 250.aseprite": {
+    "gombau 261.aseprite": {
       "frame": {
         "x": 1890,
         "y": 83,
@@ -5271,240 +5502,9 @@
       },
       "duration": 160
     },
-    "gombau 251.aseprite": {
-      "frame": {
-        "x": 1935,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 252.aseprite": {
-      "frame": {
-        "x": 1980,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 253.aseprite": {
-      "frame": {
-        "x": 2025,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 254.aseprite": {
-      "frame": {
-        "x": 1980,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 255.aseprite": {
-      "frame": {
-        "x": 1935,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 80
-    },
-    "gombau 256.aseprite": {
-      "frame": {
-        "x": 1935,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 257.aseprite": {
-      "frame": {
-        "x": 1980,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 258.aseprite": {
-      "frame": {
-        "x": 2025,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 259.aseprite": {
-      "frame": {
-        "x": 1980,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 260.aseprite": {
-      "frame": {
-        "x": 1935,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 261.aseprite": {
-      "frame": {
-        "x": 1980,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
     "gombau 262.aseprite": {
       "frame": {
-        "x": 2025,
+        "x": 1935,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5546,7 +5546,7 @@
     },
     "gombau 264.aseprite": {
       "frame": {
-        "x": 1890,
+        "x": 2025,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5563,11 +5563,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 265.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1980,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5584,11 +5584,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 266.aseprite": {
       "frame": {
-        "x": 1800,
+        "x": 1935,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5605,11 +5605,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 267.aseprite": {
       "frame": {
-        "x": 1755,
+        "x": 1935,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5626,11 +5626,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 268.aseprite": {
       "frame": {
-        "x": 1710,
+        "x": 1980,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5647,11 +5647,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 269.aseprite": {
       "frame": {
-        "x": 2070,
+        "x": 2025,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5668,11 +5668,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 270.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 1980,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5689,11 +5689,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 271.aseprite": {
       "frame": {
-        "x": 2160,
+        "x": 1935,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5710,11 +5710,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 272.aseprite": {
       "frame": {
-        "x": 2205,
+        "x": 1935,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5731,11 +5731,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 273.aseprite": {
       "frame": {
-        "x": 2250,
+        "x": 1980,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5752,11 +5752,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 274.aseprite": {
       "frame": {
-        "x": 2295,
+        "x": 2025,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5777,7 +5777,7 @@
     },
     "gombau 275.aseprite": {
       "frame": {
-        "x": 2340,
+        "x": 1980,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5798,7 +5798,7 @@
     },
     "gombau 276.aseprite": {
       "frame": {
-        "x": 2385,
+        "x": 1935,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5815,11 +5815,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 277.aseprite": {
       "frame": {
-        "x": 2340,
+        "x": 1890,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5836,11 +5836,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 278.aseprite": {
       "frame": {
-        "x": 2430,
+        "x": 1845,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5857,11 +5857,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "gombau 279.aseprite": {
       "frame": {
-        "x": 2295,
+        "x": 1800,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5878,11 +5878,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 280.aseprite": {
       "frame": {
-        "x": 2340,
+        "x": 1755,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5899,11 +5899,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 281.aseprite": {
       "frame": {
-        "x": 2385,
+        "x": 1710,
         "y": 83,
         "w": 45,
         "h": 83
@@ -5920,114 +5920,9 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 282.aseprite": {
-      "frame": {
-        "x": 2340,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 650
-    },
-    "gombau 283.aseprite": {
-      "frame": {
-        "x": 2250,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 284.aseprite": {
-      "frame": {
-        "x": 2205,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 285.aseprite": {
-      "frame": {
-        "x": 2160,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 286.aseprite": {
-      "frame": {
-        "x": 2115,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 287.aseprite": {
       "frame": {
         "x": 2070,
         "y": 83,
@@ -6048,9 +5943,9 @@
       },
       "duration": 160
     },
-    "gombau 288.aseprite": {
+    "gombau 283.aseprite": {
       "frame": {
-        "x": 2475,
+        "x": 2115,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6068,10 +5963,115 @@
         "h": 83
       },
       "duration": 160
+    },
+    "gombau 284.aseprite": {
+      "frame": {
+        "x": 2160,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "gombau 285.aseprite": {
+      "frame": {
+        "x": 2205,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "gombau 286.aseprite": {
+      "frame": {
+        "x": 2250,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "gombau 287.aseprite": {
+      "frame": {
+        "x": 2295,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 288.aseprite": {
+      "frame": {
+        "x": 2340,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
     },
     "gombau 289.aseprite": {
       "frame": {
-        "x": 2520,
+        "x": 2385,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6088,11 +6088,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 290.aseprite": {
       "frame": {
-        "x": 2565,
+        "x": 2340,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6109,11 +6109,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 291.aseprite": {
       "frame": {
-        "x": 2610,
+        "x": 2430,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6130,11 +6130,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 292.aseprite": {
       "frame": {
-        "x": 2655,
+        "x": 2295,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6151,11 +6151,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 293.aseprite": {
       "frame": {
-        "x": 2700,
+        "x": 2340,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6176,7 +6176,7 @@
     },
     "gombau 294.aseprite": {
       "frame": {
-        "x": 2745,
+        "x": 2385,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6197,7 +6197,7 @@
     },
     "gombau 295.aseprite": {
       "frame": {
-        "x": 2790,
+        "x": 2340,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6218,7 +6218,7 @@
     },
     "gombau 296.aseprite": {
       "frame": {
-        "x": 2745,
+        "x": 2430,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6235,11 +6235,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 297.aseprite": {
       "frame": {
-        "x": 2700,
+        "x": 2250,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6256,11 +6256,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "gombau 298.aseprite": {
       "frame": {
-        "x": 2700,
+        "x": 2205,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6277,11 +6277,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 299.aseprite": {
       "frame": {
-        "x": 2745,
+        "x": 2160,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6298,11 +6298,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 300.aseprite": {
       "frame": {
-        "x": 2790,
+        "x": 2115,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6319,11 +6319,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 301.aseprite": {
       "frame": {
-        "x": 2745,
+        "x": 2070,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6340,11 +6340,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 302.aseprite": {
       "frame": {
-        "x": 2655,
+        "x": 2475,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6365,7 +6365,7 @@
     },
     "gombau 303.aseprite": {
       "frame": {
-        "x": 2610,
+        "x": 2520,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6407,7 +6407,7 @@
     },
     "gombau 305.aseprite": {
       "frame": {
-        "x": 2520,
+        "x": 2610,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6428,7 +6428,7 @@
     },
     "gombau 306.aseprite": {
       "frame": {
-        "x": 2475,
+        "x": 2655,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6449,7 +6449,7 @@
     },
     "gombau 307.aseprite": {
       "frame": {
-        "x": 2835,
+        "x": 2700,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6466,11 +6466,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 308.aseprite": {
       "frame": {
-        "x": 2880,
+        "x": 2745,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6487,11 +6487,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 309.aseprite": {
       "frame": {
-        "x": 2925,
+        "x": 2790,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6508,11 +6508,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 310.aseprite": {
       "frame": {
-        "x": 2970,
+        "x": 2745,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6529,11 +6529,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 311.aseprite": {
       "frame": {
-        "x": 3015,
+        "x": 2700,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6550,11 +6550,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 312.aseprite": {
       "frame": {
-        "x": 3060,
+        "x": 2700,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6575,7 +6575,7 @@
     },
     "gombau 313.aseprite": {
       "frame": {
-        "x": 3105,
+        "x": 2745,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6596,7 +6596,7 @@
     },
     "gombau 314.aseprite": {
       "frame": {
-        "x": 3150,
+        "x": 2790,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6617,7 +6617,7 @@
     },
     "gombau 315.aseprite": {
       "frame": {
-        "x": 3105,
+        "x": 2745,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6638,7 +6638,7 @@
     },
     "gombau 316.aseprite": {
       "frame": {
-        "x": 3195,
+        "x": 2700,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6655,11 +6655,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
     "gombau 317.aseprite": {
       "frame": {
-        "x": 3060,
+        "x": 2655,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6676,11 +6676,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 318.aseprite": {
       "frame": {
-        "x": 3105,
+        "x": 2610,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6697,11 +6697,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 319.aseprite": {
       "frame": {
-        "x": 3150,
+        "x": 2565,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6718,11 +6718,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 320.aseprite": {
       "frame": {
-        "x": 3105,
+        "x": 2520,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6739,11 +6739,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 321.aseprite": {
       "frame": {
-        "x": 3015,
+        "x": 2475,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6764,7 +6764,7 @@
     },
     "gombau 322.aseprite": {
       "frame": {
-        "x": 2970,
+        "x": 2835,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6785,7 +6785,7 @@
     },
     "gombau 323.aseprite": {
       "frame": {
-        "x": 2925,
+        "x": 2880,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6806,7 +6806,7 @@
     },
     "gombau 324.aseprite": {
       "frame": {
-        "x": 2880,
+        "x": 2925,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6827,7 +6827,7 @@
     },
     "gombau 325.aseprite": {
       "frame": {
-        "x": 2835,
+        "x": 2970,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6848,7 +6848,7 @@
     },
     "gombau 326.aseprite": {
       "frame": {
-        "x": 3240,
+        "x": 3015,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6869,91 +6869,7 @@
     },
     "gombau 327.aseprite": {
       "frame": {
-        "x": 3285,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 328.aseprite": {
-      "frame": {
-        "x": 3330,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 329.aseprite": {
-      "frame": {
-        "x": 3375,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 330.aseprite": {
-      "frame": {
-        "x": 3420,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 160
-    },
-    "gombau 331.aseprite": {
-      "frame": {
-        "x": 3465,
+        "x": 3060,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6972,9 +6888,93 @@
       },
       "duration": 650
     },
+    "gombau 328.aseprite": {
+      "frame": {
+        "x": 3105,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 329.aseprite": {
+      "frame": {
+        "x": 3150,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 330.aseprite": {
+      "frame": {
+        "x": 3105,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 331.aseprite": {
+      "frame": {
+        "x": 3195,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
     "gombau 332.aseprite": {
       "frame": {
-        "x": 3510,
+        "x": 3060,
         "y": 83,
         "w": 45,
         "h": 83
@@ -6995,7 +6995,7 @@
     },
     "gombau 333.aseprite": {
       "frame": {
-        "x": 3555,
+        "x": 3105,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7016,7 +7016,7 @@
     },
     "gombau 334.aseprite": {
       "frame": {
-        "x": 3510,
+        "x": 3150,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7037,7 +7037,7 @@
     },
     "gombau 335.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 3105,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7054,11 +7054,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "gombau 336.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 3195,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7075,11 +7075,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 337.aseprite": {
       "frame": {
-        "x": 3510,
+        "x": 3015,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7096,11 +7096,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 338.aseprite": {
       "frame": {
-        "x": 3555,
+        "x": 2970,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7117,11 +7117,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 339.aseprite": {
       "frame": {
-        "x": 3510,
+        "x": 2925,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7138,11 +7138,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 340.aseprite": {
       "frame": {
-        "x": 3420,
+        "x": 2880,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7163,7 +7163,7 @@
     },
     "gombau 341.aseprite": {
       "frame": {
-        "x": 3375,
+        "x": 2835,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7184,7 +7184,7 @@
     },
     "gombau 342.aseprite": {
       "frame": {
-        "x": 3330,
+        "x": 3240,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7226,7 +7226,7 @@
     },
     "gombau 344.aseprite": {
       "frame": {
-        "x": 3240,
+        "x": 3330,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7247,7 +7247,7 @@
     },
     "gombau 345.aseprite": {
       "frame": {
-        "x": 2070,
+        "x": 3375,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7268,7 +7268,7 @@
     },
     "gombau 346.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 3420,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7289,7 +7289,7 @@
     },
     "gombau 347.aseprite": {
       "frame": {
-        "x": 2160,
+        "x": 3465,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7306,11 +7306,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 348.aseprite": {
       "frame": {
-        "x": 2205,
+        "x": 3510,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7327,11 +7327,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 349.aseprite": {
       "frame": {
-        "x": 2250,
+        "x": 3555,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7348,11 +7348,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 350.aseprite": {
       "frame": {
-        "x": 2295,
+        "x": 3510,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7373,7 +7373,7 @@
     },
     "gombau 351.aseprite": {
       "frame": {
-        "x": 2340,
+        "x": 3465,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7390,11 +7390,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 352.aseprite": {
       "frame": {
-        "x": 2385,
+        "x": 3465,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7415,7 +7415,7 @@
     },
     "gombau 353.aseprite": {
       "frame": {
-        "x": 2340,
+        "x": 3510,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7436,7 +7436,7 @@
     },
     "gombau 354.aseprite": {
       "frame": {
-        "x": 2430,
+        "x": 3555,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7453,11 +7453,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "gombau 355.aseprite": {
       "frame": {
-        "x": 2250,
+        "x": 3510,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7474,11 +7474,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 356.aseprite": {
       "frame": {
-        "x": 2205,
+        "x": 3465,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7495,11 +7495,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 357.aseprite": {
       "frame": {
-        "x": 2160,
+        "x": 3420,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7520,7 +7520,7 @@
     },
     "gombau 358.aseprite": {
       "frame": {
-        "x": 2115,
+        "x": 3375,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7541,7 +7541,7 @@
     },
     "gombau 359.aseprite": {
       "frame": {
-        "x": 2070,
+        "x": 3330,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7562,7 +7562,7 @@
     },
     "gombau 360.aseprite": {
       "frame": {
-        "x": 540,
+        "x": 3285,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7583,7 +7583,7 @@
     },
     "gombau 361.aseprite": {
       "frame": {
-        "x": 585,
+        "x": 3240,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7604,7 +7604,7 @@
     },
     "gombau 362.aseprite": {
       "frame": {
-        "x": 630,
+        "x": 2070,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7625,7 +7625,7 @@
     },
     "gombau 363.aseprite": {
       "frame": {
-        "x": 675,
+        "x": 2115,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7646,7 +7646,7 @@
     },
     "gombau 364.aseprite": {
       "frame": {
-        "x": 720,
+        "x": 2160,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7667,7 +7667,7 @@
     },
     "gombau 365.aseprite": {
       "frame": {
-        "x": 765,
+        "x": 2205,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7684,11 +7684,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 366.aseprite": {
       "frame": {
-        "x": 810,
+        "x": 2250,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7705,11 +7705,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 367.aseprite": {
       "frame": {
-        "x": 855,
+        "x": 2295,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7730,7 +7730,7 @@
     },
     "gombau 368.aseprite": {
       "frame": {
-        "x": 810,
+        "x": 2340,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7751,7 +7751,7 @@
     },
     "gombau 369.aseprite": {
       "frame": {
-        "x": 900,
+        "x": 2385,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7768,11 +7768,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "gombau 370.aseprite": {
       "frame": {
-        "x": 765,
+        "x": 2340,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7793,7 +7793,7 @@
     },
     "gombau 371.aseprite": {
       "frame": {
-        "x": 810,
+        "x": 2430,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7810,11 +7810,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 372.aseprite": {
       "frame": {
-        "x": 855,
+        "x": 2250,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7831,11 +7831,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 373.aseprite": {
       "frame": {
-        "x": 810,
+        "x": 2205,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7852,11 +7852,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 374.aseprite": {
       "frame": {
-        "x": 720,
+        "x": 2160,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7877,7 +7877,7 @@
     },
     "gombau 375.aseprite": {
       "frame": {
-        "x": 675,
+        "x": 2115,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7898,7 +7898,7 @@
     },
     "gombau 376.aseprite": {
       "frame": {
-        "x": 630,
+        "x": 2070,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7919,7 +7919,7 @@
     },
     "gombau 377.aseprite": {
       "frame": {
-        "x": 585,
+        "x": 540,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7940,7 +7940,7 @@
     },
     "gombau 378.aseprite": {
       "frame": {
-        "x": 540,
+        "x": 585,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7961,7 +7961,7 @@
     },
     "gombau 379.aseprite": {
       "frame": {
-        "x": 2475,
+        "x": 630,
         "y": 83,
         "w": 45,
         "h": 83
@@ -7982,7 +7982,7 @@
     },
     "gombau 380.aseprite": {
       "frame": {
-        "x": 2520,
+        "x": 675,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8003,7 +8003,7 @@
     },
     "gombau 381.aseprite": {
       "frame": {
-        "x": 2565,
+        "x": 720,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8024,7 +8024,7 @@
     },
     "gombau 382.aseprite": {
       "frame": {
-        "x": 2610,
+        "x": 765,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8041,11 +8041,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 383.aseprite": {
       "frame": {
-        "x": 2655,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8062,11 +8062,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 384.aseprite": {
       "frame": {
-        "x": 2700,
+        "x": 855,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8087,7 +8087,7 @@
     },
     "gombau 385.aseprite": {
       "frame": {
-        "x": 2745,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8108,7 +8108,7 @@
     },
     "gombau 386.aseprite": {
       "frame": {
-        "x": 2790,
+        "x": 900,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8125,11 +8125,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 387.aseprite": {
       "frame": {
-        "x": 2745,
+        "x": 765,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8150,7 +8150,7 @@
     },
     "gombau 388.aseprite": {
       "frame": {
-        "x": 2700,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8167,11 +8167,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "gombau 389.aseprite": {
       "frame": {
-        "x": 2655,
+        "x": 855,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8188,11 +8188,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 390.aseprite": {
       "frame": {
-        "x": 2610,
+        "x": 810,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8209,11 +8209,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 391.aseprite": {
       "frame": {
-        "x": 2565,
+        "x": 900,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8230,11 +8230,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 392.aseprite": {
       "frame": {
-        "x": 2520,
+        "x": 720,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8255,7 +8255,7 @@
     },
     "gombau 393.aseprite": {
       "frame": {
-        "x": 2475,
+        "x": 675,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8276,7 +8276,7 @@
     },
     "gombau 394.aseprite": {
       "frame": {
-        "x": 945,
+        "x": 630,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8297,7 +8297,7 @@
     },
     "gombau 395.aseprite": {
       "frame": {
-        "x": 990,
+        "x": 585,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8318,7 +8318,7 @@
     },
     "gombau 396.aseprite": {
       "frame": {
-        "x": 1035,
+        "x": 540,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8339,7 +8339,7 @@
     },
     "gombau 397.aseprite": {
       "frame": {
-        "x": 1080,
+        "x": 2475,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8360,7 +8360,7 @@
     },
     "gombau 398.aseprite": {
       "frame": {
-        "x": 1125,
+        "x": 2520,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8381,7 +8381,7 @@
     },
     "gombau 399.aseprite": {
       "frame": {
-        "x": 1170,
+        "x": 2565,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8398,11 +8398,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 400.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 2610,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8419,11 +8419,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 401.aseprite": {
       "frame": {
-        "x": 1260,
+        "x": 2655,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8440,11 +8440,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 402.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 2700,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8465,7 +8465,7 @@
     },
     "gombau 403.aseprite": {
       "frame": {
-        "x": 1170,
+        "x": 2745,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8482,11 +8482,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 650
     },
     "gombau 404.aseprite": {
       "frame": {
-        "x": 1170,
+        "x": 2790,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8507,7 +8507,7 @@
     },
     "gombau 405.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 2745,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8528,7 +8528,7 @@
     },
     "gombau 406.aseprite": {
       "frame": {
-        "x": 1260,
+        "x": 2700,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8545,11 +8545,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 407.aseprite": {
       "frame": {
-        "x": 1215,
+        "x": 2655,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8566,11 +8566,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 408.aseprite": {
       "frame": {
-        "x": 1125,
+        "x": 2610,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8591,7 +8591,7 @@
     },
     "gombau 409.aseprite": {
       "frame": {
-        "x": 1080,
+        "x": 2565,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8612,7 +8612,7 @@
     },
     "gombau 410.aseprite": {
       "frame": {
-        "x": 1035,
+        "x": 2520,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8633,7 +8633,7 @@
     },
     "gombau 411.aseprite": {
       "frame": {
-        "x": 990,
+        "x": 2475,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8675,7 +8675,7 @@
     },
     "gombau 413.aseprite": {
       "frame": {
-        "x": 2835,
+        "x": 990,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8696,7 +8696,7 @@
     },
     "gombau 414.aseprite": {
       "frame": {
-        "x": 2880,
+        "x": 1035,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8717,7 +8717,7 @@
     },
     "gombau 415.aseprite": {
       "frame": {
-        "x": 2925,
+        "x": 1080,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8738,7 +8738,7 @@
     },
     "gombau 416.aseprite": {
       "frame": {
-        "x": 2970,
+        "x": 1125,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8759,7 +8759,7 @@
     },
     "gombau 417.aseprite": {
       "frame": {
-        "x": 3015,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8776,11 +8776,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 418.aseprite": {
       "frame": {
-        "x": 3060,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8801,7 +8801,7 @@
     },
     "gombau 419.aseprite": {
       "frame": {
-        "x": 3105,
+        "x": 1260,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8822,7 +8822,7 @@
     },
     "gombau 420.aseprite": {
       "frame": {
-        "x": 3150,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8843,7 +8843,28 @@
     },
     "gombau 421.aseprite": {
       "frame": {
-        "x": 3105,
+        "x": 1170,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 90
+    },
+    "gombau 422.aseprite": {
+      "frame": {
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8862,30 +8883,9 @@
       },
       "duration": 650
     },
-    "gombau 422.aseprite": {
-      "frame": {
-        "x": 3195,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 80
-    },
     "gombau 423.aseprite": {
       "frame": {
-        "x": 3015,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8902,11 +8902,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 424.aseprite": {
       "frame": {
-        "x": 2970,
+        "x": 1260,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8923,11 +8923,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 425.aseprite": {
       "frame": {
-        "x": 2925,
+        "x": 1215,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8944,11 +8944,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 426.aseprite": {
       "frame": {
-        "x": 2880,
+        "x": 1170,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8965,11 +8965,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 427.aseprite": {
       "frame": {
-        "x": 2835,
+        "x": 1125,
         "y": 83,
         "w": 45,
         "h": 83
@@ -8990,7 +8990,7 @@
     },
     "gombau 428.aseprite": {
       "frame": {
-        "x": 1305,
+        "x": 1080,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9011,7 +9011,7 @@
     },
     "gombau 429.aseprite": {
       "frame": {
-        "x": 1350,
+        "x": 1035,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9032,7 +9032,7 @@
     },
     "gombau 430.aseprite": {
       "frame": {
-        "x": 1395,
+        "x": 990,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9053,7 +9053,7 @@
     },
     "gombau 431.aseprite": {
       "frame": {
-        "x": 1440,
+        "x": 945,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9074,7 +9074,7 @@
     },
     "gombau 432.aseprite": {
       "frame": {
-        "x": 1485,
+        "x": 2835,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9095,7 +9095,7 @@
     },
     "gombau 433.aseprite": {
       "frame": {
-        "x": 1530,
+        "x": 2880,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9112,11 +9112,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 434.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 2925,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9133,11 +9133,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 435.aseprite": {
       "frame": {
-        "x": 1620,
+        "x": 2970,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9154,11 +9154,32 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 436.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 3015,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 160
+    },
+    "gombau 437.aseprite": {
+      "frame": {
+        "x": 3060,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9177,30 +9198,9 @@
       },
       "duration": 650
     },
-    "gombau 437.aseprite": {
-      "frame": {
-        "x": 1665,
-        "y": 83,
-        "w": 45,
-        "h": 83
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 45,
-        "h": 83
-      },
-      "sourceSize": {
-        "w": 45,
-        "h": 83
-      },
-      "duration": 80
-    },
     "gombau 438.aseprite": {
       "frame": {
-        "x": 1530,
+        "x": 3105,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9221,7 +9221,7 @@
     },
     "gombau 439.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 3150,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9242,7 +9242,7 @@
     },
     "gombau 440.aseprite": {
       "frame": {
-        "x": 1620,
+        "x": 3105,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9263,7 +9263,7 @@
     },
     "gombau 441.aseprite": {
       "frame": {
-        "x": 1575,
+        "x": 3195,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9280,11 +9280,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 442.aseprite": {
       "frame": {
-        "x": 1485,
+        "x": 3015,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9305,7 +9305,7 @@
     },
     "gombau 443.aseprite": {
       "frame": {
-        "x": 1440,
+        "x": 2970,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9326,7 +9326,7 @@
     },
     "gombau 444.aseprite": {
       "frame": {
-        "x": 1395,
+        "x": 2925,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9347,7 +9347,7 @@
     },
     "gombau 445.aseprite": {
       "frame": {
-        "x": 1350,
+        "x": 2880,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9368,7 +9368,7 @@
     },
     "gombau 446.aseprite": {
       "frame": {
-        "x": 1305,
+        "x": 2835,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9389,7 +9389,7 @@
     },
     "gombau 447.aseprite": {
       "frame": {
-        "x": 3240,
+        "x": 1305,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9410,7 +9410,7 @@
     },
     "gombau 448.aseprite": {
       "frame": {
-        "x": 3285,
+        "x": 1350,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9431,7 +9431,7 @@
     },
     "gombau 449.aseprite": {
       "frame": {
-        "x": 3330,
+        "x": 1395,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9452,7 +9452,7 @@
     },
     "gombau 450.aseprite": {
       "frame": {
-        "x": 3375,
+        "x": 1440,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9473,7 +9473,7 @@
     },
     "gombau 451.aseprite": {
       "frame": {
-        "x": 3420,
+        "x": 1485,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9494,7 +9494,7 @@
     },
     "gombau 452.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 1530,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9515,7 +9515,7 @@
     },
     "gombau 453.aseprite": {
       "frame": {
-        "x": 3510,
+        "x": 1575,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9536,7 +9536,7 @@
     },
     "gombau 454.aseprite": {
       "frame": {
-        "x": 3555,
+        "x": 1620,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9557,7 +9557,7 @@
     },
     "gombau 455.aseprite": {
       "frame": {
-        "x": 3510,
+        "x": 1575,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9578,7 +9578,7 @@
     },
     "gombau 456.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 1665,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9595,11 +9595,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 90
     },
     "gombau 457.aseprite": {
       "frame": {
-        "x": 3420,
+        "x": 1530,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9616,11 +9616,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 458.aseprite": {
       "frame": {
-        "x": 3375,
+        "x": 1575,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9637,11 +9637,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 459.aseprite": {
       "frame": {
-        "x": 3330,
+        "x": 1620,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9658,11 +9658,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 460.aseprite": {
       "frame": {
-        "x": 3285,
+        "x": 1575,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9679,11 +9679,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 650
     },
     "gombau 461.aseprite": {
       "frame": {
-        "x": 3240,
+        "x": 1665,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9700,11 +9700,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 462.aseprite": {
       "frame": {
-        "x": 1710,
+        "x": 1485,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9725,7 +9725,7 @@
     },
     "gombau 463.aseprite": {
       "frame": {
-        "x": 1755,
+        "x": 1440,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9746,7 +9746,7 @@
     },
     "gombau 464.aseprite": {
       "frame": {
-        "x": 1800,
+        "x": 1395,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9767,7 +9767,7 @@
     },
     "gombau 465.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1350,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9788,7 +9788,7 @@
     },
     "gombau 466.aseprite": {
       "frame": {
-        "x": 1890,
+        "x": 1305,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9809,7 +9809,7 @@
     },
     "gombau 467.aseprite": {
       "frame": {
-        "x": 1935,
+        "x": 3240,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9826,11 +9826,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 468.aseprite": {
       "frame": {
-        "x": 1980,
+        "x": 3285,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9847,11 +9847,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 469.aseprite": {
       "frame": {
-        "x": 2025,
+        "x": 3330,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9868,11 +9868,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 470.aseprite": {
       "frame": {
-        "x": 1980,
+        "x": 3375,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9889,11 +9889,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 471.aseprite": {
       "frame": {
-        "x": 1935,
+        "x": 3420,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9910,11 +9910,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 80
+      "duration": 160
     },
     "gombau 472.aseprite": {
       "frame": {
-        "x": 1935,
+        "x": 3465,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9935,7 +9935,7 @@
     },
     "gombau 473.aseprite": {
       "frame": {
-        "x": 1980,
+        "x": 3510,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9956,7 +9956,7 @@
     },
     "gombau 474.aseprite": {
       "frame": {
-        "x": 2025,
+        "x": 3555,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9977,7 +9977,7 @@
     },
     "gombau 475.aseprite": {
       "frame": {
-        "x": 1980,
+        "x": 3510,
         "y": 83,
         "w": 45,
         "h": 83
@@ -9998,7 +9998,7 @@
     },
     "gombau 476.aseprite": {
       "frame": {
-        "x": 1890,
+        "x": 3465,
         "y": 83,
         "w": 45,
         "h": 83
@@ -10015,11 +10015,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 160
+      "duration": 90
     },
     "gombau 477.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 3420,
         "y": 83,
         "w": 45,
         "h": 83
@@ -10040,7 +10040,7 @@
     },
     "gombau 478.aseprite": {
       "frame": {
-        "x": 1800,
+        "x": 3375,
         "y": 83,
         "w": 45,
         "h": 83
@@ -10061,7 +10061,7 @@
     },
     "gombau 479.aseprite": {
       "frame": {
-        "x": 1755,
+        "x": 3330,
         "y": 83,
         "w": 45,
         "h": 83
@@ -10082,7 +10082,7 @@
     },
     "gombau 480.aseprite": {
       "frame": {
-        "x": 1710,
+        "x": 3285,
         "y": 83,
         "w": 45,
         "h": 83
@@ -10103,8 +10103,8 @@
     },
     "gombau 481.aseprite": {
       "frame": {
-        "x": 405,
-        "y": 0,
+        "x": 3240,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10120,12 +10120,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 482.aseprite": {
       "frame": {
-        "x": 450,
-        "y": 0,
+        "x": 1710,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10141,12 +10141,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 483.aseprite": {
       "frame": {
-        "x": 495,
-        "y": 0,
+        "x": 1755,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10162,12 +10162,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 484.aseprite": {
       "frame": {
-        "x": 450,
-        "y": 0,
+        "x": 1800,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10183,12 +10183,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 485.aseprite": {
       "frame": {
-        "x": 405,
-        "y": 0,
+        "x": 1845,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10204,12 +10204,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 486.aseprite": {
       "frame": {
-        "x": 450,
-        "y": 0,
+        "x": 1890,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10225,12 +10225,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 487.aseprite": {
       "frame": {
-        "x": 495,
-        "y": 0,
+        "x": 1935,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10250,8 +10250,8 @@
     },
     "gombau 488.aseprite": {
       "frame": {
-        "x": 450,
-        "y": 0,
+        "x": 1980,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10271,8 +10271,8 @@
     },
     "gombau 489.aseprite": {
       "frame": {
-        "x": 540,
-        "y": 0,
+        "x": 2025,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10292,8 +10292,8 @@
     },
     "gombau 490.aseprite": {
       "frame": {
-        "x": 585,
-        "y": 0,
+        "x": 1980,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10313,8 +10313,8 @@
     },
     "gombau 491.aseprite": {
       "frame": {
-        "x": 630,
-        "y": 0,
+        "x": 1935,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10330,12 +10330,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 492.aseprite": {
       "frame": {
-        "x": 585,
-        "y": 0,
+        "x": 1935,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10355,8 +10355,8 @@
     },
     "gombau 493.aseprite": {
       "frame": {
-        "x": 135,
-        "y": 0,
+        "x": 1980,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10376,8 +10376,8 @@
     },
     "gombau 494.aseprite": {
       "frame": {
-        "x": 180,
-        "y": 0,
+        "x": 2025,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10397,8 +10397,8 @@
     },
     "gombau 495.aseprite": {
       "frame": {
-        "x": 225,
-        "y": 0,
+        "x": 1980,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10418,8 +10418,8 @@
     },
     "gombau 496.aseprite": {
       "frame": {
-        "x": 180,
-        "y": 0,
+        "x": 1935,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10435,12 +10435,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 90
     },
     "gombau 497.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 0,
+        "x": 1890,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10456,12 +10456,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 498.aseprite": {
       "frame": {
-        "x": 45,
-        "y": 0,
+        "x": 1845,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10477,12 +10477,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 499.aseprite": {
       "frame": {
-        "x": 90,
-        "y": 0,
+        "x": 1800,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10498,12 +10498,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 500.aseprite": {
       "frame": {
-        "x": 45,
-        "y": 0,
+        "x": 1755,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10519,12 +10519,12 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 501.aseprite": {
       "frame": {
-        "x": 135,
-        "y": 0,
+        "x": 1710,
+        "y": 83,
         "w": 45,
         "h": 83
       },
@@ -10540,11 +10540,11 @@
         "w": 45,
         "h": 83
       },
-      "duration": 650
+      "duration": 160
     },
     "gombau 502.aseprite": {
       "frame": {
-        "x": 180,
+        "x": 405,
         "y": 0,
         "w": 45,
         "h": 83
@@ -10565,7 +10565,7 @@
     },
     "gombau 503.aseprite": {
       "frame": {
-        "x": 225,
+        "x": 450,
         "y": 0,
         "w": 45,
         "h": 83
@@ -10586,7 +10586,7 @@
     },
     "gombau 504.aseprite": {
       "frame": {
-        "x": 180,
+        "x": 495,
         "y": 0,
         "w": 45,
         "h": 83
@@ -10607,8 +10607,8 @@
     },
     "gombau 505.aseprite": {
       "frame": {
-        "x": 3600,
-        "y": 83,
+        "x": 450,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10628,8 +10628,8 @@
     },
     "gombau 506.aseprite": {
       "frame": {
-        "x": 3645,
-        "y": 83,
+        "x": 405,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10649,8 +10649,8 @@
     },
     "gombau 507.aseprite": {
       "frame": {
-        "x": 3690,
-        "y": 83,
+        "x": 450,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10670,8 +10670,8 @@
     },
     "gombau 508.aseprite": {
       "frame": {
-        "x": 3645,
-        "y": 83,
+        "x": 495,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10691,8 +10691,8 @@
     },
     "gombau 509.aseprite": {
       "frame": {
-        "x": 3735,
-        "y": 83,
+        "x": 450,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10712,8 +10712,8 @@
     },
     "gombau 510.aseprite": {
       "frame": {
-        "x": 3780,
-        "y": 83,
+        "x": 540,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10733,8 +10733,8 @@
     },
     "gombau 511.aseprite": {
       "frame": {
-        "x": 3825,
-        "y": 83,
+        "x": 585,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10754,8 +10754,8 @@
     },
     "gombau 512.aseprite": {
       "frame": {
-        "x": 3780,
-        "y": 83,
+        "x": 630,
+        "y": 0,
         "w": 45,
         "h": 83
       },
@@ -10775,7 +10775,7 @@
     },
     "gombau 513.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 585,
         "y": 0,
         "w": 45,
         "h": 83
@@ -10796,7 +10796,7 @@
     },
     "gombau 514.aseprite": {
       "frame": {
-        "x": 45,
+        "x": 135,
         "y": 0,
         "w": 45,
         "h": 83
@@ -10817,7 +10817,7 @@
     },
     "gombau 515.aseprite": {
       "frame": {
-        "x": 90,
+        "x": 180,
         "y": 0,
         "w": 45,
         "h": 83
@@ -10837,6 +10837,447 @@
       "duration": 650
     },
     "gombau 516.aseprite": {
+      "frame": {
+        "x": 225,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 517.aseprite": {
+      "frame": {
+        "x": 180,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 518.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 519.aseprite": {
+      "frame": {
+        "x": 45,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 520.aseprite": {
+      "frame": {
+        "x": 90,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 521.aseprite": {
+      "frame": {
+        "x": 45,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 522.aseprite": {
+      "frame": {
+        "x": 135,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 523.aseprite": {
+      "frame": {
+        "x": 180,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 524.aseprite": {
+      "frame": {
+        "x": 225,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 525.aseprite": {
+      "frame": {
+        "x": 180,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 526.aseprite": {
+      "frame": {
+        "x": 3600,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 527.aseprite": {
+      "frame": {
+        "x": 3645,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 528.aseprite": {
+      "frame": {
+        "x": 3690,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 529.aseprite": {
+      "frame": {
+        "x": 3645,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 530.aseprite": {
+      "frame": {
+        "x": 3735,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 531.aseprite": {
+      "frame": {
+        "x": 3780,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 532.aseprite": {
+      "frame": {
+        "x": 3825,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 533.aseprite": {
+      "frame": {
+        "x": 3780,
+        "y": 83,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 534.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 535.aseprite": {
+      "frame": {
+        "x": 45,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 536.aseprite": {
+      "frame": {
+        "x": 90,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 45,
+        "h": 83
+      },
+      "duration": 650
+    },
+    "gombau 537.aseprite": {
       "frame": {
         "x": 45,
         "y": 0,
@@ -11012,182 +11453,182 @@
       {
         "name": "PosaL",
         "from": 82,
-        "to": 100,
+        "to": 101,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaD",
-        "from": 101,
-        "to": 119,
+        "from": 102,
+        "to": 121,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaU",
-        "from": 120,
-        "to": 138,
+        "from": 122,
+        "to": 141,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaDL",
-        "from": 139,
-        "to": 157,
+        "from": 142,
+        "to": 161,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PosaUL",
-        "from": 158,
-        "to": 176,
+        "from": 162,
+        "to": 181,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAD",
-        "from": 177,
-        "to": 199,
+        "from": 182,
+        "to": 206,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAU",
-        "from": 200,
-        "to": 222,
+        "from": 207,
+        "to": 231,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesADL",
-        "from": 223,
-        "to": 245,
+        "from": 232,
+        "to": 256,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesAUL",
-        "from": 246,
-        "to": 268,
+        "from": 257,
+        "to": 281,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBD",
-        "from": 269,
-        "to": 287,
+        "from": 282,
+        "to": 301,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBU",
-        "from": 288,
-        "to": 306,
+        "from": 302,
+        "to": 321,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBDL",
-        "from": 307,
-        "to": 325,
+        "from": 322,
+        "to": 341,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesBUL",
-        "from": 326,
-        "to": 344,
+        "from": 342,
+        "to": 361,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCD",
-        "from": 345,
-        "to": 378,
+        "from": 362,
+        "to": 396,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCU",
-        "from": 379,
-        "to": 412,
+        "from": 397,
+        "to": 431,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCDL",
-        "from": 413,
-        "to": 446,
+        "from": 432,
+        "to": 466,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "PesCUL",
-        "from": 447,
-        "to": 480,
+        "from": 467,
+        "to": 501,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAL",
-        "from": 481,
-        "to": 484,
+        "from": 502,
+        "to": 505,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAD",
-        "from": 485,
-        "to": 488,
+        "from": 506,
+        "to": 509,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAU",
-        "from": 489,
-        "to": 492,
+        "from": 510,
+        "to": 513,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraADL",
-        "from": 493,
-        "to": 496,
+        "from": 514,
+        "to": 517,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraAUL",
-        "from": 497,
-        "to": 500,
+        "from": 518,
+        "to": 521,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBL",
-        "from": 501,
-        "to": 504,
+        "from": 522,
+        "to": 525,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBD",
-        "from": 505,
-        "to": 508,
+        "from": 526,
+        "to": 529,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBU",
-        "from": 509,
-        "to": 512,
+        "from": 530,
+        "to": 533,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "GiraBDL",
-        "from": 513,
-        "to": 516,
+        "from": 534,
+        "to": 537,
         "direction": "forward",
         "color": "#000000ff"
       }

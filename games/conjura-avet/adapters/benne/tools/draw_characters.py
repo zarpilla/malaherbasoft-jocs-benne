@@ -63,8 +63,7 @@ def _s_hi_esta(qui, cicles=1):
     out = []
     for i in range(cicles):
         out += [(qui, 1.0, k, False, 650) for k in RESPIRA]
-        if i == 0:
-            out.append((qui, 1.0, 0.0, True, 80))
+        out.append((qui, 1.0, 0.0, True, 90))         # i parpelleja (a cada respiració: els gestos són llargs)
     return out
 
 
@@ -74,7 +73,8 @@ GESTOS = {
     'PesB': _va('b', ms=160) + _s_hi_esta('b', 2) + _torna('b', ms=160),
     'PesC': _va('b', ms=160) + _s_hi_esta('b') + _torna('b', ms=160) + _va('a', ms=160) + _s_hi_esta('a', 2) + _torna('a', ms=160),
 }
-IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 8]}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
+IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 7], 'anytime': True},          # (no espera els altres: vegeu el motor)
+                {'animation': 'Look', 'every': [9, 18], 'after': 6},
                 {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},
                 {'animation': 'PesB', 'every': [14, 36], 'after': 1}, {'animation': 'PesC', 'every': [24, 60], 'after': 4}]
 
@@ -122,7 +122,7 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
         if al_full(t):                                  # el temps de cada fotograma és al full (GESTOS)
             a = {'loop': False}
         elif 'Blink' in t or 'Look' in t:               # micro-accions: un sol cop i torna a l'Idle
-            a = {'loop': False, 'frameDuration': 75 if 'Blink' in t else 260}
+            a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
         elif 'Fa' in t and 'Fa' == t[t.index('Fa'):t.index('Fa') + 2] and t.endswith(('L', 'D', 'U')) and 'Walk' not in t:
             a = {'loop': False, 'frameDuration': 90}       # el gest: un sol cop i s'hi queda (l'últim fotograma)
         elif 'Walk' in t:
