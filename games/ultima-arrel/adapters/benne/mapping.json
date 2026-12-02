@@ -106,6 +106,17 @@
         "x": 222,
         "y": 150
       }
+    },
+    "zona_zero": {
+      "$comment": "Les fades, dalt dels sensors després del xiulet (decorat `fades_sensors`, no personatges): el text surt damunt de cadascuna (423).",
+      "pica": {
+        "x": 557,
+        "y": 88
+      },
+      "card": {
+        "x": 587,
+        "y": 88
+      }
     }
   }
 }
