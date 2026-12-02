@@ -12,7 +12,7 @@ export default {
   projecte: 'suma-zero',
   paquet: 'suma-zero-benne',
   fonts: { regular: 'suma-regular', negreta: 'suma-negreta', script: 'tools/font/suma_font.py' },
-  colorsVeu: { iri: '#f0a050', vet: '#60d8d8' },
+  colorsVeu: { iri: '#f0a050', vet: '#60d8d8', rius: '#c8f040' },   // (la Rius, groc llimona d'armilla: parla al costat de l'Iri)
   veusProtagonistes: true,
   musicaSincronitzada: true,
   // Sense barra de verbs, pensat també per al mòbil (adapters/benne/tactil). L'art del HUD i del menú d'accions:
