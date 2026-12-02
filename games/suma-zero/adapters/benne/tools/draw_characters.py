@@ -473,6 +473,8 @@ def secundari(cid):
     anims = durations(tags, walk=(90, 80) if cid == 'nen' else (117, 105))
     # assegut, amb les cames endavant: qui hi parla s'hi atura una mica més enllà dels genolls
     walk_to = {'x': 66, 'y': 90} if seated else {'x': 44, 'y': 83}
+    if cid == 'empleat':                                      # darrere el taulell: qui hi parla s'hi atura al davant
+        walk_to = {'x': 47, 'y': 103}                         # (al costat, cau fora del terra i s'atura als seients; tasca 374)
     write(cid, tags, (49, 87), {
         'walkSpeed': 70 if cid == 'nen' else 86, 'walkToPoint': walk_to, 'talkPoint': {'x': 25, 'y': -2}, 'feet': {'x': 25, 'y': 83},
         'collider': {'points': [{'x': 15, 'y': 2}, {'x': 35, 'y': 2}, {'x': 37, 'y': 50}, {'x': 33, 'y': 85}, {'x': 16, 'y': 85}, {'x': 12, 'y': 50}]},
