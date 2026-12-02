@@ -431,13 +431,13 @@ def draw_designed(dir_: Path, game_dir: Path, design):
         if t:
             hs['points'] = poly(t['rect'])
             hs['walkToPoint'] = xy(*t['walk'])
-            hs['lookAtPoint'] = xy((t['rect'][0] + t['rect'][2]) // 2, t['rect'][3])
+            hs['lookAtPoint'] = xy(*t['mira']) if 'mira' in t else xy((t['rect'][0] + t['rect'][2]) // 2, t['rect'][3])
     for prop in room['props']:
         t = things.get(prop['id'])
         if t:
             prop['collider'] = {'points': poly(t['rect'])}
             prop['walkToPoint'] = xy(*t['walk'])
-            prop['lookAtPoint'] = xy((t['rect'][0] + t['rect'][2]) // 2, t['rect'][3])
+            prop['lookAtPoint'] = xy(*t['mira']) if 'mira' in t else xy((t['rect'][0] + t['rect'][2]) // 2, t['rect'][3])
     for ch in room['characters']:
         cid = ch['definition'].split('/')[0]
         if cid in design['spawns']:
