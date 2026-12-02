@@ -68,7 +68,7 @@ def _y(fy):
 
 OPEN = (_w(PL.OPEN[0]), _w(PL.OPEN[2]), _y(43))   # el forat de la persiana: x0, x1, y de dalt (sota les lamel·les)
 ELEV = (_wz(613), _wz(533), _y(53))                # l'ascensor: z0, z1 (a la paret de la dreta), y de dalt
-TECNICS = ((70, ZW - 26, 'U', False), (92, ZW - 40, 'L', True), (114, ZW - 30, 'L', False))  # x, z, cara, mirall
+TECNICS = ((62, ZW - 22, 'U', False), (100, ZW - 46, 'L', True), (140, ZW - 30, 'L', False))  # x, z, cara, mirall (separats: es parlen, però no s'enganxen)
 TOOLBOX = (46, ZW - 18)
 FORK_C = (196, 150, -0.5)                          # el toro: x, z del centre, gir (les forques, cap a l'esquerra)
 COFFEE_C = (346, ZW - 30, -0.22)                   # la màquina de cafè: x, z, gir
