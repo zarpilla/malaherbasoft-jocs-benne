@@ -12,7 +12,7 @@ import type { DialogHandle, FallbackTarget } from '@benne/script';
 import { guis, music } from '@game';
 import type { Effect, InteractionResult, ResolvedChoice, ResolvedLine, StageCue } from '@aventura/narrative-core';
 import {
-  AMPLADA, AUTOSAVE, applyStageNow, primeStage, toBenne, roomProp, stageActor, stagePoint, adoptLoadedState, prepareSituation, type Situacio, applyAppearances, prepareEndingPreview, applyPlaces, facingToward, npcFacingPlayer, applySwitchButton, applyHotspotVisibility, resetStageAnims, showSpeaker, showDueCharacters, benneCharacter, benneDialog, benneRoom, ensureStarted, fromBenne, narrative, optionName, protagonistRoom, doorPoint,
+  AMPLADA, AUTOSAVE, applyStageNow, holdStagedAppearances, primeStage, toBenne, roomProp, stageActor, stagePoint, adoptLoadedState, prepareSituation, type Situacio, applyAppearances, prepareEndingPreview, applyPlaces, facingToward, npcFacingPlayer, applySwitchButton, applyHotspotVisibility, resetStageAnims, showSpeaker, showDueCharacters, benneCharacter, benneDialog, benneRoom, ensureStarted, fromBenne, narrative, optionName, protagonistRoom, doorPoint,
   musicSync, touchRouter, roomMusic, recordLine, setDoorSound, takeDoorSound, rememberProtagonistRoom, roomProtagonist, isSharedRoom, isClickableCutscene, setClickablePrompt, setEnteringProtagonist, takeEnteringProtagonist, takePendingEnding, takePendingSwitch, takePendingGoTo, flushPendingGives, leavesRoom, targetFromBenne, voiced, preloadLineVoices,
   actionFootprint, wantsActionGesture, GEST_ACCIO, GEST_ACCIO_S, faceIntoRoom, faceEachOther, offstageLine, endOffstageLine, applyLineItems,
 } from './narrative';
@@ -38,6 +38,7 @@ type Around = {
  */
 export function playLines(lines: ResolvedLine[], around: Around = {}) {
   preloadLineVoices(lines)
+  holdStagedAppearances(lines)
   if (lines.some((l) => l.stage || l.stageAfter)) {
     cutscene(() => {
       sayLines(lines, around)
@@ -896,12 +897,29 @@ type PatrolActor = {
   walkTo: { now(p: { x: number; y: number }): unknown }; face: (d: 'L' | 'R' | 'U' | 'D') => void;
 }
 
-/** En entrar a una sala (o carregar-hi una partida): qui hi pot fer ronda la fa en segon pla. */
+/** En entrar a una sala (o carregar-hi una partida): qui hi pot fer ronda, o hi té un lloc amb `face`, ho fa en segon pla. */
 function startPatrols() {
   const room = narrative.world.currentRoom()
   if (!room) return
   for (const [id, def] of Object.entries(narrative.content.characters)) {
     if (def.patrol?.some((p) => p.room === room)) background(() => { patrol(id, room) })
+    if (def.place?.some((p) => p.room === room && p.face)) background(() => { keepPlaceFacing(id, room) })
+  }
+}
+
+/**
+ * Qui té un lloc amb `face` (`place`): quan hi ha arribat i no passa res (cap línia, conversa ni cinemàtica), es gira
+ * cap on diu; també després de girar-se per parlar.
+ */
+function keepPlaceFacing(id: string, room: string) {
+  const actor = benneCharacter(id) as unknown as (PatrolActor & { facing: string }) | undefined
+  if (!actor) return
+  while (narrative.world.currentRoom() === room) {
+    wait(0.3)
+    const to = narrative.placeOf(id, room)
+    if (!to?.face || !actor.visible || game.isBusy || narrative.world.activeProtagonist() === id) continue
+    if (actor.facing === to.face || Math.hypot(actor.position.x - to.x, actor.position.y - to.y) >= 2) continue
+    actor.face(to.face)
   }
 }
 

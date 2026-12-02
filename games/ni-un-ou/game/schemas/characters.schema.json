@@ -94,6 +94,15 @@
               },
               "y": {
                 "type": "number"
+              },
+              "face": {
+                "type": "string",
+                "enum": [
+                  "L",
+                  "R",
+                  "U",
+                  "D"
+                ]
               }
             },
             "required": [
@@ -103,7 +112,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "On és dins una sala segons l'estat: la primera entrada d'aquella sala que es compleixi diu on ha de ser (peus, en píxels de la sala). Si l'estat canvia mentre s'hi és, hi camina; en entrar-hi, ja hi és. Ex.: el vigilant deixa la porta per buscar el nen → `{ \"if\": { \"flag\": \"soler_distret\" }, \"room\": \"aeroport_terminal\", \"x\": 430, \"y\": 190 }`, i una última entrada sense `if` amb el seu lloc de sempre."
+          "description": "On és dins una sala segons l'estat: la primera entrada d'aquella sala que es compleixi diu on ha de ser (peus, en píxels de la sala). Si l'estat canvia mentre s'hi és, hi camina; en entrar-hi, ja hi és. Ex.: el vigilant deixa la porta per buscar el nen → `{ \"if\": { \"flag\": \"soler_distret\" }, \"room\": \"aeroport_terminal\", \"x\": 430, \"y\": 190 }`, i una última entrada sense `if` amb el seu lloc de sempre. `face`: cap on mira quan hi és, i on torna a mirar després de girar-se per parlar (p. ex. d'esquena a la safata)."
         },
         "patrol": {
           "type": "array",
@@ -942,6 +951,18 @@
             "D"
           ]
         },
+        "lookAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "string",
+              "const": "player"
+            }
+          ],
+          "description": "Es gira (de perfil, `L` o `R`) cap a un altre personatge de la sala, o cap a qui juga (`player`), sigui on sigui: quan no se sap de quin costat quedarà (p. ex. l'Iri que parla a en Diu, que s'ha mogut)."
+        },
         "anim": {
           "type": [
             "string",
@@ -966,6 +987,10 @@
         "fosc": {
           "type": "boolean",
           "description": "La foscor de la sala (`fosc` al mapping de Benne) es posa al dia en aquesta línia, i no abans: els efectes s'apliquen abans de dir les línies, i sense això el generador s'aturaria (o tornaria la llum) a la primera."
+        },
+        "roba": {
+          "type": "boolean",
+          "description": "Amb `who`: la roba (`outfit`) es posa al dia en aquesta indicació, i no abans: els efectes s'apliquen abans de dir les línies, i sense això les germanes ja sortirien sense hàbit abans de treure's la caputxa."
         }
       },
       "additionalProperties": false,

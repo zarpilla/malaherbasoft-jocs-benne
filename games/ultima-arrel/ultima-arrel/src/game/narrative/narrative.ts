@@ -375,7 +375,7 @@ narrative.on((e) => {
       // Els efectes s'apliquen abans de dir les línies: qui marxa (p. ex. el Director a «acceptada») ha
       // d'acabar de parlar, i qui arriba no ha de sortir abans. `playLines` ho posa al dia en acabar.
       applyHotspotVisibility({ keepSpeakers: true });
-      applyAppearances();
+      applyAppearances(true);
       break;
     case 'giveItem':
       pendingGives.push({ owner: ownerOf(e.who), item: e.item });
@@ -844,12 +844,7 @@ export function primeStage<T extends { lines: readonly { stage?: StageCue[]; sta
     }
   }
   for (const cue of resolved?.lines[skip]?.stage ?? []) {
-    if (cue.prop !== undefined && cue.visible === false) {
-      applyStageNow({ prop: cue.prop, visible: false });
-      // Un canvi d'estat posterior (p. ex. l'inventari, que s'actualitza en un microtask) no l'ha de tornar a mostrar
-      // fins que una línia ho digui (l'aigua del toll: sortia un instant plena abans d'omplir-se).
-      hiddenProps.add(cue.prop);
-    }
+    if (cue.prop !== undefined && cue.visible === false) applyStageNow({ prop: cue.prop, visible: false });
     if (cue.who !== undefined && cue.visible === false && justShown.has(cue.who)) applyStageNow({ who: cue.who, visible: false });
   }
   const room = world.currentRoom();
@@ -884,8 +879,6 @@ export function primeStage<T extends { lines: readonly { stage?: StageCue[]; sta
 
 /** Decorats que una línia que encara s'ha de dir amagarà (`primeStage`); fins aleshores, l'estat no els toca. */
 const heldProps = new Set<string>();
-/** Decorats que la primera línia amaga (`primeStage`) i que l'estat no torna a mostrar fins que una línia ho fa. */
-const hiddenProps = new Set<string>();
 /** Decorats que l'últim canvi d'estat ha amagat enmig d'unes línies. */
 const justHidden = new Set<string>();
 /** Protagonistes que l'últim canvi d'estat ha fet aparèixer enmig d'unes línies (`situar`). */
@@ -920,15 +913,11 @@ export function applyStageNow(cue: StageCue) {
     if (!room) return;
     const prop = new PropHandle(toBenne('rooms', room), cue.prop);
     if (cue.visible === false) heldProps.delete(cue.prop);
-    if (cue.visible === true) hiddenProps.delete(cue.prop);
-    // Amb les capes de l'art que l'acompanyen (`<id>__<capa>`, p. ex. l'aigua davant dels joncs).
-    for (const layer of [prop, ...linkedLayers(room, cue.prop)]) {
-      if (cue.visible === true && cue.fade) {
-        layer.alpha = 0;
-        layer.visible = true;
-        layer.fade.now(1, cue.fade);
-      } else if (cue.visible !== undefined) layer.visible = cue.visible;
-    }
+    if (cue.visible === true && cue.fade) {
+      prop.alpha = 0;
+      prop.visible = true;
+      prop.fade.now(1, cue.fade);
+    } else if (cue.visible !== undefined) prop.visible = cue.visible;
     if (typeof cue.anim === 'string' && prop.animation !== cue.anim) prop.animation = cue.anim;
     return;
   }
@@ -946,6 +935,11 @@ export function applyStageNow(cue: StageCue) {
   if (cue.anim === null) actor.stopAnimation();
   else if (cue.anim !== undefined && actor.animation !== cue.anim) actor.animation = cue.anim;
   if (cue.face) actor.face.now(cue.face);
+  if (cue.lookAt !== undefined) {
+    const other = stageActor(cue.lookAt);
+    const dx = other ? other.position.x - actor.position.x : 0;
+    if (Math.abs(dx) >= 2) actor.face.now(dx < 0 ? 'L' : 'R');
+  }
   if (cue.gest === null) actor.stopAnimation();
   else if (cue.gest !== undefined) {
     // El gest, amb la roba de la sala (`Lluny`, `LlunyGala`...) i cap on mira: R, UR i DR fan el mirall de L, UL i DL
@@ -1086,7 +1080,6 @@ export function applyHotspotVisibility({ keepSpeakers = false } = {}) {
   // Fora d'unes línies (en acabar-les, en entrar a una sala), ja no s'aguanta res: tot com diu l'estat.
   if (!keepSpeakers) {
     heldProps.clear();
-    hiddenProps.clear();
     justHidden.clear();
     justShown.clear();
     heldOutfits.clear();
@@ -1099,8 +1092,6 @@ export function applyHotspotVisibility({ keepSpeakers = false } = {}) {
     if (keepSpeakers && character) continue;
     // Un decorat que una línia d'ara amagarà al seu `stage` es queda fins aleshores (vegeu `primeStage`).
     if (keepSpeakers && heldProps.has(id)) continue;
-    // I un que la primera ha amagat, fins que una línia el torna a mostrar.
-    if (keepSpeakers && hiddenProps.has(id)) continue;
     const zone = zones[room]?.includes(id) ? new HotspotHandle(toBenne('rooms', room), toBenne('hotspots', id)) : undefined;
     const handle = boundHotspots[id] ?? character ?? zone ?? new PropHandle(toBenne('rooms', room), toBenne('hotspots', id));
     if ('visible' in handle) {
@@ -1171,7 +1162,14 @@ function applyCharacterVisibility(room: string, keepSpeakers = false) {
 
 // ─── Aspecte dels personatges segons l'estat (`appearance` a characters.json) ──
 
-export function applyAppearances() {
+/**
+ * Qui ha canviat d'aspecte en aplicar els efectes d'una interacció, i l'animació que feia abans. Els efectes s'apliquen
+ * abans de dir les línies: si aquestes línies mouen el personatge (`stage`), el seu aspecte nou (en Diu dins la caixa)
+ * sortiria abans de la cinemàtica que hi porta (el salt). Vegeu `holdStagedAppearances`.
+ */
+const appearanceBefore = new Map<string, string>();
+
+export function applyAppearances(track = false) {
   for (const [id, def] of Object.entries(content.characters)) {
     // La roba (`outfit`): el motor (pegat) busca `<roba><Idle|Walk|Talk><dir>` abans que les normals.
     if (def.outfit?.length) dress(id);
@@ -1181,11 +1179,32 @@ export function applyAppearances() {
     if (!handle) continue;
     const anim = narrative.appearanceOf(id);
     if (anim) {
-      if (handle.animation !== anim) handle.animation = anim;
+      if (handle.animation !== anim) {
+        if (track && !appearanceBefore.has(id)) appearanceBefore.set(id, handle.animation);
+        handle.animation = anim;
+      }
     } else if (def.appearance.some((a) => a.anim === handle.animation)) {
+      if (track && !appearanceBefore.has(id)) appearanceBefore.set(id, handle.animation);
       handle.stopAnimation();
     }
   }
+}
+
+/**
+ * En començar unes línies amb indicacions d'escena: qui hi fa un paper i acaba de canviar d'aspecte (vegeu
+ * `appearanceBefore`) torna a l'animació d'abans, i serà la cinemàtica qui el canviï; en acabar, `applyAppearances` el
+ * deixa com diu l'estat (tasca 368).
+ */
+export function holdStagedAppearances(lines: readonly { stage?: readonly StageCue[]; stageAfter?: readonly StageCue[] }[]) {
+  const who = new Set(lines.flatMap((l) => [...(l.stage ?? []), ...(l.stageAfter ?? [])]).map((c) => (c.who === 'player' ? world.activeProtagonist() : c.who)));
+  for (const [id, before] of appearanceBefore) {
+    if (!who.has(id)) continue;
+    const handle = benneCharacter(id) as { animation: string; stopAnimation(): void } | undefined;
+    if (!handle) continue;
+    if (plainAnim(before)) handle.stopAnimation();
+    else handle.animation = before;
+  }
+  appearanceBefore.clear();
 }
 
 // ─── On és cada personatge segons l'estat (`place` a characters.json) ────────

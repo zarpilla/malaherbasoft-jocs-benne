@@ -892,6 +892,18 @@
             "D"
           ]
         },
+        "lookAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "string",
+              "const": "player"
+            }
+          ],
+          "description": "Es gira (de perfil, `L` o `R`) cap a un altre personatge de la sala, o cap a qui juga (`player`), sigui on sigui: quan no se sap de quin costat quedarà (p. ex. l'Iri que parla a en Diu, que s'ha mogut)."
+        },
         "anim": {
           "type": [
             "string",

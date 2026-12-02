@@ -375,7 +375,7 @@ narrative.on((e) => {
       // Els efectes s'apliquen abans de dir les línies: qui marxa (p. ex. el Director a «acceptada») ha
       // d'acabar de parlar, i qui arriba no ha de sortir abans. `playLines` ho posa al dia en acabar.
       applyHotspotVisibility({ keepSpeakers: true });
-      applyAppearances();
+      applyAppearances(true);
       break;
     case 'giveItem':
       pendingGives.push({ owner: ownerOf(e.who), item: e.item });
@@ -935,6 +935,11 @@ export function applyStageNow(cue: StageCue) {
   if (cue.anim === null) actor.stopAnimation();
   else if (cue.anim !== undefined && actor.animation !== cue.anim) actor.animation = cue.anim;
   if (cue.face) actor.face.now(cue.face);
+  if (cue.lookAt !== undefined) {
+    const other = stageActor(cue.lookAt);
+    const dx = other ? other.position.x - actor.position.x : 0;
+    if (Math.abs(dx) >= 2) actor.face.now(dx < 0 ? 'L' : 'R');
+  }
   if (cue.gest === null) actor.stopAnimation();
   else if (cue.gest !== undefined) {
     // El gest, amb la roba de la sala (`Lluny`, `LlunyGala`...) i cap on mira: R, UR i DR fan el mirall de L, UL i DL
@@ -1157,7 +1162,14 @@ function applyCharacterVisibility(room: string, keepSpeakers = false) {
 
 // ─── Aspecte dels personatges segons l'estat (`appearance` a characters.json) ──
 
-export function applyAppearances() {
+/**
+ * Qui ha canviat d'aspecte en aplicar els efectes d'una interacció, i l'animació que feia abans. Els efectes s'apliquen
+ * abans de dir les línies: si aquestes línies mouen el personatge (`stage`), el seu aspecte nou (en Diu dins la caixa)
+ * sortiria abans de la cinemàtica que hi porta (el salt). Vegeu `holdStagedAppearances`.
+ */
+const appearanceBefore = new Map<string, string>();
+
+export function applyAppearances(track = false) {
   for (const [id, def] of Object.entries(content.characters)) {
     // La roba (`outfit`): el motor (pegat) busca `<roba><Idle|Walk|Talk><dir>` abans que les normals.
     if (def.outfit?.length) dress(id);
@@ -1167,11 +1179,32 @@ export function applyAppearances() {
     if (!handle) continue;
     const anim = narrative.appearanceOf(id);
     if (anim) {
-      if (handle.animation !== anim) handle.animation = anim;
+      if (handle.animation !== anim) {
+        if (track && !appearanceBefore.has(id)) appearanceBefore.set(id, handle.animation);
+        handle.animation = anim;
+      }
     } else if (def.appearance.some((a) => a.anim === handle.animation)) {
+      if (track && !appearanceBefore.has(id)) appearanceBefore.set(id, handle.animation);
       handle.stopAnimation();
     }
   }
+}
+
+/**
+ * En començar unes línies amb indicacions d'escena: qui hi fa un paper i acaba de canviar d'aspecte (vegeu
+ * `appearanceBefore`) torna a l'animació d'abans, i serà la cinemàtica qui el canviï; en acabar, `applyAppearances` el
+ * deixa com diu l'estat (tasca 368).
+ */
+export function holdStagedAppearances(lines: readonly { stage?: readonly StageCue[]; stageAfter?: readonly StageCue[] }[]) {
+  const who = new Set(lines.flatMap((l) => [...(l.stage ?? []), ...(l.stageAfter ?? [])]).map((c) => (c.who === 'player' ? world.activeProtagonist() : c.who)));
+  for (const [id, before] of appearanceBefore) {
+    if (!who.has(id)) continue;
+    const handle = benneCharacter(id) as { animation: string; stopAnimation(): void } | undefined;
+    if (!handle) continue;
+    if (plainAnim(before)) handle.stopAnimation();
+    else handle.animation = before;
+  }
+  appearanceBefore.clear();
 }
 
 // ─── On és cada personatge segons l'estat (`place` a characters.json) ────────

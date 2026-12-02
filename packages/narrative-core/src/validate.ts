@@ -129,15 +129,17 @@ export function validateContent(
       const onlyShake = c.who === undefined && c.prop === undefined && (c.shake !== undefined || c.fosc !== undefined);
       if (!onlyShake && (c.who === undefined) === (c.prop === undefined)) err(w, `Cal "who" (un personatge) o "prop" (una capa del decorat), un dels dos (o només "shake" o "fosc").`);
       else if (c.who !== undefined && c.who !== 'player' && !characters[c.who]) err(w, `Personatge desconegut "${c.who}".`);
-      if (c.prop !== undefined && [c.at, c.walk, c.face, c.gest].some((v) => v !== undefined)) err(w, `Un "prop" només es mostra o s'amaga ("visible") i canvia d'animació ("anim").`);
+      if (c.lookAt !== undefined && c.lookAt !== 'player' && !characters[c.lookAt]) err(w, `"lookAt": personatge desconegut "${c.lookAt}".`);
+      if (c.lookAt !== undefined && c.face !== undefined) err(w, `"lookAt" i "face" alhora: tria'n un.`);
+      if (c.prop !== undefined && [c.at, c.walk, c.face, c.lookAt, c.gest].some((v) => v !== undefined)) err(w, `Un "prop" només es mostra o s'amaga ("visible") i canvia d'animació ("anim").`);
       if (c.prop !== undefined && c.anim === null) err(w, `Un "prop" sempre té animació: "anim" no pot ser null.`);
       if (c.hold !== undefined && !(c.hold > 0)) err(w, `"hold" són segons: un nombre més gran que zero.`);
       if (c.shake !== undefined && !(c.shake > 0)) err(w, `"shake" són segons: un nombre més gran que zero.`);
-      if (onlyShake && [c.at, c.walk, c.face, c.anim, c.gest, c.visible].some((v) => v !== undefined)) err(w, `Sense "who" ni "prop", una indicació només pot sacsejar ("shake"), posar al dia la foscor ("fosc") i esperar ("hold").`);
+      if (onlyShake && [c.at, c.walk, c.face, c.lookAt, c.anim, c.gest, c.visible].some((v) => v !== undefined)) err(w, `Sense "who" ni "prop", una indicació només pot sacsejar ("shake"), posar al dia la foscor ("fosc") i esperar ("hold").`);
       if (c.roba && (c.who === undefined || c.who === 'player')) err(w, `"roba" vol un personatge a "who".`);
       if (c.roba && c.who && characters[c.who] && !characters[c.who]!.outfit?.length) err(w, `"roba": ${c.who} no té "outfit".`);
       if (c.wait !== undefined && c.walk === undefined) err(w, `"wait" només té sentit amb "walk".`);
-      if ([c.at, c.walk, c.face, c.anim, c.gest, c.visible, c.hold, c.shake, c.fosc, c.roba].every((v) => v === undefined)) err(w, `Indicació buida: no hi ha res a fer.`);
+      if ([c.at, c.walk, c.face, c.lookAt, c.anim, c.gest, c.visible, c.hold, c.shake, c.fosc, c.roba].every((v) => v === undefined)) err(w, `Indicació buida: no hi ha res a fer.`);
     });
   };
 

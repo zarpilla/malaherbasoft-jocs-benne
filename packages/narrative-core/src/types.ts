@@ -303,6 +303,11 @@ export interface StageCue {
   /** Amb `walk`: `false` = no s'espera que hi arribi (camina mentre es diu la línia). Per defecte, s'espera. */
   wait?: boolean;
   face?: 'L' | 'R' | 'U' | 'D';
+  /**
+   * Es gira (de perfil, `L` o `R`) cap a un altre personatge de la sala, o cap a qui juga (`player`), sigui on sigui:
+   * quan no se sap de quin costat quedarà (p. ex. l'Iri que parla a en Diu, que s'ha mogut).
+   */
+  lookAt?: Id | 'player';
   /** Animació del sprite (p. ex. `Seu`); `null` la treu (torna a estar dret). */
   anim?: string | null;
   /**
