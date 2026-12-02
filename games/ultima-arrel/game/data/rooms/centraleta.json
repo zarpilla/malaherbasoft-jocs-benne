@@ -1044,6 +1044,19 @@
       "visibleIf": {
         "flag": "radar_ences"
       }
+    },
+    "arrel_viva": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "arrel_viva_vista"
+          },
+          {
+            "flag": "xarxa_encesa",
+            "is": false
+          }
+        ]
+      }
     }
   }
 }

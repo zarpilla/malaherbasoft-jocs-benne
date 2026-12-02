@@ -30,6 +30,22 @@
             "y": 176
           },
           {
+            "x": 405,
+            "y": 175
+          },
+          {
+            "x": 407,
+            "y": 195
+          },
+          {
+            "x": 431,
+            "y": 195
+          },
+          {
+            "x": 433,
+            "y": 175
+          },
+          {
             "x": 440,
             "y": 174
           },
@@ -195,8 +211,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 511,
-        "y": 204
+        "x": 447,
+        "y": 197
       },
       "lookAtPoint": {
         "x": 547,
@@ -517,6 +533,17 @@
       },
       "zIndex": 20,
       "baseline": 235
+    },
+    {
+      "id": "arrel_viva",
+      "tag": "arrel_viva",
+      "animations": {
+        "arrel_viva": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

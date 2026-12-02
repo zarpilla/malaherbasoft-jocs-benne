@@ -15,7 +15,8 @@ Una cova entre les arrels del roure, de prop i una mica des de dalt (la composic
     passa per darrere i per davant);
   - primer pla: arrels gruixudes a dalt a l'esquerra i falgueres a les cantonades de baix (`FRONT`).
 Decorats: `fil_saba` (penja del taulell, brilla una mica), `radar_ences` (la pantalla verda amb el node 12 aixafat),
-`xarxa_encesa` (tots els fils turquesa fins al sostre, l'arrel del mig encesa per dins i el fil de saba lligat).
+`xarxa_encesa` (tots els fils turquesa fins al sostre, l'arrel del mig encesa per dins i el fil de saba lligat),
+`arrel_viva` (només l'arrel del mig encesa per dins: de quan es mira amb la lupa fins que s'encén la xarxa).
 Animacions: la pols al raig de llum (`pols`) i una hifa que penja del sostre i tremola amb el corrent (`hifa`).
 
 El món (per al taulell, l'escala i el terra): x a la dreta, y amunt (0 = terra), z endins; 1 unitat = 1 px a la
@@ -228,7 +229,7 @@ def _arrel_img():
     return cv.img
 
 
-def arrels(cv, encesa):
+def arrels(cv, encesa, viva=False):
     img = _arrel_img()
     sh = Image.new('RGBA', img.size, (14, 8, 6, 0))
     sh.putalpha(img.getchannel('A').point(lambda a: 120 if a else 0))
@@ -238,7 +239,7 @@ def arrels(cv, encesa):
         cv.img.alpha_composite(sh, (x - 18 + 5, y0 + 2))                           # l'ombra a la paret
         cv.img.alpha_composite(img, (x - 18, y0))
     cv.P = cv.img.load()
-    if encesa:                                                                      # la viva, encesa per dins
+    if encesa or viva:                                                              # la viva, encesa per dins
         x = ROOTS_X[1]
         y0 = round(base(x)) + 6 - img.height
         for y in range(4, 166):
@@ -478,7 +479,8 @@ def _davant():
 
 @functools.lru_cache(maxsize=None)
 def _render(estat=frozenset()):
-    """Tota la sala amb un estat: 'radar' (el radar encès), 'fil' (el fil de saba solt), 'xarxa' (tot encès)."""
+    """Tota la sala amb un estat: 'radar' (el radar encès), 'fil' (el fil de saba solt), 'xarxa' (tot encès), 'viva'
+    (l'arrel del mig brilla per dins, com quan es mira amb la lupa)."""
     cv = Canvas(light=LIGHT)
     encesa = 'xarxa' in estat
     parets(cv)
@@ -489,7 +491,7 @@ def _render(estat=frozenset()):
     arrel_arc(cv)
     e = Escena(cv, CAM, LLUMS, ambient=-0.3)
     escala(e)
-    arrels(cv, encesa)
+    arrels(cv, encesa, 'viva' in estat)
     tronc(cv)
     fils(cv, encesa, FILS_TRONC, 70)
     tauler(cv, estat)
@@ -527,6 +529,7 @@ PROPS = {
     'fil_saba': _decorat(('radar', 'fil'), ('radar',)),
     'radar_ences': _decorat(('radar',)),
     'xarxa_encesa': _decorat(('radar', 'xarxa')),
+    'arrel_viva': _decorat(('viva',)),
 }
 
 
@@ -644,7 +647,8 @@ def _geometria():
     things = {
         'escala': {'rect': _rect((fl - 6, fb + 6), (ll + 6, lb), (top[0] - 6, max(0, top[1]))), 'walk': peu},
         'tauler': {'rect': taulell, 'walk': (round(dpt(-w / 2, 0, -d / 2)[0]) - 6, round(dpt(-w / 2, 0, -d / 2)[1]) + 16)},
-        'radar': {'rect': radar, 'walk': (round(dpt(-10, 0, -d / 2)[0]), round(dpt(-10, 0, -d / 2)[1]) + 14)},
+        # a l'esquerra del taulell, de perfil cap al radar: davant, li tapava la base d'esquena (415)
+        'radar': {'rect': radar, 'walk': (round(dpt(-w / 2, 0, -d / 2)[0]) - 22, round(dpt(-w / 2, 0, -d / 2)[1]) + 20)},
         'corn': {'rect': (566, 80, 630, 124), 'walk': (560, 226)},
         'fils_paret': {'rect': (0, 18, 196, 150), 'walk': (150, 190)},
         'fil_saba': {'rect': (fx - 24, fy - 4, fx + 6, fy + 46), 'walk': (fx - 26, fy + 52)},
@@ -658,8 +662,12 @@ def _geometria():
     fr_ = dpt(w / 2 + 2, 0, -d / 2 - 4)
     walk = [(40, 222), (70, 186), (110, 176), (440, 174), (round(fl_[0]) - 4, round(fl_[1]) - 2),
             (round(fr_[0]), round(fr_[1]) + 2), (600, 236), (606, BOTTOM - 1), (34, BOTTOM - 1)]
-    v_top, v_bot = min(p[1] for p in walk), max(p[1] for p in walk)
     espora = (round(fl_[0]) - 46, round(fl_[1]) + 10)
+    # L'Espora, al mig de la sala, no es trepitja ni s'hi passa per darrere (l'Iri, tan alta, se li encavalcava): una
+    # osca a la vora del fons, fins a davant dels seus peus, i s'hi fa la volta per davant (427).
+    walk[3:3] = [(espora[0] - 14, 175), (espora[0] - 12, espora[1] + 8), (espora[0] + 12, espora[1] + 8),
+                 (espora[0] + 14, 175)]
+    v_top, v_bot = min(p[1] for p in walk), max(p[1] for p in walk)
     beam_foot = (BEAM[1][0], BEAM[1][1])
     return {
         'things': things,
