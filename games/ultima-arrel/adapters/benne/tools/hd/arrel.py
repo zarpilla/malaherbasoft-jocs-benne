@@ -523,11 +523,14 @@ def vet_hair(fg, p, spec):
         for k in range(4):
             fg.ell(hx + 5.4 + sw * k / 3, hy + 1.4 + k * 2.2, 1.6, 1.3, HAIR_VET, 2.4 - k * 0.2, amp=0.8)
         fg.px(hx + 5.4 + sw, hy + 9.8, RAIN, 3.2)
-        fg.ell(hx + 0.6, hy - 3.0, 7.8, 5.6, CAP, 2.8, amp=1.6, cont=(0.2, 0.8),
-               clip=lambda x, y: y <= hy - 2.6)
+        # la gorra baixa pel clatell fins a les trenes (no queda tallada en recte), i les orelles, com de cara, hi
+        # surten de dins: l'una davant de l'altra, la del fons més enrere
+        for ox, lvl in ((2.6, 2.4), (-0.2, 2.8)):
+            fg.ell(hx + ox, hy - 9.4, 2.4, 2.2, CAP, lvl, amp=1.0, cont=(0.2, 0.8))
+            fg.ell(hx + ox, hy - 9.4, 1.0, 1.0, CAP, 1.4, amp=0.4)
+        fg.ell(hx + 1.0, hy - 2.4, 8.0, 6.0, CAP, 2.8, amp=1.6, cont=(0.2, 0.8),
+               clip=lambda x, y: y <= hy - 2.6 + max(0.0, x - hx + 1.0) * 0.5)
         fg.ell(hx - 5.6, hy - 2.8, 3.0, 1.0, CAP, 2.2, amp=0.6)                     # la visera
-        fg.ell(hx + 2.0, hy - 9.0, 2.4, 2.2, CAP, 2.8, amp=1.0, cont=(0.2, 0.8))
-        fg.ell(hx + 2.0, hy - 8.8, 1.0, 1.0, CAP, 1.4, amp=0.4)
     else:
         for sx in (-1, 1):
             for k in range(4):
