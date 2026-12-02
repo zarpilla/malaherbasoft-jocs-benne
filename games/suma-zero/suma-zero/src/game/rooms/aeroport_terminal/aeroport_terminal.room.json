@@ -426,8 +426,8 @@
     {
       "instanceId": "nen-1",
       "definition": "nen/nen.character.json",
-      "x": 448,
-      "y": 170,
+      "x": 408,
+      "y": 168,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

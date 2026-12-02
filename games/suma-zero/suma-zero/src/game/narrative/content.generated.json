@@ -1925,15 +1925,18 @@
                   {
                     "who": "iri",
                     "at": {
-                      "x": 485,
-                      "y": 216
+                      "x": 538,
+                      "y": 214
                     },
-                    "visible": true,
-                    "face": "L"
+                    "visible": true
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
                   },
                   {
                     "who": "vet",
-                    "face": "R"
+                    "lookAt": "iri"
                   }
                 ]
               },
@@ -1945,7 +1948,17 @@
                   "var": "sacrifici",
                   "op": "!=",
                   "value": "auricular"
-                }
+                },
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -1955,11 +1968,31 @@
                   "var": "sacrifici",
                   "op": "==",
                   "value": "auricular"
-                }
+                },
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
+                  }
+                ]
               },
               {
                 "who": "player",
-                "text": "sala.aeroport_terminal.intro3"
+                "text": "sala.aeroport_terminal.intro3",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
+                  }
+                ]
               },
               {
                 "who": "iri",
