@@ -200,19 +200,19 @@
       "points": [
         {
           "x": 462,
-          "y": 108
+          "y": 118
         },
         {
           "x": 494,
-          "y": 108
+          "y": 118
         },
         {
           "x": 494,
-          "y": 180
+          "y": 190
         },
         {
           "x": 462,
-          "y": 180
+          "y": 190
         }
       ],
       "walkToPoint": {
@@ -221,7 +221,7 @@
       },
       "lookAtPoint": {
         "x": 478,
-        "y": 180
+        "y": 190
       }
     },
     {
@@ -673,7 +673,7 @@
     {
       "instanceId": "urtica-1",
       "definition": "urtica/urtica.character.json",
-      "x": 356,
+      "x": 412,
       "y": 183,
       "initialFacing": "D",
       "initialAnimation": "Idle",

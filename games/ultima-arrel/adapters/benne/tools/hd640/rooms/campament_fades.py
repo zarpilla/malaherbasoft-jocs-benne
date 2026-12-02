@@ -12,8 +12,8 @@ El sol del matí entra de dalt a l'esquerra, daurat, entre les fulles; tot és v
     **catapulta** d'aglans amb una pinça d'estendre, i penjada de la branca de dalt, la **diana** amb el logotip;
   - a la dreta, la branca s'acaba i en surt la **branca prima** (com un llapis), amb la **flor** de pebre a la punta
     (decorat a part: `flor`, i `flor_buida` quan ja s'ha collit el pol·len); i just on s'acaba la branca grossa, a
-    l'abast de la Vet, el **gronxador** de cinta rosa fluor, que penja de la branca de dalt i es veu de perfil (es
-    gronxa de costat, cap a la flor);
+    l'abast de la Vet, el **gronxador**: dues cordes de cinta rosa trenada, nuades a la branca de dalt, i el seient (un
+    tap d'«Aire Pur») arran de la vora de la branca, vist de tres quarts (es gronxa de costat, cap a la flor);
   - primer pla: fulles de roure a contrallum a les cantonades (`FRONT`); la tenda i la catapulta també són capes del
     davant, amb la seva línia base: la Vet hi passa per darrere i per davant.
 Animacions: la pols i les clapes de sol que bateguen (`llum`) i unes fulles que es mouen a la branca de dalt
@@ -79,7 +79,10 @@ BR_END = 490                                       # on s'acaba la branca grossa
 THIN = ((486, 210), (560, 200), (584, 130))        # la branca prima (bezier): puja fins on arriba el gronxador
 FLOR_XY = (588, 122)                               # la flor: a la punta de la gronxada, el pot de la Vet hi toca
 DALT = ((60, 52), (340, 16), (660, 10))            # la branca de dalt (bezier), d'on pengen la diana i el gronxador
-SWING = (478, 172, 34)                             # el gronxador: x d'on penja, y del seient quiet, amplada del vaivé (°)
+SWING = (478, 182, 38)                             # el gronxador: x d'on penja, y del seient quiet (arran de la vora de
+                                                   # la branca, on la Vet hi arriba: 410), amplada del vaivé (°)
+SWING_FONS = (6, -4)                               # on queda la corda de darrere respecte de la del davant (de 3/4)
+CINTA = [mix(c, (176, 146, 124), 0.4) for c in PINKF]     # la cinta rosa, trenada i bruta: no és de neó
 POT_MA = (20, 12)                                  # el pot a la mà de la Vet: endavant al llarg del seient, amunt
 DIANA = (352, 96, 24)                              # la diana: centre i radi (prou a l'esquerra perquè el gronxador no hi topi)
 TENDA = (196, 278, 197)                            # la tenda: x0, x1, y de la base
@@ -406,30 +409,43 @@ def pot_obert(cv, x, y):
 
 
 def gronxador(cv, theta=0.0, vet=False, pot=False):
-    """El gronxador, de perfil (es gronxa de costat, cap a la flor): les dues cintes rosa fluor que pengen de la branca
-    de dalt (la de darrere una mica més fosca) i el seient, un tap blanc d'ampolla d'«Aire Pur», de cantó. Amb `vet`,
-    la Vet hi seu, entre les dues cintes."""
+    """El gronxador, de tres quarts (es gronxa de costat, cap a la flor): dues cordes de cinta rosa trenada, nuades a la
+    branca de dalt (la de darrere, una mica més amunt i a la dreta, i més fosca), i el seient entre totes dues: un tap
+    blanc d'ampolla d'«Aire Pur», vist una mica des de dalt, amb la vora verda. Amb `vet`, la Vet hi seu."""
     px, py = _penja()
     sx, sy = _seient(theta)
     a = math.radians(theta)
     ux, uy = math.cos(a), -math.sin(a)                                                # al llarg del seient
+    dx, dy = math.sin(a), math.cos(a)                                                  # avall, al llarg de les cordes
+    fx, fy = SWING_FONS
 
-    def cinta(dx, lvl, gruix=2):
+    def corda(ox, oy, lvl):
+        """Una corda trenada: dos fils que es creuen (clar i fosc a estones), no una línia de neó."""
         n = int(math.hypot(sx - px, sy - py))
         for i in range(n + 1):
             t = i / n
-            x, y = px + dx + (sx - px) * t, py + (sy - py) * t
-            cv.put(x, y, PINKF, lvl, lit=0.3)
-            if gruix > 1:
-                cv.put(x + 1, y, PINKF, lvl - 1.2, lit=0.3)
-    cinta(1.0, 2.6)                                                                    # la de darrere
-    cv.disc(px, py, 2.4, 2.4, PINKF, 3.6, lit=0.3)                                     # el nus
-    dx, dy = math.sin(a), math.cos(a)                                                  # avall, al llarg de les cintes
-    for i in range(-9, 10):                                                            # el seient, de cantó
-        for j in (0, 1, 2):
-            cv.put(sx + ux * i + dx * j, sy + uy * i + dy * j, PLASTIC, 5.2 - j * 1.2, lit=0.5)
-    for i in (-9, 9):                                                                  # la vora verda del tap
-        cv.put(sx + ux * i + dx * 3, sy + uy * i + dy * 3, NEON, 3.6, lit=0)
+            x, y = px + ox + (sx - px) * t, py + oy + (sy - py) * t
+            gir = (i // 2) % 2
+            cv.put(x, y, CINTA, lvl + (0.7 if gir else -0.9), lit=0.8)
+            cv.put(x + 1, y, CINTA, lvl - (1.1 if gir else 0.1), lit=0.8)
+        cv.disc(px + ox, py + oy + 1, 2.0, 2.4, CINTA, lvl + 0.4, lit=0.8)            # el nus a la branca
+        cv.put(px + ox + 1, py + oy + 5, CINTA, lvl - 0.8, lit=0.8)                    # la punta que penja del nus
+
+    def seient():
+        for k in range(0, 9):                                                          # de la vora de davant a la de darrere
+            t = k / 8
+            for i in range(-9, 10):
+                vora = abs(i) >= 8 or k in (0, 8)
+                x = sx + ux * i + fx * t
+                y = sy + uy * i + fy * t
+                cv.put(x, y, NEON if vora else PLASTIC, (3.4 if vora else 5.0 - t * 0.8), lit=0.5)
+        for i in range(-9, 10):                                                        # el gruix del tap, a davant
+            for j in (1, 2, 3):
+                cv.put(sx + ux * i + dx * j, sy + uy * i + dy * j, PLASTIC, 3.8 - j * 0.7, lit=0.5)
+            cv.put(sx + ux * i + dx * 4, sy + uy * i + dy * 4, NEON, 2.6, lit=0.3)
+
+    corda(fx, fy, 2.4)                                                                 # la de darrere
+    seient()
     if vet:
         # la Vet es decanta amb el gronxador (el cap, cap al nus): girada pel punt d'on seu
         from PIL import Image
@@ -442,7 +458,7 @@ def gronxador(cv, theta=0.0, vet=False, pot=False):
         cv.P = cv.img.load()
         if pot:
             pot_obert(cv, *_pot_ma(theta))
-    cinta(-1.0, 4.0, gruix=1 if vet else 2)                                            # la del davant (amb la Vet, prima: no la tapi)                                                                   # la del davant
+    corda(0, 0, 3.4)                                                                   # la del davant
 
 
 def branca_prima(cv):
@@ -713,7 +729,7 @@ def _geometria():
     }
     return {
         'things': things,
-        'spawns': {'vet': (eb + 14, round(c_e - 4)), 'urtica': (cat_x + 38, min(cat_y - 1, v_top - 6)),  # vola damunt la catapulta: a l'escala de les fades
+        'spawns': {'vet': (eb + 14, round(c_e - 4)), 'urtica': (cat_x + 94, min(cat_y - 1, v_top - 6)),  # vola entre la catapulta i el gronxador (a l'escala de les fades): qui hi parla, per qualsevol costat, s'atura fora de la catapulta (415)
                    'pica': ((x0 + x1) // 2 + 2, yb - 53), 'card': (cx + 2, cy - r - 1)},
         'walkable': walk,
         # la tenda i la catapulta no es trepitgen: s'hi fa la volta (per davant o per la vora de dalt de la branca)
