@@ -30,3 +30,13 @@ export function loadCharacterData(definitionRelativePath: string): CharacterData
   assertValidCharacterDisplay(data);
   return data;
 }
+
+/** `speechColor` of a character definition id, whether or not that character is spawned in the current room. */
+export function findCharacterSpeechColor(characterId: string): string | undefined {
+  for (const mod of Object.values(characterJsonModules)) {
+    if (mod.default.id === characterId) {
+      return mod.default.speechColor;
+    }
+  }
+  return undefined;
+}

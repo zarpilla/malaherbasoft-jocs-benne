@@ -264,6 +264,7 @@ import {
 } from '../interaction/interactionActivity.js';
 import { BENNE_ROOM_START_KIND_KEY, type BenneRoomStartKind } from './roomStartKindConstants.js';
 import { getAllGuiData } from '../content/loadGuiData';
+import { findCharacterSpeechColor } from '../content/loadCharacterData';
 import {
   applyRoomStackDepths,
   sortRoomStackEntities,
@@ -2156,7 +2157,8 @@ export class RoomScene extends Phaser.Scene {
     }
     const id = state.talkCharacterDefinitionId;
     if (id) {
-      h.setPrimaryTextColor(this.characterSpeechColorByDefId.get(id));
+      // Someone who is not in this room (a voice over the radio) still speaks in their own colour.
+      h.setPrimaryTextColor(this.characterSpeechColorByDefId.get(id) ?? findCharacterSpeechColor(id));
       const screenPos = this.resolveSpeechOverlayScreenPosition(id, speech);
       if (screenPos) {
         h.setPrimaryScreenPositionBottomCenter(screenPos.x, screenPos.y);
