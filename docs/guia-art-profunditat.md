@@ -111,9 +111,12 @@ Més sobre les capes del davant (`FRONT`), après fent les sales:
 - Gent asseguda, poca: un personatge assegut en un seient en 3D (llitera, escala, caixa) no acaba de quedar real
   (el seient i el maluc no casen, les cames suren). Només quan un moble tapa les cames (la taula de la reunió del
   menjador, la Juana a la llitera amb les mantes); si no, dret o recolzat, i el text que ho digui.
-- Quins rètols cal que es llegeixin: els que diuen alguna cosa que no surt enlloc més (peus de quadre, normes,
-  avisos, cartells que orienten). Els noms de les portes no cal: el hotspot ja dona el nom en passar-hi per sobre, i
-  fan de textura.
+- Com menys text pintat, millor: cada paraula dins l'art s'haurà de redibuixar quan es tradueixi el joc. Només hi
+  va el text que el joc necessita (un objecte o una pista que s'hi refereix, una norma o un peu de quadre que no
+  surt enlloc més) i els noms propis, que no es tradueixen («BCMU», una marca). Els rètols decoratius (ESCALA, FOC,
+  NETEJA, els noms de les portes) no s'hi posen: si s'hi pot posar un pictograma, es posa (el senyal d'escala, una
+  flama); si no, es deixa la placa o la superfície sense res. Si el text de mirar ja explica un avís, l'avís no cal
+  pintar-lo. Quan es refà una sala per una altra tasca, se'n treuen de pas els rètols decoratius (tasca 388).
 
 ### Números que han funcionat (el pati de la granja)
 
@@ -353,6 +356,7 @@ Totes es fan per codi sobre capes quietes, sense dibuixar fotogrames nous:
 - [ ] Els mobles del pla mitjà tenen la seva línia base i el personatge hi passa per davant i per darrere.
 - [ ] Els personatges que hi caminen en diagonal tenen les vistes en 3/4 (`DL`, `UL`) i els peus vistos des de dalt.
 - [ ] Si la sala té una llum dominant, l'ombra de contacte n'agafa la direcció.
+- [ ] Cap text pintat que no calgui: els rètols decoratius, fora o amb pictograma (vegeu més amunt).
 - [ ] Ningú no hi està quiet del tot: els personatges que hi surten respiren (`Idle` de dos fotogrames, lent).
 
 ## Notes per a sales concretes

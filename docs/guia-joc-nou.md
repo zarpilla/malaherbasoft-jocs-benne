@@ -225,6 +225,7 @@ Als scripts Python, `from pixels import nearest`, mai `resize(..., Image.NEAREST
 - [ ] Cada sala passa la [llista de comprovació de la guia de profunditat](guia-art-profunditat.md#llista-de-comprovació-per-a-una-sala-nova).
 - [ ] El que es veu i el que es clica coincideixen (polígons, sortides, on camina).
 - [ ] Els rètols que informen es llegeixen (grossos, en escorç).
+- [ ] No hi ha cap rètol decoratiu pintat: cal pensar en la traducció (fora, o un pictograma).
 - [ ] Les coses que canvien amb l'estat (decorats) es veuen en tots els estats.
 - [ ] Al mòbil (640×288) no queda res important tapat pels botons de les cantonades.
 

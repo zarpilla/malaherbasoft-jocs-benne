@@ -420,3 +420,5 @@ En arribar al final, es tria el de més `priority` el `when` del qual es complei
 1. Copia `game/locales/ca/` a `game/locales/<codi>/` i tradueix-ne els valors (no les claus).
 2. Afegeix el codi a `locales` dins `game/data/game.json`.
 3. `npm run validate` avisa dels textos que falten (si en falta algun, s'ensenya en català).
+4. El text pintat als fons no és a `locales/`: s'ha de redibuixar a `adapters/benne/tools/hd640/rooms/*.py` (les
+   crides `text`/`text2`/`sign`/`sign2`). Per això se'n pinta tan poc com es pot (vegeu la guia d'art).
