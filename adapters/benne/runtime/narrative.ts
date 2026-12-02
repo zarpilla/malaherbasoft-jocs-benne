@@ -131,7 +131,7 @@ const itemRef = (id: string) => ({ id: toBenne('items', id) });
  */
 /** De qui és una bossa: `bagOf` torna un objecte nou a cada crida, i sense `who` és la de qui juga ara. */
 const ownerOf = (who?: string) => who ?? fromBenne('characters', player.id);
-const pendingGives: { owner: string; item: string; replaces?: string }[] = [];
+const pendingGives: { owner: string; item: string; replaces?: string; held?: boolean }[] = [];
 const isPendingGive = (who: string | undefined, item: string) => {
   const owner = ownerOf(who);
   return pendingGives.findIndex((g) => g.owner === owner && g.item === item);
@@ -194,9 +194,14 @@ function replaceInBag(bag: ReturnType<typeof bagOf>, old: string, item: string) 
   }
 }
 
-/** Posa a l'inventari els objectes donats que esperaven. */
-export function flushPendingGives() {
-  for (const g of pendingGives.splice(0)) {
+/**
+ * Posa a l'inventari els objectes donats que esperaven. Amb `lliures`, només els que no esperen la línia que els dona
+ * (`itemsNow`: `held`), i els que s'han de treure, cap: és el que fa `giveWhenIdle` mentre encara es diuen les línies.
+ */
+export function flushPendingGives(lliures = false) {
+  for (const g of [...pendingGives]) {
+    if (lliures && g.held) continue;
+    pendingGives.splice(pendingGives.indexOf(g), 1);
     if (g.replaces === undefined) {
       bagOf(g.owner).add(itemRef(g.item));
       continue;
@@ -205,6 +210,7 @@ export function flushPendingGives() {
     if (t >= 0) pendingTakes.splice(t, 1);
     replaceInBag(bagOf(g.owner), g.replaces, g.item);
   }
+  if (lliures) return;
   // Els que havia de treure una línia que no s'ha arribat a dir.
   for (const t of pendingTakes.splice(0)) bagOf(t.owner).remove(itemRef(t.item));
 }
@@ -238,10 +244,11 @@ export function applyLineItems(items: readonly LineItem[] | undefined) {
 }
 
 function giveWhenIdle() {
+  // (els que dona una línia amb `itemsNow` l'esperen: si el motor no està ocupat mentre surt un rètol, entrarien abans)
   const tick = () => {
-    if (!pendingGives.length) return;
+    if (!pendingGives.some((g) => !g.held)) return;
     if (game.isBusy) window.setTimeout(tick, 150);
-    else flushPendingGives();
+    else flushPendingGives(true);
   };
   // Una mica més tard que de seguida: les línies de la interacció comencen just després dels efectes.
   window.setTimeout(tick, 200);
@@ -840,13 +847,18 @@ export function stagePoint(to: string | Point): Point | null {
  * aquella línia. Tot passa en la mateixa crida, abans de dibuixar: no parpelleja.
  */
 export function primeStage<T extends { lines: readonly { stage?: StageCue[]; stageAfter?: StageCue[]; items?: LineItem[] }[] } | null | undefined>(resolved: T, skip = 0): T {
-  // Els objectes que treu una línia amb `itemsNow` es queden a la bossa fins que es diu (vegeu `applyLineItems`).
+  // Els objectes que treu una línia amb `itemsNow` es queden a la bossa fins que es diu, i els que dona no hi entren
+  // fins aleshores (vegeu `applyLineItems`).
   for (const line of resolved?.lines ?? []) {
     for (const it of line.items ?? []) {
-      if (it.take === undefined) continue;
       const owner = ownerOf(it.who);
-      const t = pendingTakes.find((p) => p.owner === owner && p.item === it.take);
-      if (t) t.held = true;
+      if (it.take !== undefined) {
+        const t = pendingTakes.find((p) => p.owner === owner && p.item === it.take);
+        if (t) t.held = true;
+      } else if (it.give !== undefined) {
+        const g = pendingGives.find((p) => p.owner === owner && p.item === it.give);
+        if (g) g.held = true;
+      }
     }
   }
   for (const cue of resolved?.lines[skip]?.stage ?? []) {
