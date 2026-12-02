@@ -522,7 +522,8 @@ GEOMETRIA = {
                     'walk': _p(40, 212)},
         'font': {'rect': _rect_mon(*_caixa_girada(*FONT[:2], FONT[2], FONT[3], FONT[5], 0, FONT[4] + 55)),
                  'walk': _p(*_F(10, -FONT[3] / 2 - 22))},
-        'retrat': {'rect': _rect_mon((_w(245), _y(35), ZW), (_w(315), _y(122), ZW)), 'walk': _p(_w(280), 262)},
+        # (el retrat és just darrere la font: s'hi mira des de davant la font, no des de darrere)
+        'retrat': {'rect': _rect_mon((_w(245), _y(35), ZW), (_w(315), _y(122), ZW)), 'walk': _p(202, 132)},
         'cartell': {'rect': _rect_mon(*[(_w(405) + dx * 147 * 0.7, y, ZW - 4) for dx in (-1, 1) for y in (_y(20), _y(20) - 34 * 1.4)]),
                     'walk': _p(_w(405), 200)},
         'recepcio': {'rect': _rect_mon(*_caixa_girada(*RECEP[:2], RECEP[2], RECEP[3], RECEP[4], 0, 80)),
