@@ -138,6 +138,30 @@
               {
                 "flag": "trucada_feta",
                 "is": false
+              },
+              {
+                "inRoom": "bar_rebost",
+                "who": "vet"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pis_estudi.trucada.rebost"
+            }
+          ]
+        },
+        {
+          "verb": "use",
+          "if": {
+            "all": [
+              {
+                "flag": "trucada_demanada"
+              },
+              {
+                "flag": "trucada_feta",
+                "is": false
               }
             ]
           },
