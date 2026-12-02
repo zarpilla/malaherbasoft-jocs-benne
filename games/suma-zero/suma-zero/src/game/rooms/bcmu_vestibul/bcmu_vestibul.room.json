@@ -831,6 +831,29 @@
       },
       "zIndex": 26,
       "baseline": 999
+    },
+    {
+      "id": "sense_retol",
+      "tag": "sense_retol",
+      "animations": {
+        "sense_retol": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "sense_retol__davant_recepcio",
+      "tag": "sense_retol__davant_recepcio",
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "sense_retol__davant_recepcio": {}
+      },
+      "zIndex": 25,
+      "baseline": 184
     }
   ],
   "characters": [

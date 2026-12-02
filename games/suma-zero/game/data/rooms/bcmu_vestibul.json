@@ -548,6 +548,11 @@
     }
   },
   "decor": {
+    "sense_retol": {
+      "visibleIf": {
+        "flag": "virus_aturat"
+      }
+    },
     "sospita": {
       "visibleIf": {
         "flag": "auditoria"

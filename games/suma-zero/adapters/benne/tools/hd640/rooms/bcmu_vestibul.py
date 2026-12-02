@@ -102,10 +102,10 @@ def _paret(needle=0.0, ding=0.0):
     return cv.img
 
 
-def _peces(plants=(0, 1), empty=(), sway=None, price=True):
+def _peces(plants=(0, 1), empty=(), sway=None, price=True, retol=True):
     """La font, la recepció, la màquina i les plantes, planes sobre transparent (se'n treuen retalls)."""
     out = {}
-    for nom, fn in (('font', PL.fountain), ('recepcio', PL.reception),
+    for nom, fn in (('font', PL.fountain), ('recepcio', lambda cv: PL.reception(cv, retol)),
                     ('maquina', lambda cv: PL.machine(cv, empty, price))):
         cv = Canvas(light=TEX_LIGHT, transparent=True)
         fn(cv)
@@ -139,8 +139,8 @@ def _pilastra_box(px):
 
 
 @functools.lru_cache(maxsize=None)
-def _textures(plants=(0, 1), empty=()):
-    return {'paret': _paret(), **_peces(plants, empty)}
+def _textures(plants=(0, 1), empty=(), retol=True):
+    return {'paret': _paret(), **_peces(plants, empty, retol=retol)}
 
 
 # ─── Les superfícies ────────────────────────────────────────────────────────
@@ -361,7 +361,8 @@ def _decorat(**kw):
 
 # La barra de sospita és un HUD: es pinta pla, a dalt de tot, com sempre.
 PROPS = {'sospita': PL.sospita, **{f'sospita_{v}': PL._seg(v) for v in range(PL.STEP, 100, PL.STEP)},
-         'planta_retallada': _decorat(plants=(0,)), 'maquina_forat': _decorat(empty=(PL.EMPTY,))}
+         'planta_retallada': _decorat(plants=(0,)), 'maquina_forat': _decorat(empty=(PL.EMPTY,)),
+         'sense_retol': _decorat(retol=False)}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────
@@ -471,7 +472,9 @@ def _R(lx, lz):
 FRONT = [
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
     {'id': 'davant_font', 'mask': _amo({'font'}), 'baseline': _p(*_F(0, -FONT[3] / 2))[1], 'zIndex': 20},
-    {'id': 'davant_recepcio', 'mask': _amo({'recepcio'}), 'baseline': _p(*_R(0, -RECEP[3] / 2))[1], 'zIndex': 20},
+    # (amb la variant sense el cartellet: la capa és un retall del fons, i el tornaria a posar damunt la recepcionista)
+    {'id': 'davant_recepcio', 'mask': _amo({'recepcio'}), 'baseline': _p(*_R(0, -RECEP[3] / 2))[1], 'zIndex': 20,
+     'variants': ['sense_retol']},
     {'id': 'davant_planta', 'mask': _amo({'planta0'}), 'baseline': _p(PLANTES[0][0], PLANTES[0][1] - 6)[1],
      'zIndex': 20},
 ]

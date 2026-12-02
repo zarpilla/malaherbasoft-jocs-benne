@@ -380,8 +380,9 @@ def banner(cv):
 
 # ─── La recepció ───────────────────────────────────────────────────────────
 
-def reception(cv):
-    """El taulell de caoba amb sobre de marbre; la cadira buida, el cartellet, el timbre i el logotip a la paret."""
+def reception(cv, retol=True):
+    """El taulell de caoba amb sobre de marbre; la cadira buida, el cartellet, el timbre i el logotip a la paret.
+    `retol`: el cartellet de la reunió (quan la recepcionista torna, ja no hi és)."""
     # el logotip gran a la paret, damunt la recepció
     logo(cv, 408, 80, k=4.27, lvl=4.2)
     text(cv, 'B C M U', 408 - text_width('B C M U') // 2, 106, BRASS, 4.6)
@@ -407,6 +408,8 @@ def reception(cv):
     cv.disc(360, 146, 4.5, 2.1, BRASS, lambda nx, ny: 4.6 - ny - nx * 0.4)
     cv.rect(359, 142, 360, 143, BRASS, 5.4)
     cv.flat(358, 145, BRASS[6])
+    if not retol:
+        return
     obox(cv, 369, 128, 460, 149, SHEET, 5.0)
     cv.hline(370, 459, 148, SHEET, 3.6)
     for k, word in enumerate(('REUNIÓ DE', 'BENESTAR LABORAL')):
