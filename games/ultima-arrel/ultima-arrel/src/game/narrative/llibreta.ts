@@ -63,7 +63,8 @@ narrative.on((e) => {
 });
 
 let pendent = false;
-events.on('narrative:llibreta', () => { pendent = true; });
+// (async: perquè Benne no avisi que el gestor no ha passat pel connector de BenneScript; no hi ha línies a esperar)
+events.on('narrative:llibreta', async () => { pendent = true; });
 
 function omple() {
   const anteriors = desades();
