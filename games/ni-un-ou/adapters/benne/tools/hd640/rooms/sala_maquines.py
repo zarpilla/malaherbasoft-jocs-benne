@@ -936,10 +936,18 @@ def _z_a_v(x, v):
     return (lo + hi) / 2
 
 
+def _volta_girat(cx, cz, w, d, a):
+    """Els cantons d'una caixa girada (al món), de l'esquerra del fons a la dreta del fons, passant pel davant."""
+    c, s = math.cos(a), math.sin(a)
+    return [(cx + lx * c - lz * s, cz + lx * s + lz * c)
+            for lx, lz in ((-w / 2, d / 2), (-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2))]
+
+
 V_PROP = 252                                       # (a baix, escala ≈1,2: el terra de més a prop és primer pla)
 WALK_MON = ([(46, 122), (10, 130), (10, 212), (44, 216), (46, 184), (_ex(353) + 6, 184), (_ex(366) + 8, 200),
-             (_ex(366) + 8, 270), (_w(373) - 2, 280), (_w(373) - 2, ZW - 8), (_w(424), ZW - 8), (_w(429) - 2, 266),
-             (_w(495) + 2, 266), (_w(500), 254), (_w(570), 254), (_w(576) - 2, ZW - 10), (_w(621) + 2, ZW - 10),
+             (_ex(366) + 8, 270), (_w(373) - 2, 280), (_w(373) - 2, ZW - 8), (_w(424), ZW - 8), (_w(429) - 2, 266)]
+            # pel davant de la bomba de sentina: entre la bomba i el quadre no hi ha lloc per a una persona (433)
+            + _volta_girat(PUMP[0], PUMP[1], 82, 30, PUMP[2]) + [(_w(540), 254), (_w(570), 254), (_w(576) - 2, ZW - 10), (_w(621) + 2, ZW - 10),
              (_w(625), 262), (XR - 18, 248)]
             + [(x, _z_a_v(x, V_PROP)) for x in (XR - 18, 450, 380, 300, 220, 150, 100)] + [(52, _z_a_v(52, V_PROP))])
 _WALK = [_p(x, z) for x, z in WALK_MON]
@@ -948,13 +956,6 @@ _V_FONS, _V_PROP = min(v for _, v in _WALK), max(v for _, v in _WALK)
 
 def _forat(x0, x1, z0, z1):
     return [_p(x0, z1), _p(x1, z1), _p(x1, z0), _p(x0, z0)]
-
-
-def _forat_girat(cx, cz, w, d, a):
-    c, s = math.cos(a), math.sin(a)
-    pts = [(cx + lx * c - lz * s, cz + lx * s + lz * c) for lx, lz in ((-w / 2, d / 2), (w / 2, d / 2), (w / 2, -d / 2),
-                                                                     (-w / 2, -d / 2))]
-    return [_p(x, z) for x, z in pts]
 
 
 _VX, _VZ = VALVE
@@ -983,10 +984,10 @@ GEOMETRIA = {
         'motor': {'rect': _caixa_mon(_ex(163), _ex(366), 0, _ey(93), EZ[0], EZ[1]), 'walk': _p(_ex(262), EZ[0] - 24)},
         'porta_rebost': {'rect': _rect_mon((_w(373), _y(72), ZW), (_w(419), 0, ZW)), 'walk': _p(_w(396), ZW - 20)},
         'generador': {'rect': _rect_mon((_w(437), _y(37), ZW - 24), (_w(555), MEZZ_H, ZW - 24)),
-                      'walk': _p(_w(490), ZW - 46)},
+                      'walk': (385, 224)},   # davant de la bomba (433)
         'quadre': {'rect': _caixa_mon(_w(429), _w(495), 0, _y(111), ZW - 26, ZW), 'walk': (422, 193)},   # al costat: davant tapava la brida (309)
-        'sensor': {'rect': _rect_mon((_w(493), _y(109), ZW), (_w(515), _y(200), ZW)), 'walk': _p(_w(504), ZW - 44)},
-        'vies': {'rect': _rect_mon((_w(509), _y(176), ZW), (_w(528), _y(200), ZW)), 'walk': _p(_w(520), ZW - 44)},
+        'sensor': {'rect': _rect_mon((_w(493), _y(109), ZW), (_w(515), _y(200), ZW)), 'walk': (424, 206)},   # al costat: es veuen el sensor i el cable (433)
+        'vies': {'rect': _rect_mon((_w(509), _y(176), ZW), (_w(528), _y(200), ZW)), 'walk': (434, 205)},
         'separador': {'rect': _rect_mon((_w(526), _y(112), ZW - 20), (_w(567), 0, ZW - 20)), 'walk': _p(_w(548), ZW - 44)},
         'porta_taller': {'rect': _rect_mon((_w(571), _y(67), ZW), (_w(639), 0, ZW)), 'walk': _p(_w(599), ZW - 18)},
         'valvula': {'rect': _caixa_mon(_VX - 34, _VX + 34, 0, 62, _VZ - 16, _VZ + 16), 'walk': _p(_VX + 50, _VZ - 6)},
@@ -995,7 +996,7 @@ GEOMETRIA = {
     'spawns': {'iri': _p(230, 140), 'vet': _p(360, 170), 'bastida': _p(54, LADDER[2] + 8),   # dret al peu de l'escala
                'diu': _p(*DIU_)},
     'walkable': _WALK,
-    'forats': [_forat(_VX - 36, _VX + 36, _VZ - 18, _VZ + 18), _forat_girat(PUMP[0], PUMP[1], 82, 30, PUMP[2])],
+    'forats': [_forat(_VX - 36, _VX + 36, _VZ - 18, _VZ + 18)],
     'floorSquash': 0.42,
     # L'ombra de contacte: la llum dominant és la bombeta de davant el motor (el punt del terra just a sota).
     'characterShadow': {'enabled': True, 'color': '#04080a', 'alpha': 0.45, 'squash': 0.42, 'core': 0.6,
