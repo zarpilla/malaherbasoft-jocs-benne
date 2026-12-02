@@ -545,6 +545,9 @@ def _escala_v(v):
             hi = z
     return round(CAM.escala((240, 0, (lo + hi) / 2)), 3)
 
+PLA_XY = _p(318, 232)                              # on és la Pla: a la paret del fons, darrere la maqueta
+
+
 def _walk():
     """El terra on es camina, amb l'escriptori retallat del contorn (tasca 311): era un forat, i entre el forat i la
     paret del fons quedava una franja on la Vet es ficava darrere l'escriptori (només se li veia el cap)."""
@@ -552,7 +555,11 @@ def _walk():
     x0, y0 = _WALK_SALA[0]
     x1, y1 = _WALK_SALA[1]
     paret = lambda x: round(y0 + (y1 - y0) * (x - x0) / (x1 - x0))
-    return [(x0, y0), d, a, b, c, (c[0] + 12, paret(c[0] + 12))] + _WALK_SALA[1:]
+    # Davant la Pla (que fa guàrdia a la paret del fons, darrere la maqueta) la vora de dalt baixa: si no, en clicar la
+    # paret la Vet s'hi enganxava a l'esquena, tapada (417). Per davant d'ella s'hi passa igual, cap a l'altaveu.
+    px, py = PLA_XY
+    pla = [(px - 26, paret(px - 26)), (px - 18, py + 6), (px + 20, py + 6), (px + 28, paret(px + 28))]
+    return [(x0, y0), d, a, b, c, (c[0] + 12, paret(c[0] + 12))] + pla + _WALK_SALA[1:]
 
 
 _WALK = _walk()
@@ -568,7 +575,7 @@ GEOMETRIA = {
         'altaveu': {'rect': _caixa_rect(ALTAVEU[0], ALTAVEU[1], ALTAVEU[2], ALTAVEU[3], ALTAVEU[4] + CAIXA[4], CAIXA[5]),
                     'walk': (420, 176)},   # (242) a la dreta de l'arbre Wi-Fi, per darrere la maqueta (l'únic accés): sota la copa no
     },
-    'spawns': {'vet': (250, 228), 'pla': _p(318, 232)},  # la Vet, davant de l'escriptori (a l'entrada la taparien les caixes)
+    'spawns': {'vet': (250, 228), 'pla': PLA_XY},  # la Vet, davant de l'escriptori (a l'entrada la taparien les caixes)
     'walkable': _WALK,
     'forats': [_sota(*MAQUETA[:4], MAQUETA[5]),
                _sota(*CAIXA[:4], CAIXA[5], marge=6)],
