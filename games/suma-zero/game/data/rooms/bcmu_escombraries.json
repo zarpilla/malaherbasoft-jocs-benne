@@ -1059,7 +1059,38 @@
                 {
                   "who": "neta",
                   "walk": "bosses"
+                }
+              ]
+            },
+            {
+              "who": "neta",
+              "text": "sala.bcmu_escombraries.conducte.neta2",
+              "sound": "robot_atura",
+              "stageAfter": [
+                {
+                  "who": "neta",
+                  "walk": {
+                    "x": 262,
+                    "y": 206
+                  }
                 },
+                {
+                  "who": "neta",
+                  "walk": {
+                    "x": 176,
+                    "y": 200
+                  }
+                },
+                {
+                  "who": "neta",
+                  "walk": "porta"
+                },
+                {
+                  "who": "neta",
+                  "visible": false
+                }
+              ],
+              "stage": [
                 {
                   "prop": "bosses_plenes",
                   "visible": false
@@ -1073,22 +1104,12 @@
                 },
                 {
                   "who": "neta",
-                  "face": "L"
-                }
-              ]
-            },
-            {
-              "who": "neta",
-              "text": "sala.bcmu_escombraries.conducte.neta2",
-              "sound": "robot_atura",
-              "stageAfter": [
-                {
-                  "who": "neta",
-                  "walk": "porta"
+                  "face": "U",
+                  "hold": 0.6
                 },
                 {
                   "who": "neta",
-                  "visible": false
+                  "face": "L"
                 }
               ]
             },
