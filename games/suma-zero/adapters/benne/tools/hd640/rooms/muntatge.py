@@ -473,11 +473,12 @@ def caixer(cv, x0, y0, x1, y1):
     fill(cv, ax0 + 9, ay0 + 11, ax1 - 9, ay0 + 42, (24, 26, 32))                # el marc de la pantalla
     fill(cv, ax0 + 11, ay0 + 13, ax1 - 11, ay0 + 40, (6, 30, 16))              # la pantalla, en verd
     text(cv, 'SALDO', ax0 + 14, ay0 + 16, None, 0, lit=0, flat=(70, 200, 120))
-    if REPARTIT:
-        big_text(cv, '12.195', ax0 + 13, ay0 + 26, GREEN_T, 2, bevel=False)
-        text(cv, '€', ax0 + 13 + text_width('12.195') * 2 + 2, ay0 + 31, None, 0, lit=0, flat=GREEN_T)
+    if REPARTIT:                                                                # (amb cèntims: gran, no hi cap)
+        text(cv, QUANT, (ax0 + ax1) // 2 - text_width(QUANT) // 2 + 1, ay0 + 28, None, 0, lit=0, flat=GREEN_T)
     else:
-        big_text(cv, '12€', ax0 + 17, ay0 + 24, GREEN_T, 3)
+        num = QUANT.removesuffix(' €')
+        w = big_text(cv, num, ax0 + 14, ay0 + 27, GREEN_T, 2, bevel=False)
+        text(cv, '€', ax0 + 14 + w + 2, ay0 + 31, None, 0, lit=0, flat=GREEN_T)
     cv.glow((ax0 + ax1) // 2, ay0 + 27, 35, (80, 255, 150), 0.25)
     for k in range(3):                                                          # els botons del costat
         cv.hline(ax0 + 5, ax0 + 8, ay0 + 18 + k * 7, [(150, 154, 160)], 0, lit=0)
@@ -508,7 +509,7 @@ def caixer(cv, x0, y0, x1, y1):
     cv.disc(wx + 9, y1 - 24, 7, 1.8, [(180, 184, 190)], 0, lit=0)
     cv.hline(wx + 3, wx + 15, y1 - 25, [(220, 224, 230)], 0, lit=0)
     cv.flat(wx - 7, y1 - 20, (240, 220, 120))
-    tag(cv, wx - 11, y0 + 7, 'SOU: 12.195 €' if REPARTIT else 'SOU: 12 €')
+    tag(cv, wx - 11, y0 + 7, f'SOU: {QUANT}')
 
 
 def mapa(cv, x0, y0, x1, y1, t=0):
@@ -584,7 +585,7 @@ def header(cv, cursor=True, colon=True):
 
 
 def views():
-    tot = '8.200.000.000 X 12.195 €' if REPARTIT else '8.200.000.000 X 12 €'
+    tot = f'8.200.000.000 X {QUANT}'
     return [(monaco, 'MÒNACO', QUANT), (nova_york, 'NOVA YORK', QUANT), (ginebra, 'GINEBRA', QUANT),
             (propina, 'BAR LA PROPINA', QUANT), (caixer, 'CAIXER', QUANT), (mapa, 'EL MÓN', tot)]
 

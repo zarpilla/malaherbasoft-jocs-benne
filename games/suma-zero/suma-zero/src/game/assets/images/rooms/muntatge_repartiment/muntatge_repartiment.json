@@ -23,7 +23,7 @@
     },
     "muntatge_repartiment 1.aseprite": {
       "frame": {
-        "x": 3262,
+        "x": 3260,
         "y": 0,
         "w": 1,
         "h": 1
@@ -44,10 +44,10 @@
     },
     "muntatge_repartiment 2.aseprite": {
       "frame": {
-        "x": 3042,
+        "x": 3040,
         "y": 0,
         "w": 220,
-        "h": 88
+        "h": 86
       },
       "rotated": false,
       "trimmed": true,
@@ -55,7 +55,7 @@
         "x": 420,
         "y": 147,
         "w": 220,
-        "h": 88
+        "h": 86
       },
       "sourceSize": {
         "w": 640,
@@ -109,15 +109,15 @@
       "frame": {
         "x": 2499,
         "y": 0,
-        "w": 228,
+        "w": 227,
         "h": 233
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 325,
+        "x": 326,
         "y": 23,
-        "w": 228,
+        "w": 227,
         "h": 233
       },
       "sourceSize": {
@@ -128,17 +128,17 @@
     },
     "muntatge_repartiment 6.aseprite": {
       "frame": {
-        "x": 2727,
+        "x": 2726,
         "y": 0,
-        "w": 315,
+        "w": 314,
         "h": 233
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 325,
+        "x": 326,
         "y": 23,
-        "w": 315,
+        "w": 314,
         "h": 233
       },
       "sourceSize": {
@@ -196,7 +196,7 @@
     "image": "muntatge_repartiment.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3263,
+      "w": 3261,
       "h": 360
     },
     "scale": "1",
