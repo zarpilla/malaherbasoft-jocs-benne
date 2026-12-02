@@ -97,14 +97,14 @@ def _llums():
 
 # ─── Les textures: el dibuix pla de sempre ───────────────────────────────────
 
-def _paret(capsule=None, needle=0):
+def _paret(capsule=None, needle=0, oberta=False):
     """Les parets planes, de cara: marbre, arrimador, apliques, l'ascensor, el tub, els quadres, el diploma i la
     porta del Director (sense els mobles: són volums)."""
     cv = Canvas(light=TEX_LIGHT)
     PL.wall(cv)
     for sx in PL.SCONCES:
         PL.sconce(cv, sx)
-    PL.elevator(cv, needle)
+    PL.elevator(cv, needle, oberta)
     tub_station(cv, *PL.TUB, capsule=capsule)
     PL.paintings(cv)
     PL.employee(cv)
@@ -400,7 +400,14 @@ def _decorat(*estat):
     return draw
 
 
-PROPS = {'factura': _decorat('factura')}
+def _ascensor_obert(cv):
+    """Les portes de l'ascensor obertes, amb la cabina (tasca 385)."""
+    img, _ = _render(tex={**_textures(), 'paret': _paret(oberta=True)})
+    cv.img.alpha_composite(_diff(_amb_llum(img), _base_llum()))
+    cv.P = cv.img.load()
+
+
+PROPS = {'factura': _decorat('factura'), 'ascensor_obert': _ascensor_obert}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────

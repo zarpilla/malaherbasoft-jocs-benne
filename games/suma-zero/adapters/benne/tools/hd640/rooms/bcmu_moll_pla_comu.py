@@ -28,6 +28,7 @@ from hd.rooms.bcmu_moll import (BLOCKW, FLOORC, STEEL, SKYD, LAKE, HILL, STONE, 
                                 BOXC, TYRE, OVERALL, CAPM)
 from hd.characters import BOOT, SKIN_PALE, SKIN_VET, SKIN_FOSCA, SKIN_RUDDY, HAIR_BROWN, HAIR_COPPER
 from hd.personatges import hair_cap
+from hd640.rooms.bcmu_cabina import cabina
 from hd640.rooms.bcmu import CONCB, NAVYB, BRASS, logo
 import hd640.draw_characters as DC
 import hd.characters as C
@@ -518,8 +519,9 @@ def coffee_machine(cv):
 
 # ─── L'ascensor de servei ──────────────────────────────────────────────────
 
-def elevator(cv):
-    """L'ascensor de servei: marc d'acer, portes rascades, l'indicador de plantes, el lector i l'adhesiu."""
+def elevator(cv, oberta=False):
+    """L'ascensor de servei: marc d'acer, portes rascades, l'indicador de plantes, el lector i l'adhesiu.
+    `oberta`: les portes obertes (amb l'adhesiu, que hi va enganxat), i la cabina d'acer amb la barana."""
     x0, y0, x1, y1 = 533, 53, 613, FLOOR_Y
     obox(cv, x0, y0, x1, y1, STEEL, 3.0, top=0.8)
     for by in range(y0 + 6, y1, 20):                                     # els cargols del marc
@@ -543,13 +545,17 @@ def elevator(cv):
         cv.hline(sx + 1, sx + 7, sy + 1, STEEL, 5.2)
     cv.vline(573, y0 + 19, y1, STEEL, 1.0)
     cv.rect(539, y1 - 3, 603, y1, STEEL, 2.2)                            # el llindar
+    if oberta:
+        cabina(cv, 539, y0 + 19, 603, y1 - 1, STEEL, YELH, STEEL, STEEL, llum=(220, 236, 255), lvl=3.2)
     # l'adhesiu groc
-    obox(cv, 543, 96, 600, 123, YELH, 3.6)
-    cv.rect(544, 97, 599, 97, YELH, 4.4)
-    for k, word in enumerate(('NOMÉS', 'PERSONAL', 'AUTORITZAT')):
-        text(cv, word, 572 - text_width(word) // 2, 100 + k * 8 - (1 if k == 0 else 0), [(30, 20, 0)], 0, flat=(30, 20, 0))
-    cv.put(599, 122, YELH, 1.6)                                          # la cantonada que es desenganxa
-    cv.put(598, 122, YELH, 4.8)
+    if not oberta:
+        obox(cv, 543, 96, 600, 123, YELH, 3.6)
+        cv.rect(544, 97, 599, 97, YELH, 4.4)
+        for k, word in enumerate(('NOMÉS', 'PERSONAL', 'AUTORITZAT')):
+            text(cv, word, 572 - text_width(word) // 2, 100 + k * 8 - (1 if k == 0 else 0), [(30, 20, 0)], 0,
+                 flat=(30, 20, 0))
+        cv.put(599, 122, YELH, 1.6)                                      # la cantonada que es desenganxa
+        cv.put(598, 122, YELH, 4.8)
     # el lector de targetes, al muntant dret
     obox(cv, 604, 117, 612, 144, PLASTIC, 1.6)
     cv.rect(606, 121, 610, 128, [(10, 10, 14), (40, 40, 50)], 0.6)

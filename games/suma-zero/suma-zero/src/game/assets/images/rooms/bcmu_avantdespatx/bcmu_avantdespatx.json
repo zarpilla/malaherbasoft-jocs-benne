@@ -44,6 +44,27 @@
     },
     "bcmu_avantdespatx 2.aseprite": {
       "frame": {
+        "x": 1280,
+        "y": 0,
+        "w": 70,
+        "h": 129
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 90,
+        "y": 28,
+        "w": 70,
+        "h": 129
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_avantdespatx 3.aseprite": {
+      "frame": {
         "x": 281,
         "y": 360,
         "w": 7,
@@ -63,7 +84,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 3.aseprite": {
+    "bcmu_avantdespatx 4.aseprite": {
       "frame": {
         "x": 227,
         "y": 360,
@@ -84,7 +105,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 4.aseprite": {
+    "bcmu_avantdespatx 5.aseprite": {
       "frame": {
         "x": 235,
         "y": 360,
@@ -105,7 +126,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 5.aseprite": {
+    "bcmu_avantdespatx 6.aseprite": {
       "frame": {
         "x": 220,
         "y": 360,
@@ -126,7 +147,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 6.aseprite": {
+    "bcmu_avantdespatx 7.aseprite": {
       "frame": {
         "x": 242,
         "y": 360,
@@ -147,7 +168,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 7.aseprite": {
+    "bcmu_avantdespatx 8.aseprite": {
       "frame": {
         "x": 249,
         "y": 360,
@@ -168,7 +189,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 8.aseprite": {
+    "bcmu_avantdespatx 9.aseprite": {
       "frame": {
         "x": 288,
         "y": 360,
@@ -182,27 +203,6 @@
         "y": 0,
         "w": 7,
         "h": 3
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "bcmu_avantdespatx 9.aseprite": {
-      "frame": {
-        "x": 307,
-        "y": 360,
-        "w": 1,
-        "h": 1
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -1808,18 +1808,18 @@
     },
     "bcmu_avantdespatx 86.aseprite": {
       "frame": {
-        "x": 302,
+        "x": 307,
         "y": 360,
-        "w": 5,
-        "h": 2
+        "w": 1,
+        "h": 1
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 124,
-        "y": 12,
-        "w": 5,
-        "h": 2
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -1850,18 +1850,18 @@
     },
     "bcmu_avantdespatx 88.aseprite": {
       "frame": {
-        "x": 295,
+        "x": 302,
         "y": 360,
-        "w": 7,
-        "h": 3
+        "w": 5,
+        "h": 2
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 122,
-        "y": 11,
-        "w": 7,
-        "h": 3
+        "x": 124,
+        "y": 12,
+        "w": 5,
+        "h": 2
       },
       "sourceSize": {
         "w": 640,
@@ -1913,18 +1913,18 @@
     },
     "bcmu_avantdespatx 91.aseprite": {
       "frame": {
-        "x": 302,
+        "x": 295,
         "y": 360,
-        "w": 5,
-        "h": 2
+        "w": 7,
+        "h": 3
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 124,
-        "y": 12,
-        "w": 5,
-        "h": 2
+        "x": 122,
+        "y": 11,
+        "w": 7,
+        "h": 3
       },
       "sourceSize": {
         "w": 640,
@@ -1955,27 +1955,6 @@
     },
     "bcmu_avantdespatx 93.aseprite": {
       "frame": {
-        "x": 295,
-        "y": 360,
-        "w": 7,
-        "h": 3
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 122,
-        "y": 11,
-        "w": 7,
-        "h": 3
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "bcmu_avantdespatx 94.aseprite": {
-      "frame": {
         "x": 302,
         "y": 360,
         "w": 5,
@@ -1995,20 +1974,41 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 95.aseprite": {
+    "bcmu_avantdespatx 94.aseprite": {
       "frame": {
-        "x": 307,
+        "x": 295,
         "y": 360,
-        "w": 1,
-        "h": 1
+        "w": 7,
+        "h": 3
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 122,
+        "y": 11,
+        "w": 7,
+        "h": 3
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_avantdespatx 95.aseprite": {
+      "frame": {
+        "x": 302,
+        "y": 360,
+        "w": 5,
+        "h": 2
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 124,
+        "y": 12,
+        "w": 5,
+        "h": 2
       },
       "sourceSize": {
         "w": 640,
@@ -2081,27 +2081,6 @@
     },
     "bcmu_avantdespatx 99.aseprite": {
       "frame": {
-        "x": 302,
-        "y": 360,
-        "w": 5,
-        "h": 2
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 124,
-        "y": 12,
-        "w": 5,
-        "h": 2
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "bcmu_avantdespatx 100.aseprite": {
-      "frame": {
         "x": 307,
         "y": 360,
         "w": 1,
@@ -2114,6 +2093,27 @@
         "y": 0,
         "w": 1,
         "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_avantdespatx 100.aseprite": {
+      "frame": {
+        "x": 302,
+        "y": 360,
+        "w": 5,
+        "h": 2
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 124,
+        "y": 12,
+        "w": 5,
+        "h": 2
       },
       "sourceSize": {
         "w": 640,
@@ -2144,18 +2144,18 @@
     },
     "bcmu_avantdespatx 102.aseprite": {
       "frame": {
-        "x": 1280,
-        "y": 0,
-        "w": 203,
-        "h": 76
+        "x": 307,
+        "y": 360,
+        "w": 1,
+        "h": 1
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 254,
-        "y": 67,
-        "w": 203,
-        "h": 76
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -2165,7 +2165,7 @@
     },
     "bcmu_avantdespatx 103.aseprite": {
       "frame": {
-        "x": 1483,
+        "x": 1350,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2186,7 +2186,7 @@
     },
     "bcmu_avantdespatx 104.aseprite": {
       "frame": {
-        "x": 1686,
+        "x": 1553,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2207,7 +2207,7 @@
     },
     "bcmu_avantdespatx 105.aseprite": {
       "frame": {
-        "x": 1889,
+        "x": 1756,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2228,7 +2228,7 @@
     },
     "bcmu_avantdespatx 106.aseprite": {
       "frame": {
-        "x": 2092,
+        "x": 1959,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2249,7 +2249,7 @@
     },
     "bcmu_avantdespatx 107.aseprite": {
       "frame": {
-        "x": 2295,
+        "x": 2162,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2270,7 +2270,7 @@
     },
     "bcmu_avantdespatx 108.aseprite": {
       "frame": {
-        "x": 2498,
+        "x": 2365,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2291,7 +2291,7 @@
     },
     "bcmu_avantdespatx 109.aseprite": {
       "frame": {
-        "x": 2701,
+        "x": 2568,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2312,7 +2312,7 @@
     },
     "bcmu_avantdespatx 110.aseprite": {
       "frame": {
-        "x": 2904,
+        "x": 2771,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2333,7 +2333,7 @@
     },
     "bcmu_avantdespatx 111.aseprite": {
       "frame": {
-        "x": 3107,
+        "x": 2974,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2354,7 +2354,7 @@
     },
     "bcmu_avantdespatx 112.aseprite": {
       "frame": {
-        "x": 3310,
+        "x": 3177,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2375,28 +2375,7 @@
     },
     "bcmu_avantdespatx 113.aseprite": {
       "frame": {
-        "x": 3513,
-        "y": 0,
-        "w": 202,
-        "h": 76
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 255,
-        "y": 67,
-        "w": 202,
-        "h": 76
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "bcmu_avantdespatx 114.aseprite": {
-      "frame": {
-        "x": 3715,
+        "x": 3380,
         "y": 0,
         "w": 203,
         "h": 76
@@ -2415,7 +2394,49 @@
       },
       "duration": 100
     },
+    "bcmu_avantdespatx 114.aseprite": {
+      "frame": {
+        "x": 3583,
+        "y": 0,
+        "w": 202,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 255,
+        "y": 67,
+        "w": 202,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
     "bcmu_avantdespatx 115.aseprite": {
+      "frame": {
+        "x": 3785,
+        "y": 0,
+        "w": 203,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 254,
+        "y": 67,
+        "w": 203,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_avantdespatx 116.aseprite": {
       "frame": {
         "x": 0,
         "y": 360,
@@ -2436,7 +2457,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 116.aseprite": {
+    "bcmu_avantdespatx 117.aseprite": {
       "frame": {
         "x": 184,
         "y": 360,
@@ -2457,7 +2478,7 @@
       },
       "duration": 100
     },
-    "bcmu_avantdespatx 117.aseprite": {
+    "bcmu_avantdespatx 118.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -2485,7 +2506,7 @@
     "image": "bcmu_avantdespatx.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3918,
+      "w": 3988,
       "h": 434
     },
     "scale": "1",
@@ -2505,51 +2526,58 @@
         "color": "#000000ff"
       },
       {
-        "name": "tub",
+        "name": "ascensor_obert",
         "from": 2,
-        "to": 61,
+        "to": 2,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "tub",
+        "from": 3,
+        "to": 62,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "agulla",
-        "from": 62,
-        "to": 101,
+        "from": 63,
+        "to": 102,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "ficus",
-        "from": 102,
-        "to": 113,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_ficus",
-        "from": 114,
+        "from": 103,
         "to": 114,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_taula",
+        "name": "davant_ficus",
         "from": 115,
         "to": 115,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_cadira",
+        "name": "davant_taula",
         "from": 116,
         "to": 116,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_cadira",
         "from": 117,
         "to": 117,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 118,
+        "to": 118,
         "direction": "forward",
         "color": "#000000ff"
       }

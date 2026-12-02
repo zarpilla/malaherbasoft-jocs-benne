@@ -24,6 +24,7 @@ from hd.pix import Light, W, H, hr, WALNUT
 from hd.rooms.comu import obox, outline, text, text_width, SHEET
 from hd.rooms.pis_cuina import outline_poly
 from hd.rooms.bcmu_vestibul import CREAM, DARKM, LEAF
+from hd640.rooms.bcmu_cabina import cabina
 from hd640.rooms.bcmu import MARBLE, BRASS, MAHOG, CARPET, marble, logo, tub_station
 
 from hd.pix import Canvas  # noqa: E402  (a 1×, com la sala en 3D)
@@ -132,7 +133,7 @@ def floor(cv):
 
 # ─── L'ascensor ────────────────────────────────────────────────────────────
 
-def elevator(cv, needle=0):
+def elevator(cv, needle=0, oberta=False):
     """Portes daurades art déco (com al vestíbul), amb l'indicador d'agulla al màxim: la planta noble.
 
     `needle`: quants graus recula l'agulla des del màxim (per a l'animació: tremola, però no baixa mai)."""
@@ -151,6 +152,8 @@ def elevator(cv, needle=0):
         cv.rect(lx0 + 4, 136, lx1 - 4, 137, BRASS, 2.4)
         cv.rect(lx0 + 4, y1 - 14, lx1 - 4, y1 - 5, BRASS, lambda x, y: 2.8 + (1.2 if y == y1 - 14 else 0))   # el sòcol de puntades
     cv.vline((x0 + x1) // 2, y0, y1, BRASS, 1.0)
+    if oberta:                                                        # la cabina, com la del vestíbul
+        cabina(cv, x0, y0, x1, y1, MAHOG, BRASS, CARPET, BRASS)
     outline(cv, x0, y0, x1, y1, BRASS)
     # l'indicador d'agulla, a dalt de tot
     cx, cy = (x0 + x1) // 2, 45

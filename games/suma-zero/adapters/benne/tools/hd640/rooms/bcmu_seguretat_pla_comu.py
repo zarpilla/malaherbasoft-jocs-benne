@@ -23,6 +23,7 @@ from hd.rooms.bar_sala import STEELB, SLATE
 from hd.rooms.pis_cuina import outline_poly
 from hd.rooms.aeroport_terminal import CHROME
 from hd.rooms.bcmu_seguretat import ACOUSTIC, TILEF, CONSOLE, FOIL, LEAF, POT, WATER, LEDR, PLASTICR  # noqa: F401
+from hd640.rooms.bcmu_cabina import cabina
 from hd640.rooms.bcmu import BRASS, MAHOG, NAVYB, SCREENB, CONCB, GLASSB, tub_station, logo
 
 Canvas1x = Canvas                                   # (a 1×, com la sala en 3D)
@@ -80,8 +81,9 @@ def floor(cv):
 
 # ─── L'ascensor i el tub ───────────────────────────────────────────────────
 
-def lift(cv):
-    """L'ascensor: marc de llautó (la casa), portes d'acer raspallat i l'indicador de planta."""
+def lift(cv, oberta=False):
+    """L'ascensor: marc de llautó (la casa), portes d'acer raspallat i l'indicador de planta. `oberta`: les portes
+    obertes, amb la cabina."""
     x0, y0, x1, y1 = 75, 53, 144, FLOOR_Y
     obox(cv, x0 - 5, y0 - 5, x1 + 5, y1, BRASS, 2.6)
     cv.hline(x0 - 4, x1 + 4, y0 - 4, BRASS, 3.6)
@@ -95,6 +97,8 @@ def lift(cv):
     cv.tint(x0 + 1, y0, x1 - 1, y1 - 1, (120, 230, 240), lambda x, y: 0.06 if (x - x0) % 34 < 6 else 0)   # el reflex dels monitors
     outline(cv, x0, y0, x1, y1, SLATE)
     cv.hline(x0, x1, y1 - 1, SLATE, 1.2)                                  # el carril de terra
+    if oberta:
+        cabina(cv, x0, y0, x1, y1 - 1, MAHOG, BRASS, SLATE, STEELB)
     # l'indicador: «-1» en ambre
     obox(cv, cx - 13, y0 - 21, cx + 13, y0 - 8, MAHOG, 1.4)
     cv.rect(cx - 11, y0 - 19, cx + 11, y0 - 10, [(30, 10, 6)], 0, lit=0)

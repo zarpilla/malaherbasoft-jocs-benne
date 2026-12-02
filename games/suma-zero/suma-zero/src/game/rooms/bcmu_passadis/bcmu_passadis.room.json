@@ -545,6 +545,17 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "ascensor_obert",
+      "tag": "ascensor_obert",
+      "animations": {
+        "ascensor_obert": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

@@ -23,7 +23,7 @@
     },
     "bcmu_seguretat 1.aseprite": {
       "frame": {
-        "x": 2048,
+        "x": 2201,
         "y": 360,
         "w": 189,
         "h": 131
@@ -44,7 +44,7 @@
     },
     "bcmu_seguretat 2.aseprite": {
       "frame": {
-        "x": 1500,
+        "x": 1653,
         "y": 360,
         "w": 180,
         "h": 165
@@ -65,7 +65,7 @@
     },
     "bcmu_seguretat 3.aseprite": {
       "frame": {
-        "x": 1859,
+        "x": 2012,
         "y": 360,
         "w": 189,
         "h": 163
@@ -86,7 +86,7 @@
     },
     "bcmu_seguretat 4.aseprite": {
       "frame": {
-        "x": 1680,
+        "x": 1833,
         "y": 360,
         "w": 179,
         "h": 165
@@ -107,7 +107,7 @@
     },
     "bcmu_seguretat 5.aseprite": {
       "frame": {
-        "x": 1859,
+        "x": 2012,
         "y": 360,
         "w": 189,
         "h": 163
@@ -128,7 +128,7 @@
     },
     "bcmu_seguretat 6.aseprite": {
       "frame": {
-        "x": 2344,
+        "x": 2497,
         "y": 360,
         "w": 43,
         "h": 27
@@ -149,7 +149,7 @@
     },
     "bcmu_seguretat 7.aseprite": {
       "frame": {
-        "x": 2292,
+        "x": 2445,
         "y": 360,
         "w": 52,
         "h": 29
@@ -170,18 +170,18 @@
     },
     "bcmu_seguretat 8.aseprite": {
       "frame": {
-        "x": 1280,
-        "y": 0,
-        "w": 500,
-        "h": 205
+        "x": 1500,
+        "y": 360,
+        "w": 153,
+        "h": 198
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 140,
-        "y": 0,
-        "w": 500,
-        "h": 205
+        "x": 132,
+        "y": 3,
+        "w": 153,
+        "h": 198
       },
       "sourceSize": {
         "w": 640,
@@ -191,7 +191,7 @@
     },
     "bcmu_seguretat 9.aseprite": {
       "frame": {
-        "x": 1780,
+        "x": 1280,
         "y": 0,
         "w": 500,
         "h": 205
@@ -212,7 +212,7 @@
     },
     "bcmu_seguretat 10.aseprite": {
       "frame": {
-        "x": 2280,
+        "x": 1780,
         "y": 0,
         "w": 500,
         "h": 205
@@ -233,7 +233,7 @@
     },
     "bcmu_seguretat 11.aseprite": {
       "frame": {
-        "x": 2780,
+        "x": 2280,
         "y": 0,
         "w": 500,
         "h": 205
@@ -254,7 +254,7 @@
     },
     "bcmu_seguretat 12.aseprite": {
       "frame": {
-        "x": 3280,
+        "x": 2780,
         "y": 0,
         "w": 500,
         "h": 205
@@ -275,8 +275,8 @@
     },
     "bcmu_seguretat 13.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
+        "x": 3280,
+        "y": 0,
         "w": 500,
         "h": 205
       },
@@ -296,7 +296,7 @@
     },
     "bcmu_seguretat 14.aseprite": {
       "frame": {
-        "x": 500,
+        "x": 0,
         "y": 360,
         "w": 500,
         "h": 205
@@ -317,7 +317,7 @@
     },
     "bcmu_seguretat 15.aseprite": {
       "frame": {
-        "x": 1000,
+        "x": 500,
         "y": 360,
         "w": 500,
         "h": 205
@@ -338,7 +338,28 @@
     },
     "bcmu_seguretat 16.aseprite": {
       "frame": {
-        "x": 2237,
+        "x": 1000,
+        "y": 360,
+        "w": 500,
+        "h": 205
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 140,
+        "y": 0,
+        "w": 500,
+        "h": 205
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_seguretat 17.aseprite": {
+      "frame": {
+        "x": 2390,
         "y": 360,
         "w": 55,
         "h": 74
@@ -357,7 +378,7 @@
       },
       "duration": 100
     },
-    "bcmu_seguretat 17.aseprite": {
+    "bcmu_seguretat 18.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -447,23 +468,30 @@
         "color": "#000000ff"
       },
       {
-        "name": "monitors",
+        "name": "ascensor_obert",
         "from": 8,
-        "to": 15,
+        "to": 8,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_cadira",
-        "from": 16,
+        "name": "monitors",
+        "from": 9,
         "to": 16,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_cadira",
         "from": 17,
         "to": 17,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 18,
+        "to": 18,
         "direction": "forward",
         "color": "#000000ff"
       }

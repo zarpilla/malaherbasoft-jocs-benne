@@ -13,6 +13,44 @@
       "lines": [
         {
           "who": "narrator",
+          "text": "",
+          "if": {
+            "flag": "en_ascensor"
+          },
+          "effects": [
+            {
+              "setFlag": "en_ascensor",
+              "value": false
+            }
+          ],
+          "stage": [
+            {
+              "who": "player",
+              "at": "ascensor",
+              "face": "D",
+              "visible": true
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": true,
+              "hold": 1.0
+            },
+            {
+              "who": "player",
+              "walk": {
+                "x": 262,
+                "y": 214
+              }
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": false,
+              "hold": 0.3
+            }
+          ]
+        },
+        {
+          "who": "narrator",
           "text": "sala.bcmu_seguretat.virus1"
         },
         {
@@ -55,6 +93,10 @@
           "text": "sala.bcmu_seguretat.arribada1",
           "stage": [
             {
+              "prop": "ascensor_obert",
+              "visible": true
+            },
+            {
               "who": "bonfill",
               "at": "ascensor",
               "visible": true,
@@ -82,6 +124,10 @@
                 "x": 330,
                 "y": 238
               }
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": false
             }
           ]
         },
@@ -102,8 +148,23 @@
               "walk": "ascensor"
             },
             {
+              "prop": "ascensor_obert",
+              "visible": true,
+              "hold": 0.3
+            },
+            {
+              "who": "bonfill",
+              "face": "L",
+              "hold": 0.3
+            },
+            {
               "who": "bonfill",
               "visible": false
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": false,
+              "hold": 0.3
             }
           ]
         },
@@ -124,6 +185,59 @@
             "flag": "iri_a_llibre"
           },
           "sound": "auricular"
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "en_ascensor",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "ascensor",
+      "verb": "*",
+      "if": {
+        "flag": "en_ascensor"
+      },
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "",
+          "if": {
+            "flag": "en_ascensor"
+          },
+          "effects": [
+            {
+              "setFlag": "en_ascensor",
+              "value": false
+            }
+          ],
+          "stage": [
+            {
+              "who": "player",
+              "at": "ascensor",
+              "face": "D",
+              "visible": true
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": true,
+              "hold": 1.0
+            },
+            {
+              "who": "player",
+              "walk": {
+                "x": 262,
+                "y": 214
+              }
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": false,
+              "hold": 0.3
+            }
+          ]
         }
       ]
     }
@@ -598,7 +712,27 @@
             {
               "who": "narrator",
               "text": "sala.bcmu_seguretat.ascensor.noble",
-              "sound": "ascensor"
+              "sound": "ascensor",
+              "stage": [
+                {
+                  "prop": "ascensor_obert",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "face": "L",
+                  "hold": 0.5
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "ascensor_obert",
+                  "visible": false,
+                  "hold": 0.4
+                }
+              ]
             },
             {
               "who": "ballester",
@@ -608,7 +742,12 @@
               }
             }
           ],
-          "goTo": "bcmu_avantdespatx"
+          "goTo": "bcmu_avantdespatx",
+          "effects": [
+            {
+              "setFlag": "en_ascensor"
+            }
+          ]
         },
         {
           "verb": [
@@ -620,13 +759,36 @@
             {
               "who": "narrator",
               "text": "sala.bcmu_seguretat.ascensor.baixa",
-              "sound": "ascensor"
+              "sound": "ascensor",
+              "stage": [
+                {
+                  "prop": "ascensor_obert",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "face": "L",
+                  "hold": 0.5
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "ascensor_obert",
+                  "visible": false,
+                  "hold": 0.4
+                }
+              ]
             }
           ],
           "effects": [
             {
               "setFlag": "vet_a_seguretat",
               "value": false
+            },
+            {
+              "setFlag": "en_ascensor"
             }
           ],
           "goTo": "bcmu_vestibul"
@@ -672,6 +834,11 @@
         ]
       },
       "sota": true
+    },
+    "ascensor_obert": {
+      "visibleIf": {
+        "flag": "ascensor_obert"
+      }
     }
   }
 }

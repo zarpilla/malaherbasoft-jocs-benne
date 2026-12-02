@@ -30,6 +30,7 @@ from hd.rooms.comu import obox, outline, text, text_width, _diff, PLASTIC, SHEET
 from hd.rooms.pis_cuina import outline_poly
 from hd.rooms.bcmu_vestibul import CREAM, DARKM, LEAF, DAY, OIL, DOG, BREAD, HUD_INK  # noqa: F401
 from hd.rooms.proleg_ginebra import BONFILL
+from hd640.rooms.bcmu_cabina import cabina
 from hd640.rooms.bcmu import MARBLE, VEIN, BRASS, MAHOG, NAVYB, CARPET, GLASSB, marble, logo, tub_station  # noqa: F401
 from hd640.draw_characters import person
 
@@ -474,8 +475,9 @@ ASC = (565, 51, 629, FLOOR_Y - 1)
 DIAL = (597, 40)
 
 
-def elevator(cv, needle=0.0):
-    """Portes daurades art déco, amb l'indicador d'agulla a sobre i el botó."""
+def elevator(cv, needle=0.0, oberta=False):
+    """Portes daurades art déco, amb l'indicador d'agulla a sobre i el botó. `oberta`: les portes obertes, amb la
+    cabina (caoba i barana de llautó)."""
     x0, y0, x1, y1 = ASC
     obox(cv, x0 - 4, y0 - 4, x1 + 4, y1, MARBLE, 3.0)
     for lx0, lx1 in ((x0, (x0 + x1) // 2), ((x0 + x1) // 2 + 1, x1)):
@@ -490,6 +492,8 @@ def elevator(cv, needle=0.0):
         cv.rect(lx0 + 4, 64, lx1 - 4, 64, BRASS, 2.6)
         outline(cv, lx0 + 4, 150, lx1 - 4, y1 - 8, BRASS)               # un plafó a baix
     cv.vline((x0 + x1) // 2, y0, y1, BRASS, 1.0)
+    if oberta:
+        cabina(cv, x0, y0, x1, y1, MAHOG, BRASS, CARPET, BRASS)
     outline(cv, x0, y0, x1, y1, BRASS)
     dial(cv, needle)
     obox(cv, x1 + 5, 123, x1 + 9, 139, BRASS, 3.4)                    # el botó

@@ -23,7 +23,7 @@
     },
     "bcmu_vestibul 1.aseprite": {
       "frame": {
-        "x": 2049,
+        "x": 2124,
         "y": 0,
         "w": 145,
         "h": 15
@@ -44,7 +44,7 @@
     },
     "bcmu_vestibul 2.aseprite": {
       "frame": {
-        "x": 2228,
+        "x": 2303,
         "y": 0,
         "w": 6,
         "h": 7
@@ -65,7 +65,7 @@
     },
     "bcmu_vestibul 3.aseprite": {
       "frame": {
-        "x": 2234,
+        "x": 2309,
         "y": 0,
         "w": 5,
         "h": 7
@@ -86,7 +86,7 @@
     },
     "bcmu_vestibul 4.aseprite": {
       "frame": {
-        "x": 2239,
+        "x": 2314,
         "y": 0,
         "w": 5,
         "h": 7
@@ -107,7 +107,7 @@
     },
     "bcmu_vestibul 5.aseprite": {
       "frame": {
-        "x": 1287,
+        "x": 1362,
         "y": 0,
         "w": 14,
         "h": 90
@@ -128,7 +128,7 @@
     },
     "bcmu_vestibul 6.aseprite": {
       "frame": {
-        "x": 1180,
+        "x": 1255,
         "y": 0,
         "w": 15,
         "h": 137
@@ -149,7 +149,7 @@
     },
     "bcmu_vestibul 7.aseprite": {
       "frame": {
-        "x": 2244,
+        "x": 2319,
         "y": 0,
         "w": 5,
         "h": 7
@@ -170,7 +170,7 @@
     },
     "bcmu_vestibul 8.aseprite": {
       "frame": {
-        "x": 2249,
+        "x": 2324,
         "y": 0,
         "w": 5,
         "h": 7
@@ -191,7 +191,7 @@
     },
     "bcmu_vestibul 9.aseprite": {
       "frame": {
-        "x": 2254,
+        "x": 2329,
         "y": 0,
         "w": 5,
         "h": 7
@@ -212,7 +212,7 @@
     },
     "bcmu_vestibul 10.aseprite": {
       "frame": {
-        "x": 2259,
+        "x": 2334,
         "y": 0,
         "w": 5,
         "h": 7
@@ -233,7 +233,7 @@
     },
     "bcmu_vestibul 11.aseprite": {
       "frame": {
-        "x": 2264,
+        "x": 2339,
         "y": 0,
         "w": 5,
         "h": 7
@@ -254,7 +254,7 @@
     },
     "bcmu_vestibul 12.aseprite": {
       "frame": {
-        "x": 2269,
+        "x": 2344,
         "y": 0,
         "w": 5,
         "h": 7
@@ -275,7 +275,7 @@
     },
     "bcmu_vestibul 13.aseprite": {
       "frame": {
-        "x": 2274,
+        "x": 2349,
         "y": 0,
         "w": 5,
         "h": 7
@@ -296,7 +296,7 @@
     },
     "bcmu_vestibul 14.aseprite": {
       "frame": {
-        "x": 2279,
+        "x": 2354,
         "y": 0,
         "w": 5,
         "h": 7
@@ -317,7 +317,7 @@
     },
     "bcmu_vestibul 15.aseprite": {
       "frame": {
-        "x": 2284,
+        "x": 2359,
         "y": 0,
         "w": 5,
         "h": 7
@@ -338,7 +338,7 @@
     },
     "bcmu_vestibul 16.aseprite": {
       "frame": {
-        "x": 2289,
+        "x": 2364,
         "y": 0,
         "w": 5,
         "h": 7
@@ -359,7 +359,7 @@
     },
     "bcmu_vestibul 17.aseprite": {
       "frame": {
-        "x": 2294,
+        "x": 2369,
         "y": 0,
         "w": 5,
         "h": 7
@@ -380,7 +380,7 @@
     },
     "bcmu_vestibul 18.aseprite": {
       "frame": {
-        "x": 2299,
+        "x": 2374,
         "y": 0,
         "w": 5,
         "h": 7
@@ -401,7 +401,7 @@
     },
     "bcmu_vestibul 19.aseprite": {
       "frame": {
-        "x": 2304,
+        "x": 2379,
         "y": 0,
         "w": 6,
         "h": 7
@@ -422,7 +422,7 @@
     },
     "bcmu_vestibul 20.aseprite": {
       "frame": {
-        "x": 2310,
+        "x": 2385,
         "y": 0,
         "w": 5,
         "h": 7
@@ -443,7 +443,7 @@
     },
     "bcmu_vestibul 21.aseprite": {
       "frame": {
-        "x": 2315,
+        "x": 2390,
         "y": 0,
         "w": 5,
         "h": 7
@@ -464,7 +464,7 @@
     },
     "bcmu_vestibul 22.aseprite": {
       "frame": {
-        "x": 2320,
+        "x": 2395,
         "y": 0,
         "w": 5,
         "h": 7
@@ -485,7 +485,7 @@
     },
     "bcmu_vestibul 23.aseprite": {
       "frame": {
-        "x": 1195,
+        "x": 1270,
         "y": 0,
         "w": 92,
         "h": 124
@@ -506,7 +506,28 @@
     },
     "bcmu_vestibul 24.aseprite": {
       "frame": {
-        "x": 2194,
+        "x": 1180,
+        "y": 0,
+        "w": 75,
+        "h": 205
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 490,
+        "y": 55,
+        "w": 75,
+        "h": 205
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_vestibul 25.aseprite": {
+      "frame": {
+        "x": 2269,
         "y": 0,
         "w": 8,
         "h": 10
@@ -525,9 +546,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 25.aseprite": {
+    "bcmu_vestibul 26.aseprite": {
       "frame": {
-        "x": 2221,
+        "x": 2296,
         "y": 0,
         "w": 7,
         "h": 8
@@ -546,30 +567,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 26.aseprite": {
-      "frame": {
-        "x": 2358,
-        "y": 0,
-        "w": 1,
-        "h": 1
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "bcmu_vestibul 27.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2433,
         "y": 0,
         "w": 1,
         "h": 1
@@ -590,7 +590,7 @@
     },
     "bcmu_vestibul 28.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2433,
         "y": 0,
         "w": 1,
         "h": 1
@@ -611,7 +611,28 @@
     },
     "bcmu_vestibul 29.aseprite": {
       "frame": {
-        "x": 2359,
+        "x": 2433,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_vestibul 30.aseprite": {
+      "frame": {
+        "x": 2434,
         "y": 0,
         "w": 5,
         "h": 1
@@ -630,9 +651,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 30.aseprite": {
+    "bcmu_vestibul 31.aseprite": {
       "frame": {
-        "x": 2339,
+        "x": 2414,
         "y": 0,
         "w": 6,
         "h": 3
@@ -651,9 +672,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 31.aseprite": {
+    "bcmu_vestibul 32.aseprite": {
       "frame": {
-        "x": 2325,
+        "x": 2400,
         "y": 0,
         "w": 5,
         "h": 5
@@ -672,9 +693,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 32.aseprite": {
+    "bcmu_vestibul 33.aseprite": {
       "frame": {
-        "x": 2330,
+        "x": 2405,
         "y": 0,
         "w": 2,
         "h": 5
@@ -693,9 +714,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 33.aseprite": {
+    "bcmu_vestibul 34.aseprite": {
       "frame": {
-        "x": 2332,
+        "x": 2407,
         "y": 0,
         "w": 2,
         "h": 5
@@ -714,9 +735,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 34.aseprite": {
+    "bcmu_vestibul 35.aseprite": {
       "frame": {
-        "x": 2334,
+        "x": 2409,
         "y": 0,
         "w": 5,
         "h": 5
@@ -735,9 +756,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 35.aseprite": {
+    "bcmu_vestibul 36.aseprite": {
       "frame": {
-        "x": 2345,
+        "x": 2420,
         "y": 0,
         "w": 6,
         "h": 3
@@ -756,9 +777,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 36.aseprite": {
+    "bcmu_vestibul 37.aseprite": {
       "frame": {
-        "x": 2351,
+        "x": 2426,
         "y": 0,
         "w": 7,
         "h": 2
@@ -777,41 +798,20 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 37.aseprite": {
-      "frame": {
-        "x": 2364,
-        "y": 0,
-        "w": 6,
-        "h": 1
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 537,
-        "y": 45,
-        "w": 6,
-        "h": 1
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "bcmu_vestibul 38.aseprite": {
       "frame": {
-        "x": 1408,
+        "x": 2439,
         "y": 0,
-        "w": 33,
-        "h": 86
+        "w": 6,
+        "h": 1
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 537,
         "y": 45,
-        "w": 33,
-        "h": 86
+        "w": 6,
+        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -821,9 +821,9 @@
     },
     "bcmu_vestibul 39.aseprite": {
       "frame": {
-        "x": 1441,
+        "x": 1483,
         "y": 0,
-        "w": 32,
+        "w": 33,
         "h": 86
       },
       "rotated": false,
@@ -831,7 +831,7 @@
       "spriteSourceSize": {
         "x": 537,
         "y": 45,
-        "w": 32,
+        "w": 33,
         "h": 86
       },
       "sourceSize": {
@@ -842,18 +842,18 @@
     },
     "bcmu_vestibul 40.aseprite": {
       "frame": {
-        "x": 2364,
+        "x": 1516,
         "y": 0,
-        "w": 6,
-        "h": 1
+        "w": 32,
+        "h": 86
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 537,
         "y": 45,
-        "w": 6,
-        "h": 1
+        "w": 32,
+        "h": 86
       },
       "sourceSize": {
         "w": 640,
@@ -863,7 +863,7 @@
     },
     "bcmu_vestibul 41.aseprite": {
       "frame": {
-        "x": 2364,
+        "x": 2439,
         "y": 0,
         "w": 6,
         "h": 1
@@ -884,7 +884,7 @@
     },
     "bcmu_vestibul 42.aseprite": {
       "frame": {
-        "x": 2364,
+        "x": 2439,
         "y": 0,
         "w": 6,
         "h": 1
@@ -905,7 +905,28 @@
     },
     "bcmu_vestibul 43.aseprite": {
       "frame": {
-        "x": 2351,
+        "x": 2439,
+        "y": 0,
+        "w": 6,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 537,
+        "y": 45,
+        "w": 6,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_vestibul 44.aseprite": {
+      "frame": {
+        "x": 2426,
         "y": 0,
         "w": 7,
         "h": 2
@@ -924,9 +945,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 44.aseprite": {
+    "bcmu_vestibul 45.aseprite": {
       "frame": {
-        "x": 2345,
+        "x": 2420,
         "y": 0,
         "w": 6,
         "h": 3
@@ -945,9 +966,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 45.aseprite": {
+    "bcmu_vestibul 46.aseprite": {
       "frame": {
-        "x": 2334,
+        "x": 2409,
         "y": 0,
         "w": 5,
         "h": 5
@@ -966,9 +987,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 46.aseprite": {
+    "bcmu_vestibul 47.aseprite": {
       "frame": {
-        "x": 2332,
+        "x": 2407,
         "y": 0,
         "w": 2,
         "h": 5
@@ -987,9 +1008,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 47.aseprite": {
+    "bcmu_vestibul 48.aseprite": {
       "frame": {
-        "x": 2330,
+        "x": 2405,
         "y": 0,
         "w": 2,
         "h": 5
@@ -1008,9 +1029,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 48.aseprite": {
+    "bcmu_vestibul 49.aseprite": {
       "frame": {
-        "x": 2325,
+        "x": 2400,
         "y": 0,
         "w": 5,
         "h": 5
@@ -1029,9 +1050,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 49.aseprite": {
+    "bcmu_vestibul 50.aseprite": {
       "frame": {
-        "x": 2339,
+        "x": 2414,
         "y": 0,
         "w": 6,
         "h": 3
@@ -1050,9 +1071,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 50.aseprite": {
+    "bcmu_vestibul 51.aseprite": {
       "frame": {
-        "x": 2359,
+        "x": 2434,
         "y": 0,
         "w": 5,
         "h": 1
@@ -1071,9 +1092,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 51.aseprite": {
+    "bcmu_vestibul 52.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2433,
         "y": 0,
         "w": 1,
         "h": 1
@@ -1092,30 +1113,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 52.aseprite": {
-      "frame": {
-        "x": 1649,
-        "y": 0,
-        "w": 29,
-        "h": 27
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 118,
-        "y": 104,
-        "w": 29,
-        "h": 27
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "bcmu_vestibul 53.aseprite": {
       "frame": {
-        "x": 1678,
+        "x": 1724,
         "y": 0,
         "w": 29,
         "h": 27
@@ -1136,18 +1136,18 @@
     },
     "bcmu_vestibul 54.aseprite": {
       "frame": {
-        "x": 1761,
+        "x": 1753,
         "y": 0,
-        "w": 28,
-        "h": 25
+        "w": 29,
+        "h": 27
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 119,
+        "x": 118,
         "y": 104,
-        "w": 28,
-        "h": 25
+        "w": 29,
+        "h": 27
       },
       "sourceSize": {
         "w": 640,
@@ -1157,10 +1157,10 @@
     },
     "bcmu_vestibul 55.aseprite": {
       "frame": {
-        "x": 1874,
+        "x": 1836,
         "y": 0,
         "w": 28,
-        "h": 24
+        "h": 25
       },
       "rotated": false,
       "trimmed": true,
@@ -1168,7 +1168,7 @@
         "x": 119,
         "y": 104,
         "w": 28,
-        "h": 24
+        "h": 25
       },
       "sourceSize": {
         "w": 640,
@@ -1178,10 +1178,10 @@
     },
     "bcmu_vestibul 56.aseprite": {
       "frame": {
-        "x": 1789,
+        "x": 1949,
         "y": 0,
         "w": 28,
-        "h": 25
+        "h": 24
       },
       "rotated": false,
       "trimmed": true,
@@ -1189,7 +1189,7 @@
         "x": 119,
         "y": 104,
         "w": 28,
-        "h": 25
+        "h": 24
       },
       "sourceSize": {
         "w": 640,
@@ -1199,7 +1199,7 @@
     },
     "bcmu_vestibul 57.aseprite": {
       "frame": {
-        "x": 1817,
+        "x": 1864,
         "y": 0,
         "w": 28,
         "h": 25
@@ -1220,17 +1220,17 @@
     },
     "bcmu_vestibul 58.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1892,
         "y": 0,
-        "w": 29,
+        "w": 28,
         "h": 25
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 118,
+        "x": 119,
         "y": 104,
-        "w": 29,
+        "w": 28,
         "h": 25
       },
       "sourceSize": {
@@ -1241,7 +1241,28 @@
     },
     "bcmu_vestibul 59.aseprite": {
       "frame": {
-        "x": 1930,
+        "x": 1920,
+        "y": 0,
+        "w": 29,
+        "h": 25
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 118,
+        "y": 104,
+        "w": 29,
+        "h": 25
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_vestibul 60.aseprite": {
+      "frame": {
+        "x": 2005,
         "y": 0,
         "w": 29,
         "h": 22
@@ -1260,41 +1281,20 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 60.aseprite": {
-      "frame": {
-        "x": 1902,
-        "y": 0,
-        "w": 28,
-        "h": 23
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 118,
-        "y": 103,
-        "w": 28,
-        "h": 23
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "bcmu_vestibul 61.aseprite": {
       "frame": {
-        "x": 1622,
+        "x": 1977,
         "y": 0,
-        "w": 27,
-        "h": 28
+        "w": 28,
+        "h": 23
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 118,
         "y": 103,
-        "w": 27,
-        "h": 28
+        "w": 28,
+        "h": 23
       },
       "sourceSize": {
         "w": 640,
@@ -1304,7 +1304,28 @@
     },
     "bcmu_vestibul 62.aseprite": {
       "frame": {
-        "x": 1707,
+        "x": 1697,
+        "y": 0,
+        "w": 27,
+        "h": 28
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 118,
+        "y": 103,
+        "w": 27,
+        "h": 28
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_vestibul 63.aseprite": {
+      "frame": {
+        "x": 1782,
         "y": 0,
         "w": 26,
         "h": 27
@@ -1323,9 +1344,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 63.aseprite": {
+    "bcmu_vestibul 64.aseprite": {
       "frame": {
-        "x": 1733,
+        "x": 1808,
         "y": 0,
         "w": 28,
         "h": 27
@@ -1344,30 +1365,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 64.aseprite": {
-      "frame": {
-        "x": 2358,
-        "y": 0,
-        "w": 1,
-        "h": 1
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "bcmu_vestibul 65.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2433,
         "y": 0,
         "w": 1,
         "h": 1
@@ -1388,7 +1388,7 @@
     },
     "bcmu_vestibul 66.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2433,
         "y": 0,
         "w": 1,
         "h": 1
@@ -1409,7 +1409,7 @@
     },
     "bcmu_vestibul 67.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2433,
         "y": 0,
         "w": 1,
         "h": 1
@@ -1430,18 +1430,18 @@
     },
     "bcmu_vestibul 68.aseprite": {
       "frame": {
-        "x": 2202,
+        "x": 2433,
         "y": 0,
-        "w": 19,
-        "h": 9
+        "w": 1,
+        "h": 1
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 453,
-        "y": 162,
-        "w": 19,
-        "h": 9
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -1451,28 +1451,7 @@
     },
     "bcmu_vestibul 69.aseprite": {
       "frame": {
-        "x": 2358,
-        "y": 0,
-        "w": 1,
-        "h": 1
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "bcmu_vestibul 70.aseprite": {
-      "frame": {
-        "x": 2202,
+        "x": 2277,
         "y": 0,
         "w": 19,
         "h": 9
@@ -1491,9 +1470,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 71.aseprite": {
+    "bcmu_vestibul 70.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2433,
         "y": 0,
         "w": 1,
         "h": 1
@@ -1512,9 +1491,51 @@
       },
       "duration": 100
     },
+    "bcmu_vestibul 71.aseprite": {
+      "frame": {
+        "x": 2277,
+        "y": 0,
+        "w": 19,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 453,
+        "y": 162,
+        "w": 19,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
     "bcmu_vestibul 72.aseprite": {
       "frame": {
-        "x": 1473,
+        "x": 2433,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_vestibul 73.aseprite": {
+      "frame": {
+        "x": 1548,
         "y": 0,
         "w": 31,
         "h": 72
@@ -1533,9 +1554,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 73.aseprite": {
+    "bcmu_vestibul 74.aseprite": {
       "frame": {
-        "x": 1301,
+        "x": 1376,
         "y": 0,
         "w": 107,
         "h": 87
@@ -1554,9 +1575,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 74.aseprite": {
+    "bcmu_vestibul 75.aseprite": {
       "frame": {
-        "x": 1504,
+        "x": 1579,
         "y": 0,
         "w": 118,
         "h": 71
@@ -1575,9 +1596,9 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 75.aseprite": {
+    "bcmu_vestibul 76.aseprite": {
       "frame": {
-        "x": 1959,
+        "x": 2034,
         "y": 0,
         "w": 90,
         "h": 22
@@ -1596,7 +1617,7 @@
       },
       "duration": 100
     },
-    "bcmu_vestibul 76.aseprite": {
+    "bcmu_vestibul 77.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -1624,7 +1645,7 @@
     "image": "bcmu_vestibul.png",
     "format": "RGBA8888",
     "size": {
-      "w": 2370,
+      "w": 2445,
       "h": 360
     },
     "scale": "1",
@@ -1798,58 +1819,65 @@
         "color": "#000000ff"
       },
       {
-        "name": "ascensor",
+        "name": "ascensor_obert",
         "from": 24,
-        "to": 51,
+        "to": 24,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "ascensor",
+        "from": 25,
+        "to": 52,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "planta",
-        "from": 52,
-        "to": 63,
+        "from": 53,
+        "to": 64,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "maquina",
-        "from": 64,
-        "to": 71,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_planta",
-        "from": 72,
+        "from": 65,
         "to": 72,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_font",
+        "name": "davant_planta",
         "from": 73,
         "to": 73,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_recepcio",
+        "name": "davant_font",
         "from": 74,
         "to": 74,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "sense_retol__davant_recepcio",
+        "name": "davant_recepcio",
         "from": 75,
         "to": 75,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "sense_retol__davant_recepcio",
         "from": 76,
         "to": 76,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 77,
+        "to": 77,
         "direction": "forward",
         "color": "#000000ff"
       }

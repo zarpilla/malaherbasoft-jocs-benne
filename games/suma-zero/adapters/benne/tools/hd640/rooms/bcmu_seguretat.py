@@ -87,12 +87,12 @@ LIGHT_TEX.point(532, 133, r=40, k=0.5, squash=1.0, power=2.0)
 LIGHT_TEX.point(45, 115, r=53, k=0.5, squash=1.0, power=2.0)
 
 
-def _paret(t=0, views=None):
+def _paret(t=0, views=None, oberta=False):
     """Les parets planes, de cara: plafons, l'ascensor, el tub, els monitors, el calendari i la ràdio."""
     cv = Canvas(light=LIGHT_TEX)
     PL.wall(cv)
     PL.tub_station(cv, 32, 85, 59, 144)
-    PL.lift(cv)
+    PL.lift(cv, oberta)
     PL.monitors(cv, t, views)
     PL.calendar(cv)
     PL.radio(cv)
@@ -445,7 +445,15 @@ def _camera_tapada(k, kind):
     return draw
 
 
-PROPS = {'camera1_tapada': _camera_tapada(0, 'cartell'), 'camera2_tapada': _camera_tapada(1, 'galleda'),
+def _ascensor_obert(cv):
+    """Les portes de l'ascensor obertes, amb la cabina (tasca 385)."""
+    img, _ = _render(tex={**_textures(), 'paret': _paret(oberta=True).img})
+    cv.img.alpha_composite(_diff(_amb_llum(img), _base_llum()))
+    cv.P = cv.img.load()
+
+
+PROPS = {'ascensor_obert': _ascensor_obert,
+         'camera1_tapada': _camera_tapada(0, 'cartell'), 'camera2_tapada': _camera_tapada(1, 'galleda'),
          'entrepa': _prop_sobre(PL.entrepa, ENTREPA), 'clauer': _prop_sobre(PL.clauer, CLAUER),
          'collaret': _prop_sobre(PL.collaret, COLLARET), 'got_trencat': _prop_got_trencat,
          'collaret_taula': _prop_sobre(PL.collaret_taula, COLLARET)}

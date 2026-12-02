@@ -22,6 +22,8 @@ from hd.rooms.pis_cuina import outline_poly
 from hd.rooms.aeroport_terminal import CHROME, YELS, BLUE
 from hd.rooms.aeroport_personal import REDB
 from hd.rooms.bcmu_passadis import PAINT, DOORG, OLDWOOD, CAMB
+from hd640.rooms.bcmu_cabina import cabina
+from hd.rooms.bcmu_moll import STEEL as STEELC
 from hd640.rooms.bcmu import MAHOG, BRASS, NAVYB, CARPET, CONCB, MARBLE, tub_station, logo, sign  # noqa: F401
 
 Canvas1x = Canvas                                   # (a 1×, com la sala en 3D)
@@ -281,6 +283,12 @@ def ascensor(cv):
     obox(cv, x1 + 9, 123, x1 + 17, 141, CHROME, 3.4)                    # el botó
     cv.disc(x1 + 13, 132, 2.1, 2.1, [(80, 200, 255)], 0, lit=0)
     cv.flat(x1 + 12, 131, (200, 240, 255))
+
+
+def ascensor_obert(cv):
+    """Les portes de l'ascensor de servei obertes, amb la cabina d'acer (com la del moll)."""
+    x0, y0, x1, y1 = 536, 67, 584, FLOOR_Y
+    cabina(cv, x0, y0, x1, y1 - 1, STEELC, YELS, STEELC, CHROME, llum=(220, 236, 255), lvl=3.2)
 
 
 # ─── Parets: quadre, extintor, tub ─────────────────────────────────────────

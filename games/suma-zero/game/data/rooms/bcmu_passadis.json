@@ -10,6 +10,44 @@
       "lines": [
         {
           "who": "narrator",
+          "text": "",
+          "if": {
+            "flag": "en_ascensor"
+          },
+          "effects": [
+            {
+              "setFlag": "en_ascensor",
+              "value": false
+            }
+          ],
+          "stage": [
+            {
+              "who": "player",
+              "at": "ascensor",
+              "face": "D",
+              "visible": true
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": true,
+              "hold": 1.0
+            },
+            {
+              "who": "player",
+              "walk": {
+                "x": 612,
+                "y": 214
+              }
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": false,
+              "hold": 0.3
+            }
+          ]
+        },
+        {
+          "who": "narrator",
           "text": "sala.bcmu_passadis.intro1"
         },
         {
@@ -40,6 +78,53 @@
             }
           ],
           "sound": "auricular"
+        }
+      ]
+    },
+    {
+      "id": "ascensor",
+      "verb": "*",
+      "if": {
+        "flag": "en_ascensor"
+      },
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "",
+          "if": {
+            "flag": "en_ascensor"
+          },
+          "effects": [
+            {
+              "setFlag": "en_ascensor",
+              "value": false
+            }
+          ],
+          "stage": [
+            {
+              "who": "player",
+              "at": "ascensor",
+              "face": "D",
+              "visible": true
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": true,
+              "hold": 1.0
+            },
+            {
+              "who": "player",
+              "walk": {
+                "x": 612,
+                "y": 214
+              }
+            },
+            {
+              "prop": "ascensor_obert",
+              "visible": false,
+              "hold": 0.3
+            }
+          ]
         }
       ]
     }
@@ -1035,6 +1120,11 @@
     "escala_oberta": {
       "visibleIf": {
         "flag": "escala_guardes"
+      }
+    },
+    "ascensor_obert": {
+      "visibleIf": {
+        "flag": "ascensor_obert"
       }
     }
   }

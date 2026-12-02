@@ -99,11 +99,11 @@ def _tex_fons():
 
 
 @functools.lru_cache(maxsize=None)
-def _tex_dreta():
-    """La paret de la dreta, de cara: el bloc i l'ascensor."""
+def _tex_dreta(oberta=False):
+    """La paret de la dreta, de cara: el bloc i l'ascensor (`oberta`: amb les portes obertes)."""
     cv = Canvas(light=TL)
     PL.wall(cv)
-    PL.elevator(cv)
+    PL.elevator(cv, oberta)
     return cv.img
 
 
@@ -602,7 +602,14 @@ def _capa_primer_pla():
     return out
 
 
-PROPS = {}
+def _ascensor_obert(cv):
+    """Les portes de l'ascensor de servei obertes, amb la cabina (tasca 385)."""
+    img, _ = _render(tex={**_textures(), 'dreta': _tex_dreta(oberta=True)})
+    cv.img.alpha_composite(_diff(_amb_llum(img), _base_llum()))
+    cv.P = cv.img.load()
+
+
+PROPS = {'ascensor_obert': _ascensor_obert}
 
 
 # ─── El llum giratori del toro ─────────────────────────────────────────────

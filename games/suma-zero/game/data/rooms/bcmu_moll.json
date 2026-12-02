@@ -168,12 +168,35 @@
             {
               "who": "narrator",
               "text": "sala.bcmu_moll.ascensor.puja",
-              "sound": "ascensor"
+              "sound": "ascensor",
+              "stage": [
+                {
+                  "prop": "ascensor_obert",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "face": "R",
+                  "hold": 0.5
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "ascensor_obert",
+                  "visible": false,
+                  "hold": 0.4
+                }
+              ]
             }
           ],
           "effects": [
             {
               "setFlag": "iri_al_tercer"
+            },
+            {
+              "setFlag": "en_ascensor"
             }
           ],
           "goTo": "bcmu_passadis"
@@ -188,12 +211,35 @@
             {
               "who": "narrator",
               "text": "sala.bcmu_moll.ascensor.puja",
-              "sound": "ascensor"
+              "sound": "ascensor",
+              "stage": [
+                {
+                  "prop": "ascensor_obert",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "face": "R",
+                  "hold": 0.5
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "ascensor_obert",
+                  "visible": false,
+                  "hold": 0.4
+                }
+              ]
             }
           ],
           "effects": [
             {
               "setFlag": "iri_al_tercer"
+            },
+            {
+              "setFlag": "en_ascensor"
             }
           ],
           "goTo": "bcmu_passadis"
@@ -269,6 +315,13 @@
           ]
         }
       ]
+    }
+  },
+  "decor": {
+    "ascensor_obert": {
+      "visibleIf": {
+        "flag": "ascensor_obert"
+      }
     }
   }
 }

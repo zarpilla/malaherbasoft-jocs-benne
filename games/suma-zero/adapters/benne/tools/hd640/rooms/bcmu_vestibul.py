@@ -81,7 +81,7 @@ for _px in (232, 320, 499, 555):                                         # els a
 
 # ─── Les textures: el dibuix pla de sempre ───────────────────────────────────
 
-def _paret(needle=0.0, ding=0.0):
+def _paret(needle=0.0, ding=0.0, oberta=False):
     """Les dues parets planes, de cara: el marbre, la cornisa, la porta, els quadres, el retrat, la pancarta, el
     logotip, el tub i l'ascensor. `needle`: l'agulla de l'ascensor (0..1); `ding`: el botó encès."""
     cv = Canvas(light=TEX_LIGHT)
@@ -94,7 +94,7 @@ def _paret(needle=0.0, ding=0.0):
     PL.portrait(cv)
     PL.banner(cv)
     PL.tub_station(cv, 472, 93, 497, 150)
-    PL.elevator(cv, needle)
+    PL.elevator(cv, needle, oberta)
     if ding:
         cv.glow(PL.ASC[2] + 7, 131, 7, (255, 220, 140), ding)
     logo(cv, 408, 80, k=4.27, lvl=4.2)                                 # el logotip gran, damunt la recepció
@@ -139,8 +139,8 @@ def _pilastra_box(px):
 
 
 @functools.lru_cache(maxsize=None)
-def _textures(plants=(0, 1), empty=(), retol=True):
-    return {'paret': _paret(), **_peces(plants, empty, retol=retol)}
+def _textures(plants=(0, 1), empty=(), retol=True, oberta=False):
+    return {'paret': _paret(oberta=oberta), **_peces(plants, empty, retol=retol)}
 
 
 # ─── Les superfícies ────────────────────────────────────────────────────────
@@ -362,7 +362,7 @@ def _decorat(**kw):
 # La barra de sospita és un HUD: es pinta pla, a dalt de tot, com sempre.
 PROPS = {'sospita': PL.sospita, **{f'sospita_{v}': PL._seg(v) for v in range(PL.STEP, 100, PL.STEP)},
          'planta_retallada': _decorat(plants=(0,)), 'maquina_forat': _decorat(empty=(PL.EMPTY,)),
-         'sense_retol': _decorat(retol=False)}
+         'sense_retol': _decorat(retol=False), 'ascensor_obert': _decorat(oberta=True)}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────

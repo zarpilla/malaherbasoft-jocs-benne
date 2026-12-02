@@ -23,7 +23,28 @@
     },
     "bcmu_moll 1.aseprite": {
       "frame": {
-        "x": 2540,
+        "x": 1522,
+        "y": 0,
+        "w": 229,
+        "h": 233
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 476,
+        "y": 7,
+        "w": 229,
+        "h": 233
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_moll 2.aseprite": {
+      "frame": {
+        "x": 2769,
         "y": 0,
         "w": 64,
         "h": 44
@@ -42,41 +63,20 @@
       },
       "duration": 100
     },
-    "bcmu_moll 2.aseprite": {
-      "frame": {
-        "x": 1789,
-        "y": 0,
-        "w": 220,
-        "h": 187
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 359,
-        "y": 3,
-        "w": 220,
-        "h": 187
-      },
-      "sourceSize": {
-        "w": 960,
-        "h": 360
-      },
-      "duration": 100
-    },
     "bcmu_moll 3.aseprite": {
       "frame": {
-        "x": 2009,
+        "x": 2018,
         "y": 0,
-        "w": 209,
-        "h": 169
+        "w": 220,
+        "h": 187
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 359,
         "y": 3,
-        "w": 209,
-        "h": 169
+        "w": 220,
+        "h": 187
       },
       "sourceSize": {
         "w": 960,
@@ -86,7 +86,28 @@
     },
     "bcmu_moll 4.aseprite": {
       "frame": {
-        "x": 1522,
+        "x": 2238,
+        "y": 0,
+        "w": 209,
+        "h": 169
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 359,
+        "y": 3,
+        "w": 209,
+        "h": 169
+      },
+      "sourceSize": {
+        "w": 960,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_moll 5.aseprite": {
+      "frame": {
+        "x": 1751,
         "y": 0,
         "w": 267,
         "h": 193
@@ -105,9 +126,9 @@
       },
       "duration": 100
     },
-    "bcmu_moll 5.aseprite": {
+    "bcmu_moll 6.aseprite": {
       "frame": {
-        "x": 2540,
+        "x": 2769,
         "y": 0,
         "w": 64,
         "h": 44
@@ -126,7 +147,7 @@
       },
       "duration": 100
     },
-    "bcmu_moll 6.aseprite": {
+    "bcmu_moll 7.aseprite": {
       "frame": {
         "x": 1062,
         "y": 0,
@@ -147,9 +168,9 @@
       },
       "duration": 100
     },
-    "bcmu_moll 7.aseprite": {
+    "bcmu_moll 8.aseprite": {
       "frame": {
-        "x": 2009,
+        "x": 2238,
         "y": 0,
         "w": 209,
         "h": 169
@@ -168,9 +189,9 @@
       },
       "duration": 100
     },
-    "bcmu_moll 8.aseprite": {
+    "bcmu_moll 9.aseprite": {
       "frame": {
-        "x": 1522,
+        "x": 1751,
         "y": 0,
         "w": 267,
         "h": 193
@@ -189,9 +210,9 @@
       },
       "duration": 100
     },
-    "bcmu_moll 9.aseprite": {
+    "bcmu_moll 10.aseprite": {
       "frame": {
-        "x": 2504,
+        "x": 2733,
         "y": 0,
         "w": 36,
         "h": 75
@@ -210,9 +231,9 @@
       },
       "duration": 100
     },
-    "bcmu_moll 10.aseprite": {
+    "bcmu_moll 11.aseprite": {
       "frame": {
-        "x": 2218,
+        "x": 2447,
         "y": 0,
         "w": 140,
         "h": 133
@@ -231,9 +252,9 @@
       },
       "duration": 100
     },
-    "bcmu_moll 11.aseprite": {
+    "bcmu_moll 12.aseprite": {
       "frame": {
-        "x": 2358,
+        "x": 2587,
         "y": 0,
         "w": 146,
         "h": 110
@@ -252,7 +273,7 @@
       },
       "duration": 100
     },
-    "bcmu_moll 12.aseprite": {
+    "bcmu_moll 13.aseprite": {
       "frame": {
         "x": 960,
         "y": 0,
@@ -280,7 +301,7 @@
     "image": "bcmu_moll.png",
     "format": "RGBA8888",
     "size": {
-      "w": 2604,
+      "w": 2833,
       "h": 360
     },
     "scale": "1",
@@ -293,37 +314,44 @@
         "color": "#000000ff"
       },
       {
-        "name": "llum_toro",
+        "name": "ascensor_obert",
         "from": 1,
-        "to": 8,
+        "to": 1,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_maquina",
-        "from": 9,
+        "name": "llum_toro",
+        "from": 2,
         "to": 9,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_toro",
+        "name": "davant_maquina",
         "from": 10,
         "to": 10,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_palets",
+        "name": "davant_toro",
         "from": 11,
         "to": 11,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_palets",
         "from": 12,
         "to": 12,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 13,
+        "to": 13,
         "direction": "forward",
         "color": "#000000ff"
       }
