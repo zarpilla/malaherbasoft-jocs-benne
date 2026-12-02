@@ -146,38 +146,6 @@
       "defaultVerb": "open"
     },
     {
-      "id": "factura",
-      "active": true,
-      "description": "la factura",
-      "zIndex": 10,
-      "points": [
-        {
-          "x": 355,
-          "y": 111
-        },
-        {
-          "x": 381,
-          "y": 111
-        },
-        {
-          "x": 381,
-          "y": 119
-        },
-        {
-          "x": 355,
-          "y": 119
-        }
-      ],
-      "walkToPoint": {
-        "x": 380,
-        "y": 168
-      },
-      "lookAtPoint": {
-        "x": 368,
-        "y": 119
-      }
-    },
-    {
       "id": "nomina",
       "active": true,
       "description": "la nòmina",
@@ -281,6 +249,47 @@
       "zIndex": 0,
       "visible": true,
       "alpha": 1
+    },
+    {
+      "id": "factura",
+      "tag": "factura",
+      "animations": {
+        "factura": {}
+      },
+      "zIndex": 23,
+      "visible": true,
+      "alpha": 1,
+      "clickable": true,
+      "collider": {
+        "points": [
+          {
+            "x": 355,
+            "y": 111
+          },
+          {
+            "x": 381,
+            "y": 111
+          },
+          {
+            "x": 381,
+            "y": 119
+          },
+          {
+            "x": 355,
+            "y": 119
+          }
+        ]
+      },
+      "walkToPoint": {
+        "x": 380,
+        "y": 168
+      },
+      "lookAtPoint": {
+        "x": 368,
+        "y": 119
+      },
+      "description": "la factura",
+      "baseline": 147
     },
     {
       "id": "tub",

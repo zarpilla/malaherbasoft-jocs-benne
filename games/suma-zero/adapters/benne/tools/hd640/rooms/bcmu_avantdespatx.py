@@ -212,7 +212,8 @@ FOSC = [(5, 3, 3), (10, 6, 6), (17, 11, 10), (26, 17, 15), (37, 25, 21), (50, 35
 
 
 def escena(cv, tex, estat=frozenset()):
-    """Tota la sala, de lluny a prop. `estat`: 'sense_ficus' (per a l'animació). → l'Escena (qui ha pintat què)."""
+    """Tota la sala, de lluny a prop. `estat`: 'sense_ficus' (per a l'animació), 'factura' (el decorat: la factura damunt
+    la taula, que la Vet s'endú; el fons no la porta). → l'Escena (qui ha pintat què)."""
     e = Escena(cv, CAM, _llums(), ambient=-0.7)
     zn = CAM.pos[2] + 60
     paret, llisa = tex['paret'], tex['llisa']
@@ -311,6 +312,8 @@ def escena(cv, tex, estat=frozenset()):
            lvl=lambda s, t, P: 2.4 + (hr(int(s), int(t), 2) - 0.5) * 0.4 + (1.6 if (2 < s < 3.5 or 88.5 < s < 90 or 2 < t < 3.5 or 36.5 < t < 38) else 0))
     # la factura i la nòmina, ben a la vista (de cara a qui ve)
     for quin, lx in (('factura', -26), ('nomina', 6)):
+        if quin == 'factura' and 'factura' not in estat:
+            continue
         pw, ph = PAPER
         e.quad(quin, _DP(lx, DESK_H + 0.6, 2 + ph / 2 * 0), _DP(lx + pw, DESK_H + 0.6, 2), _DP(lx + pw, DESK_H + 0.6, 2 - ph),
                _DP(lx, DESK_H + 0.6, 2 - ph), tex=(tex[quin], (0, 0, pw, ph)))
@@ -388,7 +391,16 @@ def bg(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {}
+def _decorat(*estat):
+    """Un decorat: la sala amb aquell estat, menys la de sempre (només el que canvia), amb la llum."""
+    def draw(cv):
+        img, _ = _render(frozenset(estat))
+        cv.img.alpha_composite(_diff(_amb_llum(img), _base_llum()))
+        cv.P = cv.img.load()
+    return draw
+
+
+PROPS = {'factura': _decorat('factura')}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────
@@ -507,8 +519,9 @@ def _desk_baseline():
 # d'espera i els ficus (qui hi passa per darrere, hi queda darrere).
 FRONT = [
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
+    # (la factura, un decorat damunt la taula: per sobre de la capa, que és un retall del fons sense ella)
     {'id': 'davant_taula', 'mask': _amo({'taula', 'cartapas', 'factura', 'nomina', 'llum', 'plomes', 'interfon'}),
-     'baseline': _desk_baseline(), 'zIndex': 20},
+     'baseline': _desk_baseline(), 'zIndex': 20, 'props': ['factura']},
     {'id': 'davant_cadira', 'mask': _amo({'cadira'}), 'baseline': _p(CHAIR[0], CHAIR[1] - 14)[1], 'zIndex': 20},
     {'id': 'davant_ficus', 'mask': _amo({'ficus0', 'ficus1'}), 'baseline': _p(FICUS[0][0], FICUS[0][1] - 8)[1],
      'zIndex': 20, 'props': ['ficus']},                # (l'animació dels ficus, amb la capa: si no, la taparia)
