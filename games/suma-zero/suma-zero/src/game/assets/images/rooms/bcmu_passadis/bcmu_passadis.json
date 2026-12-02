@@ -65,7 +65,7 @@
     },
     "bcmu_passadis 3.aseprite": {
       "frame": {
-        "x": 2186,
+        "x": 2204,
         "y": 0,
         "w": 53,
         "h": 67
@@ -86,7 +86,7 @@
     },
     "bcmu_passadis 4.aseprite": {
       "frame": {
-        "x": 2239,
+        "x": 2257,
         "y": 0,
         "w": 77,
         "h": 65
@@ -107,7 +107,7 @@
     },
     "bcmu_passadis 5.aseprite": {
       "frame": {
-        "x": 2316,
+        "x": 2334,
         "y": 0,
         "w": 65,
         "h": 49
@@ -130,16 +130,16 @@
       "frame": {
         "x": 2144,
         "y": 0,
-        "w": 42,
-        "h": 92
+        "w": 60,
+        "h": 106
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 297,
-        "y": 38,
-        "w": 42,
-        "h": 92
+        "y": 24,
+        "w": 60,
+        "h": 106
       },
       "sourceSize": {
         "w": 960,
@@ -191,7 +191,7 @@
     },
     "bcmu_passadis 9.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 3483,
         "y": 0,
         "w": 361,
         "h": 39
@@ -317,7 +317,7 @@
     },
     "bcmu_passadis 15.aseprite": {
       "frame": {
-        "x": 3109,
+        "x": 3127,
         "y": 0,
         "w": 356,
         "h": 40
@@ -338,7 +338,7 @@
     },
     "bcmu_passadis 16.aseprite": {
       "frame": {
-        "x": 2381,
+        "x": 2399,
         "y": 0,
         "w": 358,
         "h": 49
@@ -359,7 +359,7 @@
     },
     "bcmu_passadis 17.aseprite": {
       "frame": {
-        "x": 2739,
+        "x": 2757,
         "y": 0,
         "w": 370,
         "h": 45
@@ -380,7 +380,7 @@
     },
     "bcmu_passadis 18.aseprite": {
       "frame": {
-        "x": 2739,
+        "x": 2757,
         "y": 0,
         "w": 370,
         "h": 45
@@ -401,7 +401,7 @@
     },
     "bcmu_passadis 19.aseprite": {
       "frame": {
-        "x": 2381,
+        "x": 2399,
         "y": 0,
         "w": 358,
         "h": 49
@@ -422,7 +422,7 @@
     },
     "bcmu_passadis 20.aseprite": {
       "frame": {
-        "x": 3109,
+        "x": 3127,
         "y": 0,
         "w": 356,
         "h": 40
@@ -532,7 +532,7 @@
     "image": "bcmu_passadis.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3826,
+      "w": 3844,
       "h": 399
     },
     "scale": "1",
