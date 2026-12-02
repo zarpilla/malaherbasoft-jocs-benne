@@ -35,19 +35,19 @@
           },
           {
             "x": 340,
-            "y": 220
+            "y": 222
           },
           {
-            "x": 380,
-            "y": 223
+            "x": 372,
+            "y": 230
           },
           {
-            "x": 498,
-            "y": 223
+            "x": 500,
+            "y": 230
           },
           {
-            "x": 502,
-            "y": 210
+            "x": 506,
+            "y": 212
           },
           {
             "x": 540,
@@ -232,8 +232,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 196,
-        "y": 228
+        "x": 170,
+        "y": 230
       },
       "lookAtPoint": {
         "x": 192,
@@ -330,7 +330,7 @@
       ],
       "walkToPoint": {
         "x": 430,
-        "y": 228
+        "y": 234
       },
       "lookAtPoint": {
         "x": 437,
@@ -484,8 +484,8 @@
         ]
       },
       "walkToPoint": {
-        "x": 506,
-        "y": 220
+        "x": 536,
+        "y": 222
       },
       "lookAtPoint": {
         "x": 512,
@@ -525,7 +525,7 @@
         ]
       },
       "walkToPoint": {
-        "x": 230,
+        "x": 264,
         "y": 230
       },
       "lookAtPoint": {
@@ -874,13 +874,24 @@
       },
       "zIndex": 68,
       "baseline": 255
+    },
+    {
+      "id": "porta_dit",
+      "tag": "porta_dit",
+      "animations": {
+        "porta_dit": {}
+      },
+      "zIndex": 2,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 124,
+      "x": 178,
       "y": 240,
       "initialFacing": "D",
       "initialAnimation": "Idle",
@@ -890,7 +901,7 @@
     {
       "instanceId": "avia-1",
       "definition": "avia/avia.character.json",
-      "x": 76,
+      "x": 118,
       "y": 234,
       "initialFacing": "D",
       "initialAnimation": "Idle",

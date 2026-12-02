@@ -11,7 +11,8 @@ tan altes com l'Iri. El sol es pon entre els troncs, a l'esquerra.
   - **Dreta, NaturaPlus (fred i pla):** la `tanca` (amb la porta i el cadenat de codi QR), el `cartell` lluminós,
     els rotllos de `gespa` artificial al peu de la tanca, l'`excavadora` a darrere, la caseta d'obra i els cons (de
     fons, sense id), i el `cargol` (PROP) entre el fang, al peu de la tanca.
-  - Decorat `porta_oberta`: la porta oberta, amb la llum càlida de la centraleta a dins.
+  - Decorat `porta_oberta`: la porta oberta, amb la llum càlida de la centraleta a dins. Decorat `porta_dit`: la porta
+    entreoberta un dit, que topa amb l'estaca (de quan l'Espora obre fins que es treu l'estaca).
   - ANIMS: `llum` (el fanalet parpelleja) i `fulles` (fulles de tardor que cauen de la capçada).
   - FRONT: les arrels del roure que travessen el terra (en franges, cadascuna amb la seva línia base: s'hi passa
     per darrere i per davant) i el primer pla (falgueres, una arrel i una pedra en silueta), que tapa sempre.
@@ -25,7 +26,7 @@ import hd640  # noqa: F401
 from hd.rooms.comu import _diff
 from hd640.rooms.vora_comu import (Mode, Llenc, llum, escena, mascara, fons_sala, fulles_frames, estaca, cargol,
                                    porta_oberta, sala, DY, SUN, LAMP, W, ARRELS_TERRA, arrel_terra, arrel_terra_punts,
-                                   bezier, DOOR, ESTACA)
+                                   porta_dit, bezier, DOOR, ESTACA)
 
 M = Mode('capvespre')
 LIGHT = llum(M)
@@ -57,6 +58,7 @@ PROPS = {
     'estaca': _prop(estaca),
     'cargol': _prop(cargol),
     'porta_oberta': _prop(lambda cv: porta_oberta(cv, M)),
+    'porta_dit': _prop(lambda cv: porta_dit(cv, M)),
 }
 
 
@@ -141,8 +143,10 @@ def _p(x, y):
     return (x, sala(y))
 
 
-# El terra on es camina: davant del roure i fins al peu de la tanca, sense els rotllos de gespa ni el primer pla.
-WALK = [(0, 238), (104, 240), (140, 251), (300, 251), (340, 248), (380, 251), (498, 251), (502, 238), (540, 242),
+# El terra on es camina: davant del roure i fins al peu de la tanca, sense els rotllos de gespa ni el primer pla. Davant
+# dels rotllos, la vora queda uns quants píxels més avall que el seu peu (249): si no, l'Iri hi passaria tocant-los i les
+# cames li quedarien dins del rotllo (399).
+WALK = [(0, 238), (104, 240), (140, 251), (300, 251), (340, 250), (372, 258), (500, 258), (506, 240), (540, 242),
         (590, 257), (596, 264), (560, 272), (540, 281), (0, 281)]
 
 # L'escala: l'Iri (el full fa 68 px a escala 1) fa ≈66 px davant la porta, i de ≈62 (al fons) a ≈75 (a prop) d'on
@@ -158,20 +162,23 @@ def _alt(y):
 GEOMETRIA = {
     'things': {
         'porta_roure': {'rect': _r(204, 182, 237, 241), 'walk': _p(226, 255)},
-        'campaneta': {'rect': _r(184, 188, 201, 214), 'walk': _p(196, 256)},
+        # a l'esquerra de la campaneta (s'hi gira cap a la porta a vora_bosc.json): davant, tapava la porta (402)
+        'campaneta': {'rect': _r(184, 188, 201, 214), 'walk': _p(170, 258)},
         'bustia': {'rect': _r(265, 208, 288, 244), 'walk': _p(282, 256)},
         'llum_vermell': {'rect': _r(244, 186, 262, 207), 'walk': _p(256, 256)},
-        'estaca': {'rect': _r(238, 219, 263, 252), 'walk': _p(230, 258)},   # al costat, no davant (242)
-        'cargol': {'rect': _r(496, 220, 528, 246), 'walk': _p(506, 248)},
+        # a la dreta de l'estaca, mirant-la: a l'esquerra (230) tapava mitja porta del roure (415)
+        'estaca': {'rect': _r(238, 219, 263, 252), 'walk': _p(264, 258)},
+        'cargol': {'rect': _r(496, 220, 528, 246), 'walk': _p(536, 250)},
         'cartell': {'rect': _r(484, 63, 622, 142), 'walk': _p(520, 248)},
         'tanca': {'rect': _r(532, 146, 639, 276), 'walk': _p(552, 250)},
-        'gespa': {'rect': _r(376, 214, 498, 249), 'walk': _p(430, 256)},
+        'gespa': {'rect': _r(376, 214, 498, 249), 'walk': _p(430, 262)},
         'excavadora': {'rect': _r(430, 140, 530, 210), 'walk': _p(470, 252)},
         'bolets': {'rect': _r(118, 198, 176, 226), 'walk': _p(150, 256)},
         'cami': {'rect': _r(0, 236, 70, 281), 'walk': _p(4, 262)},
     },
     # l'àvia i l'Iri arriben pel camí, de l'esquerra
-    'spawns': {'iri': _p(124, 268), 'avia': _p(76, 262),
+    # (a una passa l'una de l'altra, i l'àvia fora de la falguera del primer pla: 398)
+    'spawns': {'iri': _p(178, 268), 'avia': _p(118, 262),
                'espora': _p(221, 243)},          # al llindar de la porta del roure, quan s'obre (313)
     'walkable': [_p(x, y) for x, y in WALK],
     # el sol es pon a l'esquerra, arran de terra: les ombres, llargues, cap a la dreta

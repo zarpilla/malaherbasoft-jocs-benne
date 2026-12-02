@@ -5296,7 +5296,17 @@
             "lines": [
               {
                 "who": "avia",
-                "text": "sala.vora_bosc.intro.1"
+                "text": "sala.vora_bosc.intro.1",
+                "stage": [
+                  {
+                    "who": "avia",
+                    "face": "R"
+                  },
+                  {
+                    "who": "player",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -5485,7 +5495,13 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.vora_bosc.campaneta.oberta"
+                    "text": "sala.vora_bosc.campaneta.oberta",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      }
+                    ]
                   }
                 ]
               },
@@ -5513,6 +5529,10 @@
                     "sound": "campaneta",
                     "stage": [
                       {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
                         "prop": "porta_oberta",
                         "visible": false
                       }
@@ -5536,6 +5556,10 @@
                     "sound": "porta_roure",
                     "stage": [
                       {
+                        "prop": "porta_dit",
+                        "visible": false
+                      },
+                      {
                         "prop": "porta_oberta",
                         "visible": true
                       },
@@ -5547,12 +5571,16 @@
                         }
                       },
                       {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
                         "who": "espora",
                         "visible": true
                       },
                       {
                         "who": "espora",
-                        "face": "D"
+                        "face": "R"
                       }
                     ]
                   },
@@ -5597,7 +5625,17 @@
                   {
                     "who": "narrator",
                     "text": "sala.vora_bosc.truca.1",
-                    "sound": "campaneta"
+                    "sound": "campaneta",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "prop": "porta_dit",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "espora",
@@ -5614,7 +5652,13 @@
                   {
                     "who": "narrator",
                     "text": "sala.vora_bosc.topa.1",
-                    "sound": "porta_topa"
+                    "sound": "porta_topa",
+                    "stage": [
+                      {
+                        "prop": "porta_dit",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "espora",
@@ -5637,7 +5681,13 @@
                   {
                     "who": "narrator",
                     "text": "sala.vora_bosc.campaneta.altra",
-                    "sound": "campaneta"
+                    "sound": "campaneta",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "espora",
@@ -5752,6 +5802,10 @@
                       {
                         "prop": "porta_oberta",
                         "visible": false
+                      },
+                      {
+                        "prop": "porta_dit",
+                        "visible": true
                       }
                     ]
                   },
@@ -5760,6 +5814,10 @@
                     "text": "sala.vora_bosc.obre.1",
                     "sound": "porta_roure",
                     "stage": [
+                      {
+                        "prop": "porta_dit",
+                        "visible": false
+                      },
                       {
                         "prop": "porta_oberta",
                         "visible": true
@@ -5772,12 +5830,16 @@
                         }
                       },
                       {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
                         "who": "espora",
                         "visible": true
                       },
                       {
                         "who": "espora",
-                        "face": "D"
+                        "face": "R"
                       }
                     ]
                   },
@@ -6215,6 +6277,20 @@
             "visibleIf": {
               "flag": "porta_oberta"
             }
+          },
+          "porta_dit": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "espora_respon"
+                },
+                {
+                  "flag": "estaca_treta",
+                  "is": false
+                }
+              ]
+            },
+            "sota": true
           }
         }
       },

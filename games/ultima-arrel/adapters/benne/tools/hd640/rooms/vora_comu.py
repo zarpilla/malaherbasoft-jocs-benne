@@ -981,6 +981,29 @@ def porta_oberta(cv, m):
             lambda x, y: 0.45 * max(0.0, 1 - math.hypot((x - cx) / 40, (y - bot) / 18)))
 
 
+def porta_dit(cv, m):
+    """La porta entreoberta un dit (frontisses a l'esquerra): el cantell lliure, a la dreta, ha sortit cap enfora i topa
+    amb l'estaca. Per l'escletxa surt la llum de dins, i el cantell del full es veu fosc. Es dibuixa damunt la tancada."""
+    cx, top, bot, hw = DOOR
+    calid = m.nom == 'capvespre'
+    ramp = WARM if calid else TURQ
+    xe = cx + hw - 5                                                                # on queda el cantell del full
+    for y in range(top, bot + 1):
+        for x in range(xe, cx + hw + 1):
+            d = math.hypot(x - cx, y - (top + hw)) if y < top + hw else abs(x - cx)
+            if d > hw:
+                continue
+            if x <= xe + 1:                                                         # el gruix del full, a l'ombra
+                cv.put(x, y, PLANK, 1.0 + (fbm(x / 2, y / 9, 7) - 0.5), lit=0.3)
+            else:                                                                   # l'escletxa, amb la llum de dins
+                v = (y - top) / (bot - top)
+                cv.put(x, y, ramp, 1.2 + v * 2.8, lit=0)
+    cv.disc(xe - 4, top + 32, 2, 2, IRONK, lambda nx, ny: 3.0 - ny, lit=0.5)        # la baula, amb el full
+    _halo(cv, cx + hw - 1, bot - 10, 20, (255, 170, 80) if calid else GLOW_T, 0.35)
+    cv.tint(cx + hw - 8, bot, cx + hw + 12, bot + 8, (255, 190, 110) if calid else GLOW_T,
+            lambda x, y: 0.35 * max(0.0, 1 - math.hypot((x - cx - hw) / 12, (y - bot) / 8)))
+
+
 def estaca(cv):
     """L'estaca de topògraf, clavada davant el cantell de la porta, amb la cinta de NaturaPlus i la punta pintada."""
     x, y0, y1 = ESTACA
