@@ -42,7 +42,7 @@ ZN = -260                                          # on s'acaben, cap a la càme
 PL_SINK_X0 = 595                                   # al dibuix pla, on comença la pica
 BENCH = (200, 190, 268, 48, 62, 0.06)              # el taulell (cinc calaixos): x, z del centre, ample, fons, alçada, gir
 BENCH_DX = 30                                      # el que hi ha damunt del taulell, corregut cap a l'esquerra (al pla)
-FRIDGE = (470, 262, 104, 52, 142, -0.18)           # la nevera, al racó: x, z del centre, ample, fons, alçada, gir
+FRIDGE = (470, 274, 104, 52, 142, 0.0)             # la nevera, contra la paret: x, z del centre, ample, fons, alçada, gir
 SINK = (354, 398, 266, 60)                         # el moble de la pica, entre el taulell i la nevera: x0, x1, z, alçada
 SINK_DX = SINK[0] + XL - PL_SINK_X0               # la pica de la paret (l'aixeta, el paper), correguda com el moble
 LAMPS = ((150, 214), (392, 120))                   # els llums del sostre (x, z)
@@ -51,6 +51,20 @@ LAMPS = ((150, 214), (392, 120))                   # els llums del sostre (x, z)
 def _w(fx):
     """Una x del dibuix pla de la paret del fons → la x del món."""
     return fx - XL
+
+
+def _nevera_cara(cara):
+    """Una cara de la nevera, dreta a la pantalla: tan al costat i tan alta, la perspectiva de la càmera (que mira una mica
+    avall) la feia caure cap a la dreta (tasca 478); les cantonades de dalt es corren perquè quedin sobre les de baix."""
+    fx, fz, fw, fd, fh, _ = FRIDGE
+    x0, x1, z0, z1 = fx - fw / 2, fx + fw / 2, fz - fd / 2, fz + fd / 2
+
+    def dalt(x, z):
+        corre = (CAM.projecta((x, 0, z))[0] - CAM.projecta((x, fh, z))[0]) / CAM.escala((x, fh, z))
+        return x + 0.9 * corre, fh, z
+    return {'davant': (dalt(x0, z0), dalt(x1, z0), (x1, 0, z0), (x0, 0, z0)),
+            'esquerra': (dalt(x0, z1), dalt(x0, z0), (x0, 0, z0), (x0, 0, z1)),
+            'dalt': (dalt(x0, z1), dalt(x1, z1), dalt(x1, z0), dalt(x0, z0))}[cara]
 
 
 def _wz(fx):
@@ -313,11 +327,10 @@ def escena(cv, tex, estat=frozenset()):
     fx, fz, fw, fd, fh, fa = FRIDGE
     e.foscor('ombra_nevera', (fx - 80, 0.6, fz + 40), (fx + 70, 0.6, fz + 40), (fx + 70, 0.6, fz - 50),
              (fx - 80, 0.6, fz - 50), lambda s, t: 0.55 * max(0.0, 1 - ((s - 76) / 76) ** 2 - ((t - 42) / 46) ** 2) * 1.5)
-    e.caixa_girada('nevera', fx, fz, fw, fd, fh, fa, WHITEP, 3.4,
-                   cares={'davant': {'tex': (mob, FRIDGE_BOX)},
-                          'esquerra': {'ramp': WHITEP, 'lvl': lambda s, t, P: 2.6 - (0.8 if t > fh - 8 else 0)
-                                       - (0.6 if abs(s - fd / 2) < 0.6 else 0)},
-                          'dalt': {'ramp': WHITEP, 'lvl': 4.6}})
+    for cara, kw in (('esquerra', {'ramp': WHITEP, 'lvl': lambda s, t, P: 2.6 - (0.8 if t > fh - 8 else 0)
+                                   - (0.6 if abs(s - fd / 2) < 0.6 else 0)}),
+                     ('davant', {'tex': (mob, FRIDGE_BOX)}), ('dalt', {'ramp': WHITEP, 'lvl': 4.6})):
+        e.quad('nevera', *_nevera_cara(cara), **kw)
     # el taulell, separat de la paret i girat: el davant (el dibuix pla), el costat i la tapa d'epoxi
     bx, bz, bw, bd, bh, ba = BENCH
     e.foscor('ombra_taulell', *[_bench_P(lx, 0.6, lz) for lx, lz in ((-14, bd + 18), (bw + 14, bd + 18), (bw + 14, -12),
