@@ -23,6 +23,27 @@
     },
     "bcmu_despatx 1.aseprite": {
       "frame": {
+        "x": 1099,
+        "y": 360,
+        "w": 16,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 351,
+        "y": 134,
+        "w": 16,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "bcmu_despatx 2.aseprite": {
+      "frame": {
         "x": 1735,
         "y": 0,
         "w": 129,
@@ -42,7 +63,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 2.aseprite": {
+    "bcmu_despatx 3.aseprite": {
       "frame": {
         "x": 2019,
         "y": 0,
@@ -63,7 +84,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 3.aseprite": {
+    "bcmu_despatx 4.aseprite": {
       "frame": {
         "x": 1280,
         "y": 0,
@@ -84,7 +105,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 4.aseprite": {
+    "bcmu_despatx 5.aseprite": {
       "frame": {
         "x": 455,
         "y": 360,
@@ -105,7 +126,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 5.aseprite": {
+    "bcmu_despatx 6.aseprite": {
       "frame": {
         "x": 2168,
         "y": 0,
@@ -126,7 +147,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 6.aseprite": {
+    "bcmu_despatx 7.aseprite": {
       "frame": {
         "x": 3113,
         "y": 0,
@@ -147,7 +168,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 7.aseprite": {
+    "bcmu_despatx 8.aseprite": {
       "frame": {
         "x": 3262,
         "y": 0,
@@ -168,7 +189,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 8.aseprite": {
+    "bcmu_despatx 9.aseprite": {
       "frame": {
         "x": 3411,
         "y": 0,
@@ -189,7 +210,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 9.aseprite": {
+    "bcmu_despatx 10.aseprite": {
       "frame": {
         "x": 3566,
         "y": 0,
@@ -210,7 +231,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 10.aseprite": {
+    "bcmu_despatx 11.aseprite": {
       "frame": {
         "x": 606,
         "y": 360,
@@ -231,7 +252,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 11.aseprite": {
+    "bcmu_despatx 12.aseprite": {
       "frame": {
         "x": 757,
         "y": 360,
@@ -252,7 +273,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 12.aseprite": {
+    "bcmu_despatx 13.aseprite": {
       "frame": {
         "x": 1435,
         "y": 0,
@@ -273,7 +294,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 13.aseprite": {
+    "bcmu_despatx 14.aseprite": {
       "frame": {
         "x": 1864,
         "y": 0,
@@ -294,7 +315,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 14.aseprite": {
+    "bcmu_despatx 15.aseprite": {
       "frame": {
         "x": 2320,
         "y": 0,
@@ -315,7 +336,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 15.aseprite": {
+    "bcmu_despatx 16.aseprite": {
       "frame": {
         "x": 2803,
         "y": 0,
@@ -336,7 +357,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 16.aseprite": {
+    "bcmu_despatx 17.aseprite": {
       "frame": {
         "x": 2958,
         "y": 0,
@@ -357,7 +378,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 17.aseprite": {
+    "bcmu_despatx 18.aseprite": {
       "frame": {
         "x": 3721,
         "y": 0,
@@ -378,7 +399,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 18.aseprite": {
+    "bcmu_despatx 19.aseprite": {
       "frame": {
         "x": 3878,
         "y": 0,
@@ -399,7 +420,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 19.aseprite": {
+    "bcmu_despatx 20.aseprite": {
       "frame": {
         "x": 0,
         "y": 360,
@@ -420,7 +441,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 20.aseprite": {
+    "bcmu_despatx 21.aseprite": {
       "frame": {
         "x": 151,
         "y": 360,
@@ -441,7 +462,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 21.aseprite": {
+    "bcmu_despatx 22.aseprite": {
       "frame": {
         "x": 2475,
         "y": 0,
@@ -462,7 +483,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 22.aseprite": {
+    "bcmu_despatx 23.aseprite": {
       "frame": {
         "x": 912,
         "y": 360,
@@ -483,7 +504,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 23.aseprite": {
+    "bcmu_despatx 24.aseprite": {
       "frame": {
         "x": 1586,
         "y": 0,
@@ -504,7 +525,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 24.aseprite": {
+    "bcmu_despatx 25.aseprite": {
       "frame": {
         "x": 306,
         "y": 360,
@@ -525,7 +546,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 25.aseprite": {
+    "bcmu_despatx 26.aseprite": {
       "frame": {
         "x": 1067,
         "y": 360,
@@ -546,7 +567,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 26.aseprite": {
+    "bcmu_despatx 27.aseprite": {
       "frame": {
         "x": 2630,
         "y": 0,
@@ -567,7 +588,7 @@
       },
       "duration": 100
     },
-    "bcmu_despatx 27.aseprite": {
+    "bcmu_despatx 28.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -608,30 +629,37 @@
         "color": "#000000ff"
       },
       {
-        "name": "llac",
+        "name": "mobil",
         "from": 1,
-        "to": 24,
+        "to": 1,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_globus",
-        "from": 25,
+        "name": "llac",
+        "from": 2,
         "to": 25,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_taula",
+        "name": "davant_globus",
         "from": 26,
         "to": 26,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_taula",
         "from": 27,
         "to": 27,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 28,
+        "to": 28,
         "direction": "forward",
         "color": "#000000ff"
       }

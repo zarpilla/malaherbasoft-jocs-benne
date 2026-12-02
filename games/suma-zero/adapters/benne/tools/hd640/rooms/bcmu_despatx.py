@@ -222,8 +222,9 @@ def _sol(x, z, y=0.0):
 FOSC = [(4, 4, 8), (9, 8, 14), (15, 13, 20), (23, 20, 28), (33, 28, 37), (45, 38, 48), (60, 50, 60)]
 
 
-def escena(cv, tex, f=None):
-    """Tota la sala, de lluny a prop (`f`: el fotograma del llac, per a l'animació). → l'Escena."""
+def escena(cv, tex, f=None, estat=frozenset()):
+    """Tota la sala, de lluny a prop (`f`: el fotograma del llac, per a l'animació). `estat`: 'mobil' (el decorat: el
+    mòbil del Director damunt la taula, que la Pons s'endú; el fons no el porta). → l'Escena."""
     e = Escena(cv, CAM, LLUMS, ambient=-0.5)
     zn = CAM.pos[2] + 60
     esq, fons, llisa = tex['esq'], tex['fons'], tex['llisa']
@@ -335,10 +336,11 @@ def escena(cv, tex, f=None):
     e.cable('papers', [_DP(42, DESK_H + 1, 4), _DP(52, DESK_H + 1, -4)], PHONE, 2.0, gruix=1.4)
     # el mòbil cap per avall: la carcassa negra, el cantell d'alumini i el mòdul de càmeres
     mp = _DP(-30, 0, -10)
-    e.caixa_girada('mobil', mp[0], mp[2], 13, 22, 1.8, da + 0.25, SILVER, 3.4, y0=DESK_H,
-                   cares={'dalt': {'ramp': PHONE, 'lvl': lambda s, t, P: (4.6 if 2 < s < 6 and 2 < t < 7 else 2.0)
-                                   - (1.8 if (s - 3.2) ** 2 + (t - 3.4) ** 2 < 1.2 or (s - 3.2) ** 2 + (t - 5.8) ** 2 < 1.2 else 0)
-                                   + (0.8 if s < 1 or t < 1 else 0)}})
+    if 'mobil' in estat:
+        e.caixa_girada('mobil', mp[0], mp[2], 13, 22, 1.8, da + 0.25, SILVER, 3.4, y0=DESK_H,
+                       cares={'dalt': {'ramp': PHONE, 'lvl': lambda s, t, P: (4.6 if 2 < s < 6 and 2 < t < 7 else 2.0)
+                                       - (1.8 if (s - 3.2) ** 2 + (t - 3.4) ** 2 < 1.2 or (s - 3.2) ** 2 + (t - 5.8) ** 2 < 1.2 else 0)
+                                       + (0.8 if s < 1 or t < 1 else 0)}})
     # la foto amb el llacet, el portaplomes i el llum (el dibuix pla, dret)
     for sid, img, box, foot, lxz in (
             ('foto', tex['foto'], PHOTO_BOX, (449, 155), (-58, 6)),
@@ -425,9 +427,9 @@ def _fx():
     return light, bloom, tone
 
 
-def _render(f=None, tex=None):
+def _render(f=None, tex=None, estat=frozenset()):
     cv = Canvas(light=LIGHT)
-    e = escena(cv, tex or _textures(), f)
+    e = escena(cv, tex or _textures(), f, estat)
     cv.rect(0, BOTTOM + 1, W - 1, H - 1, [(0, 0, 0)], 0, lit=0)    # la barra de verbs: negre
     return cv.img, e
 
@@ -452,7 +454,16 @@ def bg(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {}
+def _decorat(*estat):
+    """Un decorat: la sala amb aquell estat, menys la de sempre (només el que canvia), amb la llum."""
+    def draw(cv):
+        img, _ = _render(estat=frozenset(estat))
+        cv.img.alpha_composite(_diff(_amb_llum(img), _base_llum()))
+        cv.P = cv.img.load()
+    return draw
+
+
+PROPS = {'mobil': _decorat('mobil')}
 
 
 # ─── Animació: el llac i el Jet d'Eau ──────────────────────────────────────
@@ -498,8 +509,9 @@ def _desk_baseline():
 # (qui hi passa per darrere, hi queda darrere).
 FRONT = [
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
+    # (el mòbil, un decorat damunt la taula: per sobre de la capa, que és un retall del fons sense ell)
     {'id': 'davant_taula', 'mask': _amo({'taula', 'cartapas', 'papers', 'mobil', 'foto', 'coses'}),
-     'baseline': _desk_baseline(), 'zIndex': 20},
+     'baseline': _desk_baseline(), 'zIndex': 20, 'props': ['mobil']},
     {'id': 'davant_globus', 'mask': _amo({'globus'}), 'baseline': _p(GLOBE[0], GLOBE[1] - 10)[1], 'zIndex': 20},
 ]
 

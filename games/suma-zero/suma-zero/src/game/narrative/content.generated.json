@@ -24183,7 +24183,22 @@
             "lines": [
               {
                 "who": "pons",
-                "text": "dlg.pons.mobil1"
+                "text": "dlg.pons.mobil1",
+                "stage": [
+                  {
+                    "who": "pons",
+                    "at": "porta",
+                    "visible": true
+                  },
+                  {
+                    "who": "pons",
+                    "walk": "mobil"
+                  },
+                  {
+                    "who": "pons",
+                    "lookAt": "bonfill"
+                  }
+                ]
               },
               {
                 "who": "bonfill",
@@ -24194,8 +24209,18 @@
                 "text": "dlg.despatx.pons3",
                 "stage": [
                   {
+                    "prop": "mobil",
+                    "visible": false
+                  },
+                  {
                     "who": "pons",
                     "walk": "porta"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "pons",
+                    "visible": false
                   }
                 ]
               },
@@ -28786,9 +28811,6 @@
   },
   "locale": "ca",
   "zones": {
-    "bcmu_despatx": [
-      "mobil"
-    ],
     "bcmu_escombraries": [
       "bosses"
     ]

@@ -129,38 +129,6 @@
       "defaultVerb": "open"
     },
     {
-      "id": "mobil",
-      "active": true,
-      "description": "el mòbil del Director",
-      "zIndex": 1,
-      "points": [
-        {
-          "x": 344,
-          "y": 131
-        },
-        {
-          "x": 373,
-          "y": 131
-        },
-        {
-          "x": 373,
-          "y": 143
-        },
-        {
-          "x": 344,
-          "y": 143
-        }
-      ],
-      "walkToPoint": {
-        "x": 358,
-        "y": 197
-      },
-      "lookAtPoint": {
-        "x": 358,
-        "y": 143
-      }
-    },
-    {
       "id": "foto",
       "active": true,
       "description": "la foto",
@@ -328,6 +296,47 @@
       "zIndex": 0,
       "visible": true,
       "alpha": 1
+    },
+    {
+      "id": "mobil",
+      "tag": "mobil",
+      "animations": {
+        "mobil": {}
+      },
+      "zIndex": 23,
+      "visible": true,
+      "alpha": 1,
+      "clickable": true,
+      "collider": {
+        "points": [
+          {
+            "x": 344,
+            "y": 131
+          },
+          {
+            "x": 373,
+            "y": 131
+          },
+          {
+            "x": 373,
+            "y": 143
+          },
+          {
+            "x": 344,
+            "y": 143
+          }
+        ]
+      },
+      "walkToPoint": {
+        "x": 358,
+        "y": 197
+      },
+      "lookAtPoint": {
+        "x": 358,
+        "y": 143
+      },
+      "description": "el mòbil del Director",
+      "baseline": 177
     },
     {
       "id": "llac",
