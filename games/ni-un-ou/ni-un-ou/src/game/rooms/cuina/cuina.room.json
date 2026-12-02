@@ -851,42 +851,42 @@
   ],
   "viewAnchorY": 0,
   "characterLights": {
-    "ambient": "#a89880",
+    "ambient": "#a49c8e",
     "lights": [
       {
         "x": 194,
         "y": 20,
         "radius": 200,
-        "color": "#ffd28c",
-        "intensity": 0.7
+        "color": "#ffe2b8",
+        "intensity": 0.5
       },
       {
         "x": 348,
         "y": 19,
         "radius": 200,
-        "color": "#ffd28c",
-        "intensity": 0.7
+        "color": "#ffe2b8",
+        "intensity": 0.5
       },
       {
         "x": 165,
         "y": 18,
         "radius": 200,
-        "color": "#ffd28c",
-        "intensity": 0.7
+        "color": "#ffe2b8",
+        "intensity": 0.5
       },
       {
         "x": 456,
         "y": 17,
         "radius": 200,
-        "color": "#ffd28c",
-        "intensity": 0.7
+        "color": "#ffe2b8",
+        "intensity": 0.5
       },
       {
         "x": 404,
         "y": 133,
         "radius": 110,
-        "color": "#ff9640",
-        "intensity": 0.6
+        "color": "#ffb478",
+        "intensity": 0.3
       },
       {
         "x": 291,

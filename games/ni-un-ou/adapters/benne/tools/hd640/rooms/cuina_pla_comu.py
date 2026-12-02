@@ -539,10 +539,10 @@ def oven(cv):
         for a in range(-60, 241, 60):
             cv.put(kx + round(math.cos(math.radians(a)) * 6), y0 + 9 - round(math.sin(math.radians(a)) * 6), STEEL, 4.6)
     box(cv, x1 - 27, y0 + 5, x1 - 5, y0 + 13, DARK, 1.4)
-    text(cv, '15', x1 - 25, y0 + 7, None, 0, flat=(255, 150, 60))
+    for x in (x1 - 25, x1 - 21, x1 - 14, x1 - 10):                       # «--:--»: sense hora (la sala surt a totes les hores)
+        cv.rect(x, y0 + 9, x + 2, y0 + 9, [(255, 150, 60)], 0, lit=0)
     cv.flat(x1 - 17, y0 + 8, (255, 150, 60))                             # els dos punts del rellotge
     cv.flat(x1 - 17, y0 + 10, (255, 150, 60))
-    text(cv, '00', x1 - 15, y0 + 7, None, 0, flat=(255, 150, 60))
     # la porta amb el vidre
     box(cv, x0 + 4, y0 + 21, x1 - 4, y1 - 16, STEEL, 4.6)
     cv.hline(x0 + 5, x1 - 5, y0 + 22, STEEL, 5.8)

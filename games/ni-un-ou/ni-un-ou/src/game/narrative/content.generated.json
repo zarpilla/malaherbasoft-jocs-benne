@@ -460,7 +460,7 @@
             },
             "room": "sala_maquines",
             "x": 385,
-            "y": 184
+            "y": 224
           },
           {
             "if": {
@@ -478,6 +478,23 @@
             "room": "coberta_popa",
             "x": 128,
             "y": 218
+          }
+        ],
+        "appearance": [
+          {
+            "if": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "inRoom": "infermeria"
+                }
+              ]
+            },
+            "anim": "Llitera"
           }
         ]
       },
@@ -501,11 +518,39 @@
               ]
             },
             "anim": "Llitera"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": "<=",
+                  "value": 3
+                },
+                {
+                  "inRoom": "coberta_proa"
+                }
+              ]
+            },
+            "anim": "Llegeix"
           }
         ]
       },
       "capitana": {
-        "name": "pj.capitana.nom"
+        "name": "pj.capitana.nom",
+        "place": [
+          {
+            "if": {
+              "var": "escena",
+              "op": "==",
+              "value": 3
+            },
+            "room": "pont",
+            "x": 304,
+            "y": 172,
+            "face": "L"
+          }
+        ]
       },
       "nadia": {
         "name": "pj.nadia.nom"
@@ -1786,7 +1831,37 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "sala.coberta_popa.3"
+                "text": "sala.coberta_popa.3",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "face": "R"
+                  },
+                  {
+                    "who": "bastida",
+                    "face": "R"
+                  },
+                  {
+                    "who": "nadia",
+                    "face": "R"
+                  },
+                  {
+                    "who": "iri",
+                    "face": "R"
+                  },
+                  {
+                    "who": "tomas",
+                    "face": "L"
+                  },
+                  {
+                    "who": "marcel",
+                    "face": "L"
+                  },
+                  {
+                    "who": "capitana",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -1802,11 +1877,23 @@
               },
               {
                 "who": "bastida",
-                "text": "sala.coberta_popa.7"
+                "text": "sala.coberta_popa.7",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "capitana",
-                "text": "sala.coberta_popa.8"
+                "text": "sala.coberta_popa.8",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "face": "R"
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -1848,7 +1935,11 @@
                   },
                   {
                     "who": "bastida",
-                    "face": "U"
+                    "face": "L"
+                  },
+                  {
+                    "prop": "nus_corda",
+                    "visible": true
                   },
                   {
                     "who": "vet",
@@ -1866,7 +1957,17 @@
               },
               {
                 "who": "bastida",
-                "text": "sala.coberta_popa.14"
+                "text": "sala.coberta_popa.14",
+                "stage": [
+                  {
+                    "prop": "nus_corda",
+                    "visible": false
+                  },
+                  {
+                    "who": "bastida",
+                    "face": "R"
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -1890,6 +1991,11 @@
                   {
                     "who": "marcel",
                     "walk": "proa",
+                    "wait": false
+                  },
+                  {
+                    "who": "bastida",
+                    "walk": "porta",
                     "wait": false
                   }
                 ]
@@ -1931,6 +2037,14 @@
                     "visible": false
                   },
                   {
+                    "who": "bastida",
+                    "walk": "porta"
+                  },
+                  {
+                    "who": "bastida",
+                    "visible": false
+                  },
+                  {
                     "who": "vet",
                     "walk": {
                       "x": 552,
@@ -1940,12 +2054,24 @@
                   {
                     "who": "vet",
                     "face": "R"
+                  },
+                  {
+                    "prop": "negre",
+                    "visible": true,
+                    "fade": 0.8,
+                    "hold": 1
                   }
                 ]
               },
               {
                 "who": "vet",
-                "text": "sala.coberta_popa.21"
+                "text": "sala.coberta_popa.21",
+                "stage": [
+                  {
+                    "prop": "negre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -1969,7 +2095,18 @@
               },
               {
                 "who": "iri",
-                "text": "sala.coberta_popa.20"
+                "text": "sala.coberta_popa.20",
+                "stageAfter": [
+                  {
+                    "who": "bastida",
+                    "at": "porta",
+                    "visible": true
+                  },
+                  {
+                    "who": "bastida",
+                    "walk": "grua"
+                  }
+                ]
               }
             ],
             "effects": [
@@ -2576,6 +2713,32 @@
               ]
             },
             "sota": true
+          },
+          "nus_corda": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "bomba_engegada"
+                },
+                {
+                  "flag": "bomba_engegada",
+                  "is": false
+                }
+              ]
+            }
+          },
+          "negre": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "bomba_engegada"
+                },
+                {
+                  "flag": "bomba_engegada",
+                  "is": false
+                }
+              ]
+            }
           }
         }
       },
@@ -4260,6 +4423,14 @@
                   {
                     "who": "bastida",
                     "visible": false
+                  },
+                  {
+                    "who": "vet",
+                    "at": {
+                      "x": 352,
+                      "y": 222
+                    },
+                    "face": "D"
                   }
                 ]
               },
@@ -4316,12 +4487,23 @@
                     "who": "bastida",
                     "walk": {
                       "x": 457,
-                      "y": 226
+                      "y": 212
                     }
                   },
                   {
                     "who": "bastida",
-                    "face": "L"
+                    "at": {
+                      "x": 457,
+                      "y": 207
+                    },
+                    "anim": "Llitera"
+                  },
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 385,
+                      "y": 222
+                    }
                   },
                   {
                     "who": "vet",
@@ -4335,11 +4517,23 @@
               },
               {
                 "who": "narrator",
-                "text": "sala.infermeria.26"
+                "text": "sala.infermeria.26",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "anim": "LliteraR"
+                  }
+                ]
               },
               {
                 "who": "bastida",
-                "text": "sala.infermeria.27"
+                "text": "sala.infermeria.27",
+                "stageAfter": [
+                  {
+                    "who": "bastida",
+                    "anim": "Llitera"
+                  }
+                ]
               }
             ],
             "effects": [
@@ -8714,6 +8908,94 @@
           "iri",
           "vet"
         ],
+        "onEnter": [
+          {
+            "id": "salpa",
+            "verb": "*",
+            "if": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "protagonist": "vet"
+                },
+                {
+                  "flag": "prova_cambra",
+                  "is": false
+                }
+              ]
+            },
+            "once": true,
+            "lines": [
+              {
+                "who": "narrator",
+                "text": "esc.salpa2",
+                "stage": [
+                  {
+                    "who": "player",
+                    "visible": false
+                  },
+                  {
+                    "who": "capitana",
+                    "face": "L"
+                  }
+                ]
+              },
+              {
+                "who": "capitana",
+                "text": "esc.salpa3",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "at": "porta_radio",
+                    "visible": true
+                  },
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 226,
+                      "y": 190
+                    },
+                    "wait": false
+                  },
+                  {
+                    "who": "capitana",
+                    "face": "L"
+                  }
+                ]
+              },
+              {
+                "who": "bastida",
+                "text": "esc.salpa4",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 226,
+                      "y": 190
+                    }
+                  },
+                  {
+                    "who": "bastida",
+                    "face": "R"
+                  }
+                ]
+              },
+              {
+                "who": "capitana",
+                "text": "esc.salpa5"
+              },
+              {
+                "who": "title",
+                "text": "esc.onze"
+              }
+            ],
+            "goTo": "infermeria"
+          }
+        ],
         "hotspots": {
           "escala": {
             "name": "sala.pont.escala.nom",
@@ -12585,6 +12867,19 @@
               ]
             },
             "sota": true
+          },
+          "cisalla_ma": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "bomba_engegada"
+                },
+                {
+                  "flag": "bomba_engegada",
+                  "is": false
+                }
+              ]
+            }
           }
         }
       },
@@ -13178,7 +13473,17 @@
                   {
                     "who": "player",
                     "text": "sala.sala_radio.panell.21",
-                    "sound": "panell"
+                    "sound": "panell",
+                    "stage": [
+                      {
+                        "who": "bastida",
+                        "visible": true
+                      },
+                      {
+                        "who": "bastida",
+                        "face": "L"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -13246,7 +13551,17 @@
                   },
                   {
                     "who": "title",
-                    "text": "esc.nou"
+                    "text": "esc.nou",
+                    "stage": [
+                      {
+                        "prop": "dia",
+                        "visible": false
+                      },
+                      {
+                        "prop": "dia_mar",
+                        "visible": false
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -13415,7 +13730,17 @@
                   {
                     "who": "player",
                     "text": "sala.sala_radio.panell.21",
-                    "sound": "panell"
+                    "sound": "panell",
+                    "stage": [
+                      {
+                        "who": "bastida",
+                        "visible": true
+                      },
+                      {
+                        "who": "bastida",
+                        "face": "L"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -13483,7 +13808,17 @@
                   },
                   {
                     "who": "title",
-                    "text": "esc.nou"
+                    "text": "esc.nou",
+                    "stage": [
+                      {
+                        "prop": "dia",
+                        "visible": false
+                      },
+                      {
+                        "prop": "dia_mar",
+                        "visible": false
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -19756,16 +20091,65 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.bastida1.arriba.15"
+                "text": "dlg.bastida1.arriba.15",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "walk": {
+                      "x": 234,
+                      "y": 238
+                    }
+                  },
+                  {
+                    "who": "iri",
+                    "face": "L"
+                  },
+                  {
+                    "who": "bastida",
+                    "face": "R"
+                  },
+                  {
+                    "prop": "cisalla_ma",
+                    "visible": true,
+                    "hold": 0.8
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "prop": "cisalla_ma",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "dlg.bastida1.arriba.12"
+                "text": "dlg.bastida1.arriba.12",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 104,
+                      "y": 200
+                    },
+                    "wait": false
+                  }
+                ]
               },
               {
                 "who": "narrator",
                 "text": "dlg.bastida1.arriba.14",
                 "stage": [
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 104,
+                      "y": 200
+                    }
+                  },
+                  {
+                    "who": "bastida",
+                    "visible": false
+                  },
                   {
                     "who": "iri",
                     "walk": "sensor"
@@ -19778,7 +20162,13 @@
               },
               {
                 "who": "title",
-                "text": "esc.vuit"
+                "text": "esc.vuit",
+                "stageAfter": [
+                  {
+                    "who": "bastida",
+                    "roba": true
+                  }
+                ]
               }
             ],
             "effects": [
@@ -22742,7 +23132,13 @@
             "lines": [
               {
                 "who": "rut",
-                "text": "dlg.radio.trucada.1"
+                "text": "dlg.radio.trucada.1",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -22798,7 +23194,26 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.radio.trucada.15"
+                "text": "dlg.radio.trucada.15",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "at": "porta",
+                    "face": "L",
+                    "visible": true
+                  },
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 500,
+                      "y": 190
+                    }
+                  },
+                  {
+                    "who": "bastida",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -26887,7 +27302,7 @@
       "dlg.radio.trucada.6": "S'acaba de comprar un pis. A primera línia de mar.",
       "dlg.radio.trucada.7": "Amb el sou de Mar Obert?",
       "dlg.radio.trucada.8": "Amb el sou de Mar Obert no et compres ni l'aparcament.",
-      "dlg.radio.trucada.9": "La Vet ho ha sentit tot pel walkie.",
+      "dlg.radio.trucada.9": "La revisió s'ha acabat i en Bastida ja és fora. La Vet ho ha sentit tot pel walkie.",
       "dlg.radio.trucada.10": "Per això soc aquí. El Ferran feia vint anys que navegava amb vosaltres. Us coneixia a tots. Hauria vist coses.",
       "dlg.radio.trucada.11": "Algú li va pagar perquè plegués, comptant que a dos dies de salpar Mar Obert només trobaria algú que no sap on és la proa.",
       "dlg.radio.trucada.12": "I aquesta soc jo.",
@@ -28087,7 +28502,7 @@
       "sala.pallol.cadenats.look": "El tauler dels cadenats, cadascun al seu clau.",
       "sala.pallol.cadenats.look_falta": "El tauler dels cadenats. Hi ha un clau buit. Quants n'hi hauria d'haver?",
       "sala.pallol.defenses_penjades.nom": "les defenses",
-      "sala.pallol.defenses_penjades.look": "Les defenses, per quan atraquem. Aquí al Punt 7 fan de decorat.",
+      "sala.pallol.defenses_penjades.look": "Les defenses, per quan atraquem. Al mig del mar fan de decorat.",
       "sala.pallol.salvavides.nom": "el salvavides",
       "sala.pallol.salvavides.look": "Un salvavides de recanvi: «Arenga». Si cal, no ens en faltaran.",
       "sala.pallol.corda.nom": "la corda",
@@ -28187,7 +28602,7 @@
       "sala.cuina.armari.10": "Sí. Ja hi soc.",
       "sala.cuina.armari.nom": "l'armari de les olles",
       "sala.cuina.forn.1": "El forn. Fa olor de pa.",
-      "sala.cuina.forn.2": "El forn. Encara està tebi.",
+      "sala.cuina.forn.2": "El forn, encès. A dins hi ha el pa d'en Tomàs.",
       "sala.cuina.forn.nom": "el forn",
       "sala.cuina.1": "La cuina, buida a aquesta hora. Només hi treballa el forn, amb el pa de l'esmorzar. El muntacàrregues és a la paret del fons.",
       "sala.cuina.nom": "Cuina",
@@ -28483,7 +28898,7 @@
       "sala.coberta_proa.escotilla.15": "Tancada amb un cadenat. Nou.",
       "sala.coberta_proa.escotilla.16": "Tancada. Les cadenes no s'escapen.",
       "sala.coberta_proa.escotilla.nom": "l'escotilla de la caixa de cadenes",
-      "sala.coberta_proa.juana.1": "La Juana, estirada damunt d'una manta sota la balsa, embolicada fins al nas, llegint. El vent li gira les pàgines.",
+      "sala.coberta_proa.juana.1": "La Juana, asseguda sota la balsa, embolicada amb una manta, llegint. El vent li gira les pàgines.",
       "sala.coberta_proa.nom": "Coberta de proa",
       "sala.caixa_cadenes.escotilla.1": "Infermeria. Ara, Juana. I no et queixis.",
       "sala.caixa_cadenes.escotilla.2": "L'escotilla. Amunt, l'aire.",

@@ -643,12 +643,13 @@ GEOMETRIA = {
                  'scaleTop': round(_escala_a(_V_TOP), 3), 'scaleBottom': round(_escala_a(_V_PROP + 2), 3),
                  'points': [(0, _V_TOP), (W - 1, _V_TOP), (W - 1, _V_PROP + 2), (0, _V_PROP + 2)]}],
     'characterLights': {
-        'ambient': '#a89880',
+        # (445) una llum poc taronja: amb la de l'art, el cabell castany de la Vet es tornava pèl-roig
+        'ambient': '#a49c8e',
         'lights': [
-            *[{'x': _p(x, z, HW - 14)[0], 'y': _p(x, z, HW - 14)[1], 'radius': 200, 'color': '#ffd28c',
-               'intensity': 0.7} for x, z in LAMPS],
+            *[{'x': _p(x, z, HW - 14)[0], 'y': _p(x, z, HW - 14)[1], 'radius': 200, 'color': '#ffe2b8',
+               'intensity': 0.5} for x, z in LAMPS],
             {'x': _p(0, (HATCH[0] + HATCH[1]) / 2, 100)[0], 'y': _p(0, (HATCH[0] + HATCH[1]) / 2, 100)[1],
-             'radius': 120, 'color': '#ffb46e', 'intensity': 0.6},
+             'radius': 120, 'color': '#ffc896', 'intensity': 0.35},
             {'x': _p(0, 160, 120)[0], 'y': _p(0, 160, 120)[1], 'radius': 200, 'color': '#c8e6ff', 'intensity': 0.6,
              'whenPropVisible': 'ulls_dia'},
         ],

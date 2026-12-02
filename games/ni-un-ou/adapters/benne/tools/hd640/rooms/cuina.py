@@ -794,12 +794,13 @@ GEOMETRIA = {
                  'scaleTop': round(_escala_a(_V_FONS - 2), 3), 'scaleBottom': round(_escala_a(_V_PROP + 2), 3),
                  'points': [(0, _V_FONS - 2), (W - 1, _V_FONS - 2), (W - 1, _V_PROP + 2), (0, _V_PROP + 2)]}],
     'characterLights': {
-        'ambient': '#a89880',
+        # (445) una llum poc taronja: amb la de l'art, el cabell castany de la Vet es tornava pèl-roig
+        'ambient': '#a49c8e',
         'lights': [
-            *[{'x': _p(x, z, HW - 14)[0], 'y': _p(x, z, HW - 14)[1], 'radius': 200, 'color': '#ffd28c',
-               'intensity': 0.7} for x, z in LAMPS],
+            *[{'x': _p(x, z, HW - 14)[0], 'y': _p(x, z, HW - 14)[1], 'radius': 200, 'color': '#ffe2b8',
+               'intensity': 0.5} for x, z in LAMPS],
             {'x': _p((FORN[0] + FORN[1]) / 2, FORN[2], 40)[0], 'y': _p((FORN[0] + FORN[1]) / 2, FORN[2], 40)[1],
-             'radius': 110, 'color': '#ff9640', 'intensity': 0.6},
+             'radius': 110, 'color': '#ffb478', 'intensity': 0.3},
             {'x': _p((CFR[0] + CFR[1]) / 2, ZW, 40)[0], 'y': _p((CFR[0] + CFR[1]) / 2, ZW, 40)[1],
              'radius': 90, 'color': '#bedcf0', 'intensity': 0.4},
         ],
