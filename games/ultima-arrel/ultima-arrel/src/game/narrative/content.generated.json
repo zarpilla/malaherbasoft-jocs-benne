@@ -4897,7 +4897,13 @@
                   {
                     "who": "narrator",
                     "text": "sala.toll_gripaus.tap.palanca.1",
-                    "sound": "ampolles"
+                    "sound": "ampolles",
+                    "stage": [
+                      {
+                        "prop": "tap_plastics",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "player",

@@ -277,20 +277,45 @@ def _rierol_punts():
 
 
 def rierol_sec(cv):
-    """El llit del rierol: pedres clares i fang esquerdat, amb el marge de l'esquerra a l'ombra (del turó al toll)."""
-    for (x, y, w) in _rierol_punts():
-        for k in range(-int(w) - 2, int(w) + 3):
+    """El llit sec del rierol, del turó al toll: una llera enfonsada, no un camí (tasca 426). El sol és a l'esquerra:
+    el marge de l'esquerra fa ombra dins la llera i el de la dreta hi rep la llum. Al fons, fang clivellat; a les
+    vores, la ratlla blanca de sal on arribava l'aigua; i a dins, còdols rodons, més grossos com més a prop."""
+    punts = _rierol_punts()
+    for (x, y, w) in punts:
+        for k in range(-int(w) - 3, int(w) + 4):
             u = x + k
             nx = k / max(1.0, w)
-            if abs(nx) > 1:
-                lvl = 2.4 if nx < 0 else 4.2                                         # els marges
-                cv.put(u, y, DRYG, lvl, lit=0.3)
+            fora = abs(k) - w                                                             # > 0: fora de la llera
+            if fora > 0:
+                if fora <= 1.2 and fbm(u / 3, y / 2, 23) > 0.42:
+                    cv.put(u, y, CREAM, 3.6, lit=0.3)                                     # la ratlla de sal
+                elif fora <= 2.4:
+                    cv.put(u, y, DRYG, 2.2 if nx < 0 else 4.4, lit=0.3)                   # el llavi dels marges
                 continue
             st = fbm(u / 2.5, y / 1.6, 17)
-            lvl = 4.0 - abs(nx) * 0.4 + (st - 0.5) * 2.2 - (0.8 if nx < -0.5 else 0)
-            cv.put(u, y, STONE if st > 0.48 else CLAY, lvl + 1.0, lit=0.3)
+            lvl = 3.6 + (st - 0.5) * 1.6
+            if nx < -0.45:
+                lvl -= 1.6 * (nx + 0.45) / -0.55                                          # l'ombra del marge
+            elif nx > 0.6:
+                lvl += 0.8                                                                # la paret al sol
+            ramp = CLAY
+            if abs(fbm(u / 4, y / 2.4, 31) - 0.5) < 0.035 and w > 3:
+                ramp, lvl = CLAY, lvl - 1.8                                               # les clivelles del fang
+            elif st > 0.58:
+                ramp = STONE
+            cv.put(u, y, ramp, lvl, lit=0.3)
             if y < HOR + 6:
                 boira_px(cv, u, y, BOIRA, 0.2)
+    rnd = random.Random(426)
+    for n, (x, y, w) in enumerate(punts):                                                 # els còdols
+        if w < 3 or n % 3:
+            continue
+        r = 0.6 + w / 9 * 1.6 * rnd.uniform(0.6, 1.1)
+        px = x + rnd.uniform(-0.6, 0.6) * w
+        cv.disc(px, y + r * 0.35, r + 0.6, r * 0.45 + 0.4, CLAY, 1.6, lit=0)              # la seva ombra
+        cv.disc(px, y, r, r * 0.7, STONE, lambda a, b: 5.6 - b * 1.6 - a * 0.7, lit=0.3)
+        if y < HOR + 6:
+            boira_px(cv, px, y, BOIRA, 0.2)
 
 
 # ─── L'arxiu ─────────────────────────────────────────────────────────────────
@@ -841,13 +866,14 @@ GEOMETRIA = {
         'toll': {'rect': (362, 204, 562, 236), 'walk': (440, 242)},
         'joncs': {'rect': (364, 180, 432, 210), 'walk': (380, 238)},
         'rierol': {'rect': (500, 60, 584, 172), 'walk': (548, 226)},
-        'tap_plastics': {'rect': (546, 174, 590, 198), 'walk': (566, 222)},
+        'tap_plastics': {'rect': (546, 174, 590, 198), 'walk': (608, 222)},   # a la dreta, de perfil: al davant el tapava (415)
         'comporta': {'rect': (592, 128, 639, 186), 'walk': (602, 226)},
         'cami': {'rect': (0, 196, 34, 258), 'walk': (14, 240)},
     },
     'spawns': {'iri': IRI, 'bufo': BUFO, 'gripau': GRIPAU},
-    'walkable': [(0, 226), (60, 220), (150, 210), (300, 208), (380, 212), (540, 212), (639, 214), (639, 256),
-                 (0, 256)],
+    # (davant el gripau de la pancarta, la vora de dalt baixa: si no, l'Iri s'hi quedava darrere, tapada; 414)
+    'walkable': [(0, 226), (60, 220), (150, 210), (GRIPAU[0] - 38, 208), (GRIPAU[0] - 30, GRIPAU[1] + 3),
+                 (GRIPAU[0] + 30, GRIPAU[1] + 3), (GRIPAU[0] + 40, 211), (380, 212), (540, 212), (639, 214), (639, 256), (0, 256)],
     'forats': [_el(TOLL[0], TOLL[1] + 1, TOLL[2] - 4, TOLL[3] - 3),
                _el(JONCS[MATA_DAVANT][0], JONCS[MATA_DAVANT][1] + 1, 9, 3, n=8)],
     # El sol és alt i una mica a l'esquerra: l'ombra, curta, cau cap a la dreta i endavant.
