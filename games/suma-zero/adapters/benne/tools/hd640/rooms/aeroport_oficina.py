@@ -37,10 +37,11 @@ HW = 200                                           # l'alçada de les parets (el
 XR = 600                                           # la paret de la dreta (la de la porta)
 XC = 525                                           # al dibuix pla, la cantonada: a la dreta, la paret de la porta
 XL = -260                                          # on s'acaba la paret del fons a l'esquerra (fora de la pantalla)
-DESK = (338, 196, 300, 66, 46, 0.24)               # el taulell: x i z del centre, ample, fons, alçada, gir
+DESK = (338, 262, 300, 66, 46, 0.0)                # el taulell: x i z del centre, ample, fons, alçada, gir
+#   (recte i contra la paret del fons: en diagonal al mig de la sala semblava enorme; tasca 376)
 CAB = (96, 186, 40)                                # els arxivadors: x0, x1, fons (contra la paret del fons)
-CHAIR = (270, 128)                                 # els peus de la cadira (x, z)
-TOWER = (166, 150)                                 # la torre, a terra a l'esquerra del taulell (x, z)
+CHAIR = (326, 206)                                 # els peus de la cadira (x, z): apartada a la dreta del teclat
+TOWER = (214, 266)                                 # la torre, a terra sota el taulell, a l'esquerra (x, z)
 FONT = (48, 22)                                    # la font d'aigua del primer pla (x, z)
 MK = 1.15                                          # el monitor, una mica més gros que al dibuix pla (es llegeix)
 
@@ -212,7 +213,40 @@ def escena(cv, tex, estat=frozenset()):
              lambda s, t: 0.4 * max(0.0, 1 - (50 - s) / 50))
     e.foscor('cantonada2', (XR - 0.5, HW, ZW), (XR - 0.5, HW, ZW - 50), (XR - 0.5, 0, ZW - 50), (XR - 0.5, 0, ZW),
              lambda s, t: 0.4 * max(0.0, 1 - s / 50))
-    # els arxivadors, contra la paret del fons, amb les carpetes i la planta morta a sobre
+    # el cable de la torre i el de la impressora, per la moqueta
+    e.cable('cables', [(TOWER[0] + 4, 0.8, TOWER[1] + 8), (TOWER[0] + 2, 0.8, ZW - 2)], SLATE, 2.6, gruix=1.8)
+    # el taulell, girat: el davant (el dibuix pla), la tapa i el costat
+    cx, cz, dw, dd, dh, da = DESK
+    sh = [_D(-dw / 2 - 8, 0.6, dd / 2 + 6), _D(dw / 2 + 14, 0.6, dd / 2 + 6), _D(dw / 2 + 14, 0.6, -dd / 2 - 18),
+          _D(-dw / 2 - 8, 0.6, -dd / 2 - 18)]
+    e.foscor('ombra_taulell', *sh, lambda s, t: 0.55 * min(1.0, max(0.0, (dd + 24 - t) / 14)) * min(1.0, s / 10))
+    # el taulell, amb lloc per a les cames: el fons enretirat, la torre a terra a sota, un costat a l'esquerra, la
+    # calaixera a la dreta i el sobre (un bloc massís semblava un mostrador, i la torre al costat surava; tasca 376)
+    gt, pw = 4, 74                                    # el gruix del sobre i l'ample de la calaixera
+    hl = dh - gt
+    xl, xr = cx - dw / 2, cx + dw / 2
+    z0, z1 = cz - dd / 2, cz + dd / 2
+    e.caixa('taulell_fons', xl + 4, xr - pw, 0, hl, z1 - 8, z1 - 4, CABINET, 1.0)
+    e.foscor('ombra_cames', (xl + 4, 0.65, z1 - 4), (xr - pw, 0.65, z1 - 4), (xr - pw, 0.65, z0 + 6),
+             (xl + 4, 0.65, z0 + 6), lambda s, t: 0.55 * min(1.0, max(0.0, t / 30)))
+    # la torre, a terra sota el taulell, a l'esquerra
+    tx, tz = TOWER
+    tw, th_ = TOWER_BOX[2] - TOWER_BOX[0], TOWER_BOX[3] - TOWER_BOX[1]
+    e.caixa_girada('torre', tx, tz, tw, 40, th_, da, BEIGE, 1.8,
+                   cares={'davant': {'tex': (tex['terminal'], TOWER_BOX)}, 'dalt': {'ramp': BEIGE, 'lvl': 2.6},
+                          'dreta': {'ramp': BEIGE, 'lvl': 1.6}, 'esquerra': {'ramp': BEIGE, 'lvl': 1.6}})
+    e.caixa('taulell', xl, xl + 4, 0, hl, z0, z1, CABINET, 2.0,
+            cares={'davant': {'ramp': CABINET, 'lvl': 2.8}, 'dreta': {'ramp': CABINET, 'lvl': 1.2}})
+    e.caixa('taulell', xr - pw, xr, 0, hl, z0, z1, CABINET, 2.0,
+            cares={'davant': {'ramp': CABINET, 'lvl': lambda s, t, P: 2.6 - (1.4 if int(t) % 14 in (0, 1) else 0)
+                              + (0.8 if int(t) % 14 == 6 and abs(s - pw / 2) < 8 else 0)},
+                   'esquerra': {'ramp': CABINET, 'lvl': 1.2}, 'dreta': {'ramp': CABINET, 'lvl': 1.6}})
+    e.caixa('taulell', xl - 2, xr + 2, hl, dh, z0 - 3, z1, BEIGE, 3.0,
+            cares={'davant': {'ramp': BEIGE, 'lvl': 2.6},
+                   'dalt': {'ramp': BEIGE, 'lvl': lambda s, t, P: 4.0 + (hr(int(s // 3), int(t), 22) - 0.5) * 0.2
+                            - (0.8 if t > dd - 2 else 0)},
+                   'esquerra': {'ramp': BEIGE, 'lvl': 2.2}, 'dreta': {'ramp': BEIGE, 'lvl': 2.0}})
+    # els arxivadors, contra la paret del fons (després del taulell: són més a prop i el tapen; tasca 376), amb les carpetes i la planta morta a sobre
     ax0, ax1, ad = CAB
     ah = CAB_BOX[3] - CAB_BOX[1]
     e.foscor('ombra_arxivadors', (ax0 - 6, 0.6, ZW), (ax1 + 14, 0.6, ZW), (ax1 + 14, 0.6, ZW - ad - 18),
@@ -222,28 +256,6 @@ def escena(cv, tex, estat=frozenset()):
                    'dreta': {'ramp': CABINET, 'lvl': lambda s, t, P: 2.0 - (0.8 if int(t) % 25 == 0 else 0)}})
     e.sprite('arxivadors', tex['arxivadors'].crop(CAB_TOP), (0, CAB_TOP[3] - CAB_TOP[1] - 1),
              (ax0 + 1, ah, ZW - 1 - ad + 10))
-    # el cable de la torre i el de la impressora, per la moqueta
-    e.cable('cables', [(TOWER[0] + 4, 0.8, TOWER[1] + 8), (TOWER[0] - 10, 0.8, TOWER[1] + 40), (150, 0.8, 270),
-                       (130, 0.8, ZW - 2)], SLATE, 2.6, gruix=1.8)
-    # el taulell, girat: el davant (el dibuix pla), la tapa i el costat
-    cx, cz, dw, dd, dh, da = DESK
-    sh = [_D(-dw / 2 - 8, 0.6, dd / 2 + 6), _D(dw / 2 + 14, 0.6, dd / 2 + 6), _D(dw / 2 + 14, 0.6, -dd / 2 - 18),
-          _D(-dw / 2 - 8, 0.6, -dd / 2 - 18)]
-    e.foscor('ombra_taulell', *sh, lambda s, t: 0.55 * min(1.0, max(0.0, (dd + 24 - t) / 14)) * min(1.0, s / 10))
-    tt = tex['taulell']
-    e.caixa_girada('taulell', cx, cz, dw, dd, dh, da, CABINET, 2.0,
-                   cares={'davant': {'tex': (tt, DESK_BOX)},
-                          'dalt': {'ramp': BEIGE, 'lvl': lambda s, t, P: 4.0 + (hr(int(s // 3), int(t), 22) - 0.5) * 0.2
-                                   - (0.8 if t > dd - 2 else 0)},
-                          'esquerra': {'ramp': CABINET, 'lvl': lambda s, t, P: 1.6 if t > 6 else 3.0},
-                          'dreta': {'ramp': CABINET, 'lvl': lambda s, t, P: 1.4 if t > 6 else 2.8}})
-    # la torre, a terra a l'esquerra del taulell
-    tx, tz = TOWER
-    e.foscor('ombra_torre', (tx - 14, 0.7, tz + 26), (tx + 18, 0.7, tz + 26), (tx + 18, 0.7, tz - 6),
-             (tx - 14, 0.7, tz - 6), lambda s, t: 0.5 * max(0.0, 1 - ((s - 16) / 16) ** 2 - ((t - 16) / 16) ** 2) * 1.5)
-    e.caixa_girada('torre', tx, tz, TOWER_BOX[2] - TOWER_BOX[0], 40, TOWER_BOX[3] - TOWER_BOX[1], da, BEIGE, 2.4,
-                   cares={'davant': {'tex': (tex['terminal'], TOWER_BOX)}, 'dalt': {'ramp': BEIGE, 'lvl': 3.8},
-                          'esquerra': {'ramp': BEIGE, 'lvl': 2.6}})
     # damunt el taulell: el terminal (una caixa: el davant és el monitor del dibuix pla), el teclat, el telèfon,
     # el tampó, la tassa, el ventilador i la impressora
     mw, mh = (MON_BOX[2] - MON_BOX[0]) * MK, (MON_BOX[3] - MON_BOX[1]) * MK
@@ -449,8 +461,7 @@ def _cantons(cx, cz, w, d, a, y0, y1):
 
 # El terra on es camina (al món): davant el taulell i el passadís de la dreta cap a la porta; no s'acosta tant a la
 # càmera que el personatge passi d'≈1,2.
-WALK_MON = [(214, 102), (300, 70), (440, 50), (560, 62), (590, 100), (590, 292), (520, 292), (486, 270), (503, 202),
-            (494, 189), (212, 116)]
+WALK_MON = [(200, 80), (300, 50), (440, 40), (560, 52), (590, 100), (590, 292), (535, 292), (530, 232), (200, 220)]
 V_MAX = 246                                        # (més avall, la vora de la pantalla: retallat aquí)
 
 
@@ -482,7 +493,7 @@ _PW, _PH = PRINT_BOX[2] - PRINT_BOX[0], PRINT_BOX[3] - PRINT_BOX[1]
 GEOMETRIA = {
     'things': {
         'terminal': {'rect': _rect_mon(*_caixa_d(-DESK[2] / 2 + 74, 6, _MW, 18, DESK[4], DESK[4] + 4 + _MH)),
-                     'walk': _p(*_D(-DESK[2] / 2 + 100, 0, -DESK[3] / 2 - 22)[::2])},
+                     'walk': _p(*_D(-DESK[2] / 2 + 74, 0, -DESK[3] / 2 - 16)[::2])},      # davant el teclat
         'impressora': {'rect': _rect_mon(*_caixa_d(DESK[2] / 2 - 98, 4, _PW, 44, DESK[4], DESK[4] + _PH + 8)),
                        'walk': _p(*_D(DESK[2] / 2 - 98, 0, -DESK[3] / 2 - 22)[::2])},
         'porta': {'rect': _rect_mon((XR, 0, _wz(605)), (XR, _y(62), _wz(528))), 'walk': _p(566, 256)},
@@ -494,7 +505,7 @@ GEOMETRIA = {
     'characterShadow': {'enabled': True, 'color': '#0a0c18', 'alpha': 0.42, 'squash': 0.4, 'core': 0.6,
                         'light': {'x': _p(420, 170)[0], 'y': _p(420, 170)[1], 'stretch': 0.45, 'reach': 160}},
     'regions': [{'id': 'perspectiva', 'active': True, 'scaleEnabled': True, 'scaleWalkSpeed': True,
-                 'scaleTop': round(_escala_a(_V_FONS - 2), 3), 'scaleBottom': round(_escala_a(_V_PROP + 2), 3),
+                 'scaleTop': round(_escala_a(_V_FONS - 2), 3), 'scaleBottom': round(_escala_a(_V_PROP + 2) * 1.2, 3),   # (de prop, la del càlcul les feia petites al costat del taulell; tasca 376)
                  'points': [(0, _V_FONS - 2), (W - 1, _V_FONS - 2), (W - 1, _V_PROP + 2), (0, _V_PROP + 2)]}],
     # la llum de la sala sobre els personatges, en temps d'execució
     'characterLights': {
