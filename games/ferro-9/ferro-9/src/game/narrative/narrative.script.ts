@@ -63,14 +63,21 @@ function playStage(cues: StageCue[]) {
 }
 
 /** Si una indicació d'escena gira, mou o anima algú (llavors no s'ha de girar sol cap a qui parla: `faceEachOther`). */
-const movesSomeone = (c: StageCue) => c.who !== undefined && (c.face !== undefined || c.anim !== undefined || c.gest !== undefined || c.walk !== undefined || c.at !== undefined)
+const movesSomeone = (c: StageCue) => c.who !== undefined && (c.face !== undefined || c.lookAt !== undefined || c.anim !== undefined || c.gest !== undefined || c.walk !== undefined || c.at !== undefined)
 
 function sayLines(lines: ResolvedLine[], around: Around) {
   // Qui les indicacions d'escena d'aquestes línies ja han girat o mogut.
   const staged = new Set<string>()
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]!
-    for (const c of [...(line.stage ?? []), ...(line.stageAfter ?? [])]) if (movesSomeone(c)) staged.add(c.who!)
+    for (const c of [...(line.stage ?? []), ...(line.stageAfter ?? [])]) {
+      if (!movesSomeone(c)) continue
+      staged.add(c.who!)
+      // (la protagonista que juga, pel seu nom o com a `player`: `faceEachOther` la busca com a `player`)
+      const active = narrative.world.activeProtagonist()
+      if (c.who === active) staged.add('player')
+      else if (c.who === 'player' && active) staged.add(active)
+    }
     if (line.stage) playStage(line.stage)
     // Els objectes que dona o treu aquesta línia (`itemsNow`), ara i no en acabar.
     if (line.items) applyLineItems(line.items)
