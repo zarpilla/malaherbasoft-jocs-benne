@@ -155,4 +155,19 @@ describe('idle actions', () => {
     expect(s.anims.currentAnim!.key).toBe('IdleD');
     expect(s.getData(IDLE_ACTION_DATA_KEY)).toBeNull();
   });
+
+  it('an `anytime` action (a blink) neither waits for the other characters nor makes them wait', () => {
+    const blink = { animation: 'Blink', every: [3, 3], anytime: true };
+    const a = fakeSprite({ IdleD: 2, BlinkD: 1, PosaD: 3 }, { idleActions: [{ animation: 'Posa', every: [2, 2] }] });
+    const b = fakeSprite({ IdleD: 2, BlinkD: 1 }, { idleActions: [blink] });
+    const c = fakeSprite({ IdleD: 2, PosaD: 3 }, { idleActions: [{ animation: 'Posa', every: [2.1, 2.1] }] });
+    const ia = new CharacterIdleActions(() => 0.5);
+    ia.update([a, b, c], 0);
+    ia.update([a, b, c], 2000);
+    expect(a.anims.currentAnim!.key).toBe('PosaD');
+    ia.update([a, b, c], 3000);
+    expect(b.anims.currentAnim!.key).toBe('BlinkD'); // while a's action is on
+    ia.update([a, b, c], 4600);
+    expect(c.anims.currentAnim!.key).toBe('PosaD'); // waited for a (until 4,5 s), not for b's blink (it would be 5,5 s)
+  });
 });

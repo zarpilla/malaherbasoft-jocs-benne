@@ -65,6 +65,12 @@ export interface CharacterIdleActionData {
    * pointing at anything). It is cut, back to `Idle`, as soon as the pointer moves. Omitted = the pointer is ignored.
    */
   pointer?: number;
+  /**
+   * A small thing (a blink) that doesn't wait for the other characters in the room, nor makes them wait: the rule that
+   * no two characters start an action close together is for the visible tics, and a crowded room otherwise blinks
+   * once in a long while. Omitted = `false`.
+   */
+  anytime?: boolean;
 }
 
 export interface CharacterData {

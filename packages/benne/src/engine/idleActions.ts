@@ -10,7 +10,7 @@
  *
  * Several characters in a room never do the same thing at the same moment: each comes to rest at a random point of
  * its `Idle` loop (frame and time within it) and breathes at its own pace (±12%, only while idle), and an action
- * waits while another character's has just started.
+ * waits while another character's has just started (except the `anytime` ones, like a blink).
  */
 import type * as Phaser from 'phaser';
 
@@ -168,7 +168,7 @@ export class CharacterIdleActions {
         st.next[i] = now + rangeMs(a, this.rand);
         continue;
       }
-      if (this.lastActionSprite !== sprite && now - this.lastActionAt < ROOM_GAP_MS) {
+      if (!a.anytime && this.lastActionSprite !== sprite && now - this.lastActionAt < ROOM_GAP_MS) {
         // Someone else just did something: wait a moment, not all together.
         st.next[i] = this.lastActionAt + ROOM_GAP_MS + this.rand() * 2000;
         continue;
@@ -176,6 +176,9 @@ export class CharacterIdleActions {
       st.next[i] = now + rangeMs(a, this.rand);
       sprite.play(tag);
       sprite.setData(IDLE_ACTION_DATA_KEY, tag);
+      if (a.anytime) {
+        return;
+      }
       this.lastActionAt = now;
       this.lastActionSprite = sprite;
       // Anything else due about now waits a little, so two actions don't run back to back.
