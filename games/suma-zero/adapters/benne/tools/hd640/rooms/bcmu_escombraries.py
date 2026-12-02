@@ -647,7 +647,9 @@ GEOMETRIA = {
         'porta': {'rect': _rect_pla(14, 62, 85, 200), 'walk': _p(16, _wz(50))},
         'bosses': {'rect': _retalla_esq(_rect_bosses(), _rect_pla(14, 62, 85, 200)[2] + 1), 'walk': _p(80, 214)},
         'conducte': {'rect': _retalla_dreta(_rect_pla(211, 65, 282, 176), _rect_llibre()[0] - 1), 'walk': _p(_w(246), 262)},
-        'llibre': {'rect': _rect_llibre(), 'walk': _p(*[(P[0] - 10, P[2] - 32) for P in [_llibre(0, 0, -LEDGER[3] / 2)]][0])},
+        # (just davant del teclat, mirant la pantalla: d'esquena, no de perfil)
+        'llibre': {'rect': _rect_llibre(), 'walk': _p(*[(P[0], P[2]) for P in [_llibre(0, 0, -LEDGER[3] / 2 - SHELF[2] - 14)]][0]),
+                   'look': _p(SCREEN_C[0], SCREEN_C[2], SCREEN_C[1])},
         'tub': {'rect': _rect_pla(467, 78, 505, 149), 'walk': _p(_w(483), ZW - 30)},
         'panell': {'rect': _rect_pla(518, 91, 567, 149), 'walk': _p(_w(528), ZW - 26)},
     },

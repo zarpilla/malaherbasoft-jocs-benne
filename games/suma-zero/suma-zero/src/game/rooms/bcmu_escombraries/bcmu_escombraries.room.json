@@ -171,12 +171,12 @@
         }
       ],
       "walkToPoint": {
-        "x": 318,
-        "y": 220
+        "x": 320,
+        "y": 219
       },
       "lookAtPoint": {
-        "x": 353,
-        "y": 232
+        "x": 337,
+        "y": 100
       }
     },
     {
@@ -382,12 +382,12 @@
         ]
       },
       "walkToPoint": {
-        "x": 318,
-        "y": 220
+        "x": 320,
+        "y": 219
       },
       "lookAtPoint": {
-        "x": 353,
-        "y": 232
+        "x": 337,
+        "y": 100
       },
       "description": "el Llibre Major",
       "scriptName": "llibreAnim"

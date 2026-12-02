@@ -425,19 +425,24 @@ def draw_designed(dir_: Path, game_dir: Path, design):
         x, y = pt(x, y, k)
         return {'x': x, 'y': y}
 
+    def look(t):
+        # On mira qui hi va: el peu del requadre, o `look` si el disseny el dona (p. ex. una pantalla, perquè hi
+        # quedi d'esquena i no de perfil).
+        return xy(*t['look']) if 'look' in t else xy((t['rect'][0] + t['rect'][2]) // 2, t['rect'][3])
+
     things = design['things']
     for hs in room['hotspots']:
         t = things.get(hs['id'])
         if t:
             hs['points'] = poly(t['rect'])
             hs['walkToPoint'] = xy(*t['walk'])
-            hs['lookAtPoint'] = xy((t['rect'][0] + t['rect'][2]) // 2, t['rect'][3])
+            hs['lookAtPoint'] = look(t)
     for prop in room['props']:
         t = things.get(prop['id'])
         if t:
             prop['collider'] = {'points': poly(t['rect'])}
             prop['walkToPoint'] = xy(*t['walk'])
-            prop['lookAtPoint'] = xy((t['rect'][0] + t['rect'][2]) // 2, t['rect'][3])
+            prop['lookAtPoint'] = look(t)
     for ch in room['characters']:
         cid = ch['definition'].split('/')[0]
         if cid in design['spawns']:
