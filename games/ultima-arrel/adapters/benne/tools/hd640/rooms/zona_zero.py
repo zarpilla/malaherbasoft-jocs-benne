@@ -430,10 +430,10 @@ def _on(fig, x, y, peus):
     return (max(0, dx), max(0, dy)), (max(0, -dx), max(0, -dy))
 
 
-def camera(cv, qui=None):
+def camera(cv, qui=None, on=CAMERA):
     """El càmera de la TV Comarca, de 3/4 d'esquena (`qui`: 'camera', amb la càmera a l'espatlla, o 'camera_lliure'). Sense
-    `qui`, només l'ombra: aquí el dibuix és a l'animació `camera_tv`."""
-    x, y = CAMERA
+    `qui`, només l'ombra: aquí el dibuix és a l'animació `camera_tv`. `on`: els peus (la zona del matí el té més endins)."""
+    x, y = on
     _ombra_llarga(cv, x, y, 84)
     ombra(cv, x + 10, y + 1, 12, 2.2, k=0.7)
     if qui:
@@ -441,11 +441,11 @@ def camera(cv, qui=None):
         cv.img.alpha_composite(fig, *_on(fig, x, y, peus))
         cv.P = cv.img.load()
         if qui == 'camera':
-            retol_tv(cv)
+            retol_tv(cv, on)
 
 
-def retol_tv(cv):
-    lletres(cv, 'TV', CAMERA[0] - 13, CAMERA[1] - 69, (230, 230, 230))
+def retol_tv(cv, on=CAMERA):
+    lletres(cv, 'TV', on[0] - 13, on[1] - 69, (230, 230, 230))
 
 
 def _frames_camera(n=len(_PIT)):

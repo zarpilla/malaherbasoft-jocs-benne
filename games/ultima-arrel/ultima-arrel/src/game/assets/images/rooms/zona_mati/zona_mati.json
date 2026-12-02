@@ -25,16 +25,16 @@
       "frame": {
         "x": 1280,
         "y": 0,
-        "w": 48,
-        "h": 80
+        "w": 53,
+        "h": 82
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 592,
+        "x": 578,
         "y": 167,
-        "w": 48,
-        "h": 80
+        "w": 53,
+        "h": 82
       },
       "sourceSize": {
         "w": 640,
@@ -44,7 +44,7 @@
     },
     "zona_mati 2.aseprite": {
       "frame": {
-        "x": 1797,
+        "x": 1802,
         "y": 0,
         "w": 22,
         "h": 13
@@ -65,7 +65,7 @@
     },
     "zona_mati 3.aseprite": {
       "frame": {
-        "x": 1787,
+        "x": 1792,
         "y": 0,
         "w": 10,
         "h": 17
@@ -86,7 +86,7 @@
     },
     "zona_mati 4.aseprite": {
       "frame": {
-        "x": 1592,
+        "x": 1597,
         "y": 0,
         "w": 66,
         "h": 45
@@ -107,7 +107,7 @@
     },
     "zona_mati 5.aseprite": {
       "frame": {
-        "x": 1394,
+        "x": 1399,
         "y": 0,
         "w": 67,
         "h": 48
@@ -128,7 +128,7 @@
     },
     "zona_mati 6.aseprite": {
       "frame": {
-        "x": 1658,
+        "x": 1663,
         "y": 0,
         "w": 65,
         "h": 45
@@ -149,7 +149,7 @@
     },
     "zona_mati 7.aseprite": {
       "frame": {
-        "x": 1526,
+        "x": 1531,
         "y": 0,
         "w": 66,
         "h": 47
@@ -170,7 +170,7 @@
     },
     "zona_mati 8.aseprite": {
       "frame": {
-        "x": 1328,
+        "x": 1333,
         "y": 0,
         "w": 66,
         "h": 49
@@ -191,7 +191,7 @@
     },
     "zona_mati 9.aseprite": {
       "frame": {
-        "x": 1723,
+        "x": 1728,
         "y": 0,
         "w": 64,
         "h": 45
@@ -212,7 +212,7 @@
     },
     "zona_mati 10.aseprite": {
       "frame": {
-        "x": 1461,
+        "x": 1466,
         "y": 0,
         "w": 65,
         "h": 48
@@ -259,7 +259,7 @@
     "image": "zona_mati.png",
     "format": "RGBA8888",
     "size": {
-      "w": 1819,
+      "w": 1824,
       "h": 360
     },
     "scale": "1",
