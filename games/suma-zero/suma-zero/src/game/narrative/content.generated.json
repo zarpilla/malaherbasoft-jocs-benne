@@ -10196,6 +10196,10 @@
                         }
                       },
                       {
+                        "who": "player",
+                        "lookAt": "diu"
+                      },
+                      {
                         "who": "diu",
                         "anim": "MossegaXarxa",
                         "hold": 0.8
@@ -10416,6 +10420,10 @@
                           "x": 380,
                           "y": 166
                         }
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "diu"
                       },
                       {
                         "who": "diu",
@@ -11064,6 +11072,10 @@
                         "face": "L"
                       },
                       {
+                        "who": "player",
+                        "lookAt": "diu"
+                      },
+                      {
                         "who": "diu",
                         "anim": "MossegaFibra",
                         "hold": 0.8
@@ -11358,7 +11370,13 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.pis_estudi.caixa.agafa"
+                    "text": "sala.pis_estudi.caixa.agafa",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "diu"
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -11425,6 +11443,12 @@
                           "y": 163
                         },
                         "anim": "Caixa"
+                      }
+                    ],
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "diu"
                       }
                     ]
                   },
