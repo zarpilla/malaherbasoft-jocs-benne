@@ -169,6 +169,13 @@ PADX, TOPM, UNDER = 40, 17.0, 0.6
 def _perfil():
     cv = Canvas(PADX * 2 + int(41 * R), int((TOPM + UNDER + 1) * R), light=LIGHT, transparent=True)
     arenga(cv, PADX, round(TOPM * R), R, 'night', facing=1, crane=False, zodiac=False, under=UNDER)
+    # la popa del dibuix pla és llançada; en 3D, el costat arriba fins a l'aresta del mirall (m = 0): sense això hi
+    # quedava una escletxa fosca, i la franja i la carena s'hi tallaven (435)
+    a, eix = cv.img.load(), PADX + 20
+    for y in range(round((TOPM - 3.25) * R), cv.h):
+        for x in range(PADX - 4, eix):
+            if a[2 * eix - x, y][3] > 128:
+                a[x, y] = a[2 * eix - x, y]
     return cv.img
 
 
@@ -197,8 +204,10 @@ def _mirall_text():
             lvl = 4.6 + (hr(x // 2, y, 81) - 0.5) * 0.3 - (0.5 if y > cv.h - 6 else 0)
             cv.put(x, y, HULLN, lvl, lit=0)
     for x in range(cv.w):                                                # la línia vermella de la borda
-        for y in (3, 4):
+        for y in (2, 3, 4):                                              # (a la mateixa altura que la del costat)
             cv.put(x, y, REDH, 3.6, lit=0)
+        for y in range(17, cv.h):                                        # la carena
+            cv.put(x, y, REDH, 1.2, lit=0)
         cv.put(x, 0, HULLN, 6.0, lit=0)
     s = 'ARENGA'
     text(cv, s, (cv.w - text_width(s)) // 2, 9, None, 0, flat=(196, 200, 200))
