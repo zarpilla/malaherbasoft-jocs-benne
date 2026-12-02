@@ -21797,6 +21797,174 @@
         "h": 116
       },
       "duration": 100
+    },
+    "bastida 1038.aseprite": {
+      "frame": {
+        "x": 1885,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
+    },
+    "bastida 1039.aseprite": {
+      "frame": {
+        "x": 1950,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
+    },
+    "bastida 1040.aseprite": {
+      "frame": {
+        "x": 2015,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
+    },
+    "bastida 1041.aseprite": {
+      "frame": {
+        "x": 2080,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
+    },
+    "bastida 1042.aseprite": {
+      "frame": {
+        "x": 2145,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
+    },
+    "bastida 1043.aseprite": {
+      "frame": {
+        "x": 2210,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
+    },
+    "bastida 1044.aseprite": {
+      "frame": {
+        "x": 2275,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
+    },
+    "bastida 1045.aseprite": {
+      "frame": {
+        "x": 2340,
+        "y": 580,
+        "w": 65,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 65,
+        "h": 116
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -22458,6 +22626,20 @@
         "name": "Seu",
         "from": 1034,
         "to": 1037,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "Llitera",
+        "from": 1038,
+        "to": 1041,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "LliteraR",
+        "from": 1042,
+        "to": 1045,
         "direction": "forward",
         "color": "#000000ff"
       }

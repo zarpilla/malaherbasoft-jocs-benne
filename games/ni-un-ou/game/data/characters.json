@@ -245,7 +245,7 @@
         },
         "room": "sala_maquines",
         "x": 385,
-        "y": 184
+        "y": 224
       },
       {
         "if": {
@@ -263,6 +263,23 @@
         "room": "coberta_popa",
         "x": 128,
         "y": 218
+      }
+    ],
+    "appearance": [
+      {
+        "if": {
+          "all": [
+            {
+              "var": "escena",
+              "op": "==",
+              "value": 3
+            },
+            {
+              "inRoom": "infermeria"
+            }
+          ]
+        },
+        "anim": "Llitera"
       }
     ]
   },
@@ -286,11 +303,39 @@
           ]
         },
         "anim": "Llitera"
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "var": "escena",
+              "op": "<=",
+              "value": 3
+            },
+            {
+              "inRoom": "coberta_proa"
+            }
+          ]
+        },
+        "anim": "Llegeix"
       }
     ]
   },
   "capitana": {
-    "name": "pj.capitana.nom"
+    "name": "pj.capitana.nom",
+    "place": [
+      {
+        "if": {
+          "var": "escena",
+          "op": "==",
+          "value": 3
+        },
+        "room": "pont",
+        "x": 304,
+        "y": 172,
+        "face": "L"
+      }
+    ]
   },
   "nadia": {
     "name": "pj.nadia.nom"

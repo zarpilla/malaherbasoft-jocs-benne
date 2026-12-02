@@ -614,7 +614,7 @@ GEOMETRIA = {
                                           for y in (0, 12)]),
                       'walk': (340, 224)},   # al costat: damunt la tapava (309)
     },
-    'spawns': {'iri': _p(60, 470), 'vet': _p(-60, 470), 'juana': _p(MANTA[0] - 30, MANTA[1] - 56)},
+    'spawns': {'iri': _p(60, 470), 'vet': _p(-60, 470), 'juana': (568, 203)},   # asseguda a la caixa
     'walkable': _WALK,
     'forats': _FORATS,
     'floorSquash': 0.27,

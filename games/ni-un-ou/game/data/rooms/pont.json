@@ -5,6 +5,94 @@
     "iri",
     "vet"
   ],
+  "onEnter": [
+    {
+      "id": "salpa",
+      "verb": "*",
+      "if": {
+        "all": [
+          {
+            "var": "escena",
+            "op": "==",
+            "value": 3
+          },
+          {
+            "protagonist": "vet"
+          },
+          {
+            "flag": "prova_cambra",
+            "is": false
+          }
+        ]
+      },
+      "once": true,
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "esc.salpa2",
+          "stage": [
+            {
+              "who": "player",
+              "visible": false
+            },
+            {
+              "who": "capitana",
+              "face": "L"
+            }
+          ]
+        },
+        {
+          "who": "capitana",
+          "text": "esc.salpa3",
+          "stage": [
+            {
+              "who": "bastida",
+              "at": "porta_radio",
+              "visible": true
+            },
+            {
+              "who": "bastida",
+              "walk": {
+                "x": 226,
+                "y": 190
+              },
+              "wait": false
+            },
+            {
+              "who": "capitana",
+              "face": "L"
+            }
+          ]
+        },
+        {
+          "who": "bastida",
+          "text": "esc.salpa4",
+          "stage": [
+            {
+              "who": "bastida",
+              "walk": {
+                "x": 226,
+                "y": 190
+              }
+            },
+            {
+              "who": "bastida",
+              "face": "R"
+            }
+          ]
+        },
+        {
+          "who": "capitana",
+          "text": "esc.salpa5"
+        },
+        {
+          "who": "title",
+          "text": "esc.onze"
+        }
+      ],
+      "goTo": "infermeria"
+    }
+  ],
   "hotspots": {
     "escala": {
       "name": "sala.pont.escala.nom",

@@ -1394,6 +1394,19 @@
         ]
       },
       "sota": true
+    },
+    "cisalla_ma": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "bomba_engegada"
+          },
+          {
+            "flag": "bomba_engegada",
+            "is": false
+          }
+        ]
+      }
     }
   }
 }

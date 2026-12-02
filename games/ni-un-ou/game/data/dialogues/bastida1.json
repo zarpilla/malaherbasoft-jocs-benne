@@ -80,16 +80,65 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.bastida1.arriba.15"
+          "text": "dlg.bastida1.arriba.15",
+          "stage": [
+            {
+              "who": "iri",
+              "walk": {
+                "x": 234,
+                "y": 238
+              }
+            },
+            {
+              "who": "iri",
+              "face": "L"
+            },
+            {
+              "who": "bastida",
+              "face": "R"
+            },
+            {
+              "prop": "cisalla_ma",
+              "visible": true,
+              "hold": 0.8
+            }
+          ],
+          "stageAfter": [
+            {
+              "prop": "cisalla_ma",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "narrator",
-          "text": "dlg.bastida1.arriba.12"
+          "text": "dlg.bastida1.arriba.12",
+          "stage": [
+            {
+              "who": "bastida",
+              "walk": {
+                "x": 104,
+                "y": 200
+              },
+              "wait": false
+            }
+          ]
         },
         {
           "who": "narrator",
           "text": "dlg.bastida1.arriba.14",
           "stage": [
+            {
+              "who": "bastida",
+              "walk": {
+                "x": 104,
+                "y": 200
+              }
+            },
+            {
+              "who": "bastida",
+              "visible": false
+            },
             {
               "who": "iri",
               "walk": "sensor"
@@ -102,7 +151,13 @@
         },
         {
           "who": "title",
-          "text": "esc.vuit"
+          "text": "esc.vuit",
+          "stageAfter": [
+            {
+              "who": "bastida",
+              "roba": true
+            }
+          ]
         }
       ],
       "effects": [

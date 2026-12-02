@@ -91,7 +91,7 @@ def _terra_de(u, v):
 
 # On seuen a la llitera (els peus, en coordenades de sala: les del guió) i la llitera, a partir d'aquí.
 SEU_JUANA = PL.JUANA
-SEU_BASTIDA = (457, 226)   # (ja no seu: dret davant la llitera, on el guió el fa caminar)
+SEU_BASTIDA = 457           # seu a la vora, a la dreta de la Juana (els peus, a la mateixa alçada)
 _JX, _JZ = _terra_de(*SEU_JUANA)
 _LJ = PL.JUANA[0] - PL.LL_X0                        # al pla, la Juana seu a aquesta distància del cap de la llitera
 _C, _S = math.cos(LL[2]), math.sin(LL[2])
@@ -609,6 +609,8 @@ WALK_MON = [(12, ZW - 14), (ARMARI[1] + 4, ZW - 14), (ARMARI[1] + 4, ZW - DESK[2
             (DESK[1] + 16, ZW - 14), (COUNTER[0] - 8, ZW - 14), (COUNTER[0] - 8, ZW - COUNTER[2] - 14),
             (XR - 70, ZW - COUNTER[2] - 14), (XR - 70, -200), (12, -200)]
 _WALK = _talla([_p(x, z) for x, z in WALK_MON], _v_escala(1.2))
+# A l'esquerra, el terra s'acaba a la cortina: al darrere no hi ha lloc per a ningú (443).
+_WALK = [q for p in _WALK for q in ([p] if p[0] >= 104 else [(98, 208), (106, p[1])])]
 _FORAT = [_pl(lx, lz) for lx, lz in ((-8, LL[1] + 6), (LL[0] + 8, LL[1] + 6), (LL[0] + 8, -2), (-8, -2))]
 _V_FONS, _V_PROP = min(v for _, v in _WALK), max(v for _, v in _WALK)
 
@@ -633,7 +635,7 @@ GEOMETRIA = {
     'spawns': {'iri': _p(430, 140), 'vet': _p(150, 170),
                'capitana': _pl(LL[0] / 2, -30), 'tomas': _pl(LL[0] / 2, -30), 'nadia': _pl(LL[0] / 2, -30),
                'marcel': _pl(LL[0] / 2, -30),
-               'bastida': SEU_BASTIDA, 'juana': JUANA_PEUS},
+               'bastida': (SEU_BASTIDA, JUANA_PEUS[1]), 'juana': JUANA_PEUS},
     'walkable': _WALK,
     'forats': [_FORAT],
     'floorSquash': 0.42,
@@ -655,7 +657,7 @@ GEOMETRIA['things'].update({
     'cartell': {'rect': (462, 52, 498, 95), 'walk': (476, 178)},
     'llum': {'rect': (415, 40, 448, 80), 'walk': (416, 174)},
     'monitor': {'rect': (528, 60, 562, 112), 'walk': (504, 180)},
-    'cortina': {'rect': (0, 20, 62, 215), 'walk': (54, 232)},
-    'paperera': {'rect': (52, 222, 102, 260), 'walk': (76, 232)},
+    'cortina': {'rect': (0, 20, 62, 215), 'walk': (112, 214)},
+    'paperera': {'rect': (52, 222, 102, 260), 'walk': (120, 228)},
     'ull_bou': {'rect': (272, 40, 296, 66), 'walk': (254, 160)},
 })

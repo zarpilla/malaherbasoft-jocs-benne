@@ -886,6 +886,20 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "cisalla_ma",
+      "tag": "cisalla_ma",
+      "animations": {
+        "cisalla_ma": {
+          "loop": true,
+          "frameDuration": 1000
+        }
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

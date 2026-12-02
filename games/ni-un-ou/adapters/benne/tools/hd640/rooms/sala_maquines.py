@@ -867,10 +867,25 @@ def _frames_aigua():
     return [_diff(_aigua(img, e, wt=i * 2 * math.pi / 8), img) for i in range(8)]
 
 
+def _cisalla_ma():
+    """La cisalla, de l'Iri a en Bastida (453): els mànecs vermells, encara a la mà d'ella, i les fulles cap a ell."""
+    c = Canvas(light=LIGHT, transparent=True)
+    x0, y0 = 194, 172
+    for dy in (0, 5):
+        c.line(x0 + 17, y0 + 2 + dy // 4, x0 + 34, y0 + dy, [(190, 44, 36)], 0, lit=0)
+        c.line(x0 + 17, y0 + 3 + dy // 4, x0 + 34, y0 + 1 + dy, [(120, 24, 22)], 0, lit=0)
+        c.line(x0 + 10, y0 + 2 + dy // 4, x0 + 17, y0 + 2 + dy // 4, [(150, 160, 168)], 0, lit=0)
+    c.rect(x0 + 6, y0 + 1, x0 + 10, y0 + 5, [(112, 122, 132)], 0, lit=0)
+    c.line(x0, y0 + 1, x0 + 6, y0 + 2, [(206, 214, 220)], 0, lit=0)
+    c.line(x0, y0 + 5, x0 + 6, y0 + 4, [(170, 180, 188)], 0, lit=0)
+    return [c.img]
+
+
 ANIMS = {'separador': {'frames': _frames_separador, 'frameDuration': 700},
          'generador_marxa': {'frames': _frames_generador, 'frameDuration': 90},
          'bomba_marxa': {'frames': _frames_bomba, 'frameDuration': 100},
-         'aigua': {'frames': _frames_aigua, 'frameDuration': 200}}
+         'aigua': {'frames': _frames_aigua, 'frameDuration': 200},
+         'cisalla_ma': {'frames': _cisalla_ma, 'frameDuration': 1000, 'zIndex': 40}}
 
 
 # ─── Capes del davant i geometria (coordenades de sala, projectades) ─────────

@@ -707,7 +707,7 @@ GEOMETRIA = {
         'boca': {'rect': _wall(557, 104, 579, 139), 'walk': _p(_w(568), 276)},
         'escala_pal': {'rect': _wall(587, 77, 637, 200), 'walk': _p(_w(614), 276)},
     },
-    'spawns': {'iri': _p(300, 170), 'vet': _p(110, 176), 'capitana': _p(WHEEL[0] + 30, 222)},
+    'spawns': {'iri': _p(300, 170), 'vet': _p(110, 176), 'capitana': (304, 172)},
     'walkable': _WALK,
     'forats': [_forat(WHEEL[0], WHEEL[1], 12, 8), _forat(CHAIR[0], CHAIR[1], 12, 8), _forat_taula()],
     'floorSquash': 0.45,                           # (la càmera, picada, a ≈2 m: el terra es veu aixafat)
@@ -739,7 +739,7 @@ GEOMETRIA = {
 
 # Coses per mirar (tasca 061), en píxels de pantalla.
 GEOMETRIA['things'].update({
-    'pantalla_radar': {'rect': (197, 70, 248, 100), 'walk': (178, 160)},
-    'taula_cartes': {'rect': (528, 155, 590, 185), 'walk': (558, 196)},
+    'pantalla_radar': {'rect': (197, 70, 248, 100), 'walk': (188, 158), 'mira': (236, 152)},
+    'taula_cartes': {'rect': (528, 155, 590, 185), 'walk': (500, 206), 'mira': (560, 196)},
     'rellotges': {'rect': (118, 30, 148, 46), 'walk': (170, 156)},
 })

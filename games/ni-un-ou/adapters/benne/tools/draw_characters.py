@@ -388,8 +388,17 @@ def secundari(cid, draw=None, outfits=('',)):
         _POSA.clear()
         L = personatges.juana_llitera
         tags.append(('Llitera', [L(), respira(L(), 0.05), respira(L(), 0.1), L(True), L(), respira(L(), 0.05), L(closed=True), L(True)]))
+    if cid == 'juana':                                        # a proa, sota la balsa: la mateixa manta i el llibre obert a la falda
+        N = personatges.juana_llegeix
+        tags.append(('Llegeix', [N(), respira(N(), 0.05), respira(N(), 0.1), N(pagina=True), N(), respira(N(), 0.05), N(closed=True), N(True)]))
+    if cid == 'bastida':                                      # a la revisió de l'Escena 3: mira la porta i, emmirallat, la cafetera
+        _POSA.clear()
+        B = personatges.bastida_llitera
+        fs = [B(), respira(B(), 0.05), respira(B(), 0.1), B(True)]
+        tags.append(('Llitera', fs))
+        tags.append(('LliteraR', [f.transpose(Image.FLIP_LEFT_RIGHT) for f in fs]))
     # la cadència va amb la velocitat: a 86 (115 px/s; les protagonistes, 147), amb els seus 90 ms els peus anirien massa de pressa
-    anims = durations(tags, walk=(117, 105), extra={'Seu': 500, 'Llitera': 500})
+    anims = durations(tags, walk=(117, 105), extra={'Seu': 500, 'Llitera': 500, 'LliteraR': 500, 'Llegeix': 500})
     # Els que seuen (`Seu`) surten de perfil, mirant a l'esquerra: qui hi parla se'ls posa al davant,
     # a un metre i mig (≈73 px de disseny), i no pas a l'esquena. En Bastida no: a la coberta de popa és dret a la
     # vora, i el punt de l'esquerra queda darrere el bidó (tasca 090); el de per defecte el motor el posa a parlar.

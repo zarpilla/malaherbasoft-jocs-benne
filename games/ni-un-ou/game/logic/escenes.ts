@@ -19,7 +19,7 @@ export interface Transicio {
 const escena = (n: number): Condition => ({ var: 'escena', op: '==', value: n });
 
 export const TRANSICIONS: Transicio[] = [
-  // Escena 2 → 3: l'Arenga salpa cap a Port Hallen, i la ràdio no funciona.
+  // Escena 2 → 3: l'Arenga salpa cap a Port Hallen.
   {
     id: 'esc2',
     when: {
@@ -31,18 +31,13 @@ export const TRANSICIONS: Transicio[] = [
     linies: [
       'esc.salpa1',
       { who: 'title', text: 'esc.falten22' },
-      'esc.salpa2',
-      { who: 'capitana', text: 'esc.salpa3' },
-      { who: 'bastida', text: 'esc.salpa4' },
-      { who: 'capitana', text: 'esc.salpa5' },
-      // Una sola pantalla de títol: l'hora i que ara calen les dues.
-      { who: 'title', text: 'esc.onze' },
     ],
     efectes: [
       { setVar: 'escena', value: 3 },
       { setVar: 'hores', value: 22 },
       { event: 'situar', args: { who: 'iri', room: 'sala_radio' } },
-      { event: 'anar', args: { room: 'infermeria' } },
+      // La ràdio, al pont, amb la Capitana i en Bastida (`onEnter` de `pont`), que porta a la infermeria.
+      { event: 'anar', args: { room: 'pont' } },
     ],
   },
 ];

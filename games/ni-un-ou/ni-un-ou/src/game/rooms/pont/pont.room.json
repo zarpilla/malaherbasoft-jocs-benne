@@ -453,12 +453,12 @@
         }
       ],
       "walkToPoint": {
-        "x": 558,
-        "y": 196
+        "x": 500,
+        "y": 206
       },
       "lookAtPoint": {
-        "x": 559,
-        "y": 185
+        "x": 560,
+        "y": 196
       }
     },
     {
@@ -517,12 +517,12 @@
         }
       ],
       "walkToPoint": {
-        "x": 178,
-        "y": 160
+        "x": 188,
+        "y": 158
       },
       "lookAtPoint": {
-        "x": 222,
-        "y": 100
+        "x": 236,
+        "y": 152
       }
     }
   ],
@@ -990,8 +990,8 @@
     {
       "instanceId": "capitana-1",
       "definition": "capitana/capitana.character.json",
-      "x": 285,
-      "y": 169,
+      "x": 304,
+      "y": 172,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -1017,7 +1017,7 @@
       "initialAnimation": "Idle",
       "visible": false,
       "clickable": false,
-      "zIndex": 1
+      "zIndex": 9
     },
     {
       "instanceId": "juana-veu",

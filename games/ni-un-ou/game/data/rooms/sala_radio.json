@@ -589,7 +589,17 @@
             {
               "who": "player",
               "text": "sala.sala_radio.panell.21",
-              "sound": "panell"
+              "sound": "panell",
+              "stage": [
+                {
+                  "who": "bastida",
+                  "visible": true
+                },
+                {
+                  "who": "bastida",
+                  "face": "L"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -657,7 +667,17 @@
             },
             {
               "who": "title",
-              "text": "esc.nou"
+              "text": "esc.nou",
+              "stage": [
+                {
+                  "prop": "dia",
+                  "visible": false
+                },
+                {
+                  "prop": "dia_mar",
+                  "visible": false
+                }
+              ]
             }
           ],
           "effects": [
@@ -826,7 +846,17 @@
             {
               "who": "player",
               "text": "sala.sala_radio.panell.21",
-              "sound": "panell"
+              "sound": "panell",
+              "stage": [
+                {
+                  "who": "bastida",
+                  "visible": true
+                },
+                {
+                  "who": "bastida",
+                  "face": "L"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -894,7 +924,17 @@
             },
             {
               "who": "title",
-              "text": "esc.nou"
+              "text": "esc.nou",
+              "stage": [
+                {
+                  "prop": "dia",
+                  "visible": false
+                },
+                {
+                  "prop": "dia_mar",
+                  "visible": false
+                }
+              ]
             }
           ],
           "effects": [

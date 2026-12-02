@@ -659,8 +659,8 @@
     {
       "instanceId": "juana-1",
       "definition": "juana/juana.character.json",
-      "x": 534,
-      "y": 218,
+      "x": 568,
+      "y": 203,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

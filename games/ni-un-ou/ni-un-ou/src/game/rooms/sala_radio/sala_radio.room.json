@@ -675,8 +675,8 @@
     {
       "instanceId": "bastida-1",
       "definition": "bastida/bastida.character.json",
-      "x": 469,
-      "y": 173,
+      "x": 500,
+      "y": 190,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

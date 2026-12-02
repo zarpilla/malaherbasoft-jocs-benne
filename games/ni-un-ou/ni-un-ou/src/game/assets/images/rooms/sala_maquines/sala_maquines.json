@@ -128,7 +128,7 @@
     },
     "sala_maquines 6.aseprite": {
       "frame": {
-        "x": 860,
+        "x": 895,
         "y": 461,
         "w": 1,
         "h": 1
@@ -632,6 +632,27 @@
     },
     "sala_maquines 30.aseprite": {
       "frame": {
+        "x": 860,
+        "y": 461,
+        "w": 35,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 194,
+        "y": 172,
+        "w": 35,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "sala_maquines 31.aseprite": {
+      "frame": {
         "x": 1920,
         "y": 0,
         "w": 151,
@@ -651,7 +672,7 @@
       },
       "duration": 100
     },
-    "sala_maquines 31.aseprite": {
+    "sala_maquines 32.aseprite": {
       "frame": {
         "x": 583,
         "y": 461,
@@ -672,7 +693,7 @@
       },
       "duration": 100
     },
-    "sala_maquines 32.aseprite": {
+    "sala_maquines 33.aseprite": {
       "frame": {
         "x": 2071,
         "y": 0,
@@ -693,7 +714,7 @@
       },
       "duration": 100
     },
-    "sala_maquines 33.aseprite": {
+    "sala_maquines 34.aseprite": {
       "frame": {
         "x": 664,
         "y": 461,
@@ -714,7 +735,7 @@
       },
       "duration": 100
     },
-    "sala_maquines 34.aseprite": {
+    "sala_maquines 35.aseprite": {
       "frame": {
         "x": 1280,
         "y": 0,
@@ -818,37 +839,44 @@
         "color": "#000000ff"
       },
       {
-        "name": "davant_motor",
+        "name": "cisalla_ma",
         "from": 30,
         "to": 30,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_bomba",
+        "name": "davant_motor",
         "from": 31,
         "to": 31,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_escala",
+        "name": "davant_bomba",
         "from": 32,
         "to": 32,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_valvula",
+        "name": "davant_escala",
         "from": 33,
         "to": 33,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_valvula",
         "from": 34,
         "to": 34,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 35,
+        "to": 35,
         "direction": "forward",
         "color": "#000000ff"
       }

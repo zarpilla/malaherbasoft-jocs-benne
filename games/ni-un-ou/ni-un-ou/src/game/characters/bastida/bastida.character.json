@@ -367,6 +367,14 @@
     "Seu": {
       "loop": true,
       "frameDuration": 500
+    },
+    "Llitera": {
+      "loop": true,
+      "frameDuration": 500
+    },
+    "LliteraR": {
+      "loop": true,
+      "frameDuration": 500
     }
   },
   "defaultVerb": "talkTo",

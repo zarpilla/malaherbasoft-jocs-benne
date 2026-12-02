@@ -8,7 +8,13 @@
       "lines": [
         {
           "who": "rut",
-          "text": "dlg.radio.trucada.1"
+          "text": "dlg.radio.trucada.1",
+          "stage": [
+            {
+              "who": "bastida",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "iri",
@@ -64,7 +70,26 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.radio.trucada.15"
+          "text": "dlg.radio.trucada.15",
+          "stage": [
+            {
+              "who": "bastida",
+              "at": "porta",
+              "face": "L",
+              "visible": true
+            },
+            {
+              "who": "bastida",
+              "walk": {
+                "x": 500,
+                "y": 190
+              }
+            },
+            {
+              "who": "bastida",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "iri",

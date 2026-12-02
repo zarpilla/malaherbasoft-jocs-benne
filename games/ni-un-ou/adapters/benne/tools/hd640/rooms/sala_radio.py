@@ -613,7 +613,7 @@ GEOMETRIA = {
         # la xapa del panell, a terra recolzada a la paret (decorat `panell_obert`): també tanca el panell
         'xapa': {'rect': _rect_mon((_w(522), 84, ZW - 3), (_w(602), 0, ZW - 20)), 'walk': _p(_w(505), 272)},
     },
-    'spawns': {'iri': _p(_w(480) - 20, 250), 'vet': _p(150, 200), 'bastida': _p(500, _wz(43) + 4)},
+    'spawns': {'iri': _p(_w(480) - 20, 250), 'vet': _p(150, 200), 'bastida': (500, 190)},   # a tocar de la porta, sense la caixa al davant
     'walkable': _WALK,
     'forats': [[_p(STOOL[0] + dx, STOOL[1] + dz) for dx, dz in ((-20, -14), (20, -14), (20, 14), (-20, 14))],
                ],

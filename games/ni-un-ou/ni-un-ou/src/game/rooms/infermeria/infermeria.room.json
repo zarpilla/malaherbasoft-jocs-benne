@@ -54,7 +54,11 @@
             "y": 233
           },
           {
-            "x": 51,
+            "x": 98,
+            "y": 208
+          },
+          {
+            "x": 106,
             "y": 233
           }
         ],
@@ -399,8 +403,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 54,
-        "y": 232
+        "x": 112,
+        "y": 214
       },
       "lookAtPoint": {
         "x": 31,
@@ -431,8 +435,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 76,
-        "y": 232
+        "x": 120,
+        "y": 228
       },
       "lookAtPoint": {
         "x": 77,
@@ -719,7 +723,7 @@
       "instanceId": "bastida-1",
       "definition": "bastida/bastida.character.json",
       "x": 457,
-      "y": 226,
+      "y": 207,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

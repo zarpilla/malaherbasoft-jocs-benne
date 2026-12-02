@@ -213,6 +213,10 @@
     "Llitera": {
       "loop": true,
       "frameDuration": 500
+    },
+    "Llegeix": {
+      "loop": true,
+      "frameDuration": 500
     }
   },
   "defaultVerb": "talkTo",

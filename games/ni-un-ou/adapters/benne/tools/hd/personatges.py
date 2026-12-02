@@ -16,7 +16,7 @@ Personatges de Ni un ou, amb el sistema de figures amb volum de Suma Zero (hd/ch
 """
 import math
 
-from PIL import Image
+from PIL import Image, ImageDraw
 from pixels import nearest
 
 from hd.characters import (M, Fig, person, SKIN_OLD, SKIN_PALE, SKIN_VET, SKIN_FOSCA, SKIN_IRI, SKIN_RUDDY, BOOT, WHITE, HAIR_WHITE, HAIR_COPPER,
@@ -752,6 +752,40 @@ def juana_llitera(talk=False, closed=False):
     if closed:
         sp['closed'] = True
     return person(sp, 'DL', talk=talk)
+
+
+def juana_llegeix(talk=False, closed=False, pagina=False):
+    """Com a la llitera, amb un llibre obert a la mà; `pagina`: el vent n'aixeca una."""
+    im = juana_llitera(talk, closed).copy()
+    k = im.width / 49
+    d = ImageDraw.Draw(im)
+
+    def pol(pts, c):
+        d.polygon([(x * k, y * k) for x, y in pts], fill=c + (255,))
+    pol([(21.4, 35), (26.4, 35), (26.4, 40), (21.4, 40)], (134, 44, 36))                    # (la mà que tanca la manta, aquí no)
+    pol([(12, 39), (21, 41), (30, 38), (30, 48), (21, 51), (12, 49)], (38, 52, 78))       # les tapes
+    pol([(13, 38), (21, 40), (21, 49), (13, 47)], (226, 220, 200))
+    pol([(21, 40), (29, 37), (29, 46), (21, 49)], (204, 196, 174))
+    if pagina:
+        pol([(21, 40), (25, 33), (26, 42), (21, 49)], (240, 236, 220))
+    for y in (41, 43, 45):
+        d.line([(14.5 * k, y * k), (19.5 * k, (y + 1) * k)], fill=(150, 142, 124, 255))
+        d.line([(22.5 * k, (y + 1) * k), (27.5 * k, (y - 0.6) * k)], fill=(140, 132, 114, 255))
+    pol([(10.5, 45), (13.5, 45), (13.5, 48), (10.5, 48)], (222, 170, 144))                  # els dits
+    pol([(28.5, 43.5), (31.5, 43.5), (31.5, 46.5), (28.5, 46.5)], (222, 170, 144))
+    return im
+
+
+def bastida_llitera(talk=False):
+    """En Bastida assegut a la vora de la llitera, en 3/4, com la Juana (sense manta)."""
+    spec = BASTIDA_ROBA['']
+    posa = dict(_DRETA, hipx=0, shx=0, shy=[0.8, 0.8], cap=(0, 0.8), el=[(13.4, 41.0), (35.6, 41.0)], wr=[(18, 47), (31, 47)])
+
+    def pengen(p):
+        for i in (0, 1):
+            x, y = p.knee[i]
+            p.ankle[i] = (x - 0.4 + i * 1.2, y + 16.6 + i * 0.8)
+    return person(dict(spec, seu=44, posa=posa, pose=pengen), 'DL', talk=talk)
 
 
 # De perfil, la roba que feia un prestatge davant del coll (`pendent`, a hd/characters.py).

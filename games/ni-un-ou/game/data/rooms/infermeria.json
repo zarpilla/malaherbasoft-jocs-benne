@@ -54,6 +54,14 @@
             {
               "who": "bastida",
               "visible": false
+            },
+            {
+              "who": "vet",
+              "at": {
+                "x": 352,
+                "y": 222
+              },
+              "face": "D"
             }
           ]
         },
@@ -110,12 +118,23 @@
               "who": "bastida",
               "walk": {
                 "x": 457,
-                "y": 226
+                "y": 212
               }
             },
             {
               "who": "bastida",
-              "face": "L"
+              "at": {
+                "x": 457,
+                "y": 207
+              },
+              "anim": "Llitera"
+            },
+            {
+              "who": "vet",
+              "walk": {
+                "x": 385,
+                "y": 222
+              }
             },
             {
               "who": "vet",
@@ -129,11 +148,23 @@
         },
         {
           "who": "narrator",
-          "text": "sala.infermeria.26"
+          "text": "sala.infermeria.26",
+          "stage": [
+            {
+              "who": "bastida",
+              "anim": "LliteraR"
+            }
+          ]
         },
         {
           "who": "bastida",
-          "text": "sala.infermeria.27"
+          "text": "sala.infermeria.27",
+          "stageAfter": [
+            {
+              "who": "bastida",
+              "anim": "Llitera"
+            }
+          ]
         }
       ],
       "effects": [
