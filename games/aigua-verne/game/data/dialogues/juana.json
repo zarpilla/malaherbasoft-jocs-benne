@@ -265,7 +265,38 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.juana.bru.2"
+          "text": "dlg.juana.bru.2",
+          "stage": [
+            {
+              "who": "juana",
+              "anim": "Escriu"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "juana",
+              "anim": "Seu"
+            }
+          ]
+        },
+        {
+          "who": "juana",
+          "text": "dlg.juana.bru.4",
+          "stageAfter": [
+            {
+              "who": "player",
+              "lookAt": "juana"
+            },
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "juana",

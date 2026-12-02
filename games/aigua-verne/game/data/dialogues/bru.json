@@ -74,15 +74,42 @@
         },
         {
           "who": "iri",
-          "text": "dlg.bru.carta.2"
+          "text": "dlg.bru.carta.2",
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "bru"
+            },
+            {
+              "who": "iri",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "iri",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "narrator",
-          "text": "dlg.bru.carta.3"
+          "text": "dlg.bru.carta.3",
+          "stage": [
+            {
+              "who": "bru",
+              "gest": "Llegeix"
+            }
+          ]
         },
         {
           "who": "bru",
-          "text": "dlg.bru.carta.4"
+          "text": "dlg.bru.carta.4",
+          "stageAfter": [
+            {
+              "who": "bru",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "iri",
@@ -329,7 +356,31 @@
         },
         {
           "who": "bru",
-          "text": "dlg.bru.promesa.6"
+          "text": "dlg.bru.promesa.6",
+          "stage": [
+            {
+              "who": "bru",
+              "lookAt": "player"
+            },
+            {
+              "who": "bru",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "bru",
+              "gest": null
+            },
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "bru",

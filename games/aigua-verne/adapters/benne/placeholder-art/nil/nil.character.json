@@ -220,6 +220,26 @@
     "GiraBDL": {
       "loop": false
     },
+    "AgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
     "LlunyIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -391,6 +411,26 @@
     },
     "LlunyGiraBDL": {
       "loop": false
+    },
+    "LlunyAgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaUL": {
+      "loop": false,
+      "frameDuration": 100
     }
   },
   "defaultVerb": "talkTo",

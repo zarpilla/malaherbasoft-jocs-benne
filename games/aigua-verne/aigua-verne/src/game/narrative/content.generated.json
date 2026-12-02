@@ -178,7 +178,16 @@
         "verne_brut": false,
         "vestit_agafat": false,
         "vestit_refusat": false,
-        "vestit_volgut": false
+        "vestit_volgut": false,
+        "trans_colada_nit": false,
+        "trans_colada_claus": false,
+        "trans_acte3_iri_puja": false,
+        "trans_acte3_vet_puja": false,
+        "trans_tomas_carrer": false,
+        "trans_tomas_rosa": false,
+        "trans_tomas_torna": false,
+        "tomas_porta": false,
+        "tomas_surt": false
       },
       "vars": {
         "cuita": 0,
@@ -711,6 +720,12 @@
           }
         ],
         "outfit": [
+          {
+            "if": {
+              "flag": "tomas_porta"
+            },
+            "name": "Vestit"
+          },
           {
             "if": {
               "any": [
@@ -7203,10 +7218,6 @@
                   },
                   {
                     "takeItem": "sorra"
-                  },
-                  {
-                    "giveItem": "claus",
-                    "who": "iri"
                   }
                 ]
               },
@@ -20354,15 +20365,42 @@
               },
               {
                 "who": "iri",
-                "text": "dlg.bru.carta.2"
+                "text": "dlg.bru.carta.2",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "lookAt": "bru"
+                  },
+                  {
+                    "who": "iri",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "iri",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "dlg.bru.carta.3"
+                "text": "dlg.bru.carta.3",
+                "stage": [
+                  {
+                    "who": "bru",
+                    "gest": "Llegeix"
+                  }
+                ]
               },
               {
                 "who": "bru",
-                "text": "dlg.bru.carta.4"
+                "text": "dlg.bru.carta.4",
+                "stageAfter": [
+                  {
+                    "who": "bru",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -20609,7 +20647,31 @@
               },
               {
                 "who": "bru",
-                "text": "dlg.bru.promesa.6"
+                "text": "dlg.bru.promesa.6",
+                "stage": [
+                  {
+                    "who": "bru",
+                    "lookAt": "player"
+                  },
+                  {
+                    "who": "bru",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "bru",
+                    "gest": null
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "bru",
@@ -21434,11 +21496,34 @@
             "lines": [
               {
                 "who": "capitana",
-                "text": "dlg.capitana.entrego.1"
+                "text": "dlg.capitana.entrego.1",
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "capitana",
-                "text": "dlg.capitana.entrego.2"
+                "text": "dlg.capitana.entrego.2",
+                "stage": [
+                  {
+                    "who": "capitana",
+                    "gest": "Llegeix"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "capitana",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "capitana",
@@ -21524,7 +21609,22 @@
             "lines": [
               {
                 "who": "capitana",
-                "text": "dlg.capitana.contracte.1"
+                "text": "dlg.capitana.contracte.1",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  },
+                  {
+                    "who": "capitana",
+                    "gest": "Llegeix"
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -21536,7 +21636,13 @@
               },
               {
                 "who": "capitana",
-                "text": "dlg.capitana.contracte.4"
+                "text": "dlg.capitana.contracte.4",
+                "stageAfter": [
+                  {
+                    "who": "capitana",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -21626,11 +21732,34 @@
             "lines": [
               {
                 "who": "capitana",
-                "text": "dlg.capitana.entrego.1"
+                "text": "dlg.capitana.entrego.1",
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "capitana",
-                "text": "dlg.capitana.entrego.2"
+                "text": "dlg.capitana.entrego.2",
+                "stage": [
+                  {
+                    "who": "capitana",
+                    "gest": "Llegeix"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "capitana",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "capitana",
@@ -21691,11 +21820,34 @@
             "lines": [
               {
                 "who": "capitana",
-                "text": "dlg.capitana.entrego.1"
+                "text": "dlg.capitana.entrego.1",
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "capitana",
-                "text": "dlg.capitana.entrego.2"
+                "text": "dlg.capitana.entrego.2",
+                "stage": [
+                  {
+                    "who": "capitana",
+                    "gest": "Llegeix"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "capitana",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "capitana",
@@ -26712,7 +26864,38 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.juana.bru.2"
+                "text": "dlg.juana.bru.2",
+                "stage": [
+                  {
+                    "who": "juana",
+                    "anim": "Escriu"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "juana",
+                    "anim": "Seu"
+                  }
+                ]
+              },
+              {
+                "who": "juana",
+                "text": "dlg.juana.bru.4",
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "lookAt": "juana"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "juana",
@@ -30365,7 +30548,31 @@
               },
               {
                 "who": "tomas",
-                "text": "dlg.tomas.clau.2"
+                "text": "dlg.tomas.clau.2",
+                "stageAfter": [
+                  {
+                    "who": "tomas",
+                    "lookAt": "player"
+                  },
+                  {
+                    "who": "tomas",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "tomas",
+                    "gest": null
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -30386,7 +30593,31 @@
             "lines": [
               {
                 "who": "tomas",
-                "text": "dlg.tomas.paper.1"
+                "text": "dlg.tomas.paper.1",
+                "stageAfter": [
+                  {
+                    "who": "tomas",
+                    "lookAt": "player"
+                  },
+                  {
+                    "who": "tomas",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "tomas",
+                    "gest": null
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Agafa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -30748,39 +30979,6 @@
                     "hold": 0.6
                   }
                 ]
-              },
-              {
-                "who": "narrator",
-                "text": "dlg.tomas.mare.4"
-              },
-              {
-                "who": "narrator",
-                "text": "dlg.tomas.mare.5",
-                "stage": [
-                  {
-                    "who": "tomas",
-                    "at": {
-                      "x": 293,
-                      "y": 146
-                    },
-                    "visible": true
-                  },
-                  {
-                    "who": "tomas",
-                    "walk": {
-                      "x": 453,
-                      "y": 183
-                    }
-                  },
-                  {
-                    "who": "tomas",
-                    "face": "L"
-                  }
-                ]
-              },
-              {
-                "who": "tomas",
-                "text": "dlg.tomas.mare.6"
               }
             ],
             "effects": [
@@ -30794,7 +30992,7 @@
                 "setFlag": "vestit_agafat"
               },
               {
-                "giveItem": "vestit"
+                "setFlag": "tomas_surt"
               }
             ]
           }
@@ -31264,8 +31462,9 @@
       "dlg.juana.tornar.5": "I on són, les claus?",
       "dlg.juana.tornar.6": "Les va fondre en Ramon, a Ferrum, quan van fer els dipòsits. Ell m'ho va explicar. Encara en té els motlles.",
       "dlg.juana.tornar.7": "Ara en Ramon és el cap de la vaga de Ferrum. I no es fia de ningú.",
-      "dlg.juana.bru.1": "No es fia de ningú. De mi, una mica. Us escric una carta. Té, Iri: tu que parles.",
+      "dlg.juana.bru.1": "No es fia de ningú. De mi, una mica. Us escriuré una carta.",
       "dlg.juana.bru.2": "La Juana escriu una carta, la plega i la tanca amb un segell de cera amb un peix.",
+      "dlg.juana.bru.4": "Té, Iri: tu que parles.",
       "dlg.juana.bru.3": "Aneu a Ferrum. I si veieu en Ramon, digueu-li que encara li dec una cervesa. D'aigua.",
       "dlg.juana.peixos.1": "Els últims peixos d'Aqua se'ls va endur el Magnat. Trenta-tres. En un aquari, al seu palau.",
       "dlg.juana.peixos.2": "Diu que valdran més quan en quedi un.",

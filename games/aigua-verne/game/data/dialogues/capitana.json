@@ -665,11 +665,34 @@
       "lines": [
         {
           "who": "capitana",
-          "text": "dlg.capitana.entrego.1"
+          "text": "dlg.capitana.entrego.1",
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "capitana",
-          "text": "dlg.capitana.entrego.2"
+          "text": "dlg.capitana.entrego.2",
+          "stage": [
+            {
+              "who": "capitana",
+              "gest": "Llegeix"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "capitana",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "capitana",
@@ -755,7 +778,22 @@
       "lines": [
         {
           "who": "capitana",
-          "text": "dlg.capitana.contracte.1"
+          "text": "dlg.capitana.contracte.1",
+          "stage": [
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            },
+            {
+              "who": "capitana",
+              "gest": "Llegeix"
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -767,7 +805,13 @@
         },
         {
           "who": "capitana",
-          "text": "dlg.capitana.contracte.4"
+          "text": "dlg.capitana.contracte.4",
+          "stageAfter": [
+            {
+              "who": "capitana",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "iri",
@@ -857,11 +901,34 @@
       "lines": [
         {
           "who": "capitana",
-          "text": "dlg.capitana.entrego.1"
+          "text": "dlg.capitana.entrego.1",
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "capitana",
-          "text": "dlg.capitana.entrego.2"
+          "text": "dlg.capitana.entrego.2",
+          "stage": [
+            {
+              "who": "capitana",
+              "gest": "Llegeix"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "capitana",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "capitana",
@@ -922,11 +989,34 @@
       "lines": [
         {
           "who": "capitana",
-          "text": "dlg.capitana.entrego.1"
+          "text": "dlg.capitana.entrego.1",
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "capitana",
-          "text": "dlg.capitana.entrego.2"
+          "text": "dlg.capitana.entrego.2",
+          "stage": [
+            {
+              "who": "capitana",
+              "gest": "Llegeix"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "capitana",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "capitana",

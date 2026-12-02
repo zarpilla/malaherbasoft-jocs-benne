@@ -147,7 +147,16 @@
     "verne_brut": false,
     "vestit_agafat": false,
     "vestit_refusat": false,
-    "vestit_volgut": false
+    "vestit_volgut": false,
+    "trans_colada_nit": false,
+    "trans_colada_claus": false,
+    "trans_acte3_iri_puja": false,
+    "trans_acte3_vet_puja": false,
+    "trans_tomas_carrer": false,
+    "trans_tomas_rosa": false,
+    "trans_tomas_torna": false,
+    "tomas_porta": false,
+    "tomas_surt": false
   },
   "vars": {
     "cuita": 0,

@@ -511,6 +511,12 @@
     "outfit": [
       {
         "if": {
+          "flag": "tomas_porta"
+        },
+        "name": "Vestit"
+      },
+      {
+        "if": {
           "any": [
             {
               "inRoom": [

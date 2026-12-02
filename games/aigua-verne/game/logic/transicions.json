@@ -123,19 +123,180 @@
       {
         "who": "narrator",
         "text": "esc.colada_fi.1"
+      }
+    ],
+    "efectes": [
+      {
+        "setFlag": "sync_colada",
+        "value": false
       },
+      {
+        "setFlag": "verdant_oberta"
+      },
+      {
+        "event": "situar",
+        "args": {
+          "who": "iri",
+          "room": "ferrum_sindicat"
+        }
+      },
+      {
+        "event": "situar",
+        "args": {
+          "who": "vet",
+          "room": "ferrum_sindicat"
+        }
+      },
+      {
+        "event": "anar",
+        "args": {
+          "room": "cantimplora_bodega"
+        }
+      }
+    ]
+  },
+  {
+    "id": "colada_nit",
+    "when": {
+      "all": [
+        {
+          "flag": "trans_colada_fi"
+        },
+        {
+          "inRoom": "cantimplora_bodega"
+        },
+        {
+          "flag": "colada_bip",
+          "is": false
+        }
+      ]
+    },
+    "linies": [
       {
         "who": "narrator",
         "text": "esc.colada_fi.2",
-        "sound": "bip"
+        "sound": "bip",
+        "stage": [
+          {
+            "who": "player",
+            "visible": false
+          },
+          {
+            "who": "tomas",
+            "at": {
+              "x": 470,
+              "y": 196
+            },
+            "face": "R"
+          },
+          {
+            "who": "diu",
+            "visible": false
+          },
+          {
+            "prop": "diu_carmanyola",
+            "visible": true
+          },
+          {
+            "who": "tomas",
+            "gest": "Fa",
+            "hold": 0.8
+          },
+          {
+            "who": "tomas",
+            "gest": null
+          }
+        ]
+      }
+    ],
+    "efectes": [
+      {
+        "setFlag": "colada_bip"
       },
       {
+        "event": "situar",
+        "args": {
+          "who": "iri",
+          "room": "ferrum_sindicat"
+        }
+      },
+      {
+        "event": "situar",
+        "args": {
+          "who": "vet",
+          "room": "ferrum_sindicat"
+        }
+      },
+      {
+        "event": "anar",
+        "args": {
+          "room": "ferrum_sindicat"
+        }
+      }
+    ]
+  },
+  {
+    "id": "colada_claus",
+    "when": {
+      "all": [
+        {
+          "flag": "trans_colada_nit"
+        },
+        {
+          "inRoom": "ferrum_sindicat"
+        }
+      ]
+    },
+    "linies": [
+      {
         "who": "title",
-        "text": "esc.colada_fi.3"
+        "text": "esc.colada_fi.3",
+        "stage": [
+          {
+            "who": "iri",
+            "at": {
+              "x": 362,
+              "y": 178
+            },
+            "face": "L"
+          },
+          {
+            "who": "vet",
+            "at": {
+              "x": 412,
+              "y": 212
+            },
+            "face": "L"
+          },
+          {
+            "who": "bru",
+            "face": "R"
+          }
+        ]
       },
       {
         "who": "bru",
-        "text": "esc.colada_fi.4"
+        "text": "esc.colada_fi.4",
+        "stage": [
+          {
+            "who": "bru",
+            "gest": "Agafa",
+            "hold": 0.55
+          },
+          {
+            "who": "iri",
+            "gest": "Agafa",
+            "hold": 0.45
+          },
+          {
+            "who": "bru",
+            "gest": null
+          },
+          {
+            "who": "iri",
+            "gest": null
+          }
+        ]
       },
       {
         "who": "bru",
@@ -148,18 +309,12 @@
     ],
     "efectes": [
       {
-        "setFlag": "sync_colada",
-        "value": false
-      },
-      {
         "setVar": "escena",
         "value": 5
       },
       {
-        "setFlag": "verdant_oberta"
-      },
-      {
-        "setFlag": "colada_bip"
+        "giveItem": "claus",
+        "who": "iri"
       }
     ]
   },
@@ -267,14 +422,96 @@
       {
         "who": "capitana",
         "text": "esc.acte3_iri.1"
+      }
+    ],
+    "efectes": [
+      {
+        "event": "situar",
+        "args": {
+          "who": "vet",
+          "room": "palau_servei"
+        }
+      },
+      {
+        "event": "anar",
+        "args": {
+          "room": "verdant_jardi"
+        }
+      }
+    ]
+  },
+  {
+    "id": "acte3_iri_puja",
+    "when": {
+      "all": [
+        {
+          "flag": "trans_acte3_iri"
+        },
+        {
+          "inRoom": "verdant_jardi"
+        },
+        {
+          "var": "escena",
+          "op": "==",
+          "value": 6
+        }
+      ]
+    },
+    "linies": [
+      {
+        "who": "narrator",
+        "text": "esc.acte3_iri.2",
+        "stage": [
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "at": {
+              "x": 186,
+              "y": 216
+            },
+            "visible": true,
+            "face": "R"
+          },
+          {
+            "who": "nil",
+            "at": {
+              "x": 218,
+              "y": 216
+            },
+            "face": "L",
+            "visible": true
+          }
+        ]
       },
       {
         "who": "narrator",
-        "text": "esc.acte3_iri.2"
-      },
-      {
-        "who": "narrator",
-        "text": "esc.acte3_iri.3"
+        "text": "esc.acte3_iri.3",
+        "stage": [
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "nil",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "at": {
+              "x": 222,
+              "y": 240
+            },
+            "visible": true
+          },
+          {
+            "who": "iri",
+            "walk": "rampa",
+            "wait": false
+          }
+        ]
       },
       {
         "who": "title",
@@ -344,14 +581,96 @@
       {
         "who": "capitana",
         "text": "esc.acte3_vet.1"
+      }
+    ],
+    "efectes": [
+      {
+        "event": "situar",
+        "args": {
+          "who": "iri",
+          "room": "palau_galeria"
+        }
+      },
+      {
+        "event": "anar",
+        "args": {
+          "room": "verdant_jardi"
+        }
+      }
+    ]
+  },
+  {
+    "id": "acte3_vet_puja",
+    "when": {
+      "all": [
+        {
+          "flag": "trans_acte3_vet"
+        },
+        {
+          "inRoom": "verdant_jardi"
+        },
+        {
+          "var": "escena",
+          "op": "==",
+          "value": 6
+        }
+      ]
+    },
+    "linies": [
+      {
+        "who": "narrator",
+        "text": "esc.acte3_vet.2",
+        "stage": [
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "at": {
+              "x": 186,
+              "y": 216
+            },
+            "visible": true,
+            "face": "R"
+          },
+          {
+            "who": "nil",
+            "at": {
+              "x": 218,
+              "y": 216
+            },
+            "face": "L",
+            "visible": true
+          }
+        ]
       },
       {
         "who": "narrator",
-        "text": "esc.acte3_vet.2"
-      },
-      {
-        "who": "narrator",
-        "text": "esc.acte3_vet.3"
+        "text": "esc.acte3_vet.3",
+        "stage": [
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "nil",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "at": {
+              "x": 222,
+              "y": 240
+            },
+            "visible": true
+          },
+          {
+            "who": "iri",
+            "walk": "rampa",
+            "wait": false
+          }
+        ]
       },
       {
         "who": "title",
@@ -386,6 +705,178 @@
         "args": {
           "room": "palau_servei"
         }
+      }
+    ]
+  },
+  {
+    "id": "tomas_carrer",
+    "when": {
+      "flag": "tomas_surt"
+    },
+    "linies": [],
+    "efectes": [
+      {
+        "event": "anar",
+        "args": {
+          "room": "ferrum_carrer"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tomas_rosa",
+    "when": {
+      "all": [
+        {
+          "flag": "trans_tomas_carrer"
+        },
+        {
+          "inRoom": "ferrum_carrer"
+        }
+      ]
+    },
+    "linies": [
+      {
+        "who": "narrator",
+        "text": "dlg.tomas.mare.4",
+        "stage": [
+          {
+            "who": "player",
+            "visible": false
+          },
+          {
+            "who": "tomas",
+            "at": {
+              "x": 340,
+              "y": 226
+            },
+            "visible": true,
+            "face": "R"
+          },
+          {
+            "who": "tomas",
+            "walk": {
+              "x": 386,
+              "y": 238
+            }
+          },
+          {
+            "who": "tomas",
+            "face": "R"
+          },
+          {
+            "who": "rosa",
+            "face": "L",
+            "hold": 0.5
+          },
+          {
+            "who": "rosa",
+            "gest": "Agafa"
+          }
+        ],
+        "stageAfter": [
+          {
+            "who": "rosa",
+            "gest": null
+          },
+          {
+            "who": "tomas",
+            "roba": true
+          }
+        ]
+      }
+    ],
+    "efectes": [
+      {
+        "setFlag": "tomas_porta"
+      },
+      {
+        "event": "anar",
+        "args": {
+          "room": "cantimplora_bodega"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tomas_torna",
+    "when": {
+      "all": [
+        {
+          "flag": "trans_tomas_rosa"
+        },
+        {
+          "inRoom": "cantimplora_bodega"
+        }
+      ]
+    },
+    "linies": [
+      {
+        "who": "narrator",
+        "text": "dlg.tomas.mare.5",
+        "stage": [
+          {
+            "who": "player",
+            "at": {
+              "x": 540,
+              "y": 200
+            },
+            "face": "L"
+          },
+          {
+            "who": "tomas",
+            "at": {
+              "x": 293,
+              "y": 146
+            },
+            "visible": true
+          },
+          {
+            "who": "tomas",
+            "walk": {
+              "x": 498,
+              "y": 200
+            }
+          },
+          {
+            "who": "tomas",
+            "face": "R"
+          }
+        ]
+      },
+      {
+        "who": "tomas",
+        "text": "dlg.tomas.mare.6",
+        "stageAfter": [
+          {
+            "who": "tomas",
+            "gest": "Agafa",
+            "hold": 0.5
+          },
+          {
+            "who": "tomas",
+            "roba": true,
+            "gest": null
+          },
+          {
+            "who": "player",
+            "gest": "Agafa",
+            "hold": 0.5
+          },
+          {
+            "who": "player",
+            "gest": null
+          }
+        ]
+      }
+    ],
+    "efectes": [
+      {
+        "setFlag": "tomas_porta",
+        "value": false
+      },
+      {
+        "giveItem": "vestit"
       }
     ]
   },

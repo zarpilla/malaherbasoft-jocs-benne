@@ -692,7 +692,7 @@ GEOMETRIA = {
                        'walk': _p(BENCH[0] - 40, BENCH[1] - 34)},
     },
     # En Tomàs, a la dreta del banc: ni davant del calaix i els fusibles (436), ni de la nevera, ni de la carmanyola.
-    'spawns': {'tomas': (588, 195), 'diu': (round(_DIU_UV[0]), round(_DIU_UV[1])),
+    'spawns': {'tomas': (576, 195), 'diu': (round(_DIU_UV[0]), round(_DIU_UV[1])),
                'iri': _p(250, 170), 'vet': _p(380, 150)},
     'walkable': _WALK,
     'forats': [[_p(x, z) for x, z in _banc_peus()]],

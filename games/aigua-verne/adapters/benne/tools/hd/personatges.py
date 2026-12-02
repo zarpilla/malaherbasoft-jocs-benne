@@ -1912,7 +1912,36 @@ NPCS = {
     'capitana': CAPITANA, 'tomas': TOMAS, 'juana': JUANA, 'bru': BRU, 'lia': LIA, 'rosa': ROSA, 'nil': NIL,
     'verne': VERNE, 'holm': HOLM, 'kessel': KESSEL, 'quim': QUIM,
 }
-ROBES = {'verne': VERNE_ROBA}
+M_VELLUT = M((36, 6, 14), (70, 12, 24), (110, 22, 36), (146, 36, 48), (178, 58, 66), (206, 92, 92))
+M_LLAUTO = M((60, 38, 10), (112, 74, 20), (166, 118, 36), (212, 164, 62), (240, 204, 110))
+
+
+def _vestit_sota_el_brac(fg, p):
+    """El vestit de reina, doblegat sota el braç, i la corona d'engranatge a la mà (en Tomàs, roba `Vestit`, tasca 513)."""
+    b = p.bob
+    if p.f == 'L':
+        fg.poly([(16.5, 40 + b), (31.5, 41 + b), (32, 47.5 + b), (16, 46.5 + b)], M_VELLUT, 2.8, amp=1.0)
+        for x in range(17, 32):
+            fg.shade(x, 43.6 + b, -1.2, M_VELLUT)
+        x, y = p.arms[0][2]
+        c = (x - 1.5, y + 4.5)
+    else:
+        i = 1 if p.f != 'U' else 0
+        x, y = p.elbow[i]
+        s = 1 if x > 24.5 else -1
+        x0, x1 = sorted((x - s * 4, x + s * 4.5))
+        fg.poly([(x0, y - 2), (x1, y - 1), (x1, y + 6.5), (x0, y + 6)], M_VELLUT, 2.8, amp=1.0)
+        for q in range(round(x0), round(x1) + 1):
+            fg.shade(q, y + 2.4, -1.2, M_VELLUT)
+        x, y = p.wrist[i]
+        c = (x + s * 0.8, y + 4.5)
+    for k in range(8):                                                     # la corona: un engranatge
+        an = math.pi * k / 4
+        fg.ell(c[0] + math.cos(an) * 2.9, c[1] + math.sin(an) * 2.4, 0.9, 0.9, M_LLAUTO, 3.2)
+    fg.ell(c[0], c[1], 1.4, 1.2, M_LLAUTO, 1.0)
+
+
+ROBES = {'verne': VERNE_ROBA, 'tomas': {'': TOMAS, 'Vestit': {**TOMAS, 'final': _vestit_sota_el_brac}}}
 # Qui seu: (la fusta de la cadira, l'alçada del maluc). La Juana, en un tamboret alt; en Quim, en una cadira baixa de
 # boga (tasca 358: amb la del tamboret feia tanta alçada com una persona dreta).
 SEUEN = {'juana': (WOOD_PALE, 59), 'quim': (WOOD, 69)}
@@ -1931,6 +1960,27 @@ def npc_seu(cid, talk=False):
     """Assegut en 3/4 (mirant a l'esquerra i a la càmera) en una cadira; la boca es mou."""
     fusta, maluc = SEUEN[cid]
     return person(seated_34(NPCS[cid], maluc, fusta, **SEUEN_BRACOS.get(cid, {})), 'DL', talk=talk)
+
+
+M_FULL = M((96, 88, 72), (150, 142, 120), (196, 188, 164), (226, 220, 200), (242, 238, 222), (250, 248, 238))
+
+
+def juana_escriu(k=0):
+    """Asseguda, escriu una carta damunt d'una llibreta a la falda (`k`: on és la mà, de 0 a 3)."""
+    fusta, maluc = SEUEN['juana']
+    mx, my = (25.5, 24.0, 22.5, 24.5)[k], (52.6, 52.9, 52.6, 53.2)[k]
+
+    def carta(fg, p):
+        fg.poly([(13.0, 54.4), (28.6, 53.0), (31.0, 58.6), (14.6, 60.4)], VEST, 1.4)            # la llibreta
+        fg.poly([(14.2, 54.4), (27.8, 53.4), (29.6, 57.6), (15.6, 59.2)], M_FULL, 4.2)
+        for q in range(3):
+            for x in range(17 + q, 22 + q + (k if q == 2 else 3)):
+                fg.shade(x, 55.2 + q * 1.4, -1.8, M_FULL)
+        fg.limb((mx - 1.6, my + 3.4), (mx + 2.2, my - 3.0), 0.7, 0.7, PENCIL, 2.4)                # el llapis
+        fg.ell(mx + 0.6, my + 0.8, 2.0, 1.8, p.spec['skin'], 3.0, amp=1.2)                        # les mans
+        fg.ell(15.0, 57.0, 1.7, 1.9, p.spec['skin'], 2.8, amp=1.0)
+    spec = seated_34(NPCS['juana'], maluc, fusta, wr=[(17.0, 47.6), (mx + 2.6, my - 10.6)], cap=(-0.6, 1.2))
+    return person({**spec, 'final': carta}, 'DL')
 
 
 # ═══════════════════════════════════════════════════════════════════════════

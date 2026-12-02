@@ -106,6 +106,8 @@ def durations(tags, walk=(90, 90), talk=140, idle=None, extra=None):
             a['frameDuration'] = idle
         elif re.search(r'Fa(L|D|U|DL|UL)$', base):
             a['frameDuration'] = 170
+        elif 'Llegeix' in base:
+            a['frameDuration'] = 700
         for k, v in (extra or {}).items():
             if base.endswith(k):
                 a['frameDuration'] = v
@@ -255,10 +257,10 @@ def amb_pesos(cid, spec):
         'gest': sobre_els_peus(gest, mig), 'a': a, 'b': b, 'sense_mirall': cid in P.SENSE_MIRALL}
 
 
-def person_tags(spec_of, dirs=DIRS, consola=False, agafa=False, gestos=None):
+def person_tags(spec_of, dirs=DIRS, consola=False, agafa=False, gestos=None, llegeix=False):
     """Idle (4: respira), Walk (6) i Talk (2) en L, D i U (i DL i UL, el 3/4, si `dirs` les porta). `spec_of()` torna
     l'especificació (es crida dins la mida). `consola`: la micro-acció de girar-se d'esquena a tocar botons. `agafa`:
-    el gest `Agafa` (les protagonistes)."""
+    el gest `Agafa` (les protagonistes i qui dona o rep coses). `llegeix`: el gest `Llegeix`, amb un paper a les mans."""
     dirs = [dirs[i:i + 2] if dirs[i:i + 2] in ('DL', 'UL') else dirs[i] for i in range(len(dirs))] if isinstance(dirs, str) else dirs
 
     def make():
@@ -313,6 +315,12 @@ def person_tags(spec_of, dirs=DIRS, consola=False, agafa=False, gestos=None):
                         img = respira(person(spec_of(), g), k)
                         return mirall(img, rnd(25 * img.width / 49)) if m else img
                     out.append((f'{nom}{f}', [lambda k=k, gira=gira: gira(k=k) for k in RESPIRA]))
+        # qui llegeix un paper (`"gest": "Llegeix"`, tasca 480)
+        if llegeix:
+            for f in ('L', 'D', 'DL'):
+                if f in dirs:
+                    out.append((f'Llegeix{f}', [lambda f=f, k=k: person({**spec_of(), 'pose': lambda p, k=k: llegeix_pose(p, k),
+                                                                        'final': paper_a_les_mans}, f) for k in (0, 0, 0, 1)]))
         # el gest d'acció (agafar, fer servir, donar una cosa de la sala): el fa sol el runtime comú
         if agafa:
             for f in dirs:
@@ -379,6 +387,41 @@ def fa(p, k):
         else:
             p.elbow[i] = (sx + sgn * 1.2, sy + 10 + ph * 0.5)
             p.wrist[i] = (24.5 + sgn * 4.0, sy + 7 - 2 * ph)
+
+
+def llegeix_pose(p, k):
+    """Amb un paper a les mans, davant del pit (`k`: el puja una mica)."""
+    if p.f == 'L':
+        sx, sy = p.shoulder
+        p.arms = []
+        for a, bend in ((34 + 3 * k, 62 + 4 * k), (28 + 3 * k, 64 + 4 * k)):
+            ra, rb = math.radians(a), math.radians(a + bend)
+            el = (sx - math.sin(ra) * 10.5, sy + math.cos(ra) * 10.5)
+            p.arms.append(((sx, sy), el, (el[0] - math.sin(rb) * 9.5, el[1] + math.cos(rb) * 9.5)))
+        return
+    for i, sgn in ((0, -1), (1, 1)):
+        sx, sy = p.sh[i]
+        p.elbow[i] = (sx + sgn * 1.6, sy + 10)
+        p.wrist[i] = (24.5 + sgn * 6.4, sy + 11 - 0.8 * k)
+
+
+M_PAPER = P.M((96, 88, 72), (150, 142, 120), (196, 188, 164), (226, 220, 200), (242, 238, 222), (250, 248, 238))
+
+
+def paper_a_les_mans(fg, p):
+    """El full que aguanta `llegeix_pose`: de cara se'n veu el dors (les línies s'hi transparenten); de perfil, el cantell."""
+    if p.f == 'L':
+        x, y = p.arms[0][2]
+        fg.poly([(x - 4.6, y - 8), (x - 3.0, y - 8.6), (x - 1.6, y + 2.6), (x - 3.2, y + 3.2)], M_PAPER, 4.0)
+        return
+    (ax, ay), (bx, by) = p.wrist
+    y = (ay + by) / 2
+    fg.poly([(ax + 1.4, y - 8.5), (bx - 1.4, y - 8.5), (bx - 1.0, y + 4), (ax + 1.0, y + 4)], M_PAPER, 4.0)
+    for q in range(3):
+        for x in range(round(ax + 3.4), round(bx - 3)):
+            fg.shade(x, y - 6 + q * 3, -0.8, M_PAPER)
+    for (wx, wy), s in ((p.wrist[0], 1), (p.wrist[1], -1)):      # els polzes, per davant del paper
+        fg.ell(wx + s * 1.6, wy + 0.6, 1.4, 1.5, p.spec['skin'], 3.0, amp=1.0)
 
 
 # L'últim barril (tasca 359, final de la pluja): la Vet el porta abraçat (`PortaBarril`, la passa), l'aguanta quieta
@@ -494,6 +537,11 @@ def person_extra(walk_speed, verb, anims, seu=False, consola=False, idle=IDLE_AC
 
 # Qui no s'està palplantat: de tant en tant es gira a la consola (vegeu `person_tags`).
 AMB_CONSOLA = {'capitana'}
+# Qui dona o rep coses en una conversa (els gestos `Agafa` i `Llegeix`; `Fa` el té tothom).
+DONEN = {'bru', 'capitana', 'tomas', 'juana', 'rosa', 'nil'}
+LLEGEIXEN = {'bru', 'capitana'}
+# On s'atura qui els parla, si no és al seu costat dret (la Rosa té la canalla a la dreta: a l'esquerra; 481).
+PARLA_A = {'rosa': {'x': -19, 'y': 103}}
 
 
 def persona(cid, robes, walk_speed, verb, seu=None, walk=(90, 90), dirs=('L', 'D', 'U'), agafa=False, gestos=None):
@@ -503,15 +551,21 @@ def persona(cid, robes, walk_speed, verb, seu=None, walk=(90, 90), dirs=('L', 'D
     tags = []
     for o, spec in robes.items():
         spec, gestos_ = amb_pesos(cid, spec)
-        tags += tags_both(PERSONA, person_tags(lambda spec=spec: spec, list(dirs), consola=cid in AMB_CONSOLA, agafa=agafa, gestos=gestos_), o)
+        tags += tags_both(PERSONA, person_tags(lambda spec=spec: spec, list(dirs), consola=cid in AMB_CONSOLA, agafa=agafa or cid in DONEN, gestos=gestos_,
+                                             llegeix=cid in LLEGEIXEN), o)
     if seu:
         tags += tags_both(PERSONA, lambda: [('Seu', [seu, seu, seu, lambda: seu(True)])])
+    if cid == 'juana':                                                  # (escriu la carta per a en Ramon, tasca 480)
+        tags += tags_both(PERSONA, lambda: [('Escriu', [lambda k=k: P.juana_escriu(k) for k in range(4)])])
     if gestos:
         tags += [(f'Lluny{n}', [PERSONA.lluny(fn) for fn in fns]) for n, fns in gestos[0]()]
-    anims = durations(tags, walk=walk, idle=IDLE_MS, extra={'Seu': 500})
+    anims = durations(tags, walk=walk, idle=IDLE_MS, extra={'Seu': 500, 'Escriu': 190})
     for n, camps in (gestos[1] if gestos else {}).items():
         anims[f'Lluny{n}'].update(camps)
-    return write(cid, tags, person_extra(walk_speed, verb, anims, seu=bool(seu), consola=cid in AMB_CONSOLA, idle=idle_actions(cid)))
+    extra = person_extra(walk_speed, verb, anims, seu=bool(seu), consola=cid in AMB_CONSOLA, idle=idle_actions(cid))
+    if cid in PARLA_A:
+        extra['walkToPoint'] = PARLA_A[cid]
+    return write(cid, tags, extra)
 
 
 # ─── En Diu, en Dividend i en Fidel ──────────────────────────────────────────

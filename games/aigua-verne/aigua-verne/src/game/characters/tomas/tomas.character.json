@@ -226,6 +226,26 @@
     "GiraBDL": {
       "loop": false
     },
+    "AgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
     "LlunyIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -403,6 +423,422 @@
     },
     "LlunyGiraBDL": {
       "loop": false
+    },
+    "LlunyAgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyAgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "VestitIdleL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "VestitIdleD": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "VestitIdleU": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "VestitIdleDL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "VestitIdleUL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "VestitWalkL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "VestitWalkD": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "VestitWalkU": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "VestitWalkDL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "VestitWalkUL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "VestitTalkL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "VestitTalkD": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "VestitTalkU": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "VestitTalkDL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "VestitTalkUL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "VestitBlinkL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "VestitBlinkD": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "VestitBlinkDL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "VestitLookD": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "VestitLookDL": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "VestitFaL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "VestitFaD": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "VestitFaU": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "VestitFaDL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "VestitFaUL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "VestitPosaL": {
+      "loop": false
+    },
+    "VestitPosaD": {
+      "loop": false
+    },
+    "VestitPosaU": {
+      "loop": false
+    },
+    "VestitPosaDL": {
+      "loop": false
+    },
+    "VestitPosaUL": {
+      "loop": false
+    },
+    "VestitPesAD": {
+      "loop": false
+    },
+    "VestitPesAU": {
+      "loop": false
+    },
+    "VestitPesADL": {
+      "loop": false
+    },
+    "VestitPesAUL": {
+      "loop": false
+    },
+    "VestitPesBD": {
+      "loop": false
+    },
+    "VestitPesBU": {
+      "loop": false
+    },
+    "VestitPesBDL": {
+      "loop": false
+    },
+    "VestitPesBUL": {
+      "loop": false
+    },
+    "VestitPesCD": {
+      "loop": false
+    },
+    "VestitPesCU": {
+      "loop": false
+    },
+    "VestitPesCDL": {
+      "loop": false
+    },
+    "VestitPesCUL": {
+      "loop": false
+    },
+    "VestitGiraAL": {
+      "loop": false
+    },
+    "VestitGiraAD": {
+      "loop": false
+    },
+    "VestitGiraAU": {
+      "loop": false
+    },
+    "VestitGiraADL": {
+      "loop": false
+    },
+    "VestitGiraAUL": {
+      "loop": false
+    },
+    "VestitGiraBL": {
+      "loop": false
+    },
+    "VestitGiraBD": {
+      "loop": false
+    },
+    "VestitGiraBU": {
+      "loop": false
+    },
+    "VestitGiraBDL": {
+      "loop": false
+    },
+    "VestitAgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "VestitAgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "VestitAgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "VestitAgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "VestitAgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyVestitIdleL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyVestitIdleD": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyVestitIdleU": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyVestitIdleDL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyVestitIdleUL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyVestitWalkL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "LlunyVestitWalkD": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "LlunyVestitWalkU": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "LlunyVestitWalkDL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "LlunyVestitWalkUL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "LlunyVestitTalkL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyVestitTalkD": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyVestitTalkU": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyVestitTalkDL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyVestitTalkUL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyVestitBlinkL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "LlunyVestitBlinkD": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "LlunyVestitBlinkDL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "LlunyVestitLookD": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "LlunyVestitLookDL": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "LlunyVestitFaL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyVestitFaD": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyVestitFaU": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyVestitFaDL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyVestitFaUL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyVestitPosaL": {
+      "loop": false
+    },
+    "LlunyVestitPosaD": {
+      "loop": false
+    },
+    "LlunyVestitPosaU": {
+      "loop": false
+    },
+    "LlunyVestitPosaDL": {
+      "loop": false
+    },
+    "LlunyVestitPosaUL": {
+      "loop": false
+    },
+    "LlunyVestitPesAD": {
+      "loop": false
+    },
+    "LlunyVestitPesAU": {
+      "loop": false
+    },
+    "LlunyVestitPesADL": {
+      "loop": false
+    },
+    "LlunyVestitPesAUL": {
+      "loop": false
+    },
+    "LlunyVestitPesBD": {
+      "loop": false
+    },
+    "LlunyVestitPesBU": {
+      "loop": false
+    },
+    "LlunyVestitPesBDL": {
+      "loop": false
+    },
+    "LlunyVestitPesBUL": {
+      "loop": false
+    },
+    "LlunyVestitPesCD": {
+      "loop": false
+    },
+    "LlunyVestitPesCU": {
+      "loop": false
+    },
+    "LlunyVestitPesCDL": {
+      "loop": false
+    },
+    "LlunyVestitPesCUL": {
+      "loop": false
+    },
+    "LlunyVestitGiraAL": {
+      "loop": false
+    },
+    "LlunyVestitGiraAD": {
+      "loop": false
+    },
+    "LlunyVestitGiraAU": {
+      "loop": false
+    },
+    "LlunyVestitGiraADL": {
+      "loop": false
+    },
+    "LlunyVestitGiraAUL": {
+      "loop": false
+    },
+    "LlunyVestitGiraBL": {
+      "loop": false
+    },
+    "LlunyVestitGiraBD": {
+      "loop": false
+    },
+    "LlunyVestitGiraBU": {
+      "loop": false
+    },
+    "LlunyVestitGiraBDL": {
+      "loop": false
+    },
+    "LlunyVestitAgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyVestitAgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyVestitAgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyVestitAgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "LlunyVestitAgafaUL": {
+      "loop": false,
+      "frameDuration": 100
     }
   },
   "defaultVerb": "talkTo",

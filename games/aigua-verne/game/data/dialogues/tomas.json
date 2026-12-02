@@ -185,7 +185,31 @@
         },
         {
           "who": "tomas",
-          "text": "dlg.tomas.clau.2"
+          "text": "dlg.tomas.clau.2",
+          "stageAfter": [
+            {
+              "who": "tomas",
+              "lookAt": "player"
+            },
+            {
+              "who": "tomas",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "tomas",
+              "gest": null
+            },
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "player",
@@ -206,7 +230,31 @@
       "lines": [
         {
           "who": "tomas",
-          "text": "dlg.tomas.paper.1"
+          "text": "dlg.tomas.paper.1",
+          "stageAfter": [
+            {
+              "who": "tomas",
+              "lookAt": "player"
+            },
+            {
+              "who": "tomas",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "tomas",
+              "gest": null
+            },
+            {
+              "who": "player",
+              "gest": "Agafa",
+              "hold": 0.5
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "player",
@@ -568,39 +616,6 @@
               "hold": 0.6
             }
           ]
-        },
-        {
-          "who": "narrator",
-          "text": "dlg.tomas.mare.4"
-        },
-        {
-          "who": "narrator",
-          "text": "dlg.tomas.mare.5",
-          "stage": [
-            {
-              "who": "tomas",
-              "at": {
-                "x": 293,
-                "y": 146
-              },
-              "visible": true
-            },
-            {
-              "who": "tomas",
-              "walk": {
-                "x": 453,
-                "y": 183
-              }
-            },
-            {
-              "who": "tomas",
-              "face": "L"
-            }
-          ]
-        },
-        {
-          "who": "tomas",
-          "text": "dlg.tomas.mare.6"
         }
       ],
       "effects": [
@@ -614,7 +629,7 @@
           "setFlag": "vestit_agafat"
         },
         {
-          "giveItem": "vestit"
+          "setFlag": "tomas_surt"
         }
       ]
     }
