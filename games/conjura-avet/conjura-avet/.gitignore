@@ -27,6 +27,7 @@ src/game/**/*.ids.ts
 /src/types
 /test
 /tsconfig.json
+/vite-plugin-benne-voices.ts
 /vite-plugin-bennegame-ids.ts
 /vite-plugin-bennescript.ts
 /vite.benne-play.config.ts
