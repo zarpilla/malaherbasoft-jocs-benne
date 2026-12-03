@@ -148,6 +148,7 @@ import {
 import { applyCharacterLights, compileCharacterLights } from '../room/characterLights';
 import { CharacterShadowLayer, compileCharacterShadow } from '../room/characterShadow';
 import { CharacterReflectionLayer, compileCharacterReflection } from '../room/characterReflection';
+import { CharacterWaterLayer } from '../room/characterWater';
 import { CharacterOutlineLayer, compileCharacterOutline } from '../room/characterOutline';
 import { CharacterIdleActions, isIdleActionSprite } from '../idleActions';
 import { releaseOtherRoomSheets } from '../room/releaseRoomSheets';
@@ -502,6 +503,8 @@ export class RoomScene extends Phaser.Scene {
   private readonly characterReflections = new CharacterReflectionLayer(this);
   /** A dark rim around the characters (`RoomData.characterOutline`). */
   private readonly characterOutlines = new CharacterOutlineLayer(this);
+  /** The water over the characters' feet (`RoomData.characterWater`). */
+  private readonly characterWater = new CharacterWaterLayer(this);
 
   /** Blinks, glances and tics while characters stand still (`CharacterData.idleActions`). */
   private readonly characterIdleActions = new CharacterIdleActions();
@@ -855,6 +858,7 @@ export class RoomScene extends Phaser.Scene {
     this.characterShadows.clear();
     this.characterReflections.clear();
     this.characterOutlines.clear();
+    this.characterWater.clear();
     this.propSpritesById.clear();
     this.characterSpritesByDefId.clear();
     this.characterJsonVisibleByDefId.clear();
@@ -5087,6 +5091,22 @@ export class RoomScene extends Phaser.Scene {
     this.characterShadows.update(shadow, sprites);
     this.updateCharacterReflections();
     this.updateCharacterOutlines();
+    this.updateCharacterWater();
+  }
+
+  /** Keeps the water over each character's feet (flooded rooms). */
+  private updateCharacterWater(): void {
+    const water = this.roomData?.characterWater;
+    const on = water !== undefined && (water.whenProp === undefined || this.isPropShownForLights(water.whenProp));
+    const sprites: Array<Phaser.GameObjects.Sprite | Phaser.GameObjects.Image> = [];
+    if (on) {
+      for (const e of this.roomStackEntities) {
+        if (e.kind === 'character') {
+          sprites.push(e.sprite);
+        }
+      }
+    }
+    this.characterWater.update(on ? water : null, sprites);
   }
 
   /** Keeps the dark rim of each character in step with it (very bright rooms). */
@@ -6591,7 +6611,7 @@ export class RoomScene extends Phaser.Scene {
       const resolution = resolvePointerVerbForTarget(
         pointer,
         profile,
-        { defaultVerb: hotspot.defaultVerb },
+        { defaultVerb: hotspot.defaultVerb, walkVerb: hotspot.walkVerb },
         manager.getActiveVerb(),
         manager.getActiveInventoryItemId(),
         { slot },

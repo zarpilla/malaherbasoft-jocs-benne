@@ -9,9 +9,11 @@ import {
   WALK_TO_VERB_ID,
 } from './verbConfig';
 
-/** Minimal target shape the resolver needs: optional authored `defaultVerb`. */
+/** Minimal target shape the resolver needs: optional authored `defaultVerb` and `walkVerb`. */
 export interface PointerVerbTarget {
   defaultVerb?: string;
+  /** Verb that replaces the plain `walkTo` on this target. */
+  walkVerb?: string;
 }
 
 /** Options for {@link resolvePointerVerbForTarget}. */
@@ -131,6 +133,7 @@ export function resolvePointerVerbForTarget(
   }
 
   if (slotValue === WALK_TO_VERB_ID) {
+    if (target.walkVerb) return { kind: 'verb', verbId: target.walkVerb, consumeActive: false };
     return { kind: 'walkToTarget' };
   }
   if (slotValue === DEFAULT_VERB_TOKEN) {

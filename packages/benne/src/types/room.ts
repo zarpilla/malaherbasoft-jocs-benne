@@ -53,6 +53,11 @@ export interface RoomHotspotData {
    * Falls back to `"look"` when omitted.
    */
   defaultVerb?: string;
+  /**
+   * Verb id run instead of just walking over when an `inputProfile` slot resolves to `"walkTo"` on this hotspot:
+   * a plain click on an exit (a corridor) takes it.
+   */
+  walkVerb?: string;
   /** Enables object-level fallback dispatch when no supported verb matches. */
   onVerbFallback?: boolean;
   /**
@@ -222,6 +227,21 @@ export interface RoomCharacterReflectionData {
   maxY?: number;
 }
 
+/**
+ * Shallow water on the floor (a flooded room): the feet of each character are under it, with rings around the
+ * ankles, instead of walking on top. The room art carries the water itself; this is only what each character needs.
+ */
+export interface RoomCharacterWaterData {
+  /** Only while this prop is shown (the water). Omitted = always. */
+  whenProp?: string;
+  /** How high the water reaches on the legs, in frame px at scale 1. Omitted = `7`. */
+  depth?: number;
+  /** Colour of the water, hex RGB. Omitted = `#16303e`. */
+  color?: string;
+  /** Colour of the rings, hex RGB. Omitted = `#8cc4d8`. */
+  ring?: string;
+}
+
 export interface RoomCharacterInstance {
   /** Unique id for this placement in the room (Phaser texture key suffix). */
   instanceId: string;
@@ -371,6 +391,8 @@ export interface RoomData {
   characterReflection?: RoomCharacterReflectionData;
   /** A dark rim around the characters (very bright rooms). */
   characterOutline?: RoomCharacterOutlineData;
+  /** Shallow water on the floor: it covers the characters' feet. */
+  characterWater?: RoomCharacterWaterData;
   /**
    * How much the camera flattens the floor: screen height ÷ floor depth of a small patch of floor (the same idea as
    * `characterShadow.squash`; e.g. `0.25` for a high camera far away). Walk facings are then chosen on the floor, so a

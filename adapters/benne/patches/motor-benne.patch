@@ -3407,6 +3407,118 @@ diff -ruN src/engine/room/characterShadow.ts src/engine/room/characterShadow.ts
 +    }
 +  }
 +}
+diff -ruN src/engine/room/characterWater.ts src/engine/room/characterWater.ts
+--- src/engine/room/characterWater.ts
++++ src/engine/room/characterWater.ts
+@@ -0,0 +1,108 @@
++/**
++ * Shallow water over the characters' feet: in a flooded room, the water of the room art is under the characters, so
++ * they would walk on top of it. A room's {@link RoomCharacterWaterData} draws, just in front of each character, a patch
++ * of the same water that covers the feet up to the ankles, with rings that open around the legs.
++ *
++ * Everything is drawn in whole room px, like the art.
++ */
++import * as Phaser from 'phaser';
++
++import type { RoomCharacterWaterData } from '../../types/room';
++import { getCharacterWorldFeet } from '../characterFeet';
++
++type CharacterSprite = Phaser.GameObjects.Sprite | Phaser.GameObjects.Image;
++
++/** Half the width of the patch, in frame px at scale 1 (both feet and the shadow between them). */
++const HALF_WIDTH = 21;
++/** Half the height of the patch (the floor seen from above). */
++const HALF_HEIGHT = 7;
++/** Time a ring takes to open, in ms. */
++const RING_MS = 1600;
++
++function rgb(hex: string | undefined, fallback: number): number {
++  const n = hex === undefined ? NaN : Number.parseInt(hex.replace('#', ''), 16);
++  return Number.isNaN(n) ? fallback : n;
++}
++
++/** Owns one Graphics per character and keeps it over its feet every frame. */
++export class CharacterWaterLayer {
++  private readonly patches = new Map<CharacterSprite, Phaser.GameObjects.Graphics>();
++
++  private readonly scene: Phaser.Scene;
++
++  constructor(scene: Phaser.Scene) {
++    this.scene = scene;
++  }
++
++  /** Drops every patch (scene teardown destroys the Graphics themselves). */
++  clear(): void {
++    this.patches.clear();
++  }
++
++  /** `water` null = the room is dry. */
++  update(water: RoomCharacterWaterData | null, sprites: Iterable<CharacterSprite>): void {
++    const seen = new Set<CharacterSprite>();
++    if (water) {
++      for (const sprite of sprites) {
++        if (sprite.active) {
++          seen.add(sprite);
++          this.updateOne(water, sprite);
++        }
++      }
++    }
++    for (const [sprite, patch] of this.patches) {
++      if (!seen.has(sprite)) {
++        patch.destroy();
++        this.patches.delete(sprite);
++      }
++    }
++  }
++
++  private updateOne(water: RoomCharacterWaterData, sprite: CharacterSprite): void {
++    let patch = this.patches.get(sprite);
++    if (!patch) {
++      patch = this.scene.add.graphics();
++      this.patches.set(sprite, patch);
++    }
++    patch.clear();
++    patch.setVisible(sprite.visible && sprite.alpha > 0.001);
++    if (!patch.visible) {
++      return;
++    }
++    patch.setDepth(sprite.depth + 0.001);
++    patch.setAlpha(sprite.alpha);
++    const feet = getCharacterWorldFeet(sprite as Phaser.GameObjects.Sprite);
++    const k = sprite.scaleY;
++    const top = feet.y - (water.depth ?? 7) * k;
++    const rx = HALF_WIDTH * k;
++    const ry = HALF_HEIGHT * k;
++    const cy = top + ry;
++    // the water, row by row: solid over the feet, thinning out towards the edge of the patch
++    const color = rgb(water.color, 0x16303e);
++    for (let y = Math.round(top); y <= Math.round(cy + ry); y++) {
++      const half = Math.round(rx * Math.sqrt(Math.max(0, 1 - ((y - cy) / ry) ** 2)));
++      if (half < 1) {
++        continue;
++      }
++      patch.fillStyle(color, 0.94);
++      patch.fillRect(Math.round(feet.x) - half, y, half * 2, 1);
++    }
++    // the rings: two of them, half a turn apart
++    const ring = rgb(water.ring, 0x8cc4d8);
++    for (const offset of [0, 0.5]) {
++      const t = (this.scene.time.now / RING_MS + offset) % 1;
++      const a = rx * (0.55 + 0.75 * t);
++      const b = ry * (0.55 + 0.75 * t);
++      patch.fillStyle(ring, 0.75 * (1 - t));
++      const steps = 44;
++      for (let i = 0; i < steps; i++) {
++        const ang = (i / steps) * Math.PI * 2;
++        // (a gap here and there; the far side only shows at the sides of the legs)
++        if (i % 11 < 3 || (Math.sin(ang) < -0.3 && Math.abs(Math.cos(ang)) < 0.5)) {
++          continue;
++        }
++        patch.fillRect(Math.round(feet.x + a * Math.cos(ang)), Math.round(cy + b * Math.sin(ang)), 2, 1);
++      }
++    }
++  }
++}
 diff -ruN src/engine/room/releaseRoomSheets.ts src/engine/room/releaseRoomSheets.ts
 --- src/engine/room/releaseRoomSheets.ts
 +++ src/engine/room/releaseRoomSheets.ts
@@ -3577,7 +3689,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  } from '../ConfigManager';
  import {
    applyGameCursorSpriteHotspot,
-@@ -131,12 +133,25 @@
+@@ -131,12 +133,26 @@
    syncBenneRuntimeHiDpiSceneMainCameras,
  } from '../benneRuntimeHiDpiScale.js';
  import {
@@ -3597,6 +3709,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
 +import { applyCharacterLights, compileCharacterLights } from '../room/characterLights';
 +import { CharacterShadowLayer, compileCharacterShadow } from '../room/characterShadow';
 +import { CharacterReflectionLayer, compileCharacterReflection } from '../room/characterReflection';
++import { CharacterWaterLayer } from '../room/characterWater';
 +import { CharacterOutlineLayer, compileCharacterOutline } from '../room/characterOutline';
 +import { CharacterIdleActions, isIdleActionSprite } from '../idleActions';
 +import { releaseOtherRoomSheets } from '../room/releaseRoomSheets';
@@ -3604,7 +3717,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  import {
    applyCharacterSpriteRegionTintFromWinningRegion,
    computeRoomRegionPerspective,
-@@ -144,7 +159,7 @@
+@@ -144,7 +160,7 @@
  } from '../room/regionCharacterScale';
  import { roomRegionEnterEventId, roomRegionExitEventId } from '../events/regionEnterExitEvents';
  import type { RegionEnterExitContext } from '../../types/regionEnterExit';
@@ -3613,7 +3726,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  import { findWalkPath } from '../pathfinding';
  import { dispatchVerbInteraction } from '../verbs/dispatchVerb';
  import {
-@@ -158,7 +173,8 @@
+@@ -158,7 +174,8 @@
    getPropVerbHandlers,
  } from '../verbs/normalizeHandlers';
  import { getEffectiveInputProfile } from '../verbs/verbConfig';
@@ -3623,7 +3736,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  import { resolveGameStateManager } from '../gameState/resolveGameStateManager';
  import { BENNE_USER_INPUT_DISABLED_REGISTRY_KEY } from '../input/userInputDisabledRegistry';
  import { incrementRoomVisitCount } from '../gameState/roomVisitState';
-@@ -173,7 +189,7 @@
+@@ -173,7 +190,7 @@
  import type { GuiButtonControl, GuiData, GuiGridControl } from '../../types/gui';
  import type { RoomCharacterSpawn, RoomPropSpawn, RoomSceneStartData } from './BootScene';
  import { attachRoomHandlers } from '../bennescript/roomHandlers.js';
@@ -3632,7 +3745,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  import { runOnUpdateHandlers } from '../bennescript/onUpdateRegistry.js';
  import {
    buildGuiOverlay,
-@@ -189,7 +205,7 @@
+@@ -189,7 +206,7 @@
  import { getRegisteredDialogChoiceGuiIds, getDialogDefinition } from '../dialog/dialogDefinitionRegistry';
  import {
    dialogOptionUsedVariableKey,
@@ -3641,7 +3754,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  } from '../dialog/dialogOptionVariables';
  import type { Dialog } from '../../types/dialogue';
  import {
-@@ -230,9 +246,12 @@
+@@ -230,9 +247,12 @@
    BENNE_SCREEN_FADE_DEFAULT_COLOR,
    BENNE_SCREEN_FADE_DEFAULT_DURATION_SEC,
    BENNE_SCREEN_FADE_OVERLAY_DEPTH,
@@ -3654,7 +3767,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  import { benneVideoCacheKey } from '../video/benneVideoCacheKeys.js';
  import { BENNE_VIDEO_ENDED_EVENT } from '../video/benneVideoEvents.js';
  import type { VideoPlayOptions } from '../video/benneVideoTypes.js';
-@@ -245,6 +264,7 @@
+@@ -245,6 +265,7 @@
  } from '../interaction/interactionActivity.js';
  import { BENNE_ROOM_START_KIND_KEY, type BenneRoomStartKind } from './roomStartKindConstants.js';
  import { getAllGuiData } from '../content/loadGuiData';
@@ -3662,7 +3775,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  import {
    applyRoomStackDepths,
    sortRoomStackEntities,
-@@ -283,6 +303,19 @@
+@@ -283,6 +304,19 @@
  /** Ignore walk clicks when already within this many pixels of the target. */
  const MIN_WALK_DISTANCE_PX = 6;
  
@@ -3682,7 +3795,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  /**
   * Leader overlap slack for follow snap (see {@link updateCharacterFollowers} idle-leader handling).
   */
-@@ -303,6 +336,16 @@
+@@ -303,6 +337,16 @@
  /** Renders above typical room + GUI depth so the custom pointer stays on top (shipped game). */
  const CUSTOM_CURSOR_DEPTH = 500_000;
  
@@ -3699,7 +3812,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  /** `startFollow` offset so the camera tracks {@link getCharacterWorldFeet}, not the sprite top-left. */
  function getFeetFollowOffset(player: Phaser.GameObjects.Sprite): { x: number; y: number } {
    const sx = player.scaleX;
-@@ -314,7 +357,9 @@
+@@ -314,7 +358,9 @@
    }
    const data = player.getData('character') as CharacterData | undefined;
    const feet = data ? resolveCharacterFeetLocal(data, player) : { x: player.frame.width * 0.5, y: player.frame.height };
@@ -3710,7 +3823,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  }
  
  /** Outline color for `debug.showWalkable` (green). */
-@@ -345,6 +390,15 @@
+@@ -345,6 +391,15 @@
    return v && v.length > 0 ? { defaultVerb: v } : {};
  }
  
@@ -3726,7 +3839,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  export class RoomScene extends Phaser.Scene {
    private roomData!: RoomData;
  
-@@ -442,6 +496,18 @@
+@@ -442,6 +497,20 @@
     */
    private roomStackEntities: RoomStackEntity[] = [];
  
@@ -3736,6 +3849,8 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
 +  private readonly characterReflections = new CharacterReflectionLayer(this);
 +  /** A dark rim around the characters (`RoomData.characterOutline`). */
 +  private readonly characterOutlines = new CharacterOutlineLayer(this);
++  /** The water over the characters' feet (`RoomData.characterWater`). */
++  private readonly characterWater = new CharacterWaterLayer(this);
 +
 +  /** Blinks, glances and tics while characters stand still (`CharacterData.idleActions`). */
 +  private readonly characterIdleActions = new CharacterIdleActions();
@@ -3745,7 +3860,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** Prop id → sprite (every placed prop, for Bennescript). */
    private propSpritesById = new Map<string, Phaser.GameObjects.Sprite>();
  
-@@ -534,6 +600,9 @@
+@@ -534,6 +603,9 @@
     */
    private screenFadeRect: Phaser.GameObjects.Rectangle | null = null;
  
@@ -3755,7 +3870,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * Single-slot cinematic video layer (`video.x.play()`). Created hidden in {@link create} (no source) and
     * reused across `play` calls; renders at {@link ROOM_VIDEO_LAYER_DEPTH} (above room art, below all
-@@ -684,9 +753,18 @@
+@@ -684,9 +756,18 @@
     * before the room's own `pointerdown` handler sees the same click.
     */
    private scriptedDialogClickToSkipArmedDuringDown: number | null = null;
@@ -3774,7 +3889,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** Dedupes {@link refreshCustomCursor} work when pointer + visual mode are unchanged. */
    private lastCustomCursorVisualKey: string | null = null;
    /** Republish the hover description / target (`pointer.hover`) from the active pointer (e.g. after inventory reshuffle). */
-@@ -707,6 +785,16 @@
+@@ -707,6 +788,16 @@
      if (event.key !== 'Escape') {
        return;
      }
@@ -3791,7 +3906,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      // A skippable cutscene wins over the video handler: skipping fast-forwards the whole cutscene,
      // which stops any video playing inside it as part of finishing the in-flight step.
      if (this.canSkipActiveCutscene()) {
-@@ -749,6 +837,10 @@
+@@ -749,6 +840,10 @@
    create(data: RoomSceneStartData): void {
      registerBenneCharacterPerspectiveBatch(this.game);
      this.roomData = data.room;
@@ -3802,17 +3917,18 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.player = null;
      this.playerMoveTween = null;
      this.currentPlayerPath = null;
-@@ -760,6 +852,9 @@
+@@ -760,6 +855,10 @@
      this.previewHiddenCharacterVisibility = null;
      this.parallaxProps = [];
      this.roomStackEntities = [];
 +    this.characterShadows.clear();
 +    this.characterReflections.clear();
 +    this.characterOutlines.clear();
++    this.characterWater.clear();
      this.propSpritesById.clear();
      this.characterSpritesByDefId.clear();
      this.characterJsonVisibleByDefId.clear();
-@@ -874,7 +969,14 @@
+@@ -874,7 +973,14 @@
        const isGenericHud = !isSpeakingText && !isDisplayText && !isChoiceDialog;
  
        const stackDepth = GUI_TEXT_OVERLAY_DEPTH + stackIndex * GUI_OVERLAY_DEPTH_STRIDE;
@@ -3828,7 +3944,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        const guiStartVisible =
          isSpeakingText || isDisplayText || isChoiceDialog
            ? false
-@@ -888,7 +990,7 @@
+@@ -888,7 +994,7 @@
          this.makeGuiOverlayBuildOptions(guiDepth, {
            startVisible: guiStartVisible,
            inventoryPanelPointerContext,
@@ -3837,7 +3953,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
            previewGuiAsepriteSheetJson: data.previewGuiAsepriteSheetJsonById?.[gui.id],
          }),
        );
-@@ -898,6 +1000,9 @@
+@@ -898,6 +1004,9 @@
        }
  
        this.registerModalGuiOverlay(gui, guiDepth, built.handle, guiStartVisible);
@@ -3847,7 +3963,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        this.guiOverlayHandleByGuiId.set(gui.id, built.handle);
  
        // Every GUI gets a runtime, so `guis.x.controls.y` handles can reach its controls.
-@@ -924,6 +1029,7 @@
+@@ -924,6 +1033,7 @@
      this.wireDialogChoiceUi();
  
      this.createRoomVideoLayer();
@@ -3855,7 +3971,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.createScreenFadeOverlay();
      const startKind: BenneRoomStartKind =
        (this.game.registry.get(BENNE_ROOM_START_KIND_KEY) as BenneRoomStartKind | undefined) ?? 'boot';
-@@ -1006,6 +1112,8 @@
+@@ -1006,6 +1116,8 @@
        this.dialogChoiceInputSuppressionActive = false;
        this.scriptedDialogInputSuppressionDepth = 0;
        this.scriptedDialogClickToSkip = null;
@@ -3864,7 +3980,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        this.scale.off('resize', this.onScaleResize, this);
        this.input.off('pointerdown', this.handleRoomPointerDown);
        this.input.off('pointermove', this.onRoomPointerMove);
-@@ -1018,6 +1126,11 @@
+@@ -1018,6 +1130,11 @@
          this.screenFadeRect.destroy();
          this.screenFadeRect = null;
        }
@@ -3876,7 +3992,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        this.teardownRoomVideoLayer();
        this.missingVideoKeysWarned.clear();
        this.editorUiChildListenerOff?.();
-@@ -1068,6 +1181,7 @@
+@@ -1068,6 +1185,7 @@
      }
      if (previousPlayer) {
        previousPlayer.setData('isPlayer', false);
@@ -3884,7 +4000,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      }
  
      this.player = next instanceof Phaser.GameObjects.Sprite
-@@ -1075,6 +1189,7 @@
+@@ -1075,6 +1193,7 @@
        : null;
      if (next) {
        next.setData('isPlayer', true);
@@ -3892,7 +4008,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      }
  
      if (next && next !== previousPlayer) {
-@@ -1296,10 +1411,19 @@
+@@ -1296,10 +1415,19 @@
      }
      this.snapshotAndHideGenericGuisForDialog();
      entry.built.handle.setVisible(true);
@@ -3912,7 +4028,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * Overlay-level visibility for dialog snapshot/restore ({@link GuiOverlayHandle.gameObjects}[0] is `guiContentRoot`).
     */
    private readGenericGuiOverlayVisibleHint(handle: GuiOverlayHandle): boolean {
-@@ -1424,7 +1548,7 @@
+@@ -1424,7 +1552,7 @@
        return;
      }
      const manager = resolveGameStateManager(this.game);
@@ -3921,7 +4037,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const maxViewportHeightPx = resolveDialogChoiceViewportHeightPx(
        entry.guiData,
        getDialogSettings(manager),
-@@ -1519,7 +1643,7 @@
+@@ -1519,7 +1647,7 @@
      const buttonDef = guiData.controls?.find(
        (c): c is GuiButtonControl => c.type === 'button' && c.id === 'Dialog-Option',
      );
@@ -3930,7 +4046,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const session = this.activeDialogChoiceSession;
      const scrollTopPx = session?.scrollTopPx ?? 0;
      const maxViewportHeightPx = resolveDialogChoiceViewportHeightPx(
-@@ -1541,13 +1665,25 @@
+@@ -1541,13 +1669,25 @@
  
      const up = rt.getControl('scrollUp');
      const down = rt.getControl('scrollDown');
@@ -3962,7 +4078,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    /**
-@@ -1591,6 +1727,7 @@
+@@ -1591,6 +1731,7 @@
        return;
      }
      entry.built.handle.setVisible(true);
@@ -3970,7 +4086,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.refreshDialogChoiceOverlay();
    }
  
-@@ -1617,6 +1754,40 @@
+@@ -1617,6 +1758,40 @@
      this.refreshDialogChoiceOverlay();
    }
  
@@ -4011,7 +4127,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    private createScreenFadeOverlay(): void {
      const w = getInternalWidth();
      const h = getInternalHeight();
-@@ -1831,6 +2002,19 @@
+@@ -1831,6 +2006,19 @@
    }
  
    /** True while a cinematic video is loaded and playing/paused. */
@@ -4031,7 +4147,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    isRoomVideoPlaying(): boolean {
      return this.roomVideoActiveKey !== null;
    }
-@@ -1866,6 +2050,12 @@
+@@ -1866,6 +2054,12 @@
    }
  
    /**
@@ -4044,7 +4160,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * @param toAlpha 0 = transparent, 1 = fully opaque. Kills any running fade tweens on the overlay first.
     * @param fillColor RGB (`0xRRGGBB`); the overlay fill is set before the tween; animation uses game object alpha.
     */
-@@ -1967,7 +2157,8 @@
+@@ -1967,7 +2161,8 @@
      }
      const id = state.talkCharacterDefinitionId;
      if (id) {
@@ -4054,7 +4170,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        const screenPos = this.resolveSpeechOverlayScreenPosition(id, speech);
        if (screenPos) {
          h.setPrimaryScreenPositionBottomCenter(screenPos.x, screenPos.y);
-@@ -2047,6 +2238,14 @@
+@@ -2047,6 +2242,14 @@
      );
    }
  
@@ -4069,7 +4185,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** True while `input.disabled` is set. Survives room changes; not part of save snapshots. */
    private isUserInputDisabled(): boolean {
      return this.game.registry.get(BENNE_USER_INPUT_DISABLED_REGISTRY_KEY) === true;
-@@ -2233,7 +2432,7 @@
+@@ -2233,7 +2436,7 @@
      }
      const final = path[path.length - 1]!;
      const prev = path.length >= 2 ? path[path.length - 2]! : getCharacterWorldFeet(sprite);
@@ -4078,7 +4194,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      // Clearing the field first makes the running leg tween's onUpdate / onStop guards bail out,
      // so only finishPlayerWalk below resolves the walk.
      const tween = this.playerMoveTween;
-@@ -2259,7 +2458,7 @@
+@@ -2259,7 +2462,7 @@
      const final = path[path.length - 1]!;
      const prev =
        path.length >= 2 ? path[path.length - 2]! : getCharacterWorldFeet(sprite as Phaser.GameObjects.Sprite);
@@ -4087,7 +4203,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      // Dropping the map entry first makes the running leg tween's onStop guard bail out.
      const tween = this.npcWalkTweens.get(sprite);
      this.npcWalkTweens.delete(sprite);
-@@ -2308,6 +2507,37 @@
+@@ -2308,6 +2511,37 @@
      this.modalGuiEntries.push({ depth, isVisible: () => overlayVisible });
    }
  
@@ -4125,7 +4241,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * While a skippable scripted dialog line is showing, left-clicks invoke **`fn`** once (same cleanup as the timer).
     * Cleared when the line ends or when {@link clearScriptedDialogClickToSkip} runs.
-@@ -2316,6 +2546,7 @@
+@@ -2316,6 +2550,7 @@
      this.scriptedDialogClickToSkip = fn;
      const pointer = this.input?.activePointer;
      this.scriptedDialogClickToSkipArmedDuringDown = fn && pointer?.isDown ? pointer.downTime : null;
@@ -4133,7 +4249,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    clearScriptedDialogClickToSkip(): void {
-@@ -2339,9 +2570,19 @@
+@@ -2339,9 +2574,19 @@
      if (!pointer.leftButtonDown()) {
        return false;
      }
@@ -4153,7 +4269,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const fn = this.scriptedDialogClickToSkip;
      this.scriptedDialogClickToSkip = null;
      fn();
-@@ -2425,7 +2666,7 @@
+@@ -2425,7 +2670,7 @@
      if (data?.talkPoint) {
        return { x: sprite.x + data.talkPoint.x, y: sprite.y + data.talkPoint.y };
      }
@@ -4162,7 +4278,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    /**
-@@ -2890,7 +3131,7 @@
+@@ -2890,7 +3135,7 @@
      if (Math.hypot(dx, dy) < 1e-2) {
        return;
      }
@@ -4171,7 +4287,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (getCharacterAnimationOverrideTag(observer)) {
        observer.setData('facing', facing);
        return;
-@@ -3676,9 +3917,7 @@
+@@ -3676,9 +3921,7 @@
        return;
      }
      if (sprite.getData('benneCharacterInteractionAttached') === true) {
@@ -4182,7 +4298,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        return;
      }
      const charData = sprite.getData('character') as CharacterData | undefined;
-@@ -3868,10 +4107,85 @@
+@@ -3868,10 +4111,85 @@
        return Promise.resolve();
      }
      const feet = getCharacterWorldFeet(sprite);
@@ -4269,7 +4385,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    private applyFeetWorldWithRegionScale(
      sprite: Phaser.GameObjects.Sprite | Phaser.GameObjects.Image,
      feetLocal: CharacterFeetLocal,
-@@ -3884,12 +4198,28 @@
+@@ -3884,12 +4202,28 @@
        this.roomData.regions,
        getPerspectiveSettings(),
      );
@@ -4302,7 +4418,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * Applies region perspective scale for characters that are not mid–feet-interpolating walk tween.
     */
-@@ -4077,7 +4407,7 @@
+@@ -4077,7 +4411,7 @@
      if (Math.hypot(dx, dy) < 1e-2) {
        return;
      }
@@ -4311,7 +4427,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (getCharacterAnimationOverrideTag(sprite)) {
        sprite.setData('facing', facing);
        return;
-@@ -4094,7 +4424,7 @@
+@@ -4094,7 +4428,7 @@
      const dx = newFeet.x - oldFeet.x;
      const dy = newFeet.y - oldFeet.y;
      if (Math.hypot(dx, dy) >= 1e-2) {
@@ -4320,7 +4436,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        if (!getCharacterAnimationOverrideTag(sprite)) {
          playDirectionalAnimation(sprite, 'Idle', facing);
        } else {
-@@ -4138,7 +4468,12 @@
+@@ -4138,7 +4472,12 @@
      const oldFeet = getCharacterWorldFeet(sprite);
      const raw = this.resolveMovementTarget(target, oldFeet);
      const polys = withNonWalkableRegionsAsHoles(this.roomData.walkable.polygons, this.roomData.regions);
@@ -4334,7 +4450,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const feetWorld = clamped ?? raw;
      const data = sprite.getData('character') as CharacterData | undefined;
      const feetLocal = data
-@@ -4213,10 +4548,11 @@
+@@ -4213,10 +4552,11 @@
      if (charSprite) {
        const data = charSprite.getData('character') as CharacterData | undefined;
        if (data?.walkToPoint) {
@@ -4347,7 +4463,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        }
        return getCharacterWorldFeet(charSprite as Phaser.GameObjects.Sprite);
      }
-@@ -4234,6 +4570,79 @@
+@@ -4234,6 +4574,79 @@
    }
  
    /**
@@ -4427,7 +4543,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * Resolve a camera focus / zoom target in room space. String ids: prop → hotspot → character →
     * `room.points`. Props and hotspots use **`lookAtPoint`** (not **`walkToPoint`**); characters use
     * **`talkPoint`** in frame space when set, else world feet.
-@@ -4567,6 +4976,30 @@
+@@ -4567,6 +4980,30 @@
        sb?.width ?? roomW,
        sb?.height ?? roomH,
      );
@@ -4458,7 +4574,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    /** Starts follow on the player’s feet (see `CharacterData.feet`). */
-@@ -4576,21 +5009,37 @@
+@@ -4576,21 +5013,37 @@
      }
      const vW = getInternalWidth();
      const vH = getInternalHeight();
@@ -4498,7 +4614,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.updatePathDebug();
      this.invokeOnUpdateHandlers(this.game.loop.delta / 1000);
    }
-@@ -4609,6 +5058,69 @@
+@@ -4609,6 +5062,85 @@
      }
    }
  
@@ -4531,6 +4647,22 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
 +    this.characterShadows.update(shadow, sprites);
 +    this.updateCharacterReflections();
 +    this.updateCharacterOutlines();
++    this.updateCharacterWater();
++  }
++
++  /** Keeps the water over each character's feet (flooded rooms). */
++  private updateCharacterWater(): void {
++    const water = this.roomData?.characterWater;
++    const on = water !== undefined && (water.whenProp === undefined || this.isPropShownForLights(water.whenProp));
++    const sprites: Array<Phaser.GameObjects.Sprite | Phaser.GameObjects.Image> = [];
++    if (on) {
++      for (const e of this.roomStackEntities) {
++        if (e.kind === 'character') {
++          sprites.push(e.sprite);
++        }
++      }
++    }
++    this.characterWater.update(on ? water : null, sprites);
 +  }
 +
 +  /** Keeps the dark rim of each character in step with it (very bright rooms). */
@@ -4568,7 +4700,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /** Re-sorts props, characters, and hotspot zones by `zIndex` and optional `baseline` rules. */
    private updateRoomStackDepths(): void {
      if (this.roomStackEntities.length === 0) {
-@@ -4761,9 +5273,17 @@
+@@ -4761,9 +5293,17 @@
      if (this.screenFadeRect) {
        this.editorUiGuiObjects.add(this.screenFadeRect);
      }
@@ -4586,7 +4718,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      main.ignore(Array.from(this.editorUiGuiObjects));
      const nonGui = this.children.list.filter((o) => !this.editorUiGuiObjects.has(o));
-@@ -4923,6 +5443,9 @@
+@@ -4923,6 +5463,9 @@
        return;
      }
  
@@ -4596,7 +4728,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (!admitGameplayClick()) {
        return;
      }
-@@ -4930,6 +5453,24 @@
+@@ -4930,6 +5473,24 @@
      this.movePlayerToward(worldX, worldY);
    };
  
@@ -4621,7 +4753,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * Stops the current walk tween if any. When `emitStop` is true, emits {@link PLAYER_WALK_STOP}
     * with reason `interrupted` (used when tearing down the scene).
-@@ -5032,14 +5573,16 @@
+@@ -5032,14 +5593,16 @@
      this.beginPlayerWalkLeg(sprite, path, 0);
    }
  
@@ -4643,7 +4775,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      }
      const data = sprite.getData('character') as CharacterData | undefined;
      const resolved = data
-@@ -5048,8 +5591,8 @@
+@@ -5048,8 +5611,8 @@
            x: (sprite as Phaser.GameObjects.Sprite).frame.width * 0.5,
            y: (sprite as Phaser.GameObjects.Sprite).frame.height,
          };
@@ -4654,7 +4786,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      sprite.setData('feetLocalX', lx);
      sprite.setData('feetLocalY', ly);
      return { x: lx, y: ly };
-@@ -5082,11 +5625,11 @@
+@@ -5082,11 +5645,11 @@
          this.beginPlayerWalkLeg(sprite, path, legIndex + 1);
          return;
        }
@@ -4668,7 +4800,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (!getCharacterAnimationOverrideTag(sprite)) {
        playDirectionalAnimation(sprite, 'Walk', facing);
      } else {
-@@ -5154,6 +5697,16 @@
+@@ -5154,6 +5717,16 @@
      this.playerMoveTween = moveTween;
    }
  
@@ -4685,7 +4817,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    private finishPlayerWalk(sprite: DirectionalCharacterSprite, facing: CharacterFacing): void {
      this.currentPlayerPath = null;
      if (!getCharacterAnimationOverrideTag(sprite)) {
-@@ -5260,7 +5813,7 @@
+@@ -5260,7 +5833,7 @@
          this.beginNpcWalkLeg(sprite, path, legIndex + 1, onArrive);
          return;
        }
@@ -4694,7 +4826,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        if (sprite instanceof Phaser.GameObjects.Sprite && sprite.anims) {
          if (!getCharacterAnimationOverrideTag(sprite as Phaser.GameObjects.Sprite)) {
            playDirectionalAnimation(sprite as DirectionalCharacterSprite, 'Idle', facing);
-@@ -5272,7 +5825,7 @@
+@@ -5272,7 +5845,7 @@
        return;
      }
  
@@ -4703,7 +4835,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      if (sprite instanceof Phaser.GameObjects.Sprite && sprite.anims) {
        if (!getCharacterAnimationOverrideTag(sprite as Phaser.GameObjects.Sprite)) {
          playDirectionalAnimation(sprite as DirectionalCharacterSprite, 'Walk', facing);
-@@ -5578,8 +6131,12 @@
+@@ -5578,8 +6151,12 @@
  
      // Must use the scene AnimationManager (no `target` sprite). Passing a sprite registers clips only on
      // that sprite; other props would never get `play()` and would stay on atlas frame 0 (often untagged).
@@ -4718,7 +4850,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      const manager = resolveGameStateManager(this.game);
      for (const spawn of sorted) {
-@@ -5594,6 +6151,11 @@
+@@ -5594,6 +6171,11 @@
        // sheets (the typical BENNE workflow) each frame already covers the full room width
        // and height, so no explicit setDisplaySize is needed.
        const sprite = this.add.sprite(spawnX, spawnY, textureKey).setOrigin(0, 0);
@@ -4730,7 +4862,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        const jsonVisible = spawn.data.visible !== false;
        const jsonAlpha = spawn.data.alpha ?? 1;
        sprite.setVisible(readSavedPropVisible(manager, data.room.id, spawn.id, jsonVisible));
-@@ -5675,7 +6237,9 @@
+@@ -5675,7 +6257,9 @@
        return;
      }
  
@@ -4741,7 +4873,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const poly = new Phaser.Geom.Polygon(flat);
      sprite.setInteractive({
        hitArea: poly,
-@@ -5683,8 +6247,8 @@
+@@ -5683,8 +6267,8 @@
        useHandCursor: !isBenneGameCursorAsepriteEnabled(getGameSettings()),
      });
  
@@ -4752,7 +4884,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
          return;
        }
        if (this.isPlayerPointerBlocked()) {
-@@ -5692,12 +6256,24 @@
+@@ -5692,12 +6276,24 @@
        }
        const profile = getEffectiveInputProfile(getGameSettings());
        const manager = resolveGameStateManager(this.game);
@@ -4777,7 +4909,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        );
        if (resolution.kind === 'none') {
          return;
-@@ -5742,10 +6318,193 @@
+@@ -5742,10 +6338,193 @@
        if (resolution.consumeActive) {
          manager.clearActiveVerb();
        }
@@ -4972,7 +5104,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    /**
     * Dispatches the **look** verb on this prop (same as a primary-button look click). Does not move or rotate the player.
     */
-@@ -5808,8 +6567,8 @@
+@@ -5808,8 +6587,8 @@
        return;
      }
  
@@ -4983,7 +5115,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
          return;
        }
        if (this.isPlayerPointerBlocked()) {
-@@ -5818,12 +6577,24 @@
+@@ -5818,12 +6597,24 @@
        const handlers = getHotspotVerbHandlers(hotspot);
        const profile = getEffectiveInputProfile(getGameSettings());
        const manager = resolveGameStateManager(this.game);
@@ -5001,14 +5133,15 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        const resolution = resolvePointerVerbForTarget(
          pointer,
          profile,
-         { defaultVerb: hotspot.defaultVerb },
+-        { defaultVerb: hotspot.defaultVerb },
++        { defaultVerb: hotspot.defaultVerb, walkVerb: hotspot.walkVerb },
          manager.getActiveVerb(),
          manager.getActiveInventoryItemId(),
 +        { slot },
        );
        if (resolution.kind === 'none') {
          return;
-@@ -5887,7 +6658,7 @@
+@@ -5887,7 +6678,7 @@
      const geom = new Phaser.Geom.Polygon(flat);
      zone.setInteractive(geom, Phaser.Geom.Polygon.Contains);
      zone.input!.cursor = isBenneGameCursorAsepriteEnabled(getGameSettings()) ? 'none' : 'pointer';
@@ -5017,7 +5150,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      this.roomStackEntities.push({
        kind: 'hotspot',
-@@ -5918,6 +6689,7 @@
+@@ -5918,6 +6709,7 @@
      }
  
      const sprite = this.add.image(0, 0, spawn.textureKey);
@@ -5025,7 +5158,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const feet = resolveCharacterFeetLocal(spawn.data, sprite as Phaser.GameObjects.Sprite);
      const manager = resolveGameStateManager(this.game);
      // Saved feet world position (from a prior flush) overrides the room JSON `(x, y)` — same
-@@ -5964,6 +6736,11 @@
+@@ -5964,6 +6756,11 @@
      const createdAnims = sprite.anims.createFromAseprite(spawn.textureKey);
      setupCharacterAsepritePlayback(sprite, spawn.data, createdAnims);
      attachDirectionalAnimationApi(sprite);
@@ -5037,7 +5170,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      const animBase = spawn.initialAnimation ?? 'Idle';
      const facing = resolveSpawnIdleFacing(sprite, spawn.initialFacing);
-@@ -6025,19 +6802,40 @@
+@@ -6025,19 +6822,40 @@
      const handlers = getCharacterVerbHandlers(spawn.data);
  
      const colliderPts = spawn.data.collider?.points;
@@ -5082,7 +5215,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
          return;
        }
        if (this.isPlayerPointerBlocked()) {
-@@ -6045,12 +6843,24 @@
+@@ -6045,12 +6863,24 @@
        }
        const profile = getEffectiveInputProfile(getGameSettings());
        const manager = resolveGameStateManager(this.game);
@@ -5107,7 +5240,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
        );
        if (resolution.kind === 'none') {
          return;
-@@ -6118,8 +6928,23 @@
+@@ -6118,8 +6948,23 @@
        if (resolution.consumeActive) {
          manager.clearActiveVerb();
        }
@@ -5132,7 +5265,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
    }
  
    private setupCustomGameCursor(): void {
-@@ -6133,7 +6958,10 @@
+@@ -6133,7 +6978,10 @@
      const idleKey = cursorPhaserAnimationKey(idleAuthor);
      const activeKey = cursorPhaserAnimationKey(activeAuthor);
  
@@ -5144,7 +5277,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      const remappedCursorAnimations: CharacterAnimationsConfig | undefined = cfg.animations
        ? Object.fromEntries(
            Object.entries(cfg.animations).map(([k, v]) => [cursorPhaserAnimationKey(k), v]),
-@@ -6157,6 +6985,15 @@
+@@ -6157,6 +7005,15 @@
      sprite.play(idleKey);
      this.customCursorSprite = sprite;
      this.lastCustomCursorVisualKey = null;
@@ -5160,7 +5293,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
  
      gameEvents.on(GAME_STATE_ACTIVE_INVENTORY_ITEM_CHANGED_EVENT, this.onCustomGameStateForCursor);
      gameEvents.on(GAME_STATE_ACTIVE_VERB_CHANGED_EVENT, this.onCustomGameStateForCursor);
-@@ -6170,6 +7007,9 @@
+@@ -6170,6 +7027,9 @@
      }
      this.customCursorSprite.destroy();
      this.customCursorSprite = null;
@@ -5170,7 +5303,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
      this.lastCustomCursorVisualKey = null;
      gameEvents.off(GAME_STATE_ACTIVE_INVENTORY_ITEM_CHANGED_EVENT, this.onCustomGameStateForCursor);
      gameEvents.off(GAME_STATE_ACTIVE_VERB_CHANGED_EVENT, this.onCustomGameStateForCursor);
-@@ -6182,6 +7022,42 @@
+@@ -6182,6 +7042,42 @@
    }
  
    /**
@@ -5213,7 +5346,7 @@ diff -ruN src/engine/scenes/RoomScene.ts src/engine/scenes/RoomScene.ts
     * When an inventory item is active and a cursor Aseprite tag resolves (JSON {@link InventoryItemData.cursorAnimation}
     * or a persisted scripting override), returns texture + Phaser animation key; otherwise `null` (verb cursor).
     */
-@@ -6322,6 +7198,7 @@
+@@ -6322,6 +7218,7 @@
      } else {
        applyGameCursorSpriteHotspot(sprite, pointer, settings.cursor!);
      }
@@ -5891,7 +6024,7 @@ diff -ruN src/engine/verbs/holdGesture.ts src/engine/verbs/holdGesture.ts
 diff -ruN src/engine/verbs/resolvePointerVerb.ts src/engine/verbs/resolvePointerVerb.ts
 --- src/engine/verbs/resolvePointerVerb.ts
 +++ src/engine/verbs/resolvePointerVerb.ts
-@@ -3,6 +3,7 @@
+@@ -3,14 +3,17 @@
  import { getGameSettings } from '../ConfigManager';
  import {
    DEFAULT_VERB_TOKEN,
@@ -5899,7 +6032,18 @@ diff -ruN src/engine/verbs/resolvePointerVerb.ts src/engine/verbs/resolvePointer
    resolveDefaultItemVerbId,
    resolveGameDefaultVerbId,
    WALK_TO_VERB_ID,
-@@ -24,8 +25,17 @@
+ } from './verbConfig';
+ 
+-/** Minimal target shape the resolver needs: optional authored `defaultVerb`. */
++/** Minimal target shape the resolver needs: optional authored `defaultVerb` and `walkVerb`. */
+ export interface PointerVerbTarget {
+   defaultVerb?: string;
++  /** Verb that replaces the plain `walkTo` on this target. */
++  walkVerb?: string;
+ }
+ 
+ /** Options for {@link resolvePointerVerbForTarget}. */
+@@ -24,8 +27,17 @@
     * @default true
     */
    coerceWalkToUseWhenArmed?: boolean;
@@ -5917,7 +6061,7 @@ diff -ruN src/engine/verbs/resolvePointerVerb.ts src/engine/verbs/resolvePointer
  /**
   * Outcome of resolving a pointer click over a clickable target.
   *
-@@ -72,8 +82,9 @@
+@@ -72,8 +84,9 @@
    activeInventoryItemId: string | null = null,
    options?: ResolvePointerVerbForTargetOptions,
  ): PointerVerbResolution {
@@ -5929,7 +6073,7 @@ diff -ruN src/engine/verbs/resolvePointerVerb.ts src/engine/verbs/resolvePointer
    if (!left && !right) {
      return { kind: 'none' };
    }
-@@ -90,7 +101,22 @@
+@@ -90,7 +103,22 @@
    }
  
    const coerceWalkToUseWhenArmed = options?.coerceWalkToUseWhenArmed !== false;
@@ -5953,7 +6097,7 @@ diff -ruN src/engine/verbs/resolvePointerVerb.ts src/engine/verbs/resolvePointer
    if (
      coerceWalkToUseWhenArmed &&
      activeInventoryItemId !== null &&
-@@ -99,7 +125,7 @@
+@@ -99,12 +127,13 @@
    ) {
      return {
        kind: 'verb',
@@ -5962,7 +6106,13 @@ diff -ruN src/engine/verbs/resolvePointerVerb.ts src/engine/verbs/resolvePointer
        consumeActive: false,
      };
    }
-@@ -137,6 +163,7 @@
+ 
+   if (slotValue === WALK_TO_VERB_ID) {
++    if (target.walkVerb) return { kind: 'verb', verbId: target.walkVerb, consumeActive: false };
+     return { kind: 'walkToTarget' };
+   }
+   if (slotValue === DEFAULT_VERB_TOKEN) {
+@@ -137,6 +166,7 @@
    target: PointerVerbTarget,
    activeVerbId: string | null,
    activeInventoryItemId: string | null = null,
@@ -5970,7 +6120,7 @@ diff -ruN src/engine/verbs/resolvePointerVerb.ts src/engine/verbs/resolvePointer
  ): PointerVerbResolution {
    const base = resolvePointerVerbForTarget(
      pointer,
-@@ -144,11 +171,25 @@
+@@ -144,11 +174,25 @@
      target,
      activeVerbId,
      activeInventoryItemId,
@@ -6276,7 +6426,19 @@ diff -ruN src/types/gui.ts src/types/gui.ts
 diff -ruN src/types/room.ts src/types/room.ts
 --- src/types/room.ts
 +++ src/types/room.ts
-@@ -125,6 +125,103 @@
+@@ -53,6 +53,11 @@
+    * Falls back to `"look"` when omitted.
+    */
+   defaultVerb?: string;
++  /**
++   * Verb id run instead of just walking over when an `inputProfile` slot resolves to `"walkTo"` on this hotspot:
++   * a plain click on an exit (a corridor) takes it.
++   */
++  walkVerb?: string;
+   /** Enables object-level fallback dispatch when no supported verb matches. */
+   onVerbFallback?: boolean;
+   /**
+@@ -125,6 +130,118 @@
    tintAlpha?: number;
  }
  
@@ -6377,10 +6539,25 @@ diff -ruN src/types/room.ts src/types/room.ts
 +  maxY?: number;
 +}
 +
++/**
++ * Shallow water on the floor (a flooded room): the feet of each character are under it, with rings around the
++ * ankles, instead of walking on top. The room art carries the water itself; this is only what each character needs.
++ */
++export interface RoomCharacterWaterData {
++  /** Only while this prop is shown (the water). Omitted = always. */
++  whenProp?: string;
++  /** How high the water reaches on the legs, in frame px at scale 1. Omitted = `7`. */
++  depth?: number;
++  /** Colour of the water, hex RGB. Omitted = `#16303e`. */
++  color?: string;
++  /** Colour of the rings, hex RGB. Omitted = `#8cc4d8`. */
++  ring?: string;
++}
++
  export interface RoomCharacterInstance {
    /** Unique id for this placement in the room (Phaser texture key suffix). */
    instanceId: string;
-@@ -245,6 +342,19 @@
+@@ -245,6 +362,19 @@
     * The character can walk beyond scroll bounds but the camera stops panning before reaching the room edge.
     */
    scrollBounds?: { x: number; y: number; width: number; height: number };
@@ -6400,7 +6577,7 @@ diff -ruN src/types/room.ts src/types/room.ts
    walkable: {
      polygons: WalkablePolygon[];
    };
-@@ -253,6 +363,27 @@
+@@ -253,6 +383,29 @@
    points?: RoomPointData[];
    /** Closed polygons for regions (optional; editor + future gameplay). */
    regions?: RoomRegionData[];
@@ -6412,6 +6589,8 @@ diff -ruN src/types/room.ts src/types/room.ts
 +  characterReflection?: RoomCharacterReflectionData;
 +  /** A dark rim around the characters (very bright rooms). */
 +  characterOutline?: RoomCharacterOutlineData;
++  /** Shallow water on the floor: it covers the characters' feet. */
++  characterWater?: RoomCharacterWaterData;
 +  /**
 +   * How much the camera flattens the floor: screen height ÷ floor depth of a small patch of floor (the same idea as
 +   * `characterShadow.squash`; e.g. `0.25` for a high camera far away). Walk facings are then chosen on the floor, so a
