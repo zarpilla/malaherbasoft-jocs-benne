@@ -764,7 +764,9 @@ export function offstageLine(who: string, text: string): string | null {
   // Al mig de la pantalla; a una sala més ampla que la pantalla, la càmera segueix qui juga: al mig, més o menys, ella.
   // Si el joc diu d'on ve la veu en aquesta sala (`offstage` al mapping), d'allà (l'Espora, darrere la porta del roure).
   const x = width <= AMPLADA ? width / 2 : Math.min(width - AMPLADA / 2, Math.max(AMPLADA / 2, player.position.x));
-  handle.speechPosition = offstagePoints[room]?.[who] ?? { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
+  const punt = offstagePoints[room]?.[who];
+  handle.speechPosition = punt ? { x: punt.x, y: punt.y } : { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
+  if (punt?.nom === false) return text;
   // La marca de veu (`|n| `), si n'hi ha, ha de quedar davant de tot.
   const m = /^(\|\d+\| )?([\s\S]*)$/.exec(text)!;
   return `${m[1] ?? ''}${narrative.characterName(who)}: ${m[2]}`;
@@ -781,9 +783,10 @@ const OFFSTAGE_Y = 0.24;
 
 /**
  * D'on surten, a una sala concreta, les línies de qui parla sense veure's (`offstage` al mapping.json del joc: sala →
- * personatge → punt de la sala, la part de baix del text): qui parla des de darrere una porta, per exemple.
+ * personatge → punt de la sala, la part de baix del text): qui parla des de darrere una porta, per exemple. Amb
+ * `"nom": false`, sense el nom al davant (si el lloc ja diu qui és).
  */
-const offstagePoints = (mapping as { offstage?: Record<string, Record<string, Point>> }).offstage ?? {};
+const offstagePoints = (mapping as { offstage?: Record<string, Record<string, Point & { nom?: boolean }>> }).offstage ?? {};
 
 /** Les capes de l'art lligades a la cosa `id` d'una sala (props `<id>__<capa>`): es mostren i s'amaguen amb ella. */
 function linkedLayers(room: string, id: string): PropHandle[] {
@@ -947,7 +950,11 @@ export function applyStageNow(cue: StageCue) {
       prop.alpha = 0;
       prop.visible = true;
       prop.fade.now(1, cue.fade);
-    } else if (cue.visible !== undefined) prop.visible = cue.visible;
+    } else if (cue.visible === false && cue.fade) prop.fade.now(0, cue.fade); // (l'estat l'amaga del tot quan toca)
+    else if (cue.visible !== undefined) {
+      if (prop.alpha === 0) prop.alpha = 1;
+      prop.visible = cue.visible;
+    }
     if (typeof cue.anim === 'string' && prop.animation !== cue.anim) prop.animation = cue.anim;
     return;
   }
@@ -1127,6 +1134,7 @@ export function applyHotspotVisibility({ keepSpeakers = false } = {}) {
     if ('visible' in handle) {
       if (keepSpeakers && !character && handle.visible && !visible) justHidden.add(id);
       handle.visible = visible;
+      if (visible && handle instanceof PropHandle && handle.alpha === 0) handle.alpha = 1; // (una línia l'havia esvaït)
     } else handle.active = visible;
     // Les capes de l'art que l'acompanyen (`<id>__<capa>`): la versió d'una capa del davant amb aquell decorat (p. ex.
     // el timó de dia, `dia__davant_timo`). La capa del davant és un retall del fons i, si no, el taparia.
