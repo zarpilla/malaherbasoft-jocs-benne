@@ -416,6 +416,7 @@ def _amb_geometria():
                            'walkable': list(geo.get('walkable') or [(0, 250), (639, 250), (639, 258), (0, 258)]),
                            'regions': list(geo.get('regions', [])),
                            'forats': list(geo.get('forats', [])),
+                           'illes': list(geo.get('illes', [])),
                            'characterShadow': geo.get('characterShadow'),
                            'characterOutline': geo.get('characterOutline'),
                            'characterLights': geo.get('characterLights'),

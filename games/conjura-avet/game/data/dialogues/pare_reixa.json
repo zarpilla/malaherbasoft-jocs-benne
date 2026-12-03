@@ -12,7 +12,23 @@
       "lines": [
         {
           "who": "ramon",
-          "text": "dlg.pare_reixa.1"
+          "text": "dlg.pare_reixa.1",
+          "stage": [
+            {
+              "who": "player",
+              "face": "L"
+            },
+            {
+              "who": "player",
+              "gest": "Ajup"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         }
       ],
       "goto": "m"
@@ -42,7 +58,23 @@
       "lines": [
         {
           "who": "ramon",
-          "text": "dlg.pare_reixa.2"
+          "text": "dlg.pare_reixa.2",
+          "stage": [
+            {
+              "who": "player",
+              "face": "L"
+            },
+            {
+              "who": "player",
+              "gest": "Ajup"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         }
       ],
       "goto": "m"
@@ -51,7 +83,23 @@
       "lines": [
         {
           "who": "ramon",
-          "text": "dlg.pare_reixa.3"
+          "text": "dlg.pare_reixa.3",
+          "stage": [
+            {
+              "who": "player",
+              "face": "L"
+            },
+            {
+              "who": "player",
+              "gest": "Ajup"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         }
       ],
       "goto": "m"

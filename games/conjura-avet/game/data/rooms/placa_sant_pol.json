@@ -210,7 +210,13 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.placa_sant_pol.12"
+              "text": "sala.placa_sant_pol.12",
+              "stage": [
+                {
+                  "who": "bonfill",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "player",
@@ -245,7 +251,13 @@
             },
             {
               "who": "bonfill",
-              "text": "sala.placa_sant_pol.16"
+              "text": "sala.placa_sant_pol.16",
+              "stage": [
+                {
+                  "who": "bonfill",
+                  "face": "R"
+                }
+              ]
             }
           ],
           "effects": [
@@ -466,7 +478,7 @@
                 },
                 {
                   "who": "player",
-                  "gest": "Fa"
+                  "gest": "Feina"
                 },
                 {
                   "prop": "campana_toca",

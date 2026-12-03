@@ -198,5 +198,15 @@
     "epileg": "final",
     "credits": "final",
     "postcredits": "final"
+  },
+  "offstage": {
+    "$comment": "D'on surten les línies de qui parla sense veure's, a cada sala (la part de baix del text).",
+    "placa_sant_pol": {
+      "ramon": {
+        "x": 662,
+        "y": 168,
+        "nom": false
+      }
+    }
   }
 }

@@ -118,6 +118,13 @@
       "visibleIf": {
         "flag": "comporta_tancada"
       }
+    },
+    "mur_rec": {
+      "visibleIf": {
+        "var": "fase",
+        "op": "<",
+        "value": 7
+      }
     }
   },
   "hotspots": {
@@ -376,17 +383,34 @@
                   "visible": false
                 },
                 {
+                  "prop": "serra_treta",
+                  "visible": false
+                },
+                {
                   "who": "player",
+                  "walk": "barca"
+                },
+                {
+                  "who": "player",
+                  "at": {
+                    "x": 294,
+                    "y": 176
+                  },
                   "face": "R"
                 },
                 {
-                  "who": "player",
-                  "gest": "Fa"
+                  "prop": "pesca",
+                  "anim": "salabre"
                 },
                 {
-                  "prop": "pesca",
-                  "anim": "salabre",
-                  "hold": 1.6
+                  "who": "player",
+                  "gest": "Fa",
+                  "hold": 0.9
+                },
+                {
+                  "prop": "serra_treta",
+                  "visible": true,
+                  "hold": 0.9
                 }
               ]
             },
@@ -417,7 +441,21 @@
             },
             {
               "who": "player",
-              "text": "sala.pont_ter.26"
+              "text": "sala.pont_ter.26",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "at": {
+                    "x": 280,
+                    "y": 197
+                  },
+                  "face": "R"
+                },
+                {
+                  "prop": "pesca",
+                  "anim": "pesca"
+                }
+              ]
             },
             {
               "who": "ermessenda",
@@ -614,7 +652,13 @@
               "if": {
                 "flag": "testimoni_ermessenda",
                 "is": false
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "lookAt": "ermessenda"
+                }
+              ]
             }
           ],
           "effects": [
@@ -711,8 +755,12 @@
               "text": "sala.pont_ter.39",
               "stage": [
                 {
+                  "prop": "barca_calafatada",
+                  "visible": false
+                },
+                {
                   "who": "player",
-                  "face": "R"
+                  "face": "U"
                 },
                 {
                   "who": "player",
@@ -723,6 +771,11 @@
                 {
                   "who": "player",
                   "gest": null
+                },
+                {
+                  "prop": "barca_calafatada",
+                  "visible": true,
+                  "fade": 0.6
                 }
               ]
             },
@@ -732,7 +785,22 @@
             },
             {
               "who": "joanet",
-              "text": "sala.pont_ter.41"
+              "text": "sala.pont_ter.41",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "lookAt": "joanet"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa",
+                  "hold": 0.7
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -807,9 +875,33 @@
                   "visible": false
                 },
                 {
+                  "prop": "pesca",
+                  "anim": "barca_riu"
+                },
+                {
                   "who": "joanet",
                   "at": {
-                    "x": 418,
+                    "x": 374,
+                    "y": 172
+                  },
+                  "visible": true,
+                  "face": "L"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "joanet",
+                  "visible": false,
+                  "hold": 0.5
+                },
+                {
+                  "prop": "pesca",
+                  "anim": "pesca"
+                },
+                {
+                  "who": "joanet",
+                  "at": {
+                    "x": 392,
                     "y": 198
                   },
                   "visible": true,

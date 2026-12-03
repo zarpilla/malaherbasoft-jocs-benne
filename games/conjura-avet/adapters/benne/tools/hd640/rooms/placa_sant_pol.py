@@ -511,8 +511,9 @@ def _avet(cv, mati):
             cv.put(xx, yy, FULLA, val + (0.5 if mati else 0), lit=0)
 
 
-def lvl_finestres(base, seed, mida=11):
-    """Paredat amb finestres i portes (fosques, amb l'ampit clar) a una façana: per a les cases de fons."""
+def lvl_finestres(base, seed, mida=11, portes=True):
+    """Paredat amb finestres i portes (fosques, amb el marc de pedra i un porticó mig obert) a una façana: per a les
+    cases de fons."""
     par = lvl_paredat(base, mida, seed)
 
     def L(s, t, P):
@@ -520,12 +521,18 @@ def lvl_finestres(base, seed, mida=11):
         fx = col * 64 + 24 + hr(col, seed) * 16
         alt = P[1]
         for y0, y1 in ((112, 142), (170, 196)):
-            if hr(col, y0, seed) < 0.62 and fx <= s < fx + 13 and y0 <= alt < y1:
-                return 0.8 + (alt - y0) * 0.02
-            if hr(col, y0, seed) < 0.62 and fx - 2 <= s < fx + 15 and y0 - 3 <= alt < y0:
-                return base + 1.4
-        if hr(col, 7, seed) < 0.3 and fx - 4 <= s < fx + 18 and alt < 64:
-            return 1.4 + alt * 0.01
+            if hr(col, y0, seed) >= 0.62:
+                continue
+            if fx <= s < fx + 13 and y0 <= alt < y1:
+                if s > fx + 8:                      # el porticó, mig obert
+                    return 2.6 - (1.0 if int(alt - y0) % 9 < 1 else 0)
+                return 0.6 + (alt - y0) * 0.02
+            if fx - 4 <= s < fx + 17 and y0 - 4 <= alt < y1 + 6:
+                return base + (1.8 if alt < y0 or alt >= y1 else 1.1) - (1.2 if int(alt) % 10 < 1 and y0 < alt < y1 else 0)
+        if portes and hr(col, 7, seed) < 0.3 and fx - 10 <= s < fx + 26 and alt < 104:
+            if fx - 5 <= s < fx + 21 and alt < 97:
+                return 1.8 - (0.8 if int(s - fx) % 6 < 1 else 0)
+            return base + 1.2
         return par(s, t, P)
     return L
 
@@ -539,10 +546,59 @@ def _cases_fons(e, mati):
             'davant': {'ramp': TOSCA, 'lvl': lvl_finestres(4.4 + (0.3 if mati else 0), 90 + i, 12)},
             'dreta': {'ramp': TOSCA, 'lvl': lvl_paredat(3.4, 12, 95 + i)},
             'esquerra': {'ramp': TOSCA, 'lvl': lvl_paredat(3.6, 12, 97 + i)}})
-        # la teulada: dues aigües (el carener paral·lel a la façana)
+        # el capcer del costat que es veu (el triangle de paret fins al carener)
         zm = (z0 + z1) / 2
+        xc = x1 if x1 < CAM.pos[0] else x0
+        mz = (z1 - z0) / 2
+        e.quad(f'fons{i}', (xc, h + 50, z0), (xc, h + 50, z1), (xc, h, z1), (xc, h, z0), ramp=TOSCA, dues_cares=True,
+               lvl=lvl_paredat(3.4, 12, 95 + i), forma=lambda s, t, mz=mz: 50 - t <= 50 * (1 - abs(s - mz) / mz))
+        # la teulada: dues aigües (el carener paral·lel a la façana); el vessant de darrere només se'n veu el cantell
+        e.quad(f'fons{i}', (x0 - 8, h - 4, z1 + 14), (x1 + 8, h - 4, z1 + 14), (x1 + 8, h + 50, zm), (x0 - 8, h + 50, zm),
+               ramp=TEULA, lvl=2.6, dues_cares=True)
         e.quad(f'fons{i}', (x0 - 8, h + 50, zm), (x1 + 8, h + 50, zm), (x1 + 8, h - 4, z0 - 14), (x0 - 8, h - 4, z0 - 14),
                ramp=TEULA, lvl=lambda s, t, P: 3.8 + (0.8 if (s % 9) < 4.5 else 0) - t * 0.01)
+        xv = xc + (8 if xc == x1 else -8)           # la vora de la teulada, de gruix (la teula del cantell)
+        for z in (z0 - 14, z1 + 14):
+            e.quad(f'fons{i}', (xv, h + 51, zm), (xv, h - 3, z), (xv, h - 11, z), (xv, h + 43, zm), ramp=TEULA, lvl=2.4,
+                   dues_cares=True)
+        e.quad(f'fons{i}', (x0 - 8, h - 3, z0 - 14), (x1 + 8, h - 3, z0 - 14), (x1 + 8, h - 9, z0 - 14),
+               (x0 - 8, h - 9, z0 - 14), ramp=TEULA, lvl=2.6, dues_cares=True)
+
+
+def _passatge(e, mati):
+    """El passatge de sota la casa del costat: el carrer que segueix a l'altra banda (assolellat, amb una casa i l'herba
+    del fons), les parets i la volta, a l'ombra, i l'arc del fons."""
+    a0, a1, b0, b1, h2 = CASA2
+    v0, v1, vh = VOLTA
+    r_, cx, FONS = (v1 - v0) / 2, (v0 + v1) / 2, b0 + 34
+    # l'altra banda: el cel, els turons, la gespa de l'avet, una casa i el carrer que hi puja
+    k = 0.7 if mati else 0.0
+    z = 900
+    e.quad('carrer_lluny', (900, 330, z), (2300, 330, z), (2300, 0, z), (900, 0, z), ramp=CEL_MATI if mati else CEL,
+           lvl=lambda s, t, P: 4.0 + t * 0.008)
+    e.quad('carrer_lluny', (900, 130, z - 4), (2300, 130, z - 4), (2300, 0, z - 4), (900, 0, z - 4), ramp=FULLA,
+           lvl=lambda s, t, P: 4.4 + k + (fbm(s * 0.08, t * 0.08, 33) - 0.5) * 3.4,
+           forma=lambda s, t: t > 34 * fbm(s * 0.02, 0.5, 34))
+    e.quad('carrer_lluny', (900, 0.2, z), (2300, 0.2, z), (2300, 0.2, FONS), (900, 0.2, FONS), ramp=GESPA,
+           lvl=lambda s, t, P: 5.2 + k + (_nt(P[0] * 3, P[2] * 3, _NT2) - 0.5) * 2.2)
+    e.quad('carrer_lluny', (1290, 0.4, z), (1500, 0.4, z), (1290, 0.4, FONS), (1080, 0.4, FONS), ramp=TERRA,
+           lvl=lambda s, t, P: 6.2 + k * 0.6 + (_nt(P[0], P[2], _NT2) - 0.5) * 1.4)
+    e.caixa('carrer_lluny', 1590, 1900, 0, 112, 640, 860, TOSCA, 5.0, cares={
+        'davant': {'ramp': TOSCA, 'lvl': lvl_paredat(5.4 + k, 11, 171)},
+        'esquerra': {'ramp': TOSCA, 'lvl': lvl_paredat(6.2 + k, 11, 172)}})
+    # les parets i la volta de dins
+    par = lvl_paredat(2.4 + k * 0.5, 10, 173)
+    for x in (v0, v1):
+        e.quad('passatge', (x, vh - r_, b0), (x, vh - r_, FONS), (x, 0, FONS), (x, 0, b0), ramp=TOSCA, dues_cares=True,
+               lvl=lambda s, t, P: par(s, t, P) - 0.4)
+    N = 10
+    for i in range(N):
+        g0, g1 = math.pi * i / N, math.pi * (i + 1) / N
+        P0, P1 = (cx + math.cos(g0) * r_, vh - r_ + math.sin(g0) * r_), (cx + math.cos(g1) * r_, vh - r_ + math.sin(g1) * r_)
+        e.quad('passatge', (*P0, b0), (*P0, FONS), (*P1, FONS), (*P1, b0), ramp=TOSCA, dues_cares=True,
+               lvl=lambda s, t, P: 1.3 + (hr(int(s // 12), i, 174) - 0.5) * 0.6)
+    e.foscor('passatge', (v0, 0.5, FONS), (v1, 0.5, FONS), (v1, 0.5, b0), (v0, 0.5, b0),
+             lambda s, t: 0.15)
 
 
 def _ombres(e, mati):
@@ -617,27 +673,24 @@ def escena(cv, mati=False, corda=False, campana=0.0):
     a0, a1, b0, b1, h2 = CASA2
     v0, v1, vh = VOLTA
 
-    def volta(s_, t):
-        """Dins la volta (s_ des de a0, t des de dalt): 0 fora, 1 a la volta, 2 a la sortida del fons (assolellada)."""
-        x, y = a0 + s_, h2 - t
-        r = (v1 - v0) / 2
-        cx = (v0 + v1) / 2
-        dins = abs(x - cx) < r and (y < vh - r or math.hypot(x - cx, y - (vh - r)) < r)
-        if not dins:
-            return 0
-        r2 = r * 0.5
-        fons = abs(x - cx - 6) < r2 and (y < (vh - r) * 0.62 or math.hypot(x - cx - 6, y - (vh - r) * 0.62) < r2)
-        return 2 if fons else 1
+    _passatge(e, mati)
+    r_ = (v1 - v0) / 2
+
+    def arc(s_, t, marge=0.0):
+        x, y = a0 + s_ - (v0 + v1) / 2, h2 - t
+        return abs(x) < r_ + marge and (y < vh - r_ or math.hypot(x, y - (vh - r_)) < r_ + marge)
+    par2 = lvl_finestres(4.6 if not mati else 5.2, 160, 11, portes=False)
+    llis2 = lvl_paredat(4.6 if not mati else 5.2, 11, 160)
 
     def lvl_casa2(s_, t, P):
-        q = volta(s_, t)
-        if q == 2:
-            return 5.6 + (1.0 if (h2 - t) < 10 else 0) - (h2 - t) * 0.01
-        if q == 1:
-            return 0.8 + (h2 - t) * 0.006 + (0.8 if abs(s_ - (v0 + v1) / 2 + a0 - 6) > (v1 - v0) / 2 - 3 else 0)
-        return lvl_finestres(4.6 if not mati else 5.2, 160, 11)(s_, t, P)
-    e.caixa('casa2', a0, a1, 0, h2, b0, b1, TOSCA, 4.0, cares={
-        'davant': {'ramp': TOSCA, 'lvl': lvl_casa2}})
+        if arc(s_, t, 13):                         # les dovelles i els brancals de l'arc
+            x, y = a0 + s_ - (v0 + v1) / 2, h2 - t
+            n = math.floor(math.atan2(y - (vh - r_), x) / (math.pi / 11)) if y > vh - r_ else int(y // 15)
+            junta = (math.atan2(y - (vh - r_), x) / (math.pi / 11)) % 1 < 0.08 if y > vh - r_ else y % 15 < 1
+            return 5.6 + (0.4 if mati else 0) + (hr(n, 5) - 0.5) * 0.9 - (1.5 if junta else 0)
+        return llis2(s_, t, P) if a0 + s_ > v0 - 12 else par2(s_, t, P)
+    e.quad('casa2', (a0, h2, b0), (a1, h2, b0), (a1, 0, b0), (a0, 0, b0), ramp=TOSCA, lvl=lvl_casa2,
+           forma=lambda s_, t: not arc(s_, t))
     e.quad('casa2', (a0 - 12, h2 - 2, b0 - 14), (a1 + 12, h2 - 2, b0 - 14), (a1 + 12, h2 + 50, (b0 + b1) / 2),
            (a0 - 12, h2 + 50, (b0 + b1) / 2), ramp=TEULA,
            lvl=lambda s, t, P: 3.8 + (0.9 if (s % 10) < 5 else 0) + (hr(int(s // 10), int(t // 7), 6) - 0.5) * 0.7,
@@ -690,9 +743,13 @@ def escena(cv, mati=False, corda=False, campana=0.0):
     Kb = _add(K, NB, GRUIX)
     e.quad('facana_costat', _y(K, HE + 2), _y(Kb, HE + 2), Kb, K, tex=(tex_costat(), (0, HP - HE - 2, GRUIX, HP), TS))
     e.quad('facana', _y(L, HP), _y(K, HP), K, L, tex=(tex_facana(), (0, 0, WF, HP), TS))
-    # el ràfec de teula damunt del gruix de la cantonada, com a la foto
-    e.quad('facana_costat', _y(_add(K, EF, 2), HE + 10), _y(_add(Kb, EF, 2), HE + 10), _y(_add(Kb, EF, -26), HE),
-           _y(_add(K, EF, -26), HE), ramp=TEULA, lvl=lambda s, t, P: 4.0 + (0.9 if (s % 8) < 4 else 0))
+    # la teula del capcer, seguint el pendent de la façana de punta a punta (la nau no té coberta)
+    for s0, y0_, s1, y1_ in ((-5, HE - 2, WF / 2, HP + 2), (WF / 2, HP + 2, WF + 5, HE - 2)):
+        A_, B_ = _add(L, EF, s0), _add(L, EF, s1)
+        e.quad('facana', _y(A_, y0_ + 7), _y(B_, y1_ + 7), _y(B_, y1_), _y(A_, y0_), ramp=TEULA, dues_cares=True,
+               lvl=lambda s, t, P: 4.4 + (0.8 if (s % 8) < 4 else -0.4) - t * 0.25)
+    e.quad('facana_costat', _y(_add(K, EF, 5), HE + 5), _y(_add(Kb, EF, 5), HE + 5), _y(_add(Kb, EF, 5), HE - 3),
+           _y(_add(K, EF, 5), HE - 3), ramp=TEULA, dues_cares=True, lvl=lambda s, t, P: 4.8 + (0.8 if (s % 8) < 4 else -0.4) - t * 0.25)
     # ── la casa del batlle
     x0, x1, z0, z1, hr_, hc = CASA
     zm = (z0 + z1) / 2
@@ -730,9 +787,9 @@ def _corda(e):
     a, b = torre_cara(0)
     m = ((a[0] + b[0]) / 2, 0, (a[2] + b[2]) / 2)
     n = (math.cos(TANG), 0.0, math.sin(TANG))
-    top = (m[0] + n[0] * 3, TFIN[0] + 4, m[2] + n[2] * 3)
+    top = (m[0] + n[0] * 1, CAMPANA_Y - 10, m[2] + n[2] * 1)      # (del batall de la campana)
     peu = (m[0] + n[0] * 22 + 6, 0.0, m[2] + n[2] * 22)
-    pts = [top, (top[0] + n[0] * 4, 140, top[2] + n[2] * 4), (top[0] + n[0] * 8 + 2, 50, top[2] + n[2] * 8),
+    pts = [top, (m[0] + n[0] * 3, TFIN[0] - 4, m[2] + n[2] * 3), (top[0] + n[0] * 4, 140, top[2] + n[2] * 4), (top[0] + n[0] * 8 + 2, 50, top[2] + n[2] * 8),
            (peu[0] - 3, 6, peu[2] - 2), peu]
     e.cable("corda", pts, CANEM, 2.6, gruix=7.0)          # gruixuda i fosca: que es vegi de lluny, contra la pedra
     # el rotlle que sobra, a terra
@@ -1045,7 +1102,7 @@ GEOMETRIA = {
                            'walk': _p(*_fsd(PC - 6, 30))},
         'queixa': {'rect': _rect_mon(_fs(PC + 6, 76), _fs(PC + 35, 30)), 'walk': _p(*_fsd(PC + 22, 26))},
         'campanar': {'rect': _rect_mon(*[_y(torre_cara(k)[0], y) for k in (-2, -1, 0, 1, 2) for y in (0, 186)]),
-                     'walk': _p(*_TPEU[::2])},
+                     'walk': (433, 219)},                 # a la dreta de la corda, mirant-la
         'campana': {'rect': _rect_mon(*[_y(torre_cara(0)[i], y) for i in (0, 1) for y in (TFIN[0] - 4, TFIN[1] + 2)]),
                     'walk': _p(*_davant(TORRE, TR + 40)[::2])},
         'nau': {'rect': (_rect_mon(*[_y(torre_cara(k)[0], 0) for k in (-1, 0, 1, 2)])[2] + 2,
@@ -1056,7 +1113,7 @@ GEOMETRIA = {
         'casa_batlle': {'rect': _rect_mon((_X0, _HC, _Z1), (_X1, _HR + 20, _Z0), (_X1, 30, _Z0)),
                         'walk': _p(_X0 + 150, _Z0 - 36)},
         'reixa': {'rect': _rect_mon((_X0 + REIXA[0] - 4, REIXA[3] + 4, _Z0), (_X0 + REIXA[1] + 4, 0, _Z0)),
-                  'walk': _p(_X0 + (REIXA[0] + REIXA[1]) / 2, _Z0 - 24)},
+                  'walk': _p(_X0 + REIXA[1] + 22, _Z0 - 24)},   # al costat, que es vegi
         'carrer': {'rect': (_rect_mon((_V0 - 6, _VH + 4, CASA2[2]), (_V1 + 6, 0, CASA2[2]))[0], 96, ROOM_W - 1, BOTTOM),
                    'walk': _p((_V0 + _V1) / 2, CASA2[2] + 8)},
     },
@@ -1083,5 +1140,6 @@ GEOMETRIA = {
                     'whenPropVisible': 'llum_mati'}],
     },
 }
-# On va en Bonfill quan toca la campana (el `place` del contingut): al peu del campanar, a la dreta de la corda.
-BONFILL_CAMPANAR = _p(*_torre_pt(-38, TR + 26))
+# On va en Bonfill quan toca la campana (el `place` del contingut): al peu del campanar, a l'esquerra de la corda, de cara a
+# l'Iri (que és a la dreta) i d'esquena a la porta de Sant Pol.
+BONFILL_CAMPANAR = (381, 219)

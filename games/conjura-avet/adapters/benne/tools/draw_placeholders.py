@@ -446,6 +446,10 @@ def draw_designed(dir_: Path, game_dir: Path, design):
     # Forats del terra (GEOMETRIA['forats']): on no es pot trepitjar però sí passar-hi pel voltant (i per darrere).
     room['walkable']['polygons'][0]['holes'] = [{'id': f'forat-{n + 1}', 'active': True, 'points': [xy(x, y) for x, y in f]}
                                                 for n, f in enumerate(design.get('forats', []))]
+    # Illes (GEOMETRIA['illes']): terra on no s'arriba caminant, però on una indicació d'escena pot posar algú (dins la barca).
+    if 'illes' in design:
+        room['walkable']['polygons'][1:] = [{'id': f'illa-{n + 1}', 'active': True, 'points': [xy(x, y) for x, y in f]}
+                                            for n, f in enumerate(design['illes'])]
     # Regions d'escala de perspectiva (GEOMETRIA['regions']): els personatges es fan petits quan s'allunyen.
     if design.get('regions'):
         room['regions'] = [{**{k: v for k, v in r.items() if k != 'points'}, 'points': [xy(x, y) for x, y in r['points']]}

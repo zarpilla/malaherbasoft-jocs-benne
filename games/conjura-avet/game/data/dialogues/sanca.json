@@ -300,6 +300,40 @@
             {
               "setFlag": "testimoni_sanca"
             }
+          ],
+          "stageAfter": [
+            {
+              "who": "sanca",
+              "walk": {
+                "x": 560,
+                "y": 200
+              }
+            },
+            {
+              "prop": "dones",
+              "visible": false,
+              "fade": 1
+            },
+            {
+              "prop": "dones_marxen",
+              "visible": true,
+              "fade": 1,
+              "hold": 1
+            },
+            {
+              "who": "sanca",
+              "walk": "carrer"
+            }
+          ],
+          "stage": [
+            {
+              "prop": "dones",
+              "visible": true
+            },
+            {
+              "prop": "dones_marxen",
+              "visible": false
+            }
           ]
         }
       ]

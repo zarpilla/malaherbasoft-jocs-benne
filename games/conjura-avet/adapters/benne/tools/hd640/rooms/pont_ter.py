@@ -68,6 +68,7 @@ def riba_dreta(z):
 
 
 TALUS = 16                                         # el marge de terra que baixa fins a l'aigua (en planta)
+TALUS_N = 36                                       # el de la nostra riba: una platgeta de fang (de la càmera, el talús no es veu)
 
 
 RIBA_LLUNY = 940                                   # l'altra riba, passat el pont
@@ -78,7 +79,7 @@ def al_riu(x, z):
 
 
 def al_riu_o_marge(x, z):
-    return vora(x) - TALUS < z < RIBA_LLUNY and x < riba_dreta(z) + TALUS
+    return vora(x) - TALUS_N < z < RIBA_LLUNY and x < riba_dreta(z) + TALUS
 
 
 PONT_C = (330.0, 0.0, 660.0)                       # el mig del pont (a la cara de davant)
@@ -119,8 +120,8 @@ COMP = resc_pt(T_COMP, RESC_G / 2)                 # el pilar de la comporta
 REC = [COMP, (512.0, 0.0, 262.0), (590.0, 0.0, 350.0), (664.0, 0.0, 450.0), (712.0, 0.0, 522.0)]   # el rec
 REC_W = 20                                         # l'ample del canal
 MOLI = (700.0, 520.0)                              # el molí (x, z de la cantonada de davant a l'esquerra)
-BARCA = (300.0, 218.0, -0.28)                      # la barca: x, z, gir
-BARCA_RIU = (366.0, 228.0, -0.1)                   # la barca a la deriva, a tocar de la riba de la dreta (al matí)
+BARCA = (306.0, 234.0, -0.16)                      # la barca: x, z, gir
+BARCA_RIU = (400.0, 256.0, 0.1)                    # la barca a la deriva, riu avall, sota el rec (al matí)
 
 
 def _barca_a(t):
@@ -392,7 +393,7 @@ def _pinta_terra(e, mati):
            forma=lambda s, t: _hort(-900 + s, 900 - t) is not None)
     e.quad('riba', (-900, 0.3, 900), (1400, 0.3, 900), (1400, 0.3, -200), (-900, 0.3, -200), ramp=HORT,
            lvl=lambda s, t, P: L(s, t, P) + 200 + 1.6,
-           forma=lambda s, t: (abs((900 - t) - (120 + 0.18 * (-900 + s))) < 22 and (-900 + s) < 260 and
+           forma=lambda s, t: (abs((900 - t) - (120 + 0.18 * (-900 + s))) < 22 and not al_riu_o_marge(-900 + s, 900 - t) and (-900 + s) < 260 and
                                _hort(-900 + s, 900 - t) is None))
 
 
@@ -503,11 +504,11 @@ def _riu(e, frame, mati, baixa, sid='riu'):
 
     def dalt(s, t):                                # a dalt de la resclosa (riu amunt)
         x, z = XT0 + s, ZT1 - t
-        return ((x - RESC0[0]) * RN[0] + (z - RESC0[2]) * RN[2]) < RESC_G and al_riu(x, z)
+        return ((x - RESC0[0]) * RN[0] + (z - RESC0[2]) * RN[2]) < RESC_G and al_riu(x, z + TALUS_N if z < VORA_Z + 12 else z)
 
     def avall(s, t):
         x, z = XT0 + s, ZT1 - t
-        return ((x - RESC0[0]) * RN[0] + (z - RESC0[2]) * RN[2]) >= 0 and al_riu(x, z)
+        return ((x - RESC0[0]) * RN[0] + (z - RESC0[2]) * RN[2]) >= 0 and al_riu(x, z + TALUS_N if z < VORA_Z + 12 else z)
     e.quad(sid, (XT0, yd, ZT1), (XT1, yd, ZT1), (XT1, yd, ZT0), (XT0, yd, ZT0), tex=tex(ZT0, ZT1), forma=dalt)
     e.quad(sid, (XT0, Y_AVALL, ZT1), (XT1, Y_AVALL, ZT1), (XT1, Y_AVALL, ZT0), (XT0, Y_AVALL, ZT0),
            tex=tex(ZT0, ZT1), forma=avall)
@@ -547,31 +548,50 @@ def _resclosa(e, frame, mati, baixa, sobre_obert=False, serra=True):
     e.caixa_girada('comporta', c[0], c[2], 46, RESC_G + 22, 40, -ang, GRES, 4.4, y0=Y_CRESTA - 30, cares={
         'dalt': {'ramp': GRES, 'lvl': 6.0}, 'davant': {'ramp': GRES, 'lvl': lambda s, t, P: 3.6 + (0.6 if int(t) % 10 < 1 else 0)},
         'dreta': {'ramp': GRES, 'lvl': 4.8}, 'esquerra': {'ramp': GRES, 'lvl': 4.0}})
-    # la vàlvula: dos muntants de fusta i la post que puja i baixa (al costat del rec, cap a la dreta)
-    g = _add(c, RU, 30)
-    for sd in (-13, 13):
-        q = _add(g, RN, sd)
-        e.caixa('comporta', q[0] - 3.4, q[0] + 3.4, Y_CRESTA - 20, 56, q[2] - 3.4, q[2] + 3.4, FUSTA, 3.6,
-                cares={'davant': {'ramp': FUSTA, 'lvl': 3.4}, 'esquerra': {'ramp': FUSTA, 'lvl': 4.4}})
-    q0, q1 = _add(g, RN, -13), _add(g, RN, 13)
-    e.quad('comporta', _y(q0, 56), _y(q1, 56), _y(q1, 48), _y(q0, 48), ramp=FUSTA, lvl=4.2, dues_cares=True)
-    e.quad('comporta', _y(q0, 22), _y(q1, 22), _y(q1, Y_CRESTA - 18), _y(q0, Y_CRESTA - 18), ramp=FUSTA,
-           dues_cares=True, lvl=lambda s, t, P: 3.8 + (-1.2 if int(s) % 6 < 1 else 0) - t * 0.02)
-    # el cargol (l'eix) de la comporta
-    e.cable('comporta', [(g[0], 22, g[2]), (g[0], 74, g[2])], FERRO, 3.2, gruix=2.6)
-    for i in range(8):                            # la roda per pujar-la i baixar-la
-        a0, a1 = 2 * math.pi * i / 8, 2 * math.pi * (i + 1) / 8
-        e.cable('comporta', [(g[0] + math.cos(a0) * 9, 70, g[2] + math.sin(a0) * 9),
-                             (g[0] + math.cos(a1) * 9, 70, g[2] + math.sin(a1) * 9)], FERRO, 3.6, gruix=2.0)
-    # la serra encallada a la boca de la comporta: sota l'aigua, només una lluïssor; a l'aire, les dents
-    if serra:
-        sP = _add(_add(g, RN, -4), RU, -6)
-        ys = Y_CRESTA - 13
-        visible = baixa
-        e.quad('serra', (sP[0] - RU[0] * 20, ys + 6, sP[2] - RU[2] * 20), (sP[0] + RU[0] * 14, ys + 3, sP[2] + RU[2] * 14),
-               (sP[0] + RU[0] * 14, ys - 2, sP[2] + RU[2] * 14), (sP[0] - RU[0] * 20, ys - 1, sP[2] - RU[2] * 20),
-               ramp=FERRO, dues_cares=True,
-               lvl=lambda s, t, P: (5.4 if visible else 3.0) + (1.0 if int(s) % 3 == 0 and t > 3.5 else 0) - t * 0.1)
+    # la comporta: dos muntants iguals, de cara, amb la travessa, la post que puja i baixa pels galzes i el cargol amb la roda
+    g = _add(c, RU, 4)
+    q0, q1 = _add(g, RU, -15), _add(g, RU, 15)
+    e.quad('comporta', _y(q0, 34), _y(q1, 34), _y(q1, -4), _y(q0, -4), ramp=FUSTA, dues_cares=True,
+           lvl=lambda s, t, P: 4.6 + (-1.6 if int(t) % 9 < 1 else 0) - t * 0.03 - (1.2 if t > 26 else 0))
+    for q in (q0, q1):
+        e.caixa('comporta', q[0] - 3.2, q[0] + 3.2, -4, 60, q[2] - 3.2, q[2] + 3.2, FUSTA, 3.6,
+                cares={'davant': {'ramp': FUSTA, 'lvl': 5.2}, 'esquerra': {'ramp': FUSTA, 'lvl': 4.4},
+                       'dalt': {'ramp': FUSTA, 'lvl': 6.0}})
+    e.caixa_girada('comporta', g[0], g[2], 42, 8, 7, -ang, FUSTA, 4.6, y0=54, cares={
+        'davant': {'ramp': FUSTA, 'lvl': 5.0}, 'dalt': {'ramp': FUSTA, 'lvl': 6.0}})
+    e.cable('comporta', [(g[0], 34, g[2] - 1), (g[0], 76, g[2] - 1)], FERRO, 4.4, gruix=3.0)
+    for i in range(10):                           # la roda per pujar-la i baixar-la
+        a0, a1 = 2 * math.pi * i / 10, 2 * math.pi * (i + 1) / 10
+        e.cable('comporta', [(g[0] + math.cos(a0) * 13, 74, g[2] + math.sin(a0) * 13),
+                             (g[0] + math.cos(a1) * 13, 74, g[2] + math.sin(a1) * 13)], FERRO, 5.2, gruix=2.6)
+    e.cable('comporta', [(g[0] - 13, 74, g[2]), (g[0] + 13, 74, g[2])], FERRO, 4.6, gruix=2.0)
+
+
+def _serra(e, mati, baixa, serra):
+    """La serra encallada a la comporta, travessada a la post: amb l'aigua alta, l'escuma que hi bull i una lluïssor; amb l'aigua
+    baixa, la fulla amb les dents i el mànec de boix. (Es pinta al final, davant del rec.)"""
+    if not serra or mati:
+        return
+    from PIL import ImageDraw
+    u, v = _p(*_add(resc_pt(T_COMP, RESC_G / 2), RU, 4)[::2], 2)
+    dr = ImageDraw.Draw(e.cv.img)
+    if baixa:
+        dr.line([(u - 17, v - 9), (u + 8, v - 1)], fill=(30, 34, 40, 255), width=5)
+        dr.line([(u - 17, v - 10), (u + 8, v - 2)], fill=(176, 186, 198, 255), width=3)
+        for k in range(8):                        # les dents, cap amunt
+            dr.point((u - 16 + k * 3, v - 13 + k), fill=(224, 232, 240, 255))
+        dr.line([(u + 8, v - 2), (u + 15, v + 1)], fill=(60, 36, 18, 255), width=5)
+        dr.line([(u + 8, v - 2), (u + 14, v)], fill=(214, 170, 96, 255), width=3)
+        dr.line([(u + 10, v - 3), (u + 10, v)], fill=(240, 232, 208, 255))
+    else:
+        for x in range(u - 20, u + 21):           # l'aigua que hi bull
+            h = 7 * (1 - ((x - u) / 21) ** 2) + 3 * (hr(x, 1, 5) - 0.5)
+            for y in range(int(v - 2 - h), v + 3):
+                n = hr(x, y, 6)
+                dr.point((x, y), fill=ESCUMA[min(5, int(2 + n * 3.4))] + (255,))
+        for dx, dy in ((0, -5), (-1, -5), (1, -5), (0, -6), (0, -4), (-2, -5), (2, -5), (0, -7), (0, -3), (9, -3), (10, -3)):
+            dr.point((u - 5 + dx, v + dy), fill=(255, 252, 214, 255))      # la lluïssor del ferro
+    e.cv.P = e.cv.img.load()
 
 
 def _rec(e, ple, mati):
@@ -623,7 +643,8 @@ def _barca(e, P, mati, calafatada=False, enfonsada=True, amarrada=True):
     x, z, ang = P
     c, s_ = math.cos(ang), math.sin(ang)
     esc = 0.12 if enfonsada else 0.0               # (enfonsada, escorada cap a la riba)
-    yb = (Y_AVALL - 13) if enfonsada else (Y_AVALL - 7)
+    ya = Y_AVALL                                   # la línia de flotació: el que queda a sota no es veu
+    yb = (ya - 13) if enfonsada else (ya - 7)
 
     def G(lx, y, lz):
         y = y + lz * esc
@@ -663,27 +684,35 @@ def _barca(e, P, mati, calafatada=False, enfonsada=True, amarrada=True):
         bb, hh = secs[i][1], secs[i][2]
         e.quad('barca', G(lb - 4, yb + hh - 5, bb), G(lb + 4, yb + hh - 5, bb), G(lb + 4, yb + hh - 5, -bb),
                G(lb - 4, yb + hh - 5, -bb), ramp=FUSTA, lvl=4.4, dues_cares=True)
-    # el costat de fora (el de la càmera), de taulons, i el mirall de popa
+    # el costat de fora (el de la càmera), de taulons, i el mirall de popa, fins a l'aigua
+    def baix(l, b, h):
+        k = min(1.0, (yb + h - ya) / (h - 1))      # quant del costat és fora de l'aigua
+        return b * (1 - 0.45 * k)
     for (l0, b0, h0), (l1, b1, h1) in zip(secs, secs[1:]):
-        e.quad('barca', G(l0, yb + h0, -b0), G(l1, yb + h1, -b1), G(l1, yb + 1, -b1 * 0.55), G(l0, yb + 1, -b0 * 0.55),
-               ramp=FUSTA, lvl=junta(4.0), dues_cares=True)
+        e.quad('barca_davant', G(l0, yb + h0, -b0), G(l1, yb + h1, -b1), G(l1, ya + 1, -baix(l1, b1, h1)),
+               G(l0, ya + 1, -baix(l0, b0, h0)), ramp=FUSTA, lvl=junta(4.0), dues_cares=True)
     l0, b0, h0 = secs[0]
-    e.quad('barca', G(l0, yb + h0, b0), G(l0, yb + h0, -b0), G(l0, yb + 1, -b0 * 0.55), G(l0, yb + 1, b0 * 0.55),
-           ramp=FUSTA, lvl=junta(3.2), dues_cares=True)
+    e.quad('barca_davant', G(l0, yb + h0, b0), G(l0, yb + h0, -b0), G(l0, ya + 1, -baix(l0, b0, h0)),
+           G(l0, ya + 1, baix(l0, b0, h0)), ramp=FUSTA, lvl=junta(3.2), dues_cares=True)
+    # la ratlla d'escuma on el buc toca l'aigua
+    e.cable('barca_davant', [G(l, ya + 0.5, -baix(l, b, h) - 1) for l, b, h in secs], ESCUMA, 1.8 + (0.6 if mati else 0), gruix=1.6)
     # la borda (un llistó clar) de les dues bandes
-    e.cable('barca', [G(l, yb + h + 1, -b) for l, b, h in secs], FUSTA, 5.4, gruix=2.2)
+    e.cable('barca_davant', [G(l, yb + h + 1, -b) for l, b, h in secs], FUSTA, 5.4, gruix=2.2)
     e.cable('barca', [G(l, yb + h + 1, b) for l, b, h in secs], FUSTA, 4.4, gruix=1.8)
-    # el salabre (el cèrcol, el mànec i la xarxa), a dins
-    yr = yb + H + 2
-    e.cable('barca', [G(-34, yr - 4, 2), G(4, yr + 10, 6)], FUSTA, 4.6, gruix=1.8)
-    for i in range(12):
-        a0, a1 = 2 * math.pi * i / 12, 2 * math.pi * (i + 1) / 12
-        e.cable('barca', [G(14 + math.cos(a0) * 10, yr + 10 + math.sin(a0) * 4, 6 + math.sin(a0) * 7),
-                          G(14 + math.cos(a1) * 10, yr + 10 + math.sin(a1) * 4, 6 + math.sin(a1) * 7)],
-                CANEM, 4.0, gruix=1.3)
+    # el salabre, recolzat a la borda (el mànec, el cèrcol i la xarxa), fins que en Joanet el dona
+    if enfonsada:
+        yr = yb + H + 4
+        e.cable('barca', [G(-44, yr - 2, 4), G(8, yr + 17, 8)], FUSTA, 6.4, gruix=3.0)
+        cen = [G(22 + math.cos(a) * 14, yr + 23 + math.sin(a) * 9 + math.cos(a) * 4, 8) for a in
+               [2 * math.pi * i / 14 for i in range(15)]]
+        for i in range(1, 7):                      # la xarxa
+            e.cable('barca', [cen[i], cen[14 - i]], CANEM, 3.0, gruix=0.9)
+        for i, j in ((2, 12), (4, 10), (9, 6), (5, 13)):
+            e.cable('barca', [cen[i], cen[(j + 5) % 14]], CANEM, 3.0, gruix=0.9)
+        e.cable('barca', cen, CANEM, 4.6, gruix=2.2)
     # l'amarra: la corda fins a un pal clavat a la riba
     if amarrada:
-        pal = (x - 44, 0, vora(x - 44) - TALUS - 4)
+        pal = (x - 66, 0, vora(x - 66) - TALUS_N - 6)
         e.cable('barca', [pal, (pal[0], 26, pal[2])], FUSTA, 3.4, gruix=3.0)
         e.cable('barca', [(pal[0], 20, pal[2]), ((pal[0] + G(Lp, 0, 0)[0]) / 2, 2, (pal[2] + G(Lp, 0, 0)[2]) / 2),
                           G(Lp, yb + H, 0)], CANEM, 3.4, gruix=1.4)
@@ -707,13 +736,20 @@ def _marges(e, mati):
     """Els marges de terra que baixen fins a l'aigua (la nostra riba i la de la dreta): en talús, no de paret."""
     L = _marge_lvl(mati)
     xs = list(range(-900, int(BADIA[0]) + 1, 10))
-    for x0, x1 in zip(xs, xs[1:]):
-        e.quad('marge', (x0, 0, vora(x0) - TALUS), (x1, 0, vora(x1) - TALUS), (x1, Y_AVALL, vora(x1)),
-               (x0, Y_AVALL, vora(x0)), ramp=HORT, lvl=L, dues_cares=True)
-    zs = list(range(int(VORA_Z) - 8, RIBA_LLUNY + 1, 10))
+    for x0, x1 in zip(xs, xs[1:]):                 # la platgeta: de l'herba que penja al fang mullat, a tocar d'aigua
+        e.quad('marge', (x0, 0, vora(x0) - TALUS_N), (x1, 0, vora(x1) - TALUS_N), (x1, 0, vora(x1) - TALUS_N - 20),
+               (x0, 0, vora(x0) - TALUS_N - 20), ramp=HORT, dues_cares=True,
+               lvl=lambda s, t, P: 2.2 + t * 0.11 + (hr(int(P[0] // 5), int(P[2] // 3), 4) - 0.5) * 1.2 + (0.6 if mati else 0) +
+               (1.4 if hr(int(P[0] // 9), int(P[2] // 7), 6) < 0.14 else 0))
+        e.quad('marge', (x0, 0, vora(x0) - TALUS_N + 3), (x1, 0, vora(x1) - TALUS_N + 3), (x1, 0, vora(x1) - TALUS_N),
+               (x0, 0, vora(x0) - TALUS_N), ramp=ESCUMA, dues_cares=True, lvl=1.4 + (0.4 if mati else 0),
+               forma=lambda s, t: hr(int(s // 5), x0, 12) < 0.6)
+    def fons(z):                                   # (a la cantonada, el talús s'acaba a la platgeta)
+        return Y_AVALL * max(0.0, min(1.0, (z - 152) / 44))
+    zs = list(range(int(VORA_Z) - 40, RIBA_LLUNY + 1, 10))
     for z0, z1 in zip(zs[::-1], zs[::-1][1:]):
-        e.quad('marge', (riba_dreta(z0) + TALUS, 0, z0), (riba_dreta(z1) + TALUS, 0, z1), (riba_dreta(z1), Y_AVALL, z1),
-               (riba_dreta(z0), Y_AVALL, z0), ramp=HORT, lvl=L, dues_cares=True)
+        e.quad('marge', (riba_dreta(z0) + TALUS, 0, z0), (riba_dreta(z1) + TALUS, 0, z1), (riba_dreta(z1), fons(z1), z1),
+               (riba_dreta(z0), fons(z0), z0), ramp=HORT, lvl=L, dues_cares=True)
 
 
 def escena(cv, mati=False, frame=0, baixa=False, calafatada=False, serra=True, ple=False, barca_riu=False, barca_t=None):
@@ -726,6 +762,7 @@ def escena(cv, mati=False, frame=0, baixa=False, calafatada=False, serra=True, p
     _moli(e, mati)
     _resclosa(e, frame, mati, baixa, sobre_obert=baixa, serra=serra)
     _rec(e, ple, mati)
+    _serra(e, mati, baixa, serra)
     # la riba de la dreta (fins al molí) i la nostra: herba, horts i el camí; la vora de terra cap a l'aigua
     _pinta_terra(e, mati)
     _marges(e, mati)
@@ -860,50 +897,72 @@ PROPS = {
 }
 
 
-# En Joanet adormit dins la barca (l'acte 4, abans d'empènyer-la): la seva figura de cara, amb els ulls closos, tombada
-# al llarg de la barca (el cap a popa, cap a la riba) i a l'escala de la barca; la borda en tapa les cames.
+# En Joanet adormit dins la barca (l'acte 4, abans d'empènyer-la): estirat al llarg de la barca, el cap a popa amb el barret de
+# palla a la cara, els braços plegats i els genolls amunt; la borda de davant en tapa el costat.
 MATI_KW = {'mati': True, 'calafatada': True, 'serra': False}
 
 
-@functools.lru_cache(maxsize=None)
-def _joanet_ajagut(P):
+def _punt_barca(P, lx, y, lz=0.0):
+    """Un punt de dins la barca (calafatada) a la posició P: lx al llarg (− a popa), y des del fons, lz cap a l'altra banda."""
+    x, z, ang = P
+    return (x + lx * math.cos(ang) - lz * math.sin(ang), Y_AVALL - 4 + y, z + lx * math.sin(ang) + lz * math.cos(ang))
+
+
+def _davant_barca(e):
+    """La màscara del costat de davant de la barca (el que tapa qui hi és a dins)."""
+    ids = [i for i, sid in enumerate(e.ids) if sid == 'barca_davant']      # (cada quad té el seu)
+    m = np.isin(np.asarray(e.amo, dtype=np.int64).reshape(-1, e.cv.w), ids)
+    out = np.zeros((e.cv.h, e.cv.w), bool)
+    out[:m.shape[0]] = m[:e.cv.h]
+    return out
+
+
+def _amb_joanet(kw, P):
+    """La imatge de la sala (`_base(**kw)`) amb en Joanet que dorm dins la barca, que és a P."""
     import sys as _s
     from pathlib import Path as _P
     _s.path.insert(0, str(_P(__file__).resolve().parents[2]))
     from hd import conjura as K
-    fig = K.figura({**K.JOANET, 'closed': True}, 'D')
-    bb = fig.getbbox()
-    fig = fig.crop(bb)
-    x, z, gir = P
-    k = CAM.escala((x, 0, z))
-    alt = 84 * k * 0.92                                   # la seva alçada, a la distància de la barca
-    fig = fig.resize((max(1, round(fig.width * alt / fig.height)), max(1, round(alt))), Image.NEAREST)
-    fig = fig.rotate(90 + math.degrees(gir) * 0.6, expand=True, resample=Image.NEAREST)   # el cap cap a l'esquerra
-    u, v = _p(x, z, 0.0)
-    return fig, (round(u - fig.width / 2), round(v - fig.height / 2 - 3 * k))
+    img, e, _ = _base(**kw)
+    cv = Canvas(light=None, img=img.copy())
+    esc = CAM.escala(_punt_barca(P, 0, 0))
 
-
-def _amb_joanet(img, P):
-    """La imatge amb en Joanet ajagut a la barca de la posició P; la borda (el que queda per sota del llom, fora del
-    buc) es torna a pintar al damunt perquè l'amagui una mica."""
-    fig, (u, v) = _joanet_ajagut(P)
-    out = img.copy()
-    capa = Image.new('RGBA', out.size, (0, 0, 0, 0))
-    capa.alpha_composite(fig, (max(0, u), max(0, v)))
-    # les cames i els peus, dins el buc: més foscos (a l'ombra de la borda)
-    a = np.asarray(capa).astype(np.float32)
-    h = a.shape[0]
-    ys = np.arange(h)[:, None]
-    ombra = (ys > v + fig.height * 0.62)
-    a[..., :3] = np.where(ombra[..., None], a[..., :3] * 0.6, a[..., :3])
-    out.alpha_composite(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA'))
-    return out
+    def tros(A, B, r0, r1, rmp, lvl):
+        rmp = getattr(rmp, 'c', rmp)
+        (ax, ay, _a), (bx, by, _b) = CAM.projecta(_punt_barca(P, *A)), CAM.projecta(_punt_barca(P, *B))
+        r0, r1 = r0 * esc, r1 * esc
+        R = max(r0, r1) + 1
+        for y in range(int(min(ay, by) - R), int(max(ay, by) + R) + 1):
+            for x in range(int(min(ax, bx) - R), int(max(ax, bx) + R) + 1):
+                dx, dy = bx - ax, by - ay
+                k = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / max(1e-3, dx * dx + dy * dy)))
+                rr = r0 + (r1 - r0) * k
+                ny = (y - ay - dy * k) / rr
+                d = math.hypot(x - ax - dx * k, y - ay - dy * k) / rr
+                if d <= 1.0:
+                    n = len(rmp) - 1
+                    cv.put(x, y, rmp, n * lvl - ny * n * 0.2 - (n * 0.28 if d > 0.8 else 0), lit=0)
+    PALLA = [(92, 62, 22), (140, 98, 36), (184, 136, 54), (216, 172, 80), (240, 206, 120)]
+    tros((8, 10, 6), (26, 25, 6), 6, 5, K.SKIN_TAN, 0.5)                # les cames: els genolls amunt
+    tros((26, 25, 6), (38, 9, 6), 5, 4, K.SKIN_TAN, 0.42)
+    tros((-24, 12, 5), (-2, 11, 5), 10, 10, K.RIU, 0.6)                 # el cos i la gonella
+    tros((-2, 11, 5), (14, 13, 5), 10, 8, K.RIU, 0.5)
+    tros((-8, 17, 2), (-18, 18, 8), 3, 3, K.SKIN_TAN, 0.62)             # els braços, plegats
+    tros((-20, 18, 0), (-8, 18, 0), 4, 3, K.RIU, 0.72)
+    tros((-37, 15, 5), (-35, 15, 5), 7.5, 7.5, K.SKIN_TAN, 0.55)         # el cap, i el barret que li tapa la cara
+    tros((-41, 19, 4), (-31, 19, 4), 7, 7, PALLA, 0.5)
+    tros((-37, 24, 4), (-35, 24, 4), 5.5, 5.5, PALLA, 0.72)
+    out = cv.img
+    m = _davant_barca(e)
+    a = np.asarray(out).copy()
+    a[m] = np.asarray(img)[m]
+    return Image.fromarray(a, 'RGBA')
 
 
 def joanet_dorm(pc):
     """L'acte 4: en Joanet dorm ajagut dins la barca, amarrada a la vora."""
     base = _base(**MATI_KW)[0]
-    pc.img.alpha_composite(_diff(_amb_joanet(base, BARCA), base))
+    pc.img.alpha_composite(_diff(_amb_joanet(MATI_KW, BARCA), base))
     pc.P = pc.img.load()
 
 
@@ -924,7 +983,7 @@ def _deriva_frames():
     b = np.asarray(base).astype(np.int16)
     out = []
     for t in (0.0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 1.0):
-        img = _amb_joanet(_base(**MATI_KW, barca_t=t)[0], _barca_a(t))
+        img = _amb_joanet({**MATI_KW, 'barca_t': t}, _barca_a(t))
         a = np.asarray(img).astype(np.int16)
         # opac on el fotograma o el fons sense la barca amarrada canvien (que no quedin forats on hi havia la barca)
         m = (np.abs(a - b).sum(axis=2) > 0) | (np.abs(sense_barca - b).sum(axis=2) > 0)
@@ -946,11 +1005,14 @@ def _escuma_frames():
     return out
 
 
-# La pesca de la serra (l'Iri, a la riba, davant la comporta, mirant a la dreta amb el braç estirat: el gest `Fa`): el salabre surt
+# La pesca de la serra (l'Iri, dreta dins la barca, mirant a la dreta amb el braç estirat: el gest `Fa`): el salabre surt
 # de la mà, baixa a la boca de la comporta, s'enfonsa i en surt amb la serra, que regalima, i torna cap a la mà.
-# El prop `pesca` és buit; l'etiqueta `salabre`, la hi posa una indicació d'escena (game/data/rooms/pont_ter.json).
-MA = (324, 147)                                    # la mà de l'Iri (als peus a (305, 197), mirant a la dreta)
-BOCA = (337, 131)                                  # la boca de la comporta, on és la serra (a l'aigua)
+# El prop `pesca` és buit i va per damunt dels personatges; les etiquetes `salabre` (amb el costat de davant de la barca, que tapa els
+# peus de l'Iri) i `barca_riu` (el de la barca a la deriva, per a en Joanet), les hi posen les indicacions d'escena (game/data/rooms/pont_ter.json).
+IRI_BARCA = tuple(round(c) for c in CAM.projecta(_punt_barca(BARCA, -44, 2))[:2])       # els peus de l'Iri
+JOANET_BARCA = tuple(round(c) for c in CAM.projecta(_punt_barca(BARCA_RIU, -20, 2))[:2])   # els d'en Joanet
+MA = (IRI_BARCA[0] + 17, IRI_BARCA[1] - 37)        # la mà de l'Iri
+BOCA = tuple(round(c + d) for c, d in zip(CAM.projecta(_add(resc_pt(T_COMP, RESC_G / 2, 2), RU, 4))[:2], (0, -4)))  # on és la serra
 PAL, ANELLA, XARXA = (112, 78, 40), (184, 146, 74), (214, 204, 172)
 FERRO_S, BOIX, ESQUITX = (104, 110, 118), (196, 160, 96), (226, 240, 236)
 
@@ -992,6 +1054,14 @@ def _salabre(dr, ma, cap, enfonsat=0.0, serra=False, gotes=0, seed=0):
         dr.point((gx, gy), fill=ESQUITX + (220,))
 
 
+def _buc(**kw):
+    """El costat de davant de la barca, sol: per posar-lo davant de qui hi és a dins."""
+    img, e, _ = _base(**kw)
+    o = np.asarray(img).copy()
+    o[~_davant_barca(e)] = 0
+    return Image.fromarray(o, 'RGBA')
+
+
 def _pesca_frames():
     from PIL import ImageDraw
 
@@ -1007,21 +1077,25 @@ def _pesca_frames():
         seq.append(dict(cap=lerp(BOCA, amunt, t), enfonsat=max(0.0, 0.8 - t * 1.4), serra=True, gotes=6 - k, seed=k))
     for k, t in enumerate((0.3, 0.6, 0.85)):                    # torna cap a la mà
         seq.append(dict(cap=lerp(amunt, (MA[0] + 5, MA[1] - 3), t), serra=True, gotes=2, seed=10 + k))
+    buc = _buc(calafatada=True, baixa=True)
     out = []
     for f in seq:
         img = Image.new('RGBA', (W, 360), (0, 0, 0, 0))
+        img.alpha_composite(buc)
         _salabre(ImageDraw.Draw(img), MA, f['cap'], f.get('enfonsat', 0.0), f.get('serra', False),
                  f.get('gotes', 0), f.get('seed', 0))
         out.append(img)
-    out.append(Image.new('RGBA', (W, 360), (0, 0, 0, 0)))           # (la serra, ja a l'inventari)
+    out.append(buc)                                            # (la serra, ja a l'inventari)
     return out
 
 
 PROPS['pesca'] = _pesca_buit
+PROPS['mur_rec'] = _pesca_buit                     # (mentre hi és, el mur del rec no es trepitja: la regió `sota_mur_rec`)
 
 ANIMS = {'escuma': {'frames': _escuma_frames, 'frameDuration': 120},
          'deriva_va': {'frames': _deriva_frames, 'frameDuration': 220, 'loop': False, 'prop': 'deriva'},
-         'salabre': {'frames': _pesca_frames, 'frameDuration': 120, 'loop': False, 'prop': 'pesca'}}
+         'salabre': {'frames': _pesca_frames, 'frameDuration': 120, 'loop': False, 'prop': 'pesca'},
+         'barca_riu': {'frames': lambda: [_buc(**MATI_KW, barca_riu=True)], 'frameDuration': 120, 'prop': 'pesca'}}
 
 
 # ─── Capes del davant ────────────────────────────────────────────────────────
@@ -1051,7 +1125,16 @@ def _rect_mon(*Ps):
 # La vora del riu és un marge de fang i pedra (de VORA_Z fins a RIBA_Z): no s'hi camina, que de lluny sembla que qui hi
 # és trepitgi l'aigua. Les coses del riu es miren des de dalt del marge, a l'herba.
 RIBA_Z = VORA_Z - 54
-WALK_MON = [(-260, 66), (-260, 160), (-60, RIBA_Z), (BADIA[0] - 6, RIBA_Z), (470, 214), (500, 238),
+def _mur_rec(t, d):
+    """Un punt de dalt del mur del rec (el primer tram, el que travessa el riu): t des de la comporta, d cap a la càmera."""
+    (ax, _a, az), (bx, _b, bz) = REC[:2]
+    n = math.hypot(bx - ax, bz - az)
+    return (ax + (bx - ax) * t + (bz - az) / n * d, az + (bz - az) * t - (bx - ax) / n * d)
+
+
+# (al matí, l'Iri va pel mur del rec fins a la comporta; a l'acte 1, la regió `sota_mur_rec` no la hi deixa passar)
+WALK_MON = [(-260, 66), (-260, 160), (-60, RIBA_Z), (BADIA[0] - 6, RIBA_Z), (470, 214),
+            _mur_rec(0.8, 16), _mur_rec(0.2, 15), _mur_rec(0.2, 3), _mur_rec(0.9, 3), (500, 238),
             (548, 228), (536, 190), (590, 130), (560, 70), (420, 54), (330, 44), (160, 66)]
 
 
@@ -1085,6 +1168,8 @@ def _escala_a(v):
 _SOBRE = resc_pt(T_SOBRE, RESC_G / 2)
 _COMP = resc_pt(T_COMP, RESC_G / 2)
 
+_RC = _rect_mon(_y(_add(_COMP, RU, -24), 80), _y(_add(_COMP, RU, 30), -22))
+
 GEOMETRIA = {
     'things': {
         'pont': {'rect': (60, 0, 600, 92), 'walk': _p(250, 150)},
@@ -1095,12 +1180,11 @@ GEOMETRIA = {
         'sobreeixidor': {'rect': _rect_mon(_y(resc_pt(T_SOBRE - 0.04), Y_CRESTA + 10),
                                            _y(resc_pt(T_SOBRE + 0.04, RESC_G), Y_CRESTA - 30)),
                          'walk': _p(_SOBRE[0] - 10, RIBA_Z - 2)},
-        'comporta': {'rect': _rect_mon(_y(_add(_COMP, RU, -24), 60), _y(_add(_COMP, RU, 40), Y_CRESTA - 30)),
+        'comporta': {'rect': _RC,
                      'walk': _p(_COMP[0] - 40, RIBA_Z - 2)},
-        # (a l'acte 4 la comporta es tanca des de la riba de la dreta, on arriba el rec: no es tapa en Joanet)
-        'comporta_mati': {'rect': _rect_mon(_y(_add(_COMP, RU, -24), 60), _y(_add(_COMP, RU, 40), Y_CRESTA - 30)),
-                          'walk': _p(474, 196)},
-        'barca': {'rect': _rect_mon((BARCA[0] - 70, 12, BARCA[1] - 20), (BARCA[0] + 70, Y_AVALL - 8, BARCA[1] + 20)),
+        # (a l'acte 4 la comporta es tanca des del mur del rec)
+        'comporta_mati': {'rect': _RC, 'walk': _p(*_mur_rec(0.27, 9))},
+        'barca': {'rect': _rect_mon((BARCA[0] - 60, 0, BARCA[1] + 20), (BARCA[0] + 64, Y_AVALL - 4, BARCA[1] - 30)),
                   'walk': _p(BARCA[0] - 54, RIBA_Z - 2)},
         'rec': {'rect': _rect_mon((REC[1][0] - 20, 10, REC[1][2] - 20), (REC[3][0] + 20, -4, REC[3][2] + 20),
                                   (REC[0][0], 10, REC[0][2])),
@@ -1116,12 +1200,16 @@ GEOMETRIA = {
     # rec, a la dreta
     'spawns': {'iri': _p(-40, 110), 'joanet': _p(BARCA[0] - 100, VORA_Z - 52), 'ermessenda': _p(516, 214)},
     'walkable': _WALK,
+    # (dins la barca, a la vora i a la deriva: l'Iri hi pesca la serra i en Joanet s'hi desperta)
+    'illes': [[(x - 4, y - 2), (x + 4, y - 2), (x + 4, y + 2), (x - 4, y + 2)] for x, y in (IRI_BARCA, JOANET_BARCA)],
     # la tarda: el sol, tapat, alt i a la dreta: les ombres, suaus, cap a l'esquerra
     'characterShadow': {'enabled': True, 'color': '#141a14', 'alpha': 0.36, 'squash': 0.34, 'core': 0.65,
                         'light': {'x': -0.6, 'y': 0.2, 'direction': True, 'stretch': 0.35}},
     'regions': [{'id': 'perspectiva', 'active': True, 'scaleEnabled': True, 'scaleWalkSpeed': True,
                  'scaleTop': round(_escala_a(_V_FONS - 2), 3), 'scaleBottom': round(_escala_a(_V_PROP + 2), 3),
-                 'points': [(0, _V_FONS - 2), (W - 1, _V_FONS - 2), (W - 1, _V_PROP + 2), (0, _V_PROP + 2)]}],
+                 'points': [(0, _V_FONS - 2), (W - 1, _V_FONS - 2), (W - 1, _V_PROP + 2), (0, _V_PROP + 2)]},
+                {'id': 'sota_mur_rec', 'active': True, 'walkable': False,
+                 'points': [_p(*_mur_rec(t_, d)) for t_, d in ((0.1, 22), (0.8, 22), (0.96, -4), (0.1, -4))]}],
     # La llum de la sala sobre els personatges: la tarda grisa i verda (l'ambient, una mica verd), el sol tapat a la
     # dreta; al matí (`llum_mati`), el sol daurat de l'esquerra.
     'characterLights': {
