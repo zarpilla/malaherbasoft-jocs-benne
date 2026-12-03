@@ -197,25 +197,174 @@
           "who": "ingilberga",
           "text": "dlg.ingilberga.9",
           "if": {
-            "flag": "prova_queixa",
-            "is": false
+            "all": [
+              {
+                "flag": "prova_queixa",
+                "is": false
+              },
+              {
+                "flag": "queixa_copiada",
+                "is": false
+              }
+            ]
           }
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ingilberga.9b",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_queixa",
+                "is": false
+              },
+              {
+                "flag": "queixa_copiada"
+              }
+            ]
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "sala.claustre.19",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_queixa",
+                "is": false
+              },
+              {
+                "flag": "queixa_copiada"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setFlag": "prova_queixa"
+            }
+          ]
         },
         {
           "who": "ingilberga",
           "text": "dlg.ingilberga.10",
           "if": {
-            "flag": "prova_serra",
-            "is": false
+            "all": [
+              {
+                "flag": "prova_serra",
+                "is": false
+              },
+              {
+                "not": {
+                  "hasItem": "serra",
+                  "who": "vet"
+                }
+              }
+            ]
           }
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ingilberga.10b",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_serra",
+                "is": false
+              },
+              {
+                "hasItem": "serra",
+                "who": "vet"
+              }
+            ]
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "sala.claustre.20",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_serra",
+                "is": false
+              },
+              {
+                "hasItem": "serra",
+                "who": "vet"
+              }
+            ]
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "sala.claustre.21",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_serra",
+                "is": false
+              },
+              {
+                "hasItem": "serra",
+                "who": "vet"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setFlag": "prova_serra"
+            }
+          ]
         },
         {
           "who": "ingilberga",
           "text": "dlg.ingilberga.11",
           "if": {
-            "flag": "prova_ordre",
-            "is": false
+            "all": [
+              {
+                "flag": "prova_ordre",
+                "is": false
+              },
+              {
+                "flag": "ordre_llegida",
+                "is": false
+              }
+            ]
           }
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ingilberga.opt.ordre",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_ordre",
+                "is": false
+              },
+              {
+                "flag": "ordre_llegida"
+              }
+            ]
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.3",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_ordre",
+                "is": false
+              },
+              {
+                "flag": "ordre_llegida"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setFlag": "prova_ordre"
+            }
+          ]
         }
       ],
       "goto": "m1"

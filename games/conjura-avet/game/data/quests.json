@@ -19,6 +19,9 @@
         "text": "mis.acte1.obj.queixa",
         "completeWhen": {
           "flag": "queixa_copiada"
+        },
+        "showWhen": {
+          "flag": "pare_detingut"
         }
       },
       {
@@ -26,6 +29,9 @@
         "text": "mis.acte1.obj.serra",
         "completeWhen": {
           "flag": "serra_treta"
+        },
+        "showWhen": {
+          "flag": "pare_detingut"
         }
       },
       {
@@ -33,6 +39,9 @@
         "text": "mis.acte1.obj.ordre",
         "completeWhen": {
           "flag": "ordre_llegida"
+        },
+        "showWhen": {
+          "flag": "pare_detingut"
         }
       },
       {
@@ -40,6 +49,9 @@
         "text": "mis.acte1.obj.abadessa",
         "completeWhen": {
           "flag": "abadessa_convencuda"
+        },
+        "showWhen": {
+          "flag": "pare_detingut"
         }
       }
     ]
