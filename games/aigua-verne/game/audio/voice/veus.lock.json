@@ -4730,7 +4730,7 @@
   "who": "iri"
  },
  "iri821889732": {
-  "hash": "a731387ec80f7cff",
+  "hash": "dff4e0ccf807acd2",
   "key": "sala.aqua_fons.boies.1",
   "who": "iri"
  },
@@ -5130,8 +5130,13 @@
   "who": "juana"
  },
  "juana3643699209": {
-  "hash": "2a19349461c69519",
+  "hash": "2b28b6a66c595a25",
   "key": "dlg.juana.bru.1",
+  "who": "juana"
+ },
+ "juana3694032066": {
+  "hash": "294f046d6937a2c9",
+  "key": "dlg.juana.bru.4",
   "who": "juana"
  },
  "juana3735109904": {
@@ -5380,7 +5385,7 @@
   "who": "narrator"
  },
  "narrator1220359590": {
-  "hash": "ad3f189206a9b1e0",
+  "hash": "de69b222e2baeac0",
   "key": "dlg.mapa.verdant.1",
   "who": "narrator"
  },
@@ -5795,7 +5800,7 @@
   "who": "narrator"
  },
  "narrator2110566212": {
-  "hash": "0cfd19bb92d2a981",
+  "hash": "a77e5af11ea16f26",
   "key": "dlg.mapa.terra2.1",
   "who": "narrator"
  },
@@ -5895,7 +5900,7 @@
   "who": "narrator"
  },
  "narrator2682206047": {
-  "hash": "2e4fe460f30860a6",
+  "hash": "086c58af1b087d1d",
   "key": "dlg.mapa.ferrum.1",
   "who": "narrator"
  },
@@ -5925,7 +5930,7 @@
   "who": "narrator"
  },
  "narrator2834258057": {
-  "hash": "606dbd0a2c240454",
+  "hash": "d7ab1789cc515168",
   "key": "dlg.bru.canalla.2",
   "who": "narrator"
  },
@@ -6070,7 +6075,7 @@
   "who": "narrator"
  },
  "narrator3529876444": {
-  "hash": "c6bcbde63c562cb9",
+  "hash": "ad6e97e49fb09c66",
   "key": "dlg.mapa.aqua.1",
   "who": "narrator"
  },
