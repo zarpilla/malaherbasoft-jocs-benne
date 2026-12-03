@@ -146,7 +146,8 @@
         "color": "#ffb060",
         "intensity": 0.75
       }
-    ]
+    ],
+    "blend": "hard-light"
   },
   "characterShadow": {
     "enabled": true,

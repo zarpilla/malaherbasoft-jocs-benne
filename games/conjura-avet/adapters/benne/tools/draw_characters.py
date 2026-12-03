@@ -125,6 +125,8 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
             a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
         elif 'Fa' in t and 'Fa' == t[t.index('Fa'):t.index('Fa') + 2] and t.endswith(('L', 'D', 'U')) and 'Walk' not in t:
             a = {'loop': False, 'frameDuration': 90}       # el gest: un sol cop i s'hi queda (l'últim fotograma)
+        elif 'Ploma' in t:                              # les pessigolles amb la ploma, fins que es treu el gest
+            a = {'loop': True, 'frameDuration': 150}
         elif 'Ajup' in t:
             a = {'loop': False, 'frameDuration': 110}
         elif 'Feina' in t:                              # la feina: els braços van i vénen fins que es treu el gest
@@ -262,6 +264,7 @@ ALTRES = {'sunifred': {
     'BeuD': (K.sunifred_beu, K.BEU, {'loop': False, 'frameDuration': 420}),
     'BadallaD': (K.sunifred_badalla, 2, {'loop': False, 'frameDuration': 600}),
     'DormD': (K.sunifred_dorm, len(K.DORM), {'loop': True, 'frameDuration': DORM_MS}),
+    'GrataD': (K.sunifred_grata, 4, {'loop': True, 'frameDuration': 160}),
     'AmagaD': (K.sunifred_amaga, K.AMAGA, {'loop': False, 'frameDuration': 380}),
 }, 'bonfill': {
     'LlegeixD': (K.bonfill_llegeix, 2, {'loop': True, 'frameDuration': 900}),
@@ -316,7 +319,7 @@ GEST_FA = (0.35, 0.7, 1.0, 1.0)
 AMB_GEST = ('iri', 'vet')
 
 
-def _estira(k, abans=None):
+def _estira(k, abans=None, colze=(70, 4)):
     """La postura del gest: el braç del davant (k de 0 a 1), gairebé horitzontal, amb el colze poc doblegat."""
     import math
 
@@ -325,8 +328,8 @@ def _estira(k, abans=None):
             abans(p)
         if p.f != 'L' or not p.arms:
             return
-        a = 3 + (70 - 3) * k
-        bend = 8 + (4 - 8) * k
+        a = 3 + (colze[0] - 3) * k
+        bend = 8 + (colze[1] - 8) * k
         ra, rb = math.radians(a), math.radians(a + bend)
         sx, sy = p.arms[0][0]
         el = (sx - math.sin(ra) * 10.5, sy + math.cos(ra) * 10.5)
@@ -378,6 +381,22 @@ def gestos_prota(spec, prefix):
     )]
 
 
+def ploma(spec, k):
+    """La Vet fa pessigolles amb la ploma (de perfil, el braç estirat; `k`: com es mou la punta)."""
+    import math
+
+    def pl(fg, p, s):
+        x, y = p.arms[0][2]
+        for q in range(14):
+            px, py = x - 1 - q * 0.94, y - q * (0.06 + 0.08 * k)
+            fg.ell(px, py, 0.9, 0.5 + 2.2 * math.sin(math.pi * max(0.0, (q - 2) / 11.5)), K.LLI, 4.2, amp=0.5)
+        fg.ell(x, y, 1.9, 2.0, s['skin'], 2.9, amp=1.2)
+    h = spec['hooks']
+    s = {**spec, 'estira': True, 'pose': _estira(1.0, spec.get('pose'), (22, 66)),
+         'hooks': {**h, 'hair': K.hooks(h['hair'], pl)}}
+    return K.figura(s, 'L')
+
+
 def persona(cid, walk_speed, verb, walk=(90, 100), camina=True):
     """Totes les robes de `cid` (hd/conjura.PERSONES) al mateix full, cadascuna amb el seu prefix."""
     tags = []
@@ -386,6 +405,8 @@ def persona(cid, walk_speed, verb, walk=(90, 100), camina=True):
         tags += person_tags(spec, gestos, prefix=prefix, camina=camina)
         if cid in AMB_GEST:
             tags += gestos_prota(spec, prefix)
+        if (cid, prefix) == ('vet', 'Monjo'):
+            tags.append((prefix + 'PlomaL', [ploma(spec, k) for k in (0.0, 1.0, 0.0, -1.0)]))
     tags += [(n, [fn(k) for k in range(nf)]) for n, (fn, nf, _) in ALTRES.get(cid, {}).items()]
     anims = durations(tags, walk=walk)
     for n, (_, _, anim) in ALTRES.get(cid, {}).items():

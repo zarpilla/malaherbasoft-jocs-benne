@@ -781,7 +781,8 @@
         "intensity": 0.6,
         "whenPropVisible": "foc_ences"
       }
-    ]
+    ],
+    "blend": "hard-light"
   },
   "characterShadow": {
     "enabled": true,

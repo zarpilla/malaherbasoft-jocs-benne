@@ -171,7 +171,17 @@
       "lines": [
         {
           "who": "vet",
-          "text": "dlg.sunifred.5"
+          "text": "dlg.sunifred.5",
+          "stage": [
+            {
+              "prop": "vi_creu__davant_taula",
+              "visible": false
+            },
+            {
+              "prop": "vi_creu",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "sunifred",
@@ -183,7 +193,19 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.sunifred.8"
+          "text": "dlg.sunifred.8",
+          "stage": [
+            {
+              "prop": "vi_creu__davant_taula",
+              "visible": true,
+              "fade": 0.8
+            },
+            {
+              "prop": "vi_creu",
+              "visible": true,
+              "fade": 0.8
+            }
+          ]
         },
         {
           "who": "sunifred",

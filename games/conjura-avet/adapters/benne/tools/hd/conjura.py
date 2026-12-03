@@ -858,10 +858,13 @@ SUNIFRED = {
 DORM = (0, 0, 1, 1)                     # quant puja el cos a cada fotograma de la DormD (en px de disseny)
 
 
-def sunifred_dorm(k=0):
+PUJA = 1                                # el cap i els braços, damunt la taula (que li arriba al pit)
+
+
+def sunifred_dorm(k=0, grata=None):
     """En Sunifred adormit a la taula de la cuina, de cara (etiqueta `DormD`): inclinat endavant, els braços plegats
     damunt la taula i el cap de costat sobre els braços, els ulls closos. `k`: el fotograma (0-3): el cos puja una
-    mica (DORM) i, als dos darrers, ronca amb la boca oberta. Les cames (la taula les tapa) són les de sempre."""
+    mica (DORM) i, als dos darrers, ronca amb la boca oberta. `grata`: es grata el nas amb una mà (0 o 1). Les cames (la taula les tapa) són les de sempre."""
     spec = SUNIFRED
     S = spec['skin']
     fg = type('FigP', (FigY,), {'prop': spec['prop']})(49, 87)
@@ -869,9 +872,9 @@ def sunifred_dorm(k=0):
     for x0 in (21.0, 28.0):
         C.shoe_front(fg, (x0, 80.0), SABATA_N, 2.2)
     skirt(GRIS_E, 80, 2.0, top=50)(fg, type('P', (), {'bob': 0, 'f': 'D', 'thin': 0.6, 'lift': [0, 0]})(), spec)
-    fg.oy = -DORM[k]
+    fg.oy = -DORM[k] - PUJA
     # el tronc, inclinat cap a la càmera: més curt, les espatlles més avall i més amples, arquejat
-    fg.lathe(34, 54, lambda y: (24.5 - 10.2 + max(0, 37 - y) * 0.9, 24.5 + 10.2 - max(0, 37 - y) * 0.9), GRIS_E, 2.6,
+    fg.lathe(34, 54 + PUJA, lambda y: (24.5 - 10.2 + max(0, 37 - y) * 0.9, 24.5 + 10.2 - max(0, 37 - y) * 0.9), GRIS_E, 2.6,
              amp=1.6)
     for y in range(37, 52):                                                         # l'esquena arquejada: més llum a dalt
         fg.shade(24.5, y, 0.4 if y < 42 else 0.0, GRIS_E)
@@ -907,7 +910,17 @@ def sunifred_dorm(k=0):
     else:
         fg.px(hx + 4.4, hy + 5.0, mix(spec['lip'], MOUTH, 0.5), 0)
         fg.px(hx + 5.2, hy + 5.2, spec['lip'], 0)
+    if grata is not None:
+        mx, my = hx + 4.4 - grata * 2.2, hy + 3.6 - grata * 1.2
+        fg.limb((36.6, 46.0), (mx + 3.0, my + 1.4), 2.7, 2.2, GRIS_E, 2.8, cont=(0.3, 1.0))
+        fg.ell(mx + 1.8, my + 0.8, 1.2, 2.0, LLI, 3.2, amp=0.6)
+        fg.ell(mx, my, 2.8, 2.4, S, 3.2, amp=1.6, cont=(0.3, 1.0))
     return fg.render()
+
+
+def sunifred_grata(k=0):
+    """Adormit, es grata el nas (etiqueta `GrataD`; tasca 600)."""
+    return sunifred_dorm(0, grata=(0, 1, 0, 1)[k])
 
 
 BEU = 3                                 # fotogrames de la BeuD: la copa al pit, a la boca, i a la boca amb els ulls closos

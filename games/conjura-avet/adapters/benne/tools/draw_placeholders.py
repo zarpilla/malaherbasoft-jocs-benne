@@ -453,6 +453,7 @@ def draw_designed(dir_: Path, game_dir: Path, design):
     # La llum de la sala sobre els personatges (en temps d'execució: characterLights del motor).
     if design.get('characterLights'):
         cl = json.loads(json.dumps(design['characterLights']))
+        cl.setdefault('blend', 'hard-light')       # a l'ombra, la pell s'apaga com la roba (tasca 616)
         for light in cl.get('lights', []):
             light['x'], light['y'] = pt(light['x'], light['y'], k)
             light['radius'] = pt(light['radius'], 0, k)[0] - pt(0, 0, k)[0]

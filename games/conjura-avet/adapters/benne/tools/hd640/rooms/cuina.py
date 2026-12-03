@@ -176,6 +176,23 @@ def _foc(cv, fase):
     for k, (dx, hh, ww) in enumerate(((-34, 36, 14), (-22, 56, 18), (-8, 70, 21), (6, 62, 19), (20, 48, 16),
                                       (32, 30, 12), (-42, 20, 9))):
         flama(cv, u + dx * s, v + 2, hh * s, ww * s, (fase + k * 0.17) % 1.0, seed=k * 1.3)
+    # els troncs de davant, que tapen el peu de les flames, i les brases a sota
+    for i in range(int(-44 * s), int(44 * s) + 1):
+        x = i / s
+        alt = 5 + 2.5 * math.sin(x * 0.5) + 1.5 * hr(i, 3, 6)
+        for j in range(int(alt)):
+            cv.put(u + i, v + 6 - j, BRASA, 3.0 + (hr(i, j, 4) - 0.4) * 3.2 + 0.6 * math.sin(2 * math.pi * (fase + hr(i, 1, 8))), lit=0)
+    for ax, ay, bx, by, gr in ((-40, 3, 6, -5, 4.4), (42, 4, -8, -3, 4.8), (-24, 5, 28, 4, 4.0)):
+        n = int(abs(bx - ax) * s)
+        for i in range(n + 1):
+            x, y = u + (ax + (bx - ax) * i / n) * s, v + (ay + (by - ay) * i / n) * s
+            for j in range(int(-gr * s), int(gr * s) + 1):
+                q = j / (gr * s)
+                cv.put(x, y + j, BRASA if q < -0.62 and hr(int(x), k, 7) > 0.35 else FUSTA,
+                       4.4 if q < -0.62 else 1.5 - q * 0.8 + (hr(int(x) // 3, j, 2) - 0.5), lit=0)
+        for q in (0, n):
+            x, y = u + (ax + (bx - ax) * q / n) * s, v + (ay + (by - ay) * q / n) * s
+            cv.disc(x, y, gr * s * 0.6, gr * s, FUSTA, 3.4, lit=0)
     for i in range(6):
         f = (fase * 2 + hr(i, 1, 3)) % 1.0
         if f < 0.6:
@@ -214,36 +231,51 @@ def olles_penjades(cv, e):
                 cv.put(hook[0] - i, cy_ - prof * s * 0.5, ramp, 2.8, lit=0)
 
 
+# Les peces de la pila, de baix a dalt: (dx, y, radi, alçada, material); a terra i caient són les mateixes
+PECES = ((0, 0, 30, 14, FANG), (-2, 14, 26, 16, FANG), (2, 30, 22, 13, COURE), (0, 43, 18, 15, FANG),
+         (-3, 58, 15, 11, COURE), (1, 69, 12, 12, FANG), (4, 81, 8, 8, COURE))
+# a terra: (dx, dz, angle) de cada peça, en el mateix ordre
+A_TERRA = ((-4, 10, 0.05), (56, -30, 1.1), (-8, -62, -0.15), (62, -96, 2.0), (14, -112, -0.9), (48, -146, 1.35), (8, -150, 0.5))
+# a mig caure: (dx, y, angle)
+CAUEN = ((0, 0, 0.0), (3, 14, 0.08), (12, 33, 0.25), (26, 48, 0.5), (42, 56, 0.9), (56, 50, 1.4), (70, 36, 2.1))
+
+
+def _peca(cv, u, v, r, hh, ramp, a=0.0, boca=0.18):
+    """Una cassola de centre (u, v), de radi `r` i alçada `hh` (en píxels), girada `a`: la panxa i la boca."""
+    ca, sa = math.cos(a), math.sin(a)
+    h2, by = hh / 2 + 1, max(1.4, r * boca)
+    R = int(r + hh) + 2
+    for j in range(-R, R + 1):
+        for i in range(-R, R + 1):
+            x, y = i * ca + j * sa, -i * sa + j * ca
+            q = (x / (r * 0.96)) ** 2 + ((y + h2 - 1) / by) ** 2
+            if q <= 1:                                                              # la vora, i el fons fosc
+                cv.put(u + i, v + j, ramp, (5.0 if boca > 0.2 else 1.8) if q > 0.72 else 0.7 + 0.9 * (y + h2 - 1) / by, lit=0)
+            elif (x / r) ** 2 + (y / h2) ** 2 <= 1:
+                nx, ny = i / r, j / r
+                cv.put(u + i, v + j, ramp, 3.4 - nx * 1.4 - ny * 0.8 + (1.4 if -0.7 < x / r < -0.45 else 0), lit=0)
+
+
 def pila(cv, e, caigudes):
-    """La pila d'olles i cassoles de terrissa i coure, a la cantonada; o, caigudes, escampades per terra."""
+    """La pila d'olles i cassoles de terrissa i coure, a la cantonada; `caigudes`: 'cauen' (a mig tombar) o 'caigudes'
+    (les mateixes peces, escampades per terra)."""
     px, pz = PILA
-    if caigudes:
-        peces = ((-40, -34, 10, FANG, 0.3), (-4, -62, 9, COURE, 1.2), (30, -30, 12, FANG, -0.4), (20, -92, 8, FANG, 0.9),
-                 (-30, -84, 7, COURE, 0.2), (50, -66, 10, FANG, -1.0), (4, -10, 13, FANG, 0.4))
-        for dx, dz, r, ramp, a in sorted(peces, key=lambda p: -p[1]):
+    if caigudes == 'caigudes':
+        for (_, _, r, hh, ramp), (dx, dz, a) in sorted(zip(PECES, A_TERRA), key=lambda q: -q[1][1]):
             u, v, _ = CAM.projecta((px + dx, 0, pz + dz))
             s = CAM.escala((px + dx, 0, pz + dz))
-            cv.darken(u - r * s - 2, v - 2, u + r * s + 4, v + 4 * s, lambda x, y: 0.5)
-            # una olla tombada: una el·lipse allargada amb la boca fosca
-            cv.disc(u, v - r * s * 0.55, r * s * 1.1, r * s * 0.6, ramp,
-                    lambda nx, ny: 3.4 - ny * 1.2 - nx * 0.6, lit=0)
-            cv.disc(u + math.cos(a) * r * s * 0.9, v - r * s * 0.55, r * s * 0.3, r * s * 0.5, ramp, 0.6, lit=0)
-        for k in range(14):                                                         # trossos
-            u, v, _ = CAM.projecta((px + (hr(k, 1, 9) - 0.3) * 120, 0, pz - hr(k, 2, 9) * 110))
-            cv.put(u, v, FANG, 3.2, lit=0)
-            cv.put(u + 1, v, FANG, 2.2, lit=0)
+            alt = (abs(math.cos(a)) * hh / 2 + abs(math.sin(a)) * r * 0.82) * s
+            cv.darken(u - r * s, v - 3, u + r * s + 5, v + 4, lambda x, y: 0.5)
+            _peca(cv, u, v - alt, r * s, hh * s * 1.25, ramp, a, boca=0.46)
         return
     u, v, _ = CAM.projecta((px, 0, pz))
     s = CAM.escala((px, 0, pz))
     cv.darken(u - 30 * s, v - 4, u + 34 * s, v + 6, lambda x, y: 0.6)
-    # de baix a dalt: cassoles grosses, olles, i una olleta a dalt de tot, una mica tort
-    peces = ((0, 0, 30, 14, FANG), (-2, 14, 26, 16, FANG), (2, 30, 22, 13, COURE), (0, 43, 18, 15, FANG),
-             (-3, 58, 15, 11, COURE), (1, 69, 12, 12, FANG), (4, 81, 8, 8, COURE))
-    for dx, y, r, hh, ramp in peces:
-        cyy = v - y * s - hh * s / 2
-        cv.disc(u + dx * s, cyy, r * s, hh * s / 2 + 1, ramp,
-                lambda nx, ny: 3.4 - nx * 1.4 - ny * 0.8 + (1.4 if -0.7 < nx < -0.45 else 0), lit=0)
-        cv.disc(u + dx * s, cyy - hh * s / 2 + 1, r * s * 0.9, max(1.2, r * s * 0.18), ramp, 1.6, lit=0)
+    for k, (dx, y, r, hh, ramp) in enumerate(PECES):
+        a = 0.0
+        if caigudes == 'cauen':
+            dx, y, a = CAUEN[k]
+        _peca(cv, u + dx * s, v - y * s - hh * s / 2, r * s, hh * s, ramp, a)
 
 
 def taula(cv, e, estat):
@@ -284,11 +316,15 @@ def _damunt(cv, obj, estat):
     (u, v), s = obj(-20, -8)
     cv.disc(u, v - 2 * s, 9 * s, 3.5 * s, FANG, lambda nx, ny: 3.8 - nx * 0.8, lit=0)                    # l'escudella
     cv.disc(u, v - 3.5 * s, 7 * s, 2 * s, FANG, 1.4, lit=0)
-    gerra(cv, *obj(58, 6))
+    (guv, gs) = obj(36, 4)
+    gerra(cv, guv, gs * 0.84)
+    if 'creu' in estat:
+        creu_vi(cv, *obj(92, -15))
     if 'dorm' in estat:
-        copa_bolcada(cv, *obj(96, -4))
+        copa_bolcada(cv, *obj(68, -6))
     else:
-        copa(cv, *obj(96, -4))
+        (cuv, cs) = obj(68, -2)
+        copa(cv, cuv, cs * 0.84)
 
 
 def gerra(cv, uv, s):
@@ -321,16 +357,36 @@ def copa(cv, uv, s):
 
 
 def copa_bolcada(cv, uv, s):
-    """La copa tombada damunt la taula i el vi vessat, que fa un bassal fosc i regalima pel cantell."""
+    """La mateixa copa, tombada: la boca a l'esquerra, d'on surt el vi (un bassal fosc que regalima pel cantell); el
+    peu, un disc dret, a la dreta."""
     u, v = uv
-    cv.disc(u + 4 * s, v + 1, 20 * s, 5 * s, VI, lambda nx, ny: 2.2 + (1.4 if nx < -0.4 and ny < -0.2 else 0), lit=0)
-    for j in range(int(10 * s)):
-        rr = (2 + 3 * j / (10 * s)) * s
-        cv.line(u - 6 * s + j, v - rr, u - 6 * s + j, v + rr * 0.4, [(30, 28, 30), (70, 64, 62), (140, 132, 120),
-                                                                      (200, 192, 176)], 2.4 - j * 0.05, lit=0)
-    cv.disc(u - 7 * s, v - 1, 1.6 * s, 3 * s, [(30, 28, 30), (90, 84, 80), (160, 150, 140)], 1.6, lit=0)
+    cv.disc(u - 12 * s, v + 1, 13 * s, 4.2 * s, VI, lambda nx, ny: 2.4 + (1.6 if nx < -0.2 and ny < -0.3 else 0), lit=0)
     for k in range(3):
-        cv.line(u + 14 * s + k * 3, v + 4 * s, u + 14 * s + k * 3, v + (10 + k * 3) * s, VI, 2.2, lit=0)
+        cv.line(u - 14 * s + k * 4, v + 4 * s, u - 14 * s + k * 4, v + (9 + k * 3) * s, VI, 2.4, lit=0)
+    n = max(6, round(8 * s))
+    for i in range(n):                                                              # el calze, ajagut
+        rr = (5.6 - 3.2 * i / n) * s
+        for j in range(round(-rr), round(rr) + 1):
+            cv.put(u - 4 * s + i, v - 4.6 * s + j, FERRO, 4.6 - j / max(1, rr) * 2.0, lit=0)
+    cv.disc(u - 4 * s, v - 4.6 * s, 1.8 * s, 5.4 * s, VI, 2.0, lit=0)                # la boca, amb vi
+    for i in range(round(6 * s)):                                                   # la tija
+        cv.put(u - 4 * s + n + i, v - 4.4 * s + i * 0.25, FERRO, 5.4, lit=0)
+    cv.disc(u - 4 * s + n + 6 * s, v - 3.4 * s, 1.5 * s, 4.2 * s, FERRO, 5.0, lit=0)   # el peu
+
+
+def creu_vi(cv, uv, s):
+    """El vi vessat davant en Sunifred, amb la creu que hi ha dibuixat amb el dit (la fusta es veu al solc)."""
+    u, v = uv
+    cv.disc(u, v, 14 * s, 5.2 * s, VI, lambda nx, ny: 2.6 + (1.4 if nx < -0.3 and ny < -0.3 else 0), lit=0)
+    cv.disc(u + 12 * s, v + 2 * s, 4 * s, 1.8 * s, VI, 2.6, lit=0)
+    for i in range(round(-7 * s), round(7 * s) + 1):
+        cv.put(u + i, v, FUSTA, 6.2, lit=0)
+        if abs(i) < 7 * s * 0.45:
+            cv.put(u + i * 0.25, v + i, FUSTA, 6.2, lit=0)
+            cv.put(u + i * 0.25 + 1, v + i, FUSTA, 6.2, lit=0)
+    for k in range(24):                                                             # i el llaç, al peu
+        t = k / 24 * 2 * math.pi
+        cv.put(u + 5 * s + math.sin(t) * 3.6 * s, v + 2.6 * s + math.sin(2 * t) * 1.1 * s, FUSTA, 6.2, lit=0)
 
 
 def primer_pla(e, cv):
@@ -341,18 +397,30 @@ def primer_pla(e, cv):
                                                                             base=1.6)},
                    'esquerra': {'ramp': PEDRA, 'lvl': lambda s, t, P: carreus(s, t, alt=36, ample=(36, 36), seed=22,
                                                                               base=2.6)}})
-    # la llenya: troncs apilats, vistos de cap (cercles amb anelles) i de costat
-    marca(e, 'davant', lambda: _llenya_davant(cv, e))
 
 
-def _llenya_davant(cv, e):
-    for k, (x, y, z) in enumerate(((-210, 8, 250), (-190, 8, 250), (-170, 8, 250), (-200, 24, 250), (-180, 24, 250),
-                                   (-190, 40, 250), (-226, 8, 250))):
-        e.cable('davant', [(x, y, z), (x - 4, y, z + 70)], FUSTA, 2.0 + hr(k, 3, 3), gruix=16.0)
-        u, v, _ = CAM.projecta((x, y, z))
-        s = CAM.escala((x, 0, z))
-        cv.disc(u, v, 8 * s, 8 * s, FUSTA, lambda nx, ny: 4.2 + (0.8 if int(math.hypot(nx, ny) * 4) % 2 else 0)
-                - math.hypot(nx, ny) * 1.4, lit=0)
+def llenya_davant(e, cv):
+    """La pila de llenya del davant, a baix a l'esquerra: troncs estellats, de cap (anelles i escorça), tocats pel foc."""
+    marca(e, 'llenya_davant', lambda: _llenya_davant(cv))
+
+
+# (x, y, radi) de cada tronc, en pantalla, del fons cap endavant
+TRONCS = ((8, 208, 12), (34, 210, 11), (-4, 229, 13), (20, 230, 13), (46, 231, 12), (70, 233, 10),
+          (8, 252, 13), (34, 252, 13), (60, 253, 12), (84, 254, 11))
+
+
+def _llenya_davant(cv):
+    for k, (x, y, r) in enumerate(TRONCS):
+        for d in range(16, 0, -1):                                                  # el costat del tronc, cap al fons
+            cv.disc(x + d * 0.9, y - d * 0.5, r, r, FUSTA,
+                    lambda nx, ny, d=d: 1.6 + (1.6 if nx - ny > 0.7 else 0) + (hr(int(nx * 9), k, 5) - 0.5), lit=0)
+    for k, (x, y, r) in enumerate(TRONCS):
+        def cap(nx, ny, k=k):
+            q = math.hypot(nx - 0.1, ny + 0.06)
+            if math.hypot(nx, ny) > 0.86:
+                return 1.0
+            return 3.9 - (0.9 if int(q * 7) % 2 else 0) + (nx - ny) * 0.4 - (1.4 if abs(nx * math.cos(k) + ny * math.sin(k)) < 0.07 else 0)
+        cv.disc(x, y, r, r, FUSTA, cap, lit=0)
 
 
 # ─── Composició ────────────────────────────────────────────────────────────
@@ -367,10 +435,11 @@ def escena(cv, estat):
     e.foscor('ombra', (XL, 0.2, ZB), (-150, 0.2, ZB), (-150, 0.2, 200), (XL, 0.2, 200),
              lambda s, t: 0.35 * max(0.0, 1 - s / 150))
     olles_penjades(cv, e)
-    pila(cv, e, 'caigudes' in estat)
+    pila(cv, e, 'caigudes' if 'caigudes' in estat else 'cauen' if 'cauen' in estat else '')
     taula(cv, e, estat)
     primer_pla(e, cv)
     e.silueta({'davant'}, k=0.55, col=(10, 5, 4))
+    llenya_davant(e, cv)
     return e
 
 
@@ -402,7 +471,7 @@ def _davant_img():
     img, e = _render(frozenset())
     out = Image.new('RGBA', img.size, (0, 0, 0, 0))
     src, dst = img.load(), out.load()
-    ids = {i for i, s in enumerate(e.ids) if s == 'davant'}
+    ids = {i for i, s in enumerate(e.ids) if s in ('davant', 'llenya_davant')}
     for y in range(BOTTOM + 1):
         for x in range(W):
             if e.amo[y * W + x] in ids:
@@ -420,7 +489,9 @@ def _decorat(estat):
 
 PROPS = {
     'olles_caigudes': _decorat(('caigudes',)),
+    'olles_cauen': _decorat(('cauen',)),
     'sunifred_dorm': _decorat(('dorm',)),
+    'vi_creu': _decorat(('creu',)),
 }
 
 
@@ -457,6 +528,23 @@ def _amo(ids):
     return mask
 
 
+def _taula_sense_la_vora():
+    """La taula, tret de la vora del fons de davant en Sunifred: quan dorm, hi té els braços i el cap a sobre."""
+    taula_ = _amo({'taula'})
+    cx, cz, ll, am, h, a = TAULA
+    g = _girat(cx, cz, a)
+    q = [CAM.projecta(g(lx, lz, h))[:2] for lx, lz in ((ll / 2 - 48, am / 2 + 2), (ll / 2 + 8, am / 2 + 2),
+                                                      (ll / 2 + 8, am / 2 - VORA), (ll / 2 - 48, am / 2 - VORA))]
+
+    def dins(x, y):
+        return all((q[(i + 1) % 4][0] - q[i][0]) * (y - q[i][1]) - (q[(i + 1) % 4][1] - q[i][1]) * (x - q[i][0]) >= 0
+                   for i in range(4))
+    return lambda x, y: not dins(x, y) and taula_(x, y)
+
+
+VORA = 26
+
+
 def _baseline(cx, cz, ll, am, a):
     g = _girat(cx, cz, a)
     # la línia base d'un moble girat: el cantó de davant que queda més al fons
@@ -465,9 +553,9 @@ def _baseline(cx, cz, ll, am, a):
 
 FRONT = [
     {'id': 'davant_banc', 'mask': _amo({'banc'}), 'baseline': _baseline(*BANC[:4], BANC[5]), 'zIndex': 20},
-    {'id': 'davant_taula', 'mask': _amo({'taula'}), 'baseline': _baseline(*TAULA[:4], TAULA[5]), 'zIndex': 20,
-     'variants': ('sunifred_dorm',)},
-    {'id': 'davant', 'mask': _amo({'davant'}), 'baseline': 999, 'zIndex': 20},
+    {'id': 'davant_taula', 'mask': _taula_sense_la_vora(), 'baseline': _baseline(*TAULA[:4], TAULA[5]), 'zIndex': 20,
+     'variants': ('sunifred_dorm', 'vi_creu')},
+    {'id': 'davant', 'mask': _amo({'davant', 'llenya_davant'}), 'baseline': 999, 'zIndex': 20},
 ]
 
 
@@ -509,24 +597,29 @@ def _geometria():
     banc_r = rect_de(*(CAM.projecta(gb(lx, lz, y))[:2] for lx in (-bl / 2, bl / 2) for lz in (-ba / 2, ba / 2)
                        for y in (0, bh)))
     # Sunifred: al cap de la taula (la dreta), darrere el cantell, perquè la taula li tapi les cames
-    sun = g(ll / 2 - 34, am / 2 + 14)
+    sun = g(ll / 2 - 9, am / 2 + 8)
     things = {
         'llar_foc': {'rect': llar_r, 'walk': _p((x0 + x1) / 2 + 30, ZB - 64)},
         'olles': {'rect': olles_r, 'walk': _p((bx0 + bx1) / 2, ZB - 50)},
-        'pila_olles': {'rect': pila_r, 'walk': _p(px + 44, pz - 40)},
+        'pila_olles': {'rect': pila_r, 'walk': _p(px + 168, pz - 96)},
         'taula': {'rect': taula_r, 'walk': _p(*[g(-30, -am / 2 - 70)[k] for k in (0, 2)])},
         # la gerra: la Vet s'hi atura més cap a l'esquerra, perquè no tapi en Sunifred (al cap de la taula)
-        'gerra': {'rect': obj_r(58, 6, 12, 34), 'walk': _p(*[g(14, -am / 2 - 70)[k] for k in (0, 2)])},
-        'copa': {'rect': obj_r(96, -4, 9, 22), 'walk': _p(*[g(96, -am / 2 - 70)[k] for k in (0, 2)])},
+        'gerra': {'rect': obj_r(36, 4, 11, 29), 'walk': _p(*[g(-8, -am / 2 - 70)[k] for k in (0, 2)])},
+        'copa': {'rect': obj_r(68, -2, 8, 19), 'walk': _p(*[g(60, -am / 2 - 70)[k] for k in (0, 2)])},
         'banc': {'rect': banc_r, 'walk': _p(*[gb(-40, -ba / 2 - 30)[k] for k in (0, 2)])},
     }
     # el terra on es camina: de la llosa de la llar i la pila (al fons) fins on la Vet fa ≈1,2; a la dreta, fins al
     # pilar del primer pla
-    walk = [_p(XL + 30, ZB - 30), _p(x0 - 10, ZB - 34), _p(x1 + 10, ZB - 34), _p(150, ZB - 26), _p(140, 300),
-            (W - 1, 246), (40, 246), _p(XL + 20, 300)]
+    walk = [_p(XL + 30, ZB - 30), _p(x0 - 10, ZB - 34), _p(x1 + 10, ZB - 34), _p(250, ZB - 26), _p(250, 380),
+            (W - 1, 246), (138, 246), (112, 226), _p(XL + 30, 330)]
     walk = [(max(0, min(W - 1, u)), min(246, v)) for u, v in walk]
     vs = [v for _, v in walk]
-    forats = [_sota(cx, cz, ll, am, a, marge=6), _sota(bx, bz, bl, ba, ba_, marge=4),
+    # la taula i el banc, un sol forat (entre l'una i l'altre no s'hi cap), i també el racó de darrere la taula: així qui
+    # parla amb en Sunifred s'atura al cap de la dreta, al seu costat (tasca 599)
+    st, sb = _sota(cx, cz, ll, am, a, marge=6), _sota(bx, bz, bl, ba, ba_, marge=4)
+    forats = [[sb[0], sb[1], _p(*[g(ll / 2 + 4, -am / 2 - 6)[k] for k in (0, 2)]),
+               _p(*[g(ll / 2 - 2, am / 2 + 44)[k] for k in (0, 2)]),
+               _p(*[g(-ll / 2 - 6, am / 2 + 44)[k] for k in (0, 2)]), st[0]],
               [_p(px + 30 * math.cos(k * math.pi / 4), pz + 22 * math.sin(k * math.pi / 4)) for k in range(8)]]
     lights = [llum_personatge(CAM, (FOC_POS[0], 40, ZB - 10), 520, (255, 150, 70), 0.95),
               llum_personatge(CAM, (FOC_POS[0], 40, ZB - 10), 200, (255, 200, 120), 0.4)]
@@ -546,7 +639,7 @@ def _geometria():
         'characterShadow': {'enabled': True, 'color': '#0c0504', 'alpha': 0.52, 'squash': 0.4, 'core': 0.6,
                             'light': {'x': _p(FOC_POS[0], ZB)[0], 'y': _p(FOC_POS[0], ZB)[1], 'stretch': 1.0,
                                       'reach': 260}},
-        'characterLights': {'ambient': '#584440', 'lights': lights},
+        'characterLights': {'ambient': '#786460', 'lights': lights},
     }
 
 

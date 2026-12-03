@@ -30,51 +30,33 @@
             "y": 168
           },
           {
-            "x": 515,
-            "y": 179
+            "x": 608,
+            "y": 185
           },
           {
-            "x": 589,
-            "y": 246
+            "x": 639,
+            "y": 238
           },
           {
             "x": 639,
             "y": 246
           },
           {
-            "x": 40,
+            "x": 138,
             "y": 246
           },
           {
-            "x": 48,
-            "y": 225
+            "x": 112,
+            "y": 226
+          },
+          {
+            "x": 83,
+            "y": 211
           }
         ],
         "holes": [
           {
             "id": "forat-1",
-            "active": true,
-            "points": [
-              {
-                "x": 305,
-                "y": 187
-              },
-              {
-                "x": 546,
-                "y": 223
-              },
-              {
-                "x": 532,
-                "y": 193
-              },
-              {
-                "x": 324,
-                "y": 167
-              }
-            ]
-          },
-          {
-            "id": "forat-2",
             "active": true,
             "points": [
               {
@@ -86,17 +68,25 @@
                 "y": 237
               },
               {
-                "x": 514,
-                "y": 222
+                "x": 544,
+                "y": 223
               },
               {
-                "x": 324,
-                "y": 193
+                "x": 518,
+                "y": 179
+              },
+              {
+                "x": 333,
+                "y": 157
+              },
+              {
+                "x": 305,
+                "y": 187
               }
             ]
           },
           {
-            "id": "forat-3",
+            "id": "forat-2",
             "active": true,
             "points": [
               {
@@ -226,8 +216,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 178,
-        "y": 176
+        "x": 259,
+        "y": 205
       },
       "lookAtPoint": {
         "x": 165,
@@ -273,29 +263,29 @@
       "zIndex": 4,
       "points": [
         {
-          "x": 460,
-          "y": 124
-        },
-        {
-          "x": 483,
-          "y": 124
-        },
-        {
-          "x": 483,
-          "y": 158
+          "x": 440,
+          "y": 127
         },
         {
           "x": 460,
-          "y": 158
+          "y": 127
+        },
+        {
+          "x": 460,
+          "y": 156
+        },
+        {
+          "x": 440,
+          "y": 156
         }
       ],
       "walkToPoint": {
-        "x": 422,
-        "y": 238
+        "x": 396,
+        "y": 233
       },
       "lookAtPoint": {
-        "x": 471,
-        "y": 158
+        "x": 450,
+        "y": 156
       }
     },
     {
@@ -305,29 +295,29 @@
       "zIndex": 5,
       "points": [
         {
-          "x": 503,
-          "y": 141
+          "x": 474,
+          "y": 140
         },
         {
-          "x": 520,
-          "y": 141
+          "x": 489,
+          "y": 140
         },
         {
-          "x": 520,
-          "y": 165
+          "x": 489,
+          "y": 161
         },
         {
-          "x": 503,
-          "y": 165
+          "x": 474,
+          "y": 161
         }
       ],
       "walkToPoint": {
-        "x": 528,
-        "y": 256
+        "x": 479,
+        "y": 248
       },
       "lookAtPoint": {
-        "x": 511,
-        "y": 165
+        "x": 481,
+        "y": 161
       }
     },
     {
@@ -486,6 +476,40 @@
       },
       "zIndex": 21,
       "baseline": 219
+    },
+    {
+      "id": "olles_cauen",
+      "tag": "olles_cauen",
+      "animations": {
+        "olles_cauen": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "vi_creu",
+      "tag": "vi_creu",
+      "animations": {
+        "vi_creu": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "vi_creu__davant_taula",
+      "tag": "vi_creu__davant_taula",
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "vi_creu__davant_taula": {}
+      },
+      "zIndex": 21,
+      "baseline": 219
     }
   ],
   "characters": [
@@ -512,8 +536,8 @@
     {
       "instanceId": "sunifred-1",
       "definition": "sunifred/sunifred.character.json",
-      "x": 491,
-      "y": 185,
+      "x": 516,
+      "y": 190,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -521,7 +545,7 @@
     }
   ],
   "characterLights": {
-    "ambient": "#584440",
+    "ambient": "#786460",
     "lights": [
       {
         "x": 244,
@@ -537,7 +561,8 @@
         "color": "#ffc878",
         "intensity": 0.4
       }
-    ]
+    ],
+    "blend": "hard-light"
   },
   "characterShadow": {
     "enabled": true,

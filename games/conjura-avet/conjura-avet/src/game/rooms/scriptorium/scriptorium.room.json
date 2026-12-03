@@ -649,7 +649,8 @@
         "color": "#82a0e6",
         "intensity": 0.25
       }
-    ]
+    ],
+    "blend": "hard-light"
   },
   "characterShadow": {
     "enabled": true,

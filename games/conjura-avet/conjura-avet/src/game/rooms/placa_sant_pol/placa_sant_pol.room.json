@@ -661,7 +661,8 @@
         "intensity": 0.45,
         "whenPropVisible": "llum_mati"
       }
-    ]
+    ],
+    "blend": "hard-light"
   },
   "characterShadow": {
     "enabled": true,

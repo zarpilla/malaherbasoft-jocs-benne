@@ -4864,6 +4864,16 @@
             "visibleIf": {
               "flag": "sunifred_dorm"
             }
+          },
+          "olles_cauen": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "vi_creu": {
+            "visibleIf": {
+              "flag": "signe_vist"
+            }
           }
         },
         "hotspots": {
@@ -4930,7 +4940,23 @@
                 "lines": [
                   {
                     "who": "vet",
-                    "text": "sala.cuina.8"
+                    "text": "sala.cuina.8",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -4964,6 +4990,20 @@
                       {
                         "prop": "olles_caigudes",
                         "visible": false
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
                       }
                     ]
                   },
@@ -4973,12 +5013,34 @@
                     "sound": "olles",
                     "stage": [
                       {
-                        "prop": "olles_caigudes",
+                        "who": "iri",
+                        "face": "L"
+                      },
+                      {
+                        "who": "iri",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "olles_cauen",
                         "visible": true,
-                        "fade": 0.25
+                        "hold": 0.35
+                      },
+                      {
+                        "prop": "olles_caigudes",
+                        "visible": true
+                      },
+                      {
+                        "prop": "olles_cauen",
+                        "visible": false
                       },
                       {
                         "shake": 0.4
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "iri",
+                        "gest": null
                       }
                     ]
                   },
@@ -5354,8 +5416,15 @@
                     "text": "sala.cuina.33",
                     "stage": [
                       {
+                        "who": "sunifred",
+                        "anim": "DormD"
+                      },
+                      {
                         "who": "vet",
-                        "walk": "copa"
+                        "walk": {
+                          "x": 541,
+                          "y": 193
+                        }
                       },
                       {
                         "who": "vet",
@@ -5363,19 +5432,29 @@
                       },
                       {
                         "who": "vet",
-                        "gest": "Fa"
-                      }
-                    ],
-                    "stageAfter": [
-                      {
-                        "who": "vet",
-                        "gest": null
+                        "gest": "Ploma"
                       }
                     ]
                   },
                   {
                     "who": "sunifred",
-                    "text": "sala.cuina.34"
+                    "text": "sala.cuina.34",
+                    "stage": [
+                      {
+                        "who": "sunifred",
+                        "anim": "GrataD"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "sunifred",
+                        "anim": "DormD"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -18388,7 +18467,17 @@
             "lines": [
               {
                 "who": "vet",
-                "text": "dlg.sunifred.5"
+                "text": "dlg.sunifred.5",
+                "stage": [
+                  {
+                    "prop": "vi_creu__davant_taula",
+                    "visible": false
+                  },
+                  {
+                    "prop": "vi_creu",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "sunifred",
@@ -18400,7 +18489,19 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.sunifred.8"
+                "text": "dlg.sunifred.8",
+                "stage": [
+                  {
+                    "prop": "vi_creu__davant_taula",
+                    "visible": true,
+                    "fade": 0.8
+                  },
+                  {
+                    "prop": "vi_creu",
+                    "visible": true,
+                    "fade": 0.8
+                  }
+                ]
               },
               {
                 "who": "sunifred",
