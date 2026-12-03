@@ -9291,8 +9291,8 @@
                   {
                     "who": "player",
                     "walk": {
-                      "x": 588,
-                      "y": 230
+                      "x": 592,
+                      "y": 231
                     }
                   },
                   {
@@ -9308,7 +9308,11 @@
                   },
                   {
                     "who": "player",
-                    "face": "R"
+                    "face": "U"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Agafa"
                   },
                   {
                     "shake": 0.4
@@ -9318,6 +9322,10 @@
                     "visible": true,
                     "anim": "roda_gira",
                     "hold": 2.3
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
                   }
                 ]
               },
