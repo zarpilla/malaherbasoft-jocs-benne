@@ -962,6 +962,11 @@ export function applyStageNow(cue: StageCue) {
       if (prop.alpha === 0) prop.alpha = 1;
       prop.visible = cue.visible;
     }
+    // Les capes del davant que van amb el decorat (`<id>__<capa>`), com fa `applyHotspotVisibility`: si no, la part de
+    // l'armari obert que tapa el taulell sortiria sense l'armari (Ni un ou, tasca 484).
+    if (cue.visible !== undefined && !(cue.visible === false && cue.fade)) {
+      for (const layer of linkedLayers(room, cue.prop)) layer.visible = cue.visible;
+    }
     if (typeof cue.anim === 'string' && prop.animation !== cue.anim) prop.animation = cue.anim;
     return;
   }
