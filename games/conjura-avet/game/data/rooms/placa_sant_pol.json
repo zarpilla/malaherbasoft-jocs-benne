@@ -188,6 +188,31 @@
             {
               "who": "player",
               "text": "sala.placa_sant_pol.11"
+            },
+            {
+              "who": "player",
+              "text": "sala.placa_sant_pol.11b",
+              "effects": [
+                {
+                  "setFlag": "pla_campana"
+                }
+              ],
+              "if": {
+                "all": [
+                  {
+                    "flag": "campanar_vist"
+                  },
+                  {
+                    "flag": "pla_campana",
+                    "is": false
+                  }
+                ]
+              }
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "saig_vigila"
             }
           ]
         },
@@ -301,6 +326,26 @@
             {
               "who": "sanca",
               "text": "sala.placa_sant_pol.19"
+            },
+            {
+              "who": "player",
+              "text": "sala.placa_sant_pol.11b",
+              "effects": [
+                {
+                  "setFlag": "pla_campana"
+                }
+              ],
+              "if": {
+                "all": [
+                  {
+                    "flag": "saig_vigila"
+                  },
+                  {
+                    "flag": "pla_campana",
+                    "is": false
+                  }
+                ]
+              }
             }
           ],
           "effects": [
@@ -455,6 +500,64 @@
             {
               "who": "vet",
               "text": "sala.placa_sant_pol.28"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "pull",
+            "use"
+          ],
+          "if": {
+            "all": [
+              {
+                "protagonist": "iri"
+              },
+              {
+                "not": {
+                  "inRoom": "placa_sant_pol",
+                  "who": "vet"
+                }
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.placa_sant_pol.29",
+              "sound": "campana",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                },
+                {
+                  "prop": "campana_toca",
+                  "visible": true
+                }
+              ]
+            },
+            {
+              "who": "bonfill",
+              "text": "sala.placa_sant_pol.30",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "prop": "campana_toca",
+                  "visible": false
+                }
+              ]
+            },
+            {
+              "who": "player",
+              "text": "sala.placa_sant_pol.31b"
             }
           ]
         },

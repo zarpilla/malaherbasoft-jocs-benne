@@ -246,7 +246,7 @@
           "flag": "crida_feta"
         },
         {
-          "flag": "campanar_vist",
+          "flag": "pla_campana",
           "is": false
         },
         {
@@ -256,7 +256,7 @@
       ]
     },
     "doneWhen": {
-      "flag": "campanar_vist"
+      "flag": "pla_campana"
     },
     "levels": [
       "pista.v_campanar.1",
@@ -281,7 +281,7 @@
           "value": 1
         },
         {
-          "flag": "campanar_vist"
+          "flag": "pla_campana"
         },
         {
           "flag": "canem_donat",

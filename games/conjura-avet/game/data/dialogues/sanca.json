@@ -54,7 +54,7 @@
           "if": {
             "all": [
               {
-                "flag": "campanar_vist"
+                "flag": "pla_campana"
               },
               {
                 "flag": "canem_donat",
@@ -103,7 +103,7 @@
           "if": {
             "all": [
               {
-                "flag": "campanar_vist"
+                "flag": "pla_campana"
               },
               {
                 "flag": "canem_demanat",
