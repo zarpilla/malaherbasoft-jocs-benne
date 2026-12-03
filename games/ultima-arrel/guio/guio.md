@@ -616,7 +616,7 @@ Pla es repeteix amb gràcia («Ho repeteixo per als de darrere»). No es pot per
 > PLA: *(un silenci; somriure)* Molt bé. Gràcies a tots per venir. *(a la tauleta, en veu baixa)* Això no era a la
 > presentació.
 
-La Pla recull i, abans d'anar-se'n, li diu al conductor de la formigonera: «Avui no. Fins que ho miri el jurídic.»
+La Pla recull i, abans d'anar-se'n, li diu al conductor de la formigonera: «Avui no. Fins que ho miri l'advocat.»
 La formigonera fa marxa enrere. La gent aplaudeix, i ningú no sap ben bé a
 qui.
 
