@@ -549,7 +549,7 @@ def terra(v, e):
         b = _bassals(x, z)
         lim = {'pluja': 0.585, 'sol': 0.62, 'llamp': 0.585, 'nit': 0.585}[e.llum]
         rod = _rodera(x, z)
-        aigua = ((b > lim) | ((rod < 4.5) & (b > lim - 0.12))) & ~hort & (voraabs > 20) & (rel > 30) & (z < 2200) & _fora_forat(P)
+        aigua = ((b > lim) | ((rod < 4.5) & (b > lim - 0.12))) & ~hort & (voraabs > 20) & (rel > 30) & (z < 2200) & _fora_forat(P) & _fora_arrels(P)
     aire, dist = _boira(e)
     k = np.clip((t - 900) / (t - 900 + dist * 1.6), 0, 0.85)[..., None] * (t > 900)[..., None]
     rgb = rgb * (1 - k) + aire * k
@@ -562,6 +562,16 @@ def _fora_forat(P):
     d = P - FORAT_C
     a, b = d @ FORAT_U, d @ np.cross(FORAT_U, (0, 1, 0))
     return (a / (FORAT_R[0] + 30)) ** 2 + (b / (FORAT_R[1] + 30)) ** 2 > 1
+
+
+def _fora_arrels(P):
+    """Sota el plat de les arrels no hi ha bassals: entre les arrels se'n veien trossos tallats, com maons (tasca 549)."""
+    d = P - ARREL_C * np.array((1, 0, 1))
+    fora = ((d @ FORAT_U) / (ARREL_R + 60)) ** 2 + ((d @ np.cross(FORAT_U, (0, 1, 0))) / 130.0) ** 2 > 1
+    # (ni els dos que, darrere i davant, només en reflectien un retall: un tros de cel i la serrada d'una arrel)
+    for x, z, rx, rz in ((-350, 900, 420, 240), (-185, 495, 110, 36)):
+        fora &= ((P[..., 0] - x) / rx) ** 2 + ((P[..., 2] - z) / rz) ** 2 > 1
+    return fora
 
 
 def _forat(v, e, P, rgb, lvl):
@@ -591,6 +601,17 @@ def _forat(v, e, P, rgb, lvl):
     if e.llum in ('pluja', 'nit', 'llamp'):
         bas = r < 0.36                                       # un bassal fangós al fons
         rgb = np.where(bas[..., None], v.to(FANG, 3.4 + (fbm(a / 5, b / 3, 57) - 0.5) * 1.4), rgb)
+    # on hi havia el cofre de l'Emma: un buit net, de vores rectes, amb la paret del fons i la de l'esquerra a la llum
+    # (tasca 573)
+    aa, bb = a - 4.0, b + 2.0
+    if abs(FORAT_U[0]) > 0.5 and np.cross(FORAT_U, (0, 1, 0))[2] < 0:
+        bb = -bb
+    hx, hz = 34.0, 20.0
+    caixa = (np.abs(aa) < hx) & (np.abs(bb) < hz)
+    llavi = (np.abs(aa) < hx + 5) & (np.abs(bb) < hz + 5) & ~caixa
+    rgb = np.where(llavi[..., None], v.to(TERRA, 4.6 + L + (fbm(a / 6, b / 5, 59) - 0.5) * 0.8), rgb)
+    lc = np.where(bb > hz - 13, 2.6 + L * 0.5 - (bb < hz - 10) * 0.8, 0.2) + (aa < -hx + 5) * 1.2
+    rgb = np.where(caixa[..., None], v.to(TERRA, lc), rgb)
     return rgb, lvl
 
 
@@ -1307,8 +1328,8 @@ BRANQUES_APARTADES = [((-640, 600), (-520, 570), 30), ((-660, 660), (-540, 600),
 # Branques escampades que sempre hi són (pel carrer, cap al fons i el portell)
 BRANQUES_FONS = [((-700, 880), (-560, 800), 30), ((-500, 860), (-420, 760), 26), ((-90, 900), (-20, 820), 30),
                  ((60, 960), (150, 880), 28), ((-780, 760), (-660, 720), 24)]
-# La branca esqueixada que regalima resina: penja del tronc fins a terra
-BRANCA_TRENCADA = (np.array((-150.0, 112.0, 742.0)), np.array((-92.0, 3.0, 650.0)))
+# La branca esqueixada que regalima resina: surt de la capçada cap al carrer, a l'alçada de les mans
+BRANCA_TRENCADA = (np.array((-62.0, 92.0, 730.0)), np.array((-104.0, 60.0, 652.0)))
 
 
 def branques(v, e):
@@ -1326,29 +1347,24 @@ def branques(v, e):
 
 
 def branca_trencada(v, e):
-    """La branca esqueixada: penja del tronc, amb l'estella clara on s'ha trencat i les gotes de resina (ambre)."""
+    """La branca esqueixada: un braç gruixut que surt de la capçada i s'acaba en estelles, a l'alçada de les mans, amb
+    la resina (ambre) que en regalima; la punta, encara amb agulles, penja d'una tira d'escorça."""
     P0, P1 = BRANCA_TRENCADA
-    _barra(v, e, P0, P1, 3.2, ESCORÇA, 3.8, 'branca_trencada')
-    branca(v, e, P0 + (P1 - P0) * 0.15, P1, 34, 'branca_trencada', seed=77, lv=0.6)
-    cam = v.cam
-    # l'esqueix: fusta clara a la base, i la resina que regalima
-    for k, (dx, dy, dz, r, ramp, l0) in enumerate(((0, 0, 0, 7, TALL, 4.2), (2, -9, -2, 3, RESINA, 3.2),
-                                                   (-1, -17, -3, 2.6, RESINA, 3.6), (3, -24, -2, 2.2, RESINA, 4.0),
-                                                   (0, -32, -4, 1.8, RESINA, 3.4))):
-        P = P0 + np.array((dx, dy, dz))
-        u, vv, z = cam.projecta(tuple(P))
-        R = max(0.8, r * cam.f / z)
-        x0, x1, y0, y1 = int(u - R - 1), int(u + R + 1), int(vv - R * 1.3 - 1), int(vv + R * 1.3 + 1)
-        sub = (slice(max(0, y0), y1 + 1), slice(max(0, x0), x1 + 1))
-        X, Y = v.X[sub], v.Y[sub]
-        dxx, dyy = (X + 0.5 - u) / R, (Y + 0.5 - vv) / (R * 1.3)
-        m = dxx * dxx + dyy * dyy < 1
-        lv = l0 - dyy * 0.8 - dxx * 0.4
-        lv = np.where((dxx < -0.2) & (dyy < -0.2), lv + 1.2, lv)
-        ii = np.clip(np.floor(lv + v.bayer[sub] - 0.5), 0, len(ramp) - 1).astype(int)
-        v.col[sub][m] = ramp[ii][m]
-        v.z[sub][m] = z - 4
-        v.own[sub][m] = v.idx('branca_trencada')
+    sid = 'branca_trencada'
+    d = P1 - P0
+    branca(v, e, P0 + d * 0.15 + np.array((6.0, 8.0, 0)), P0 + d * 0.7 + np.array((22.0, 16.0, -4.0)), 20, sid, seed=77, lv=0.4)
+    _barra(v, e, P0, P1, 4.6, ESCORÇA, 3.6, sid)
+    # la punta, que penja fins a terra
+    peu = P1 + np.array((14.0, -P1[1] + 4.0, -10.0))
+    _barra(v, e, P1 + np.array((3.0, -2.0, 0)), P1 + (peu - P1) * 0.5, 1.6, ESCORÇA, 3.2, sid)
+    branca(v, e, P1 + (peu - P1) * 0.35, peu, 22, sid, seed=78, lv=0.4)
+    # l'esqueix: estelles de fusta clara, de llargades diferents
+    for k, (dx, dy, dz, g) in enumerate(((-10, 1, -2, 1.9), (-7, 5, -1, 1.5), (-13, -2, -3, 1.3), (-6, -4, -3, 1.6), (-9, 3, 0, 1.2))):
+        _barra(v, e, P1, P1 + np.array((dx, dy, dz)), g, TALL, 4.2 - (k % 2) * 0.8, sid)
+    # la resina: un regalim i tres gotes
+    _barra(v, e, P1 + np.array((-5.0, -2.0, -3)), P1 + np.array((-6.0, -11.0, -3)), 1.5, RESINA, 3.4, sid)
+    for dy, g in ((-15.0, 1.9), (-23.0, 1.5), (-31.0, 1.2)):
+        _barra(v, e, P1 + np.array((-6.0, dy, -3)), P1 + np.array((-6.0, dy - 1.6, -3)), g, RESINA, 4.0, sid)
 
 
 # ─── El faristol, l'ordre, la cera ──────────────────────────────────────────
@@ -1490,21 +1506,31 @@ def abeurador(v, e, sid='abeurador'):
     c, hx, hz, hy, rot = ABEURADOR
     ramp = PEDRA
     _caixa(v, e, c + np.array((0, hy, 0)), hx, hy, hz, ramp, 2.7 - (0.4 if e.llum in ('pluja', 'nit', 'llamp') else 0), sid, rot)
-    # l'aigua: un rectangle a dins de la cara de dalt
+    # el buit: per l'obertura de dalt es veu l'aigua (3 unitats més avall) i, on el raig hi surt, la paret de dins
     cr, sr = math.cos(rot), math.sin(rot)
     ux, uz = np.array((cr, 0, sr)), np.array((-sr, 0, cr))
-    P0 = c + np.array((0, 2 * hy - 3, 0))
-    t = x_pla(v, P0, np.array((0, 1.0, 0)))
-    P = v.punt(np.where(np.isinf(t), 0, t))
-    q = P - P0
-    m = np.isfinite(t) & (np.abs(q @ ux) < hx - 4) & (np.abs(q @ uz) < hz - 4)
-    rgb = v.to(_r((14, 16, 18), (26, 30, 34), (44, 50, 56), (120, 128, 134), (196, 200, 204)), np.full(t.shape, 1.2) + (hnp(v.X // 3, v.Y, 51) > 0.88) * 2.2)
-    if e.llum in ('sol', 'primavera'):
-        rgb = v.to(_r((20, 40, 70), (40, 80, 120), (110, 160, 200), (220, 236, 246)), np.full(t.shape, 1.4) + (hnp(v.X // 4, v.Y, 53) > 0.8) * 2)
-    v.pinta(m & (t < v.z + 3), t - 3, rgb, sid, prof=False)
+    up = np.array((0, 1.0, 0))
+    g = 4.5
+
+    def al_pla(y):
+        P0 = c + up * y
+        t = x_pla(v, P0, up)
+        q = v.punt(np.where(np.isinf(t), 0, t)) - P0
+        return t, q @ ux, q @ uz, np.isfinite(t) & (np.abs(q @ ux) < hx - g) & (np.abs(q @ uz) < hz - g)
+    t, a, b, obert = al_pla(2 * hy)
+    _, a2, b2, dins = al_pla(2 * hy - 5)
+    m = obert & (np.abs(t - v.z) < 4)
+    net = e.llum in ('sol', 'primavera')
+    AIGUA = _r((20, 40, 70), (40, 80, 120), (110, 160, 200), (220, 236, 246)) if net else \
+        _r((30, 34, 36), (58, 64, 66), (96, 104, 106), (150, 158, 160), (206, 212, 214))
+    gota = (((a2 + 17) / 6) ** 2 + ((b2 - 2) / 3) ** 2, ((a2 - 12) / 5) ** 2 + ((b2 + 3) / 2.5) ** 2)
+    ona = np.logical_or.reduce([(r > 0.6) & (r < 1.3) for r in gota])
+    la = 2.9 + (fbm(a2 / 14, b2 / 4, 51, 2) - 0.5) * 2.0 + ona * 1.6 - (b2 > hz - g - 4) * 0.9
+    rgb = np.where(dins[..., None], v.to(AIGUA, la), v.to(ramp, np.full(t.shape, 1.0)))
+    v.pinta(m, t - 5, rgb, sid, prof=False)
 
 
-PRIMER_PLA = [((-330.0, 0.0, 396.0), (-176.0, 20.0, 384.0), 64.0), ((-300.0, 0.0, 420.0), (-226.0, 8.0, 396.0), 40.0)]
+PRIMER_PLA = [((-330.0, 0.0, 396.0), (-214.0, 10.0, 378.0), 44.0), ((-300.0, 0.0, 400.0), (-236.0, 4.0, 380.0), 34.0)]
 
 
 def primer_pla(v, e, sid='primer_pla'):

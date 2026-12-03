@@ -97,7 +97,7 @@ CADA_QUANT = {
 
 def al_full(nom):
     """Els temps dels fotogrames de l'etiqueta `nom`, si els porta al full."""
-    m = re.fullmatch(r'(?:Monjo)?(%s)(?:L|D|U|DL|UL)' % '|'.join(AL_FULL), nom)
+    m = re.fullmatch(r'(?:Monjo|Habit)?(%s)(?:L|D|U|DL|UL)' % '|'.join(AL_FULL), nom)
     return AL_FULL[m.group(1)] if m else None
 
 
@@ -125,6 +125,10 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
             a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
         elif 'Fa' in t and 'Fa' == t[t.index('Fa'):t.index('Fa') + 2] and t.endswith(('L', 'D', 'U')) and 'Walk' not in t:
             a = {'loop': False, 'frameDuration': 90}       # el gest: un sol cop i s'hi queda (l'últim fotograma)
+        elif 'Ajup' in t:
+            a = {'loop': False, 'frameDuration': 110}
+        elif 'Feina' in t:                              # la feina: els braços van i vénen fins que es treu el gest
+            a = {'loop': True, 'frameDuration': 170}
         elif 'Walk' in t:
             a['frameDuration'] = walk[0] if t.endswith('L') else walk[1]
         elif 'Talk' in t:
@@ -248,7 +252,7 @@ DIRS = ('L', 'D', 'U', 'DL', 'UL')
 PERSONA_FEET = (25, 83 + A.PAD)
 
 # Els secundaris que caminen en alguna escena (`walk` d'un `stage`): també porten Walk.
-CAMINEN = {'bonfill', 'ramon', 'gombau', 'arnulf', 'ermessenda', 'ponc'}
+CAMINEN = {'bonfill', 'ramon', 'gombau', 'arnulf', 'ermessenda', 'ponc', 'sanca', 'sunifred', 'joanet'}
 
 # Animacions soltes d'algun personatge (etiqueta: dibuix de cada fotograma, nombre de fotogrames, l'animació de
 # Benne): en Sunifred a la cuina, `BeuD` (beu de la copa: un sol cop, i s'hi queda), `BadallaD` (badalla) i `DormD`
@@ -258,6 +262,11 @@ ALTRES = {'sunifred': {
     'BeuD': (K.sunifred_beu, K.BEU, {'loop': False, 'frameDuration': 420}),
     'BadallaD': (K.sunifred_badalla, 2, {'loop': False, 'frameDuration': 600}),
     'DormD': (K.sunifred_dorm, len(K.DORM), {'loop': True, 'frameDuration': DORM_MS}),
+    'AmagaD': (K.sunifred_amaga, K.AMAGA, {'loop': False, 'frameDuration': 380}),
+}, 'bonfill': {
+    'LlegeixD': (K.bonfill_llegeix, 2, {'loop': True, 'frameDuration': 900}),
+}, 'sanca': {
+    'CreuD': (K.sanca_creu, K.CREU, {'loop': False, 'frameDuration': 300}),
 }}
 
 
@@ -326,6 +335,49 @@ def _estira(k, abans=None):
     return pose
 
 
+def _esquena(dy, obre=0.0):
+    """De cara a un moble o una paret (d'esquena): les mans endavant, a l'alçada del pit (`dy`: com es mouen)."""
+    def pose(p):
+        if p.f != 'U':
+            return
+        p.elbow[0], p.wrist[0] = (9.6 - obre, 37.6 + dy), (13.4 - obre, 29.8 + dy)
+        p.elbow[1], p.wrist[1] = (39.4 + obre, 37.6 - dy), (35.6 + obre, 29.8 - dy)
+    return pose
+
+
+def _ajupeix(img, peus_y, k=1.0):
+    """La figura ajupida: el tros de la cintura als peus s'aixafa (la roba llarga s'arruga a terra) i el tronc baixa."""
+    cintura, baixa = round(peus_y - 36), round(18 * k)
+    dalt, sota = img.crop((0, 0, img.width, cintura)), img.crop((0, cintura, img.width, img.height))
+    out = Image.new('RGBA', img.size, CLEAR)
+    h = peus_y - cintura + 2
+    cos = sota.crop((0, 0, img.width, h))
+    ample = round(img.width * (1 + 0.14 * k))
+    cos = cos.resize((ample, h - baixa), Image.Resampling.NEAREST)
+    out.alpha_composite(cos, (0, cintura + baixa), (round(PERSONA_FEET[0] * 0.14 * k), 0))
+    out.alpha_composite(dalt, (0, baixa))
+    return out
+
+
+def gestos_prota(spec, prefix):
+    """Els gestos de les protagonistes: `Fa` (L, U), `Ajup` (L, U) i `Feina` (L, U)."""
+    def costat(k):
+        return K.figura({**spec, 'estira': True, 'pose': _estira(k, spec.get('pose'))}, 'L')
+
+    def darrere(dy, o=0.0):
+        return K.figura({**spec, 'estira': True, 'pose': _esquena(dy, o)}, 'U')
+    y = PERSONA_FEET[1]
+    quiet = {f: K.figura(spec, f) for f in 'LU'}
+    return [(prefix + n, imgs) for n, imgs in (
+        ('FaL', [costat(k) for k in GEST_FA]),
+        ('FaU', [quiet['U'], darrere(2.0), darrere(0.0), darrere(0.0)]),
+        ('AjupL', [quiet['L'], _ajupeix(quiet['L'], y, 0.5), _ajupeix(costat(0.6), y), _ajupeix(costat(0.6), y)]),
+        ('AjupU', [quiet['U'], _ajupeix(darrere(2.0), y, 0.5), _ajupeix(darrere(2.0), y), _ajupeix(darrere(2.0), y)]),
+        ('FeinaL', [costat(k) for k in (0.8, 0.95, 0.8, 0.6)]),
+        ('FeinaU', [darrere(d, 0.4) for d in (0.0, 1.4, 0.0, -1.4)]),
+    )]
+
+
 def persona(cid, walk_speed, verb, walk=(90, 100), camina=True):
     """Totes les robes de `cid` (hd/conjura.PERSONES) al mateix full, cadascuna amb el seu prefix."""
     tags = []
@@ -333,7 +385,7 @@ def persona(cid, walk_speed, verb, walk=(90, 100), camina=True):
         spec, gestos = K.amb_postura(cid, spec, prefix)
         tags += person_tags(spec, gestos, prefix=prefix, camina=camina)
         if cid in AMB_GEST:
-            tags.append((f'{prefix}FaL', [K.figura({**spec, 'estira': True, 'pose': _estira(k, spec.get('pose'))}, 'L') for k in GEST_FA]))
+            tags += gestos_prota(spec, prefix)
     tags += [(n, [fn(k) for k in range(nf)]) for n, (fn, nf, _) in ALTRES.get(cid, {}).items()]
     anims = durations(tags, walk=walk)
     for n, (_, _, anim) in ALTRES.get(cid, {}).items():

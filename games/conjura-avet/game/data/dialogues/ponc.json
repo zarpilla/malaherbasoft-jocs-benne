@@ -187,13 +187,13 @@
             {
               "who": "bonfill",
               "walk": {
-                "x": 192,
-                "y": 220
+                "x": 218,
+                "y": 222
               }
             },
             {
               "who": "bonfill",
-              "face": "R"
+              "face": "L"
             }
           ]
         },
@@ -240,6 +240,19 @@
                 "room": "mur_avet"
               }
             }
+          ],
+          "stageAfter": [
+            {
+              "who": "iri",
+              "walk": {
+                "x": 250,
+                "y": 245
+              }
+            },
+            {
+              "who": "iri",
+              "face": "L"
+            }
           ]
         },
         {
@@ -255,9 +268,13 @@
             {
               "who": "vet",
               "walk": {
-                "x": 64,
-                "y": 238
+                "x": 202,
+                "y": 246
               }
+            },
+            {
+              "who": "vet",
+              "face": "R"
             }
           ]
         },
@@ -360,11 +377,27 @@
         },
         {
           "who": "vet",
-          "text": "dlg.ponc.18"
+          "text": "dlg.ponc.18",
+          "stage": [
+            {
+              "who": "player",
+              "walk": "ordre"
+            },
+            {
+              "who": "player",
+              "face": "R"
+            }
+          ]
         },
         {
           "who": "vet",
-          "text": "dlg.ponc.19"
+          "text": "dlg.ponc.19",
+          "stage": [
+            {
+              "who": "ponc",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "ponc",
@@ -383,6 +416,22 @@
             },
             {
               "setFlag": "signe_copiat"
+            }
+          ],
+          "stage": [
+            {
+              "who": "player",
+              "face": "R"
+            },
+            {
+              "who": "player",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
             }
           ]
         }

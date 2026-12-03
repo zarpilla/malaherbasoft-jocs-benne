@@ -22,7 +22,7 @@
       {
         "if": {
           "var": "fase",
-          "op": "==",
+          "op": ">=",
           "value": 7
         },
         "sound": "amb_mati",
@@ -139,7 +139,7 @@
       {
         "if": {
           "var": "fase",
-          "op": "==",
+          "op": ">=",
           "value": 7
         },
         "track": "mati"

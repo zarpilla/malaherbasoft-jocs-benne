@@ -18,7 +18,17 @@
       "lines": [
         {
           "who": "player",
-          "text": "sala.mur_avet.1"
+          "text": "sala.mur_avet.1",
+          "stage": [
+            {
+              "who": "ponc",
+              "at": {
+                "x": 404,
+                "y": 229
+              },
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "ramon",
@@ -26,23 +36,60 @@
         },
         {
           "who": "ponc",
-          "text": "sala.mur_avet.2"
+          "text": "sala.mur_avet.2",
+          "stage": [
+            {
+              "who": "ponc",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "ponc",
-          "text": "sala.mur_avet.3"
+          "text": "sala.mur_avet.3",
+          "stage": [
+            {
+              "who": "ponc",
+              "face": "D"
+            }
+          ]
         },
         {
           "who": "ponc",
-          "text": "sala.mur_avet.77"
+          "text": "sala.mur_avet.77",
+          "stage": [
+            {
+              "who": "ponc",
+              "walk": {
+                "x": 440,
+                "y": 228
+              }
+            },
+            {
+              "who": "ponc",
+              "face": "D"
+            }
+          ]
         },
         {
           "who": "iri",
-          "text": "sala.mur_avet.4"
+          "text": "sala.mur_avet.4",
+          "stage": [
+            {
+              "who": "iri",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "ramon",
-          "text": "sala.mur_avet.5"
+          "text": "sala.mur_avet.5",
+          "stage": [
+            {
+              "who": "ramon",
+              "face": "R"
+            }
+          ]
         }
       ],
       "walkIn": "right"
@@ -64,16 +111,16 @@
             {
               "who": "vet",
               "at": {
-                "x": 420,
-                "y": 243
+                "x": 556,
+                "y": 246
               },
               "face": "L"
             },
             {
               "who": "iri",
               "at": {
-                "x": 472,
-                "y": 239
+                "x": 606,
+                "y": 244
               },
               "face": "L"
             }
@@ -89,7 +136,13 @@
         },
         {
           "who": "iri",
-          "text": "sala.mur_avet.9"
+          "text": "sala.mur_avet.9",
+          "stage": [
+            {
+              "who": "vet",
+              "face": "R"
+            }
+          ]
         },
         {
           "who": "vet",
@@ -98,6 +151,14 @@
         {
           "who": "vet",
           "text": "sala.mur_avet.78"
+        },
+        {
+          "who": "vet",
+          "text": "sala.mur_avet.78b"
+        },
+        {
+          "who": "vet",
+          "text": "sala.mur_avet.78c"
         },
         {
           "who": "vet",
@@ -120,14 +181,14 @@
     "llum_mati": {
       "visibleIf": {
         "var": "fase",
-        "op": "==",
+        "op": ">=",
         "value": 7
       }
     },
     "poble_aplegant": {
       "visibleIf": {
         "var": "fase",
-        "op": "==",
+        "op": ">=",
         "value": 7
       }
     },
@@ -380,7 +441,29 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.mur_avet.28"
+              "text": "sala.mur_avet.28",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Ajup"
+                },
+                {
+                  "prop": "branques_apartades",
+                  "visible": true,
+                  "fade": 0.8,
+                  "hold": 0.8
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -453,7 +536,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.mur_avet.33"
+              "text": "sala.mur_avet.33",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "ramon",
@@ -761,7 +860,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.mur_avet.50"
+              "text": "sala.mur_avet.50",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Ajup"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -791,7 +906,7 @@
           },
           {
             "var": "fase",
-            "op": "==",
+            "op": ">=",
             "value": 7
           }
         ]
@@ -930,7 +1045,7 @@
           },
           {
             "var": "fase",
-            "op": "==",
+            "op": ">=",
             "value": 7
           }
         ]
@@ -1013,7 +1128,7 @@
           },
           {
             "var": "fase",
-            "op": "==",
+            "op": ">=",
             "value": 7
           }
         ]

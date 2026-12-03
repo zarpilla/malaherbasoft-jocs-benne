@@ -204,6 +204,26 @@
       "loop": false,
       "frameDuration": 90
     },
+    "FaU": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "AjupL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "AjupU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "FeinaL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "FeinaU": {
+      "loop": true,
+      "frameDuration": 170
+    },
     "MonjoIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -359,6 +379,202 @@
     "MonjoFaL": {
       "loop": false,
       "frameDuration": 90
+    },
+    "MonjoFaU": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "MonjoAjupL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "MonjoAjupU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "MonjoFeinaL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "MonjoFeinaU": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "HabitIdleL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "HabitIdleD": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "HabitIdleU": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "HabitIdleDL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "HabitIdleUL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "HabitWalkL": {
+      "loop": true,
+      "frameDuration": 90
+    },
+    "HabitWalkD": {
+      "loop": true,
+      "frameDuration": 100
+    },
+    "HabitWalkU": {
+      "loop": true,
+      "frameDuration": 100
+    },
+    "HabitWalkDL": {
+      "loop": true,
+      "frameDuration": 90
+    },
+    "HabitWalkUL": {
+      "loop": true,
+      "frameDuration": 90
+    },
+    "HabitTalkL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "HabitTalkD": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "HabitTalkU": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "HabitTalkDL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "HabitTalkUL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "HabitBlinkL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "HabitBlinkD": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "HabitBlinkDL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "HabitLookD": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "HabitLookDL": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "HabitPosaL": {
+      "loop": false
+    },
+    "HabitPosaD": {
+      "loop": false
+    },
+    "HabitPosaU": {
+      "loop": false
+    },
+    "HabitPosaDL": {
+      "loop": false
+    },
+    "HabitPosaUL": {
+      "loop": false
+    },
+    "HabitPesAD": {
+      "loop": false
+    },
+    "HabitPesAU": {
+      "loop": false
+    },
+    "HabitPesADL": {
+      "loop": false
+    },
+    "HabitPesAUL": {
+      "loop": false
+    },
+    "HabitPesBD": {
+      "loop": false
+    },
+    "HabitPesBU": {
+      "loop": false
+    },
+    "HabitPesBDL": {
+      "loop": false
+    },
+    "HabitPesBUL": {
+      "loop": false
+    },
+    "HabitPesCD": {
+      "loop": false
+    },
+    "HabitPesCU": {
+      "loop": false
+    },
+    "HabitPesCDL": {
+      "loop": false
+    },
+    "HabitPesCUL": {
+      "loop": false
+    },
+    "HabitGiraAL": {
+      "loop": false
+    },
+    "HabitGiraAD": {
+      "loop": false
+    },
+    "HabitGiraAU": {
+      "loop": false
+    },
+    "HabitGiraADL": {
+      "loop": false
+    },
+    "HabitGiraAUL": {
+      "loop": false
+    },
+    "HabitGiraBL": {
+      "loop": false
+    },
+    "HabitGiraBDL": {
+      "loop": false
+    },
+    "HabitFaL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "HabitFaU": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "HabitAjupL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "HabitAjupU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "HabitFeinaL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "HabitFeinaU": {
+      "loop": true,
+      "frameDuration": 170
     }
   },
   "defaultVerb": "look",

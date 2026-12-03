@@ -68,6 +68,26 @@
       "loop": true,
       "frameDuration": 650
     },
+    "WalkL": {
+      "loop": true,
+      "frameDuration": 127
+    },
+    "WalkD": {
+      "loop": true,
+      "frameDuration": 132
+    },
+    "WalkU": {
+      "loop": true,
+      "frameDuration": 132
+    },
+    "WalkDL": {
+      "loop": true,
+      "frameDuration": 127
+    },
+    "WalkUL": {
+      "loop": true,
+      "frameDuration": 127
+    },
     "TalkL": {
       "loop": true,
       "frameDuration": 140
@@ -185,6 +205,10 @@
     },
     "GiraBDL": {
       "loop": false
+    },
+    "CreuD": {
+      "loop": false,
+      "frameDuration": 300
     }
   },
   "defaultVerb": "talkTo",

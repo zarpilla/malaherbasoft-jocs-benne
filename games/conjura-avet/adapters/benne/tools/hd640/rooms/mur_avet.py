@@ -29,8 +29,9 @@ from hd640.rooms.avet_comu import Estat, CAM, HOR, CAMY, p, diff
 
 LIGHT = None
 
-BASE = Estat(llum='pluja', extres=('abeurador', 'primer_pla'))
-APARTADES = Estat(llum='pluja', branques='apartades', extres=BASE.extres)
+BASE = Estat(llum='pluja', branca_trencada=True, extres=('abeurador', 'primer_pla'))
+APARTADES = Estat(llum='pluja', branques='apartades', branca_trencada=True, extres=BASE.extres)
+SENSE_BRANCA = Estat(llum='pluja', branques='apartades', extres=BASE.extres)
 MATI = Estat(llum='sol', branques='apartades', faristol=True, branca_trencada=True, cera_agafada=True,
              extres=BASE.extres)
 
@@ -89,14 +90,14 @@ def _poble_frames():
 
 PROPS = {
     'branques_apartades': _prop(APARTADES, BASE),
-    'cera_agafada': _prop(Estat(llum='pluja', branques='apartades', cera_agafada=True, extres=BASE.extres), APARTADES),
+    'cera_agafada': _prop(Estat(llum='pluja', branques='apartades', branca_trencada=True, cera_agafada=True, extres=BASE.extres), APARTADES),
     'llum_mati': _ple(MATI),
     'poble_aplegant': lambda pc: pc.img.alpha_composite(_poble_frames()[0]),
-    'branca_trencada': _prop(Estat(llum='pluja', branques='apartades', branca_trencada=True, extres=BASE.extres), APARTADES),
-    'cera': _prop(Estat(llum='pluja', branques='apartades', cera=True, extres=BASE.extres), APARTADES),
-    'faristol': _prop(Estat(llum='pluja', faristol=True, extres=BASE.extres), BASE),
-    'ordre': _prop(Estat(llum='pluja', faristol=True, ordre=True, extres=BASE.extres),
-                   Estat(llum='pluja', faristol=True, extres=BASE.extres)),
+    'branca_trencada': _prop(APARTADES, SENSE_BRANCA),
+    'cera': _prop(Estat(llum='pluja', branques='apartades', branca_trencada=True, cera=True, extres=BASE.extres), APARTADES),
+    'faristol': _prop(Estat(llum='pluja', branca_trencada=True, faristol=True, extres=BASE.extres), BASE),
+    'ordre': _prop(Estat(llum='pluja', branca_trencada=True, faristol=True, ordre=True, extres=BASE.extres),
+                   Estat(llum='pluja', branca_trencada=True, faristol=True, extres=BASE.extres)),
 }
 
 
@@ -199,18 +200,18 @@ GEOMETRIA = {
     'things': {
         'absis': {'rect': _rect(_ABSIS, 2), 'walk': _p(250, 628)},
         'mur': {'rect': (0, 132, 34, 178), 'walk': (14, 224)},
-        'abeurador': {'rect': _rect(_caixa_abeurador(), 2), 'walk': _p(160, 520)},
+        'abeurador': {'rect': _rect(_caixa_abeurador(), 2), 'walk': (530, 234)},
         'avet': {'rect': (_rect(_ARRELS)[2] + 2, 0, _rect(_ABSIS)[0] - 4, 176), 'walk': _p(-40, 612)},
         'branques': {'rect': (24, 176, 232, 214), 'walk': (110, 223)},
-        'branca_trencada': {'rect': _rect([_BT0, _BT1], 10), 'walk': _p(-90, 596)},
+        'branca_trencada': {'rect': _rect([_BT0, _BT1, _BT1 * np.array((1, 0.3, 1))], 8), 'walk': _p(-66, 618)},
         'arrels': {'rect': _rect(_ARRELS)[:3] + (190,), 'walk': (124, 222)},
         # (el forat arriba a la vora esquerra, però allà la vora és el carrer: comença on s'acaba el carrer)
-        'forat': {'rect': (max(23, _rect(_FORAT)[0]),) + _rect(_FORAT)[1:], 'walk': (92, 223)},
+        'forat': {'rect': (max(23, _rect(_FORAT)[0]),) + _rect(_FORAT)[1:], 'walk': (148, 222)},
         # (més gran que la cera: s'ha de poder tocar amb el dit)
         'cera': {'rect': (round(_CERA_UV[0]) - 12, round(_CERA_UV[1]) - 9, round(_CERA_UV[0]) + 12, round(_CERA_UV[1]) + 8),
-                 'walk': (100, 223)},
-        'faristol': {'rect': _rect([_FAR + (-26, 0, 0), _FAR + (26, 80, 0)]), 'walk': _p(100, 485)},
-        'ordre': {'rect': _rect([_FAR + (-18, 52, 0), _FAR + (18, 76, 0)]), 'walk': _p(100, 485)},
+                 'walk': (128, 223)},
+        'faristol': {'rect': _rect([_FAR + (-26, 0, 0), _FAR + (26, 80, 0)]), 'walk': _p(-12, 485)},
+        'ordre': {'rect': _rect([_FAR + (-18, 52, 0), _FAR + (18, 76, 0)]), 'walk': _p(-12, 485)},
         # (el punt d'arribada, prou endins perquè qui hi arriba es vegi sencera)
         'carrer': {'rect': (0, 190, 22, 259), 'walk': (26, 242)},
         'cami_riu': {'rect': (35, 128, 84, 184), 'walk': (46, 222)},
@@ -218,8 +219,8 @@ GEOMETRIA = {
                            'walk': _p(410, 640)},
     },
     'spawns': {
-        'iri': _p(130, 455), 'vet': _p(-300, 455),
-        'ponc': _p(0, 500), 'sunifred': _p(-76, 530), 'ramon': _p(-130, 575), 'bonfill': _p(330, 616),
+        'iri': (560, 246), 'vet': _p(-300, 455),
+        'ponc': (440, 228), 'sunifred': (474, 222), 'ramon': (190, 218), 'bonfill': (228, 216),
     },
     'walkable': WALK,
     'forats': [_forat_abeurador()],

@@ -199,6 +199,10 @@
     },
     "GiraBDL": {
       "loop": false
+    },
+    "LlegeixD": {
+      "loop": true,
+      "frameDuration": 900
     }
   },
   "defaultVerb": "talkTo",

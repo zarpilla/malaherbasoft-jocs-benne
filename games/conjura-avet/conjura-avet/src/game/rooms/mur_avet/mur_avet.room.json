@@ -377,8 +377,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 92,
-        "y": 223
+        "x": 148,
+        "y": 222
       },
       "lookAtPoint": {
         "x": 101,
@@ -409,8 +409,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 455,
-        "y": 225
+        "x": 530,
+        "y": 234
       },
       "lookAtPoint": {
         "x": 523,
@@ -518,30 +518,30 @@
       "collider": {
         "points": [
           {
-            "x": 221,
-            "y": 120
+            "x": 242,
+            "y": 134
           },
           {
-            "x": 268,
-            "y": 120
+            "x": 291,
+            "y": 134
           },
           {
-            "x": 268,
-            "y": 214
+            "x": 291,
+            "y": 201
           },
           {
-            "x": 221,
-            "y": 214
+            "x": 242,
+            "y": 201
           }
         ]
       },
       "walkToPoint": {
-        "x": 254,
-        "y": 213
+        "x": 273,
+        "y": 210
       },
       "lookAtPoint": {
-        "x": 244,
-        "y": 214
+        "x": 266,
+        "y": 201
       },
       "description": "la branca trencada"
     },
@@ -576,7 +576,7 @@
         ]
       },
       "walkToPoint": {
-        "x": 100,
+        "x": 128,
         "y": 223
       },
       "lookAtPoint": {
@@ -616,7 +616,7 @@
         ]
       },
       "walkToPoint": {
-        "x": 411,
+        "x": 309,
         "y": 232
       },
       "lookAtPoint": {
@@ -656,7 +656,7 @@
         ]
       },
       "walkToPoint": {
-        "x": 411,
+        "x": 309,
         "y": 232
       },
       "lookAtPoint": {
@@ -732,8 +732,8 @@
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 446,
-      "y": 239,
+      "x": 560,
+      "y": 246,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -742,8 +742,8 @@
     {
       "instanceId": "ponc-1",
       "definition": "ponc/ponc.character.json",
-      "x": 320,
-      "y": 229,
+      "x": 440,
+      "y": 228,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -762,8 +762,8 @@
     {
       "instanceId": "sunifred-1",
       "definition": "sunifred/sunifred.character.json",
-      "x": 257,
-      "y": 223,
+      "x": 474,
+      "y": 222,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -772,8 +772,8 @@
     {
       "instanceId": "ramon-1",
       "definition": "ramon/ramon.character.json",
-      "x": 221,
-      "y": 216,
+      "x": 190,
+      "y": 218,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -782,8 +782,8 @@
     {
       "instanceId": "bonfill-1",
       "definition": "bonfill/bonfill.character.json",
-      "x": 556,
-      "y": 210,
+      "x": 228,
+      "y": 216,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

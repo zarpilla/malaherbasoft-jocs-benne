@@ -8,41 +8,41 @@
   },
   "walkSpeed": 96,
   "walkToPoint": {
-    "x": 38,
+    "x": 41,
     "y": 80
   },
   "talkPoint": {
-    "x": 16,
+    "x": 19,
     "y": -2
   },
   "feet": {
-    "x": 16,
+    "x": 19,
     "y": 80
   },
   "collider": {
     "points": [
       {
-        "x": 9,
+        "x": 12,
         "y": 2
       },
       {
-        "x": 23,
+        "x": 26,
         "y": 2
       },
       {
-        "x": 25,
+        "x": 28,
         "y": 42
       },
       {
-        "x": 23,
+        "x": 26,
         "y": 80
       },
       {
-        "x": 9,
+        "x": 12,
         "y": 80
       },
       {
-        "x": 7,
+        "x": 10,
         "y": 42
       }
     ]
@@ -67,6 +67,26 @@
     "IdleUL": {
       "loop": true,
       "frameDuration": 650
+    },
+    "WalkL": {
+      "loop": true,
+      "frameDuration": 109
+    },
+    "WalkD": {
+      "loop": true,
+      "frameDuration": 114
+    },
+    "WalkU": {
+      "loop": true,
+      "frameDuration": 114
+    },
+    "WalkDL": {
+      "loop": true,
+      "frameDuration": 109
+    },
+    "WalkUL": {
+      "loop": true,
+      "frameDuration": 109
     },
     "TalkL": {
       "loop": true,
@@ -191,6 +211,10 @@
     "DormD": {
       "loop": true,
       "frameDuration": 700
+    },
+    "AmagaD": {
+      "loop": false,
+      "frameDuration": 380
     }
   },
   "defaultVerb": "talkTo",

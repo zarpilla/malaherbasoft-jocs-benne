@@ -138,7 +138,7 @@ def destral(f):
     sparkle(f, 58, 5, ACER, 7.2)
 
 
-def olla(f):
+def olla(f, tapa=True):
     """L'olla del dinar: terrissa panxuda, la vora vidrada, dues nanses i una tapa de fusta."""
     def edges(y):
         t = (y - 8) / 25
@@ -155,8 +155,9 @@ def olla(f):
             for x in range(14, 51):
                 f.shade(x, y, -0.5, only=TERRA)
     f.ell(32, 8, 13.0, 2.6, VIDRAT, 3.4, amp=1.6, cont=(0.2, 0.8))         # la vora vidrada
-    f.ell(32, 6.4, 11.0, 2.2, WOOD, 4.0, amp=1.4, cont=(0.2, 0.8))         # la tapa
-    f.limb((32, 5), (32, 3), 1.6, 1.4, WOOD, 4.4, amp=1.2)
+    if tapa:
+        f.ell(32, 6.4, 11.0, 2.2, WOOD, 4.0, amp=1.4, cont=(0.2, 0.8))     # la tapa
+        f.limb((32, 5), (32, 3), 1.6, 1.4, WOOD, 4.4, amp=1.2)
     for sx in (-1, 1):                                                      # les nanses
         cx = 32 + sx * 20
         for a in range(0, 181, 15):
@@ -178,15 +179,13 @@ def _pot_fusta(f, cx=30, top=12, bot=33, rx=10):
 
 
 def pot_resina(f):
-    """El pot de resina: un potet de fusta ple de resina d'ambre que vessa per la vora i regalima, amb el bastó."""
-    _pot_fusta(f)
-    f.limb((36, 12), (50, 1), 1.2, 1.0, PALE, 3.4, amp=1.4, cont=(0.2, 0.8))   # el bastó
-    f.ell(30, 12, 10.6, 3.2, RESINA, 3.4, amp=2.2, cont=(0.2, 0.9))         # la resina, plena
-    for (x, y0, n) in ((22, 13, 7), (27, 14, 4), (37, 13, 10)):             # els regalims
+    """El pot de resina: la mateixa olla del dinar, sense la tapa, plena de resina d'ambre que regalima per fora."""
+    olla(f, tapa=False)
+    f.ell(32, 7.6, 11.4, 2.2, RESINA, 3.6, amp=2.2, cont=(0.2, 0.9))        # la resina, plena
+    for (x, y0, n) in ((24, 9, 8), (30, 10, 4), (40, 9, 12)):               # els regalims
         f.limb((x, y0), (x, y0 + n), 1.3, 1.0, RESINA, 4.0, amp=1.8)
         f.ell(x, y0 + n + 0.6, 1.5, 1.5, RESINA, 4.2, amp=1.8)
-    f.limb((36, 12), (39, 9), 1.4, 1.2, RESINA, 4.4, amp=1.6)              # la resina enganxada al bastó
-    sparkle(f, 26, 10, RESINA, 5.4)
+    sparkle(f, 28, 7, RESINA, 5.4)
 
 
 def pegot(f):

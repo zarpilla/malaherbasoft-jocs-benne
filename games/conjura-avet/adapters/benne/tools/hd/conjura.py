@@ -613,7 +613,7 @@ def monjo(base, bot=81, flare=3.6, r=8.6, prop=None):
 
 
 IRI_MONJO = monjo(IRI, bot=81, flare=3.6, prop=Prop(tronc=1.02, cames=1.08, ample=1.04))
-VET_MONJO = monjo(VET, bot=83, flare=5.0, r=8.8, prop=Prop(tronc=0.98, cames=0.98, ample=1.0))
+VET_MONJO = monjo(VET, bot=81, flare=4.2, r=8.8, prop=Prop(tronc=0.98, cames=0.98, ample=1.0))
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1292,6 +1292,8 @@ POSTURES = {
 for _c, _cap in {'ingilberga': (0, -0.5), 'ponc': (0, -0.8), 'sanca': (0, 0), 'arnulf': (0, 0.8), 'Monjovet': (0, 0.4)}.items():
     POSTURES[_c] = tuple({**o, 'cap': _cap} for o in POSTURES[_c])
 
+POSTURES['Habitiri'], POSTURES['Habitvet'] = POSTURES['Monjoiri'], POSTURES['Monjovet']
+
 # De perfil, la roba que feia un prestatge davant del coll (`pendent`).
 PENDENT = ('sanca',)
 # Cada quant es giren, quiets (draw_characters.py, CADA_QUANT): qui no hi és, normal.
@@ -1311,14 +1313,87 @@ def amb_postura(cid, spec, prefix=''):
         'gest': C.sobre_els_peus(gest, mig), 'a': a, 'b': b, 'sense_mirall': cid in SENSE_MIRALL}
 
 
+# ─── Gestos d'una escena (etiquetes soltes, com la BeuD) ────────────────────
+
+def bonfill_llegeix(k=0):
+    """En Bonfill aguanta el salconduit del revés (etiqueta `LlegeixD`; tasca 597): el segell, a dalt."""
+    spec = amb_postura('bonfill', BONFILL)[0]
+
+    def pose(p):
+        p.elbow[0], p.wrist[0] = (9.6, 40.0), (17.6, 37.4 - 0.4 * k)
+
+    def full(fg, p, s):
+        wx, wy = p.wrist[0]
+        x, y = wx + 2.4, wy - 3.4
+        fg.poly([(x - 5.0, y - 5.4), (x + 5.0, y - 5.8), (x + 5.4, y + 4.6), (x - 4.6, y + 5.0)], LLI, 3.6, amp=0.5, cont=(0.0, 0.5))
+        for q in range(4):
+            fg.line(x - 3.2, y - 1.4 + q * 1.7, x + (3.0 if q % 2 else 1.6), y - 1.5 + q * 1.7, CUIR, 2.0)
+        fg.ell(x + 1.8, y - 3.8, 1.3, 1.2, SEGELL, 3.0, amp=0.6)                  # el segell, a dalt: és del revés
+        fg.ell(wx - 1.0, wy, 1.9, 2.1, s['skin'], 2.9, amp=1.2)
+    b = {**spec, 'pose': pose, 'hooks': {**spec['hooks'], 'hair': hooks(spec['hooks']['hair'], full)}}
+    return figura(b, 'D')
+
+
+SEGELL = M((60, 6, 10), (104, 12, 16), (150, 22, 22), (196, 40, 32), (230, 80, 60), (250, 140, 120))
+
+
+def _mans_a(cid, spec, punts, talk=False):
+    """De cara, amb les mans on diu `punts` ({braç: (colze, mà)})."""
+    s = amb_postura(cid, spec)[0]
+
+    def pose(p):
+        for i, (e, w) in punts.items():
+            p.elbow[i], p.wrist[i] = e, w
+
+    def ma(fg, p, sp):                                                             # la mà, per sobre del cos i de la cara
+        for i in punts:
+            x, y = p.wrist[i]
+            if abs(x - 24.5) < 8 and y < 44:
+                fg.ell(x, y, 1.9, 2.1, sp['skin'], 2.9, amp=1.2)
+    h = s.get('hooks', {})
+    return figura({**s, 'pose': pose, 'hooks': {**h, 'hair': hooks(h['hair'], ma) if 'hair' in h else ma}}, 'D', talk=talk)
+
+
+_CREU = [((38.0, 34.0), (27.6, 21.0)), ((37.4, 40.0), (25.6, 41.0)), ((37.0, 38.6), (18.4, 33.6)), ((38.6, 39.0), (31.4, 33.4)),
+         ((37.6, 40.4), (25.6, 38.0))]
+CREU = len(_CREU)
+
+
+def sanca_creu(k=0):
+    """La Sança se senya (etiqueta `CreuD`; tasca 640): front, pit, una espatlla, l'altra i les mans al pit."""
+    return _mans_a('sanca', SANCA, {1: _CREU[k]})
+
+
+AMAGA = 4
+
+
+def sunifred_amaga(k=0):
+    """En Sunifred ensenya les mans un moment i se les amaga a les mànigues (etiqueta `AmagaD`; tasca 640)."""
+    obre = (1.0, 1.0, 0.5, 0.0)[k]
+    if obre == 0:
+        return figura(amb_postura('sunifred', SUNIFRED)[0], 'D')
+    return _mans_a('sunifred', SUNIFRED, {0: ((11.6 - obre, 40.0), (20.6 - 5.0 * obre, 45.6 - 5.0 * obre)),
+                                          1: ((37.4 + obre, 40.0), (28.4 + 5.0 * obre, 45.6 - 5.0 * obre))})
+
+
 # ═══════════════════════════════════════════════════════════════════════════
 #  Tot el repartiment
 # ═══════════════════════════════════════════════════════════════════════════
 
+# L'hàbit amb la caputxa baixada i sense la barba (el judici, quan es descobreixen; tasca 640): la cara i el cabell de
+# sempre, amb el capull de roba al coll.
+def _descobert(base, m):
+    h = {k: v for k, v in m['hooks'].items() if k not in ('hair', 'face_q')}
+    return {**m, 'lip': base.get('lip', m['lip']), 'hooks': {**{k: v for k, v in base['hooks'].items()
+            if k in ('hair', 'hair_back', 'face_q')}, **h}}
+
+
+IRI_HABIT, VET_HABIT = _descobert(IRI, IRI_MONJO), _descobert(VET, VET_MONJO)
+
 # {id: {prefix de la roba: spec}}
 PERSONES = {
-    'iri': {'': IRI, 'Monjo': IRI_MONJO},
-    'vet': {'': VET, 'Monjo': VET_MONJO},
+    'iri': {'': IRI, 'Monjo': IRI_MONJO, 'Habit': IRI_HABIT},
+    'vet': {'': VET, 'Monjo': VET_MONJO, 'Habit': VET_HABIT},
     'ingilberga': {'': INGILBERGA},
     'gueraula': {'': GUERAULA},
     'ponc': {'': PONC},

@@ -68,6 +68,26 @@
       "loop": true,
       "frameDuration": 650
     },
+    "WalkL": {
+      "loop": true,
+      "frameDuration": 111
+    },
+    "WalkD": {
+      "loop": true,
+      "frameDuration": 116
+    },
+    "WalkU": {
+      "loop": true,
+      "frameDuration": 116
+    },
+    "WalkDL": {
+      "loop": true,
+      "frameDuration": 111
+    },
+    "WalkUL": {
+      "loop": true,
+      "frameDuration": 111
+    },
     "TalkL": {
       "loop": true,
       "frameDuration": 140
