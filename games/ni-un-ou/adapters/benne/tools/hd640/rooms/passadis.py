@@ -42,7 +42,7 @@ XP = 570                                           # al dibuix pla, on comença 
 ZP = 262                                           # a la paret de proa, la z on cau la x 570 del dibuix pla
 XL = -300                                          # on s'acaba el passadís per popa (fora de la pantalla)
 HOLE = (472, 552, 254, 292)                        # el pou de l'escala de baix: x0, x1, z0, z1
-TROLLEY = (232, 214, 50, 30, 0.32)                 # el carretó de la cuina: x, z, llarg, ample, gir
+TROLLEY = (404, 62, 50, 30, 0.32)                 # el carretó de la cuina: x, z, llarg, ample, gir
 BUCKET = (92, 262)                                 # la galleda de la fregona (x, z)
 
 
@@ -460,10 +460,10 @@ GEOMETRIA = {
 
 # Coses per mirar (tasca 061), en píxels de pantalla.
 GEOMETRIA['things'].update({
-    'carreto': {'rect': (238, 152, 288, 200), 'walk': (262, 212)},
+    'carreto': {'rect': (446, 168, 500, 232), 'walk': (404, 206)},
     'rellotge_paret': {'rect': (272, 96, 289, 111), 'walk': (302, 174)},
     'extintor': {'rect': (122, 128, 138, 162), 'walk': (130, 196)},
     'estora': {'rect': (68, 228, 116, 248), 'walk': (92, 230)},
     'paperera': {'rect': (122, 180, 145, 204), 'walk': (132, 216)},
-    'caixa': {'rect': (530, 133, 607, 185), 'walk': (512, 178)},
+    'caixa': {'rect': (550, 133, 607, 185), 'walk': (506, 176)},
 })

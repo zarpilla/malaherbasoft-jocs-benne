@@ -221,8 +221,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 82,
-        "y": 224
+        "x": 111,
+        "y": 228
       },
       "lookAtPoint": {
         "x": 109,
@@ -254,7 +254,7 @@
         }
       ],
       "walkToPoint": {
-        "x": 340,
+        "x": 352,
         "y": 224
       },
       "lookAtPoint": {
@@ -633,6 +633,28 @@
       },
       "zIndex": 29,
       "baseline": 999
+    },
+    {
+      "id": "cadenat_terra",
+      "tag": "cadenat_terra",
+      "animations": {
+        "cadenat_terra": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "escotilla_oberta",
+      "tag": "escotilla_oberta",
+      "animations": {
+        "escotilla_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

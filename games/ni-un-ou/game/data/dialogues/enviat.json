@@ -12,7 +12,19 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.enviat.enviat.2"
+          "text": "dlg.enviat.enviat.2",
+          "stage": [
+            {
+              "prop": "guardacostes",
+              "visible": true
+            }
+          ],
+          "stageAfter": [
+            {
+              "prop": "guardacostes",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "capitana",
@@ -24,6 +36,20 @@
           "effects": [
             {
               "setFlag": "rumb_galway"
+            }
+          ]
+        },
+        {
+          "who": "narrator",
+          "text": "dlg.enviat.enviat.9",
+          "stage": [
+            {
+              "who": "iri",
+              "walk": "boca"
+            },
+            {
+              "who": "iri",
+              "face": "U"
             }
           ]
         },

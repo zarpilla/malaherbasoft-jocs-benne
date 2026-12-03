@@ -23,6 +23,7 @@ import hd640  # noqa: F401  (abans que cap hd.rooms: posa la llibreria a 640×36
 import functools
 import math
 
+from PIL import Image
 from hd.pix import Light, Canvas, W, H, hr, mix, IRON
 from hd.rooms.comu import _diff
 from hd.rooms.exterior import arenga, fbm, smooth, sheer, STEELX, ROPE, HULLN, REDH
@@ -51,7 +52,8 @@ TAULA_H, TAULA_Z = 48.0, (-46.0, -10.0)     # la taula llarga: alçada i fondàr
 TAULES = ((-150.0, 0.0, 0.025), (0.0, 150.0, -0.02))   # x0, x1 i el gir de cadascuna
 SEU_Z = 8.0                                 # on són els peus de qui seu darrere la taula
 SEIENTS = {'capitana': -122.0, 'nadia': -62.0, 'marcel': -2.0, 'tomas': 58.0}
-IRI, VET = (-167.0, -6.0), (178.0, -92.0)
+IRI, VET = (157.0, -66.0), (190.0, -72.0)   # dretes totes dues a la punta de la dreta, a prop l'una de l'altra (516)
+ROBA = [(28, 38, 62), (46, 62, 94), (70, 90, 126), (98, 120, 156), (130, 152, 184), (164, 184, 208), (196, 212, 228)]
 DIU = (116.0, -28.0)                        # en Diu, dret damunt la taula, a la punta de la dreta (ningú al darrere)
 TV_C, TV_W, TV_H, TV_D = (-202.0, 174.0, 43.0), 76.0, 49.0, 12.0
 TV_ANG = 0.32                               # la tele, girada cap a la colla (i cap a nosaltres)
@@ -436,18 +438,20 @@ def _taula(e):
 
         def P(lx, y, lz, a=a, cx=cx):
             return _l(lx, lz, y, a, cx)
-        for lx in (-w / 2 + 6, w / 2 - 6):
-            for lz in (-D / 2 + 5, D / 2 - 5):
-                Q = P(lx, 0, lz)
-                e.caixa('taula', Q[0] - 1.5, Q[0] + 1.5, 0, TAULA_H - 3, Q[2] - 1.5, Q[2] + 1.5, TABLER, 2.6)
+        for lx in (-w / 2 + 6, w / 2 - 6):                           # les potes, que només treuen el peu per sota de les estovalles
+            Q = P(lx, 0, -D / 2 + 5)
+            e.caixa('taula', Q[0] - 1.5, Q[0] + 1.5, 0, 12, Q[2] - 1.5, Q[2] + 1.5, TABLER, 2.6)
+        # les estovalles, fins gairebé a terra: tapen les cames de qui seu al darrere (516)
+        def roba(s, t, Q, w=w):
+            v = 3.9 + 0.7 * math.sin(s * 0.42 + math.sin(s * 0.09) * 2) * min(1.0, t / 14) - t * 0.012
+            return v - (1.3 if 4 < t % 40 < 7 and t > 28 else 0)
+        e.quad('taula', P(-w / 2 - 1, TAULA_H, D / 2), P(-w / 2 - 1, TAULA_H, -D / 2 - 1), P(-w / 2 - 2, 9, -D / 2 - 3),
+               P(-w / 2 - 2, 9, D / 2), ramp=ROBA, lvl=lambda s, t, Q: roba(s + 9, t, Q) + 0.2)
+        e.quad('taula', P(-w / 2 - 1, TAULA_H, -D / 2 - 1), P(w / 2 + 1, TAULA_H, -D / 2 - 1), P(w / 2 + 2, 9, -D / 2 - 4),
+               P(-w / 2 - 2, 9, -D / 2 - 4), ramp=ROBA, lvl=roba)
         # el sobre: la cara de dalt (fora de la capa del davant: en Diu s'hi enfila) i el cantell
         e.quad('taula_dalt', P(-w / 2, TAULA_H, D / 2), P(w / 2, TAULA_H, D / 2), P(w / 2, TAULA_H, -D / 2),
-               P(-w / 2, TAULA_H, -D / 2), ramp=WOOD,
-               lvl=lambda s, t, Q: 5.0 + (hr(int(s // 7), int(t // 2), 58) - 0.5) * 0.6 - (1.0 if s % 75 < 1 else 0))
-        e.quad('taula', P(-w / 2, TAULA_H, -D / 2), P(w / 2, TAULA_H, -D / 2), P(w / 2, TAULA_H - 4, -D / 2),
-               P(-w / 2, TAULA_H - 4, -D / 2), ramp=WOOD, lvl=lambda s, t, Q: 4.4 - t * 0.5)
-        e.quad('taula', P(-w / 2, TAULA_H, D / 2), P(-w / 2, TAULA_H, -D / 2), P(-w / 2, TAULA_H - 4, -D / 2),
-               P(-w / 2, TAULA_H - 4, D / 2), ramp=WOOD, lvl=5.2)
+               P(-w / 2, TAULA_H, -D / 2), ramp=ROBA, lvl=lambda s, t, Q: 4.2 + (hr(int(s // 7), int(t // 2), 58) - 0.5) * 0.3)
     img, _ = _pla()
     # tasses amb el plat i la cullereta
     for i, lx in enumerate(CUPS):
@@ -585,7 +589,23 @@ def _amb_capa(capa):
     return img
 
 
-PROPS = {'tele_apagada': tele_apagada}
+def diu_tele(cv):
+    """En Diu enfilat a la tele, amb el cable a la boca (515): el full del personatge, a la seva mida."""
+    import json
+    from pathlib import Path
+    art = Path(__file__).resolve().parents[3] / 'placeholder-art' / 'diu'
+    d = json.loads((art / 'diu.json').read_text())
+    fr = d['frames'] if isinstance(d['frames'], list) else list(d['frames'].values())
+    f = fr[next(t['from'] for t in d['meta']['frameTags'] if t['name'] == 'IdleL')]['frame']
+    im = Image.open(art / 'diu.png').convert('RGBA').crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
+    x, y = 92, 48
+    cv.img.alpha_composite(im, (x - im.width // 2, y - im.height))
+    cv.P = cv.img.load()
+    cv.line(x - 13, y - 12, x - 18, y - 4, [(14, 14, 18)], 0, lit=0)
+    cv.line(x - 18, y - 4, x - 30, y + 4, [(14, 14, 18)], 0, lit=0)
+
+
+PROPS = {'tele_apagada': tele_apagada, 'diu_tele': diu_tele}
 
 
 def _frames():

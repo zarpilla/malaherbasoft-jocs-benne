@@ -1407,6 +1407,21 @@
           }
         ]
       }
+    },
+    "rele_ma": {
+      "visibleIf": {
+        "all": [
+          {
+            "var": "escena",
+            "op": "==",
+            "value": 9
+          },
+          {
+            "flag": "rele_posat",
+            "is": false
+          }
+        ]
+      }
     }
   }
 }

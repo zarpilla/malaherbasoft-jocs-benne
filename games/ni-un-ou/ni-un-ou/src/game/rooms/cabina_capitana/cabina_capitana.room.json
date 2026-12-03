@@ -18,16 +18,20 @@
         "active": true,
         "points": [
           {
-            "x": 175,
-            "y": 152
+            "x": 172,
+            "y": 160
           },
           {
-            "x": 190,
-            "y": 166
+            "x": 180,
+            "y": 176
           },
           {
-            "x": 358,
-            "y": 170
+            "x": 356,
+            "y": 177
+          },
+          {
+            "x": 372,
+            "y": 168
           },
           {
             "x": 379,
@@ -91,29 +95,29 @@
       "zIndex": 1,
       "points": [
         {
-          "x": 217,
-          "y": 111
+          "x": 208,
+          "y": 118
         },
         {
-          "x": 267,
-          "y": 111
+          "x": 262,
+          "y": 118
         },
         {
-          "x": 267,
-          "y": 120
+          "x": 262,
+          "y": 128
         },
         {
-          "x": 217,
-          "y": 120
+          "x": 208,
+          "y": 128
         }
       ],
       "walkToPoint": {
-        "x": 232,
-        "y": 174
+        "x": 174,
+        "y": 182
       },
       "lookAtPoint": {
-        "x": 242,
-        "y": 120
+        "x": 235,
+        "y": 128
       }
     },
     {
@@ -123,29 +127,29 @@
       "zIndex": 2,
       "points": [
         {
-          "x": 278,
-          "y": 111
+          "x": 274,
+          "y": 117
         },
         {
-          "x": 307,
-          "y": 111
+          "x": 306,
+          "y": 117
         },
         {
-          "x": 307,
-          "y": 120
+          "x": 306,
+          "y": 128
         },
         {
-          "x": 278,
-          "y": 120
+          "x": 274,
+          "y": 128
         }
       ],
       "walkToPoint": {
-        "x": 287,
-        "y": 175
+        "x": 283,
+        "y": 188
       },
       "lookAtPoint": {
-        "x": 292,
-        "y": 120
+        "x": 290,
+        "y": 128
       }
     },
     {
@@ -284,19 +288,7 @@
         "davant_escriptori": {}
       },
       "zIndex": 20,
-      "baseline": 165
-    },
-    {
-      "id": "davant_cadira",
-      "tag": "davant_cadira",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_cadira": {}
-      },
-      "zIndex": 22,
-      "baseline": 172
+      "baseline": 176
     },
     {
       "id": "davant",
@@ -307,8 +299,31 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 34,
+      "zIndex": 32,
       "baseline": 999
+    },
+    {
+      "id": "pagina",
+      "tag": "pagina",
+      "animations": {
+        "pagina": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "pagina__davant_escriptori",
+      "tag": "pagina__davant_escriptori",
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "pagina__davant_escriptori": {}
+      },
+      "zIndex": 21,
+      "baseline": 176
     }
   ],
   "characters": [
@@ -335,8 +350,8 @@
     {
       "instanceId": "capitana-1",
       "definition": "capitana/capitana.character.json",
-      "x": 289,
-      "y": 146,
+      "x": 286,
+      "y": 154,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -362,8 +377,8 @@
         "intensity": 0.7
       },
       {
-        "x": 339,
-        "y": 92,
+        "x": 340,
+        "y": 97,
         "radius": 120,
         "color": "#ffdc96",
         "intensity": 0.6

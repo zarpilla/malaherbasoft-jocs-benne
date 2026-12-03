@@ -410,9 +410,30 @@
   },
   "fosc": [
     {
-      "$comment": "Escena 9: en Bastida ha tret el relé del generador. A dins, sense llum fins que el torna a posar (les mateixes sales que amb_fosc).",
+      "$comment": "Aquestes dues ja tenen el decorat `fosc` (amb els llums d'emergència), que també tapa els personatges: només una mica més.",
       "rooms": [
         "sala_maquines",
+        "pont"
+      ],
+      "if": {
+        "all": [
+          {
+            "var": "escena",
+            "op": "==",
+            "value": 9
+          },
+          {
+            "flag": "rele_posat",
+            "is": false
+          }
+        ]
+      },
+      "alpha": 0.12,
+      "color": "#04070f"
+    },
+    {
+      "$comment": "Escena 9: en Bastida ha tret el relé del generador. A dins, sense llum fins que el torna a posar (les mateixes sales que amb_fosc).",
+      "rooms": [
         "sala_bombes",
         "taller",
         "rebost",
@@ -426,7 +447,6 @@
         "infermeria",
         "laboratori",
         "cabina_capitana",
-        "pont",
         "sala_radio"
       ],
       "if": {

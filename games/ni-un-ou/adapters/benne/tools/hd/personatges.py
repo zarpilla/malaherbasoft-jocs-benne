@@ -776,6 +776,26 @@ def juana_llegeix(talk=False, closed=False, pagina=False):
     return im
 
 
+def juana_bossa(talk=False, closed=False):
+    """Com a la llitera, amb la bossa segellada de la Mostra 7 a la falda (502)."""
+    im = juana_llitera(talk, closed).copy()
+    k = im.width / 49
+    d = ImageDraw.Draw(im)
+
+    def pol(pts, c):
+        d.polygon([(x * k, (y - 8) * k) for x, y in pts], fill=c + (255,))
+    pol([(21.4, 43), (26.4, 43), (26.4, 48), (21.4, 48)], (134, 44, 36))                    # (la mà que tanca la manta, aquí no)
+    pol([(14, 38), (28, 37), (29, 50), (13, 51)], (150, 172, 180))                          # la bossa
+    pol([(15, 40), (27, 39), (28, 49), (14, 50)], (118, 142, 150))
+    pol([(14, 38), (28, 37), (28, 38.6), (14, 39.6)], (232, 240, 244))                       # el tancament
+    pol([(17, 42), (25, 42), (25, 49), (17, 49)], (84, 62, 42))                              # el pot de fang
+    pol([(16.6, 41), (25.4, 41), (25.4, 42.8), (16.6, 42.8)], (226, 226, 220))
+    pol([(18.4, 44.4), (23.6, 44.4), (23.6, 47), (18.4, 47)], (236, 232, 214))               # l'etiqueta
+    pol([(10.5, 45), (14.5, 45), (14.5, 48), (10.5, 48)], (222, 170, 144))                  # els dits
+    pol([(27.5, 43.5), (31.5, 43.5), (31.5, 46.5), (27.5, 46.5)], (222, 170, 144))
+    return im
+
+
 def bastida_llitera(talk=False):
     """En Bastida assegut a la vora de la llitera, en 3/4, com la Juana (sense manta)."""
     spec = BASTIDA_ROBA['']

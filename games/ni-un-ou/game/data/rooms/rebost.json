@@ -83,10 +83,6 @@
             {
               "who": "narrator",
               "text": "sala.rebost.nota2"
-            },
-            {
-              "who": "player",
-              "text": "sala.rebost.nota3"
             }
           ],
           "effects": [
@@ -97,7 +93,8 @@
             {
               "setFlag": "pla_fet"
             }
-          ]
+          ],
+          "dialogue": "paperets"
         },
         {
           "verb": [
@@ -294,10 +291,6 @@
             {
               "who": "narrator",
               "text": "sala.rebost.nota2"
-            },
-            {
-              "who": "player",
-              "text": "sala.rebost.nota3"
             }
           ],
           "effects": [
@@ -308,7 +301,8 @@
             {
               "setFlag": "pla_fet"
             }
-          ]
+          ],
+          "dialogue": "paperets"
         },
         {
           "verb": [

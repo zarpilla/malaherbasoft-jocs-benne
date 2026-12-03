@@ -289,7 +289,36 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "dlg.capitana.registre.1"
+          "text": "dlg.capitana.registre.1",
+          "stage": [
+            {
+              "prop": "pagina",
+              "visible": false
+            },
+            {
+              "who": "vet",
+              "walk": {
+                "x": 208,
+                "y": 182
+              }
+            },
+            {
+              "who": "vet",
+              "face": "R"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa"
+            },
+            {
+              "prop": "pagina",
+              "visible": true
+            },
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "narrator",

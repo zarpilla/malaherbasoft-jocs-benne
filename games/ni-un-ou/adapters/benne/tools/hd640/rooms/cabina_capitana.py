@@ -39,7 +39,7 @@ HW = FY - PL.CEIL_H                                # l'alçada de les parets (17
 XL = 160                                           # al dibuix pla, la cantonada: a l'esquerra, la paret de la porta
 XR = 640                                           # la paret de la dreta
 ZN = -260
-DESK = (150, 222, 187, 50, FY - PL.DESK[1] - 6, 0.16)   # l'escriptori: x, z del centre, ample, fons, alçada, gir
+DESK = (158, 186, 187, 50, FY - PL.DESK[1] - 6, 0.16)   # l'escriptori: x, z del centre, ample, fons, alçada, gir
 BUNK = (PL.DESK[2] - XL + 30, 637 - XL, 66, FY - 160)   # la llitera: x0, x1, fons, alçada del matalàs
 LAMPS = ((PL.LAMPS[0][0] - XL + 40, 200), (PL.LAMPS[1][0] - XL, 150))
 
@@ -181,6 +181,22 @@ BUNK_BOX = (PL.DESK[2] + 16, 179, 638, FY + 6)                             # el 
 LAMP_BOX = (612, 132, 630, 152)                                            # el llum de lectura
 
 
+def _davant_desk(s, t, P):
+    """El davant de l'escriptori, el que veu qui hi entra: tres plafons de teca amb motllura i el sòcol."""
+    w, h = DESK[2] - 4, DESK[4] - 5
+    v = 3.2 + math.sin(s * 0.05 + t * 0.6) * 0.2 + (fbm(s / 40, t / 5, 6) - 0.5) * 0.5
+    if t > h - 7:
+        return v - 1.2 + (1.4 if t < h - 6 else 0)
+    x, y = (s - 6) % ((w - 8) / 3), t - 8
+    pw, ph = (w - 8) / 3 - 4, h - 24
+    if 0 <= x <= pw and 0 <= y <= ph:
+        m = min(x, y, pw - x, ph - y)
+        if m < 1.4:
+            return v + (1.6 if x >= pw - 1.4 or y >= ph - 1.4 else -1.6)
+        return v + (0.5 if m > 6 else -0.3)
+    return v
+
+
 # ─── Les superfícies ────────────────────────────────────────────────────────
 
 def _terra(s, t, P):
@@ -298,12 +314,16 @@ def escena(cv, tex, estat=frozenset()):
     e.caixa('llitera', bx1 - 42, bx1 - 4, bh - 2, bh + 9, ZW - 40, ZW - 4, PAPERC, 4.2,
             cares={'dalt': {'ramp': PAPERC, 'lvl': lambda s, t, P: 4.6 - (1.0 if abs(s - 14 - t * 0.3) < 0.8 else 0)}})
     e.sprite('llitera', mob.crop(LAMP_BOX), (621 - LAMP_BOX[0], LAMP_BOX[3] - LAMP_BOX[1]), (_w(621), bh + 20, ZW - 2))
-    # l'escriptori, separat de la paret i girat: el davant (el dibuix pla), el sobre i el costat
+    # la cadira, darrere l'escriptori: el respatller, que surt per damunt de les espatlles de qui hi seu
+    chP = _desk_P(330, 0, dd + 34)
+    e.sprite('cadira', tex['cadira'].crop((CHAIR_BOX[0], CHAIR_BOX[1], CHAIR_BOX[2], 182)), (315 - CHAIR_BOX[0], 182 - CHAIR_BOX[1]),
+             (chP[0], 40, chP[2]), escala_img=1.15)
+    # l'escriptori, separat de la paret i girat: el davant, el sobre i el costat
     e.foscor('ombra_escriptori', *[_desk_P(fx, 0.6, lz) for fx, lz in ((PL.DESK[0] - 12, dd + 16), (PL.DESK[2] + 12, dd + 16),
                                                                          (PL.DESK[2] + 12, -14), (PL.DESK[0] - 12, -14))],
              lambda s, t: 0.6 * min(1.0, min(s, t, dw + 24 - s, dd + 30 - t) / 14))
     e.caixa_girada('escriptori', cx, cz, dw - 4, dd - 4, dh_ - 5, da, TEAK, 2.6,
-                   cares={'davant': {'tex': (mob, DESK_BOX)},
+                   cares={'davant': {'ramp': TEAK, 'lvl': _davant_desk},     # els calaixos i la cadira són de l'altra banda (504)
                           'esquerra': {'ramp': TEAK, 'lvl': lambda s, t, P: 3.4 + math.sin(t * 0.6 + s * 0.04) * 0.25},
                           'dreta': {'ramp': TEAK, 'lvl': 2.6}})
 
@@ -316,6 +336,9 @@ def escena(cv, tex, estat=frozenset()):
     for sid, bx, l0, l1 in (('contracte', CONTRACT_BOX, 6, 28), ('novella', NOVEL_BOX, 8, 26)):
         e.quad(sid, _desk_P(bx[0], dh_ + 0.6, l1), _desk_P(bx[2], dh_ + 0.6, l1), _desk_P(bx[2], dh_ + 0.6, l0),
                _desk_P(bx[0], dh_ + 0.6, l0), tex=(mob, bx))
+    if 'pagina' in estat:
+        e.quad('pagina', _desk_P(304, dh_ + 0.8, 34), _desk_P(327, dh_ + 0.8, 32), _desk_P(325, dh_ + 0.8, 8), _desk_P(301, dh_ + 0.8, 10),
+               ramp=PAPERC, lvl=lambda s, t, P: 2.4 if 3 < s < 20 and t > 4 and int(t) % 4 == 0 and hr(int(s) // 2, int(t)) > 0.25 else 5.2)
     e.sprite('tassa', mob.crop(CUP_BOX), (242 - CUP_BOX[0], 149 - CUP_BOX[1]), _desk_P(242, dh_, 22))
     e.sprite('foto', mob.crop(PHOTO_BOX), (375 - PHOTO_BOX[0], 149 - PHOTO_BOX[1]), _desk_P(375, dh_, 38))
     e.sprite('flexo', mob.crop(FLEXO_BOX), (PL.FLEXO[0] - FLEXO_BOX[0], PL.FLEXO[1] - FLEXO_BOX[1] + 2),
@@ -326,11 +349,6 @@ def escena(cv, tex, estat=frozenset()):
              _desk_P(PL.FLEXO[0] - 50, dh_ + 0.8, 0), (255, 220, 150),
              lambda s, t: 0.35 * max(0.0, 1 - math.hypot(s - 60, t - 26) / 60))
     del fP
-    # la cadira, davant l'escriptori (el dibuix pla, dret), amb la seva ombra
-    chP = _desk_P(315, 0, -26)
-    e.foscor('ombra_cadira', (chP[0] - 22, 0.7, chP[2] + 14), (chP[0] + 22, 0.7, chP[2] + 14), (chP[0] + 22, 0.7, chP[2] - 14),
-             (chP[0] - 22, 0.7, chP[2] - 14), lambda s, t: 0.6 * max(0.0, 1 - ((s - 22) / 22) ** 2 - ((t - 14) / 14) ** 2) * 1.6)
-    e.sprite('cadira', tex['cadira'].crop(CHAIR_BOX), (315 - CHAIR_BOX[0], 215 - CHAIR_BOX[1]), chP)
     # els llums del sostre
     lp = _llum_pla()
     for lx, lz in LAMPS:
@@ -381,8 +399,9 @@ def _decorat(*estat):
     return draw
 
 
-# Escenes 2 i 3: de dia, el vidre de l'ull de bou clar i la claror pel terra
-PROPS = {'ulls_dia': _decorat('dia')}
+# Escenes 2 i 3: de dia, el vidre de l'ull de bou clar i la claror pel terra. La pàgina del registre, al costat del
+# contracte, des que la Vet l'hi posa (504)
+PROPS = {'ulls_dia': _decorat('dia'), 'pagina': _decorat('pagina')}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────
@@ -430,13 +449,10 @@ def _pd(fx, lz, y=0.0):
     return _p(P[0], P[2], y)
 
 
-_CHAIR = _desk_P(315, 0, -26)
-
 FRONT = [
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 30},
-    {'id': 'davant_escriptori', 'mask': _amo({'escriptori', 'contracte', 'novella', 'tassa', 'foto', 'flexo'}),
+    {'id': 'davant_escriptori', 'variants': ('pagina',), 'mask': _amo({'escriptori', 'contracte', 'pagina', 'novella', 'tassa', 'foto', 'flexo'}),
      'baseline': _pd((PL.DESK[0] + PL.DESK[2]) / 2, -2)[1], 'zIndex': 20},
-    {'id': 'davant_cadira', 'mask': _amo({'cadira'}), 'baseline': _p(_CHAIR[0], _CHAIR[2])[1], 'zIndex': 20},
 ]
 
 
@@ -490,7 +506,7 @@ _V_FONS, _V_PROP = min(v for _, v in _WALK), max(v for _, v in _WALK)
 # Darrere l'escriptori no s'hi camina (tasca 316): si no, per parlar amb la Capitana, la Vet s'hi posava al costat,
 # com si hagués travessat l'escriptori. El contorn s'atura al davant de l'escriptori. (La
 # perspectiva, amb el contorn sencer, de dalt.)
-_WALK = [(175, 152), (190, 166), (358, 170), (379, 165), (639, 188), (639, 223), (34, 223)]
+_WALK = [(172, 160), (180, 176), (356, 177), (372, 168), (379, 165), (639, 188), (639, 223), (34, 223)]
 _DH = DESK[4]
 
 GEOMETRIA = {
@@ -498,7 +514,7 @@ GEOMETRIA = {
         'porta': {'rect': _rect_mon((0, DOOR[2] + 8, DOOR[0] - 8), (0, 0, DOOR[1] + 2)), 'walk': _p(40, (DOOR[0] + DOOR[1]) / 2)},
         'contracte': {'rect': _rect_mon(*[_desk_P(fx, y, lz) for fx in (CONTRACT_BOX[0], CONTRACT_BOX[2])
                                           for lz in (4, 30) for y in (_DH, _DH + 4)]),
-                      'walk': _pd((CONTRACT_BOX[0] + CONTRACT_BOX[2]) / 2, -34)},
+                      'walk': _pd(CONTRACT_BOX[0] - 30, -24)},
         'novella': {'rect': _rect_mon(*[_desk_P(fx, y, lz) for fx in (NOVEL_BOX[0], NOVEL_BOX[2])
                                         for lz in (6, 28) for y in (_DH, _DH + 6)]),
                     'walk': _pd((NOVEL_BOX[0] + NOVEL_BOX[2]) / 2, -34)},

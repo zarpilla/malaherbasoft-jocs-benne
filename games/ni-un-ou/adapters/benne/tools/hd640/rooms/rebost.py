@@ -8,7 +8,7 @@ les prestatgeries (al revés que la cuina i el menjador):
   - a la paret de la dreta, en escorç, les **prestatgeries** de queviures, de la cantonada fins a prop de la
     càmera: les de més a prop fan de primer pla (el ratolí treu el cap d'entre els sacs d'arròs);
   - el **congelador** d'arcó, separat de la paret i una mica girat; el **tamboret** del cuiner d'abans;
-  - a terra, el **registre** del dipòsit 2 (`rascades`: el pany forçat; `registre_obert`: la tapa aixecada, el forat
+  - a terra, el **registre** del dipòsit 2 (`rascades`: el pany forçat; `registre_obert`: la tapa a terra, al costat, el forat
     i l'escala);
   - dos llums de gàbia càlids, amb la pols que sura a la llum.
 
@@ -231,10 +231,13 @@ def escena(cv, tex, estat=frozenset()):
         for k in range(4):
             e.quad('registre', (cx - 12, 0.6, rz1 - 9 - k * 9), (cx + 12, 0.6, rz1 - 9 - k * 9),
                    (cx + 12, 0.6, rz1 - 11 - k * 9), (cx - 12, 0.6, rz1 - 11 - k * 9), ramp=CAB, lvl=4.4 - k * 0.9)
-        e.quad('registre', (r0 + 6, 56, rz1 + 2), (r1 - 6, 56, rz1 + 2), (r1 - 6, 0.5, rz1 - 2), (r0 + 6, 0.5, rz1 - 2),
-               ramp=CAB, dues_cares=True,
-               lvl=lambda s, t, P: 3.6 - (1.4 if s < 3 or s > r1 - r0 - 15 or t < 3 else 0)
-               + (hr(int(s // 2), int(t // 2), 4) - 0.5) * 0.6 - (1.0 if hr(int(s // 3), int(t // 3), 7) > 0.85 else 0))
+        # la tapa, treta i plana a terra, a l'esquerra del forat (dreta, travessava el congelador: 496)
+        w_, a_ = r1 - r0 - 12, r0 - 14
+        e.foscor('tapa', (a_ - w_ - 8, 0.5, rz1 + 2), (a_ + 6, 0.5, rz1 + 2), (a_ + 6, 0.5, rz0 - 8), (a_ - w_ - 8, 0.5, rz0 - 8),
+                 lambda s, t: 0.6 * min(1.0, min(s, t, w_ + 14 - s, rz1 - rz0 + 10 - t) / 6))
+        e.caixa('tapa', a_ - w_, a_, 0, 5, rz0 + 2, rz1 - 2, CAB, 3.0,
+                cares={'dalt': {'tex': (reg, REG_TEX)}, 'davant': {'ramp': CAB, 'lvl': lambda s, t, P: 3.4 - t * 0.2},
+                       'dreta': {'ramp': CAB, 'lvl': 2.0}})
     else:
         e.quad('registre', (r0, 0.4, rz1), (r1, 0.4, rz1), (r1, 0.4, rz0), (r0, 0.4, rz0), tex=(reg, REG_TEX))
     # la foscor dels racons

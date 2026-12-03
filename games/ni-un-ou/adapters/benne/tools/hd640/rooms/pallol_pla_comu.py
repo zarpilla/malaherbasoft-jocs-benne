@@ -4,7 +4,7 @@
 Prova de resolució: el pallol de l'Arenga a 640×360 (la composició de hd/rooms/pallol.py ×4/3, dibuixada de nou
 amb el detall que hi cap). Mateixes rampes, mateix prop i mateixes animacions.
 
-  - la porta del passadís, tancada, amb l'inventari clavat damunt (ara s'hi llegeix PALLOL);
+  - la porta del passadís, tancada, amb l'inventari clavat (ara s'hi llegeix PALLOL);
   - els prestatges: pintura, brotxes, cinta americana, la caixa de DRAPS; caps enrotllats; bobines de cable
     apantallat i capses de connectors amb etiqueta (BNC, PL, N, SMA); la caixa d'eines, galledes, un cap gruixut;
   - el tauler dels CADENATS (cinc, i un ganxo buit), les defenses, el salvavides ARENGA, el pal de fregar i el bidó;
@@ -258,8 +258,8 @@ def door(cv):
 
 
 def inventory(cv):
-    """L'inventari, clavat damunt la porta: capçalera PALLOL, una llista i una columna de xifres."""
-    x0, y0, x1, y1 = 21, 46, 61, 80
+    """L'inventari, clavat a la porta: capçalera PALLOL, una llista i una columna de xifres."""
+    x0, y0, x1, y1 = 23, 93, 63, 127                                     # (clavat a la porta, a l'alçada dels ulls: 521)
     box(cv, x0, y0, x1, y1, PAPER, 4.2)
     cv.rect(x0 + 1, y0 + 1, x1 - 1, y0 + 8, PAPER, 3.0)
     text(cv, 'PALLOL', x0 + (x1 - x0 + 1 - text_width('PALLOL')) // 2, y0 + 3, None, 0, flat=(40, 34, 30))

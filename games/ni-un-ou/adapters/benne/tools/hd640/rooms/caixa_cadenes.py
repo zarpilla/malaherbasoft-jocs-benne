@@ -501,7 +501,7 @@ GEOMETRIA = {
                                       for y in (0, 36)]),
                   'walk': _p(HAWSER[0] - 70, HAWSER[1] - 40)},
     },
-    'spawns': {'iri': _p(300, 170), 'vet': _p(240, 186), 'juana': _p(HAWSER[0], HAWSER[1] - 26)},
+    'spawns': {'iri': _p(300, 136), 'vet': _p(330, 206), 'juana': _p(HAWSER[0], HAWSER[1] - 54)},
     'walkable': _WALK,
     'floorSquash': 0.42,
     # L'ombra de contacte: la llum dominant és la de l'escotilla (el punt de terra a sota de la boca).

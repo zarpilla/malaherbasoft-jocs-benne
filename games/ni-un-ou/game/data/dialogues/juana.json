@@ -263,6 +263,10 @@
     "esc7": {
       "lines": [
         {
+          "who": "vet",
+          "text": "dlg.juana.esc7.0"
+        },
+        {
           "who": "juana",
           "text": "dlg.juana.esc7.1"
         },
@@ -377,7 +381,36 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "dlg.juana.mostra.1"
+          "text": "dlg.juana.mostra.1",
+          "stage": [
+            {
+              "who": "juana",
+              "anim": "Llitera"
+            },
+            {
+              "who": "vet",
+              "walk": {
+                "x": 272,
+                "y": 214
+              }
+            },
+            {
+              "who": "vet",
+              "lookAt": "juana"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa"
+            },
+            {
+              "who": "juana",
+              "anim": "LliteraBossa"
+            },
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "juana",
@@ -451,7 +484,20 @@
         },
         {
           "who": "iri",
-          "text": "dlg.juana.mostra.20"
+          "text": "dlg.juana.mostra.20",
+          "stage": [
+            {
+              "who": "vet",
+              "at": {
+                "x": 272,
+                "y": 214
+              }
+            },
+            {
+              "who": "vet",
+              "face": "D"
+            }
+          ]
         },
         {
           "who": "vet",

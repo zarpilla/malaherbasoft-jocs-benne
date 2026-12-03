@@ -18,20 +18,20 @@
         "active": true,
         "points": [
           {
-            "x": 111,
-            "y": 287
+            "x": 506,
+            "y": 271
           },
           {
-            "x": 587,
-            "y": 273
+            "x": 577,
+            "y": 265
           },
           {
-            "x": 567,
-            "y": 266
+            "x": 559,
+            "y": 258
           },
           {
-            "x": 115,
-            "y": 279
+            "x": 491,
+            "y": 264
           }
         ],
         "holes": []
@@ -47,7 +47,7 @@
       "scaleEnabled": true,
       "scaleWalkSpeed": true,
       "scaleTop": 0.928,
-      "scaleBottom": 1.288,
+      "scaleBottom": 1.16,
       "points": [
         {
           "x": 0,
@@ -59,11 +59,11 @@
         },
         {
           "x": 639,
-          "y": 289
+          "y": 273
         },
         {
           "x": 0,
-          "y": 289
+          "y": 273
         }
       ]
     },
@@ -110,7 +110,7 @@
       "animations": {
         "tele_apagada": {}
       },
-      "zIndex": 4,
+      "zIndex": 30,
       "visible": false,
       "alpha": 1,
       "clickable": false
@@ -180,14 +180,25 @@
       },
       "zIndex": 23,
       "baseline": 999
+    },
+    {
+      "id": "diu_tele",
+      "tag": "diu_tele",
+      "animations": {
+        "diu_tele": {}
+      },
+      "zIndex": 31,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 140,
-      "y": 280,
+      "x": 517,
+      "y": 265,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -196,8 +207,8 @@
     {
       "instanceId": "vet-1",
       "definition": "vet/vet.character.json",
-      "x": 559,
-      "y": 272,
+      "x": 551,
+      "y": 264,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

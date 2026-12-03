@@ -128,6 +128,7 @@
         "mentida_dita": false,
         "mentida_triada": false,
         "mostra_trobada": false,
+        "filtre_obert": false,
         "nadia_croissant": false,
         "nadia_decidida": false,
         "nadia_denunciada": false,
@@ -459,8 +460,9 @@
               ]
             },
             "room": "sala_maquines",
-            "x": 385,
-            "y": 224
+            "x": 328,
+            "y": 206,
+            "face": "L"
           },
           {
             "if": {
@@ -499,11 +501,58 @@
         ]
       },
       "marcel": {
-        "name": "pj.marcel.nom"
+        "name": "pj.marcel.nom",
+        "place": [
+          {
+            "if": {
+              "var": "escena",
+              "op": "==",
+              "value": 9
+            },
+            "room": "pal",
+            "x": 512,
+            "y": 222,
+            "face": "U"
+          }
+        ]
       },
       "juana": {
         "name": "pj.juana.nom",
         "appearance": [
+          {
+            "if": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": "==",
+                  "value": 8
+                },
+                {
+                  "flag": "reunio_comencada",
+                  "is": false
+                },
+                {
+                  "inRoom": "infermeria"
+                }
+              ]
+            },
+            "anim": "LliteraBossa"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": ">=",
+                  "value": 6
+                },
+                {
+                  "inRoom": "caixa_cadenes"
+                }
+              ]
+            },
+            "anim": "Llitera"
+          },
           {
             "if": {
               "all": [
@@ -1099,6 +1148,11 @@
                 }
               ]
             }
+          },
+          "pagina": {
+            "visibleIf": {
+              "flag": "aliada_capitana"
+            }
           }
         }
       },
@@ -1324,7 +1378,7 @@
             "name": "sala.caixa_cadenes.manta.nom",
             "visibleIf": {
               "var": "escena",
-              "op": "==",
+              "op": ">=",
               "value": 6
             },
             "interactions": [
@@ -3070,16 +3124,25 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.coberta_proa.escotilla.7",
-                    "sound": "cisalla"
-                  },
-                  {
-                    "who": "player",
                     "text": "sala.coberta_proa.escotilla.8",
                     "if": {
                       "flag": "cisalla_mellada",
                       "is": false
-                    }
+                    },
+                    "stage": [
+                      {
+                        "prop": "cadenat",
+                        "visible": true
+                      },
+                      {
+                        "prop": "cadenat_terra",
+                        "visible": false
+                      },
+                      {
+                        "prop": "escotilla_oberta",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -3091,7 +3154,21 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.coberta_proa.escotilla.11"
+                    "text": "sala.coberta_proa.escotilla.11",
+                    "stage": [
+                      {
+                        "prop": "cadenat",
+                        "visible": true
+                      },
+                      {
+                        "prop": "cadenat_terra",
+                        "visible": false
+                      },
+                      {
+                        "prop": "escotilla_oberta",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -3100,6 +3177,57 @@
                   {
                     "who": "player",
                     "text": "sala.coberta_proa.escotilla.14"
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.coberta_proa.escotilla.7",
+                    "sound": "cisalla",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "cadenat",
+                        "visible": false
+                      },
+                      {
+                        "prop": "cadenat_terra",
+                        "visible": true
+                      },
+                      {
+                        "who": "iri",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "narrator",
+                    "text": "sala.coberta_proa.escotilla.18",
+                    "sound": "frontissa",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "gest": "Agafa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "cadenat_terra",
+                        "visible": false
+                      },
+                      {
+                        "prop": "escotilla_oberta",
+                        "visible": true,
+                        "hold": 0.8
+                      },
+                      {
+                        "who": "iri",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -3326,6 +3454,25 @@
                 {
                   "flag": "cadenat_tallat",
                   "is": false
+                }
+              ]
+            }
+          },
+          "cadenat_terra": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "escotilla_oberta": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "cadenat_tallat"
+                },
+                {
+                  "var": "escena",
+                  "op": "==",
+                  "value": 6
                 }
               ]
             }
@@ -4242,7 +4389,13 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.diposit2.filtre.1"
+                    "text": "sala.diposit2.filtre.1",
+                    "sound": "frontissa"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "filtre_obert"
                   }
                 ]
               },
@@ -4268,8 +4421,53 @@
                 "lines": [
                   {
                     "who": "player",
+                    "text": "sala.diposit2.filtre.1",
+                    "sound": "frontissa",
+                    "if": {
+                      "flag": "filtre_obert",
+                      "is": false
+                    },
+                    "stage": [
+                      {
+                        "prop": "bossa",
+                        "visible": true
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "player",
                     "text": "sala.diposit2.filtre.3",
-                    "sound": "pot"
+                    "sound": "pot",
+                    "stage": [
+                      {
+                        "prop": "bossa",
+                        "visible": true
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Agafa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "bossa",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -4298,6 +4496,9 @@
                   {
                     "takeItem": "clau_tomas",
                     "who": "vet"
+                  },
+                  {
+                    "setFlag": "filtre_obert"
                   }
                 ]
               },
@@ -4330,6 +4531,26 @@
               }
             ]
           }
+        },
+        "decor": {
+          "filtre_obert": {
+            "visibleIf": {
+              "flag": "filtre_obert"
+            }
+          },
+          "bossa": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "filtre_obert"
+                },
+                {
+                  "flag": "mostra_trobada",
+                  "is": false
+                }
+              ]
+            }
+          }
         }
       },
       "final_galway": {
@@ -4338,7 +4559,12 @@
         "hotspots": {
           "iri": {},
           "vet": {},
-          "diu": {},
+          "diu": {
+            "visibleIf": {
+              "flag": "tele_apagada",
+              "is": false
+            }
+          },
           "nadia": {
             "visibleIf": {
               "flag": "aliada_nadia"
@@ -4362,6 +4588,11 @@
         },
         "decor": {
           "tele_apagada": {
+            "visibleIf": {
+              "flag": "tele_apagada"
+            }
+          },
+          "diu_tele": {
             "visibleIf": {
               "flag": "tele_apagada"
             }
@@ -4572,11 +4803,14 @@
                 "stage": [
                   {
                     "who": "vet",
-                    "walk": {
+                    "at": {
                       "x": 272,
                       "y": 214
-                    },
-                    "wait": false
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "juana"
                   }
                 ]
               },
@@ -4590,14 +4824,7 @@
                 "stage": [
                   {
                     "who": "vet",
-                    "walk": {
-                      "x": 272,
-                      "y": 214
-                    }
-                  },
-                  {
-                    "who": "vet",
-                    "face": "R"
+                    "lookAt": "juana"
                   }
                 ]
               }
@@ -9171,6 +9398,27 @@
               {
                 "verb": "look",
                 "if": {
+                  "all": [
+                    {
+                      "var": "escena",
+                      "op": "==",
+                      "value": 9
+                    },
+                    {
+                      "flag": "rele_posat"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont.terminal.28"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "if": {
                   "var": "escena",
                   "op": "==",
                   "value": 9
@@ -9430,6 +9678,47 @@
                     },
                     {
                       "flag": "aliada_nadia"
+                    },
+                    {
+                      "flag": "rele_posat"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont.terminal.29",
+                    "sound": "terminal"
+                  },
+                  {
+                    "who": "narrator",
+                    "text": "sala.pont.terminal.15"
+                  },
+                  {
+                    "who": "nadia",
+                    "text": "sala.pont.terminal.16"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "enviament_iniciat"
+                  },
+                  {
+                    "setVar": "paquets",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "verb": "use",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "enviament_iniciat",
+                      "is": false
+                    },
+                    {
+                      "flag": "aliada_nadia"
                     }
                   ]
                 },
@@ -9455,6 +9744,48 @@
                   {
                     "addVar": "sai",
                     "amount": -1
+                  },
+                  {
+                    "setVar": "paquets",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "verb": "use",
+                "item": "usb",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "enviament_iniciat",
+                      "is": false
+                    },
+                    {
+                      "flag": "aliada_nadia"
+                    },
+                    {
+                      "flag": "rele_posat"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont.terminal.29",
+                    "sound": "terminal"
+                  },
+                  {
+                    "who": "narrator",
+                    "text": "sala.pont.terminal.15"
+                  },
+                  {
+                    "who": "nadia",
+                    "text": "sala.pont.terminal.16"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "enviament_iniciat"
                   },
                   {
                     "setVar": "paquets",
@@ -9508,6 +9839,32 @@
               {
                 "verb": "use",
                 "if": {
+                  "all": [
+                    {
+                      "flag": "enviament_iniciat",
+                      "is": false
+                    },
+                    {
+                      "flag": "rele_posat"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont.terminal.29",
+                    "sound": "terminal"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "enviament_iniciat"
+                  }
+                ]
+              },
+              {
+                "verb": "use",
+                "if": {
                   "flag": "enviament_iniciat",
                   "is": false
                 },
@@ -9525,6 +9882,33 @@
                   {
                     "addVar": "sai",
                     "amount": -1
+                  }
+                ]
+              },
+              {
+                "verb": "use",
+                "item": "usb",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "enviament_iniciat",
+                      "is": false
+                    },
+                    {
+                      "flag": "rele_posat"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.pont.terminal.29",
+                    "sound": "terminal"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "enviament_iniciat"
                   }
                 ]
               },
@@ -10612,10 +10996,6 @@
                   {
                     "who": "narrator",
                     "text": "sala.rebost.nota2"
-                  },
-                  {
-                    "who": "player",
-                    "text": "sala.rebost.nota3"
                   }
                 ],
                 "effects": [
@@ -10626,7 +11006,8 @@
                   {
                     "setFlag": "pla_fet"
                   }
-                ]
+                ],
+                "dialogue": "paperets"
               },
               {
                 "verb": [
@@ -10823,10 +11204,6 @@
                   {
                     "who": "narrator",
                     "text": "sala.rebost.nota2"
-                  },
-                  {
-                    "who": "player",
-                    "text": "sala.rebost.nota3"
                   }
                 ],
                 "effects": [
@@ -10837,7 +11214,8 @@
                   {
                     "setFlag": "pla_fet"
                   }
-                ]
+                ],
+                "dialogue": "paperets"
               },
               {
                 "verb": [
@@ -12876,6 +13254,21 @@
                 },
                 {
                   "flag": "bomba_engegada",
+                  "is": false
+                }
+              ]
+            }
+          },
+          "rele_ma": {
+            "visibleIf": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": "==",
+                  "value": 9
+                },
+                {
+                  "flag": "rele_posat",
                   "is": false
                 }
               ]
@@ -18007,17 +18400,16 @@
             "stage": [
               {
                 "who": "diu",
-                "face": "L"
+                "visible": false
+              },
+              {
+                "prop": "diu_tele",
+                "visible": true,
+                "hold": 0.6
               },
               {
                 "prop": "tele_apagada",
                 "visible": true
-              }
-            ],
-            "stageAfter": [
-              {
-                "who": "diu",
-                "visible": false
               }
             ]
           },
@@ -18541,17 +18933,16 @@
             "stage": [
               {
                 "who": "diu",
-                "face": "L"
+                "visible": false
+              },
+              {
+                "prop": "diu_tele",
+                "visible": true,
+                "hold": 0.6
               },
               {
                 "prop": "tele_apagada",
                 "visible": true
-              }
-            ],
-            "stageAfter": [
-              {
-                "who": "diu",
-                "visible": false
               }
             ]
           },
@@ -19079,17 +19470,16 @@
             "stage": [
               {
                 "who": "diu",
-                "face": "L"
+                "visible": false
+              },
+              {
+                "prop": "diu_tele",
+                "visible": true,
+                "hold": 0.6
               },
               {
                 "prop": "tele_apagada",
                 "visible": true
-              }
-            ],
-            "stageAfter": [
-              {
-                "who": "diu",
-                "visible": false
               }
             ]
           },
@@ -19589,12 +19979,30 @@
                   {
                     "who": "vet",
                     "face": "L"
+                  },
+                  {
+                    "prop": "nus_corda",
+                    "visible": true
                   }
                 ]
               },
               {
                 "who": "bastida",
-                "text": "dlg.bastida.nus.3"
+                "text": "dlg.bastida.nus.3",
+                "stage": [
+                  {
+                    "prop": "nus_corda",
+                    "visible": false
+                  },
+                  {
+                    "who": "bastida",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "bastida"
+                  }
+                ]
               },
               {
                 "who": "vet",
@@ -19610,7 +20018,23 @@
               },
               {
                 "who": "bastida",
-                "text": "dlg.bastida.nus.7"
+                "text": "dlg.bastida.nus.7",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "face": "L"
+                  },
+                  {
+                    "prop": "nus_corda",
+                    "visible": true
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "prop": "nus_corda",
+                    "visible": false
+                  }
+                ]
               }
             ],
             "effects": [
@@ -19631,7 +20055,20 @@
             "lines": [
               {
                 "who": "bastida",
-                "text": "dlg.bastida.esc9.1"
+                "text": "dlg.bastida.esc9.1",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 232,
+                      "y": 238
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "L"
+                  }
+                ]
               }
             ],
             "goto": "dubte"
@@ -19916,11 +20353,32 @@
                 "stage": [
                   {
                     "who": "bastida",
-                    "walk": "generador"
+                    "walk": {
+                      "x": 328,
+                      "y": 206
+                    }
                   },
                   {
                     "who": "bastida",
-                    "face": "U"
+                    "face": "R"
+                  },
+                  {
+                    "who": "bastida",
+                    "gest": "Fa"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "bastida"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "prop": "rele_ma",
+                    "visible": false
+                  },
+                  {
+                    "who": "bastida",
+                    "gest": null
                   }
                 ]
               },
@@ -19961,6 +20419,12 @@
                     "addVar": "aliats",
                     "amount": 1
                   }
+                ],
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "lookAt": "vet"
+                  }
                 ]
               },
               {
@@ -19984,7 +20448,20 @@
             "lines": [
               {
                 "who": "bastida",
-                "text": "dlg.bastida.torna9.1"
+                "text": "dlg.bastida.torna9.1",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 232,
+                      "y": 238
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "L"
+                  }
+                ]
               }
             ],
             "goto": "dubte"
@@ -20498,7 +20975,36 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.capitana.registre.1"
+                "text": "dlg.capitana.registre.1",
+                "stage": [
+                  {
+                    "prop": "pagina",
+                    "visible": false
+                  },
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 208,
+                      "y": 182
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "R"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa"
+                  },
+                  {
+                    "prop": "pagina",
+                    "visible": true
+                  },
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -20688,7 +21194,19 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.enviat.enviat.2"
+                "text": "dlg.enviat.enviat.2",
+                "stage": [
+                  {
+                    "prop": "guardacostes",
+                    "visible": true
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "prop": "guardacostes",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "capitana",
@@ -20700,6 +21218,20 @@
                 "effects": [
                   {
                     "setFlag": "rumb_galway"
+                  }
+                ]
+              },
+              {
+                "who": "narrator",
+                "text": "dlg.enviat.enviat.9",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "walk": "boca"
+                  },
+                  {
+                    "who": "iri",
+                    "face": "U"
                   }
                 ]
               },
@@ -21314,6 +21846,10 @@
           "esc7": {
             "lines": [
               {
+                "who": "vet",
+                "text": "dlg.juana.esc7.0"
+              },
+              {
                 "who": "juana",
                 "text": "dlg.juana.esc7.1"
               },
@@ -21428,7 +21964,36 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.juana.mostra.1"
+                "text": "dlg.juana.mostra.1",
+                "stage": [
+                  {
+                    "who": "juana",
+                    "anim": "Llitera"
+                  },
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 272,
+                      "y": 214
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "juana"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa"
+                  },
+                  {
+                    "who": "juana",
+                    "anim": "LliteraBossa"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "juana",
@@ -21502,7 +22067,20 @@
               },
               {
                 "who": "iri",
-                "text": "dlg.juana.mostra.20"
+                "text": "dlg.juana.mostra.20",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "at": {
+                      "x": 272,
+                      "y": 214
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "D"
+                  }
+                ]
               },
               {
                 "who": "vet",
@@ -27230,7 +27808,7 @@
       "dlg.juana.mostra.5": "De llauna. De Portugal.",
       "dlg.juana.mostra.6": "Bé.",
       "dlg.juana.mostra.8": "Per res.",
-      "dlg.juana.mostra.9": "La Juana es queda la bossa a la falda, sota les mantes. No la deixarà anar fins a terra.",
+      "dlg.juana.mostra.9": "La Juana es queda la bossa a la falda. No la deixarà anar fins a terra.",
       "dlg.juana.mostra.10": "Atenció. Falten cinc hores per entrar a aigües de Valmark.",
       "dlg.juana.esc8.1": "Ves, doctora. Jo ja hi seré, a la reunió. Amb dues mantes.",
       "dlg.juana.res.1": "Ara no. Estic comptant.",
@@ -27289,7 +27867,7 @@
       "dlg.bastida.mentida.1": "Doncs per què has baixat?",
       "dlg.bastida.mentida.2": "...Bona pregunta.",
       "dlg.bastida.diners.1": "Un silenci llarg.",
-      "dlg.bastida.rele.1": "En Bastida s'aixeca. Va fins al generador i hi posa el relé.",
+      "dlg.bastida.rele.1": "En Bastida va fins al generador i hi posa el relé.",
       "dlg.bastida.rele.2": "Els llums tornen, un darrere l'altre.",
       "dlg.bastida.rele.3": "Si cal declarar, declararé.",
       "dlg.bastida.fet.1": "Ja està, doctora. Ara, envia-ho. Abans que me'n penedeixi.",
@@ -27451,9 +28029,11 @@
       "dlg.enviat.enviat.6": "No tinc diners.",
       "dlg.enviat.enviat.7": "En tens tres-cents mil.",
       "dlg.enviat.enviat.8": "...Ja no.",
+      "dlg.enviat.enviat.9": "Pel tub, des de màquines, se senten la Vet i en Bastida.",
       "dlg.juana.valvula.14": "La Vet agafa el walkie.",
       "dlg.juana.valvula.15": "Iri. No volen enfonsar el vaixell. Volen que arribem a Port Hallen, a Valmark. Amb la mostra a bord.",
       "dlg.juana.valvula.16": "...Valmark.",
+      "dlg.juana.esc7.0": "I la Mostra 7, Juana? On és?",
       "dlg.walkie.esc5_vet.1": "Iri?",
       "dlg.walkie.esc5_vet.2": "Res. Només estàtica. L'Iri no contesta.",
       "dlg.tub.esc6.6": "Doncs que no la senti. L'entretinc jo.",
@@ -27631,7 +28211,7 @@
       "final.49": "I que el cap de màquines es jubila. Que la plaça és meva.",
       "final.50": "Felicitats, cap.",
       "final.51": "I tindreu metgessa.",
-      "final.52": "En Diu salta de la taula al pal del tendal i mossega el cable de la tele. La pantalla s'apaga a mitja notícia.",
+      "final.52": "En Diu salta de la taula a la tele i mossega el cable. La pantalla s'apaga a mitja notícia.",
       "final.53": "Diu!",
       "final.54": "Deixa'l. Ja hem vist prou notícies.",
       "final.55": "Les dues es giren cap a la badia, i s'hi queden mirant, sense dir res. El sol, que acaba de sortir per darrere el far, encén el pal de l'Arenga i l'aigua.",
@@ -28659,7 +29239,7 @@
       "sala.infermeria.25": "Per cert. La Juana encara té aquelles mostres? A la cambra freda estarien més segures.",
       "sala.infermeria.26": "Mira la cafetera.",
       "sala.infermeria.27": "El cafè de la infermeria. El pitjor del vaixell. Algun dia te'n faré un de bo.",
-      "sala.infermeria.28": "La Juana surt de la caixa de cadenes tremolant, i la Vet no la deixa moure de la llitera.",
+      "sala.infermeria.28": "La Juana encara té fred. La Vet li ha posat una manta de més, i no la deixa moure de la llitera.",
       "sala.infermeria.nom": "Infermeria",
       "sala.laboratori.porta.1": "La porta del passadís.",
       "sala.laboratori.porta.nom": "el passadís",
@@ -28820,7 +29400,7 @@
       "sala.pal.antena.5": "El nus, fora. Volta de més inclosa.",
       "sala.pal.antena.6": "Una mica més... Aquí. Senyal.",
       "sala.pal.antena.nom": "l'antena",
-      "sala.pal.marcel.1": "El Marcel, agafat a la barana amb les dues mans. Diu que no té por. Té por.",
+      "sala.pal.marcel.1": "El Marcel, enganxat a la barana. No es gira. Diu que no té por. Té por.",
       "sala.pal.marcel.2": "Marcel.",
       "sala.pal.marcel.3": "Aquí. Agafat. Fes via, que fa fred.",
       "sala.pal.mar.1": "No miris avall. No miris avall.",
@@ -28932,7 +29512,6 @@
       "sala.postcredits.nom": "Postcrèdits",
       "sala.rebost.nota1": "La resposta de la Vet, a sota de la meva.",
       "sala.rebost.nota2": "«Doncs diguem-los alguna cosa.»",
-      "sala.rebost.nota3": "Ara, la mentida. L'escric i l'envio amunt: que la triï ella.",
       "sala.rebost.munta.8": "Sense res a dins, no l'envio. Fer-lo anar buit no porta res a ningú.",
       "sala.passadis.porta_menjador.3": "El menjador. I la cuina, al fons.",
       "sala.passadis.porta_infermeria.3": "La infermeria. La meva consulta. Fa olor de iode i de mar.",
@@ -29001,9 +29580,12 @@
       "sala.laboratori.nota.4": "El portàtil té contrasenya. La Juana li va dir a la Vet que és el nom de la seva mare.",
       "sala.pont.terminal.26": "Les dades poden esperar. La Juana, no.",
       "sala.pont.terminal.27": "El terminal de satèl·lit. «SENSE SENYAL»: l'antena del pal no apunta enlloc.",
+      "sala.pont.terminal.28": "El terminal de satèl·lit. Té senyal, i corrent del generador.",
+      "sala.pont.terminal.29": "Inicio l'enviament.",
       "sala.coberta_popa.22": "Tothom se'l creu. Fa dues campanyes, en un temporal, vaig caure per la borda. Em va treure ell.",
       "sala.coberta_popa.23": "Tot el que sé de mar, m'ho ha ensenyat ell.",
-      "sala.coberta_proa.escotilla.17": "La Vet arriba corrents per coberta: ha sentit la cisalla.",
+      "sala.coberta_proa.escotilla.17": "La Vet arriba per coberta: ha sentit la cisalla.",
+      "sala.coberta_proa.escotilla.18": "L'escotilla s'obre amb un gemec.",
       "sala.rebost.registre.20": "Tancat amb clau. Una clau antiga... Com la que guarda en Tomàs, que no sap què obre?",
       "sala.pont.munta.nota": "Des del pont? Aquí hi puja tothom a buscar cafè. Millor des del rebost: allà no hi baixa ningú.",
       "sala.sala_maquines.generador.4": "El generador. Gira, amb la remor de sempre.",

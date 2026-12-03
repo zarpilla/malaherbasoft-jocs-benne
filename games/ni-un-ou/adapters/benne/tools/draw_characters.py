@@ -391,6 +391,9 @@ def secundari(cid, draw=None, outfits=('',)):
     if cid == 'juana':                                        # a proa, sota la balsa: la mateixa manta i el llibre obert a la falda
         N = personatges.juana_llegeix
         tags.append(('Llegeix', [N(), respira(N(), 0.05), respira(N(), 0.1), N(pagina=True), N(), respira(N(), 0.05), N(closed=True), N(True)]))
+    if cid == 'juana':                                        # a la llitera, amb la Mostra 7 a la falda
+        M = personatges.juana_bossa
+        tags.append(('LliteraBossa', [M(), respira(M(), 0.05), respira(M(), 0.1), M(True), M(), respira(M(), 0.05), M(closed=True), M(True)]))
     if cid == 'bastida':                                      # a la revisió de l'Escena 3: mira la porta i, emmirallat, la cafetera
         _POSA.clear()
         B = personatges.bastida_llitera
@@ -398,11 +401,11 @@ def secundari(cid, draw=None, outfits=('',)):
         tags.append(('Llitera', fs))
         tags.append(('LliteraR', [f.transpose(Image.FLIP_LEFT_RIGHT) for f in fs]))
     # la cadència va amb la velocitat: a 86 (115 px/s; les protagonistes, 147), amb els seus 90 ms els peus anirien massa de pressa
-    anims = durations(tags, walk=(117, 105), extra={'Seu': 500, 'Llitera': 500, 'LliteraR': 500, 'Llegeix': 500})
+    anims = durations(tags, walk=(117, 105), extra={'Seu': 500, 'Llitera': 500, 'LliteraR': 500, 'Llegeix': 500, 'LliteraBossa': 500})
     # Els que seuen (`Seu`) surten de perfil, mirant a l'esquerra: qui hi parla se'ls posa al davant,
     # a un metre i mig (≈73 px de disseny), i no pas a l'esquena. En Bastida no: a la coberta de popa és dret a la
     # vora, i el punt de l'esquerra queda darrere el bidó (tasca 090); el de per defecte el motor el posa a parlar.
-    walk_x = 25 - 73 if cid in SEUEN and cid != 'bastida' else 44
+    walk_x = 25 - 73 if cid in SEUEN + ('capitana',) and cid != 'bastida' else 44   # (la Capitana, darrere l'escriptori: es veuen de costat, 504)
     walk_y = 83 + (11 if cid == 'juana' else 0)             # davant de la llitera de la infermeria, no a la vora (hi quedaria darrere)
     write(cid, tags, (49, 87), {
         'walkSpeed': 86, 'walkToPoint': {'x': walk_x, 'y': walk_y}, 'talkPoint': {'x': 25, 'y': -2}, 'feet': {'x': 25, 'y': 83},

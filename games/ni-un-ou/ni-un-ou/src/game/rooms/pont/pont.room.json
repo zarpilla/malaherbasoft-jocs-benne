@@ -623,7 +623,7 @@
       "animations": {
         "fosc": {}
       },
-      "zIndex": 4,
+      "zIndex": 29,
       "visible": false,
       "alpha": 1,
       "clickable": false
@@ -772,18 +772,6 @@
       "baseline": 163
     },
     {
-      "id": "fosc__davant_timo",
-      "tag": "fosc__davant_timo",
-      "visible": false,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "fosc__davant_timo": {}
-      },
-      "zIndex": 21,
-      "baseline": 163
-    },
-    {
       "id": "dia__davant_cadira",
       "tag": "dia__davant_cadira",
       "visible": false,
@@ -791,18 +779,6 @@
       "clickable": false,
       "animations": {
         "dia__davant_cadira": {}
-      },
-      "zIndex": 23,
-      "baseline": 176
-    },
-    {
-      "id": "fosc__davant_cadira",
-      "tag": "fosc__davant_cadira",
-      "visible": false,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "fosc__davant_cadira": {}
       },
       "zIndex": 23,
       "baseline": 176
@@ -820,18 +796,6 @@
       "baseline": 225
     },
     {
-      "id": "fosc__davant_taula",
-      "tag": "fosc__davant_taula",
-      "visible": false,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "fosc__davant_taula": {}
-      },
-      "zIndex": 25,
-      "baseline": 225
-    },
-    {
       "id": "dia__davant",
       "tag": "dia__davant",
       "visible": false,
@@ -839,18 +803,6 @@
       "clickable": false,
       "animations": {
         "dia__davant": {}
-      },
-      "zIndex": 27,
-      "baseline": 999
-    },
-    {
-      "id": "fosc__davant",
-      "tag": "fosc__davant",
-      "visible": false,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "fosc__davant": {}
       },
       "zIndex": 27,
       "baseline": 999

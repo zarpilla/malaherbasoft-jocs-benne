@@ -397,12 +397,30 @@
             {
               "who": "vet",
               "face": "L"
+            },
+            {
+              "prop": "nus_corda",
+              "visible": true
             }
           ]
         },
         {
           "who": "bastida",
-          "text": "dlg.bastida.nus.3"
+          "text": "dlg.bastida.nus.3",
+          "stage": [
+            {
+              "prop": "nus_corda",
+              "visible": false
+            },
+            {
+              "who": "bastida",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "lookAt": "bastida"
+            }
+          ]
         },
         {
           "who": "vet",
@@ -418,7 +436,23 @@
         },
         {
           "who": "bastida",
-          "text": "dlg.bastida.nus.7"
+          "text": "dlg.bastida.nus.7",
+          "stage": [
+            {
+              "who": "bastida",
+              "face": "L"
+            },
+            {
+              "prop": "nus_corda",
+              "visible": true
+            }
+          ],
+          "stageAfter": [
+            {
+              "prop": "nus_corda",
+              "visible": false
+            }
+          ]
         }
       ],
       "effects": [
@@ -439,7 +473,20 @@
       "lines": [
         {
           "who": "bastida",
-          "text": "dlg.bastida.esc9.1"
+          "text": "dlg.bastida.esc9.1",
+          "stage": [
+            {
+              "who": "vet",
+              "walk": {
+                "x": 232,
+                "y": 238
+              }
+            },
+            {
+              "who": "vet",
+              "face": "L"
+            }
+          ]
         }
       ],
       "goto": "dubte"
@@ -724,11 +771,32 @@
           "stage": [
             {
               "who": "bastida",
-              "walk": "generador"
+              "walk": {
+                "x": 328,
+                "y": 206
+              }
             },
             {
               "who": "bastida",
-              "face": "U"
+              "face": "R"
+            },
+            {
+              "who": "bastida",
+              "gest": "Fa"
+            },
+            {
+              "who": "vet",
+              "lookAt": "bastida"
+            }
+          ],
+          "stageAfter": [
+            {
+              "prop": "rele_ma",
+              "visible": false
+            },
+            {
+              "who": "bastida",
+              "gest": null
             }
           ]
         },
@@ -769,6 +837,12 @@
               "addVar": "aliats",
               "amount": 1
             }
+          ],
+          "stage": [
+            {
+              "who": "bastida",
+              "lookAt": "vet"
+            }
           ]
         },
         {
@@ -792,7 +866,20 @@
       "lines": [
         {
           "who": "bastida",
-          "text": "dlg.bastida.torna9.1"
+          "text": "dlg.bastida.torna9.1",
+          "stage": [
+            {
+              "who": "vet",
+              "walk": {
+                "x": 232,
+                "y": 238
+              }
+            },
+            {
+              "who": "vet",
+              "face": "L"
+            }
+          ]
         }
       ],
       "goto": "dubte"

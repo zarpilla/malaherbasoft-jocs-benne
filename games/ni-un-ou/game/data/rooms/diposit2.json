@@ -53,7 +53,13 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.diposit2.filtre.1"
+              "text": "sala.diposit2.filtre.1",
+              "sound": "frontissa"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "filtre_obert"
             }
           ]
         },
@@ -79,8 +85,53 @@
           "lines": [
             {
               "who": "player",
+              "text": "sala.diposit2.filtre.1",
+              "sound": "frontissa",
+              "if": {
+                "flag": "filtre_obert",
+                "is": false
+              },
+              "stage": [
+                {
+                  "prop": "bossa",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
+            },
+            {
+              "who": "player",
               "text": "sala.diposit2.filtre.3",
-              "sound": "pot"
+              "sound": "pot",
+              "stage": [
+                {
+                  "prop": "bossa",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "gest": "Agafa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "prop": "bossa",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -109,6 +160,9 @@
             {
               "takeItem": "clau_tomas",
               "who": "vet"
+            },
+            {
+              "setFlag": "filtre_obert"
             }
           ]
         },
@@ -140,6 +194,26 @@
           ]
         }
       ]
+    }
+  },
+  "decor": {
+    "filtre_obert": {
+      "visibleIf": {
+        "flag": "filtre_obert"
+      }
+    },
+    "bossa": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "filtre_obert"
+          },
+          {
+            "flag": "mostra_trobada",
+            "is": false
+          }
+        ]
+      }
     }
   }
 }

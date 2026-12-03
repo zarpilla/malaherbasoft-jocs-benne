@@ -483,7 +483,8 @@ def escena(cv, tex, estat=frozenset()):
     if 'sentina_oberta' in estat:
         def oli(s, t, P):
             return 1.6 + math.sin(s * 0.5 + t * 0.9) * 0.8 + (2.0 if (int(s * 3) + int(t * 5)) % 23 == 0 else 0)
-        e.quad('sentina', (sx0, 0.3, sz1), (sx1, 0.3, sz1), (sx1, 0.3, sz0), (sx0, 0.3, sz0), ramp=DARK, lvl=oli)
+        AIGUA_B = [(8, 14, 12), (16, 30, 26), (30, 52, 44), (52, 84, 70), (88, 128, 106), (140, 180, 150)]   # l'aigua bruta
+        e.quad('sentina', (sx0, 0.3, sz1), (sx1, 0.3, sz1), (sx1, 0.3, sz0), (sx0, 0.3, sz0), ramp=AIGUA_B, lvl=oli)
         e.foscor('sentina', (sx0, 0.4, sz1), (sx1, 0.4, sz1), (sx1, 0.4, sz0), (sx0, 0.4, sz0),
                  lambda s, t: 0.5 * max(0.0, 1 - t / 14))
         e.claror((sx0, 0.4, sz1), (sx1, 0.4, sz1), (sx1, 0.4, sz0), (sx0, 0.4, sz0), (90, 60, 120),
@@ -761,7 +762,7 @@ def fosc(cv):
     for X, Y, x, y in cv.pixels():
         r = min(math.hypot(x - lx, (y - ly) * 1.1) for lx, ly in lights)
         red = max(0.0, 1 - r / 93) ** 1.6
-        a = 0.74 - 0.4 * red                                      # (també tapa els personatges: no tant)
+        a = 0.68 - 0.4 * red                                      # (també tapa els personatges: no tant, que se'ls vegi la cara)
         col = mix((2, 4, 10), (120, 14, 10), 0.5 * red)
         P[X, Y] = col + (int(255 * a),)
     for lx, ly in lights:
@@ -783,8 +784,21 @@ def terra_sec(cv):
     cv.P = cv.img.load()
 
 
+def rele_ma(cv):
+    """El relé, a la mà d'en Bastida, damunt de la sentina (510)."""
+    x, y = RELE
+    cv.rect(x, y, x + 5, y + 6, [(60, 70, 80), (120, 140, 150), (190, 206, 212)], 1.4, lit=0)
+    cv.rect(x + 1, y + 1, x + 4, y + 4, [(170, 96, 40), (220, 140, 60)], 1.0, lit=0)
+    cv.hline(x, x + 5, y, [(230, 240, 244)], 0, lit=0)
+    for k in (1, 3, 5):
+        cv.put(x + k, y + 7, [(220, 200, 120)], 0, lit=0)
+
+
+RELE = (128, 169)
+
+
 PROPS = {'aigua': aigua, 'terra_sec': terra_sec, 'valvula_tancada': valvula_tancada, 'brida': brida, 'fosc': fosc,
-         'sentina_oberta': _decorat('sentina_oberta')}
+         'sentina_oberta': _decorat('sentina_oberta'), 'rele_ma': rele_ma}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────

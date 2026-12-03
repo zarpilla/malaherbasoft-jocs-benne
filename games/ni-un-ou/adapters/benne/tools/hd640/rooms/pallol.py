@@ -2,7 +2,7 @@
 El pallol de l'Arenga. EN 3D (hd640/tres_d.py), a 1×.
 
 Una càmera a l'altura del sostre baix que mira de biaix la cantonada del fons a l'esquerra:
-  - a la paret de l'esquerra, en escorç, la **porta** estanca del passadís amb l'**inventari** clavat damunt;
+  - a la paret de l'esquerra, en escorç, la **porta** estanca del passadís amb l'**inventari** clavat;
   - a la paret del fons, el moble dels **prestatges** (separat de la paret, amb la tapa i el costat), el tauler dels
     **cadenats**, les **defenses** i el **salvavides** penjats d'un cap, el pal de fregar i el bidó;
   - a terra, el **rotllo de cap d'amarrar** (en volum, volta sobre volta) i la **caixa de peix** girada on seu el
@@ -61,7 +61,7 @@ def _y(fy):
 
 
 DOOR = (_wz(PL.DOOR[0]), _wz(PL.DOOR[2]), 0, _y(PL.DOOR[1]))              # z0, z1, y0, y1
-INV = (_wz(19), _wz(67), _y(83), _y(45))                                   # l'inventari: z0, z1, y0, y1
+INV = (_wz(23), _wz(63), _y(127), _y(93))                                   # l'inventari: z0, z1, y0, y1
 PADS = (_w(358), _w(418), _y(139), _y(79))                                 # el tauler dels cadenats: x0, x1, y0, y1
 
 CAM = Camera(pos=(390, 180, -190), yaw=-0.26, pitch=0.1, f=420, centre=(330, 70))
@@ -312,7 +312,7 @@ def escena(cv, tex, estat=frozenset()):
                                        else 3.6},
                               'davant': {'ramp': FOSC, 'lvl': lambda s, t, P: 2.6 - (1.0 if abs(t - 8) < 1 else 0)},
                               'dreta': {'ramp': FOSC, 'lvl': 1.4}, 'esquerra': {'ramp': FOSC, 'lvl': 1.8}})
-    for k, xx in enumerate((110, 128)):
+    for k, xx in enumerate((164, 182)):                             # (a l'esquerra, passaven per davant de l'inventari: 521)
         e.cable('primer_pla', [(xx, HW, 50 + k * 8), (xx + 12 + k * 6, 160 - k * 16, 54 + k * 8),
                                (xx + 4, 118 - k * 20, 58 + k * 8)], FOSC, 2.0, gruix=2.4)
     return e
@@ -521,8 +521,8 @@ GEOMETRIA['things'].update({
     'cadenats': {'rect': (337, 75, 383, 125), 'walk': (300, 194)},
     'defenses_penjades': {'rect': (395, 55, 442, 142), 'walk': (416, 190)},
     'salvavides': {'rect': (475, 85, 528, 145), 'walk': (500, 198)},
-    'corda': {'rect': (310, 182, 388, 226), 'walk': (348, 238)},
-    'caixa': {'rect': (450, 168, 506, 226), 'walk': (478, 238)},
+    'corda': {'rect': (310, 182, 388, 226), 'walk': (288, 230)},
+    'caixa': {'rect': (450, 168, 506, 226), 'walk': (424, 236)},
     'escombra': {'rect': (540, 92, 562, 202), 'walk': (550, 214)},
-    'bombona': {'rect': (562, 145, 578, 202), 'walk': (570, 214)},
+    'bombona': {'rect': (562, 145, 578, 202), 'walk': (534, 216)},
 })

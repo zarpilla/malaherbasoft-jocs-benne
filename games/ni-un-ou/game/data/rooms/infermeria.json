@@ -203,11 +203,14 @@
           "stage": [
             {
               "who": "vet",
-              "walk": {
+              "at": {
                 "x": 272,
                 "y": 214
-              },
-              "wait": false
+              }
+            },
+            {
+              "who": "vet",
+              "lookAt": "juana"
             }
           ]
         },
@@ -221,14 +224,7 @@
           "stage": [
             {
               "who": "vet",
-              "walk": {
-                "x": 272,
-                "y": 214
-              }
-            },
-            {
-              "who": "vet",
-              "face": "R"
+              "lookAt": "juana"
             }
           ]
         }

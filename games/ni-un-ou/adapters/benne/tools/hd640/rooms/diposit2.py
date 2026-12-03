@@ -28,6 +28,7 @@ from hd640.rooms import diposit2_pla_comu as PL
 from hd640.rooms.diposit2_pla_comu import EPOXY, BOTTOMR, WATER, STEELF
 from hd640.tres_d import Camera, Escena, Llum
 
+PLAST = [(70, 84, 92), (104, 120, 128), (140, 156, 164), (176, 190, 196), (208, 220, 224), (240, 246, 248)]
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
 ZW = 300                                           # la paret del fons
 XR = 600                                           # la paret de la dreta
@@ -239,14 +240,34 @@ def escena(cv, tex, estat=frozenset()):
             v -= 0.6                                                   # el rovell que regalima de la tapa
         return v
     cilindre(e, 'filtre', fx, fz, fr, y0, y1, STEELF, cos)
-    cilindre(e, 'filtre', fx + 1, fz, fr + 4, y1, y1 + 5, STEELF, lambda a, s, t, P: 3.8)
-    for k in range(12):
-        a = 2 * math.pi * k / 12
-        bx, bz = fx + 1 + math.cos(a) * (fr + 1.5), fz + math.sin(a) * (fr + 1.5)
-        e.caixa('filtre', bx - 1.2, bx + 1.2, y1 + 5, y1 + 7, bz - 1.2, bz + 1.2, STEELF, 4.6)
-    e.caixa('filtre', fx - 5, fx + 7, y1 + 9, y1 + 13, fz - 2, fz + 2, STEELF, 4.4)                # la maneta
-    for xx in (fx - 3, fx + 5):
-        e.caixa('filtre', xx - 1, xx + 1, y1 + 5, y1 + 9, fz - 1, fz + 1, STEELF, 3.0)
+    def tapa(tx_, y, tz_):
+        cilindre(e, 'filtre', tx_ + 1, tz_, fr + 4, y, y + 5, STEELF, lambda a, s, t, P: 3.8)
+        for k in range(12):
+            a = 2 * math.pi * k / 12
+            bx, bz = tx_ + 1 + math.cos(a) * (fr + 1.5), tz_ + math.sin(a) * (fr + 1.5)
+            e.caixa('filtre', bx - 1.2, bx + 1.2, y + 5, y + 7, bz - 1.2, bz + 1.2, STEELF, 4.6)
+        e.caixa('filtre', tx_ - 5, tx_ + 7, y + 9, y + 13, tz_ - 2, tz_ + 2, STEELF, 4.4)                # la maneta
+        for xx in (tx_ - 3, tx_ + 5):
+            e.caixa('filtre', xx - 1, xx + 1, y + 5, y + 9, tz_ - 1, tz_ + 1, STEELF, 3.0)
+    if 'obert' in estat:                                               # sense la tapa (a terra, a l'esquerra), amb el gruix i el fons
+        e.quad('filtre', (fx - fr, y1 + 0.4, fz + fr), (fx + fr, y1 + 0.4, fz + fr), (fx + fr, y1 + 0.4, fz - fr),
+               (fx - fr, y1 + 0.4, fz - fr), ramp=STEELF, lvl=4.8, forma=lambda s, t: (s - fr) ** 2 + (t - fr) ** 2 < fr * fr)
+        e.quad('filtre', (fx - fr, y1 + 0.6, fz + fr), (fx + fr, y1 + 0.6, fz + fr), (fx + fr, y1 + 0.6, fz - fr),
+               (fx - fr, y1 + 0.6, fz - fr), ramp=STEELF, lvl=lambda s, t, P: 0.3 + max(0.0, 1.2 - t * 0.08),
+               forma=lambda s, t: (s - fr) ** 2 + (t - fr) ** 2 < (fr - 3.5) ** 2)
+        e.foscor('ombra_tapa', (fx - 104, 0.6, fz + 46), (fx - 36, 0.6, fz + 46), (fx - 36, 0.6, fz - 20), (fx - 104, 0.6, fz - 20),
+                 lambda s, t: 0.6 * max(0.0, 1 - ((s - 34) / 34) ** 2 - ((t - 33) / 33) ** 2) * 2)
+        tapa(fx - 70, 0, fz + 14)
+    else:
+        tapa(fx, y1, fz)
+    if 'bossa' in estat:                                               # la bossa segellada amb el pot de fang, que treu el cap
+        FANG = [(30, 22, 16), (52, 38, 26), (80, 60, 40), (110, 86, 58), (140, 112, 78)]
+        e.caixa('bossa', fx - 6, fx + 6, y1 - 2, y1 + 8, fz - 3, fz + 3, FANG, 3.4, cares={'dalt': {'ramp': PLAST, 'lvl': 4.6}})
+        e.quad('bossa', (fx - 12, y1 + 19, fz - 4), (fx + 12, y1 + 17, fz - 4), (fx + 10, y1 - 1, fz - 4), (fx - 11, y1 - 1, fz - 4),
+               ramp=PLAST, lvl=lambda s, t, P: 4.8 if t < 3 else 4.0 if s < 1.4 or s > 21 or 14 > s - t * 0.3 > 12.8 else 3.0,
+               forma=lambda s, t: t < 3 or s < 1.4 or s > 21 or 14 > s - t * 0.3 > 12.8 or (int(s) + int(t)) % 3 == 0)
+        e.quad('bossa', (fx - 4, y1 + 7, fz - 4.4), (fx + 5, y1 + 7, fz - 4.4), (fx + 5, y1 + 2, fz - 4.4), (fx - 4, y1 + 2, fz - 4.4),
+               ramp=PLAST, lvl=lambda s, t, P: 5.0 if t > 1.5 else 3.4)
     ang = math.atan2(CAM.pos[2] - fz, CAM.pos[0] - fx)                                                 # cap a la càmera
     nx, nz = math.cos(ang), math.sin(ang)
     tx, tz = -nz, nx
@@ -330,7 +351,15 @@ def bg(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {}
+def _decorat(*estat):
+    def draw(cv):
+        cv.img.alpha_composite(_diff(_render(frozenset(estat))[0], _render(frozenset(estat[:-1]))[0]))
+        cv.P = cv.img.load()
+    return draw
+
+
+# el filtre obert (la tapa a terra) i, a dins, la bossa amb la Mostra 7 (497)
+PROPS = {'filtre_obert': _decorat('obert'), 'bossa': _decorat('obert', 'bossa')}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────
@@ -424,7 +453,8 @@ def _p(x, z, y=0.0):
 
 FRONT = [
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
-    {'id': 'davant_filtre', 'mask': _amo({'filtre'}), 'baseline': _p(FIL[0], FIL[1])[1], 'zIndex': 20},
+    {'id': 'davant_filtre', 'mask': _amo({'filtre'}), 'baseline': _p(FIL[0], FIL[1])[1], 'zIndex': 20,
+     'variants': ('filtre_obert',)},
 ]
 
 

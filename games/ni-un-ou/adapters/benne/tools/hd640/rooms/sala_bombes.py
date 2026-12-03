@@ -671,7 +671,7 @@ GEOMETRIA = {
         'escotilla': {'rect': _rect_mon((HATCH[0] - 6, HW, HATCH[2]), (HATCH[1] + 6, 0, ZW - 14)),
                       'walk': _p((HATCH[0] + HATCH[1]) / 2, ZW - 34)},
         'llibre': {'rect': _caixa_mon(BOOK_P[0] - 22, BOOK_P[0] + 22, 0, 10, BOOK_P[1] - 16, BOOK_P[1] + 16),
-                   'walk': _p(BOOK_P[0] + 10, BOOK_P[1] - 26)},
+                   'walk': _p(BOOK_P[0] - 42, BOOK_P[1] - 10), 'mira': _p(*BOOK_P)},
         'llanterna': {'rect': _caixa_mon(TORCH_P[0] - 18, TORCH_P[0] + 20, 0, 12, TORCH_P[1] - 10, TORCH_P[1] + 10),
                       'walk': _p(TORCH_P[0] - 6, TORCH_P[1] - 26)},
         'bombes': {'rect': _caixa_mon(_w(411) - 40, _w(584) + 48, 0, _y(59) + 6, PZ - 16, PZ + 16),

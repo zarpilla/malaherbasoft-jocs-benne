@@ -221,7 +221,7 @@
       "name": "sala.caixa_cadenes.manta.nom",
       "visibleIf": {
         "var": "escena",
-        "op": "==",
+        "op": ">=",
         "value": 6
       },
       "interactions": [

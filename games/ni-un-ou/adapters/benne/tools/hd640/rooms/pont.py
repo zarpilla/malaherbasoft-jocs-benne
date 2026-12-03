@@ -513,6 +513,8 @@ def fosc(cv):
     lamps = [CAM.projecta(p)[:2] for p in EMERG]
     rad = [147 * CAM.escala(p) for p in EMERG]
     tu, tv, _ = CAM.projecta(TERM_C)
+    ru, rv = 222, 86                                             # la pantalla del radar
+    eu, ev = 136, 196                                            # la claror de l'escala, a terra
     for Y in range(H):
         for X in range(W):
             a = 165
@@ -526,6 +528,12 @@ def fosc(cv):
             d = math.hypot(X - tu, Y - tv)
             if d < 50:
                 a -= int(80 * (1 - d / 50) ** 1.5)
+            # el que no té bateria és apagat del tot: el radar, els indicadors de dalt i el llum que puja per l'escala (511)
+            if (abs(X - ru) < 19 and abs(Y - rv) < 12) or (205 < X < 400 and Y < 17):
+                a = 236
+            q = math.hypot((X - eu) / 74, (Y - ev) / 34)
+            if q < 1:
+                a = max(a, int(165 + 42 * min(1.0, (1 - q) * 2)))
             a = max(0, min(255, a))
             if a > 0:
                 P[X, Y] = (min(255, 4 + r // 3), 2, 8, a)
@@ -612,10 +620,10 @@ def _llum_pj(P, radius, color, intensity, **kw):
 # Capes del davant: el primer pla (sempre davant), el timó, la cadira i la taula de cartes (qui hi passa per
 # darrere, hi queda darrere).
 FRONT = [
-    {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20, 'variants': ('dia', 'fosc')},
-    {'id': 'davant_timo', 'mask': _amo({'timo'}), 'baseline': _p(WHEEL[0], WHEEL[1] - 4)[1], 'zIndex': 20, 'variants': ('dia', 'fosc')},
-    {'id': 'davant_cadira', 'mask': _amo({'cadira'}), 'baseline': _p(CHAIR[0], CHAIR[1] - 6)[1], 'zIndex': 20, 'variants': ('dia', 'fosc')},
-    {'id': 'davant_taula', 'mask': _amo({'taula'}), 'baseline': _p(TAULA[0], TAULA[1] - 14)[1], 'zIndex': 20, 'variants': ('dia', 'fosc')},
+    {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20, 'variants': ('dia',)},
+    {'id': 'davant_timo', 'mask': _amo({'timo'}), 'baseline': _p(WHEEL[0], WHEEL[1] - 4)[1], 'zIndex': 20, 'variants': ('dia',)},
+    {'id': 'davant_cadira', 'mask': _amo({'cadira'}), 'baseline': _p(CHAIR[0], CHAIR[1] - 6)[1], 'zIndex': 20, 'variants': ('dia',)},
+    {'id': 'davant_taula', 'mask': _amo({'taula'}), 'baseline': _p(TAULA[0], TAULA[1] - 14)[1], 'zIndex': 20, 'variants': ('dia',)},
 ]
 
 

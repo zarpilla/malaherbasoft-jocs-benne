@@ -741,7 +741,7 @@ _PLAT = (272 + PLAT_DX, 35 + PLAT_DY, 371 + PLAT_DX, 123 + PLAT_DY)
 GEOMETRIA = {
     'things': {
         'porta': {'rect': _rect_mon((CX0, DOOR[3], DOOR[0]), (CX0, DOOR[2], DOOR[1])),
-                  'walk': _p(CX0 - 36, (DOOR[0] + DOOR[1]) / 2)},
+                  'walk': (464, 214)},
         'proa': {'rect': (W - 34, 130, W - 1, BOTTOM), 'walk': _p(XE - 50, 380)},
         'grua': {'rect': _rect_mon((GRUA[0] - GRUA_R, 0, GRUA[1]), (GRUA[0], GRUA_H + 30, GRUA[1]), PUNTA,
                                    (ZODIAC[0] - 80, ZODIAC[1] - 20, ZODIAC[2]), (ZODIAC[0] + 70, ZODIAC[1] + 30, ZODIAC[2])),

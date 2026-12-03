@@ -403,17 +403,16 @@
         "stage": [
           {
             "who": "diu",
-            "face": "L"
+            "visible": false
+          },
+          {
+            "prop": "diu_tele",
+            "visible": true,
+            "hold": 0.6
           },
           {
             "prop": "tele_apagada",
             "visible": true
-          }
-        ],
-        "stageAfter": [
-          {
-            "who": "diu",
-            "visible": false
           }
         ]
       },
@@ -937,17 +936,16 @@
         "stage": [
           {
             "who": "diu",
-            "face": "L"
+            "visible": false
+          },
+          {
+            "prop": "diu_tele",
+            "visible": true,
+            "hold": 0.6
           },
           {
             "prop": "tele_apagada",
             "visible": true
-          }
-        ],
-        "stageAfter": [
-          {
-            "who": "diu",
-            "visible": false
           }
         ]
       },
@@ -1475,17 +1473,16 @@
         "stage": [
           {
             "who": "diu",
-            "face": "L"
+            "visible": false
+          },
+          {
+            "prop": "diu_tele",
+            "visible": true,
+            "hold": 0.6
           },
           {
             "prop": "tele_apagada",
             "visible": true
-          }
-        ],
-        "stageAfter": [
-          {
-            "who": "diu",
-            "visible": false
           }
         ]
       },

@@ -279,7 +279,7 @@ def molinet(e, tex, dia):
            forma=lambda s, t: (s - 8) ** 2 / 64 + (t - 6) ** 2 / 36 < 1)
 
 
-def escotilla(e, dia, cadenat=False):
+def escotilla(e, dia, cadenat=False, oberta=False, tallat=False):
     """L'escotilla de la caixa de cadenes: el brocal baix, la tapa d'antilliscant, les frontisses, la balda i la nansa."""
     hx, hz, hw, hd, ha = ESCO
     _ombra(e, hx, hz, hw * 0.6, hd * 0.6, 0.45, *_desp(hx, hz, 10, dia))
@@ -293,6 +293,20 @@ def escotilla(e, dia, cadenat=False):
 
     def Pe(lx, lz):
         return hx + lx * c - lz * s_, hz + lx * s_ + lz * c
+    if oberta:                                                       # la boca, fosca, i la tapa dreta, recolzada enrere
+        e.quad('escotilla', *[(*Pe(lx, lz), 0) and (Pe(lx, lz)[0], 10.5, Pe(lx, lz)[1]) for lx, lz in
+                              ((-hw / 2 + 4, hd / 2 - 4), (hw / 2 - 4, hd / 2 - 4), (hw / 2 - 4, -hd / 2 + 4), (-hw / 2 + 4, -hd / 2 + 4))],
+               ramp=STEELX, lvl=lambda s, t, P: 0.0 if t > 4 else 0.9)
+        for lx in (-9, 9):                                           # els muntants de l'escala
+            x, z = Pe(lx, hd / 2 - 8)
+            e.caixa('escotilla', x - 1, x + 1, 10, 16, z - 1, z + 1, STEELX, 4.6)
+        A, B = Pe(-hw / 2, hd / 2 - 1), Pe(hw / 2, hd / 2 - 1)
+        C, D = Pe(hw / 2, hd / 2 + 13), Pe(-hw / 2, hd / 2 + 13)
+        e.quad('escotilla', (D[0], 10 + hd, D[1]), (C[0], 10 + hd, C[1]), (B[0], 10, B[1]), (A[0], 10, A[1]), ramp=STEELX, dues_cares=True,
+               lvl=lambda s, t, P: 4.4 if s < 3 or s > hw - 3 or t < 3 else 2.8 if abs(s - hw / 2) < 3 or abs(t - hd / 2) < 3 else 2.0)
+        if tallat:
+            _cadenat_terra(e, *Pe(34, -hd / 2 - 14))
+        return
     for lx in (-hw / 2 + 16, hw / 2 - 26):                          # frontisses, al fons
         x, z = Pe(lx, hd / 2 - 4)
         e.caixa_girada('escotilla', x + 5, z, 12, 6, 4, ha, STEELX, 4.2, y0=10)
@@ -306,6 +320,14 @@ def escotilla(e, dia, cadenat=False):
                        cares={'davant': {'ramp': GOLD, 'lvl': lambda s, t, P: 5.2 if s < 3 and t < 3 else 4.0 - t * 0.2},
                               'dalt': {'ramp': GOLD, 'lvl': 5.0}})
         e.cable('cadenat', [(x - 3, 7.5, z), (x - 2, 11.5, z), (x + 2, 11.5, z), (x + 3, 7.5, z)], STEELX, 5.0, gruix=0.7)
+    if tallat:
+        _cadenat_terra(e, *Pe(34, -hd / 2 - 14))
+
+
+def _cadenat_terra(e, x, z):
+    """El cadenat tallat, a terra, amb l'arc obert al costat (490)."""
+    e.caixa_girada('cadenat', x, z, 10, 8, 4, 0.5, GOLD, 4.0, cares={'dalt': {'ramp': GOLD, 'lvl': 5.0}})
+    e.cable('cadenat', [(x + 8, 1, z + 3), (x + 13, 1.5, z + 5), (x + 15, 1.5, z), (x + 11, 1, z - 4)], STEELX, 5.0, gruix=0.9)
 
 
 BALSA_BOX = (414, 88, 546, PL.FLOOR_Y + 4)
@@ -413,7 +435,7 @@ def escena(cv, dia, estat=frozenset(), tex=None):
     balsa(e, tex, dia)
     if dia:
         racó_juana(e, tex)
-    escotilla(e, dia, 'cadenat' in estat)
+    escotilla(e, dia, 'cadenat' in estat, 'oberta' in estat, 'tallat' in estat)
     caseta(e, tex, dia)
     primer_pla(e)
     return e
@@ -447,7 +469,15 @@ def cadenat(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {'dia': dia, 'cadenat': cadenat}
+def _escotilla(*estat):
+    def draw(cv):
+        cv.img.alpha_composite(_diff(_render(False, frozenset(estat))[0], _base(False)[0]))
+        cv.P = cv.img.load()
+    return draw
+
+
+# l'Iri talla el cadenat (a terra) i obre l'escotilla (490)
+PROPS = {'dia': dia, 'cadenat': cadenat, 'cadenat_terra': _escotilla('tallat'), 'escotilla_oberta': _escotilla('tallat', 'oberta')}
 
 
 # ─── Animacions: el mar i el cap de la campana que es gronxa ─────────────────
@@ -603,7 +633,7 @@ GEOMETRIA = {
     'things': {
         'popa': {'rect': (0, 120, 30, BOTTOM), 'walk': _p(_NL[0] + 20, _NL[2] + 20)},
         'porta': {'rect': _rect_mon((DOOR[0], DOOR[3], CZ0), (DOOR[1], DOOR[2], CZ0)),
-                  'walk': _p((DOOR[0] + DOOR[1]) / 2, CZ0 - 40)},
+                  'walk': (111, 228)},
         'balsa': {'rect': _rect_mon(*[(BALSA[0] + dx, y, BALSA[1] + dz) for dx in (-66, 66) for dz in (-30, 30)
                                       for y in (0, BALSA_Y + BALSA_R)]),
                   'walk': _p(BALSA[0] - 40, BALSA[1] - 70)},
@@ -612,7 +642,7 @@ GEOMETRIA = {
                     'walk': _p(MOL[0] + 70, MOL[1] - 60)},
         'escotilla': {'rect': _rect_mon(*[(ESCO[0] + dx, y, ESCO[1] + dz) for dx in (-50, 50) for dz in (-34, 34)
                                           for y in (0, 12)]),
-                      'walk': (340, 224)},   # al costat: damunt la tapava (309)
+                      'walk': (352, 224)},   # al costat: damunt la tapava (309)
     },
     'spawns': {'iri': _p(60, 470), 'vet': _p(-60, 470), 'juana': (568, 203)},   # asseguda a la caixa
     'walkable': _WALK,

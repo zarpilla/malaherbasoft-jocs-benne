@@ -5,7 +5,12 @@
   "hotspots": {
     "iri": {},
     "vet": {},
-    "diu": {},
+    "diu": {
+      "visibleIf": {
+        "flag": "tele_apagada",
+        "is": false
+      }
+    },
     "nadia": {
       "visibleIf": {
         "flag": "aliada_nadia"
@@ -29,6 +34,11 @@
   },
   "decor": {
     "tele_apagada": {
+      "visibleIf": {
+        "flag": "tele_apagada"
+      }
+    },
+    "diu_tele": {
       "visibleIf": {
         "flag": "tele_apagada"
       }

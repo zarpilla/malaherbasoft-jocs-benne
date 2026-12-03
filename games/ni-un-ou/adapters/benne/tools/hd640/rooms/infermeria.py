@@ -626,7 +626,7 @@ GEOMETRIA = {
                                      (ARMARI[1], 0, ZW)),
                    'walk': _p((ARMARI[0] + ARMARI[1]) / 2 + 10, ZW - ARMARI[2] - 34)},
         'fitxes': {'rect': _rect_mon((_w(_FT[0]) + DSH, _DX[3] + 48, ZW - 40), (_w(_FT[2]) + DSH, _DX[3], ZW - 10)),
-                   'walk': _p(_w((_FT[0] + _FT[2]) / 2) + DSH, ZW - _DX[2] - 40)},
+                   'walk': (250, 183)},
         'llitera': {'rect': _rect_mon(*[_ll_P(lx, y, lz) for lx in (0, LL[0]) for lz in (0, LL[1]) for y in (0, LL_H[2] + 6)]),
                     'walk': _pl(LL[0] / 2, -34)},
         'cafetera': {'rect': _rect_mon((_w(PL.CAFE[0]) - 4, COUNTER[3] + 40, ZW - 12), (_w(PL.CAFE[2]) + 4, COUNTER[3], ZW - 12)),

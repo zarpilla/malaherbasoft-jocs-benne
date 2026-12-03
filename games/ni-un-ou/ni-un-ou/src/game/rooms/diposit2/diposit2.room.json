@@ -325,6 +325,40 @@
       },
       "zIndex": 22,
       "baseline": 999
+    },
+    {
+      "id": "filtre_obert",
+      "tag": "filtre_obert",
+      "animations": {
+        "filtre_obert": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "bossa",
+      "tag": "bossa",
+      "animations": {
+        "bossa": {}
+      },
+      "zIndex": 26,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "filtre_obert__davant_filtre",
+      "tag": "filtre_obert__davant_filtre",
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "filtre_obert__davant_filtre": {}
+      },
+      "zIndex": 21,
+      "baseline": 152
     }
   ],
   "characters": [

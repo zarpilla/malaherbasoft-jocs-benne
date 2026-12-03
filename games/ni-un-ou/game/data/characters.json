@@ -244,8 +244,9 @@
           ]
         },
         "room": "sala_maquines",
-        "x": 385,
-        "y": 224
+        "x": 328,
+        "y": 206,
+        "face": "L"
       },
       {
         "if": {
@@ -284,11 +285,58 @@
     ]
   },
   "marcel": {
-    "name": "pj.marcel.nom"
+    "name": "pj.marcel.nom",
+    "place": [
+      {
+        "if": {
+          "var": "escena",
+          "op": "==",
+          "value": 9
+        },
+        "room": "pal",
+        "x": 512,
+        "y": 222,
+        "face": "U"
+      }
+    ]
   },
   "juana": {
     "name": "pj.juana.nom",
     "appearance": [
+      {
+        "if": {
+          "all": [
+            {
+              "var": "escena",
+              "op": "==",
+              "value": 8
+            },
+            {
+              "flag": "reunio_comencada",
+              "is": false
+            },
+            {
+              "inRoom": "infermeria"
+            }
+          ]
+        },
+        "anim": "LliteraBossa"
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "var": "escena",
+              "op": ">=",
+              "value": 6
+            },
+            {
+              "inRoom": "caixa_cadenes"
+            }
+          ]
+        },
+        "anim": "Llitera"
+      },
       {
         "if": {
           "all": [

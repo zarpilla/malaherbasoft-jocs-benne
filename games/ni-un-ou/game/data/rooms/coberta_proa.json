@@ -327,16 +327,25 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.coberta_proa.escotilla.7",
-              "sound": "cisalla"
-            },
-            {
-              "who": "player",
               "text": "sala.coberta_proa.escotilla.8",
               "if": {
                 "flag": "cisalla_mellada",
                 "is": false
-              }
+              },
+              "stage": [
+                {
+                  "prop": "cadenat",
+                  "visible": true
+                },
+                {
+                  "prop": "cadenat_terra",
+                  "visible": false
+                },
+                {
+                  "prop": "escotilla_oberta",
+                  "visible": false
+                }
+              ]
             },
             {
               "who": "player",
@@ -348,7 +357,21 @@
             },
             {
               "who": "player",
-              "text": "sala.coberta_proa.escotilla.11"
+              "text": "sala.coberta_proa.escotilla.11",
+              "stage": [
+                {
+                  "prop": "cadenat",
+                  "visible": true
+                },
+                {
+                  "prop": "cadenat_terra",
+                  "visible": false
+                },
+                {
+                  "prop": "escotilla_oberta",
+                  "visible": false
+                }
+              ]
             },
             {
               "who": "player",
@@ -357,6 +380,57 @@
             {
               "who": "player",
               "text": "sala.coberta_proa.escotilla.14"
+            },
+            {
+              "who": "player",
+              "text": "sala.coberta_proa.escotilla.7",
+              "sound": "cisalla",
+              "stage": [
+                {
+                  "who": "iri",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "prop": "cadenat",
+                  "visible": false
+                },
+                {
+                  "prop": "cadenat_terra",
+                  "visible": true
+                },
+                {
+                  "who": "iri",
+                  "gest": null
+                }
+              ]
+            },
+            {
+              "who": "narrator",
+              "text": "sala.coberta_proa.escotilla.18",
+              "sound": "frontissa",
+              "stage": [
+                {
+                  "who": "iri",
+                  "gest": "Agafa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "prop": "cadenat_terra",
+                  "visible": false
+                },
+                {
+                  "prop": "escotilla_oberta",
+                  "visible": true,
+                  "hold": 0.8
+                },
+                {
+                  "who": "iri",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -583,6 +657,25 @@
           {
             "flag": "cadenat_tallat",
             "is": false
+          }
+        ]
+      }
+    },
+    "cadenat_terra": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "escotilla_oberta": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "cadenat_tallat"
+          },
+          {
+            "var": "escena",
+            "op": "==",
+            "value": 6
           }
         ]
       }

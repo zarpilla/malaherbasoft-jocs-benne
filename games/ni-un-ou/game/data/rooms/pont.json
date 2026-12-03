@@ -268,6 +268,27 @@
         {
           "verb": "look",
           "if": {
+            "all": [
+              {
+                "var": "escena",
+                "op": "==",
+                "value": 9
+              },
+              {
+                "flag": "rele_posat"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont.terminal.28"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
             "var": "escena",
             "op": "==",
             "value": 9
@@ -527,6 +548,47 @@
               },
               {
                 "flag": "aliada_nadia"
+              },
+              {
+                "flag": "rele_posat"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont.terminal.29",
+              "sound": "terminal"
+            },
+            {
+              "who": "narrator",
+              "text": "sala.pont.terminal.15"
+            },
+            {
+              "who": "nadia",
+              "text": "sala.pont.terminal.16"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "enviament_iniciat"
+            },
+            {
+              "setVar": "paquets",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "verb": "use",
+          "if": {
+            "all": [
+              {
+                "flag": "enviament_iniciat",
+                "is": false
+              },
+              {
+                "flag": "aliada_nadia"
               }
             ]
           },
@@ -552,6 +614,48 @@
             {
               "addVar": "sai",
               "amount": -1
+            },
+            {
+              "setVar": "paquets",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "verb": "use",
+          "item": "usb",
+          "if": {
+            "all": [
+              {
+                "flag": "enviament_iniciat",
+                "is": false
+              },
+              {
+                "flag": "aliada_nadia"
+              },
+              {
+                "flag": "rele_posat"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont.terminal.29",
+              "sound": "terminal"
+            },
+            {
+              "who": "narrator",
+              "text": "sala.pont.terminal.15"
+            },
+            {
+              "who": "nadia",
+              "text": "sala.pont.terminal.16"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "enviament_iniciat"
             },
             {
               "setVar": "paquets",
@@ -605,6 +709,32 @@
         {
           "verb": "use",
           "if": {
+            "all": [
+              {
+                "flag": "enviament_iniciat",
+                "is": false
+              },
+              {
+                "flag": "rele_posat"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont.terminal.29",
+              "sound": "terminal"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "enviament_iniciat"
+            }
+          ]
+        },
+        {
+          "verb": "use",
+          "if": {
             "flag": "enviament_iniciat",
             "is": false
           },
@@ -622,6 +752,33 @@
             {
               "addVar": "sai",
               "amount": -1
+            }
+          ]
+        },
+        {
+          "verb": "use",
+          "item": "usb",
+          "if": {
+            "all": [
+              {
+                "flag": "enviament_iniciat",
+                "is": false
+              },
+              {
+                "flag": "rele_posat"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.pont.terminal.29",
+              "sound": "terminal"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "enviament_iniciat"
             }
           ]
         },

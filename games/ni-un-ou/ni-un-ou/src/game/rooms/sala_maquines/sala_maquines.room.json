@@ -900,6 +900,17 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "rele_ma",
+      "tag": "rele_ma",
+      "animations": {
+        "rele_ma": {}
+      },
+      "zIndex": 28,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

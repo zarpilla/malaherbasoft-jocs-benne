@@ -25,16 +25,16 @@
       "frame": {
         "x": 3321,
         "y": 900,
-        "w": 179,
-        "h": 110
+        "w": 170,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 169,
         "y": 58,
-        "w": 179,
-        "h": 110
+        "w": 170,
+        "h": 121
       },
       "sourceSize": {
         "w": 640,
@@ -44,18 +44,18 @@
     },
     "cabina_capitana 2.aseprite": {
       "frame": {
-        "x": 1280,
-        "y": 0,
-        "w": 76,
-        "h": 148
+        "x": 3663,
+        "y": 900,
+        "w": 25,
+        "h": 6
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 123,
-        "y": 22,
-        "w": 76,
-        "h": 148
+        "x": 250,
+        "y": 120,
+        "w": 25,
+        "h": 6
       },
       "sourceSize": {
         "w": 640,
@@ -65,7 +65,7 @@
     },
     "cabina_capitana 3.aseprite": {
       "frame": {
-        "x": 1356,
+        "x": 1280,
         "y": 0,
         "w": 76,
         "h": 148
@@ -86,7 +86,7 @@
     },
     "cabina_capitana 4.aseprite": {
       "frame": {
-        "x": 1432,
+        "x": 1356,
         "y": 0,
         "w": 76,
         "h": 148
@@ -107,7 +107,7 @@
     },
     "cabina_capitana 5.aseprite": {
       "frame": {
-        "x": 1508,
+        "x": 1432,
         "y": 0,
         "w": 76,
         "h": 148
@@ -128,7 +128,7 @@
     },
     "cabina_capitana 6.aseprite": {
       "frame": {
-        "x": 1584,
+        "x": 1508,
         "y": 0,
         "w": 76,
         "h": 148
@@ -149,7 +149,7 @@
     },
     "cabina_capitana 7.aseprite": {
       "frame": {
-        "x": 1660,
+        "x": 1584,
         "y": 0,
         "w": 76,
         "h": 148
@@ -170,7 +170,7 @@
     },
     "cabina_capitana 8.aseprite": {
       "frame": {
-        "x": 1280,
+        "x": 1660,
         "y": 0,
         "w": 76,
         "h": 148
@@ -191,7 +191,7 @@
     },
     "cabina_capitana 9.aseprite": {
       "frame": {
-        "x": 1736,
+        "x": 1280,
         "y": 0,
         "w": 76,
         "h": 148
@@ -212,7 +212,7 @@
     },
     "cabina_capitana 10.aseprite": {
       "frame": {
-        "x": 1812,
+        "x": 1736,
         "y": 0,
         "w": 76,
         "h": 148
@@ -233,7 +233,7 @@
     },
     "cabina_capitana 11.aseprite": {
       "frame": {
-        "x": 1888,
+        "x": 1812,
         "y": 0,
         "w": 76,
         "h": 148
@@ -254,7 +254,7 @@
     },
     "cabina_capitana 12.aseprite": {
       "frame": {
-        "x": 1964,
+        "x": 1888,
         "y": 0,
         "w": 76,
         "h": 148
@@ -275,7 +275,7 @@
     },
     "cabina_capitana 13.aseprite": {
       "frame": {
-        "x": 2040,
+        "x": 1964,
         "y": 0,
         "w": 76,
         "h": 148
@@ -296,7 +296,7 @@
     },
     "cabina_capitana 14.aseprite": {
       "frame": {
-        "x": 2116,
+        "x": 2040,
         "y": 0,
         "w": 76,
         "h": 148
@@ -317,7 +317,7 @@
     },
     "cabina_capitana 15.aseprite": {
       "frame": {
-        "x": 2192,
+        "x": 2116,
         "y": 0,
         "w": 76,
         "h": 148
@@ -338,7 +338,7 @@
     },
     "cabina_capitana 16.aseprite": {
       "frame": {
-        "x": 2268,
+        "x": 2192,
         "y": 0,
         "w": 76,
         "h": 148
@@ -359,7 +359,7 @@
     },
     "cabina_capitana 17.aseprite": {
       "frame": {
-        "x": 2344,
+        "x": 2268,
         "y": 0,
         "w": 76,
         "h": 148
@@ -380,7 +380,7 @@
     },
     "cabina_capitana 18.aseprite": {
       "frame": {
-        "x": 2420,
+        "x": 2344,
         "y": 0,
         "w": 76,
         "h": 148
@@ -401,7 +401,7 @@
     },
     "cabina_capitana 19.aseprite": {
       "frame": {
-        "x": 2496,
+        "x": 2420,
         "y": 0,
         "w": 76,
         "h": 148
@@ -422,7 +422,7 @@
     },
     "cabina_capitana 20.aseprite": {
       "frame": {
-        "x": 2116,
+        "x": 2496,
         "y": 0,
         "w": 76,
         "h": 148
@@ -443,7 +443,7 @@
     },
     "cabina_capitana 21.aseprite": {
       "frame": {
-        "x": 2572,
+        "x": 2116,
         "y": 0,
         "w": 76,
         "h": 148
@@ -464,7 +464,7 @@
     },
     "cabina_capitana 22.aseprite": {
       "frame": {
-        "x": 2648,
+        "x": 2572,
         "y": 0,
         "w": 76,
         "h": 148
@@ -485,7 +485,7 @@
     },
     "cabina_capitana 23.aseprite": {
       "frame": {
-        "x": 2724,
+        "x": 2648,
         "y": 0,
         "w": 76,
         "h": 148
@@ -506,7 +506,7 @@
     },
     "cabina_capitana 24.aseprite": {
       "frame": {
-        "x": 2800,
+        "x": 2724,
         "y": 0,
         "w": 76,
         "h": 148
@@ -527,7 +527,7 @@
     },
     "cabina_capitana 25.aseprite": {
       "frame": {
-        "x": 2876,
+        "x": 2800,
         "y": 0,
         "w": 76,
         "h": 148
@@ -548,18 +548,18 @@
     },
     "cabina_capitana 26.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2876,
         "y": 0,
-        "w": 369,
-        "h": 135
+        "w": 76,
+        "h": 148
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 193,
-        "y": 11,
-        "w": 369,
-        "h": 135
+        "x": 123,
+        "y": 22,
+        "w": 76,
+        "h": 148
       },
       "sourceSize": {
         "w": 640,
@@ -569,7 +569,7 @@
     },
     "cabina_capitana 27.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 2952,
         "y": 0,
         "w": 369,
         "h": 135
@@ -590,7 +590,7 @@
     },
     "cabina_capitana 28.aseprite": {
       "frame": {
-        "x": 3690,
+        "x": 3321,
         "y": 0,
         "w": 369,
         "h": 135
@@ -611,8 +611,8 @@
     },
     "cabina_capitana 29.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
+        "x": 3690,
+        "y": 0,
         "w": 369,
         "h": 135
       },
@@ -632,7 +632,7 @@
     },
     "cabina_capitana 30.aseprite": {
       "frame": {
-        "x": 369,
+        "x": 0,
         "y": 360,
         "w": 369,
         "h": 135
@@ -653,7 +653,7 @@
     },
     "cabina_capitana 31.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 369,
         "y": 360,
         "w": 369,
         "h": 135
@@ -674,7 +674,7 @@
     },
     "cabina_capitana 32.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 738,
         "y": 360,
         "w": 369,
         "h": 135
@@ -695,7 +695,7 @@
     },
     "cabina_capitana 33.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1107,
         "y": 360,
         "w": 369,
         "h": 135
@@ -737,7 +737,7 @@
     },
     "cabina_capitana 35.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1476,
         "y": 360,
         "w": 369,
         "h": 135
@@ -758,7 +758,7 @@
     },
     "cabina_capitana 36.aseprite": {
       "frame": {
-        "x": 2214,
+        "x": 1845,
         "y": 360,
         "w": 369,
         "h": 135
@@ -779,7 +779,7 @@
     },
     "cabina_capitana 37.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2214,
         "y": 360,
         "w": 369,
         "h": 135
@@ -800,7 +800,7 @@
     },
     "cabina_capitana 38.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2583,
         "y": 360,
         "w": 369,
         "h": 135
@@ -821,7 +821,7 @@
     },
     "cabina_capitana 39.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 2952,
         "y": 360,
         "w": 369,
         "h": 135
@@ -842,7 +842,7 @@
     },
     "cabina_capitana 40.aseprite": {
       "frame": {
-        "x": 3690,
+        "x": 3321,
         "y": 360,
         "w": 369,
         "h": 135
@@ -863,7 +863,7 @@
     },
     "cabina_capitana 41.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 3690,
         "y": 360,
         "w": 369,
         "h": 135
@@ -884,8 +884,8 @@
     },
     "cabina_capitana 42.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 495,
+        "x": 738,
+        "y": 360,
         "w": 369,
         "h": 135
       },
@@ -905,7 +905,7 @@
     },
     "cabina_capitana 43.aseprite": {
       "frame": {
-        "x": 369,
+        "x": 0,
         "y": 495,
         "w": 369,
         "h": 135
@@ -926,7 +926,7 @@
     },
     "cabina_capitana 44.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 369,
         "y": 495,
         "w": 369,
         "h": 135
@@ -947,7 +947,7 @@
     },
     "cabina_capitana 45.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 738,
         "y": 495,
         "w": 369,
         "h": 135
@@ -968,7 +968,7 @@
     },
     "cabina_capitana 46.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1107,
         "y": 495,
         "w": 369,
         "h": 135
@@ -989,7 +989,7 @@
     },
     "cabina_capitana 47.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1476,
         "y": 495,
         "w": 369,
         "h": 135
@@ -1010,7 +1010,7 @@
     },
     "cabina_capitana 48.aseprite": {
       "frame": {
-        "x": 2214,
+        "x": 1845,
         "y": 495,
         "w": 369,
         "h": 135
@@ -1052,7 +1052,7 @@
     },
     "cabina_capitana 50.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2214,
         "y": 495,
         "w": 369,
         "h": 135
@@ -1073,7 +1073,7 @@
     },
     "cabina_capitana 51.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2583,
         "y": 495,
         "w": 369,
         "h": 135
@@ -1094,7 +1094,7 @@
     },
     "cabina_capitana 52.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 2952,
         "y": 495,
         "w": 369,
         "h": 135
@@ -1115,7 +1115,7 @@
     },
     "cabina_capitana 53.aseprite": {
       "frame": {
-        "x": 3690,
+        "x": 3321,
         "y": 495,
         "w": 369,
         "h": 135
@@ -1136,8 +1136,8 @@
     },
     "cabina_capitana 54.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 630,
+        "x": 3690,
+        "y": 495,
         "w": 369,
         "h": 135
       },
@@ -1157,7 +1157,7 @@
     },
     "cabina_capitana 55.aseprite": {
       "frame": {
-        "x": 369,
+        "x": 0,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1178,7 +1178,7 @@
     },
     "cabina_capitana 56.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 369,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1199,7 +1199,7 @@
     },
     "cabina_capitana 57.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 738,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1220,7 +1220,7 @@
     },
     "cabina_capitana 58.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1107,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1241,7 +1241,7 @@
     },
     "cabina_capitana 59.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1476,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1262,7 +1262,7 @@
     },
     "cabina_capitana 60.aseprite": {
       "frame": {
-        "x": 2214,
+        "x": 1845,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1283,7 +1283,7 @@
     },
     "cabina_capitana 61.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2214,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1304,7 +1304,7 @@
     },
     "cabina_capitana 62.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2583,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1325,7 +1325,7 @@
     },
     "cabina_capitana 63.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 2952,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1346,7 +1346,7 @@
     },
     "cabina_capitana 64.aseprite": {
       "frame": {
-        "x": 3690,
+        "x": 3321,
         "y": 630,
         "w": 369,
         "h": 135
@@ -1367,8 +1367,8 @@
     },
     "cabina_capitana 65.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 765,
+        "x": 3690,
+        "y": 630,
         "w": 369,
         "h": 135
       },
@@ -1388,7 +1388,7 @@
     },
     "cabina_capitana 66.aseprite": {
       "frame": {
-        "x": 369,
+        "x": 0,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1409,7 +1409,7 @@
     },
     "cabina_capitana 67.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 369,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1430,7 +1430,7 @@
     },
     "cabina_capitana 68.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 738,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1451,7 +1451,7 @@
     },
     "cabina_capitana 69.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1107,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1472,7 +1472,7 @@
     },
     "cabina_capitana 70.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1476,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1493,8 +1493,8 @@
     },
     "cabina_capitana 71.aseprite": {
       "frame": {
-        "x": 738,
-        "y": 360,
+        "x": 1845,
+        "y": 765,
         "w": 369,
         "h": 135
       },
@@ -1514,8 +1514,8 @@
     },
     "cabina_capitana 72.aseprite": {
       "frame": {
-        "x": 2214,
-        "y": 765,
+        "x": 738,
+        "y": 360,
         "w": 369,
         "h": 135
       },
@@ -1535,7 +1535,7 @@
     },
     "cabina_capitana 73.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2214,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1556,7 +1556,7 @@
     },
     "cabina_capitana 74.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2583,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1577,7 +1577,7 @@
     },
     "cabina_capitana 75.aseprite": {
       "frame": {
-        "x": 3321,
+        "x": 2952,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1598,7 +1598,7 @@
     },
     "cabina_capitana 76.aseprite": {
       "frame": {
-        "x": 3690,
+        "x": 3321,
         "y": 765,
         "w": 369,
         "h": 135
@@ -1619,8 +1619,8 @@
     },
     "cabina_capitana 77.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 900,
+        "x": 3690,
+        "y": 765,
         "w": 369,
         "h": 135
       },
@@ -1640,7 +1640,7 @@
     },
     "cabina_capitana 78.aseprite": {
       "frame": {
-        "x": 369,
+        "x": 0,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1661,7 +1661,7 @@
     },
     "cabina_capitana 79.aseprite": {
       "frame": {
-        "x": 738,
+        "x": 369,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1682,7 +1682,7 @@
     },
     "cabina_capitana 80.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 738,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1703,7 +1703,7 @@
     },
     "cabina_capitana 81.aseprite": {
       "frame": {
-        "x": 1476,
+        "x": 1107,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1724,7 +1724,7 @@
     },
     "cabina_capitana 82.aseprite": {
       "frame": {
-        "x": 1845,
+        "x": 1476,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1745,7 +1745,7 @@
     },
     "cabina_capitana 83.aseprite": {
       "frame": {
-        "x": 2214,
+        "x": 1845,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1766,7 +1766,7 @@
     },
     "cabina_capitana 84.aseprite": {
       "frame": {
-        "x": 2583,
+        "x": 2214,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1787,7 +1787,7 @@
     },
     "cabina_capitana 85.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2583,
         "y": 900,
         "w": 369,
         "h": 135
@@ -1808,18 +1808,18 @@
     },
     "cabina_capitana 86.aseprite": {
       "frame": {
-        "x": 3500,
+        "x": 2952,
         "y": 900,
-        "w": 160,
-        "h": 81
+        "w": 369,
+        "h": 135
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 192,
-        "y": 84,
-        "w": 160,
-        "h": 81
+        "x": 193,
+        "y": 11,
+        "w": 369,
+        "h": 135
       },
       "sourceSize": {
         "w": 640,
@@ -1829,18 +1829,18 @@
     },
     "cabina_capitana 87.aseprite": {
       "frame": {
-        "x": 3660,
+        "x": 3491,
         "y": 900,
-        "w": 38,
-        "h": 67
+        "w": 172,
+        "h": 89
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 242,
-        "y": 106,
-        "w": 38,
-        "h": 67
+        "x": 181,
+        "y": 88,
+        "w": 172,
+        "h": 89
       },
       "sourceSize": {
         "w": 640,
@@ -1849,6 +1849,27 @@
       "duration": 100
     },
     "cabina_capitana 88.aseprite": {
+      "frame": {
+        "x": 3663,
+        "y": 900,
+        "w": 25,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 250,
+        "y": 120,
+        "w": 25,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "cabina_capitana 89.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -1896,44 +1917,51 @@
         "color": "#000000ff"
       },
       {
-        "name": "mar",
+        "name": "pagina",
         "from": 2,
-        "to": 13,
+        "to": 2,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "mar",
+        "from": 3,
+        "to": 14,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "ulls_dia_mar",
-        "from": 14,
-        "to": 25,
+        "from": 15,
+        "to": 26,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "rellotge",
-        "from": 26,
-        "to": 85,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_escriptori",
-        "from": 86,
+        "from": 27,
         "to": 86,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_cadira",
+        "name": "davant_escriptori",
         "from": 87,
         "to": 87,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "pagina__davant_escriptori",
         "from": 88,
         "to": 88,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 89,
+        "to": 89,
         "direction": "forward",
         "color": "#000000ff"
       }
