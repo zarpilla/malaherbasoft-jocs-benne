@@ -405,7 +405,7 @@
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 432,
+      "x": 455,
       "y": 227,
       "initialFacing": "D",
       "initialAnimation": "Idle",
@@ -415,7 +415,7 @@
     {
       "instanceId": "vet-1",
       "definition": "vet/vet.character.json",
-      "x": 358,
+      "x": 331,
       "y": 230,
       "initialFacing": "D",
       "initialAnimation": "Idle",

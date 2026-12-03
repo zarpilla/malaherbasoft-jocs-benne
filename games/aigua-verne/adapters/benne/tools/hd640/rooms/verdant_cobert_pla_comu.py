@@ -489,7 +489,7 @@ def reg_muntat(cv):
     cv.line(gx + 3, 140, gx + 4, 142, ZINC, 2.0)
 
 
-def tomaquera_viva(cv):
+def tomaquera_viva(cv, fruita=True):
     """La tomaquera salvada: tiges gruixudes, fulles verdes de debò (no brillen), flors grogues i tomàquets."""
     cx, by = POT
     stem = [(cx, by - 26), (cx + 1, by - 50), (cx - 2, by - 76), (cx + 1, by - 100), (cx - 1, by - 116)]
@@ -515,12 +515,16 @@ def tomaquera_viva(cv):
     for k in range(5):                                                   # el cim
         fulla(cx + (k - 2) * 4, by - 118 + abs(k - 2) * 3, 1 if k > 2 else -1, 0.7)
     # flors grogues petites
-    for i in range(7):
+    for i in range(7 if fruita else 2):
         x, y = cx - 22 + hr(i, 11) * 44, by - 110 + hr(i, 12) * 70
         for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
             cv.flat(x + dx, y + dy, (250, 220, 40))
         cv.flat(x, y, (180, 120, 10))
     # els tomàquets: penjant en rams, vermells i algun encara taronja o verd
+    if not fruita:                                                       # acabada de regar: només un parell de verds
+        for x, y, r in ((cx + 14, by - 64, 2.6), (cx - 6, by - 100, 2.4)):
+            cv.disc(x, y, r, r * 0.92, LEAF, lambda nx, ny: 3.6 - nx * 0.9 - ny * 1.0)
+        return
     for i, (x, y, r, ramp) in enumerate(((cx - 15, by - 50, 4.4, TOMATO), (cx - 9, by - 44, 4.0, TOMATO),
                                          (cx + 14, by - 64, 4.6, TOMATO), (cx + 19, by - 57, 3.6, TOMATO),
                                          (cx - 17, by - 84, 4.0, TOMATO), (cx + 9, by - 92, 3.4, ORANGE_T),
@@ -533,3 +537,36 @@ def tomaquera_viva(cv):
 
 
 ORANGE_T = [(90, 30, 6), (160, 70, 14), (220, 120, 30), (250, 166, 60), (255, 206, 120), (255, 236, 190)]
+
+
+def sac_tou(cv, cx, by, w, h, ramp, seed=1, flip=1):
+    """Un sac d'adob de plàstic, ple i tou, ajagut: les vores arrodonides que s'aixafen a baix, les orelles dels cantons,
+    la costura de la boca, els plecs i l'etiqueta. `by`: la y on reposa."""
+    for y in range(int(by - h - 3), int(by) + 1):
+        v = (by - y) / h                                                 # 0 a baix, 1 a dalt
+        for x in range(int(cx - w / 2 - 4), int(cx + w / 2 + 5)):
+            u = (x - cx) / (w / 2)
+            dalt = 0.97 - 0.10 * u * u * u * u + 0.05 * math.sin(u * 4 * flip + seed)
+            amp = 1.0 - 0.10 * max(0.0, v - 0.45) ** 2 * 4 - 0.22 * max(0.0, 0.18 - v) * 3 + 0.02 * math.sin(v * 9 + seed)
+            orella = abs(u) > 0.86 and abs(v - 0.80) < 0.13 - 0.5 * abs(abs(u) - 0.95)
+            if not ((abs(u) / amp) ** 5 + max(0.0, (v - 0.5) / (dalt - 0.5)) ** 3.2 <= 1 and v >= 0) and not orella:
+                continue
+            nx, ny = u, (v - 0.45) * 2
+            lv = 2.9 - nx * 0.9 + ny * 1.0 - (nx * nx + ny * ny) * 0.5
+            plec = math.sin(u * 13 * flip + v * 5 + seed * 2 + fbm(x / 9, y / 9, seed) * 3)
+            if abs(u) > 0.5 or v > 0.78 or v < 0.2:
+                lv += 0.6 * plec * min(1.0, abs(u) + abs(v - 0.5))
+            if -0.62 < u < -0.5 and 0.35 < v < 0.85:
+                lv += 1.5                                                # la brillantor del plàstic
+            if v < 0.08:
+                lv -= 0.8
+            cv.put(x, y, ramp, lv)
+    for x in range(int(cx - w * 0.42), int(cx + w * 0.42)):              # la costura de la boca
+        u = (x - cx) / (w / 2)
+        y = by - h * (0.84 - 0.10 * u ** 4 + 0.05 * math.sin(u * 4 * flip + seed))
+        cv.put(x, y, ramp, 1.0 if x % 4 else 4.6)
+    lx, ly = int(cx - 16), int(by - h * 0.42 - 8)
+    cv.rect(lx, ly, lx + 32, ly + 15, WHITEV, lambda x, y: 4.8 - abs(x - lx - 14) * 0.03)
+    text(cv, 'ADOB', lx + 3, ly + 2, None, 0, flat=(40, 40, 60))
+    flor(cv, lx + 26, ly + 4, ramp, size=2)
+    text(cv, 'PLÀSTIC', lx + 3, ly + 9, None, 0, flat=(200, 40, 120))

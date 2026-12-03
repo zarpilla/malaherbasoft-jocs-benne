@@ -42,7 +42,14 @@
     },
     "caixa_ferrum": {
       "visibleIf": {
-        "flag": "barril_donat"
+        "all": [
+          {
+            "flag": "barril_donat"
+          },
+          {
+            "flag": "final_caixa"
+          }
+        ]
       }
     },
     "peix": {

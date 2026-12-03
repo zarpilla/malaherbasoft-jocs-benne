@@ -62,7 +62,7 @@ TOPW = 200.0                                       # el cim de l'escullera (més
 ESC_N, ESC_T = (4800.0, 1800.0), (1730.0, 5220.0)
 _EL = math.hypot(ESC_T[0] - ESC_N[0], ESC_T[1] - ESC_N[1])
 ESC_D = ((ESC_T[0] - ESC_N[0]) / _EL, 0.0, (ESC_T[1] - ESC_N[1]) / _EL)   # al llarg de la cara (cap a la punta)
-ESC_NN = (ESC_D[2], 0.0, -ESC_D[0])                # la normal de la cara (cap a la càmera)
+ESC_NN = (-ESC_D[2], 0.0, ESC_D[0])                # la normal de la cara (cap a la càmera)
 ESC_ANG = math.atan2(ESC_D[2], ESC_D[0])
 GRUA = (330.0, 600.0)                             # l'eix del pedestal de la grua (x, z)
 PED_R, PED_H = 24.0, 118.0
@@ -91,7 +91,9 @@ def _esc(s, y=0.0, n=0.0):
     return (ESC_N[0] + ESC_D[0] * s + ESC_NN[0] * n, y, ESC_N[1] + ESC_D[2] * s + ESC_NN[2] * n)
 
 
-BARCA = _esc(_EL - 200, -D, 340)                   # la barca encallada, al peu de l'escullera
+BARCA = _esc(_EL - 820, -D, 560)                   # la barca encallada, al peu de l'escullera
+MORRO = _esc(_EL - 60, 0, -150)                    # el morro rodó de la punta, amb el far a sobre
+MORRO_R = 235.0
 STAIR = [(_EL - 2300 + i * 70, TOPW - 4 - i * 38) for i in range(13)]   # els graons (s, y del trepig), de dalt a baix
 
 QUAY = PL.QUAY
@@ -279,10 +281,23 @@ def escullera(e, tex):
     mid = _esc(_EL / 2, 0, -150)
     e.caixa_girada('escullera', mid[0], mid[2], _EL + 10, 312, 16, ESC_ANG, STONEA, 5.6, y0=TOPW,
                    cares={'davant': {'ramp': STONEA, 'lvl': lambda s, t, P: 6.2 - (1.4 if s % 140 < 8 else 0)}})
-    e.sprite('vaixells', tex['barca'], (424, 196), BARCA, escala_img=6.0)   # (davant la paret)
+    # el morro de la punta: rodó, una mica més ample que l'escullera i més gros de baix; fa la cantonada
+    def lm(a, y, P):
+        ramp, l = _escullera(1000 + (a % math.tau) * MORRO_R, TOPW - y, P)
+        if ramp is ALGA:
+            ramp, l = WETST, 2.6
+        boira = 1.1 * smooth(0, D, -y)                              # (la calitja del forat, que la paret ja té)
+        return ESC.lvl(lambda *_: (ramp, l - 0.7 * math.cos(a) + boira))(0, 0, P)   # (l'esquerra, més clara: la sal)
+    cilindre(e, 'escullera', MORRO[0], MORRO[2], MORRO_R + 50, -D, TOPW, ESC, lm, n=40, r1=MORRO_R)
+    cilindre(e, 'escullera', MORRO[0], MORRO[2], MORRO_R + 8, TOPW, TOPW + 18, STONEA, lambda a, y, P: 6.0 - 0.7 * math.cos(a), n=40)
     # la calitja del forat: com més avall, més blavosa
     e.claror(_esc(0, TOPW, 0.5), _esc(_EL, TOPW, 0.5), _esc(_EL, -D, 0.5), _esc(0, -D, 0.5), (214, 226, 238),
              lambda s, t: 0.15 + 0.3 * smooth(80, D + TOPW, t))
+    # la barca, encallada a la sorra davant de la paret, amb la seva ombra
+    e.foscor('ombra', _add(BARCA, (-330, 1, 190)), _add(BARCA, (330, 1, 190)), _add(BARCA, (330, 1, -150)),
+             _add(BARCA, (-330, 1, -150)),
+             lambda s, t: 0.75 * min(1.0, 2.2 * max(0.0, 1 - ((s - 330) / 330) ** 2 - ((t - 170) / 170) ** 2)))
+    e.sprite('vaixells', tex['barca'], (424, 196), BARCA, escala_img=6.0)
     # l'escala del port: graons que surten de la paret i baixen fins a l'aire; la barana de ferro rovellat
     for i, (sp, y) in enumerate(STAIR):
         last = i == len(STAIR) - 1
@@ -301,7 +316,7 @@ def escullera(e, tex):
     rail.append(_esc(sp + 60, y + 4, 60))                          # l'últim tros, doblegat cap avall
     e.cable('escala', rail, RUSTA, 3.8, gruix=3.4)
     # el far, a la punta
-    e.sprite('far', tex['far'], (344, 98), _esc(_EL - 90, TOPW + 16, -140), escala_img=8.0)
+    e.sprite('far', tex['far'], (344, 98), (MORRO[0], TOPW + 16, MORRO[2]), escala_img=8.0)
     e.retalls = None
 
 
@@ -481,12 +496,12 @@ def _norm2(v):
     return (v[0] / n, v[1] / n, v[2] / n)
 
 
-def cistella(e, tex, y=CIST_Y, dx=0.0, iri=False):
-    """La cistella penjada del cable, amb el ganxo a l'alçada `y` (i `dx` de balanceig). Amb `iri`, l'Iri a dins:
+def cistella(e, tex, y=CIST_Y, dx=0.0, iri=False, dz=0.0):
+    """La cistella penjada del cable, amb el ganxo a l'alçada `y` (i `dx` de balanceig, `dz` cap al moll). Amb `iri`, l'Iri a dins:
     el cap i les espatlles per damunt de la vora."""
     x0, y0, x1, y1 = PL.BASKET
     hx, hy = PL.CRANE_TIP[0] + 3, y0 - 18
-    P = (TIP[0] + dx, y, TIP[2])
+    P = (TIP[0] + dx, y, TIP[2] + dz)
     e.cable('cistella', [(TIP[0], TIP[1] - 4, TIP[2]), (P[0], y + 2, P[2])], STEELA, 3.6, gruix=1.2)
     e.sprite('cistella', tex['cistella'], (hx, hy), P, escala_img=1.6)
     if iri:
@@ -614,6 +629,7 @@ def _frames_llum():
 # (`cistella_avall`). Les indicacions d'escena de rooms/aqua_port.json les hi posen. Cada fotograma només té la
 # cistella i el cable, retallats on el que hi ha davant (el moll, la grua...) els tapa.
 
+ACOSTA = -130.0                                    # la cistella, acostada a la vora del moll
 CIST_MS = 90                                       # un fotograma
 
 
@@ -634,11 +650,11 @@ def _y_moll():
     return y
 
 
-def _frame_cistella(y, dx=0.0, iri=False):
+def _frame_cistella(y, dx=0.0, iri=False, dz=0.0):
     _, base = _base()
     cv = Canvas(light=LIGHT, transparent=True)
     e = Escena(cv, CAM, LLUMS, ambient=AMBIENT)
-    cistella(e, _textures(), y, dx, iri)
+    cistella(e, _textures(), y, dx, iri, dz)
     px, amo, w = cv.img.load(), base.amo, cv.w
     for yy in range(cv.h):
         for xx in range(w):
@@ -671,17 +687,21 @@ def _frames_baixa():
     ym = _y_moll()
     pas = _sacsejades(CIST_Y, ym, 5, 4, 4)
     pas += [(ym, d) for d in (2.4, 1.2, -1.0, -1.6, -0.6, 0.6, 0.8, 0.2, 0.0)]       # en arribar, es gronxa i s'atura
-    return [_frame_cistella(y, dx) for y, dx in pas]
+    out = [_frame_cistella(y, dx) for y, dx in pas]
+    # i l'Iri se l'acosta amb la mà fins a la vora del moll
+    return out + [_frame_cistella(ym, dz=ACOSTA * smooth(0, 1, f / 10)) for f in range(1, 11)]
 
 
 def _frames_iri():
-    return [_frame_cistella(_y_moll(), iri=True)]
+    return [_frame_cistella(_y_moll(), iri=True, dz=ACOSTA)]
 
 
 def _frames_avall():
     ym = _y_moll()
-    pas = [(ym, 0.0)] * 3 + _sacsejades(ym, ym - 170, 5, 4, 5)
-    return [_frame_cistella(y, dx, iri=True) for y, dx in pas] + [_frame_cistella(ym - 170 - 40)]
+    torna = [1.0, 0.8, 0.45, 0.1, -0.12, -0.15, -0.05, 0.06, 0.04, 0.0]       # se'n va de la vora i es gronxa
+    pas = _sacsejades(ym, ym - 170, 5, 4, 5)
+    return [_frame_cistella(ym, iri=True, dz=ACOSTA * k) for k in torna] + \
+        [_frame_cistella(y, dx, iri=True) for y, dx in pas] + [_frame_cistella(ym - 170 - 40)]
 
 
 ANIMS = {'calitja': {'frames': _frames_calitja, 'frameDuration': 160},
@@ -812,9 +832,9 @@ GEOMETRIA = {
         'grua': {'rect': _rect((GRUA[0] - PED_R - 8, 0, GRUA[1] - PED_R), (GRUA[0] + PED_R + 8, 0, GRUA[1] - PED_R),
                                _cas(-CAS_W / 2, CAS_Y0 + CAS_H + 5, -CAS_D / 2), _cas(CAS_W / 2, CAS_Y0 + CAS_H + 5, -CAS_D / 2),
                                _cas(-CAS_W / 2, CAS_Y0, CAS_D / 2)),
-                 'walk': _p(GRUA[0] + 30, GRUA[1] - 70)},
+                 'walk': _p(GRUA[0] - 6, GRUA[1] - 52)},
         'cistella': {'rect': _rect((TIP[0] - 22, CIST_Y + 4, TIP[2]), (TIP[0] + 22, CIST_Y - 52, TIP[2])),
-                     'walk': _p(TIP[0] + 40, ZE - 54)},
+                     'walk': _p(TIP[0] - 38, ZE - 34)},
         'vaixells': {'rect': _rect(_add(BARCA, ESC_D, -360), _add(_add(BARCA, ESC_D, 340), (0, 280, 0))),
                      'walk': _p(420, ZE - 54)},
         'panell_preu': {'rect': _rect(_add((PANELL[0], 70 + 24 * 1.35, PANELL[1]), (math.cos(PANELL_ANG), 0, math.sin(PANELL_ANG)), -34),

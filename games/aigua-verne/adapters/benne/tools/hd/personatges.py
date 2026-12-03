@@ -1111,7 +1111,7 @@ MASK_GOLD = M((60, 36, 8), (126, 86, 20), (196, 150, 40), (240, 206, 90), (255, 
 
 KNIT = M((40, 26, 12), (76, 52, 24), (116, 84, 40), (152, 116, 58), (184, 150, 82), (210, 182, 116), dith=0.0)
 TWEED = M((20, 18, 16), (40, 36, 32), (64, 58, 50), (90, 82, 70), (118, 108, 92))
-UMBRELLA = M((4, 4, 8), (12, 12, 18), (24, 24, 34), (40, 40, 54), (64, 64, 80))
+UMBRELLA = M((6, 14, 34), (14, 30, 66), (28, 54, 104), (50, 84, 144), (92, 130, 186))
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1877,16 +1877,25 @@ def quim_over(fg, p, spec):
         fg.ell(24.5, 28.2 + b, 4.6, 2.4, KNIT, 2.8, amp=1.2, cont=(0.2, 0.8))
     if 'seated' in spec:
         _umbrella(fg, p)
-    elif 'seu' in spec:
-        _umbrella_34(fg, p)
 
 
 def _umbrella_34(fg, p):
     """El paraigua tancat, dret davant dels genolls, amb les dues mans al mànec."""
     x, y = (p.wrist[0][0] + p.wrist[1][0]) / 2 - 0.6, min(p.wrist[0][1], p.wrist[1][1])
-    fg.poly([(x - 1.4, y + 5), (x + 1.6, y + 5), (x + 1.0, 76), (x + 0.1, 83), (x - 0.8, 76)], UMBRELLA, 2.4, amp=0.6, cont=(0.0, 0.8))
-    fg.limb((x, y + 5), (x, y - 2.4), 0.9, 0.9, WOOD, 2.6)
-    fg.ell(x + 1.4, y - 2.8, 1.6, 1.3, WOOD, 2.8, amp=1.0)
+    if p.f == 'L':
+        return
+    # la roba plegada, en fus (es distingeix dels pantalons), la cinta que la lliga, la punta i el mànec corbat; les
+    # mans l'agafen per dalt
+    fg.poly([(x - 1.2, y - 6), (x + 1.4, y - 6), (x + 3.2, y + 2), (x + 3.0, y + 9), (x + 1.2, 77), (x + 0.1, 79), (x - 1.0, 77),
+             (x - 2.8, y + 9), (x - 3.0, y + 2)], UMBRELLA, 2.8, amp=0.8, cont=(0.2, 0.9),
+            lvlfn=lambda xx, yy: -1.3 if abs(xx - x + 1.0) < 0.5 else 0.9 if abs(xx - x - 0.8) < 0.5 else 0)
+    fg.limb((x - 2.6, y + 9), (x + 2.8, y + 8), 0.7, 0.7, WOOD_PALE, 3.4)
+    fg.limb((x + 0.1, 78), (x + 0.1, 83), 0.6, 0.6, WOOD_PALE, 3.6)
+    fg.limb((x, y - 6), (x, y - 12), 0.9, 0.9, WOOD, 1.6)
+    fg.limb((x, y - 12.4), (x + 3.0, y - 13), 0.9, 0.9, WOOD, 2.0)
+    fg.limb((x + 3.4, y - 12.6), (x + 3.8, y - 9.4), 0.8, 0.8, WOOD, 1.6)
+    for i in (0, 1):
+        fg.ell(x + (i - 0.5) * 2.4, y + 0.6 + i * 2.2, 3.0, 1.9, p.spec['skin'], 2.8, amp=1.4, cont=(0.2, 0.8))
 
 
 def _umbrella(fg, p):
@@ -1941,7 +1950,24 @@ def _vestit_sota_el_brac(fg, p):
     fg.ell(c[0], c[1], 1.4, 1.2, M_LLAUTO, 1.0)
 
 
-ROBES = {'verne': VERNE_ROBA, 'tomas': {'': TOMAS, 'Vestit': {**TOMAS, 'final': _vestit_sota_el_brac}}}
+M_VIDRE = M((120, 132, 150), (160, 174, 192), (196, 208, 222), (222, 232, 242), (240, 246, 252), (255, 255, 255))
+M_CAVA = M((150, 104, 24), (196, 146, 44), (228, 184, 80), (246, 214, 120), (252, 232, 160), (255, 246, 204))
+
+
+def _copa_a_la_ma(fg, p):
+    """Una copa de cava a la mà (en Holm, roba `Copa`, tasca 526)."""
+    if p.f == 'U':
+        return
+    x, y = p.arms[0][2] if p.f == 'L' else p.wrist[1]
+    x += -1.5 if p.f == 'L' else 1.2
+    fg.poly([(x - 0.4, y - 3), (x + 0.6, y - 3), (x + 0.6, y + 3), (x - 0.4, y + 3)], M_VIDRE, 4.0)           # la tija
+    fg.ell(x, y + 3.4, 1.9, 0.7, M_VIDRE, 3.6)
+    fg.poly([(x - 1.7, y - 12), (x + 1.8, y - 12), (x + 1.1, y - 3), (x - 1.0, y - 3)], M_VIDRE, 4.0)
+    fg.poly([(x - 0.9, y - 10), (x + 1.0, y - 10), (x + 0.7, y - 3.6), (x - 0.6, y - 3.6)], M_CAVA, 3.4)
+    fg.ell(x, y + 0.2, 1.6, 1.5, p.spec['skin'], 3.0, amp=1.0)                                                # els dits
+
+
+ROBES = {'verne': VERNE_ROBA, 'holm': {'': HOLM, 'Copa': {**HOLM, 'final': _copa_a_la_ma}}, 'tomas': {'': TOMAS, 'Vestit': {**TOMAS, 'final': _vestit_sota_el_brac}}}
 # Qui seu: (la fusta de la cadira, l'alçada del maluc). La Juana, en un tamboret alt; en Quim, en una cadira baixa de
 # boga (tasca 358: amb la del tamboret feia tanta alçada com una persona dreta).
 SEUEN = {'juana': (WOOD_PALE, 59), 'quim': (WOOD, 69)}
@@ -1959,7 +1985,8 @@ def npc(cid, facing, talk=False, walk=None, roba=''):
 def npc_seu(cid, talk=False):
     """Assegut en 3/4 (mirant a l'esquerra i a la càmera) en una cadira; la boca es mou."""
     fusta, maluc = SEUEN[cid]
-    return person(seated_34(NPCS[cid], maluc, fusta, **SEUEN_BRACOS.get(cid, {})), 'DL', talk=talk)
+    extra = {'final': _umbrella_34} if cid == 'quim' else {}           # (per davant de la cadira, tasca 537)
+    return person({**seated_34(NPCS[cid], maluc, fusta, **SEUEN_BRACOS.get(cid, {})), **extra}, 'DL', talk=talk)
 
 
 M_FULL = M((96, 88, 72), (150, 142, 120), (196, 188, 164), (226, 220, 200), (242, 238, 222), (250, 248, 238))

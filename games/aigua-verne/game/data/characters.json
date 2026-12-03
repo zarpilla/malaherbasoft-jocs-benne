@@ -1030,6 +1030,10 @@
                       "flag": "reserva_oberta"
                     },
                     {
+                      "flag": "al_final_lluny",
+                      "is": false
+                    },
+                    {
                       "not": {
                         "inRoom": [
                           "final_palau"
@@ -1072,7 +1076,22 @@
       },
       {
         "if": {
-          "flag": "reserva_oberta"
+          "all": [
+            {
+              "flag": "reserva_oberta"
+            },
+            {
+              "flag": "al_final_lluny",
+              "is": false
+            },
+            {
+              "not": {
+                "inRoom": [
+                  "final_palau"
+                ]
+              }
+            }
+          ]
         },
         "name": "Moll"
       },
@@ -1181,6 +1200,20 @@
       }
     ],
     "outfit": [
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "holm_parlat"
+            },
+            {
+              "flag": "subhasta_comencada",
+              "is": false
+            }
+          ]
+        },
+        "name": "LlunyCopa"
+      },
       {
         "if": {
           "any": [

@@ -5,7 +5,12 @@
   "hotspots": {
     "iri": {},
     "verne": {},
-    "dividend": {},
+    "dividend": {
+      "visibleIf": {
+        "flag": "final_neda",
+        "is": false
+      }
+    },
     "holm": {},
     "lia": {
       "visibleIf": {
@@ -13,6 +18,11 @@
       }
     },
     "vet": {
+      "visibleIf": {
+        "flag": "final_surten"
+      }
+    },
+    "diu": {
       "visibleIf": {
         "flag": "final_surten"
       }
@@ -42,6 +52,11 @@
     "aigua": {
       "visibleIf": {
         "flag": "final_piscines"
+      }
+    },
+    "dividend_neda": {
+      "visibleIf": {
+        "flag": "final_neda"
       }
     }
   }

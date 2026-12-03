@@ -80,8 +80,6 @@ def paret(cv):
     # un cartell: «SOMRIU. EL SENYOR VERNE ET VEU.»
     box(cv, 18, 92, 72, 150, BLANC, 5.4)
     gota(cv, 45, 108, 14, lit=1)
-    lletres_c(cv, 'SOMRIU', 45, 124, (40, 60, 120))
-    lletres_c(cv, 'ET VEU', 45, 134, (40, 60, 120))
     for cx in (20, 70):
         cv.flat(cx, 94, (90, 90, 96))
 
@@ -169,7 +167,6 @@ def ascensor(cv):
     cv.hline(x0, x1, y1 - 14, CROM, 6.0)
     # el rètol
     cv.rect(mid - 24, y0 + 20, mid + 24, y0 + 30, BLANC, 6.4)
-    lletres_c(cv, 'SERVEI', mid, y0 + 23, (40, 50, 70))
     # el lector de targetes: caixeta negra, ranura i llum vermella
     rx, ry = READER
     box(cv, rx - 6, ry - 14, rx + 6, ry + 14, NEGRE, 2.0)
@@ -211,7 +208,6 @@ def passaplats(cv):
     # el timbre (per a quan les safates són a punt)
     cv.disc(x1 + 2, y1 - 3, 3.5, 2.4, ORP, lambda nx, ny: 5 - ny * 1.6)
     cv.put(x1 + 2, y1 - 6, ORP, 6.0)
-    lletres(cv, 'SAFATES', x0 + 4, y0 - 9, (40, 44, 52))
 
 
 def safates(cv):

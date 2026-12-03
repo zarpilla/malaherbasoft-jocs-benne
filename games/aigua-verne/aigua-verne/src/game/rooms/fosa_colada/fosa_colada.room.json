@@ -224,20 +224,20 @@
             "active": true,
             "points": [
               {
-                "x": 496,
-                "y": 215
+                "x": 531,
+                "y": 212
               },
               {
-                "x": 569,
-                "y": 226
+                "x": 605,
+                "y": 222
               },
               {
-                "x": 566,
-                "y": 213
+                "x": 599,
+                "y": 209
               },
               {
-                "x": 499,
-                "y": 203
+                "x": 531,
+                "y": 200
               }
             ]
           },
@@ -268,58 +268,20 @@
             "active": true,
             "points": [
               {
-                "x": 146,
-                "y": 164
+                "x": 139,
+                "y": 237
               },
               {
-                "x": 141,
-                "y": 161
+                "x": 261,
+                "y": 229
               },
               {
-                "x": 129,
-                "y": 162
+                "x": 256,
+                "y": 196
               },
               {
-                "x": 120,
-                "y": 165
-              },
-              {
-                "x": 124,
-                "y": 167
-              },
-              {
-                "x": 137,
-                "y": 166
-              }
-            ]
-          },
-          {
-            "id": "forat-10",
-            "active": true,
-            "points": [
-              {
-                "x": 178,
-                "y": 186
-              },
-              {
-                "x": 172,
-                "y": 183
-              },
-              {
-                "x": 157,
-                "y": 183
-              },
-              {
-                "x": 147,
-                "y": 187
-              },
-              {
-                "x": 152,
-                "y": 191
-              },
-              {
-                "x": 168,
-                "y": 190
+                "x": 159,
+                "y": 201
               }
             ]
           }
@@ -400,29 +362,29 @@
       "zIndex": 1,
       "points": [
         {
-          "x": 118,
+          "x": 138,
           "y": 61
         },
         {
-          "x": 231,
+          "x": 249,
           "y": 61
         },
         {
-          "x": 231,
-          "y": 189
+          "x": 249,
+          "y": 222
         },
         {
-          "x": 118,
-          "y": 189
+          "x": 138,
+          "y": 222
         }
       ],
       "walkToPoint": {
-        "x": 189,
-        "y": 245
+        "x": 209,
+        "y": 244
       },
       "lookAtPoint": {
-        "x": 174,
-        "y": 189
+        "x": 193,
+        "y": 222
       }
     },
     {
@@ -432,29 +394,29 @@
       "zIndex": 2,
       "points": [
         {
-          "x": 477,
-          "y": 77
+          "x": 492,
+          "y": 122
         },
         {
-          "x": 491,
-          "y": 77
+          "x": 506,
+          "y": 122
         },
         {
-          "x": 491,
-          "y": 124
+          "x": 506,
+          "y": 174
         },
         {
-          "x": 477,
-          "y": 124
+          "x": 492,
+          "y": 174
         }
       ],
       "walkToPoint": {
-        "x": 517,
-        "y": 223
+        "x": 481,
+        "y": 200
       },
       "lookAtPoint": {
-        "x": 484,
-        "y": 124
+        "x": 499,
+        "y": 174
       }
     },
     {
@@ -528,29 +490,29 @@
       "zIndex": 1,
       "points": [
         {
-          "x": 114,
-          "y": 78
+          "x": 117,
+          "y": 148
         },
         {
-          "x": 193,
-          "y": 78
+          "x": 195,
+          "y": 148
         },
         {
-          "x": 193,
-          "y": 125
+          "x": 195,
+          "y": 203
         },
         {
-          "x": 114,
-          "y": 125
+          "x": 117,
+          "y": 203
         }
       ],
       "walkToPoint": {
-        "x": 136,
-        "y": 186
+        "x": 138,
+        "y": 179
       },
       "lookAtPoint": {
-        "x": 153,
-        "y": 125
+        "x": 156,
+        "y": 203
       }
     },
     {
@@ -691,8 +653,8 @@
       "animations": {
         "davant_botonera": {}
       },
-      "zIndex": 28,
-      "baseline": 199
+      "zIndex": 26,
+      "baseline": 198
     },
     {
       "id": "davant_gresol",
@@ -703,7 +665,7 @@
       "animations": {
         "davant_gresol": {}
       },
-      "zIndex": 32,
+      "zIndex": 30,
       "baseline": 214
     },
     {
@@ -715,7 +677,7 @@
       "animations": {
         "davant_columna": {}
       },
-      "zIndex": 34,
+      "zIndex": 32,
       "baseline": 228
     },
     {
@@ -727,7 +689,7 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 40,
+      "zIndex": 38,
       "baseline": 999
     },
     {
@@ -775,7 +737,7 @@
       "animations": {
         "davant_caixes": {}
       },
-      "zIndex": 26,
+      "zIndex": 24,
       "baseline": 197
     },
     {
@@ -787,7 +749,7 @@
       "animations": {
         "gresol_ple__davant_caixes": {}
       },
-      "zIndex": 27,
+      "zIndex": 25,
       "baseline": 197
     },
     {
@@ -799,8 +761,8 @@
       "animations": {
         "gresol_ple__davant_botonera": {}
       },
-      "zIndex": 29,
-      "baseline": 199
+      "zIndex": 27,
+      "baseline": 198
     },
     {
       "id": "davant_carreto",
@@ -811,8 +773,8 @@
       "animations": {
         "davant_carreto": {}
       },
-      "zIndex": 30,
-      "baseline": 214
+      "zIndex": 28,
+      "baseline": 210
     },
     {
       "id": "gresol_ple__davant_carreto",
@@ -823,8 +785,8 @@
       "animations": {
         "gresol_ple__davant_carreto": {}
       },
-      "zIndex": 31,
-      "baseline": 214
+      "zIndex": 29,
+      "baseline": 210
     },
     {
       "id": "gresol_ple__davant_columna",
@@ -835,7 +797,7 @@
       "animations": {
         "gresol_ple__davant_columna": {}
       },
-      "zIndex": 35,
+      "zIndex": 33,
       "baseline": 228
     },
     {
@@ -847,7 +809,7 @@
       "animations": {
         "davant_lingoteres": {}
       },
-      "zIndex": 36,
+      "zIndex": 34,
       "baseline": 237
     },
     {
@@ -859,7 +821,7 @@
       "animations": {
         "gresol_ple__davant_lingoteres": {}
       },
-      "zIndex": 37,
+      "zIndex": 35,
       "baseline": 237
     },
     {
@@ -871,7 +833,7 @@
       "animations": {
         "davant_lingots": {}
       },
-      "zIndex": 38,
+      "zIndex": 36,
       "baseline": 243
     },
     {
@@ -883,7 +845,7 @@
       "animations": {
         "gresol_ple__davant_lingots": {}
       },
-      "zIndex": 39,
+      "zIndex": 37,
       "baseline": 243
     },
     {
@@ -895,7 +857,7 @@
       "animations": {
         "gresol_ple__davant": {}
       },
-      "zIndex": 41,
+      "zIndex": 39,
       "baseline": 999
     },
     {
@@ -904,7 +866,7 @@
       "animations": {
         "gresol_llit_dalt": {}
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -919,7 +881,7 @@
           "frameDuration": 110
         }
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -931,7 +893,7 @@
       "animations": {
         "gresol_llit_baix": {}
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -946,7 +908,7 @@
           "frameDuration": 110
         }
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -958,7 +920,7 @@
       "animations": {
         "gresol_canal_dalt": {}
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -973,7 +935,7 @@
           "frameDuration": 110
         }
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -985,7 +947,7 @@
       "animations": {
         "gresol_canal_baix": {}
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -1000,7 +962,7 @@
           "frameDuration": 110
         }
       },
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": false,
       "alpha": 1,
       "clickable": false,
@@ -1094,7 +1056,7 @@
     {
       "id": "gresol_mou",
       "tag": "gresol_mou",
-      "zIndex": 33,
+      "zIndex": 31,
       "visible": true,
       "alpha": 1,
       "clickable": false,
@@ -1227,7 +1189,7 @@
       "animations": {
         "gresol_ple_canal__davant_caixes": {}
       },
-      "zIndex": 27,
+      "zIndex": 25,
       "baseline": 197
     },
     {
@@ -1239,8 +1201,8 @@
       "animations": {
         "gresol_ple_canal__davant_botonera": {}
       },
-      "zIndex": 29,
-      "baseline": 199
+      "zIndex": 27,
+      "baseline": 198
     },
     {
       "id": "gresol_ple_canal__davant_carreto",
@@ -1251,8 +1213,8 @@
       "animations": {
         "gresol_ple_canal__davant_carreto": {}
       },
-      "zIndex": 31,
-      "baseline": 214
+      "zIndex": 29,
+      "baseline": 210
     },
     {
       "id": "gresol_ple_canal__davant_columna",
@@ -1263,7 +1225,7 @@
       "animations": {
         "gresol_ple_canal__davant_columna": {}
       },
-      "zIndex": 35,
+      "zIndex": 33,
       "baseline": 228
     },
     {
@@ -1275,7 +1237,7 @@
       "animations": {
         "gresol_ple_canal__davant_lingoteres": {}
       },
-      "zIndex": 37,
+      "zIndex": 35,
       "baseline": 237
     },
     {
@@ -1287,7 +1249,7 @@
       "animations": {
         "gresol_ple_canal__davant_lingots": {}
       },
-      "zIndex": 39,
+      "zIndex": 37,
       "baseline": 243
     },
     {
@@ -1299,7 +1261,7 @@
       "animations": {
         "gresol_ple_canal__davant": {}
       },
-      "zIndex": 41,
+      "zIndex": 39,
       "baseline": 999
     },
     {
@@ -1496,9 +1458,9 @@
         "whenPropVisible": "gresol_ple"
       },
       {
-        "x": 185,
+        "x": 203,
         "y": 124,
-        "radius": 695,
+        "radius": 690,
         "color": "#ff7a28",
         "intensity": 0.7,
         "whenPropVisible": "gresol_ple_canal"

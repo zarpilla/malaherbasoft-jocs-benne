@@ -95,7 +95,24 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.palau_control.pany_t2.4"
+              "text": "sala.palau_control.pany_t2.4",
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "U"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.4
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -161,7 +178,24 @@
             {
               "who": "player",
               "text": "sala.palau_control.pany_t2.7",
-              "sound": "pany"
+              "sound": "pany",
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "U"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.8
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -206,7 +240,13 @@
                 "var": "valvules",
                 "op": "==",
                 "value": 3
-              }
+              },
+              "effects": [
+                {
+                  "takeItem": "claus",
+                  "who": "vet"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -344,7 +384,13 @@
                 "var": "valvules",
                 "op": "==",
                 "value": 3
-              }
+              },
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "R"
+                }
+              ]
             }
           ]
         },
@@ -437,7 +483,24 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.palau_control.pany_aqua.4"
+              "text": "sala.palau_control.pany_aqua.4",
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "U"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.4
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -503,7 +566,24 @@
             {
               "who": "player",
               "text": "sala.palau_control.pany_aqua.7",
-              "sound": "pany"
+              "sound": "pany",
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "U"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.8
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -548,7 +628,13 @@
                 "var": "valvules",
                 "op": "==",
                 "value": 3
-              }
+              },
+              "effects": [
+                {
+                  "takeItem": "claus",
+                  "who": "vet"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -686,7 +772,13 @@
                 "var": "valvules",
                 "op": "==",
                 "value": 3
-              }
+              },
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "R"
+                }
+              ]
             }
           ]
         },
@@ -779,7 +871,24 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.palau_control.pany_ferrum.4"
+              "text": "sala.palau_control.pany_ferrum.4",
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "U"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.4
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -845,7 +954,24 @@
             {
               "who": "player",
               "text": "sala.palau_control.pany_ferrum.7",
-              "sound": "pany"
+              "sound": "pany",
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "U"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.8
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -890,7 +1016,13 @@
                 "var": "valvules",
                 "op": "==",
                 "value": 3
-              }
+              },
+              "effects": [
+                {
+                  "takeItem": "claus",
+                  "who": "vet"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -1028,7 +1160,13 @@
                 "var": "valvules",
                 "op": "==",
                 "value": 3
-              }
+              },
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "R"
+                }
+              ]
             }
           ]
         },

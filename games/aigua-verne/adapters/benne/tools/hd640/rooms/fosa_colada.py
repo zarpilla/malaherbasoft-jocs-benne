@@ -48,7 +48,7 @@ from hd.rooms.exterior import fbm
 from hd640.rooms import fosa_colada_pla_comu as PL
 from hd640.rooms.ferrum_comu import (RH, SLAGF, SOOT, MORTAR, COB, COAL, IRONF, PLANKF, RUSTF, nave_wall, crane_rail)
 from hd640.rooms.fosa_forn import (_brick, _terra, _local, _peu, cilindre, columna, tronc, lingots, lingoteres,
-                                   carretilla, tenalles, escoria, _dial)
+                                   carretilla, tenalles, escoria, _dial, reguera)
 from hd640.tres_d import Camera, Escena, Llum, llum_personatges
 
 BOTTOM = RH - 1
@@ -63,11 +63,15 @@ GX0 = -300.0                                       # (la biga ve de l'altra band
 LADLE = (722.0, 580.0, 96.0, 154.0, 27.0, 36.0)    # el gresol: x, z, y de baix i de dalt, radi de baix i de dalt
 BED = (724.0, 570.0, 250.0, 104.0, 0.14)           # el llit de colada: centre (x, z), llarg, ample, angle
 MOLD = (744.0, 568.0, 92.0, 50.0, 16.0)            # la caixa del motlle: centre (x, z), llarg, ample, alt
-PENDANT = (880.0, 580.0, 104.0)                    # la botonera: x, z i l'altura de baix (fora del camí del gresol)
-GX = {'llit': LADLE[0], 'canal': 500.0}            # on para el carro (la x del gresol): damunt el llit i sota el canal
+PENDANT = (905.0, 580.0, 34.0)                    # la botonera: x, z i l'altura de baix (fora del camí del gresol)
+GX = {'llit': LADLE[0], 'canal': 520.0}            # on para el carro (la x del gresol): damunt el llit i sota el canal
 GY = {'dalt': LADLE[2], 'baix': 40.0}              # on queda el cul del gresol: penjat i avall
 GH = LADLE[3] - LADLE[2]                           # l'alçada del gresol
-CANAL = ((PAS[0] + 70, 138.0, ZB + 110), (GX['canal'], 112.0, 604.0))    # el canal de colada: del pas al broc
+# La fossa de colada: un clot davant el pas, on baixa el gresol perquè la boca quedi a ras de terra, sota el bec del
+# canal, que ve per terra del forn (tasca 495): x0, x1, z0, z1, fondària.
+FOSSA = (470.0, 570.0, 534.0, 626.0, 70.0)
+GY_FOSSA = -GH - 6.0                               # el cul del gresol, dins la fossa
+CANAL = ((PAS[0] + 70, 0.0, ZB + 110), (GX['canal'] - 30, 0.0, FOSSA[3] - 4))    # el canal, per terra: del pas a la fossa
 COL = (440.0, 560.0)                               # la columna de ferro colat (x, z)
 SORRA = (990.0, 690.0)                             # la pila de grava (x, z)
 LAMP = (856.0, 176.0, 520.0)
@@ -75,7 +79,7 @@ OLD_LADLE = (912.0, 396.0)
 BANC = (512.0, 752.0, -0.5, 116.0, 46.0)           # el banc dels motlles: centre (x, z), angle, llarg, ample
 LINGOTS = (372.0, 524.0, 0.3)                      # la pila de lingots al palet, a l'esquerra de la columna
 LINGOTERES = (804.0, 470.0, 0.14)                  # la filera de lingoteres, davant del llit
-CARRETO = (910.0, 512.0, -0.65)                    # la carretilla amb ferralla i bebedors tallats
+CARRETO = (960.0, 516.0, -0.65)                    # la carretilla amb ferralla i bebedors tallats
 TENALLES = (610.0, 470.0, -0.35)                   # unes tenalles a terra
 CAIXES = (530.0, 650.0, 0.25)                      # una pila de caixes de motlle buides (x, z, angle)
 MUNT = (600.0, 418.0, 54.0)                        # un munt de sorra negra, en primer pla (x, z, radi)
@@ -371,41 +375,43 @@ def broc(x, gy, bolca=0.0, gronxa=0.0):
     return eg.r(g.r((x + r1 + 14, y1 + 6, cz)))
 
 
+def _vora_fossa(u):
+    """La v de pantalla de la vora de davant de la fossa a la columna `u` (per sota, el terra tapa el que hi ha a dins)."""
+    (ua, va, _), (ub, vb, _) = CAM.projecta((FOSSA[0], 0, FOSSA[2])), CAM.projecta((FOSSA[1], 0, FOSSA[2]))
+    return va + (vb - va) * (u - ua) / (ub - ua)
+
+
+def fossa(e):
+    """La fossa de colada: un clot de maó ennegrit amb el marc de ferro, arran de terra."""
+    x0, x1, z0, z1, f = FOSSA
+
+    def a_dins(P):
+        u, v, _ = CAM.projecta(P)
+        return v < _vora_fossa(u)
+    e.quad('fossa', (x0, 0.6, z1), (x1, 0.6, z1), (x1, 0.6, z0), (x0, 0.6, z0), ramp=COAL, lvl=0.2)
+    e.quad('fossa', (x0, 0.6, z1), (x1, 0.6, z1), (x1, -f, z1), (x0, -f, z1), ramp=SOOT, dues_cares=True,
+           lvl=lambda s, t, P: _brick(35, 2.6)(P[0], P[1] + 200) - t / f * 2.2, forma=lambda s, t: a_dins((x0 + s, -t, z1)))
+    e.quad('fossa', (x0, 0.6, z0), (x0, 0.6, z1), (x0, -f, z1), (x0, -f, z0), ramp=SOOT, dues_cares=True,
+           lvl=lambda s, t, P: _brick(36, 2.0)(P[2], P[1] + 200) - t / f * 2.0, forma=lambda s, t: a_dins((x0, -t, z0 + s)))
+    for a in ((x0 - 8, x1 + 8, z1, z1 + 8), (x0 - 8, x0, z0, z1), (x1, x1 + 8, z0, z1), (x0 - 8, x1 + 8, z0 - 8, z0)):
+        e.caixa('fossa', a[0], a[1], 0, 3, a[2], a[3], IRONF, 3.4,
+                cares={'dalt': {'ramp': IRONF, 'lvl': lambda s, t, P: 4.6 - (1.2 if (P[0] + P[2]) % 26 < 2 else 0)},
+                       'davant': {'ramp': IRONF, 'lvl': 2.6}})
+
+
 def canal(e):
-    """El canal de colada: una canaleta de ferro en U que surt pel pas (el metall ve del forn), baixa en diagonal
-    damunt dues cavalletes i acaba en un broc just darrere el lloc del gresol."""
-    (ax, ay, az), (bx, by, bz) = CANAL
-    dx, dz = bx - ax, bz - az
-    n = math.hypot(dx, dz)
-    ux, uz = dx / n, dz / n
-    px, pz = -uz, ux                                     # (perpendicular, a terra)
-    w, h = 9.0, 9.0
-    A = lambda t, o, y=0.0: (ax + dx * t + px * o, ay + (by - ay) * t + y, az + dz * t + pz * o)   # noqa: E731
-    # les cavalletes: dues potes i el travesser, i una riosta
-    for t in (0.3, 0.72):
-        top = A(t, 0)[1]
-        for o in (-w - 6, w + 6):
-            P = A(t, o)
-            e.cable('canal', [(P[0], top - 2, P[2]), (P[0] + px * o * 0.3, 0, P[2] + pz * o * 0.3)], IRONF, 2.6, gruix=3)
-        e.cable('canal', [A(t, -w - 6, -3), A(t, w + 6, -3)], IRONF, 3.0, gruix=3)
-        P = A(t, w + 6)
-        e.cable('canal', [(P[0], top - 30, P[2]), A(t + 0.12, w + 4, -3)], IRONF, 2.2, gruix=2)
-    # la canaleta: el fons i els dos costats (per fora, rovell; per dins, el refractari ennegrit)
-    e.quad('canal', A(0, -w), A(1, -w), A(1, w), A(0, w), ramp=IRONF, lvl=1.8, dues_cares=True)
-    for o in (-w, w):
-        e.quad('canal', A(0, o, h), A(1, o, h), A(1, o), A(0, o), ramp=IRONF, dues_cares=True,
-               lvl=lambda s, t, P: 2.4 + (1.2 if t < 1.5 else 0) + (fbm(s / 6, t / 3, 66) - 0.5) * 1.2)
-    e.quad('canal', A(0, -w + 1, 0.4), A(1, -w + 1, 0.4), A(1, w - 1, 0.4), A(0, w - 1, 0.4), ramp=SLAGF,
-           lvl=lambda s, t, P: 1.4 + (fbm(s / 8, t / 3, 67) - 0.5) * 1.4)
-    # el broc: la punta, que sobresurt i fa bec
-    e.quad('canal', A(1, -w * 0.6), A(1.06, -w * 0.3, -3), A(1.06, w * 0.3, -3), A(1, w * 0.6), ramp=IRONF, lvl=3.2,
+    """El canal de colada: una reguera de ferro i maó refractari, arran de terra, que ve del forn pel pas (és la
+    mateixa que surt de la piquera) i acaba en un bec damunt la vora de la fossa."""
+    reguera(e, 'canal', [(CANAL[0][0], CANAL[0][2]), (CANAL[1][0], CANAL[1][2])])
+    x, _, z = CANAL[1]
+    e.quad('canal', (x - 8, 3, z + 10), (x + 8, 3, z + 10), (x + 10, 1, z - 10), (x - 2, 1, z - 10), ramp=IRONF, lvl=4.6,
            dues_cares=True)
 
 
 def botonera(e):
     """La botonera dels comandaments: penja del pont grua per un cable; la cara de davant, el dibuix pla."""
     x, z, yb = PENDANT
-    e.cable('botonera', [(x, GIRDER[0], z), (x + 1, yb + 38, z)], COAL, 1.6, gruix=1.2)
+    e.cable('botonera', [(x, GIRDER[0], z), (x + 1, yb + 38, z)], IRONF, 3.0, gruix=1.4)
     cx, top = PL.PENDANT
     e.caixa('botonera', x - 9.8, x + 9.8, yb, yb + 38, z - 5, z + 5, YELLOW, 2.6,
             cares={'davant': {'tex': (_botonera(), (cx - 6, top, cx + 8, top + 27))},
@@ -457,7 +463,7 @@ def banc(e):
 def llum_taller(e):
     """El llum de taller penjat sobre el llit: el cable, la pantalla de llauna i la bombeta."""
     x, y, z = LAMP
-    e.cable('llum', [(x, HW, z), (x, y + 10, z)], COAL, 1.4, gruix=1.2)
+    e.cable('llum', [(x, HW, z), (x, y + 10, z)], IRONF, 3.6, gruix=1.6)
     tronc(e, 'llum', x, z, 30, 30, 8, 8, z, y - 6, y + 10, PL.TIN, lambda s, t, P: 3.6 - t * 0.08)
 
 
@@ -498,6 +504,7 @@ def escena(cv, llum=None, taller=True):
     e = Escena(cv, CAM, llums, ambient=AMBIENT)
     nau(e, taller)
     llit(e)
+    fossa(e)
     # les ombres a terra: la columna, els sacs
     e.foscor('ombra', (COL[0] - 14, 0.6, COL[1] + 70), (COL[0] + 50, 0.6, COL[1] + 70),
              (COL[0] + 50, 0.6, COL[1] - 30), (COL[0] - 14, 0.6, COL[1] - 30),
@@ -506,8 +513,8 @@ def escena(cv, llum=None, taller=True):
         ombres_fos(e, GX[llum])
     canal(e)
     sorra(e)
-    llum_taller(e)
     pont_grua(e)
+    llum_taller(e)
     e.darrere = len(e.ids)                       # (el que es pinta d'aquí endavant pot tapar el gresol)
     banc(e)
     botonera(e)
@@ -747,6 +754,10 @@ def _gresol_img(x, gy, ple=False, ph=0.0, bolca=0.0, gronxa=0.0, buidant=False, 
         _raig(img, broc(x, gy, bolca, gronxa), raig, rph)
     a = np.asarray(img).copy()
     a[_tapa()] = 0
+    if gy < 0:                                            # dins la fossa: la vora de davant tapa el que és a baix
+        u0, u1 = (int(CAM.projecta((x + d, 0, LADLE[1]))[0]) for d in (-70, 70))
+        for u in range(max(0, u0), u1):
+            a[max(0, round(_vora_fossa(u))):, u] = 0
     return Image.fromarray(a, 'RGBA').copy()
 
 
@@ -792,9 +803,14 @@ def _vapor(img, x, y1, ph, col=(150, 110, 90), alt=54, ample=16):
                 cv.flat(uu, vv, MOLTEN[5] if s < 0.3 else MOLTEN[3])
 
 
+def _gy(x, y):
+    """On queda el cul del gresol: a la banda del canal, avall és dins la fossa."""
+    return GY_FOSSA if (x, y) == ('canal', 'baix') else GY[y]
+
+
 def _quiet(x, y):
     def fn(cv):
-        cv.img.alpha_composite(_gresol_img(GX[x], GY[y]))
+        cv.img.alpha_composite(_gresol_img(GX[x], _gy(x, y)))
     return fn
 
 
@@ -803,8 +819,8 @@ def _frames_ple(x, y):
     n = 12
     out = []
     for f in range(n):
-        img = _gresol_img(GX[x], GY[y], True, ph=f / n)
-        _vapor(img, GX[x], GY[y] + GH, f / n)
+        img = _gresol_img(GX[x], _gy(x, y), True, ph=f / n)
+        _vapor(img, GX[x], _gy(x, y) + GH, f / n)
         a = np.asarray(img).copy()
         a[_tapa()] = 0
         out.append(Image.fromarray(a, 'RGBA').copy())
@@ -821,7 +837,7 @@ GRONXA = (1.0, -0.7, 0.45, -0.25, 0.1, 0.0)       # com es gronxa en aturar-se (
 def _frames_mou(de, a, ple):
     """El gresol que va de la posició `de` a la posició `a` (('llit', 'dalt'), ...): el carro llisca per la biga (o
     el cable s'enrotlla), el gresol es queda una mica enrere i, en aturar-se, es gronxa."""
-    (x0, y0), (x1, y1) = (GX[de[0]], GY[de[1]]), (GX[a[0]], GY[a[1]])
+    (x0, y0), (x1, y1) = (GX[de[0]], _gy(*de)), (GX[a[0]], _gy(*a))
     n = 14 if x0 != x1 else 10
     sgn = 1 if x1 > x0 else -1
     out = []
@@ -1110,8 +1126,6 @@ FRONT = [
     # només hi és per la línia base (qui passa per davant del gresol el tapa; qui hi passa per darrere, no).
     {'id': 'davant_gresol', 'mask': lambda x, y: False, 'props': _GRESOL,
      'baseline': _vfront((LADLE[0], LADLE[1] - LADLE[5])), 'zIndex': 20},
-    {'id': 'davant_canal', 'mask': _amo({'canal'}), 'baseline': _vfront(_canal_peu(0.72)), 'zIndex': 20,
-     'variants': _FOS},
     {'id': 'davant_botonera', 'mask': _amo({'botonera'}), 'baseline': _vfront((PENDANT[0], PENDANT[1] - 5)),
      'zIndex': 20, 'variants': _FOS},
     {'id': 'davant_banc', 'mask': _amo({'banc'}), 'baseline': _vfront(*_banc_peu()), 'zIndex': 20, 'variants': _FOS},
@@ -1128,13 +1142,13 @@ GEOMETRIA = {
                                      (GX['llit'] + LADLE[5] + 16, GY['baix'], LADLE[1] - LADLE[5])),
                    'walk': _p(LADLE[0] - 40, BED[1] - BED[3] / 2 - 46)},
         'gresol_c': {'rect': _rect_mon((GX['canal'] - LADLE[5] - 26, GY['dalt'] + GH + 30, LADLE[1] - LADLE[5]),
-                                       (GX['canal'] + LADLE[5] + 16, GY['baix'], LADLE[1] - LADLE[5])),
+                                       (GX['canal'] + LADLE[5] + 16, 0, LADLE[1] - LADLE[5])),
                      'walk': _p(GX['canal'] + 10, LADLE[1] - 90)},
-        'canal': {'rect': _rect_mon((CANAL[0][0], CANAL[0][1] + 12, CANAL[0][2]), (CANAL[1][0] + 6, CANAL[1][1] - 6, CANAL[1][2])),
-                  'walk': _p(*_canal_peu(0.5)[:1], _canal_peu(0.5)[1] - 70)},
-        'grua_pont': {'rect': _rect_mon((PENDANT[0] - 12, PENDANT[2] + 60, PENDANT[1] - 5),
+        'canal': {'rect': _rect_mon((CANAL[0][0], 8, CANAL[0][2]), (CANAL[1][0] + 14, 0, CANAL[1][2])),
+                  'walk': _p(*_canal_peu(0.5)[:1], _canal_peu(0.5)[1] - 40)},
+        'grua_pont': {'rect': _rect_mon((PENDANT[0] - 12, PENDANT[2] + 70, PENDANT[1] - 5),
                                         (PENDANT[0] + 12, PENDANT[2] - 2, PENDANT[1] - 5)),
-                      'walk': _p(PENDANT[0] - 6, PENDANT[1] - 92)},
+                      'walk': _p(PENDANT[0] - 26, PENDANT[1] - 9)},
         'llit': {'rect': _rect_mon(*[(x, 0, z) for x, z in _LP], *[(x, 16, z) for x, z in _LP]),
                  'walk': _p(BED[0] - 30, BED[1] - BED[3] / 2 - 40)},
         'termometre': {'rect': (lambda c, r: (round(c[0] - r), round(c[1] - r), round(c[0] + r), round(c[1] + r)))(
@@ -1149,7 +1163,8 @@ GEOMETRIA = {
                [_p(x, z) for x, z in ((860, 630), (1000, 600), (1050, 650), (1050, 790), (880, 720))],
                [_p(x, z) for x, z in _peu(*LINGOTS, 58, 42, 8)], [_p(x, z) for x, z in _peu(*LINGOTERES, 114, 18, 6)],
                [_p(x, z) for x, z in _peu(*CARRETO, 60, 34, 8)], [_p(x, z) for x, z in _peu(*CAIXES, 56, 40, 8)],
-               *[_cercle(*_canal_peu(t), 22, 6) for t in (0.3, 0.72)]],
+               [_p(x, z) for x, z in ((FOSSA[0] - 14, FOSSA[2] - 14), (FOSSA[1] + 14, FOSSA[2] - 14),
+                                      (FOSSA[1] + 14, FOSSA[3] + 14), (FOSSA[0] - 14, FOSSA[3] + 14))]],
     'floorSquash': 0.4,
     # L'ombra de contacte: la llum dominant és el llum de taller penjat sobre el llit.
     'characterShadow': {'enabled': True, 'color': '#120a08', 'alpha': 0.42, 'squash': 0.4, 'core': 0.6,

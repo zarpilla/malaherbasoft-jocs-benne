@@ -79,7 +79,9 @@
         "fidel_norma": false,
         "fidel_tractor": false,
         "final_barril": false,
+        "final_caixa": false,
         "final_diu": false,
+        "final_neda": false,
         "final_piscines": false,
         "final_surten": false,
         "franja_vista": false,
@@ -155,6 +157,7 @@
         "sync_colada": false,
         "sync_subhasta": false,
         "tomaquera_regada": false,
+        "tomaquera_fruit": false,
         "tomaquera_vista": false,
         "tomas_baixa": false,
         "tomas_descobert": false,
@@ -1241,6 +1244,10 @@
                           "flag": "reserva_oberta"
                         },
                         {
+                          "flag": "al_final_lluny",
+                          "is": false
+                        },
+                        {
                           "not": {
                             "inRoom": [
                               "final_palau"
@@ -1283,7 +1290,22 @@
           },
           {
             "if": {
-              "flag": "reserva_oberta"
+              "all": [
+                {
+                  "flag": "reserva_oberta"
+                },
+                {
+                  "flag": "al_final_lluny",
+                  "is": false
+                },
+                {
+                  "not": {
+                    "inRoom": [
+                      "final_palau"
+                    ]
+                  }
+                }
+              ]
             },
             "name": "Moll"
           },
@@ -1392,6 +1414,20 @@
           }
         ],
         "outfit": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "holm_parlat"
+                },
+                {
+                  "flag": "subhasta_comencada",
+                  "is": false
+                }
+              ]
+            },
+            "name": "LlunyCopa"
+          },
           {
             "if": {
               "any": [
@@ -2796,7 +2832,7 @@
                     "stage": [
                       {
                         "who": "player",
-                        "face": "L"
+                        "face": "U"
                       }
                     ],
                     "stageAfter": [
@@ -2832,7 +2868,7 @@
                       },
                       {
                         "who": "player",
-                        "face": "L"
+                        "face": "U"
                       },
                       {
                         "who": "player",
@@ -3679,7 +3715,51 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.cantimplora_bodega.carmanyola.1"
+                    "text": "sala.cantimplora_bodega.carmanyola.1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Agafa",
+                        "hold": 0.5
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "diu_carmanyola",
+                        "visible": false
+                      },
+                      {
+                        "who": "diu",
+                        "at": {
+                          "x": 512,
+                          "y": 172
+                        },
+                        "visible": true
+                      },
+                      {
+                        "who": "diu",
+                        "walk": {
+                          "x": 183,
+                          "y": 170
+                        }
+                      },
+                      {
+                        "who": "diu",
+                        "at": {
+                          "x": 169,
+                          "y": 120
+                        },
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -3784,7 +3864,37 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.cantimplora_bodega.carmanyola.6"
+                    "text": "sala.cantimplora_bodega.carmanyola.6",
+                    "stage": [
+                      {
+                        "who": "tomas",
+                        "walk": {
+                          "x": 417,
+                          "y": 158
+                        }
+                      },
+                      {
+                        "who": "tomas",
+                        "face": "U"
+                      },
+                      {
+                        "who": "tomas",
+                        "gest": "Fa"
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Agafa",
+                        "hold": 0.5
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -3821,7 +3931,24 @@
                           }
                         ]
                       }
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "tomas"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "tomas",
+                        "gest": null
+                      },
+                      {
+                        "who": "tomas",
+                        "face": "R",
+                        "hold": 0.6
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -3837,7 +3964,28 @@
                           "who": "vet"
                         }
                       ]
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "lookAt": "tomas"
+                      },
+                      {
+                        "who": "vet",
+                        "lookAt": "tomas"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "tomas",
+                        "gest": null
+                      },
+                      {
+                        "who": "tomas",
+                        "face": "R",
+                        "hold": 0.6
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -6720,7 +6868,12 @@
         "hotspots": {
           "iri": {},
           "verne": {},
-          "dividend": {},
+          "dividend": {
+            "visibleIf": {
+              "flag": "final_neda",
+              "is": false
+            }
+          },
           "holm": {},
           "lia": {
             "visibleIf": {
@@ -6728,6 +6881,11 @@
             }
           },
           "vet": {
+            "visibleIf": {
+              "flag": "final_surten"
+            }
+          },
+          "diu": {
             "visibleIf": {
               "flag": "final_surten"
             }
@@ -6757,6 +6915,11 @@
           "aigua": {
             "visibleIf": {
               "flag": "final_piscines"
+            }
+          },
+          "dividend_neda": {
+            "visibleIf": {
+              "flag": "final_neda"
             }
           }
         }
@@ -6804,7 +6967,14 @@
           },
           "caixa_ferrum": {
             "visibleIf": {
-              "flag": "barril_donat"
+              "all": [
+                {
+                  "flag": "barril_donat"
+                },
+                {
+                  "flag": "final_caixa"
+                }
+              ]
             }
           },
           "peix": {
@@ -7895,7 +8065,7 @@
                     "stage": [
                       {
                         "who": "player",
-                        "face": "R"
+                        "face": "L"
                       },
                       {
                         "who": "player",
@@ -7963,7 +8133,7 @@
                     "stage": [
                       {
                         "who": "player",
-                        "face": "R"
+                        "face": "L"
                       },
                       {
                         "who": "player",
@@ -8000,7 +8170,7 @@
                     "stage": [
                       {
                         "who": "player",
-                        "face": "R"
+                        "face": "L"
                       },
                       {
                         "who": "player",
@@ -8747,6 +8917,10 @@
                     "stage": [
                       {
                         "who": "player",
+                        "walk": "piquera"
+                      },
+                      {
+                        "who": "player",
                         "face": "L"
                       },
                       {
@@ -8815,6 +8989,10 @@
                     "text": "sala.fosa_forn.piquera.1",
                     "sound": "colada",
                     "stage": [
+                      {
+                        "who": "player",
+                        "walk": "piquera"
+                      },
                       {
                         "who": "player",
                         "face": "L"
@@ -11844,7 +12022,24 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.palau_control.pany_t2.4"
+                    "text": "sala.palau_control.pany_t2.4",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "U"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.4
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -11910,7 +12105,24 @@
                   {
                     "who": "player",
                     "text": "sala.palau_control.pany_t2.7",
-                    "sound": "pany"
+                    "sound": "pany",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "U"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.8
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -11955,7 +12167,13 @@
                       "var": "valvules",
                       "op": "==",
                       "value": 3
-                    }
+                    },
+                    "effects": [
+                      {
+                        "takeItem": "claus",
+                        "who": "vet"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -12093,7 +12311,13 @@
                       "var": "valvules",
                       "op": "==",
                       "value": 3
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      }
+                    ]
                   }
                 ]
               },
@@ -12186,7 +12410,24 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.palau_control.pany_aqua.4"
+                    "text": "sala.palau_control.pany_aqua.4",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "U"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.4
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -12252,7 +12493,24 @@
                   {
                     "who": "player",
                     "text": "sala.palau_control.pany_aqua.7",
-                    "sound": "pany"
+                    "sound": "pany",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "U"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.8
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -12297,7 +12555,13 @@
                       "var": "valvules",
                       "op": "==",
                       "value": 3
-                    }
+                    },
+                    "effects": [
+                      {
+                        "takeItem": "claus",
+                        "who": "vet"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -12435,7 +12699,13 @@
                       "var": "valvules",
                       "op": "==",
                       "value": 3
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      }
+                    ]
                   }
                 ]
               },
@@ -12528,7 +12798,24 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.palau_control.pany_ferrum.4"
+                    "text": "sala.palau_control.pany_ferrum.4",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "U"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.4
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -12594,7 +12881,24 @@
                   {
                     "who": "player",
                     "text": "sala.palau_control.pany_ferrum.7",
-                    "sound": "pany"
+                    "sound": "pany",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "U"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.8
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -12639,7 +12943,13 @@
                       "var": "valvules",
                       "op": "==",
                       "value": 3
-                    }
+                    },
+                    "effects": [
+                      {
+                        "takeItem": "claus",
+                        "who": "vet"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -12777,7 +13087,13 @@
                       "var": "valvules",
                       "op": "==",
                       "value": 3
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      }
+                    ]
                   }
                 ]
               },
@@ -13203,7 +13519,24 @@
                     "if": {
                       "flag": "subhasta_comencada",
                       "is": false
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "verne",
+                        "walk": {
+                          "x": 506,
+                          "y": 197
+                        }
+                      },
+                      {
+                        "who": "verne",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "verne"
+                      }
+                    ]
                   }
                 ]
               },
@@ -13822,6 +14155,10 @@
                       "y": 195
                     },
                     "face": "R"
+                  },
+                  {
+                    "who": "kessel",
+                    "face": "U"
                   }
                 ]
               },
@@ -14368,7 +14705,13 @@
               },
               {
                 "who": "narrator",
-                "text": "sala.proleg_palau.entra.8"
+                "text": "sala.proleg_palau.entra.8",
+                "stage": [
+                  {
+                    "who": "verne",
+                    "face": "R"
+                  }
+                ]
               },
               {
                 "who": "verne",
@@ -14380,7 +14723,29 @@
               },
               {
                 "who": "narrator",
-                "text": "sala.proleg_palau.entra.11"
+                "text": "sala.proleg_palau.entra.11",
+                "stage": [
+                  {
+                    "who": "verne",
+                    "walk": {
+                      "x": 495,
+                      "y": 189
+                    }
+                  },
+                  {
+                    "who": "verne",
+                    "face": "R"
+                  },
+                  {
+                    "who": "verne",
+                    "gest": "Fa",
+                    "hold": 0.8
+                  },
+                  {
+                    "who": "verne",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "verne",
@@ -14397,7 +14762,8 @@
             ],
             "goTo": "granja_pati"
           }
-        ]
+        ],
+        "narrador": "esquerra"
       },
       "proleg_terra2": {
         "name": "sala.proleg_terra2.nom",
@@ -14486,6 +14852,30 @@
                   "use",
                   "open"
                 ],
+                "if": {
+                  "all": [
+                    {
+                      "flag": "tomaquera_regada"
+                    },
+                    {
+                      "flag": "tomaquera_fruit",
+                      "is": false
+                    }
+                  ]
+                },
+                "effects": [
+                  {
+                    "setFlag": "tomaquera_fruit"
+                  }
+                ],
+                "goTo": "verdant_jardi"
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use",
+                  "open"
+                ],
                 "goTo": "verdant_jardi"
               }
             ]
@@ -14554,7 +14944,27 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.verdant_cobert.tomaquera.6"
+                    "text": "sala.verdant_cobert.tomaquera.6",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "reg_muntat",
+                        "visible": true
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -14576,11 +14986,38 @@
                   {
                     "who": "player",
                     "text": "sala.verdant_cobert.tomaquera.8",
-                    "sound": "regar"
+                    "sound": "regar",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "galleda_penjada",
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.verdant_cobert.tomaquera.9"
+                    "text": "sala.verdant_cobert.tomaquera.9",
+                    "stage": [
+                      {
+                        "prop": "tomaquera_verda",
+                        "visible": true,
+                        "fade": 2
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -14705,7 +15142,20 @@
           },
           "tomaquera_viva": {
             "visibleIf": {
-              "flag": "tomaquera_regada"
+              "flag": "tomaquera_fruit"
+            }
+          },
+          "tomaquera_verda": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "tomaquera_regada"
+                },
+                {
+                  "flag": "tomaquera_fruit",
+                  "is": false
+                }
+              ]
             }
           }
         }
@@ -15240,7 +15690,28 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.verdant_residencia.calaixera.1"
+                    "text": "sala.verdant_residencia.calaixera.1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Agafa",
+                        "hold": 0.4
+                      },
+                      {
+                        "prop": "calaix_obert",
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -15424,6 +15895,13 @@
                 ]
               }
             ]
+          },
+          "fidel": {
+            "visibleIf": {
+              "var": "escena",
+              "op": "==",
+              "value": -1
+            }
           }
         },
         "onEnter": [
@@ -15434,15 +15912,59 @@
             "lines": [
               {
                 "who": "fidel",
-                "text": "sala.verdant_residencia.entra.1"
+                "text": "sala.verdant_residencia.entra.1",
+                "stage": [
+                  {
+                    "who": "fidel",
+                    "visible": true
+                  },
+                  {
+                    "who": "player",
+                    "walk": {
+                      "x": 212,
+                      "y": 169
+                    }
+                  },
+                  {
+                    "who": "player",
+                    "face": "L"
+                  },
+                  {
+                    "who": "fidel",
+                    "face": "R"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "fidel",
+                    "face": "L"
+                  },
+                  {
+                    "who": "fidel",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "player",
-                "text": "sala.verdant_residencia.entra.2"
+                "text": "sala.verdant_residencia.entra.2",
+                "stage": [
+                  {
+                    "who": "player",
+                    "face": "D"
+                  }
+                ]
               }
             ]
           }
-        ]
+        ],
+        "decor": {
+          "calaix_obert": {
+            "visibleIf": {
+              "flag": "carta_banc"
+            }
+          }
+        }
       }
     },
     "quests": {
@@ -19501,6 +20023,24 @@
               {
                 "setFlag": "al_final_lluny"
               }
+            ],
+            "stage": [
+              {
+                "who": "verne",
+                "face": "L"
+              },
+              {
+                "who": "holm",
+                "face": "R"
+              },
+              {
+                "who": "iri",
+                "lookAt": "verne"
+              },
+              {
+                "who": "dividend",
+                "face": "L"
+              }
             ]
           },
           {
@@ -19531,7 +20071,23 @@
           },
           {
             "who": "verne",
-            "text": "final.plou.3"
+            "text": "final.plou.3",
+            "stage": [
+              {
+                "who": "verne",
+                "face": "L"
+              },
+              {
+                "who": "verne",
+                "gest": "Fa"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "verne",
+                "gest": null
+              }
+            ]
           },
           {
             "who": "holm",
@@ -19541,6 +20097,18 @@
             "who": "narrator",
             "text": "final.plou.5",
             "stage": [
+              {
+                "who": "verne",
+                "face": "R"
+              },
+              {
+                "who": "holm",
+                "face": "R"
+              },
+              {
+                "who": "iri",
+                "face": "R"
+              },
               {
                 "prop": "plena_piscines0",
                 "visible": true,
@@ -19581,16 +20149,29 @@
             "text": "final.plou.6",
             "stage": [
               {
+                "who": "verne",
+                "face": "R"
+              },
+              {
                 "who": "dividend",
                 "walk": {
-                  "x": 530,
+                  "x": 540,
                   "y": 236
                 }
               },
               {
                 "who": "dividend",
-                "visible": false,
-                "hold": 0.8
+                "visible": false
+              },
+              {
+                "prop": "dividend_neda",
+                "visible": true,
+                "hold": 1
+              }
+            ],
+            "effects": [
+              {
+                "setFlag": "final_neda"
               }
             ]
           },
@@ -19599,8 +20180,8 @@
             "text": "final.plou.7",
             "stage": [
               {
-                "who": "dividend",
-                "visible": true
+                "who": "verne",
+                "face": "R"
               }
             ],
             "effects": [
@@ -19611,7 +20192,44 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.8"
+            "text": "final.plou.8",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "verne"
+              }
+            ],
+            "stageAfter": [
+              {
+                "prop": "dividend_neda",
+                "visible": false
+              },
+              {
+                "who": "dividend",
+                "at": {
+                  "x": 540,
+                  "y": 238
+                },
+                "visible": true
+              },
+              {
+                "who": "dividend",
+                "walk": {
+                  "x": 566,
+                  "y": 250
+                }
+              },
+              {
+                "who": "dividend",
+                "face": "L"
+              }
+            ],
+            "effects": [
+              {
+                "setFlag": "final_neda",
+                "value": false
+              }
+            ]
           },
           {
             "who": "narrator",
@@ -19626,53 +20244,76 @@
                 "visible": true
               },
               {
-                "who": "vet",
-                "at": {
-                  "x": 216,
-                  "y": 193
-                },
-                "visible": true
-              },
-              {
-                "who": "iri",
+                "who": "lia",
                 "walk": {
-                  "x": 238,
-                  "y": 200
+                  "x": 214,
+                  "y": 206
                 }
               },
               {
                 "who": "lia",
-                "walk": {
+                "face": "R"
+              },
+              {
+                "who": "vet",
+                "at": {
                   "x": 200,
-                  "y": 188
+                  "y": 190
                 },
-                "wait": false
+                "visible": true
               },
               {
                 "who": "vet",
                 "walk": {
-                  "x": 206,
-                  "y": 189
-                },
-                "wait": false
+                  "x": 236,
+                  "y": 198
+                }
+              },
+              {
+                "who": "vet",
+                "face": "R"
               },
               {
                 "who": "iri",
                 "walk": {
-                  "x": 208,
-                  "y": 189
-                },
-                "wait": false
+                  "x": 272,
+                  "y": 206
+                }
+              },
+              {
+                "who": "iri",
+                "lookAt": "vet"
               }
             ],
             "stageAfter": [
               {
                 "who": "lia",
+                "walk": {
+                  "x": 200,
+                  "y": 188
+                }
+              },
+              {
+                "who": "lia",
                 "visible": false
               },
               {
                 "who": "vet",
+                "walk": {
+                  "x": 200,
+                  "y": 188
+                }
+              },
+              {
+                "who": "vet",
                 "visible": false
+              },
+              {
+                "who": "iri",
+                "walk": {
+                  "x": 200,
+                  "y": 188
+                }
               },
               {
                 "who": "iri",
@@ -19682,7 +20323,25 @@
           },
           {
             "who": "narrator",
-            "text": "final.plou.10"
+            "text": "final.plou.10",
+            "stage": [
+              {
+                "who": "diu",
+                "at": {
+                  "x": 636,
+                  "y": 226
+                },
+                "visible": true
+              },
+              {
+                "who": "diu",
+                "walk": {
+                  "x": 560,
+                  "y": 250
+                },
+                "wait": false
+              }
+            ]
           },
           {
             "who": "narrator",
@@ -19716,7 +20375,17 @@
           },
           {
             "who": "quim",
-            "text": "final.plou.14"
+            "text": "final.plou.14",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "quim"
+              },
+              {
+                "who": "vet",
+                "lookAt": "quim"
+              }
+            ]
           },
           {
             "who": "quim",
@@ -19724,7 +20393,17 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.15"
+            "text": "final.plou.15",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19732,7 +20411,17 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.17"
+            "text": "final.plou.17",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19740,11 +20429,31 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.19"
+            "text": "final.plou.19",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "iri",
-            "text": "final.plou.56"
+            "text": "final.plou.56",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19752,7 +20461,17 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.58"
+            "text": "final.plou.58",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19854,7 +20573,17 @@
             "if": {
               "flag": "barril_donat",
               "is": false
-            }
+            },
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19869,7 +20598,52 @@
             "text": "final.plou.25",
             "if": {
               "flag": "barril_donat"
-            }
+            },
+            "stage": [
+              {
+                "prop": "caixa_ferrum",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "face": "R"
+              },
+              {
+                "who": "vet",
+                "face": "R"
+              },
+              {
+                "prop": "caixa_ferrum",
+                "visible": true,
+                "fade": 0.6,
+                "hold": 0.6
+              },
+              {
+                "who": "vet",
+                "walk": {
+                  "x": 500,
+                  "y": 226
+                }
+              },
+              {
+                "who": "vet",
+                "face": "R"
+              },
+              {
+                "who": "vet",
+                "gest": "Agafa",
+                "hold": 0.5
+              },
+              {
+                "who": "vet",
+                "gest": null
+              }
+            ],
+            "effects": [
+              {
+                "setFlag": "final_caixa"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19880,11 +20654,31 @@
           },
           {
             "who": "vet",
-            "text": "final.plou.27"
+            "text": "final.plou.27",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "iri",
-            "text": "final.plou.28"
+            "text": "final.plou.28",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19892,7 +20686,17 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.30"
+            "text": "final.plou.30",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19902,6 +20706,10 @@
             "who": "narrator",
             "text": "final.plou.32",
             "stage": [
+              {
+                "prop": "peix",
+                "visible": false
+              },
               {
                 "who": "diu",
                 "at": {
@@ -19913,13 +20721,37 @@
               {
                 "who": "diu",
                 "walk": {
-                  "x": 426,
-                  "y": 232
+                  "x": 428,
+                  "y": 236
                 }
               },
               {
                 "who": "diu",
                 "face": "L"
+              },
+              {
+                "prop": "peix",
+                "visible": true,
+                "hold": 0.4
+              },
+              {
+                "who": "diu",
+                "walk": {
+                  "x": 474,
+                  "y": 238
+                }
+              },
+              {
+                "who": "diu",
+                "face": "L"
+              },
+              {
+                "who": "iri",
+                "face": "L"
+              },
+              {
+                "who": "vet",
+                "face": "R"
               }
             ],
             "effects": [
@@ -19930,7 +20762,17 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.33"
+            "text": "final.plou.33",
+            "stage": [
+              {
+                "who": "iri",
+                "face": "R"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -19938,7 +20780,17 @@
           },
           {
             "who": "iri",
-            "text": "final.plou.35"
+            "text": "final.plou.35",
+            "stage": [
+              {
+                "who": "iri",
+                "lookAt": "vet"
+              },
+              {
+                "who": "vet",
+                "lookAt": "iri"
+              }
+            ]
           },
           {
             "who": "vet",
@@ -20039,7 +20891,17 @@
           },
           {
             "who": "verne",
-            "text": "final.plou.48"
+            "text": "final.plou.48",
+            "stage": [
+              {
+                "who": "verne",
+                "lookAt": "rosa"
+              },
+              {
+                "who": "rosa",
+                "lookAt": "verne"
+              }
+            ]
           },
           {
             "who": "rosa",
@@ -25365,7 +26227,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25438,7 +26300,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25517,7 +26379,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25590,7 +26452,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25669,7 +26531,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25742,7 +26604,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25821,7 +26683,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25894,7 +26756,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -25973,7 +26835,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -26046,7 +26908,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -26125,7 +26987,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -26198,7 +27060,7 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
@@ -26291,11 +27153,15 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
                     "gest": "Fa"
+                  },
+                  {
+                    "prop": "gresol_ple",
+                    "visible": true
                   },
                   {
                     "prop": "gresol_llit_dalt",
@@ -26341,6 +27207,11 @@
                     "hold": 1.2
                   },
                   {
+                    "prop": "gresol_ple",
+                    "visible": false,
+                    "fade": 0.8
+                  },
+                  {
                     "prop": "gresol_llit_baix",
                     "visible": true
                   },
@@ -26377,11 +27248,15 @@
                 "stage": [
                   {
                     "who": "player",
-                    "face": "U"
+                    "face": "R"
                   },
                   {
                     "who": "player",
                     "gest": "Fa"
+                  },
+                  {
+                    "prop": "gresol_ple",
+                    "visible": true
                   },
                   {
                     "prop": "claus_fetes",
@@ -26429,6 +27304,11 @@
                     "prop": "gresol_mou",
                     "anim": "bolca",
                     "hold": 1.2
+                  },
+                  {
+                    "prop": "gresol_ple",
+                    "visible": false,
+                    "fade": 0.8
                   },
                   {
                     "prop": "gresol_llit_baix",
@@ -26561,6 +27441,28 @@
                       "y": 205
                     },
                     "wait": false
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "holm",
+                    "walk": {
+                      "x": 560,
+                      "y": 205
+                    }
+                  },
+                  {
+                    "who": "holm",
+                    "face": "R"
+                  },
+                  {
+                    "who": "holm",
+                    "gest": "Fa",
+                    "hold": 0.6
+                  },
+                  {
+                    "who": "holm",
+                    "gest": null
                   }
                 ]
               }
@@ -28379,7 +29281,13 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.subhasta.inici.1"
+                "text": "dlg.subhasta.inici.1",
+                "stage": [
+                  {
+                    "who": "kessel",
+                    "face": "U"
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -28724,24 +29632,29 @@
                 "stage": [
                   {
                     "who": "holm",
-                    "walk": {
-                      "x": 160,
-                      "y": 185
-                    }
+                    "walk": "porta_galeria"
                   },
                   {
                     "who": "holm",
-                    "face": "U"
-                  },
-                  {
-                    "who": "holm",
-                    "gest": "Fa"
+                    "visible": false,
+                    "hold": 0.6
                   }
                 ],
                 "stageAfter": [
                   {
                     "who": "holm",
-                    "gest": null
+                    "visible": true
+                  },
+                  {
+                    "who": "holm",
+                    "walk": {
+                      "x": 110,
+                      "y": 195
+                    }
+                  },
+                  {
+                    "who": "holm",
+                    "face": "R"
                   }
                 ]
               },
@@ -30664,7 +31577,32 @@
             "lines": [
               {
                 "who": "tomas",
-                "text": "dlg.tomas.enxampat.1"
+                "text": "dlg.tomas.enxampat.1",
+                "stage": [
+                  {
+                    "who": "tomas",
+                    "gest": null
+                  },
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 470,
+                      "y": 200
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "tomas"
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "tomas"
+                  },
+                  {
+                    "who": "tomas",
+                    "lookAt": "player"
+                  }
+                ]
               }
             ],
             "choices": [

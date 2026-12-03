@@ -12,6 +12,24 @@
           {
             "setFlag": "al_final_lluny"
           }
+        ],
+        "stage": [
+          {
+            "who": "verne",
+            "face": "L"
+          },
+          {
+            "who": "holm",
+            "face": "R"
+          },
+          {
+            "who": "iri",
+            "lookAt": "verne"
+          },
+          {
+            "who": "dividend",
+            "face": "L"
+          }
         ]
       },
       {
@@ -42,7 +60,23 @@
       },
       {
         "who": "verne",
-        "text": "final.plou.3"
+        "text": "final.plou.3",
+        "stage": [
+          {
+            "who": "verne",
+            "face": "L"
+          },
+          {
+            "who": "verne",
+            "gest": "Fa"
+          }
+        ],
+        "stageAfter": [
+          {
+            "who": "verne",
+            "gest": null
+          }
+        ]
       },
       {
         "who": "holm",
@@ -52,6 +86,18 @@
         "who": "narrator",
         "text": "final.plou.5",
         "stage": [
+          {
+            "who": "verne",
+            "face": "R"
+          },
+          {
+            "who": "holm",
+            "face": "R"
+          },
+          {
+            "who": "iri",
+            "face": "R"
+          },
           {
             "prop": "plena_piscines0",
             "visible": true,
@@ -92,16 +138,29 @@
         "text": "final.plou.6",
         "stage": [
           {
+            "who": "verne",
+            "face": "R"
+          },
+          {
             "who": "dividend",
             "walk": {
-              "x": 530,
+              "x": 540,
               "y": 236
             }
           },
           {
             "who": "dividend",
-            "visible": false,
-            "hold": 0.8
+            "visible": false
+          },
+          {
+            "prop": "dividend_neda",
+            "visible": true,
+            "hold": 1.0
+          }
+        ],
+        "effects": [
+          {
+            "setFlag": "final_neda"
           }
         ]
       },
@@ -110,8 +169,8 @@
         "text": "final.plou.7",
         "stage": [
           {
-            "who": "dividend",
-            "visible": true
+            "who": "verne",
+            "face": "R"
           }
         ],
         "effects": [
@@ -122,7 +181,44 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.8"
+        "text": "final.plou.8",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "verne"
+          }
+        ],
+        "stageAfter": [
+          {
+            "prop": "dividend_neda",
+            "visible": false
+          },
+          {
+            "who": "dividend",
+            "at": {
+              "x": 540,
+              "y": 238
+            },
+            "visible": true
+          },
+          {
+            "who": "dividend",
+            "walk": {
+              "x": 566,
+              "y": 250
+            }
+          },
+          {
+            "who": "dividend",
+            "face": "L"
+          }
+        ],
+        "effects": [
+          {
+            "setFlag": "final_neda",
+            "value": false
+          }
+        ]
       },
       {
         "who": "narrator",
@@ -137,53 +233,76 @@
             "visible": true
           },
           {
-            "who": "vet",
-            "at": {
-              "x": 216,
-              "y": 193
-            },
-            "visible": true
-          },
-          {
-            "who": "iri",
+            "who": "lia",
             "walk": {
-              "x": 238,
-              "y": 200
+              "x": 214,
+              "y": 206
             }
           },
           {
             "who": "lia",
-            "walk": {
+            "face": "R"
+          },
+          {
+            "who": "vet",
+            "at": {
               "x": 200,
-              "y": 188
+              "y": 190
             },
-            "wait": false
+            "visible": true
           },
           {
             "who": "vet",
             "walk": {
-              "x": 206,
-              "y": 189
-            },
-            "wait": false
+              "x": 236,
+              "y": 198
+            }
+          },
+          {
+            "who": "vet",
+            "face": "R"
           },
           {
             "who": "iri",
             "walk": {
-              "x": 208,
-              "y": 189
-            },
-            "wait": false
+              "x": 272,
+              "y": 206
+            }
+          },
+          {
+            "who": "iri",
+            "lookAt": "vet"
           }
         ],
         "stageAfter": [
           {
             "who": "lia",
+            "walk": {
+              "x": 200,
+              "y": 188
+            }
+          },
+          {
+            "who": "lia",
             "visible": false
           },
           {
             "who": "vet",
+            "walk": {
+              "x": 200,
+              "y": 188
+            }
+          },
+          {
+            "who": "vet",
             "visible": false
+          },
+          {
+            "who": "iri",
+            "walk": {
+              "x": 200,
+              "y": 188
+            }
           },
           {
             "who": "iri",
@@ -193,7 +312,25 @@
       },
       {
         "who": "narrator",
-        "text": "final.plou.10"
+        "text": "final.plou.10",
+        "stage": [
+          {
+            "who": "diu",
+            "at": {
+              "x": 636,
+              "y": 226
+            },
+            "visible": true
+          },
+          {
+            "who": "diu",
+            "walk": {
+              "x": 560,
+              "y": 250
+            },
+            "wait": false
+          }
+        ]
       },
       {
         "who": "narrator",
@@ -227,7 +364,17 @@
       },
       {
         "who": "quim",
-        "text": "final.plou.14"
+        "text": "final.plou.14",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "quim"
+          },
+          {
+            "who": "vet",
+            "lookAt": "quim"
+          }
+        ]
       },
       {
         "who": "quim",
@@ -235,7 +382,17 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.15"
+        "text": "final.plou.15",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -243,7 +400,17 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.17"
+        "text": "final.plou.17",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -251,11 +418,31 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.19"
+        "text": "final.plou.19",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "iri",
-        "text": "final.plou.56"
+        "text": "final.plou.56",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -263,7 +450,17 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.58"
+        "text": "final.plou.58",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -365,7 +562,17 @@
         "if": {
           "flag": "barril_donat",
           "is": false
-        }
+        },
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -380,7 +587,52 @@
         "text": "final.plou.25",
         "if": {
           "flag": "barril_donat"
-        }
+        },
+        "stage": [
+          {
+            "prop": "caixa_ferrum",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "face": "R"
+          },
+          {
+            "who": "vet",
+            "face": "R"
+          },
+          {
+            "prop": "caixa_ferrum",
+            "visible": true,
+            "fade": 0.6,
+            "hold": 0.6
+          },
+          {
+            "who": "vet",
+            "walk": {
+              "x": 500,
+              "y": 226
+            }
+          },
+          {
+            "who": "vet",
+            "face": "R"
+          },
+          {
+            "who": "vet",
+            "gest": "Agafa",
+            "hold": 0.5
+          },
+          {
+            "who": "vet",
+            "gest": null
+          }
+        ],
+        "effects": [
+          {
+            "setFlag": "final_caixa"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -391,11 +643,31 @@
       },
       {
         "who": "vet",
-        "text": "final.plou.27"
+        "text": "final.plou.27",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "iri",
-        "text": "final.plou.28"
+        "text": "final.plou.28",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -403,7 +675,17 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.30"
+        "text": "final.plou.30",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -413,6 +695,10 @@
         "who": "narrator",
         "text": "final.plou.32",
         "stage": [
+          {
+            "prop": "peix",
+            "visible": false
+          },
           {
             "who": "diu",
             "at": {
@@ -424,13 +710,37 @@
           {
             "who": "diu",
             "walk": {
-              "x": 426,
-              "y": 232
+              "x": 428,
+              "y": 236
             }
           },
           {
             "who": "diu",
             "face": "L"
+          },
+          {
+            "prop": "peix",
+            "visible": true,
+            "hold": 0.4
+          },
+          {
+            "who": "diu",
+            "walk": {
+              "x": 474,
+              "y": 238
+            }
+          },
+          {
+            "who": "diu",
+            "face": "L"
+          },
+          {
+            "who": "iri",
+            "face": "L"
+          },
+          {
+            "who": "vet",
+            "face": "R"
           }
         ],
         "effects": [
@@ -441,7 +751,17 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.33"
+        "text": "final.plou.33",
+        "stage": [
+          {
+            "who": "iri",
+            "face": "R"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -449,7 +769,17 @@
       },
       {
         "who": "iri",
-        "text": "final.plou.35"
+        "text": "final.plou.35",
+        "stage": [
+          {
+            "who": "iri",
+            "lookAt": "vet"
+          },
+          {
+            "who": "vet",
+            "lookAt": "iri"
+          }
+        ]
       },
       {
         "who": "vet",
@@ -550,7 +880,17 @@
       },
       {
         "who": "verne",
-        "text": "final.plou.48"
+        "text": "final.plou.48",
+        "stage": [
+          {
+            "who": "verne",
+            "lookAt": "rosa"
+          },
+          {
+            "who": "rosa",
+            "lookAt": "verne"
+          }
+        ]
       },
       {
         "who": "rosa",

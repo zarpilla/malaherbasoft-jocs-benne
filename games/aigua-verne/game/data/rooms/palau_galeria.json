@@ -62,7 +62,24 @@
               "if": {
                 "flag": "subhasta_comencada",
                 "is": false
-              }
+              },
+              "stage": [
+                {
+                  "who": "verne",
+                  "walk": {
+                    "x": 506,
+                    "y": 197
+                  }
+                },
+                {
+                  "who": "verne",
+                  "lookAt": "player"
+                },
+                {
+                  "who": "player",
+                  "lookAt": "verne"
+                }
+              ]
             }
           ]
         },

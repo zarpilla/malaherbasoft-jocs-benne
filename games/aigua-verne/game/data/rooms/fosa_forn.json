@@ -101,7 +101,7 @@
               "stage": [
                 {
                   "who": "player",
-                  "face": "R"
+                  "face": "L"
                 },
                 {
                   "who": "player",
@@ -169,7 +169,7 @@
               "stage": [
                 {
                   "who": "player",
-                  "face": "R"
+                  "face": "L"
                 },
                 {
                   "who": "player",
@@ -206,7 +206,7 @@
               "stage": [
                 {
                   "who": "player",
-                  "face": "R"
+                  "face": "L"
                 },
                 {
                   "who": "player",
@@ -953,6 +953,10 @@
               "stage": [
                 {
                   "who": "player",
+                  "walk": "piquera"
+                },
+                {
+                  "who": "player",
                   "face": "L"
                 },
                 {
@@ -1021,6 +1025,10 @@
               "text": "sala.fosa_forn.piquera.1",
               "sound": "colada",
               "stage": [
+                {
+                  "who": "player",
+                  "walk": "piquera"
+                },
                 {
                   "who": "player",
                   "face": "L"

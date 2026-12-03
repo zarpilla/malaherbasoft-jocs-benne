@@ -8,7 +8,13 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "dlg.subhasta.inici.1"
+          "text": "dlg.subhasta.inici.1",
+          "stage": [
+            {
+              "who": "kessel",
+              "face": "U"
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -353,24 +359,29 @@
           "stage": [
             {
               "who": "holm",
-              "walk": {
-                "x": 160,
-                "y": 185
-              }
+              "walk": "porta_galeria"
             },
             {
               "who": "holm",
-              "face": "U"
-            },
-            {
-              "who": "holm",
-              "gest": "Fa"
+              "visible": false,
+              "hold": 0.6
             }
           ],
           "stageAfter": [
             {
               "who": "holm",
-              "gest": null
+              "visible": true
+            },
+            {
+              "who": "holm",
+              "walk": {
+                "x": 110,
+                "y": 195
+              }
+            },
+            {
+              "who": "holm",
+              "face": "R"
             }
           ]
         },

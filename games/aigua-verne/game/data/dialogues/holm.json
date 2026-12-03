@@ -101,6 +101,28 @@
               },
               "wait": false
             }
+          ],
+          "stageAfter": [
+            {
+              "who": "holm",
+              "walk": {
+                "x": 560,
+                "y": 205
+              }
+            },
+            {
+              "who": "holm",
+              "face": "R"
+            },
+            {
+              "who": "holm",
+              "gest": "Fa",
+              "hold": 0.6
+            },
+            {
+              "who": "holm",
+              "gest": null
+            }
           ]
         }
       ],

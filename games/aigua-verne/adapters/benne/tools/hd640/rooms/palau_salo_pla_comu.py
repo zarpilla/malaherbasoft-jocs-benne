@@ -8,6 +8,7 @@ ho projecta.
 import math
 
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
+from hd.rooms.exterior import fbm
 from hd.pix import Canvas, Light, hr, mix
 from hd.rooms.comu import text_width
 from hd640.rooms.palau_comu import (MARB, ORP, CROM, NEGRE, GRANAT, PLATA, lletres, lletres_c, lletres_grans,
@@ -132,10 +133,15 @@ ROBA = ([(14, 16, 28), (22, 26, 44), (34, 40, 64), (56, 64, 94)],          # bla
         [(20, 20, 22), (32, 32, 36), (48, 48, 54), (72, 72, 80)],          # gris marengo
         [(30, 10, 16), (50, 16, 26), (76, 26, 38), (110, 44, 54)],         # granat
         [(18, 26, 22), (28, 40, 34), (42, 58, 48), (64, 82, 68)])          # verd ampolla
-CABELL = ([(14, 12, 12), (26, 22, 20), (40, 34, 30), (60, 52, 44)],
-          [(70, 70, 74), (110, 110, 112), (150, 150, 150), (196, 196, 192)],
-          [(40, 24, 14), (70, 44, 24), (100, 66, 36), (136, 96, 56)],
-          [(150, 140, 120), (196, 186, 160), (226, 218, 196), (246, 240, 224)])
+CABELLS = ([(14, 12, 12), (26, 22, 20), (44, 37, 33), (70, 60, 52)],           # negre, gris, castany, blanc i pèl-roig
+           [(70, 70, 74), (110, 110, 112), (150, 150, 150), (196, 196, 192)],
+           [(40, 24, 14), (70, 44, 24), (100, 66, 36), (136, 96, 56)],
+           [(150, 140, 120), (196, 186, 160), (226, 218, 196), (246, 240, 224)],
+           [(70, 26, 10), (118, 48, 18), (162, 74, 30), (204, 112, 56)])
+PELLS = ([(110, 66, 52), (168, 108, 86), (212, 152, 124), (238, 190, 162)],
+         [(96, 58, 40), (144, 92, 64), (186, 128, 92), (216, 164, 126)],
+         [(44, 26, 20), (74, 46, 34), (106, 68, 50), (142, 98, 74)])
+
 
 
 def cadira(cv, x, yfloor, s=1.0, ocupada=True, seed=0):
@@ -147,30 +153,57 @@ def cadira(cv, x, yfloor, s=1.0, ocupada=True, seed=0):
     for lx in (x - w // 2, x + w // 2):
         cv.vline(lx, yfloor - int(16 * s), yfloor, ORP, 3.4)
     if ocupada:
-        # l'inversor: espatlles, coll i cap (de vegades, un barret o un monyo)
+        # l'inversor, d'esquena: les cames per sota del seient, les espatlles, el clatell, les orelles i els cabells
         sh = yfloor - int(48 * s)
-        kind = int(hr(seed, 3) * 7)
+        kind = int(hr(seed, 3) * 8)
         roba = ROBA[int(hr(seed, 5) * 4)]
-        cab = CABELL[int(hr(seed, 6) * 4)]
+        cab = CABELLS[int(hr(seed, 6) * len(CABELLS))]
+        pell = PELLS[int(hr(seed, 7) * len(PELLS))]
+        ys = yfloor - int(20 * s)
+        if kind in (1, 2, 5):                                        # faldilla llarga, amb plecs, fins als turmells
+            for y in range(ys, yfloor - 3):
+                w2 = (6.5 + 2.0 * (y - ys) / max(1, yfloor - ys)) * s
+                for xx in range(round(x - w2), round(x + w2) + 1):
+                    cv.put(xx, y, roba, 2.6 - (xx - x) * 0.10 - (0.9 if (xx - x) % 4 == 0 else 0), lit=0.4)
+        else:                                                        # pantalons
+            for lx in (-4, 2):
+                cv.rect(x + lx, ys, x + lx + 3, yfloor - 3, roba, lambda xx, yy, a=x + lx: 2.8 - (xx - a) * 0.5, lit=0.4)
+        for lx in (-5, 2):                                           # les sabates
+            cv.rect(x + lx, yfloor - 3, x + lx + 4, yfloor - 1, [(10, 8, 10), (30, 26, 30), (66, 58, 62)], 1.2, lit=0.3)
         cv.disc(x, sh + int(10 * s), 9.5 * s, int(10 * s), roba,
-                lambda nx, ny: 1.2 - nx * 0.5 + (1.0 if ny < -0.75 else 0), lit=0.4)
+                lambda nx, ny: 2.0 - nx * 0.6 + (1.0 if ny < -0.75 else 0), lit=0.4)
         hx = x + int((hr(seed, 4) - 0.5) * 3)
         hy = sh - int(6 * s)
-        cv.rect(hx - 2, hy + int(3 * s), hx + 2, sh + 2, [(40, 26, 24), (70, 46, 40), (110, 76, 62)], 0.8, lit=0)
-        cv.disc(hx, hy, 5.0 * s, 6.0 * s, cab, lambda nx, ny: 1.4 - nx * 0.5 + (1.0 if ny < -0.6 else 0), lit=0.4)
+        cv.rect(hx - 2, hy + int(3 * s), hx + 2, sh + 1, pell, lambda xx, yy: 2.6 - (xx - hx) * 0.3, lit=0)      # el clatell
+        cv.hline(hx - 3, hx + 3, sh + 2, PLATA if kind == 2 else [(150, 150, 160), (226, 226, 232)],               # collar o coll
+                 3.6 if kind == 2 else 1.0, lit=0)
+        cv.disc(hx, hy, 4.9 * s, 5.9 * s, pell, lambda nx, ny: 2.8 - nx * 0.7 - ny * 0.5, lit=0.3)                  # el cap
+        for k in (-1, 1):                                                                                        # les orelles
+            cv.rect(hx + k * 5, hy, hx + k * 5, hy + 2, pell, 2.2, lit=0)
+        tall = 0.30 if kind != 3 else 0.2
+        cabell = lambda nx, ny: 2.0 - nx * 0.6 - ny * 0.8 + (fbm(nx * 5 + seed, ny * 2, 3) - 0.5) * 1.4          # noqa: E731
+        for y in range(int(hy - 6.5 * s), int(hy + 7 * s)):
+            for xx in range(int(hx - 6 * s), int(hx + 6 * s) + 1):
+                nx, ny = (xx - hx) / (5.1 * s), (y - hy) / (6.2 * s)
+                if nx * nx + ny * ny > 1.0:
+                    continue
+                if (kind == 3 and not (-0.1 < ny < 0.45 and abs(nx) > 0.35 or 0.12 < ny < 0.45)) or ny > tall + 0.25 * (1 - abs(nx)):
+                    continue                                         # (kind 3: calb, amb la corona de cabell a baix)
+                cv.put(xx, y, cab, cabell(nx, ny), lit=0.4)
+        if kind == 5:                                                # cabells llargs, damunt l'esquena
+            for y in range(hy, sh + int(8 * s)):
+                w2 = 4.6 * s - (y - hy) * 0.10
+                for xx in range(round(hx - w2), round(hx + w2) + 1):
+                    cv.put(xx, y, cab, 2.2 - (xx - hx) * 0.12 - (0.7 if (xx - hx) % 3 == 0 else 0), lit=0.4)
         if kind == 0:                                                # barret de copa
-            cv.rect(hx - int(5 * s), hy - int(15 * s), hx + int(5 * s), hy - int(5 * s), INV, 0.8, lit=0)
-            cv.hline(hx - int(7 * s), hx + int(7 * s), hy - int(5 * s), INV, 1.6, lit=0)
-            cv.hline(hx - int(5 * s), hx + int(5 * s), hy - int(7 * s), GRANAT, 3.0, lit=0)
+            cv.rect(hx - int(5 * s), hy - int(15 * s), hx + int(5 * s), hy - int(4 * s), INV, lambda xx, yy: 1.2 - (xx - hx) * 0.1, lit=0)
+            cv.hline(hx - int(7 * s), hx + int(7 * s), hy - int(4 * s), INV, 1.8, lit=0)
+            cv.hline(hx - int(5 * s), hx + int(5 * s), hy - int(6 * s), GRANAT, 3.0, lit=0)
         elif kind == 1:                                              # monyo
-            cv.disc(hx, hy - int(6 * s), 3.2 * s, 3.0 * s, cab, 1.8, lit=0)
-        elif kind == 2:                                              # collar de perles
-            cv.hline(hx - 3, hx + 3, sh + 1, PLATA, 3.4, lit=0)
-        elif kind == 3:                                              # calb, amb la llum al crani
-            cv.disc(hx, hy, 4.8 * s, 5.8 * s, [(60, 40, 34), (100, 68, 56), (150, 110, 90), (196, 156, 130)],
-                    lambda nx, ny: 1.2 - nx * 0.6 + (1.4 if ny < -0.5 and nx < 0.2 else 0), lit=0.3)
-        # la llum de la pantalla, a la vora de dalt del cap
-        cv.hline(hx - 1, hx + 1, hy - int(6 * s), cab, 3.0, lit=0)
+            cv.disc(hx, hy - int(5 * s), 3.4 * s, 3.2 * s, cab, lambda nx, ny: 2.6 - nx * 0.8 - ny * 0.8, lit=0)
+            cv.hline(hx - 2, hx + 2, hy - int(2 * s), ORP, 5.0, lit=0)
+        elif kind == 6:                                              # boina o barret tou, de color
+            cv.disc(hx, hy - int(4 * s), 6.6 * s, 3.2 * s, GRANAT, lambda nx, ny: 3.0 - nx * 0.8 - ny, lit=0)
     # el respatller: marc d'or amb barrots, i el seient
     cv.rect(x - w // 2, top, x + w // 2, top + 1, ORP, 5.0)
     cv.disc(x, top, w // 2, 2, ORP, lambda nx, ny: 5.4 - ny * 1.4)

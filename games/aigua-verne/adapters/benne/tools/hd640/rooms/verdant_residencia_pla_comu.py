@@ -164,11 +164,11 @@ def arxivador(cv):
         box(cv, x0 + 4, dy0, x1 - 4, dy1, WHITEV, 4.8)
         cv.hline(x0 + 4, x1 - 4, dy1 + 1, WHITEV, 2.2)
         # el portaetiquetes d'or amb la targeta
-        lw = text_width(lab) + 6
+        lw = text_width(lab) + 20
         lx = (x0 + x1) // 2 - lw // 2
-        box(cv, lx - 1, dy0 + 5, lx + lw + 1, dy0 + 14, GOLDV, 4.2)
-        cv.rect(lx + 1, dy0 + 7, lx + lw - 1, dy0 + 12, [(220, 214, 196), (244, 240, 228), (255, 253, 246)], 1.6, lit=0)
-        text(cv, lab, lx + 3, dy0 + 8, None, 0, flat=(30, 30, 40))
+        box(cv, lx - 1, dy0 + 3, lx + lw + 1, dy0 + 15, GOLDV, 4.2)
+        cv.rect(lx + 1, dy0 + 5, lx + lw - 1, dy0 + 13, [(220, 214, 196), (244, 240, 228), (255, 253, 246)], 1.6, lit=0)
+        # (el rètol, a 1:1 a la pantalla: `verdant_residencia._retols`)
         # la nansa
         cv.rect((x0 + x1) // 2 - 8, dy0 + 19, (x0 + x1) // 2 + 8, dy0 + 21, GOLDV,
                 lambda x, y: 5.0 - (y - dy0 - 19) * 0.8)
@@ -233,10 +233,9 @@ def quadre(cv):
         x, y = x0 + 20 + i, y0 + 4 + i // 2
         cv.flat(x, y, mix(cv.get(x, y), (255, 255, 255), 0.2))
     # la placa
-    pw = text_width('A. VERNE I DIVIDEND') + 8
+    pw = text_width('A. VERNE I DIVIDEND') + 32
     pcx = (X0 + X1) // 2
-    box(cv, pcx - pw // 2, Y1 - 6, pcx + pw // 2, Y1 + 3, GOLDV, 4.6)
-    text(cv, 'A. VERNE I DIVIDEND', pcx - pw // 2 + 4, Y1 - 4, None, 0, flat=(80, 52, 20))
+    box(cv, pcx - pw // 2, Y1 - 7, pcx + pw // 2, Y1 + 5, GOLDV, 4.6)                # (el nom, a 1:1 a la pantalla)
 
 
 def figures(cv):

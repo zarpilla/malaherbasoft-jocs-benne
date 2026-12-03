@@ -76,7 +76,13 @@
         },
         {
           "who": "narrator",
-          "text": "sala.proleg_palau.entra.8"
+          "text": "sala.proleg_palau.entra.8",
+          "stage": [
+            {
+              "who": "verne",
+              "face": "R"
+            }
+          ]
         },
         {
           "who": "verne",
@@ -88,7 +94,26 @@
         },
         {
           "who": "narrator",
-          "text": "sala.proleg_palau.entra.11"
+          "text": "sala.proleg_palau.entra.11",
+          "stage": [
+            {
+              "who": "verne",
+              "walk": { "x": 495, "y": 189 }
+            },
+            {
+              "who": "verne",
+              "face": "R"
+            },
+            {
+              "who": "verne",
+              "gest": "Fa",
+              "hold": 0.8
+            },
+            {
+              "who": "verne",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "verne",
@@ -105,5 +130,6 @@
       ],
       "goTo": "granja_pati"
     }
-  ]
+  ],
+  "narrador": "esquerra"
 }

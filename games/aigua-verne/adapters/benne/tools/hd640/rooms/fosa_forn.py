@@ -377,14 +377,15 @@ def manxa(e, p=0.0, part=None):
         A, Pv, B, F = _palanca(p)
         e.cable('manxa_fol', [A, Pv, B], PLANKF, 3.8, gruix=5)
         e.cable('manxa_fol', [F, A], IRONF, 3.4, gruix=2)
-        e.cable('manxa_fol', [B, (B[0], B[1] - 94, B[2])], IRONF, 4.2, gruix=1.6)
-        e.caixa('manxa_fol', B[0] - 9, B[0] + 9, B[1] - 102, B[1] - 98, B[2] - 2, B[2] + 2, PLANKF, 4.2)
+        e.cable('manxa_fol', [B, (B[0], B[1] - 111, B[2])], IRONF, 4.2, gruix=1.6)
+        e.caixa('manxa_fol', B[0] - 9, B[0] + 9, B[1] - 119, B[1] - 115, B[2] - 2, B[2] + 2, PLANKF, 4.2)
 
 
 # La piquera (el forat del forn per on surt el metall fos, amb el seu broc) i la regata del terra que el porta fins al
 # pas, cap a la colada.
 PIQUERA = (FORN[1] - 26, 30.0, FZ0)                # on surt el broc, a la façana del forn
-REGATA = [(FORN[1] - 26, FZ0 - 18), (660, FZ0 - 22), (744, ZB + 20)]
+# (Passa per darrere la manxa, arran de paret: ningú no hi ha de trepitjar. Tasca 495.)
+REGATA = [(FORN[1] - 26, FZ0 - 22), (519, FZ0 - 24), (519, ZB - 26), (740, ZB - 26), (740, ZB + 40)]
 
 
 def _regata_punt(t):
@@ -399,6 +400,30 @@ def _regata_punt(t):
     return REGATA[-1]
 
 
+def reguera(e, sid, punts, w=10.0):
+    """La reguera del metall, arran de terra: el llit de refractari ennegrit entre dues filades de maó amb el cantell
+    de ferro. `punts`: [(x, z)], del forn cap enllà."""
+    def lu(a, b):
+        n = math.dist(a, b)
+        return (b[0] - a[0]) / n, (b[1] - a[1]) / n
+    trams = list(zip(punts, punts[1:]))
+    marges = []
+    for (a, b) in trams:
+        ux, uz = lu(a, b)
+        px, pz = -uz, ux
+        q = lambda P, o, y, k=0.0: (P[0] + px * o + ux * k, y, P[1] + pz * o + uz * k)   # noqa: E731
+        e.quad(sid, q(a, -w, 0.4, -w), q(b, -w, 0.4, w), q(b, w, 0.4, w), q(a, w, 0.4, -w), ramp=SLAGF, dues_cares=True,
+               lvl=lambda s, t, P: 0.8 + (fbm(s / 8, t / 3, 67) - 0.5) * 1.4)
+        marges += [(q, a, b, o) for o in (-w - 3, w + 3)]
+    for q, a, b, o in sorted(marges, key=lambda m: -m[0](m[1], m[3], 0)[2] - m[0](m[2], m[3], 0)[2]):
+        A, B = q(a, o, 0, -w), q(b, o, 0, w)
+        dalt = lambda s, t, P: 4.4 - (1.6 if s % 18 < 1.6 else 0) + (fbm(s / 9, 0.5, 68) - 0.5) * 1.2      # noqa: E731
+        ll, ang = math.dist(A, B), math.atan2(B[2] - A[2], B[0] - A[0])
+        e.caixa_girada(sid, (A[0] + B[0]) / 2, (A[2] + B[2]) / 2, ll, 6, 5, ang, MORTAR, 3.0,
+                       cares={'dalt': {'ramp': MORTAR, 'lvl': dalt}, 'davant': {'ramp': IRONF, 'lvl': 2.8},
+                              'darrere': {'ramp': IRONF, 'lvl': 2.8}})
+
+
 def piquera(e):
     """El broc de la piquera, el tap de fang i la regata del terra (una canal estreta amb les vores de ferro)."""
     x, y, z = PIQUERA
@@ -406,12 +431,7 @@ def piquera(e):
     e.quad('piquera', (x - 5, y + 1, z - 4), (x + 5, y + 1, z - 4), (x + 4, y - 3, z - 20), (x - 4, y - 3, z - 20),
            ramp=IRONF, lvl=3.4, dues_cares=True)
     e.tub('piquera', (x, y + 2, z - 1), (x, y + 2, z - 5), 3, COAL, 1.4)                   # el tap
-    for (ax, az), (bx, bz) in zip(REGATA, REGATA[1:]):
-        dx, dz = bx - ax, bz - az
-        n = math.hypot(dx, dz)
-        px, pz = -dz / n * 6, dx / n * 6
-        e.quad('regata', (ax - px, 0.3, az - pz), (bx - px, 0.3, bz - pz), (bx + px, 0.3, bz + pz),
-               (ax + px, 0.3, az + pz), ramp=SLAGF, lvl=lambda s, t, P: 0.6 + (1.6 if t < 1.6 or t > 10.4 else 0))
+    reguera(e, 'regata', REGATA)
     e.foscor('regata', (x - 12, 0.4, z - 22), (x + 12, 0.4, z - 22), (x + 12, 0.4, z - 10), (x - 12, 0.4, z - 10),
              lambda s, t: 0.5)
 
@@ -832,6 +852,26 @@ def _bola(cv, P, r, ramp, lvl):
                 cv.put(X, Y, ramp, lvl - dx * 0.8 - dy * 1.0, lit=0)
 
 
+def _comptador(cv, P, gir):
+    """Un comptador de Verne que vola: el cos de llautó amb els dos ràcords, l'esfera blanca amb la vora i l'agulla."""
+    u, v, _ = CAM.projecta(P)
+    rr = max(3.0, 6.6 * CAM.escala(P))
+    a = gir * 0.9
+    put = lambda X, Y, c: cv.flat(X, Y, c) if 0 <= X < W and 0 <= Y < BOTTOM else None            # noqa: E731
+    for k in range(-int(rr + 2), int(rr + 3)):                                   # els ràcords, que giren
+        for d in (-0.5, 0.5):
+            put(round(u + math.cos(a) * k - math.sin(a) * d), round(v + math.sin(a) * k + math.cos(a) * d), (176, 120, 52))
+    for Y in range(int(v - rr) - 1, int(v + rr) + 2):
+        for X in range(int(u - rr) - 1, int(u + rr) + 2):
+            d = math.hypot(X - u, Y - v)
+            if d <= rr - 1.2:
+                put(X, Y, (236, 232, 218) if Y - v < rr * 0.3 else (206, 200, 186))
+            elif d <= rr:
+                put(X, Y, (214, 152, 70) if X + Y < u + v else (110, 70, 32))
+    for k in range(int(rr)):                                                     # l'agulla
+        put(round(u + math.sin(a) * k * 0.8), round(v - math.cos(a) * k * 0.8), (150, 30, 24))
+
+
 def _frames_metall():
     """Els comptadors volen de les mans de la Vet (al costat de la boca) cap dins el forn, i el foc esbufega."""
     n = 18
@@ -842,11 +882,10 @@ def _frames_metall():
             t = (f - k * 1.4) / 6
             if not 0 <= t <= 1:
                 continue
-            A = (FORN[1] - 30 + hr(k, 1, 7) * 10, 54, FZ0 - 44)
+            A = (FORN[1] - 30 + hr(k, 1, 7) * 10, 48, FZ0 - 54)
             B = (FCX + (hr(k, 2, 7) - 0.5) * 50, 30 + hr(k, 3, 7) * 20, FZ0 + 8)
             P = (A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t + 40 * t * (1 - t), A[2] + (B[2] - A[2]) * t)
-            _bola(cv, P, 4.6, [(60, 64, 70), (110, 116, 124), (160, 166, 172), (210, 214, 220), (240, 240, 236)],
-                  3.0 + (0.6 if (f + k) % 2 else 0))
+            _comptador(cv, P, f + k)
         if f >= 8:
             _guspirada(cv, 7, n - 8, f - 7, 1.0)
         out.append(cv.img)
@@ -855,10 +894,10 @@ def _frames_metall():
 
 
 # El rascle a les mans: qui treu l'escòria (la Vet o l'Iri, amb el gest `Fa` mirant a l'esquerra) és al punt de
-# `forn` de la GEOMETRIA, i té les mans a (−20, −52) px dels peus del sprite; a la seva fondària, 1 px del sprite és
+# `forn` de la GEOMETRIA, i té les mans a (−20, −45) px dels peus del sprite; a la seva fondària, 1 px del sprite és
 # 1 unitat del món (l'escala del personatge és la de la càmera). El pal hi passa per dins (les mans tapen el tros on
 # l'agafen: la capa va per sota dels personatges) i la pala entra a la boca i en surt.
-MANS = (FORN[1] - 14 - 20, 52.0, FZ0 - 44)
+MANS = (FORN[1] - 14 - 20, 40.0, FZ0 - 54)
 RASCLE_L = 130.0                                   # la llargada del pal, de la pala al puny
 PALA_DINS, PALA_FORA = (FCX + 6, 12.0, FZ0 + 22), (FCX + 10, 1.0, FZ0 - 30)
 
@@ -989,7 +1028,8 @@ def _frames_piquera():
         if fins > 0:
             m = max(2, int(fins * 40))
             pts = [_regata_punt(fins * i / (m - 1)) for i in range(m)]
-            e.cable('regata', [(px, 0.6, pz) for px, pz in pts], MOLTEN, 3.4, gruix=7)
+            e.cable('regata', [(px, 1.0, pz) for px, pz in pts], MOLTEN, 3.4, gruix=14)
+            e.cable('regata', [(px, 1.4, pz) for px, pz in pts], MOLTEN, 4.8, gruix=5)
             cap = _regata_punt(fins)
             for k in range(4):                         # el front, que bull
                 _flat(cv, (cap[0] + (hr(f, k, 3) - 0.5) * 8, 2 + hr(f, k, 4) * 5, cap[1]), MOLTEN[5])
@@ -1224,15 +1264,15 @@ GEOMETRIA = {
     'things': {
         'porta': {'rect': _rect_mon((0, DOOR[2], DOOR[0]), (0, 0, DOOR[1])), 'walk': _p(30, (DOOR[0] + DOOR[1]) / 2)},
         'pas': {'rect': _rect_mon((PAS[0], PAS[2], ZB), (PAS[1], 0, ZB)), 'walk': _p((PAS[0] + PAS[1]) / 2, ZB + 20)},
-        'forn': {'rect': _rect_mon((FORN[0], HOOD, ZB - 40), (FORN[1], 0, FZ0)), 'walk': _p(FORN[1] - 14, FZ0 - 44)},
+        'forn': {'rect': _rect_mon((FORN[0], HOOD, ZB - 40), (FORN[1], 0, FZ0)), 'walk': _p(FORN[1] - 14, FZ0 - 54)},
         # El broc de la piquera, a la façana del forn (a sobre de la zona del forn: es clica abans).
         'piquera': {'rect': _rect_mon((PIQUERA[0] - 16, PIQUERA[1] + 16, PIQUERA[2]),
                                       (PIQUERA[0] + 16, 0, PIQUERA[2] - 24)),
-                    'walk': _p(FORN[1] - 14, FZ0 - 44)},
+                    'walk': _p(PIQUERA[0] + 42, FZ0 - 58)},
         'manxa': {'rect': _rect_mon(*[(x, 0, z) for x, z in _MP], *[(x, 80, z) for x, z in _MP[:2]],
                                     _local(MANXA[:2], MANXA[2])(MANXA[3] + 60, 168, -46),
                                     _local(MANXA[:2], MANXA[2])(MANXA[3] + 60, 60, -46)),
-                  'walk': _p(*_local(MANXA[:2], MANXA[2])(MANXA[3] + 40, 0, -40)[::2])},
+                  'walk': _p(_palanca(0)[2][0] + 22, _palanca(0)[2][2] + 4)},
         'metall': {'rect': _rect_mon((METALL[0] - 70, 60, METALL[1]), (CARRET[0] + 40, 0, CARRET[1] - 40)),
                    'walk': _p(METALL[0] + 60, METALL[1] - 70)},
         # Les tenalles estirades a terra, al costat de l'escòria (es veuen més que el rascle: que diguin alguna cosa).

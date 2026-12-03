@@ -473,7 +473,7 @@ GEOMETRIA = {
         'porta': {'rect': _rect_mon(*_PORTA), 'walk': _p(34, (_PORTA[0][2] + _PORTA[1][2]) / 2 - 4)},
         'bagul': {'rect': _rect_mon(*[(x, y, z) for x, z in (_gira(BAGUL[0], BAGUL[1], BAGUL[2], lx, lz)
                                                               for lx in (-48, 48) for lz in (-23, 23)) for y in (0, 72)]),
-                  'walk': _p(*_gira(BAGUL[0], BAGUL[1], BAGUL[2], -10, -60))},
+                  'walk': _p(*_gira(BAGUL[0], BAGUL[1], BAGUL[2], 74, -34))},
         'pissarra': {'rect': _rect_mon(_fons(248, 36), _fons(358, 128)), 'walk': _p(_fons(303, 0)[0], 236)},
         'motlles': {'rect': _rect_mon((MOTLLES[0], 181, ZW - 34), (MOTLLES[1], 0, ZW - 34)),
                     'walk': _p((MOTLLES[0] + MOTLLES[1]) / 2 + 20, ZW - 80)},

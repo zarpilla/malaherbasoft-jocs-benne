@@ -36,7 +36,28 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.verdant_residencia.calaixera.1"
+              "text": "sala.verdant_residencia.calaixera.1",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Agafa",
+                  "hold": 0.4
+                },
+                {
+                  "prop": "calaix_obert",
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -220,6 +241,13 @@
           ]
         }
       ]
+    },
+    "fidel": {
+      "visibleIf": {
+        "var": "escena",
+        "op": "==",
+        "value": -1
+      }
     }
   },
   "onEnter": [
@@ -230,13 +258,57 @@
       "lines": [
         {
           "who": "fidel",
-          "text": "sala.verdant_residencia.entra.1"
+          "text": "sala.verdant_residencia.entra.1",
+          "stage": [
+            {
+              "who": "fidel",
+              "visible": true
+            },
+            {
+              "who": "player",
+              "walk": {
+                "x": 212,
+                "y": 169
+              }
+            },
+            {
+              "who": "player",
+              "face": "L"
+            },
+            {
+              "who": "fidel",
+              "face": "R"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "fidel",
+              "face": "L"
+            },
+            {
+              "who": "fidel",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "player",
-          "text": "sala.verdant_residencia.entra.2"
+          "text": "sala.verdant_residencia.entra.2",
+          "stage": [
+            {
+              "who": "player",
+              "face": "D"
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "decor": {
+    "calaix_obert": {
+      "visibleIf": {
+        "flag": "carta_banc"
+      }
+    }
+  }
 }

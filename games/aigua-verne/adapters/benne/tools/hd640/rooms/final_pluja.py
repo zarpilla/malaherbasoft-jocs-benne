@@ -50,7 +50,7 @@ LIGHT_PLA.point(320, -120, r=700, k=0.7, power=1.0)
 CADIRA = None                                      # (es calcula: davant la porta de la casa, a la dreta)
 BARRIL = (-426.0, 546.0)                           # ple, cap a la casa: la Vet l'agafa i el porta al pou (tasca 359)
 BARRIL_BUIT = (-352.0, 566.0)                      # buit, ajagut davant del pou, amb la boca cap a l'esquerra
-CAIXA = (-262.0, 676.0)                            # davant la bomba, a la dreta
+CAIXA = (-142.0, 652.0)                            # a la dreta de la Iri, sense ningú que la tapi (tasca 537)
 BASSALS = [                                        # (x, z, radi x, radi z): on el pati fa clot
     (-262, 548, 46, 20), (-96, 602, 58, 24), (-418, 528, 30, 12), (-190, 688, 34, 16), (-30, 760, 50, 20),
     (-560, 470, 40, 14), (-330, 840, 44, 18), (90, 520, 36, 14),
@@ -209,6 +209,22 @@ def ombres(e):
 
 # ─── Composició ─────────────────────────────────────────────────────────────
 
+QUATRE = ('...##', '..###', '.##.#', '##..#', '#####', '#####', '....#', '....#')
+
+
+def _panell_vesper(e, pos):
+    """El preu nou al panell, el 4, i a sota la placa del banc, escrits a la mida de la pantalla (tasca 537)."""
+    cv, (x, y) = e.cv, pos
+    for j, fila in enumerate(QUATRE):
+        for i, c in enumerate(fila):
+            if c == '#':
+                cv.flat(x + 27 + i, y + 7 + j, (170, 255, 190))
+    for yy in range(25, 34):
+        for xx in range(-5, 56):
+            cv.flat(x + xx, y + yy, (30, 74, 62) if 25 < yy < 33 and -5 < xx < 55 else (16, 30, 28))
+    text(cv, 'BANC DE VESPER', x - 2, y + 27, None, 0, flat=(236, 238, 220))
+
+
 def escena(cv, tex):
     e = Escena(cv, CAM, LLUMS, ambient=AMBIENT)
     fons(cv)
@@ -220,7 +236,7 @@ def escena(cv, tex):
     bassals(e)
     ombres(e)
     # de lluny a prop
-    P.panell(e, tex)
+    _panell_vesper(e, P.panell(e, tex, 'AIGUA VESPER', (236, 238, 220)))
     tanca(e)
     P.bomba(e, tex)
     e.sprite('arbre', tex['arbre'], (232, 188), (ARBRE[0], 0, ARBRE[1]), escala_img=1.5)
@@ -401,24 +417,26 @@ def peix(cv):
     cap a la dreta i un ull fosc."""
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     o = out.load()
-    x0, y0, n = 412, 230, 11                                   # el musell, a l'esquerra dels peus de la Iri
+    x0, y0, n = 404, 227, 18                                   # el musell, a l'esquerra dels peus de la Iri
     for i in range(n):
         t = i / (n - 1)
-        half = round(2.2 * math.sin(math.pi * min(1.0, t * 1.15)))   # el cos, més gruixut cap al cap
+        half = round(3.6 * math.sin(math.pi * min(1.0, 0.06 + t * 1.02)))   # el cos, més gruixut cap al cap
         for dy in range(-half, half + 1):
-            top = dy < 0
-            c = (150, 160, 170) if top else (206, 214, 220)
-            if dy == 0 and 2 < i < n - 2:
-                c = (232, 238, 242)                                  # la llum de l'aigua al llom
+            c = (74, 96, 122) if dy <= -half + 1 else (150, 170, 188) if dy < 0 else (222, 230, 236)
+            if dy == 0 and 4 < i < n - 3:
+                c = (250, 252, 255)                                  # la llum de l'aigua al llom
             o[x0 + i, y0 + dy] = c + (255,)
-    for dy in (-2, -1, 0, 1, 2):                                     # la cua
-        o[x0 + n, y0 + dy] = (128, 138, 150, 255)
-        if abs(dy) == 2:
-            o[x0 + n + 1, y0 + dy] = (128, 138, 150, 255)
-    o[x0 + 2, y0 - 1] = (20, 22, 26, 255)                           # l'ull
-    for i in range(1, n):                                            # l'ombra, a terra
-        if not o[x0 + i, y0 + 3][3]:
-            o[x0 + i, y0 + 3] = (12, 10, 10, 90)
+        for dy in (-half - 1, half + 1):                             # el contorn, perquè es retalli del fang
+            o[x0 + i, y0 + dy] = (22, 24, 34, 255)
+    for k in range(5):                                               # la cua, en ventall
+        for dy in range(-k, k + 1):
+            o[x0 + n + k, y0 + dy] = ((22, 24, 34) if abs(dy) == k or k == 4 and abs(dy) > 1 else (110, 130, 152)) + (255,)
+    o[x0 + 5, y0 + 1] = o[x0 + 6, y0 + 2] = (110, 120, 134, 255)     # la ganya
+    o[x0 + 3, y0 - 1] = (14, 14, 18, 255)                            # l'ull
+    for i in range(-1, n + 4):                                       # l'ombra, a terra
+        for dy in (4, 5):
+            if not o[x0 + i, y0 + dy][3]:
+                o[x0 + i, y0 + dy] = (12, 10, 10, 110 - (dy - 4) * 50)
     cv.img.alpha_composite(out)
 
 
@@ -566,7 +584,7 @@ GEOMETRIA = {
     'things': {},
     # en Quim, assegut a la cadira de la porta; la Iri i la Vet al mig del pati, davant del pou; en Diu, a la dreta,
     # entre la bomba i les roques
-    'spawns': {'quim': (_Q[0], _Q[1] + 1), 'iri': P._p(-250, 600), 'vet': P._p(-330, 585), 'diu': P._p(-150, 640)},
+    'spawns': {'quim': (_Q[0], _Q[1] + 1), 'iri': P._p(-222, 600), 'vet': P._p(-362, 585), 'diu': P._p(-150, 640)},
     'walkable': _WALK,
     'floorSquash': 0.25,
     # el cel tapat: l'ombra de contacte, rodona i suau, just a sota (sense una llum que l'allargui)

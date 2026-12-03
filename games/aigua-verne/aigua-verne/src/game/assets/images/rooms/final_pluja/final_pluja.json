@@ -23,7 +23,7 @@
     },
     "final_pluja 1.aseprite": {
       "frame": {
-        "x": 2270,
+        "x": 2272,
         "y": 880,
         "w": 29,
         "h": 19
@@ -46,16 +46,16 @@
       "frame": {
         "x": 2240,
         "y": 880,
-        "w": 30,
-        "h": 23
+        "w": 32,
+        "h": 24
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 430,
-        "y": 192,
-        "w": 30,
-        "h": 23
+        "x": 514,
+        "y": 195,
+        "w": 32,
+        "h": 24
       },
       "sourceSize": {
         "w": 640,
@@ -65,18 +65,18 @@
     },
     "final_pluja 3.aseprite": {
       "frame": {
-        "x": 2299,
+        "x": 2301,
         "y": 880,
-        "w": 13,
-        "h": 6
+        "w": 24,
+        "h": 11
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 412,
-        "y": 228,
-        "w": 13,
-        "h": 6
+        "x": 403,
+        "y": 222,
+        "w": 24,
+        "h": 11
       },
       "sourceSize": {
         "w": 640,
@@ -548,7 +548,7 @@
     },
     "final_pluja 26.aseprite": {
       "frame": {
-        "x": 2312,
+        "x": 2325,
         "y": 880,
         "w": 14,
         "h": 6
@@ -590,7 +590,7 @@
     },
     "final_pluja 28.aseprite": {
       "frame": {
-        "x": 2334,
+        "x": 2347,
         "y": 880,
         "w": 28,
         "h": 4
@@ -611,7 +611,7 @@
     },
     "final_pluja 29.aseprite": {
       "frame": {
-        "x": 2326,
+        "x": 2339,
         "y": 880,
         "w": 8,
         "h": 6
@@ -632,7 +632,7 @@
     },
     "final_pluja 30.aseprite": {
       "frame": {
-        "x": 2362,
+        "x": 2375,
         "y": 880,
         "w": 1,
         "h": 1

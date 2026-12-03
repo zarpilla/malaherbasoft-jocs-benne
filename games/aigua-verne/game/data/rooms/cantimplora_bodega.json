@@ -474,7 +474,51 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.cantimplora_bodega.carmanyola.1"
+              "text": "sala.cantimplora_bodega.carmanyola.1",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Agafa",
+                  "hold": 0.5
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ],
+              "stageAfter": [
+                {
+                  "prop": "diu_carmanyola",
+                  "visible": false
+                },
+                {
+                  "who": "diu",
+                  "at": {
+                    "x": 512,
+                    "y": 172
+                  },
+                  "visible": true
+                },
+                {
+                  "who": "diu",
+                  "walk": {
+                    "x": 183,
+                    "y": 170
+                  }
+                },
+                {
+                  "who": "diu",
+                  "at": {
+                    "x": 169,
+                    "y": 120
+                  },
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -579,7 +623,37 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.cantimplora_bodega.carmanyola.6"
+              "text": "sala.cantimplora_bodega.carmanyola.6",
+              "stage": [
+                {
+                  "who": "tomas",
+                  "walk": {
+                    "x": 417,
+                    "y": 158
+                  }
+                },
+                {
+                  "who": "tomas",
+                  "face": "U"
+                },
+                {
+                  "who": "tomas",
+                  "gest": "Fa"
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Agafa",
+                  "hold": 0.5
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -616,7 +690,24 @@
                     }
                   ]
                 }
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "lookAt": "tomas"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "tomas",
+                  "gest": null
+                },
+                {
+                  "who": "tomas",
+                  "face": "R",
+                  "hold": 0.6
+                }
+              ]
             },
             {
               "who": "iri",
@@ -632,7 +723,28 @@
                     "who": "vet"
                   }
                 ]
-              }
+              },
+              "stage": [
+                {
+                  "who": "iri",
+                  "lookAt": "tomas"
+                },
+                {
+                  "who": "vet",
+                  "lookAt": "tomas"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "tomas",
+                  "gest": null
+                },
+                {
+                  "who": "tomas",
+                  "face": "R",
+                  "hold": 0.6
+                }
+              ]
             },
             {
               "who": "vet",

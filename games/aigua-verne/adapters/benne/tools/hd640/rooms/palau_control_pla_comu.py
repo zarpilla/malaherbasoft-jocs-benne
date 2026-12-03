@@ -178,14 +178,19 @@ def camera(cv):
 def flors_camera(cv):
     """En Pep hi ha posat flors de plàstic al davant («Feien pols. Les poso aquí.»)."""
     cx, cy = CAM
-    # el gerro, falcat al braç
-    cv.poly([(cx - 4, cy + 4), (cx + 8, cy + 4), (cx + 6, cy + 16), (cx - 2, cy + 16)], BLANC,
-            lambda x, y: 5.6 - (x - cx) * 0.1)
-    cv.hline(cx - 5, cx + 9, cy + 3, BLANC, 6.8)
-    pts = [(-20, -2, 'r'), (-15, -9, 'y'), (-18, 6, 'm'), (-9, -4, 'o'), (-11, 4, 'b'), (-4, -10, 'r'),
-           (-2, -2, 'g'), (-24, 2, 'y'), (2, -6, 'm')]
+    # el gerro, penjat de la càmera amb cinta, just sota l'objectiu
+    cv.poly([(cx - 21, cy + 6), (cx - 8, cy + 6), (cx - 10, cy + 20), (cx - 19, cy + 20)], BLAU,
+            lambda x, y: 4.6 - (x - cx + 21) * 0.2)
+    cv.hline(cx - 22, cx - 7, cy + 5, BLAU, 6.6)
+    for yy in (10, 11, 12):
+        cv.hline(cx - 21, cx - 8, cy + yy, ACER, 5.6)
+    for k in range(3):                                                    # la cinta, que fa la volta a la càmera
+        cv.line(cx - 10 + k, cy + 11, cx - 4 + k, cy - 8, ACER, 6.0 - k * 0.6)
+    pts = [(-20, -2, 'r'), (-15, -9, 'y'), (-22, 4, 'm'), (-9, -4, 'o'), (-13, 3, 'b'), (-7, -11, 'r'),
+           (-7, 3, 'g'), (-24, -8, 'y'), (-26, 2, 'g')]
     for dx, dy, c in pts:
-        cv.line(cx + 2, cy + 4, cx + dx, cy + dy, PLAST['g'], 1.8, lit=0.4)
+        for k in (0, 1):
+            cv.line(cx - 14 + k, cy + 6, cx + dx + k, cy + dy, PLAST['g'], 2.2, lit=0.4)
     for k, (dx, dy, c) in enumerate(pts):
         if c == 'g':
             cv.disc(cx + dx, cy + dy, 3, 1.4, PLAST['g'], 2.6, lit=0.4)

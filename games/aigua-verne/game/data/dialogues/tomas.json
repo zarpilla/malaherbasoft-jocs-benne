@@ -301,7 +301,32 @@
       "lines": [
         {
           "who": "tomas",
-          "text": "dlg.tomas.enxampat.1"
+          "text": "dlg.tomas.enxampat.1",
+          "stage": [
+            {
+              "who": "tomas",
+              "gest": null
+            },
+            {
+              "who": "vet",
+              "walk": {
+                "x": 470,
+                "y": 200
+              }
+            },
+            {
+              "who": "vet",
+              "lookAt": "tomas"
+            },
+            {
+              "who": "iri",
+              "lookAt": "tomas"
+            },
+            {
+              "who": "tomas",
+              "lookAt": "player"
+            }
+          ]
         }
       ],
       "choices": [

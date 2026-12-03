@@ -590,7 +590,7 @@
     },
     "palau_galeria 28.aseprite": {
       "frame": {
-        "x": 3326,
+        "x": 3251,
         "y": 360,
         "w": 331,
         "h": 70
@@ -611,7 +611,7 @@
     },
     "palau_galeria 29.aseprite": {
       "frame": {
-        "x": 3657,
+        "x": 3582,
         "y": 360,
         "w": 358,
         "h": 70
@@ -632,7 +632,7 @@
     },
     "palau_galeria 30.aseprite": {
       "frame": {
-        "x": 636,
+        "x": 711,
         "y": 452,
         "w": 414,
         "h": 52
@@ -653,7 +653,7 @@
     },
     "palau_galeria 31.aseprite": {
       "frame": {
-        "x": 1050,
+        "x": 1125,
         "y": 452,
         "w": 290,
         "h": 49
@@ -926,10 +926,10 @@
     },
     "palau_galeria 44.aseprite": {
       "frame": {
-        "x": 3251,
-        "y": 360,
+        "x": 636,
+        "y": 452,
         "w": 75,
-        "h": 74
+        "h": 57
       },
       "rotated": false,
       "trimmed": true,
@@ -937,7 +937,7 @@
         "x": 423,
         "y": 168,
         "w": 75,
-        "h": 74
+        "h": 57
       },
       "sourceSize": {
         "w": 960,
@@ -1036,7 +1036,7 @@
     "image": "palau_galeria.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4015,
+      "w": 4012,
       "h": 515
     },
     "scale": "1",

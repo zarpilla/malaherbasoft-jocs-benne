@@ -45,8 +45,9 @@ DOOR_Z = (ZW - XL + PL.DOOR[0], ZW - XL + PL.DOOR[2])   # la porta, a la paret d
 WIN_X = (PL.WIN[0] - XL, PL.WIN[2] - XL)                # la finestra, a la paret del fons
 WIN_Y = (PL.FLOOR_Y - PL.WIN[3], PL.FLOOR_Y - PL.WIN[1])
 BANC = (222, 276, 104, 30, 0.1)                    # el banc: centre (x, z), amplada, fondària, gir
-TOMA = (452, 262)                                  # el test de la tomaquera (x, z)
-SACS = ((310, 214, 0, 0.42), (368, 206, 0, -0.18), (334, 214, 34, 0.12))   # (x, z, y0, gir)
+TOMA_K = 0.84                                      # la mida de la mata (no passa de l'alçada d'una persona)
+TOMA = (430, 262)                                  # el test de la tomaquera (x, z)
+SACS = ((432, 226, 0, 0.1), (494, 218, 0, -0.1), (464, 222, 33, 0.06))   # (x, z, y0, gir)
 TAMB = (252, 234)                                  # el tamboret
 GALLEDA = (124, 178)                               # la galleda d'en Pep, a terra
 BULB = (214, 222)                                  # la bombeta (x, z), penjada del tirant
@@ -94,7 +95,7 @@ def _retall(nom):
     if nom == 'radio':
         img = _pla(lambda cv: PL.banc(cv, amb_calendari=False))
         return img.crop((286, 110, 382, 158)), (48, 48)
-    if nom in ('tomaquera', 'tomaquera_viva'):
+    if nom in ('tomaquera', 'tomaquera_verda', 'tomaquera_viva'):
         cx, by = PL.POT
 
         def fn(cv):
@@ -102,7 +103,7 @@ def _retall(nom):
             if nom == 'tomaquera':
                 PL.mata_seca(cv)
             else:
-                PL.tomaquera_viva(cv)
+                PL.tomaquera_viva(cv, nom == 'tomaquera_viva')
         return _pla(fn).crop((cx - 44, by - 132, cx + 44, by + 8)), (44, 132)
     if nom == 'galleda':
         return _pla(lambda cv: galleda(cv, 40, 40, s=1.0)).crop((20, 10, 60, 42)), (20, 30)
@@ -113,10 +114,10 @@ def _retall(nom):
 
 @functools.lru_cache(maxsize=None)
 def _sac(i):
-    """El davant d'un sac d'adob (el dibuix pla de sempre), sol."""
-    ramp, label = ((CYANF, 'ADOB'), (MAGENTA, 'ADOB'), (YELLOWF, 'ADOB'))[i]
-    img = _pla(lambda cv: PL.sac(cv, 10, 10, 54, 34, ramp, label))
-    return img, (10, 10, 65, 45), ramp
+    """Un sac d'adob, tou: (imatge, el punt que toca a terra)."""
+    ramp, w = ((CYANF, 66), (MAGENTA, 64), (YELLOWF, 62))[i]
+    img = _pla(lambda cv: PL.sac_tou(cv, 50, 50, w, 37, ramp, seed=i + 1, flip=-1 if i == 1 else 1))
+    return img.crop((8, 6, 92, 54)), (42, 44)
 
 
 # ─── Les superfícies ────────────────────────────────────────────────────────
@@ -269,7 +270,7 @@ def escena(cv, tex):
     e.foscor('ombra_test', (tx - 10, 0.6, tz + 16), (tx + 40, 0.6, tz + 16), (tx + 40, 0.6, tz - 16),
              (tx - 10, 0.6, tz - 16), lambda s, t: 0.6 * max(0.0, 1 - ((s - 26) / 24) ** 2 - ((t - 16) / 14) ** 2) * 1.6)
     img, peu = _retall('tomaquera')
-    e.sprite('tomaquera', img, peu, (tx, 0, tz))
+    e.sprite('tomaquera', img, peu, (tx, 0, tz), escala_img=TOMA_K)
     # el banc de treball, separat de la paret i una mica girat
     bx, bz, bw, bd, ba = BANC
     c, s_ = math.cos(ba), math.sin(ba)
@@ -297,31 +298,21 @@ def escena(cv, tex):
     px, pz = bp(0, 6)
     e.sprite('banc', img, peu, (px, 56, pz))
     # els sacs d'adob, apilats i girats, amb l'ombra
-    e.foscor('ombra_sacs', (270, 0.6, 250), (420, 0.6, 250), (420, 0.6, 176), (270, 0.6, 176),
-             lambda s, t: 0.6 * max(0.0, 1 - ((s - 70) / 80) ** 2 - ((t - 36) / 40) ** 2) * 1.5)
+    e.foscor('ombra_sacs', (384, 0.6, 258), (544, 0.6, 258), (544, 0.6, 184), (384, 0.6, 184),
+             lambda s, t: 0.6 * max(0.0, 1 - ((s - 80) / 82) ** 2 - ((t - 36) / 40) ** 2) * 1.5)
     for i, (sx, sz, sy, sa) in enumerate(SACS):
-        img, crop, ramp = _sac(i)
-        e.caixa_girada('sacs', sx, sz, 54, 30, 34, sa, ramp, 2.2, y0=sy,
-                       cares={'davant': {'tex': (img, crop)},
-                              'dalt': {'ramp': ramp, 'lvl': lambda s, t, P: 3.4 - (1.2 if abs(t - 4) < 1 else 0)
-                                       + (0.9 if 8 < s < 18 else 0)},
-                              'esquerra': {'ramp': ramp, 'lvl': lambda s, t, P: 2.6 - t * 0.02},
-                              'dreta': {'ramp': ramp, 'lvl': lambda s, t, P: 1.6 - t * 0.02},
-                              'darrere': {'ramp': ramp, 'lvl': 1.4}})
+        img, peu = _sac(i)
+        e.sprite('sacs', img, peu, (sx, sy, sz))
     # el tamboret
     tx, tz = TAMB
     e.foscor('ombra_tamb', (tx - 20, 0.6, tz + 12), (tx + 26, 0.6, tz + 12), (tx + 26, 0.6, tz - 14),
              (tx - 20, 0.6, tz - 14), lambda s, t: 0.55 * max(0.0, 1 - ((s - 23) / 23) ** 2 - ((t - 13) / 13) ** 2) * 1.6)
     img, peu = _retall('tamboret')
     e.sprite('tamboret', img, peu, (tx, 0, tz))
-    # trastos arran de la paret del fons, a la dreta: una caixa de fusta i dos taulons recolzats
-    e.caixa_girada('trastos', 528, 278, 40, 28, 28, -0.3, PLANK, 2.6,
+    # trastos arran de la paret del fons, sota la finestra: una caixa de fusta
+    e.caixa_girada('trastos', 338, 276, 40, 28, 28, -0.2, PLANK, 2.6,
                    cares={'dalt': {'ramp': PLANK, 'lvl': lambda s, t, P: 3.6 - (1.4 if s % 11 < 1 else 0)},
                           'davant': {'ramp': PLANK, 'lvl': lambda s, t, P: 2.8 - (1.4 if t % 10 < 1 else 0)}})
-    for k, x0 in enumerate((556, 570)):
-        e.quad('trastos', (x0, 120 - k * 14, ZW - 1), (x0 + 11, 120 - k * 14, ZW - 1), (x0 + 11 + k * 6, 0, ZW - 22),
-               (x0 + k * 6, 0, ZW - 22), ramp=WOODG, lvl=lambda s, t, P, k=k: 3.0 - k * 0.6 - (1.2 if s < 1 else 0)
-               + (fbm(s / 2, t / 30, 31 + k) - 0.5))
     # el raig de la finestra: la taca a terra i el feix a l'aire
     g = RAIG_TERRA
     e.claror((g[3][0], 0.5, g[3][2]), (g[2][0], 0.5, g[2][2]), (g[1][0], 0.5, g[1][2]), (g[0][0], 0.5, g[0][2]),
@@ -332,7 +323,7 @@ def escena(cv, tex):
     e.linia((lx, HW - 14, lz), (lx, 160, lz), BLACKT, 2.0)
     e.caixa('bombeta', lx - 2, lx + 2, 154, 160, lz - 2, lz + 2, ZINC, 2.8)
     _bombeta(cv, *CAM.projecta((lx, 150, lz))[:2], CAM.escala((lx, 150, lz)))
-    # primer pla: el pal de la quadra (dreta), la caixa de testos (baix a l'esquerra), la mànega que penja
+    # primer pla: el pal de la quadra (dreta), la caixa de testos (baix a l'esquerra)
     e.caixa('primer_pla', 448, 474, 0, HW + 40, 62, 86, PLANK, 1.6,
             cares={'esquerra': {'ramp': PLANK, 'lvl': lambda s, t, P: 1.8 + (fbm(s / 3, t / 30, 5) - 0.5) * 0.8
                                 - (1.2 if s < 2 else 0)},
@@ -348,7 +339,6 @@ def escena(cv, tex):
                  + (0.8 if y > 41 else 0))
         e.quad('primer_pla', (px - 8, 44.2, pz + 8), (px + 8, 44.2, pz + 8), (px + 8, 44.2, pz - 8), (px - 8, 44.2, pz - 8),
                ramp=TERRACOTA, lvl=0.2, forma=lambda s, t: (s - 8) ** 2 + (t - 8) ** 2 < 49)
-    e.cable('primer_pla', [(392, HW, 58), (404, 150, 56), (388, 110, 54), (402, 84, 52)], HOSE, 1.2, gruix=3.0)
     prestatgeria(e)
     e.silueta({'primer_pla'}, 0.5)
     return e
@@ -426,12 +416,12 @@ def _davant_de(e2, ids):
                 P[x, y] = (0, 0, 0, 0)
 
 
-def _sprite_sol(nom, peu, ids_davant=('primer_pla',)):
+def _sprite_sol(nom, peu, ids_davant=('primer_pla', 'sacs'), k=1.0):
     def fn(cv):
         c2 = Canvas(light=LIGHT, transparent=True)
         e2 = Escena(c2, CAM, LLUMS, ambient=AMBIENT)
         img, pi = _retall(nom)
-        e2.sprite(nom, img, pi, peu)
+        e2.sprite(nom, img, pi, peu, escala_img=k)
         _davant_de(e2, set(ids_davant))
         cv.img.alpha_composite(c2.img)
     return fn
@@ -460,27 +450,28 @@ def _galleda_penjada_pos():
 
 
 def reg_muntat(cv):
-    """El reg gota a gota del pare, muntat: el tub negre que puja per la paret del fons, damunt la tomaquera, fins al
-    clau on es penjarà la galleda (el cap del tub, a punt per a l'aigua), i que baixa fins al test, on hi fa la volta
+    """El reg gota a gota del pare, muntat: el tub negre que puja per la paret del fons, damunt la tomaquera, fins a sota
+    el ganxo on es penjarà la galleda (el cap del tub, a punt per a l'aigua), i que baixa fins al test, on hi fa la volta
     amb tres goters verds. La galleda penjada és un altre decorat (`galleda_penjada`): no hi és fins que s'hi posa."""
     tx, tz = TOMA
     c2 = Canvas(light=LIGHT, transparent=True)
     e2 = Escena(c2, CAM, LLUMS, ambient=AMBIENT)
     gx, gy = _galleda_penjada_pos()
-    e2.linia((gx - 1, gy + 34, ZW - 1), (gx + 1, gy + 34, ZW - 1), ZINC, 3.0)          # el clau
-    e2.cable('reg', [(gx + 1, gy + 32, ZW - 2), (gx, gy + 14, ZW - 3), (gx, gy - 2, ZW - 3), (gx + 2, 70, ZW - 2), (gx + 3, 2, ZW - 2),
-                     (gx - 2, 1.5, ZW - 14), (tx + 14, 1.5, tz + 14), (tx + 8, 26, tz + 4)], HOSE, 2.6, gruix=1.8)
+    e2.caixa('reg', gx - 7, gx + 7, gy + 30, gy + 42, ZW - 4, ZW, PLANK, 4.4)            # el tac i el ganxo
+    e2.cable('reg', [(gx, gy + 38, ZW - 5), (gx, gy + 37, ZW - 14), (gx, gy + 41, ZW - 17)], ZINC, 4.6, gruix=2.6)
+    e2.cable('reg', [(gx, gy - 2, ZW - 3), (gx + 2, 70, ZW - 2), (gx + 3, 2, ZW - 2),
+                     (gx - 2, 1.5, ZW - 14), (tx + 14, 1.5, tz + 14), (tx + 8, 22, tz + 4)], HOSE, 2.6, gruix=1.8)
     for a in range(0, 360, 8):                                     # la volta damunt la terra del test
         ra = math.radians(a)
-        e2.cable('reg', [(tx + math.cos(ra) * 12, 26, tz + math.sin(ra) * 12),
-                         (tx + math.cos(ra + 0.15) * 12, 26, tz + math.sin(ra + 0.15) * 12)], HOSE,
+        e2.cable('reg', [(tx + math.cos(ra) * 10, 22, tz + math.sin(ra) * 10),
+                         (tx + math.cos(ra + 0.15) * 10, 22, tz + math.sin(ra + 0.15) * 10)], HOSE,
                  3.0 if math.sin(ra) < 0 else 1.6, gruix=1.4)
     for a in (40, 150, 270):
         ra = math.radians(a)
-        u, v, _ = CAM.projecta((tx + math.cos(ra) * 12, 26, tz + math.sin(ra) * 12))
+        u, v, _ = CAM.projecta((tx + math.cos(ra) * 10, 22, tz + math.sin(ra) * 10))
         c2.rect(u - 1, v - 1, u + 1, v, [(10, 60, 20), (30, 120, 40), (80, 190, 80)], 1.6, lit=0)
         c2.flat(u, v + 1, (170, 220, 250))
-    _davant_de(e2, {'primer_pla'})
+    _davant_de(e2, {'primer_pla', 'sacs'})
     cv.img.alpha_composite(c2.img)
 
 
@@ -489,11 +480,11 @@ def galleda_penjada(cv):
     c2 = Canvas(light=LIGHT, transparent=True)
     e2 = Escena(c2, CAM, LLUMS, ambient=AMBIENT)
     gx, gy = _galleda_penjada_pos()
-    e2.linia((gx, gy + 34, ZW - 1), (gx - 11, gy + 22, ZW - 1), ZINC, 3.0)
-    e2.linia((gx, gy + 34, ZW - 1), (gx + 11, gy + 22, ZW - 1), ZINC, 3.0)
+    e2.linia((gx, gy + 36, ZW - 14), (gx - 11, gy + 22, ZW - 1), ZINC, 3.0)
+    e2.linia((gx, gy + 36, ZW - 14), (gx + 11, gy + 22, ZW - 1), ZINC, 3.0)
     img, pi = _retall('galleda_penjada')
     e2.sprite('reg', img, pi, (gx, gy, ZW - 4))
-    _davant_de(e2, {'primer_pla'})
+    _davant_de(e2, {'primer_pla', 'sacs'})
     cv.img.alpha_composite(c2.img)
 
 
@@ -501,7 +492,8 @@ PROPS = {
     'galleda': p_galleda,
     'reg_muntat': reg_muntat,
     'galleda_penjada': galleda_penjada,
-    'tomaquera_viva': _sprite_sol('tomaquera_viva', (TOMA[0], 0, TOMA[1])),
+    'tomaquera_verda': _sprite_sol('tomaquera_verda', (TOMA[0], 0, TOMA[1]), k=TOMA_K),
+    'tomaquera_viva': _sprite_sol('tomaquera_viva', (TOMA[0], 0, TOMA[1]), k=TOMA_K),
 }
 
 
@@ -547,7 +539,7 @@ def _v(x, z):
 
 # Capes del davant: es passa per darrere dels sacs (per arribar a la tomaquera) i del tamboret.
 FRONT = [
-    {'id': 'davant_sacs', 'mask': _amo({'sacs'}), 'baseline': _v(340, 214), 'zIndex': 20},
+    {'id': 'davant_sacs', 'mask': _amo({'sacs'}), 'baseline': _v(464, 222), 'zIndex': 20},
     {'id': 'davant_tamboret', 'mask': _amo({'tamboret'}), 'baseline': _v(*TAMB), 'zIndex': 20},
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
 ]
@@ -615,12 +607,12 @@ GEOMETRIA = {
     'things': {
         'porta': {'rect': _rect_mon((0, PL.FLOOR_Y - PL.DOOR[1] + 6, DOOR_Z[0] - 6), (0, 0, DOOR_Z[1] + 6)),
                   'walk': _p(30, 240)},
-        'tomaquera': {'rect': _rect_mon((TOMA[0] - 26, 134, TOMA[1]), (TOMA[0] + 30, 0, TOMA[1])),
-                      'walk': _p(TOMA[0] - 30, TOMA[1] - 26)},
+        'tomaquera': {'rect': _rect_mon((TOMA[0] - 26, 112, TOMA[1]), (TOMA[0] + 24, 62, TOMA[1]), (TOMA[0] - 26, 36, TOMA[1])),
+                      'walk': _p(TOMA[0] - 52, TOMA[1] - 24)},
         'galleda': {'rect': _rect_mon((GALLEDA[0] - 18, 30, GALLEDA[1]), (GALLEDA[0] + 18, 0, GALLEDA[1])),
                     'walk': _p(GALLEDA[0] - 20, GALLEDA[1] - 30)},
-        'sacs': {'rect': _rect_mon((282, 70, 200), (400, 0, 196), (282, 0, 230), (400, 70, 230)),
-                 'walk': _p(330, 170)},
+        'sacs': {'rect': _rect_mon((402, 34, 222), (526, 0, 218), (528, 64, 222)),
+                 'walk': _p(426, 180)},
         'eines': {'rect': _rect_mon(_fons(128, 40), _fons(262, 200)),
                   'walk': _p(84, 246)},
     },
@@ -628,7 +620,7 @@ GEOMETRIA = {
     'walkable': _WALK,
     'forats': [_caixa_terra(*BANC[:2], BANC[2], BANC[3], BANC[4], 4)]
               + [_caixa_terra(x, z, 54, 30, a, 4) for x, z, y0, a in SACS if y0 == 0]
-              + [_caixa_terra(*TAMB, 26, 22, 0, 4)],
+              + [_caixa_terra(*TAMB, 26, 22, 0, 4), _caixa_terra(338, 276, 40, 28, -0.2, 4)],
     'floorSquash': 0.45,
     'characterShadow': {'enabled': True, 'color': '#1a120c', 'alpha': 0.42, 'squash': 0.45, 'core': 0.6,
                         'light': {'x': _p(*BULB)[0], 'y': _p(*BULB)[1], 'stretch': 0.7, 'reach': 110}},

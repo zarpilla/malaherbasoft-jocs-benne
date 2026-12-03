@@ -541,7 +541,8 @@ AMB_CONSOLA = {'capitana'}
 DONEN = {'bru', 'capitana', 'tomas', 'juana', 'rosa', 'nil'}
 LLEGEIXEN = {'bru', 'capitana'}
 # On s'atura qui els parla, si no és al seu costat dret (la Rosa té la canalla a la dreta: a l'esquerra; 481).
-PARLA_A = {'rosa': {'x': -19, 'y': 103}}
+# En Pep, al passadís de servei, té la Lia al darrere: se li parla de davant i a la seva esquerra (514).
+PARLA_A = {'rosa': {'x': -19, 'y': 103}, 'nil': {'x': -6, 'y': 124}}
 
 
 def persona(cid, robes, walk_speed, verb, seu=None, walk=(90, 90), dirs=('L', 'D', 'U'), agafa=False, gestos=None):

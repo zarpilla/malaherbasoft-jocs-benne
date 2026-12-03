@@ -49,8 +49,8 @@ CLOUD = [(30, 32, 40), (54, 58, 68), (84, 88, 98), (118, 122, 130), (156, 160, 1
 # nom, centre, radi, rampa, pluja?
 PLANETS = (
     ('verdant', (62, 236), 11, VE, False),
-    ('aqua', (402, 54), 15, AQ, True),
-    ('ferrum', (566, 112), 21, FE, True),
+    ('aqua', (520, 34), 15, AQ, True),
+    ('ferrum', (590, 118), 21, FE, True),
     ('terra2', (660, 528), 296, T2, True),         # a prop: només en treu el cap la falç de dalt a l'esquerra
 )
 TEXT_BOX = (140, 120, 500, 250)                    # on el joc posa el text dels crèdits: fosc i net

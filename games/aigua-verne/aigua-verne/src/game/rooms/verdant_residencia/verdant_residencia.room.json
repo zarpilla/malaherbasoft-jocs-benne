@@ -401,6 +401,17 @@
           "frameDuration": 120
         }
       }
+    },
+    {
+      "id": "calaix_obert",
+      "tag": "calaix_obert",
+      "animations": {
+        "calaix_obert": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -427,8 +438,8 @@
     {
       "instanceId": "fidel-veu",
       "definition": "fidel/fidel.character.json",
-      "x": 73,
-      "y": 127,
+      "x": 176,
+      "y": 158,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": false,

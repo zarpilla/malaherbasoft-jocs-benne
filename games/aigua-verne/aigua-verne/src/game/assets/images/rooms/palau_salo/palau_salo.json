@@ -23,7 +23,7 @@
     },
     "palau_salo 1.aseprite": {
       "frame": {
-        "x": 1926,
+        "x": 1924,
         "y": 0,
         "w": 171,
         "h": 81
@@ -44,7 +44,7 @@
     },
     "palau_salo 2.aseprite": {
       "frame": {
-        "x": 2097,
+        "x": 2095,
         "y": 0,
         "w": 171,
         "h": 81
@@ -65,7 +65,7 @@
     },
     "palau_salo 3.aseprite": {
       "frame": {
-        "x": 2268,
+        "x": 2266,
         "y": 0,
         "w": 171,
         "h": 81
@@ -86,7 +86,7 @@
     },
     "palau_salo 4.aseprite": {
       "frame": {
-        "x": 2439,
+        "x": 2437,
         "y": 0,
         "w": 171,
         "h": 81
@@ -107,7 +107,7 @@
     },
     "palau_salo 5.aseprite": {
       "frame": {
-        "x": 2610,
+        "x": 2608,
         "y": 0,
         "w": 171,
         "h": 81
@@ -128,7 +128,7 @@
     },
     "palau_salo 6.aseprite": {
       "frame": {
-        "x": 2781,
+        "x": 2779,
         "y": 0,
         "w": 171,
         "h": 81
@@ -149,7 +149,7 @@
     },
     "palau_salo 7.aseprite": {
       "frame": {
-        "x": 2952,
+        "x": 2950,
         "y": 0,
         "w": 171,
         "h": 81
@@ -170,7 +170,7 @@
     },
     "palau_salo 8.aseprite": {
       "frame": {
-        "x": 3123,
+        "x": 3121,
         "y": 0,
         "w": 171,
         "h": 81
@@ -191,7 +191,7 @@
     },
     "palau_salo 9.aseprite": {
       "frame": {
-        "x": 3294,
+        "x": 3292,
         "y": 0,
         "w": 171,
         "h": 81
@@ -212,7 +212,7 @@
     },
     "palau_salo 10.aseprite": {
       "frame": {
-        "x": 3465,
+        "x": 3463,
         "y": 0,
         "w": 171,
         "h": 81
@@ -233,7 +233,7 @@
     },
     "palau_salo 11.aseprite": {
       "frame": {
-        "x": 3636,
+        "x": 3634,
         "y": 0,
         "w": 171,
         "h": 81
@@ -254,7 +254,7 @@
     },
     "palau_salo 12.aseprite": {
       "frame": {
-        "x": 3807,
+        "x": 3805,
         "y": 0,
         "w": 171,
         "h": 81
@@ -719,15 +719,15 @@
         "x": 1710,
         "y": 360,
         "w": 306,
-        "h": 76
+        "h": 75
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 159,
-        "y": 98,
+        "y": 99,
         "w": 306,
-        "h": 76
+        "h": 75
       },
       "sourceSize": {
         "w": 640,
@@ -737,9 +737,9 @@
     },
     "palau_salo 35.aseprite": {
       "frame": {
-        "x": 1570,
+        "x": 1569,
         "y": 0,
-        "w": 356,
+        "w": 355,
         "h": 86
       },
       "rotated": false,
@@ -747,7 +747,7 @@
       "spriteSourceSize": {
         "x": 130,
         "y": 101,
-        "w": 356,
+        "w": 355,
         "h": 86
       },
       "sourceSize": {
@@ -760,15 +760,15 @@
       "frame": {
         "x": 1221,
         "y": 0,
-        "w": 349,
+        "w": 348,
         "h": 93
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 117,
+        "x": 118,
         "y": 105,
-        "w": 349,
+        "w": 348,
         "h": 93
       },
       "sourceSize": {
@@ -847,7 +847,7 @@
     "image": "palau_salo.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3978,
+      "w": 3976,
       "h": 441
     },
     "scale": "1",

@@ -217,6 +217,9 @@ TAPA_SEMPRE = {'primer_pla', 'canonada'}
 
 @functools.lru_cache(maxsize=None)
 def _sheet(cid, tag):
+    if tag.endswith('R'):                                                    # (la dreta: el mirall de l'esquerra)
+        imgs, (fx, fy) = _sheet(cid, tag[:-1] + 'L')
+        return [im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for im in imgs], (imgs[0].width - 1 - fx, fy)
     """→ ([fotogrames RGBA], peus (x, y)) d'una etiqueta del full d'un personatge."""
     meta = json.loads((ART / cid / f'{cid}.json').read_text())
     feet = json.loads((ART / cid / f'{cid}.character.json').read_text())['feet']
@@ -263,7 +266,7 @@ def _where(who, t):
     if alpha <= 0.05:
         return None
     k = min(1.0, u * 8)
-    return (x + side[0] * k, 0.0, z + side[2] * k), 'LlunyWalkUL', step, alpha
+    return (x + side[0] * k, 0.0, z + side[2] * k), 'LlunyWalkR', step, alpha
 
 
 def _tapat(X, Y, z):
@@ -323,7 +326,7 @@ def _diu(cv, t):
         P = _lerp3(portada.RAMP_TOP_P, DIU_SPOT_P, k)
         _figura(cv, 'diu', P, 'LlunyWalkL', int(t / ZT), min(1.0, (t - DIU_OUT) / 0.3), silueta=0.3)
     else:
-        _figura(cv, 'diu', DIU_SPOT_P, 'LlunyIdleL', int(t / ZT / 2), 1.0, silueta=0.3)
+        _figura(cv, 'diu', DIU_SPOT_P, 'LlunyIdleR', int(t / ZT / 2), 1.0, silueta=0.3)
 
 
 def _germanes_frame(t):

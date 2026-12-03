@@ -23,18 +23,18 @@
     },
     "proleg_palau 1.aseprite": {
       "frame": {
-        "x": 509,
+        "x": 312,
         "y": 360,
-        "w": 54,
-        "h": 18
+        "w": 55,
+        "h": 23
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 401,
-        "y": 54,
-        "w": 54,
-        "h": 18
+        "y": 52,
+        "w": 55,
+        "h": 23
       },
       "sourceSize": {
         "w": 640,
@@ -44,18 +44,18 @@
     },
     "proleg_palau 2.aseprite": {
       "frame": {
-        "x": 563,
+        "x": 367,
         "y": 360,
-        "w": 54,
-        "h": 18
+        "w": 55,
+        "h": 23
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 401,
-        "y": 54,
-        "w": 54,
-        "h": 18
+        "y": 52,
+        "w": 55,
+        "h": 23
       },
       "sourceSize": {
         "w": 640,
@@ -67,7 +67,7 @@
       "frame": {
         "x": 717,
         "y": 0,
-        "w": 262,
+        "w": 265,
         "h": 192
       },
       "rotated": false,
@@ -75,7 +75,7 @@
       "spriteSourceSize": {
         "x": 152,
         "y": 64,
-        "w": 262,
+        "w": 265,
         "h": 192
       },
       "sourceSize": {
@@ -86,7 +86,7 @@
     },
     "proleg_palau 4.aseprite": {
       "frame": {
-        "x": 626,
+        "x": 631,
         "y": 360,
         "w": 1,
         "h": 1
@@ -107,7 +107,7 @@
     },
     "proleg_palau 5.aseprite": {
       "frame": {
-        "x": 3777,
+        "x": 3782,
         "y": 0,
         "w": 50,
         "h": 71
@@ -128,7 +128,7 @@
     },
     "proleg_palau 6.aseprite": {
       "frame": {
-        "x": 3562,
+        "x": 3732,
         "y": 0,
         "w": 50,
         "h": 72
@@ -149,7 +149,7 @@
     },
     "proleg_palau 7.aseprite": {
       "frame": {
-        "x": 3461,
+        "x": 3631,
         "y": 0,
         "w": 51,
         "h": 73
@@ -170,7 +170,7 @@
     },
     "proleg_palau 8.aseprite": {
       "frame": {
-        "x": 3512,
+        "x": 3682,
         "y": 0,
         "w": 50,
         "h": 73
@@ -191,7 +191,7 @@
     },
     "proleg_palau 9.aseprite": {
       "frame": {
-        "x": 3158,
+        "x": 3328,
         "y": 0,
         "w": 50,
         "h": 74
@@ -212,7 +212,7 @@
     },
     "proleg_palau 10.aseprite": {
       "frame": {
-        "x": 2654,
+        "x": 2824,
         "y": 0,
         "w": 50,
         "h": 75
@@ -233,7 +233,7 @@
     },
     "proleg_palau 11.aseprite": {
       "frame": {
-        "x": 2704,
+        "x": 2874,
         "y": 0,
         "w": 50,
         "h": 75
@@ -254,7 +254,7 @@
     },
     "proleg_palau 12.aseprite": {
       "frame": {
-        "x": 2754,
+        "x": 2924,
         "y": 0,
         "w": 50,
         "h": 75
@@ -275,7 +275,7 @@
     },
     "proleg_palau 13.aseprite": {
       "frame": {
-        "x": 2804,
+        "x": 2974,
         "y": 0,
         "w": 50,
         "h": 75
@@ -296,7 +296,7 @@
     },
     "proleg_palau 14.aseprite": {
       "frame": {
-        "x": 2854,
+        "x": 3024,
         "y": 0,
         "w": 50,
         "h": 75
@@ -317,7 +317,7 @@
     },
     "proleg_palau 15.aseprite": {
       "frame": {
-        "x": 2904,
+        "x": 3074,
         "y": 0,
         "w": 51,
         "h": 75
@@ -338,7 +338,7 @@
     },
     "proleg_palau 16.aseprite": {
       "frame": {
-        "x": 2955,
+        "x": 3125,
         "y": 0,
         "w": 51,
         "h": 75
@@ -359,7 +359,7 @@
     },
     "proleg_palau 17.aseprite": {
       "frame": {
-        "x": 2602,
+        "x": 2605,
         "y": 0,
         "w": 52,
         "h": 78
@@ -380,7 +380,7 @@
     },
     "proleg_palau 18.aseprite": {
       "frame": {
-        "x": 2318,
+        "x": 2321,
         "y": 0,
         "w": 50,
         "h": 81
@@ -401,7 +401,7 @@
     },
     "proleg_palau 19.aseprite": {
       "frame": {
-        "x": 3006,
+        "x": 3176,
         "y": 0,
         "w": 51,
         "h": 75
@@ -422,7 +422,7 @@
     },
     "proleg_palau 20.aseprite": {
       "frame": {
-        "x": 3057,
+        "x": 3227,
         "y": 0,
         "w": 51,
         "h": 75
@@ -443,7 +443,7 @@
     },
     "proleg_palau 21.aseprite": {
       "frame": {
-        "x": 3108,
+        "x": 3278,
         "y": 0,
         "w": 50,
         "h": 75
@@ -464,7 +464,7 @@
     },
     "proleg_palau 22.aseprite": {
       "frame": {
-        "x": 3208,
+        "x": 3378,
         "y": 0,
         "w": 50,
         "h": 74
@@ -485,7 +485,7 @@
     },
     "proleg_palau 23.aseprite": {
       "frame": {
-        "x": 3258,
+        "x": 3428,
         "y": 0,
         "w": 50,
         "h": 74
@@ -506,7 +506,7 @@
     },
     "proleg_palau 24.aseprite": {
       "frame": {
-        "x": 3308,
+        "x": 3478,
         "y": 0,
         "w": 50,
         "h": 74
@@ -527,7 +527,7 @@
     },
     "proleg_palau 25.aseprite": {
       "frame": {
-        "x": 3358,
+        "x": 3528,
         "y": 0,
         "w": 51,
         "h": 74
@@ -548,7 +548,7 @@
     },
     "proleg_palau 26.aseprite": {
       "frame": {
-        "x": 3409,
+        "x": 3579,
         "y": 0,
         "w": 52,
         "h": 74
@@ -569,7 +569,7 @@
     },
     "proleg_palau 27.aseprite": {
       "frame": {
-        "x": 3827,
+        "x": 3832,
         "y": 0,
         "w": 50,
         "h": 70
@@ -590,7 +590,7 @@
     },
     "proleg_palau 28.aseprite": {
       "frame": {
-        "x": 1240,
+        "x": 1243,
         "y": 0,
         "w": 147,
         "h": 131
@@ -611,7 +611,7 @@
     },
     "proleg_palau 29.aseprite": {
       "frame": {
-        "x": 979,
+        "x": 982,
         "y": 0,
         "w": 261,
         "h": 135
@@ -632,7 +632,7 @@
     },
     "proleg_palau 30.aseprite": {
       "frame": {
-        "x": 1748,
+        "x": 1751,
         "y": 0,
         "w": 290,
         "h": 100
@@ -653,7 +653,7 @@
     },
     "proleg_palau 31.aseprite": {
       "frame": {
-        "x": 2368,
+        "x": 2371,
         "y": 0,
         "w": 234,
         "h": 79
@@ -674,7 +674,7 @@
     },
     "proleg_palau 32.aseprite": {
       "frame": {
-        "x": 1387,
+        "x": 1390,
         "y": 0,
         "w": 361,
         "h": 112
@@ -695,7 +695,7 @@
     },
     "proleg_palau 33.aseprite": {
       "frame": {
-        "x": 2038,
+        "x": 2041,
         "y": 0,
         "w": 280,
         "h": 95
@@ -737,9 +737,9 @@
     },
     "proleg_palau 35.aseprite": {
       "frame": {
-        "x": 3877,
+        "x": 3882,
         "y": 0,
-        "w": 44,
+        "w": 46,
         "h": 50
       },
       "rotated": false,
@@ -747,7 +747,7 @@
       "spriteSourceSize": {
         "x": 410,
         "y": 27,
-        "w": 44,
+        "w": 46,
         "h": 50
       },
       "sourceSize": {
@@ -758,9 +758,9 @@
     },
     "proleg_palau 36.aseprite": {
       "frame": {
-        "x": 312,
+        "x": 422,
         "y": 360,
-        "w": 197,
+        "w": 200,
         "h": 22
       },
       "rotated": false,
@@ -768,7 +768,7 @@
       "spriteSourceSize": {
         "x": 257,
         "y": 57,
-        "w": 197,
+        "w": 200,
         "h": 22
       },
       "sourceSize": {
@@ -779,7 +779,7 @@
     },
     "proleg_palau 37.aseprite": {
       "frame": {
-        "x": 617,
+        "x": 622,
         "y": 360,
         "w": 9,
         "h": 9
@@ -800,18 +800,18 @@
     },
     "proleg_palau 38.aseprite": {
       "frame": {
-        "x": 3612,
+        "x": 2657,
         "y": 0,
-        "w": 165,
-        "h": 72
+        "w": 167,
+        "h": 76
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 247,
-        "y": 156,
-        "w": 165,
-        "h": 72
+        "x": 251,
+        "y": 151,
+        "w": 167,
+        "h": 76
       },
       "sourceSize": {
         "w": 640,
@@ -847,7 +847,7 @@
     "image": "proleg_palau.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3921,
+      "w": 3928,
       "h": 398
     },
     "scale": "1",

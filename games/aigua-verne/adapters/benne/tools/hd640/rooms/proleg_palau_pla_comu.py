@@ -182,7 +182,7 @@ def taula(cv):
     cv.disc((x0 + x1) // 2, yf + 26, 12, 12, ORP, lambda nx, ny: 4.6 - ny - nx * 0.4)
     cv.disc((x0 + x1) // 2, yf + 26, 10, 10, MARB, 6.6)
     gota(cv, (x0 + x1) // 2, yf + 26, 15, lit=1)
-    lletres_c(cv, 'VERNE S.A.', (x0 + x1) // 2, yf + 42, (120, 82, 28))
+    # (el «VERNE S.A.» de sota la gota, a proleg_palau.py, a la mida del joc)
     # damunt: l'interfon de la Sra. Pell, un portaploma d'or i una carpeta
     cv.rect(x0 + 18, yb + 1, x0 + 34, yf - 2, NEGRE, lambda x, y: 2.4 - (y - yb) * 0.1)
     cv.disc(x0 + 30, yb + 3, 1.2, 1.2, [(60, 200, 90), (140, 255, 170)], 1.0, lit=0)

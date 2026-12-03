@@ -297,7 +297,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -370,7 +370,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -449,7 +449,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -522,7 +522,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -601,7 +601,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -674,7 +674,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -753,7 +753,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -826,7 +826,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -905,7 +905,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -978,7 +978,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -1057,7 +1057,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -1130,7 +1130,7 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
@@ -1223,11 +1223,15 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
               "gest": "Fa"
+            },
+            {
+              "prop": "gresol_ple",
+              "visible": true
             },
             {
               "prop": "gresol_llit_dalt",
@@ -1273,6 +1277,11 @@
               "hold": 1.2
             },
             {
+              "prop": "gresol_ple",
+              "visible": false,
+              "fade": 0.8
+            },
+            {
               "prop": "gresol_llit_baix",
               "visible": true
             },
@@ -1309,11 +1318,15 @@
           "stage": [
             {
               "who": "player",
-              "face": "U"
+              "face": "R"
             },
             {
               "who": "player",
               "gest": "Fa"
+            },
+            {
+              "prop": "gresol_ple",
+              "visible": true
             },
             {
               "prop": "claus_fetes",
@@ -1361,6 +1374,11 @@
               "prop": "gresol_mou",
               "anim": "bolca",
               "hold": 1.2
+            },
+            {
+              "prop": "gresol_ple",
+              "visible": false,
+              "fade": 0.8
             },
             {
               "prop": "gresol_llit_baix",

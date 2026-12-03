@@ -84,6 +84,7 @@ export const PASSOS: Record<string, PasSincronia> = {
       efectes: [{ setVar: 'lots', value: LOTS }, { setVar: 'lot', value: 1 }, { setVar: 'pausa', value: 0 },
         { setVar: 'cuita', value: 0 }, { setVar: 'valvules', value: 0 }, { setVar: 'preu_aigua', value: 112 },
         { setVar: 'ordre_valvules', value: '' },
+        { giveItem: 'claus', who: 'vet' },
         ...off(['clau_t2', 'clau_aqua', 'clau_ferrum', 'obert_t2', 'obert_aqua', 'obert_ferrum', 'objeccio_7788',
           'objeccio_anima', 'objeccio_peixos']),
         { addVar: 'reinicis_subhasta', amount: 1 }],

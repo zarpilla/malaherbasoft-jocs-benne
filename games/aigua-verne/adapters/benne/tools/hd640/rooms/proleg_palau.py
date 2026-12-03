@@ -30,7 +30,7 @@ from hd.pix import Canvas, Light, W, H, hr
 from hd.rooms.comu import _diff
 from hd640.rooms import proleg_palau_pla_comu as PL
 from hd640.rooms.palau_comu import (MARB, ORP, TURQ, CROM, NEGRE, AIGUA, espai, terra2, diposit,
-                                    vena, panell_valor, estrelles_frames, aigua_aquari, peixos)
+                                    vena, panell_valor, panell_preu, lletres_c, estrelles_frames, aigua_aquari, peixos)
 from hd640.tres_d import Camera, Escena, Llum, llum_personatges
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, negre)
@@ -38,7 +38,7 @@ BARRA = 18                                         # la franja negra de dalt (ci
 ZG = 420                                           # la paret de vidre
 XM = 700                                           # la paret de marbre de la dreta
 HC = 250                                           # el sostre
-TAULA = (300, 214, -0.42, 176, 66, 54)             # la taula: x, z del centre, gir, llarg, fons, alçada
+TAULA = (300, 214, 0.0, 176, 66, 54)               # la taula: x, z del centre, gir (amb les juntes del terra, 440), llarg, fons, alçada
 CADIRA = (318, 274)
 FOCUS = (120, 196, 158)                            # el peu del focus (x, z) i l'alçada del cap
 CAMD = (64, 40)                                    # el trípode de la càmera d'anunci (x, z): primer pla
@@ -198,18 +198,14 @@ def escena(cv, tex):
     # ── la cadira i la taula ──
     tx, tz, ang, tl, tf, th = TAULA
     e.foscor('ombra', (tx - 130, 0.6, tz + 70), (tx + 110, 0.6, tz + 70), (tx + 110, 0.6, tz - 70),
-             (tx - 130, 0.6, tz - 70), lambda s, t: 0.4 * max(0.0, 1 - ((s - 130) / 120) ** 2 - ((t - 70) / 62) ** 2) * 1.6)
+             (tx - 130, 0.6, tz - 70), lambda s, t: 0.5 * max(0.0, 1 - max(0.0, abs(s - 130) - 78) / 34) * max(0.0, 1 - max(0.0, abs(t - 70) - 24) / 26))
     pla = tex['pla']
     e.sprite('cadira', pla.crop((248, 92, 304, 178)), (28, 84), (CADIRA[0], 0, CADIRA[1]))
     _taula(e, tex)
     # ── el panell del preu, penjat del sostre ──
     px, pz, py = PANELL
-    p0, pyy, pw, ph = PL.PANEL
     for dx in (-30, 30):
-        e.cable('panell', [(px + dx, HC, pz), (px + dx, py + 52, pz)], CROM, 4.4, gruix=0.7)
-    e.caixa('panell', px - 48, px + 48, py, py + 52, pz, pz + 6, NEGRE, 1.6,
-            cares={'davant': {'tex': (pla, (p0 - 3, pyy - 3, p0 + pw + 3, pyy + ph + 3))},
-                   'dalt': {'ramp': ORP, 'lvl': 5.4}, 'esquerra': {'ramp': ORP, 'lvl': 4.0}})
+        e.cable('panell', [(px + dx, HC, pz), (px + dx, py + 50, pz)], CROM, 4.4, gruix=0.7)
     # ── el focus d'estudi i el seu raig ──
     _focus(e)
     # ── primer pla: la càmera d'anunci al trípode, a contrallum ──
@@ -343,9 +339,21 @@ def _textures():
     return {'espai': _espai(), 'pla': _pla(), 'aquari': _aquari_pla(0.0)}
 
 
+def _panell_pantalla():
+    """On és el panell del preu a la pantalla (x, y, ample, alt): es dibuixa de cara i a la mida del joc."""
+    px, pz, py = PANELL
+    u0, v0, _ = CAM.projecta((px - 46, py + 50, pz))
+    u1, v1, _ = CAM.projecta((px + 46, py, pz))
+    return round(u0), round(v0), round(u1 - u0), round(v1 - v0)
+
+
 def _render():
     cv = Canvas(light=LIGHT)
     e = escena(cv, _textures())
+    panell_preu(cv, *_panell_pantalla())
+    tx, tz, _, _, tf, th = TAULA
+    u, v, _ = CAM.projecta((tx, th - 42, tz + 4 - (tf - 14) / 2))
+    lletres_c(cv, 'VERNE S.A.', round(u), round(v) - 2, (120, 82, 28))      # (a la mida del joc, que es llegeixi)
     if _ST['focus']:
         _raig(cv, e)
     _vinyeta(cv)
@@ -396,11 +404,7 @@ def focus_apagat(cv):
 
 def _preu(valor):
     def fn(cv):
-        _, e = _base()
-        p = Canvas(light=PL.LIGHT, transparent=True)
-        x0, y0, w, h = PL.PANEL
-        panell_valor(p, x0, y0, w, h, valor, amunt=True)
-        cv.img.alpha_composite(e.capa(p.img, {'panell'}))
+        panell_valor(cv, *_panell_pantalla(), valor, amunt=True)
     return fn
 
 

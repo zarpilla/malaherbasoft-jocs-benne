@@ -26,6 +26,7 @@ import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360
 
 from hd.pix import Canvas, Light, W, H, hr
 from hd.rooms.exterior import fbm
+from hd640.retol import retol
 from hd640.rooms import verdant_residencia_pla_comu as PL
 from hd640.rooms.verdant_comu import WHITEV, MARBLE, GOLDV, BLUEG
 from hd640.tres_d import Camera, Escena, Llum, llum_personatges
@@ -349,6 +350,42 @@ def escena(cv, tex):
     return e
 
 
+def _retols(cv):
+    """Els rètols petits, escrits a la mida de la pantalla: els calaixos de l'arxivador i la placa del retrat."""
+    ax, az, aw, ad, aa = ARX
+    c, s = math.cos(aa), math.sin(aa)
+    x0, y0, x1, y1 = PL.ARX
+    dh = (y1 - 8 - (y0 + 4)) / 3
+    for i, lab in enumerate(('DEUTORS', 'DRETS', 'PEIXOS')):
+        y = PL.FLOOR_Y - (round(y0 + 4 + i * dh) + 9)
+        lx, lz = 0.0, -ad / 2 - 0.5
+        retol(cv, CAM, lab, (ax + lx * c - lz * s, y, az + lx * s + lz * c), (c, 0, s), (24, 24, 34))
+    retol(cv, CAM, 'A. VERNE I DIVIDEND', _fons((PL.PAINT[0] + PL.PAINT[2]) / 2, PL.PAINT[3] - 1), col=(80, 52, 20))
+
+
+def calaix_obert(cv):
+    """El primer calaix de la calaixera, obert: el davant, més cap a nosaltres, i a dins, papers amb la gota blava."""
+    kx, kz, kw, kd, ka = CALAIX
+    c, s = math.cos(ka), math.sin(ka)
+    e = Escena(cv, CAM, LLUMS, ambient=AMBIENT)
+    P = lambda lx, lz, y: (kx + lx * c - lz * s, y, kz + lx * s + lz * c)                      # noqa: E731
+    lx, d, y0, y1 = -kw / 4 - 1, 17, CAL_H - 23, CAL_H - 9
+    x, _, z = P(lx, -kd / 2 - d / 2, 0)
+    a0, a1 = P(lx - 29, -kd / 2 - 0.4, y0 - 2), P(lx + 29, -kd / 2 - 0.4, y0 - 2)
+    e.foscor('ombra', a0, a1, (a1[0], a1[1] - 10, a1[2]), (a0[0], a0[1] - 10, a0[2]), lambda s, t: 0.0)
+    e.caixa_girada('calaix', x, z, 58, d, y1 - y0, ka, WHITEV, 3.2, y0=y0, cares={
+        'davant': {'ramp': WHITEV, 'lvl': lambda s, t, P: 4.8 - t * 0.03},
+        'dalt': {'ramp': WHITEV, 'lvl': lambda s, t, P: 1.4 if 2 < s < 56 and 2 < t < d - 2 else 4.6},
+        'dreta': {'ramp': WHITEV, 'lvl': 2.6}, 'esquerra': {'ramp': WHITEV, 'lvl': 4.0}})
+    f = -kd / 2 - d - 0.3
+    e.quad('calaix', P(lx - 28, f, y1 - 0.5), P(lx + 28, f, y1 - 0.5), P(lx + 28, f, y0 + 0.5), P(lx - 28, f, y0 + 0.5),
+           ramp=GOLDV, lvl=4.2, forma=lambda s, t: min(s, t, 56 - s, 13 - t) < 1.2 or (s - 28) ** 2 + (t - 6.5) ** 2 < 5)
+    for k, (dx, h) in enumerate(((-14, 7), (4, 9), (14, 6))):                                  # els papers
+        A, B = P(lx + dx - 9, -kd / 2 - 8 + k, y1 + h), P(lx + dx + 9, -kd / 2 - 8 + k, y1 + h - 2)
+        e.quad('calaix', A, B, P(lx + dx + 9, -kd / 2 - 9 + k, y1 - 1), P(lx + dx - 9, -kd / 2 - 9 + k, y1 - 1),
+               ramp=MARBLE, lvl=lambda s, t, P: 5.6 - (2.4 if t > 2 and int(t) % 3 == 0 and 3 < s < 15 else 0), dues_cares=True)
+
+
 # ─── Composició ────────────────────────────────────────────────────────────
 
 @functools.lru_cache(maxsize=None)
@@ -360,6 +397,7 @@ def _textures():
 def _base():
     cv = Canvas(light=LIGHT)
     e = escena(cv, _textures())
+    _retols(cv)
     cv.rect(0, BOTTOM + 1, W - 1, H - 1, [(0, 0, 0)], 0, lit=0)    # la barra de verbs: negre
     return cv.img, e
 
@@ -370,7 +408,7 @@ def bg(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {}
+PROPS = {'calaix_obert': calaix_obert}
 
 
 # ─── Animació: un núvol pel finestral ─────────────────────────────────────────
@@ -491,7 +529,7 @@ GEOMETRIA = {
         'finestral': {'rect': _rect_mon(_fons(PL.WIN[0] - 14, PL.WIN[1] - 12), _fons(PL.WIN[2] + 14, PL.WIN[3])),
                       'walk': _p((WIN_X[0] + WIN_X[1]) / 2, 250)},
     },
-    'spawns': {'iri': _p(170, 170), 'vet': _p(400, 190)},
+    'spawns': {'iri': _p(170, 170), 'vet': _p(400, 190), 'fidel': _p(34, 254)},
     'walkable': _WALK,
     'forats': [_caixa_terra(*ARX[:2], ARX[2], ARX[3], ARX[4], 4), _caixa_terra(*CALAIX, 4),
                _caixa_terra(*PAPER, 22, 22, 0, 2)],

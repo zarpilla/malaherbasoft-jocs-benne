@@ -403,6 +403,362 @@
     },
     "LlunyGiraBDL": {
       "loop": false
+    },
+    "CopaIdleL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "CopaIdleD": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "CopaIdleU": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "CopaIdleDL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "CopaIdleUL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "CopaWalkL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "CopaWalkD": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "CopaWalkU": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "CopaWalkDL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "CopaWalkUL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "CopaTalkL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "CopaTalkD": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "CopaTalkU": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "CopaTalkDL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "CopaTalkUL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "CopaBlinkL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "CopaBlinkD": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "CopaBlinkDL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "CopaLookD": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "CopaLookDL": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "CopaFaL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "CopaFaD": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "CopaFaU": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "CopaFaDL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "CopaFaUL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "CopaPosaL": {
+      "loop": false
+    },
+    "CopaPosaD": {
+      "loop": false
+    },
+    "CopaPosaU": {
+      "loop": false
+    },
+    "CopaPosaDL": {
+      "loop": false
+    },
+    "CopaPosaUL": {
+      "loop": false
+    },
+    "CopaPesAD": {
+      "loop": false
+    },
+    "CopaPesAU": {
+      "loop": false
+    },
+    "CopaPesADL": {
+      "loop": false
+    },
+    "CopaPesAUL": {
+      "loop": false
+    },
+    "CopaPesBD": {
+      "loop": false
+    },
+    "CopaPesBU": {
+      "loop": false
+    },
+    "CopaPesBDL": {
+      "loop": false
+    },
+    "CopaPesBUL": {
+      "loop": false
+    },
+    "CopaPesCD": {
+      "loop": false
+    },
+    "CopaPesCU": {
+      "loop": false
+    },
+    "CopaPesCDL": {
+      "loop": false
+    },
+    "CopaPesCUL": {
+      "loop": false
+    },
+    "CopaGiraAL": {
+      "loop": false
+    },
+    "CopaGiraAD": {
+      "loop": false
+    },
+    "CopaGiraAU": {
+      "loop": false
+    },
+    "CopaGiraADL": {
+      "loop": false
+    },
+    "CopaGiraAUL": {
+      "loop": false
+    },
+    "CopaGiraBL": {
+      "loop": false
+    },
+    "CopaGiraBD": {
+      "loop": false
+    },
+    "CopaGiraBU": {
+      "loop": false
+    },
+    "CopaGiraBDL": {
+      "loop": false
+    },
+    "LlunyCopaIdleL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyCopaIdleD": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyCopaIdleU": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyCopaIdleDL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyCopaIdleUL": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "LlunyCopaWalkL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "LlunyCopaWalkD": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "LlunyCopaWalkU": {
+      "loop": true,
+      "frameDuration": 102
+    },
+    "LlunyCopaWalkDL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "LlunyCopaWalkUL": {
+      "loop": true,
+      "frameDuration": 115
+    },
+    "LlunyCopaTalkL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyCopaTalkD": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyCopaTalkU": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyCopaTalkDL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyCopaTalkUL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "LlunyCopaBlinkL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "LlunyCopaBlinkD": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "LlunyCopaBlinkDL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "LlunyCopaLookD": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "LlunyCopaLookDL": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "LlunyCopaFaL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyCopaFaD": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyCopaFaU": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyCopaFaDL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyCopaFaUL": {
+      "loop": true,
+      "frameDuration": 170
+    },
+    "LlunyCopaPosaL": {
+      "loop": false
+    },
+    "LlunyCopaPosaD": {
+      "loop": false
+    },
+    "LlunyCopaPosaU": {
+      "loop": false
+    },
+    "LlunyCopaPosaDL": {
+      "loop": false
+    },
+    "LlunyCopaPosaUL": {
+      "loop": false
+    },
+    "LlunyCopaPesAD": {
+      "loop": false
+    },
+    "LlunyCopaPesAU": {
+      "loop": false
+    },
+    "LlunyCopaPesADL": {
+      "loop": false
+    },
+    "LlunyCopaPesAUL": {
+      "loop": false
+    },
+    "LlunyCopaPesBD": {
+      "loop": false
+    },
+    "LlunyCopaPesBU": {
+      "loop": false
+    },
+    "LlunyCopaPesBDL": {
+      "loop": false
+    },
+    "LlunyCopaPesBUL": {
+      "loop": false
+    },
+    "LlunyCopaPesCD": {
+      "loop": false
+    },
+    "LlunyCopaPesCU": {
+      "loop": false
+    },
+    "LlunyCopaPesCDL": {
+      "loop": false
+    },
+    "LlunyCopaPesCUL": {
+      "loop": false
+    },
+    "LlunyCopaGiraAL": {
+      "loop": false
+    },
+    "LlunyCopaGiraAD": {
+      "loop": false
+    },
+    "LlunyCopaGiraAU": {
+      "loop": false
+    },
+    "LlunyCopaGiraADL": {
+      "loop": false
+    },
+    "LlunyCopaGiraAUL": {
+      "loop": false
+    },
+    "LlunyCopaGiraBL": {
+      "loop": false
+    },
+    "LlunyCopaGiraBD": {
+      "loop": false
+    },
+    "LlunyCopaGiraBU": {
+      "loop": false
+    },
+    "LlunyCopaGiraBDL": {
+      "loop": false
     }
   },
   "defaultVerb": "talkTo",

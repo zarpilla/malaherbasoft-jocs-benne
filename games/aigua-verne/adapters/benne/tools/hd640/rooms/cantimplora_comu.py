@@ -179,7 +179,7 @@ def _text_gran(cv, s, x, y, col, k, mirror=False, ky=None):
 
 
 @functools.lru_cache(maxsize=None)
-def _planxa(costat_porta, mirror):
+def _planxa(costat_porta, mirror, lletres=True):
     """Un costat del buc, sense la porta ni el finestral: plaques oliva amb reblons, la franja taronja, regalims de
     rovell, el sutge de popa, el nom i la matrícula, els ulls de bou."""
     cv = Canvas(TEX_W, TEX_H, light=None)
@@ -210,8 +210,9 @@ def _planxa(costat_porta, mirror):
                 lvl -= 2.6 * max(0.0, 1 - d) * (0.6 + 0.6 * fbm(x / 4, y / 6, 5))
             cv.put(x, y, ramp, lvl, lit=0)
     # el nom, amb plantilla (crema), i la matrícula; els ulls de bou
-    _text_gran(cv, 'CANTIMPLORA', int(LS + 166), int(_ty(0.27)), (226, 220, 190), 3, mirror=mirror, ky=4)
-    _text_gran(cv, 'T2-0447', int(LS + 12), int(_ty(0.27)), (210, 204, 172), 3, mirror=mirror, ky=4)
+    if lletres:                              # (la nau petita no en du: no s'hi llegirien; vegeu portada.py)
+        _text_gran(cv, 'CANTIMPLORA', int(LS + 166), int(_ty(0.27)), (226, 220, 190), 3, mirror=mirror, ky=4)
+        _text_gran(cv, 'T2-0447', int(LS + 12), int(_ty(0.27)), (210, 204, 172), 3, mirror=mirror, ky=4)
     for l in (200.0, 236.0, 272.0, 308.0):
         cy = _ty(0.56)
         cv.disc(l + LS, cy, 6, 6, IRONR, lambda nx, ny: 3.6 + nx - ny, lit=0)
@@ -222,8 +223,8 @@ def _planxa(costat_porta, mirror):
 
 # els tipus de cada texel (per als sids): 0 = el buc, 1 = la porta, 2 = el finestral
 @functools.lru_cache(maxsize=None)
-def _textura(costat_porta, mirror, porta_oberta, llums):
-    img = _planxa(costat_porta, mirror).copy()
+def _textura(costat_porta, mirror, porta_oberta, llums, lletres=True):
+    img = _planxa(costat_porta, mirror, lletres).copy()
     cv = Canvas(img=img, light=None)
     kind = bytearray(TEX_W * TEX_H)
     # el finestral del pont, a proa (els dos costats): els vidres i els muntants
@@ -299,6 +300,7 @@ def _cross(a, b):
 
 class Cantimplora:
     LS, NL, LB, NR, NY = LS, NL, LB, NR, NY
+    lletres = True                                                           # el nom i la matrícula, al buc
     PORTA_L, PORTA_T, RAMPA_OUT, POTES_L, TANCS = PORTA_L, PORTA_T, RAMPA_OUT, POTES_L, TANCS
 
     def __init__(self, popa, rumb, porta='babord', escala=1.0, trams=None, sid='nau'):
@@ -457,7 +459,7 @@ class Cantimplora:
         texs = {}
         for costat in (1, -1):                                               # 1: el costat de la porta
             mirror = (costat * self.cs) > 0                                  # babord: la proa es veu a l'esquerra
-            img, kind = _textura(costat > 0, mirror, porta_oberta, llums)
+            img, kind = _textura(costat > 0, mirror, porta_oberta, llums, self.lletres)
             texs[costat] = (img.load(), kind)
         (px_, py_, pz_), cy, sy, cp, sp, f, cu, cvv = self._proj()
         W_, H_ = self._w, self._h

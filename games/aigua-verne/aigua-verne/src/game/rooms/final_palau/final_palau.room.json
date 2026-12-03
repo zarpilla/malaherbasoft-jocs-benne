@@ -307,14 +307,28 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "dividend_neda",
+      "tag": "dividend_neda",
+      "animations": {
+        "dividend_neda": {
+          "loop": true,
+          "frameDuration": 130
+        }
+      },
+      "zIndex": 5,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 376,
-      "y": 235,
+      "x": 224,
+      "y": 212,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -323,8 +337,8 @@
     {
       "instanceId": "verne-1",
       "definition": "verne/verne.character.json",
-      "x": 338,
-      "y": 195,
+      "x": 345,
+      "y": 200,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -343,8 +357,8 @@
     {
       "instanceId": "holm-1",
       "definition": "holm/holm.character.json",
-      "x": 459,
-      "y": 253,
+      "x": 299,
+      "y": 188,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -365,6 +379,16 @@
       "definition": "vet/vet.character.json",
       "x": 224,
       "y": 191,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "diu-1",
+      "definition": "diu/diu.character.json",
+      "x": 738,
+      "y": 266,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

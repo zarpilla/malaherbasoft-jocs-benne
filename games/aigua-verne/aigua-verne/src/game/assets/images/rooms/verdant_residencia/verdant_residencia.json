@@ -23,18 +23,18 @@
     },
     "verdant_residencia 1.aseprite": {
       "frame": {
-        "x": 1107,
-        "y": 360,
-        "w": 1,
-        "h": 1
+        "x": 1296,
+        "y": 0,
+        "w": 50,
+        "h": 21
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 228,
+        "y": 129,
+        "w": 50,
+        "h": 21
       },
       "sourceSize": {
         "w": 640,
@@ -44,7 +44,7 @@
     },
     "verdant_residencia 2.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -65,7 +65,7 @@
     },
     "verdant_residencia 3.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -86,7 +86,7 @@
     },
     "verdant_residencia 4.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -107,7 +107,7 @@
     },
     "verdant_residencia 5.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -128,7 +128,7 @@
     },
     "verdant_residencia 6.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -149,7 +149,7 @@
     },
     "verdant_residencia 7.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -170,7 +170,28 @@
     },
     "verdant_residencia 8.aseprite": {
       "frame": {
-        "x": 1108,
+        "x": 1145,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 9.aseprite": {
+      "frame": {
+        "x": 1146,
         "y": 360,
         "w": 1,
         "h": 1
@@ -189,32 +210,11 @@
       },
       "duration": 100
     },
-    "verdant_residencia 9.aseprite": {
-      "frame": {
-        "x": 1101,
-        "y": 360,
-        "w": 2,
-        "h": 3
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 429,
-        "y": 56,
-        "w": 2,
-        "h": 3
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "verdant_residencia 10.aseprite": {
       "frame": {
-        "x": 1103,
+        "x": 1139,
         "y": 360,
-        "w": 3,
+        "w": 2,
         "h": 3
       },
       "rotated": false,
@@ -222,7 +222,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 56,
-        "w": 3,
+        "w": 2,
         "h": 3
       },
       "sourceSize": {
@@ -233,18 +233,18 @@
     },
     "verdant_residencia 11.aseprite": {
       "frame": {
-        "x": 1074,
+        "x": 1141,
         "y": 360,
-        "w": 4,
-        "h": 5
+        "w": 3,
+        "h": 3
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 429,
-        "y": 55,
-        "w": 4,
-        "h": 5
+        "y": 56,
+        "w": 3,
+        "h": 3
       },
       "sourceSize": {
         "w": 640,
@@ -254,9 +254,9 @@
     },
     "verdant_residencia 12.aseprite": {
       "frame": {
-        "x": 1078,
+        "x": 1112,
         "y": 360,
-        "w": 5,
+        "w": 4,
         "h": 5
       },
       "rotated": false,
@@ -264,7 +264,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 55,
-        "w": 5,
+        "w": 4,
         "h": 5
       },
       "sourceSize": {
@@ -275,7 +275,28 @@
     },
     "verdant_residencia 13.aseprite": {
       "frame": {
-        "x": 1083,
+        "x": 1116,
+        "y": 360,
+        "w": 5,
+        "h": 5
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 429,
+        "y": 55,
+        "w": 5,
+        "h": 5
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 14.aseprite": {
+      "frame": {
+        "x": 1121,
         "y": 360,
         "w": 6,
         "h": 5
@@ -294,9 +315,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 14.aseprite": {
+    "verdant_residencia 15.aseprite": {
       "frame": {
-        "x": 1061,
+        "x": 1099,
         "y": 360,
         "w": 7,
         "h": 6
@@ -315,9 +336,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 15.aseprite": {
+    "verdant_residencia 16.aseprite": {
       "frame": {
-        "x": 1038,
+        "x": 1076,
         "y": 360,
         "w": 8,
         "h": 7
@@ -336,32 +357,11 @@
       },
       "duration": 100
     },
-    "verdant_residencia 16.aseprite": {
-      "frame": {
-        "x": 960,
-        "y": 360,
-        "w": 9,
-        "h": 8
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 429,
-        "y": 52,
-        "w": 9,
-        "h": 8
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "verdant_residencia 17.aseprite": {
       "frame": {
-        "x": 969,
+        "x": 998,
         "y": 360,
-        "w": 10,
+        "w": 9,
         "h": 8
       },
       "rotated": false,
@@ -369,7 +369,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 52,
-        "w": 10,
+        "w": 9,
         "h": 8
       },
       "sourceSize": {
@@ -380,9 +380,9 @@
     },
     "verdant_residencia 18.aseprite": {
       "frame": {
-        "x": 979,
+        "x": 1007,
         "y": 360,
-        "w": 11,
+        "w": 10,
         "h": 8
       },
       "rotated": false,
@@ -390,7 +390,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 52,
-        "w": 11,
+        "w": 10,
         "h": 8
       },
       "sourceSize": {
@@ -401,9 +401,9 @@
     },
     "verdant_residencia 19.aseprite": {
       "frame": {
-        "x": 990,
+        "x": 1017,
         "y": 360,
-        "w": 12,
+        "w": 11,
         "h": 8
       },
       "rotated": false,
@@ -411,7 +411,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 52,
-        "w": 12,
+        "w": 11,
         "h": 8
       },
       "sourceSize": {
@@ -422,9 +422,9 @@
     },
     "verdant_residencia 20.aseprite": {
       "frame": {
-        "x": 1002,
+        "x": 1028,
         "y": 360,
-        "w": 13,
+        "w": 12,
         "h": 8
       },
       "rotated": false,
@@ -432,7 +432,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 52,
-        "w": 13,
+        "w": 12,
         "h": 8
       },
       "sourceSize": {
@@ -443,7 +443,28 @@
     },
     "verdant_residencia 21.aseprite": {
       "frame": {
-        "x": 1015,
+        "x": 1040,
+        "y": 360,
+        "w": 13,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 429,
+        "y": 52,
+        "w": 13,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 22.aseprite": {
+      "frame": {
+        "x": 1053,
         "y": 360,
         "w": 14,
         "h": 8
@@ -462,9 +483,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 22.aseprite": {
+    "verdant_residencia 23.aseprite": {
       "frame": {
-        "x": 935,
+        "x": 973,
         "y": 360,
         "w": 15,
         "h": 9
@@ -483,32 +504,11 @@
       },
       "duration": 100
     },
-    "verdant_residencia 23.aseprite": {
-      "frame": {
-        "x": 879,
-        "y": 360,
-        "w": 16,
-        "h": 10
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 429,
-        "y": 50,
-        "w": 16,
-        "h": 10
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "verdant_residencia 24.aseprite": {
       "frame": {
-        "x": 895,
+        "x": 917,
         "y": 360,
-        "w": 17,
+        "w": 16,
         "h": 10
       },
       "rotated": false,
@@ -516,7 +516,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 50,
-        "w": 17,
+        "w": 16,
         "h": 10
       },
       "sourceSize": {
@@ -527,18 +527,18 @@
     },
     "verdant_residencia 25.aseprite": {
       "frame": {
-        "x": 1296,
-        "y": 0,
-        "w": 18,
-        "h": 11
+        "x": 933,
+        "y": 360,
+        "w": 17,
+        "h": 10
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 429,
-        "y": 49,
-        "w": 18,
-        "h": 11
+        "y": 50,
+        "w": 17,
+        "h": 10
       },
       "sourceSize": {
         "w": 640,
@@ -548,9 +548,9 @@
     },
     "verdant_residencia 26.aseprite": {
       "frame": {
-        "x": 1314,
+        "x": 1346,
         "y": 0,
-        "w": 19,
+        "w": 18,
         "h": 11
       },
       "rotated": false,
@@ -558,7 +558,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 19,
+        "w": 18,
         "h": 11
       },
       "sourceSize": {
@@ -569,9 +569,9 @@
     },
     "verdant_residencia 27.aseprite": {
       "frame": {
-        "x": 1333,
+        "x": 1364,
         "y": 0,
-        "w": 20,
+        "w": 19,
         "h": 11
       },
       "rotated": false,
@@ -579,7 +579,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 20,
+        "w": 19,
         "h": 11
       },
       "sourceSize": {
@@ -590,9 +590,9 @@
     },
     "verdant_residencia 28.aseprite": {
       "frame": {
-        "x": 1353,
+        "x": 1383,
         "y": 0,
-        "w": 21,
+        "w": 20,
         "h": 11
       },
       "rotated": false,
@@ -600,7 +600,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 21,
+        "w": 20,
         "h": 11
       },
       "sourceSize": {
@@ -611,9 +611,9 @@
     },
     "verdant_residencia 29.aseprite": {
       "frame": {
-        "x": 1374,
+        "x": 1403,
         "y": 0,
-        "w": 22,
+        "w": 21,
         "h": 11
       },
       "rotated": false,
@@ -621,7 +621,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 22,
+        "w": 21,
         "h": 11
       },
       "sourceSize": {
@@ -632,9 +632,9 @@
     },
     "verdant_residencia 30.aseprite": {
       "frame": {
-        "x": 1396,
+        "x": 1424,
         "y": 0,
-        "w": 23,
+        "w": 22,
         "h": 11
       },
       "rotated": false,
@@ -642,7 +642,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 23,
+        "w": 22,
         "h": 11
       },
       "sourceSize": {
@@ -653,9 +653,9 @@
     },
     "verdant_residencia 31.aseprite": {
       "frame": {
-        "x": 1419,
+        "x": 1446,
         "y": 0,
-        "w": 24,
+        "w": 23,
         "h": 11
       },
       "rotated": false,
@@ -663,7 +663,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 24,
+        "w": 23,
         "h": 11
       },
       "sourceSize": {
@@ -674,7 +674,7 @@
     },
     "verdant_residencia 32.aseprite": {
       "frame": {
-        "x": 1443,
+        "x": 1469,
         "y": 0,
         "w": 24,
         "h": 11
@@ -695,7 +695,7 @@
     },
     "verdant_residencia 33.aseprite": {
       "frame": {
-        "x": 1467,
+        "x": 1493,
         "y": 0,
         "w": 24,
         "h": 11
@@ -716,7 +716,7 @@
     },
     "verdant_residencia 34.aseprite": {
       "frame": {
-        "x": 1491,
+        "x": 1517,
         "y": 0,
         "w": 24,
         "h": 11
@@ -737,9 +737,9 @@
     },
     "verdant_residencia 35.aseprite": {
       "frame": {
-        "x": 1515,
+        "x": 1541,
         "y": 0,
-        "w": 28,
+        "w": 24,
         "h": 11
       },
       "rotated": false,
@@ -747,7 +747,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 28,
+        "w": 24,
         "h": 11
       },
       "sourceSize": {
@@ -758,9 +758,9 @@
     },
     "verdant_residencia 36.aseprite": {
       "frame": {
-        "x": 1543,
+        "x": 1565,
         "y": 0,
-        "w": 29,
+        "w": 28,
         "h": 11
       },
       "rotated": false,
@@ -768,7 +768,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 29,
+        "w": 28,
         "h": 11
       },
       "sourceSize": {
@@ -779,9 +779,9 @@
     },
     "verdant_residencia 37.aseprite": {
       "frame": {
-        "x": 1572,
+        "x": 1593,
         "y": 0,
-        "w": 30,
+        "w": 29,
         "h": 11
       },
       "rotated": false,
@@ -789,7 +789,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 30,
+        "w": 29,
         "h": 11
       },
       "sourceSize": {
@@ -800,9 +800,9 @@
     },
     "verdant_residencia 38.aseprite": {
       "frame": {
-        "x": 1602,
+        "x": 1622,
         "y": 0,
-        "w": 31,
+        "w": 30,
         "h": 11
       },
       "rotated": false,
@@ -810,7 +810,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 31,
+        "w": 30,
         "h": 11
       },
       "sourceSize": {
@@ -821,9 +821,9 @@
     },
     "verdant_residencia 39.aseprite": {
       "frame": {
-        "x": 1633,
+        "x": 1652,
         "y": 0,
-        "w": 32,
+        "w": 31,
         "h": 11
       },
       "rotated": false,
@@ -831,7 +831,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 32,
+        "w": 31,
         "h": 11
       },
       "sourceSize": {
@@ -842,9 +842,9 @@
     },
     "verdant_residencia 40.aseprite": {
       "frame": {
-        "x": 1665,
+        "x": 1683,
         "y": 0,
-        "w": 33,
+        "w": 32,
         "h": 11
       },
       "rotated": false,
@@ -852,7 +852,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 33,
+        "w": 32,
         "h": 11
       },
       "sourceSize": {
@@ -863,9 +863,9 @@
     },
     "verdant_residencia 41.aseprite": {
       "frame": {
-        "x": 1698,
+        "x": 1715,
         "y": 0,
-        "w": 34,
+        "w": 33,
         "h": 11
       },
       "rotated": false,
@@ -873,7 +873,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 34,
+        "w": 33,
         "h": 11
       },
       "sourceSize": {
@@ -884,9 +884,9 @@
     },
     "verdant_residencia 42.aseprite": {
       "frame": {
-        "x": 1732,
+        "x": 1748,
         "y": 0,
-        "w": 35,
+        "w": 34,
         "h": 11
       },
       "rotated": false,
@@ -894,7 +894,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 35,
+        "w": 34,
         "h": 11
       },
       "sourceSize": {
@@ -905,9 +905,9 @@
     },
     "verdant_residencia 43.aseprite": {
       "frame": {
-        "x": 1767,
+        "x": 1782,
         "y": 0,
-        "w": 36,
+        "w": 35,
         "h": 11
       },
       "rotated": false,
@@ -915,7 +915,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 36,
+        "w": 35,
         "h": 11
       },
       "sourceSize": {
@@ -926,9 +926,9 @@
     },
     "verdant_residencia 44.aseprite": {
       "frame": {
-        "x": 1803,
+        "x": 1817,
         "y": 0,
-        "w": 37,
+        "w": 36,
         "h": 11
       },
       "rotated": false,
@@ -936,7 +936,7 @@
       "spriteSourceSize": {
         "x": 429,
         "y": 49,
-        "w": 37,
+        "w": 36,
         "h": 11
       },
       "sourceSize": {
@@ -947,7 +947,28 @@
     },
     "verdant_residencia 45.aseprite": {
       "frame": {
-        "x": 1840,
+        "x": 1853,
+        "y": 0,
+        "w": 37,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 429,
+        "y": 49,
+        "w": 37,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 46.aseprite": {
+      "frame": {
+        "x": 1890,
         "y": 0,
         "w": 38,
         "h": 11
@@ -966,9 +987,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 46.aseprite": {
+    "verdant_residencia 47.aseprite": {
       "frame": {
-        "x": 1878,
+        "x": 1928,
         "y": 0,
         "w": 38,
         "h": 11
@@ -987,9 +1008,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 47.aseprite": {
+    "verdant_residencia 48.aseprite": {
       "frame": {
-        "x": 1916,
+        "x": 1966,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1008,9 +1029,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 48.aseprite": {
+    "verdant_residencia 49.aseprite": {
       "frame": {
-        "x": 1954,
+        "x": 2004,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1029,9 +1050,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 49.aseprite": {
+    "verdant_residencia 50.aseprite": {
       "frame": {
-        "x": 1992,
+        "x": 2042,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1050,9 +1071,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 50.aseprite": {
+    "verdant_residencia 51.aseprite": {
       "frame": {
-        "x": 2030,
+        "x": 2080,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1071,9 +1092,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 51.aseprite": {
+    "verdant_residencia 52.aseprite": {
       "frame": {
-        "x": 2068,
+        "x": 2118,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1092,9 +1113,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 52.aseprite": {
+    "verdant_residencia 53.aseprite": {
       "frame": {
-        "x": 2106,
+        "x": 2156,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1113,9 +1134,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 53.aseprite": {
+    "verdant_residencia 54.aseprite": {
       "frame": {
-        "x": 2144,
+        "x": 2194,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1134,9 +1155,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 54.aseprite": {
+    "verdant_residencia 55.aseprite": {
       "frame": {
-        "x": 2182,
+        "x": 2232,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1155,9 +1176,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 55.aseprite": {
+    "verdant_residencia 56.aseprite": {
       "frame": {
-        "x": 2220,
+        "x": 2270,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1176,9 +1197,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 56.aseprite": {
+    "verdant_residencia 57.aseprite": {
       "frame": {
-        "x": 2258,
+        "x": 2308,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1197,9 +1218,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 57.aseprite": {
+    "verdant_residencia 58.aseprite": {
       "frame": {
-        "x": 2296,
+        "x": 2346,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1218,9 +1239,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 58.aseprite": {
+    "verdant_residencia 59.aseprite": {
       "frame": {
-        "x": 2334,
+        "x": 2384,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1239,9 +1260,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 59.aseprite": {
+    "verdant_residencia 60.aseprite": {
       "frame": {
-        "x": 2372,
+        "x": 2422,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1260,9 +1281,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 60.aseprite": {
+    "verdant_residencia 61.aseprite": {
       "frame": {
-        "x": 2410,
+        "x": 2460,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1281,9 +1302,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 61.aseprite": {
+    "verdant_residencia 62.aseprite": {
       "frame": {
-        "x": 2448,
+        "x": 2498,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1302,9 +1323,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 62.aseprite": {
+    "verdant_residencia 63.aseprite": {
       "frame": {
-        "x": 2486,
+        "x": 2536,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1323,9 +1344,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 63.aseprite": {
+    "verdant_residencia 64.aseprite": {
       "frame": {
-        "x": 2524,
+        "x": 2574,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1344,9 +1365,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 64.aseprite": {
+    "verdant_residencia 65.aseprite": {
       "frame": {
-        "x": 2562,
+        "x": 2612,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1365,9 +1386,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 65.aseprite": {
+    "verdant_residencia 66.aseprite": {
       "frame": {
-        "x": 2600,
+        "x": 2650,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1386,9 +1407,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 66.aseprite": {
+    "verdant_residencia 67.aseprite": {
       "frame": {
-        "x": 2638,
+        "x": 2688,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1407,9 +1428,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 67.aseprite": {
+    "verdant_residencia 68.aseprite": {
       "frame": {
-        "x": 2676,
+        "x": 2726,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1428,9 +1449,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 68.aseprite": {
+    "verdant_residencia 69.aseprite": {
       "frame": {
-        "x": 2714,
+        "x": 2764,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1449,32 +1470,11 @@
       },
       "duration": 100
     },
-    "verdant_residencia 69.aseprite": {
-      "frame": {
-        "x": 2752,
-        "y": 0,
-        "w": 35,
-        "h": 11
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 456,
-        "y": 49,
-        "w": 35,
-        "h": 11
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "verdant_residencia 70.aseprite": {
       "frame": {
-        "x": 2787,
+        "x": 2802,
         "y": 0,
-        "w": 36,
+        "w": 35,
         "h": 11
       },
       "rotated": false,
@@ -1482,7 +1482,7 @@
       "spriteSourceSize": {
         "x": 456,
         "y": 49,
-        "w": 36,
+        "w": 35,
         "h": 11
       },
       "sourceSize": {
@@ -1493,9 +1493,9 @@
     },
     "verdant_residencia 71.aseprite": {
       "frame": {
-        "x": 2823,
+        "x": 2837,
         "y": 0,
-        "w": 37,
+        "w": 36,
         "h": 11
       },
       "rotated": false,
@@ -1503,7 +1503,7 @@
       "spriteSourceSize": {
         "x": 456,
         "y": 49,
-        "w": 37,
+        "w": 36,
         "h": 11
       },
       "sourceSize": {
@@ -1514,7 +1514,28 @@
     },
     "verdant_residencia 72.aseprite": {
       "frame": {
-        "x": 2860,
+        "x": 2873,
+        "y": 0,
+        "w": 37,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 456,
+        "y": 49,
+        "w": 37,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 73.aseprite": {
+      "frame": {
+        "x": 2910,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1533,9 +1554,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 73.aseprite": {
+    "verdant_residencia 74.aseprite": {
       "frame": {
-        "x": 2898,
+        "x": 2948,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1554,9 +1575,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 74.aseprite": {
+    "verdant_residencia 75.aseprite": {
       "frame": {
-        "x": 2936,
+        "x": 2986,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1575,9 +1596,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 75.aseprite": {
+    "verdant_residencia 76.aseprite": {
       "frame": {
-        "x": 2974,
+        "x": 3024,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1596,9 +1617,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 76.aseprite": {
+    "verdant_residencia 77.aseprite": {
       "frame": {
-        "x": 3012,
+        "x": 3062,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1617,9 +1638,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 77.aseprite": {
+    "verdant_residencia 78.aseprite": {
       "frame": {
-        "x": 3050,
+        "x": 3100,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1638,9 +1659,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 78.aseprite": {
+    "verdant_residencia 79.aseprite": {
       "frame": {
-        "x": 3088,
+        "x": 3138,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1659,9 +1680,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 79.aseprite": {
+    "verdant_residencia 80.aseprite": {
       "frame": {
-        "x": 3126,
+        "x": 3176,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1680,9 +1701,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 80.aseprite": {
+    "verdant_residencia 81.aseprite": {
       "frame": {
-        "x": 3164,
+        "x": 3214,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1701,9 +1722,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 81.aseprite": {
+    "verdant_residencia 82.aseprite": {
       "frame": {
-        "x": 3202,
+        "x": 3252,
         "y": 0,
         "w": 37,
         "h": 11
@@ -1722,9 +1743,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 82.aseprite": {
+    "verdant_residencia 83.aseprite": {
       "frame": {
-        "x": 3239,
+        "x": 3289,
         "y": 0,
         "w": 36,
         "h": 11
@@ -1743,9 +1764,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 83.aseprite": {
+    "verdant_residencia 84.aseprite": {
       "frame": {
-        "x": 3275,
+        "x": 3325,
         "y": 0,
         "w": 35,
         "h": 11
@@ -1764,9 +1785,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 84.aseprite": {
+    "verdant_residencia 85.aseprite": {
       "frame": {
-        "x": 3310,
+        "x": 3360,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1785,9 +1806,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 85.aseprite": {
+    "verdant_residencia 86.aseprite": {
       "frame": {
-        "x": 3348,
+        "x": 3398,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1806,9 +1827,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 86.aseprite": {
+    "verdant_residencia 87.aseprite": {
       "frame": {
-        "x": 3386,
+        "x": 3436,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1827,9 +1848,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 87.aseprite": {
+    "verdant_residencia 88.aseprite": {
       "frame": {
-        "x": 3424,
+        "x": 3474,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1848,9 +1869,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 88.aseprite": {
+    "verdant_residencia 89.aseprite": {
       "frame": {
-        "x": 3462,
+        "x": 3512,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1869,9 +1890,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 89.aseprite": {
+    "verdant_residencia 90.aseprite": {
       "frame": {
-        "x": 3500,
+        "x": 3550,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1890,9 +1911,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 90.aseprite": {
+    "verdant_residencia 91.aseprite": {
       "frame": {
-        "x": 3538,
+        "x": 3588,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1911,9 +1932,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 91.aseprite": {
+    "verdant_residencia 92.aseprite": {
       "frame": {
-        "x": 3576,
+        "x": 3626,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1932,9 +1953,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 92.aseprite": {
+    "verdant_residencia 93.aseprite": {
       "frame": {
-        "x": 3614,
+        "x": 3664,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1953,9 +1974,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 93.aseprite": {
+    "verdant_residencia 94.aseprite": {
       "frame": {
-        "x": 3652,
+        "x": 3702,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1974,9 +1995,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 94.aseprite": {
+    "verdant_residencia 95.aseprite": {
       "frame": {
-        "x": 3690,
+        "x": 3740,
         "y": 0,
         "w": 38,
         "h": 11
@@ -1995,9 +2016,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 95.aseprite": {
+    "verdant_residencia 96.aseprite": {
       "frame": {
-        "x": 3728,
+        "x": 3778,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2016,9 +2037,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 96.aseprite": {
+    "verdant_residencia 97.aseprite": {
       "frame": {
-        "x": 3766,
+        "x": 3816,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2037,9 +2058,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 97.aseprite": {
+    "verdant_residencia 98.aseprite": {
       "frame": {
-        "x": 3804,
+        "x": 3854,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2058,9 +2079,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 98.aseprite": {
+    "verdant_residencia 99.aseprite": {
       "frame": {
-        "x": 3842,
+        "x": 3892,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2079,9 +2100,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 99.aseprite": {
+    "verdant_residencia 100.aseprite": {
       "frame": {
-        "x": 3880,
+        "x": 3930,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2100,9 +2121,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 100.aseprite": {
+    "verdant_residencia 101.aseprite": {
       "frame": {
-        "x": 3918,
+        "x": 3968,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2121,9 +2142,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 101.aseprite": {
+    "verdant_residencia 102.aseprite": {
       "frame": {
-        "x": 3956,
+        "x": 4006,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2142,9 +2163,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 102.aseprite": {
+    "verdant_residencia 103.aseprite": {
       "frame": {
-        "x": 3994,
+        "x": 4044,
         "y": 0,
         "w": 38,
         "h": 11
@@ -2153,27 +2174,6 @@
       "trimmed": true,
       "spriteSourceSize": {
         "x": 486,
-        "y": 49,
-        "w": 38,
-        "h": 11
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "verdant_residencia 103.aseprite": {
-      "frame": {
-        "x": 4032,
-        "y": 0,
-        "w": 38,
-        "h": 11
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 487,
         "y": 49,
         "w": 38,
         "h": 11
@@ -2194,7 +2194,7 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 488,
+        "x": 487,
         "y": 49,
         "w": 38,
         "h": 11
@@ -2215,7 +2215,7 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 489,
+        "x": 488,
         "y": 49,
         "w": 38,
         "h": 11
@@ -2236,7 +2236,7 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 490,
+        "x": 489,
         "y": 49,
         "w": 38,
         "h": 11
@@ -2257,7 +2257,7 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 491,
+        "x": 490,
         "y": 49,
         "w": 38,
         "h": 11
@@ -2278,7 +2278,7 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 492,
+        "x": 491,
         "y": 49,
         "w": 38,
         "h": 11
@@ -2299,7 +2299,7 @@
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 493,
+        "x": 492,
         "y": 49,
         "w": 38,
         "h": 11
@@ -2313,6 +2313,27 @@
     "verdant_residencia 110.aseprite": {
       "frame": {
         "x": 228,
+        "y": 360,
+        "w": 38,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 493,
+        "y": 49,
+        "w": 38,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 111.aseprite": {
+      "frame": {
+        "x": 266,
         "y": 360,
         "w": 37,
         "h": 11
@@ -2331,9 +2352,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 111.aseprite": {
+    "verdant_residencia 112.aseprite": {
       "frame": {
-        "x": 265,
+        "x": 303,
         "y": 360,
         "w": 36,
         "h": 11
@@ -2352,9 +2373,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 112.aseprite": {
+    "verdant_residencia 113.aseprite": {
       "frame": {
-        "x": 301,
+        "x": 339,
         "y": 360,
         "w": 35,
         "h": 11
@@ -2373,9 +2394,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 113.aseprite": {
+    "verdant_residencia 114.aseprite": {
       "frame": {
-        "x": 336,
+        "x": 374,
         "y": 360,
         "w": 34,
         "h": 11
@@ -2394,9 +2415,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 114.aseprite": {
+    "verdant_residencia 115.aseprite": {
       "frame": {
-        "x": 370,
+        "x": 408,
         "y": 360,
         "w": 33,
         "h": 11
@@ -2415,9 +2436,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 115.aseprite": {
+    "verdant_residencia 116.aseprite": {
       "frame": {
-        "x": 403,
+        "x": 441,
         "y": 360,
         "w": 32,
         "h": 11
@@ -2436,9 +2457,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 116.aseprite": {
+    "verdant_residencia 117.aseprite": {
       "frame": {
-        "x": 435,
+        "x": 473,
         "y": 360,
         "w": 32,
         "h": 11
@@ -2457,9 +2478,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 117.aseprite": {
+    "verdant_residencia 118.aseprite": {
       "frame": {
-        "x": 467,
+        "x": 505,
         "y": 360,
         "w": 31,
         "h": 11
@@ -2478,30 +2499,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 118.aseprite": {
-      "frame": {
-        "x": 498,
-        "y": 360,
-        "w": 27,
-        "h": 11
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 505,
-        "y": 49,
-        "w": 27,
-        "h": 11
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "verdant_residencia 119.aseprite": {
       "frame": {
-        "x": 525,
+        "x": 536,
         "y": 360,
         "w": 27,
         "h": 11
@@ -2522,7 +2522,7 @@
     },
     "verdant_residencia 120.aseprite": {
       "frame": {
-        "x": 552,
+        "x": 563,
         "y": 360,
         "w": 27,
         "h": 11
@@ -2543,7 +2543,7 @@
     },
     "verdant_residencia 121.aseprite": {
       "frame": {
-        "x": 579,
+        "x": 590,
         "y": 360,
         "w": 27,
         "h": 11
@@ -2564,7 +2564,28 @@
     },
     "verdant_residencia 122.aseprite": {
       "frame": {
-        "x": 606,
+        "x": 617,
+        "y": 360,
+        "w": 27,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 505,
+        "y": 49,
+        "w": 27,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 123.aseprite": {
+      "frame": {
+        "x": 644,
         "y": 360,
         "w": 26,
         "h": 11
@@ -2583,9 +2604,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 123.aseprite": {
+    "verdant_residencia 124.aseprite": {
       "frame": {
-        "x": 632,
+        "x": 670,
         "y": 360,
         "w": 25,
         "h": 11
@@ -2604,9 +2625,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 124.aseprite": {
+    "verdant_residencia 125.aseprite": {
       "frame": {
-        "x": 657,
+        "x": 695,
         "y": 360,
         "w": 24,
         "h": 11
@@ -2625,9 +2646,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 125.aseprite": {
+    "verdant_residencia 126.aseprite": {
       "frame": {
-        "x": 681,
+        "x": 719,
         "y": 360,
         "w": 23,
         "h": 11
@@ -2646,9 +2667,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 126.aseprite": {
+    "verdant_residencia 127.aseprite": {
       "frame": {
-        "x": 704,
+        "x": 742,
         "y": 360,
         "w": 22,
         "h": 11
@@ -2667,9 +2688,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 127.aseprite": {
+    "verdant_residencia 128.aseprite": {
       "frame": {
-        "x": 726,
+        "x": 764,
         "y": 360,
         "w": 21,
         "h": 11
@@ -2688,9 +2709,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 128.aseprite": {
+    "verdant_residencia 129.aseprite": {
       "frame": {
-        "x": 747,
+        "x": 785,
         "y": 360,
         "w": 20,
         "h": 11
@@ -2709,9 +2730,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 129.aseprite": {
+    "verdant_residencia 130.aseprite": {
       "frame": {
-        "x": 767,
+        "x": 805,
         "y": 360,
         "w": 19,
         "h": 11
@@ -2730,9 +2751,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 130.aseprite": {
+    "verdant_residencia 131.aseprite": {
       "frame": {
-        "x": 786,
+        "x": 824,
         "y": 360,
         "w": 18,
         "h": 11
@@ -2751,9 +2772,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 131.aseprite": {
+    "verdant_residencia 132.aseprite": {
       "frame": {
-        "x": 804,
+        "x": 842,
         "y": 360,
         "w": 17,
         "h": 11
@@ -2772,9 +2793,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 132.aseprite": {
+    "verdant_residencia 133.aseprite": {
       "frame": {
-        "x": 821,
+        "x": 859,
         "y": 360,
         "w": 16,
         "h": 11
@@ -2793,9 +2814,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 133.aseprite": {
+    "verdant_residencia 134.aseprite": {
       "frame": {
-        "x": 837,
+        "x": 875,
         "y": 360,
         "w": 15,
         "h": 11
@@ -2814,9 +2835,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 134.aseprite": {
+    "verdant_residencia 135.aseprite": {
       "frame": {
-        "x": 852,
+        "x": 890,
         "y": 360,
         "w": 14,
         "h": 11
@@ -2835,9 +2856,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 135.aseprite": {
+    "verdant_residencia 136.aseprite": {
       "frame": {
-        "x": 866,
+        "x": 904,
         "y": 360,
         "w": 13,
         "h": 11
@@ -2856,9 +2877,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 136.aseprite": {
+    "verdant_residencia 137.aseprite": {
       "frame": {
-        "x": 912,
+        "x": 950,
         "y": 360,
         "w": 12,
         "h": 10
@@ -2877,9 +2898,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 137.aseprite": {
+    "verdant_residencia 138.aseprite": {
       "frame": {
-        "x": 924,
+        "x": 962,
         "y": 360,
         "w": 11,
         "h": 10
@@ -2898,9 +2919,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 138.aseprite": {
+    "verdant_residencia 139.aseprite": {
       "frame": {
-        "x": 950,
+        "x": 988,
         "y": 360,
         "w": 10,
         "h": 9
@@ -2919,9 +2940,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 139.aseprite": {
+    "verdant_residencia 140.aseprite": {
       "frame": {
-        "x": 1029,
+        "x": 1067,
         "y": 360,
         "w": 9,
         "h": 8
@@ -2940,9 +2961,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 140.aseprite": {
+    "verdant_residencia 141.aseprite": {
       "frame": {
-        "x": 1046,
+        "x": 1084,
         "y": 360,
         "w": 8,
         "h": 7
@@ -2961,9 +2982,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 141.aseprite": {
+    "verdant_residencia 142.aseprite": {
       "frame": {
-        "x": 1054,
+        "x": 1092,
         "y": 360,
         "w": 7,
         "h": 7
@@ -2982,9 +3003,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 142.aseprite": {
+    "verdant_residencia 143.aseprite": {
       "frame": {
-        "x": 1068,
+        "x": 1106,
         "y": 360,
         "w": 6,
         "h": 6
@@ -3003,9 +3024,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 143.aseprite": {
+    "verdant_residencia 144.aseprite": {
       "frame": {
-        "x": 1089,
+        "x": 1127,
         "y": 360,
         "w": 5,
         "h": 5
@@ -3024,9 +3045,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 144.aseprite": {
+    "verdant_residencia 145.aseprite": {
       "frame": {
-        "x": 1094,
+        "x": 1132,
         "y": 360,
         "w": 4,
         "h": 5
@@ -3045,9 +3066,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 145.aseprite": {
+    "verdant_residencia 146.aseprite": {
       "frame": {
-        "x": 1098,
+        "x": 1136,
         "y": 360,
         "w": 3,
         "h": 4
@@ -3066,9 +3087,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 146.aseprite": {
+    "verdant_residencia 147.aseprite": {
       "frame": {
-        "x": 1106,
+        "x": 1144,
         "y": 360,
         "w": 1,
         "h": 3
@@ -3087,30 +3108,9 @@
       },
       "duration": 100
     },
-    "verdant_residencia 147.aseprite": {
-      "frame": {
-        "x": 1107,
-        "y": 360,
-        "w": 1,
-        "h": 1
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "verdant_residencia 148.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3131,7 +3131,7 @@
     },
     "verdant_residencia 149.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3152,7 +3152,7 @@
     },
     "verdant_residencia 150.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3173,7 +3173,7 @@
     },
     "verdant_residencia 151.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3194,7 +3194,7 @@
     },
     "verdant_residencia 152.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3215,7 +3215,7 @@
     },
     "verdant_residencia 153.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3236,7 +3236,7 @@
     },
     "verdant_residencia 154.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3257,7 +3257,7 @@
     },
     "verdant_residencia 155.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3278,7 +3278,7 @@
     },
     "verdant_residencia 156.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3299,7 +3299,7 @@
     },
     "verdant_residencia 157.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3320,7 +3320,7 @@
     },
     "verdant_residencia 158.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3341,7 +3341,7 @@
     },
     "verdant_residencia 159.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3362,7 +3362,7 @@
     },
     "verdant_residencia 160.aseprite": {
       "frame": {
-        "x": 1107,
+        "x": 1145,
         "y": 360,
         "w": 1,
         "h": 1
@@ -3383,6 +3383,27 @@
     },
     "verdant_residencia 161.aseprite": {
       "frame": {
+        "x": 1145,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_residencia 162.aseprite": {
+      "frame": {
         "x": 1277,
         "y": 0,
         "w": 19,
@@ -3402,7 +3423,7 @@
       },
       "duration": 100
     },
-    "verdant_residencia 162.aseprite": {
+    "verdant_residencia 163.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -3430,7 +3451,7 @@
     "image": "verdant_residencia.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4070,
+      "w": 4082,
       "h": 371
     },
     "scale": "1",
@@ -3443,23 +3464,30 @@
         "color": "#000000ff"
       },
       {
-        "name": "nuvol",
+        "name": "calaix_obert",
         "from": 1,
-        "to": 160,
+        "to": 1,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_paperera",
-        "from": 161,
+        "name": "nuvol",
+        "from": 2,
         "to": 161,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_paperera",
         "from": 162,
         "to": 162,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 163,
+        "to": 163,
         "direction": "forward",
         "color": "#000000ff"
       }

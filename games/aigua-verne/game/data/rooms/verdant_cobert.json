@@ -15,6 +15,30 @@
             "use",
             "open"
           ],
+          "if": {
+            "all": [
+              {
+                "flag": "tomaquera_regada"
+              },
+              {
+                "flag": "tomaquera_fruit",
+                "is": false
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setFlag": "tomaquera_fruit"
+            }
+          ],
+          "goTo": "verdant_jardi"
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use",
+            "open"
+          ],
           "goTo": "verdant_jardi"
         }
       ]
@@ -83,7 +107,27 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.verdant_cobert.tomaquera.6"
+              "text": "sala.verdant_cobert.tomaquera.6",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "prop": "reg_muntat",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -105,11 +149,38 @@
             {
               "who": "player",
               "text": "sala.verdant_cobert.tomaquera.8",
-              "sound": "regar"
+              "sound": "regar",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "prop": "galleda_penjada",
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",
-              "text": "sala.verdant_cobert.tomaquera.9"
+              "text": "sala.verdant_cobert.tomaquera.9",
+              "stage": [
+                {
+                  "prop": "tomaquera_verda",
+                  "visible": true,
+                  "fade": 2
+                }
+              ]
             }
           ],
           "effects": [
@@ -234,7 +305,20 @@
     },
     "tomaquera_viva": {
       "visibleIf": {
-        "flag": "tomaquera_regada"
+        "flag": "tomaquera_fruit"
+      }
+    },
+    "tomaquera_verda": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "tomaquera_regada"
+          },
+          {
+            "flag": "tomaquera_fruit",
+            "is": false
+          }
+        ]
       }
     }
   }

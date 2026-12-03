@@ -23,7 +23,7 @@
     },
     "palau_control 1.aseprite": {
       "frame": {
-        "x": 1469,
+        "x": 1505,
         "y": 0,
         "w": 9,
         "h": 43
@@ -44,7 +44,7 @@
     },
     "palau_control 2.aseprite": {
       "frame": {
-        "x": 1457,
+        "x": 1493,
         "y": 0,
         "w": 12,
         "h": 47
@@ -65,7 +65,7 @@
     },
     "palau_control 3.aseprite": {
       "frame": {
-        "x": 1441,
+        "x": 1477,
         "y": 0,
         "w": 16,
         "h": 53
@@ -86,7 +86,7 @@
     },
     "palau_control 4.aseprite": {
       "frame": {
-        "x": 1416,
+        "x": 1452,
         "y": 0,
         "w": 25,
         "h": 73
@@ -107,18 +107,18 @@
     },
     "palau_control 5.aseprite": {
       "frame": {
-        "x": 1478,
+        "x": 1514,
         "y": 0,
-        "w": 64,
-        "h": 36
+        "w": 65,
+        "h": 41
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 403,
+        "x": 402,
         "y": 18,
-        "w": 64,
-        "h": 36
+        "w": 65,
+        "h": 41
       },
       "sourceSize": {
         "w": 640,
@@ -128,7 +128,7 @@
     },
     "palau_control 6.aseprite": {
       "frame": {
-        "x": 1542,
+        "x": 1579,
         "y": 0,
         "w": 9,
         "h": 9
@@ -149,7 +149,7 @@
     },
     "palau_control 7.aseprite": {
       "frame": {
-        "x": 1542,
+        "x": 1579,
         "y": 0,
         "w": 9,
         "h": 9
@@ -170,7 +170,7 @@
     },
     "palau_control 8.aseprite": {
       "frame": {
-        "x": 1542,
+        "x": 1579,
         "y": 0,
         "w": 9,
         "h": 9
@@ -191,7 +191,7 @@
     },
     "palau_control 9.aseprite": {
       "frame": {
-        "x": 1542,
+        "x": 1579,
         "y": 0,
         "w": 9,
         "h": 9
@@ -212,7 +212,7 @@
     },
     "palau_control 10.aseprite": {
       "frame": {
-        "x": 1542,
+        "x": 1579,
         "y": 0,
         "w": 9,
         "h": 9
@@ -233,7 +233,7 @@
     },
     "palau_control 11.aseprite": {
       "frame": {
-        "x": 1542,
+        "x": 1579,
         "y": 0,
         "w": 9,
         "h": 9
@@ -254,7 +254,7 @@
     },
     "palau_control 12.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1588,
         "y": 0,
         "w": 6,
         "h": 9
@@ -275,7 +275,7 @@
     },
     "palau_control 13.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1588,
         "y": 0,
         "w": 6,
         "h": 9
@@ -296,7 +296,7 @@
     },
     "palau_control 14.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1588,
         "y": 0,
         "w": 6,
         "h": 9
@@ -317,7 +317,7 @@
     },
     "palau_control 15.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1588,
         "y": 0,
         "w": 6,
         "h": 9
@@ -338,7 +338,7 @@
     },
     "palau_control 16.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1588,
         "y": 0,
         "w": 6,
         "h": 9
@@ -359,7 +359,7 @@
     },
     "palau_control 17.aseprite": {
       "frame": {
-        "x": 1551,
+        "x": 1588,
         "y": 0,
         "w": 6,
         "h": 9
@@ -382,16 +382,16 @@
       "frame": {
         "x": 1353,
         "y": 0,
-        "w": 63,
-        "h": 127
+        "w": 99,
+        "h": 141
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 510,
+        "x": 474,
         "y": 73,
-        "w": 63,
-        "h": 127
+        "w": 99,
+        "h": 141
       },
       "sourceSize": {
         "w": 640,
@@ -448,7 +448,7 @@
     "image": "palau_control.png",
     "format": "RGBA8888",
     "size": {
-      "w": 1557,
+      "w": 1594,
       "h": 360
     },
     "scale": "1",

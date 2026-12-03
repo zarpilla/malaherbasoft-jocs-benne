@@ -256,7 +256,7 @@ def tanca(e):
             e.cable('tanca', [(xa, h, za), ((xa + xb) / 2, h - 1.4, (za + zb) / 2), (xb, h, zb)], GREYW, 4.0, gruix=0.9)
 
 
-def panell(e, tex):
+def panell(e, tex, marca='AIGUA VERNE', color=None):
     """El panell del preu, gros, a la vora de la rasa, girat cap al pati."""
     cx, cz = PANELL
     tb = (math.cos(0.35), 0, math.sin(0.35))
@@ -281,7 +281,8 @@ def panell(e, tex):
     for X, Y in e._scan(franja):
         cv.flat(X, Y, col)
     u, v, _ = CAM.projecta(mon(x0 + 9, y0 + 4.5))
-    text(cv, 'AIGUA VERNE', round(u), round(v) - 2, None, 0, flat=BLUE[1])
+    text(cv, marca, round(u), round(v) - 2, None, 0, flat=color or BLUE[1])
+    return round(u), round(v)
 
 
 def graner(e, tex):

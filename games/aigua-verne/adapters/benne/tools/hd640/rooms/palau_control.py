@@ -251,7 +251,6 @@ def escena(cv, tex):
     # cables pel terra, de la consola a l'armari i cap a la paret
     for ramp, lv, pts in ((NEGRE, 2.0, [(150, 0.8, 246), (130, 0.8, 226), (90, 0.8, 214), (40, 0.8, 270),
                                          (4, 0.8, 288)]),
-                          (VERMELL, 2.4, [(420, 0.8, 246), (440, 0.8, 228), (470, 0.8, 212)]),
                           (NEGRE, 1.8, [(300, 0.8, 248), (318, 0.8, 254), (340, 0.8, 268), (360, 0.8, 296)])):
         e.cable('cables', pts, ramp, lv, gruix=2.2)
     # la consola (girada): l'ombra, el pupitre, el panell inclinat dels panys i les pantalletes
@@ -298,6 +297,10 @@ def escena(cv, tex):
     cx = (ax0 + ax1) / 2
     e.quad('palanca', (cx - 22, 126, az0 - 0.5), (cx + 22, 126, az0 - 0.5), (cx + 22, 10, az0 - 0.5),
            (cx - 22, 10, az0 - 0.5), tex=(tex['pla'], (lx - 22, ly - 70, lx + 22, ly + 46)))
+    # el cable vermell: de la base del tub a l'endoll del costat de l'armari (tasca 534)
+    e.caixa('armari', ax0 - 4, ax0, 5, 17, 259, 271, NEGRE, 2.4)
+    e.cable('armari', [(TUB[0] + 10, 2.5, TUB[1] + 14), (438, 0.8, 196), (451, 0.8, 222), (459, 0.8, 250),
+                       (462, 3, 262), (ax0 - 5, 11, 265)], VERMELL, 2.8, gruix=2.2)
     # el tub de la reserva: puja del terra fins al vidre, blanc amb franges blaves; i la vàlvula fins a l'armari
     tx, tz, tr = TUB
     e.foscor('ombra_tub', (tx - 46, 0.6, tz + 26), (tx + 10, 0.6, tz + 26), (tx + 10, 0.6, tz - 26),
@@ -514,10 +517,10 @@ def _vpeu(z):
 
 
 FRONT = [
-    {'id': 'davant_tub', 'mask': _amo({'tub', 'camera'}), 'baseline': round(_vpeu(TZ - TR)), 'zIndex': 20,
+    {'id': 'davant_tub', 'mask': _amo({'tub', 'camera'}), 'baseline': _p(TX, TZ - TR)[1], 'zIndex': 20,
      'props': ('camera_llum', 'flors_camera')},    # (el llum i les flors són a la càmera: per sobre de la capa;
                                                    # amb el mateix zIndex va per nom, i les flors tapen el llum)
-    {'id': 'davant_armari', 'mask': _amo({'armari', 'palanca'}), 'baseline': round(_vpeu(ARM[2])), 'zIndex': 20},
+    {'id': 'davant_armari', 'mask': _amo({'armari', 'palanca'}), 'baseline': _p((ARM[0] + ARM[1]) / 2, ARM[2])[1], 'zIndex': 20},
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
 ]
 

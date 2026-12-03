@@ -145,6 +145,7 @@ NAU_A = 0.3                                          # el rumb: la proa, cap a l
 NAU_C = (-610.0, 1320.0)                             # on és el mig del buc (x, z)
 _D = (math.cos(-NAU_A), math.sin(-NAU_A))
 NAU = Cantimplora(popa=(NAU_C[0] - _D[0] * 200, NAU_C[1] - _D[1] * 200), rumb=-NAU_A, porta='estribord')
+NAU.lletres = False                                 # (el nom s'escriu a `cantimplora`)
 SOL_DIR = (-0.5, 0.6, 0.86)                         # cap al sol: darrere a l'esquerra, baix (l'ombra, llarga)
 SHIP_C = NAU_C
 
@@ -163,6 +164,9 @@ RAMP_FOOT_P = NAU.RAMPA_PEU
 
 def cantimplora(e, off=False):
     NAU.dibuixa(e, llums=not off, ombra={'sol': SOL_DIR, 'k': 0.6, 'esvaeix': 500}, to=((70, 40, 60), 0.28))
+    # el nom, a la mida del joc, que es llegeixi (438): a la textura del buc, tan lluny, no s'hi entenia
+    u, v, _ = CAM.projecta(NAU.buc(NAU.PORTA_L[1] + 12, 0.12))
+    text(e.cv, 'CANTIMPLORA', round(u), round(v) - 3, None, 0, flat=(196, 176, 148))
 
 
 def ship_glow(cv, off=False):
@@ -179,15 +183,15 @@ def ship_lights(cv, light=None, off=False):
 
 # ─── El terra, el corriol, la canonada i el primer pla ─────────────────────────
 
-# el corriol: del peu de la rampa, se'n va cap a la posta (punts del món, x, z)
-# (es pensa en pantalla: passa per l'esquerra de la popa, sense amagar-s'hi darrere, i s'ajunta amb el sol de lluny)
+# el corriol: del peu de la rampa a la granja, que és a la dreta, cap a la bomba (punts del món, x, z)
+# (es pensa en pantalla: passa per davant de la nau, en primer pla, i puja cap a la bomba; 438)
 def _terra_mon(u, v):
     z = CAM.f * CAM.pos[1] / (v - HOR)
     return ((u - CAM.centre[0]) * z / CAM.f, z)
 
 
 PATH_MON = [(RAMP_FOOT_P[0], RAMP_FOOT_P[2])] + [_terra_mon(u, v) for u, v in (
-    (45, 248), (36, 238), (36, 226), (42, 216), (54, 208), (78, 203), (96, 199))]
+    (96, 274), (190, 277), (290, 270), (380, 256), (440, 247), (474, 243))]
 NEAR_PIPE = ((70.0, 6.0, 470.0), (606.0, 6.0, 1490.0))     # la canonada gruixuda: de baix fins a la bomba
 
 

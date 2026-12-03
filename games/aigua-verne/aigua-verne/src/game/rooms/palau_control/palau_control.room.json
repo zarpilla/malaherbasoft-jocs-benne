@@ -427,7 +427,7 @@
       "visible": false,
       "alpha": 1,
       "clickable": false,
-      "baseline": 206
+      "baseline": 233
     },
     {
       "id": "davant_armari",
@@ -439,7 +439,7 @@
         "davant_armari": {}
       },
       "zIndex": 20,
-      "baseline": 166
+      "baseline": 196
     },
     {
       "id": "davant_tub",
@@ -451,7 +451,7 @@
         "davant_tub": {}
       },
       "zIndex": 22,
-      "baseline": 206
+      "baseline": 233
     },
     {
       "id": "davant",
@@ -478,7 +478,7 @@
           "frameDuration": 110
         }
       },
-      "baseline": 206
+      "baseline": 233
     }
   ],
   "characters": [

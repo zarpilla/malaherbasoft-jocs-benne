@@ -232,6 +232,15 @@ def aigua_tex(frame=0):
     return PL.aigua_mapa(_rects_aigua(), frame, focus=[(x, z) for x, _, z in ARANYES])
 
 
+def barana(e):
+    """La barana de l'escala de marbre."""
+    _, ex1, ez, n, eh, ep = ESC
+    top = [(ex1 - 4, eh * (i + 1) + 34, ez + i * ep + 4) for i in range(n)]
+    e.cable('escales', [(ex1 - 4, 34, ez - 6)] + top, CROM, 3.0, gruix=2.6)
+    for x, y, z in top[::2] + [(ex1 - 4, 34, ez - 6)]:
+        e.cable('escales', [(x, y, z), (x, y - 34, z)], CROM, 2.4, gruix=1.6)
+
+
 def escena(cv, plena=False, columna=False):
     """Tota la galeria, de lluny a prop. → l'Escena (qui ha pintat què)."""
     T = _tex()
@@ -284,6 +293,11 @@ def escena(cv, plena=False, columna=False):
     # al peu de la primera terrassa, una franja d'ombra al terra
     e.foscor('ombra_terrassa', (XT, 0.6, ZT[0]), (XR, 0.6, ZT[0]), (XR, 0.6, ZT[0] - 26), (XT, 0.6, ZT[0] - 26),
              lambda s, t: 0.35 * max(0.0, 1 - t / 26))
+    # la porta de dalt de l'escala: blanca i d'or, com la del saló, al replà
+    pz0, pz1, ph = PL.PORTA[0] - 8, PL.PORTA[1] + 8, PL.PORTA[2] + 8
+    w0 = ESC[2] + ESC[3] * ESC[5] + 10
+    e.quad('paret_esq', (0.6, TH[2] + ph, w0), (0.6, TH[2] + ph, w0 + pz1 - pz0), (0.6, TH[2], w0 + pz1 - pz0), (0.6, TH[2], w0),
+           tex=(T['esq'], (pz0, PL.ESQ_H - ph, pz1, PL.ESQ_H)))
     # l'escala de marbre, arran de la paret: cada graó, de lluny a prop, i la barana cromada
     ex0, ex1, ez, n, eh, ep = ESC
     for i in range(n - 1, -1, -1):
@@ -296,17 +310,22 @@ def escena(cv, plena=False, columna=False):
             'dreta': {'ramp': MARB, 'lvl': lambda s, t, P: 4.2 - (1.2 if t > eh * (i + 1) - 2 else 0)}})
     e.foscor('ombra_escala', (ex1, 0.6, ZT[0]), (ex1 + 30, 0.6, ZT[0]), (ex1 + 30, 0.6, ez), (ex1, 0.6, ez),
              lambda s, t: 0.4 * max(0.0, 1 - s / 30))
-    top = [(ex1 - 4, eh * (i + 1) + 34, ez + i * ep + 4) for i in range(n)]
-    e.cable('escales', [(ex1 - 4, 34, ez - 6)] + top, CROM, 3.0, gruix=2.6)
-    for x, y, z in top[::2] + [(ex1 - 4, 34, ez - 6)]:
-        e.cable('escales', [(x, y, z), (x, y - 34, z)], CROM, 2.4, gruix=1.6)
+    barana(e)
     # les escales cromades de la piscina central, a la vora del fons
+    # (per sota del que es veu de la piscina, les tapa la vora de davant: només fins on arriba la vista)
+    def baix(x):
+        yy = -cd
+        while CAM.projecta((x, yy, cz1 - 5))[1] > CAM.projecta((x, 0, cz0 - 1))[1] - 2:
+            yy += 1
+        return yy
     for lx in ESCALETES:
         for dx in (0, 14):
             x = lx + dx
             e.cable('escaleta', [(x, 0.5, cz1 + 10), (x, 22, cz1 + 7), (x, 27, cz1 + 1), (x, 18, cz1 - 3),
-                                 (x, -cd + 6, cz1 - 5)], CROM, 3.2, gruix=2.6)
-        for yy in (-8, -22, -36):
+                                 (x, max(-cd + 6, baix(x)), cz1 - 5)], CROM, 3.2, gruix=2.6)
+        for yy in (-8, -20, -32):
+            if yy < baix(lx) + 3:
+                continue
             e.cable('escaleta', [(lx, yy, cz1 - 4), (lx + 14, yy, cz1 - 4)], CROM, 2.6, gruix=1.8)
     # l'aquari: el peu, el vidre (davant i costat), el capçal d'or; l'ombra a terra
     ax, az, ang = AQ
@@ -336,7 +355,9 @@ def escena(cv, plena=False, columna=False):
     # els llums d'aranya, penjats del sostre
     img, peu = PL.aranya_img()
     for x, y, z in ARANYES:
-        e.cable('aranya', [(x, YC, z), (x, y, z)], ORP, 4.0, gruix=1.4)
+        e.cable('aranya', [(x, YC, z), (x, y, z)], ORP, 2.6, gruix=3.6)
+        for yy in range(int(y), YC, 6):                                        # les baules
+            e.cable('aranya', [(x, yy, z), (x, yy + 3, z)], ORP, 5.8, gruix=3.0)
         e.sprite('aranya', img, peu, (x, y, z))
     # la gandula, a la vora de la piscina central: el bastidor d'or, el matalàs blanc i el respatller aixecat
     gx, gz, ga = GANDULA
