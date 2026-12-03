@@ -17,9 +17,9 @@
 // A una cinemàtica amb coses per tocar (la carta de navegació d'Aigua Verne), només la frase i els punts: no hi ha
 // protagonista, ni inventari, ni «Canvia».
 import { game, player, pointer } from '@benne/script';
-import { guis, verbs } from '@game';
+import { guis } from '@game';
 import {
-  botoEsPista, botoPistaMixt, clickablePrompt, fromBenne, isClickableCutscene, narrative, switchButtonWanted,
+  botoEsPista, botoPistaMixt, clickablePrompt, fromBenne, isClickableCutscene, narrative, nomLocalitzat, switchButtonWanted,
   targetFromBenne,
 } from '../../narrative/narrative';
 import { esSortida, queFaElToc, verbAmbObjecte } from '../../narrative/accions';
@@ -171,18 +171,24 @@ function ambArticle(id: string, nom: string): string {
   return i18n.has(clau) || i18n.has(clau, i18n.defaultLocale) ? narrative.t(clau) : nom;
 }
 
+/** El nom del que hi ha sota el dit, en l'idioma actiu. */
+const nomSobre = (kind: 'prop' | 'hotspot' | 'character' | 'item' | null | undefined, id: string | null | undefined, nom: string) =>
+  kind && id ? nomLocalitzat(targetFromBenne(kind, id), nom) : nom;
+
 /** Amb un objecte a la mà: «Usa la clau amb la porta», o, sobre un personatge, «Dona la clau a la Vet» (tasca 226). */
 function fraseObjecte(item: { id: string; name: string }, sobre: string): string {
   const hover = pointer.hover;
-  let verb = verbs.use;
+  let verb = 'use';
   if (sobre && hover?.kind && hover.id && hover.kind !== 'item') {
     const target = targetFromBenne(hover.kind, hover.id);
     if (target.kind === 'character') {
       sobre = ambArticle(target.id, sobre);
-      if (verbAmbObjecte(narrative, target, fromBenne('items', item.id)) === 'give') verb = verbs.give;
+      if (verbAmbObjecte(narrative, target, fromBenne('items', item.id)) === 'give') verb = 'give';
     }
   }
-  return contreu(`${verb.label} ${item.name} ${verb.preposition ?? ''} ${sobre}`.trim());
+  // (els noms dels verbs i de l'objecte, en l'idioma actiu: els de Benne són els del sync)
+  const nom = nomLocalitzat({ kind: 'item', id: fromBenne('items', item.id) }, item.name);
+  return contreu(`${narrative.t(`ui.verb.${verb}`)} ${nom} ${narrative.t(`ui.verb.${verb}.prep`)} ${sobre}`.trim());
 }
 
 /**
@@ -196,7 +202,7 @@ function fraseObjecte(item: { id: string; name: string }, sobre: string): string
 export function refreshLine() {
   const item = pointer.item;
   const hover = pointer.hover;
-  const sobre = hover && !(item && hover.kind === 'item' && hover.id === item.id) ? (hover.description ?? '') : '';
+  const sobre = hover && !(item && hover.kind === 'item' && hover.id === item.id) ? nomSobre(hover.kind, hover.id, hover.description ?? '') : '';
   // Amb el menú d'accions obert, el nom ja hi és (el títol del menú, que pot caure just a la línia de la frase).
   let text = openMenu() ? ''
     : item
