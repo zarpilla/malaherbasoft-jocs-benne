@@ -7,7 +7,7 @@
 import { guis } from '@game';
 import { pointer } from '@benne/script';
 import type { FallbackTarget } from '@benne/script';
-import { fromBenne, narrative, targetFromBenne } from './narrative';
+import { fromBenne, narrative, nomLocalitzat, targetFromBenne } from './narrative';
 import { performInteraction } from './narrative.script';
 import { accions, esSortida, marcaMirat, potAnarALaMa, queFaElToc, verbAmbObjecte } from './accions';
 import { MENU, esClicDret, esDit, label, openMenu, setMenu, type Opcio } from './tactil';
@@ -67,7 +67,7 @@ export function openActions(target: FallbackTarget) {
   const totes = accions(narrative, targetFromBenne(target.kind, target.id));
   for (const a of totes) opcions.push({ text: label(a.verb), verb: a.verb });
   const on = pointer.screen;
-  setMenu({ target, titol: target.name, opcions, x: on.x, y: on.y });
+  setMenu({ target, titol: nomLocalitzat(targetFromBenne(target.kind, target.id), target.name), opcions, x: on.x, y: on.y });
   guis.accions.show();
 }
 
