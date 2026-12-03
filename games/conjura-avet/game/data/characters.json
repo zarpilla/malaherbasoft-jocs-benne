@@ -200,6 +200,66 @@
               "var": "fase",
               "op": "==",
               "value": 2
+            },
+            {
+              "flag": "habits_fets"
+            },
+            {
+              "any": [
+                {
+                  "hasItem": "barbes",
+                  "who": "vet"
+                },
+                {
+                  "hasItem": "barbes",
+                  "who": "iri"
+                }
+              ]
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "iri",
+            "text": "pj.iri.parla.2c"
+          }
+        ]
+      },
+      {
+        "verb": "talkTo",
+        "if": {
+          "all": [
+            {
+              "protagonist": "vet"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 2
+            },
+            {
+              "flag": "habits_fets"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "iri",
+            "text": "pj.iri.parla.2b"
+          }
+        ]
+      },
+      {
+        "verb": "talkTo",
+        "if": {
+          "all": [
+            {
+              "protagonist": "vet"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 2
             }
           ]
         },
@@ -443,6 +503,30 @@
           {
             "who": "vet",
             "text": "pj.vet.parla.1b"
+          }
+        ]
+      },
+      {
+        "verb": "talkTo",
+        "if": {
+          "all": [
+            {
+              "protagonist": "iri"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 2
+            },
+            {
+              "flag": "habits_fets"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "vet",
+            "text": "pj.vet.parla.2b"
           }
         ]
       },

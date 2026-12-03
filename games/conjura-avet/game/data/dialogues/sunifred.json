@@ -173,7 +173,8 @@
           "id": "adeu_c",
           "text": "dlg.sunifred.opt.adeu_c",
           "silent": true,
-          "end": true
+          "end": true,
+          "next": "adeu_rev"
         }
       ]
     },
@@ -302,6 +303,14 @@
           "text": "dlg.sunifred.opt.adeu7",
           "silent": true,
           "end": true
+        }
+      ]
+    },
+    "adeu_rev": {
+      "lines": [
+        {
+          "who": "sunifred",
+          "text": "dlg.sunifred.19"
         }
       ]
     }

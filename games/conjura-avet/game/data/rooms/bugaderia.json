@@ -639,6 +639,36 @@
             "use",
             "open"
           ],
+          "if": {
+            "flag": "foc_ences"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.bugaderia.26"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "use",
+            "open"
+          ],
+          "if": {
+            "flag": "llenya_fogo"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.bugaderia.27b"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "use",
+            "open"
+          ],
           "lines": [
             {
               "who": "player",

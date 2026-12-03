@@ -301,7 +301,8 @@
           "id": "adeu_m",
           "text": "dlg.sanca.opt.adeu_m",
           "silent": true,
-          "end": true
+          "end": true,
+          "next": "adeu_rev"
         }
       ]
     },
@@ -369,6 +370,14 @@
         {
           "who": "sanca",
           "text": "dlg.sanca.17"
+        }
+      ]
+    },
+    "adeu_rev": {
+      "lines": [
+        {
+          "who": "sanca",
+          "text": "dlg.sanca.18"
         }
       ]
     }

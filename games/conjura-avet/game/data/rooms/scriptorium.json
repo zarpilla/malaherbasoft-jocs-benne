@@ -556,6 +556,37 @@
               },
               {
                 "hasItem": "claus"
+              },
+              {
+                "flag": "canonges_fora"
+              },
+              {
+                "flag": "canonges_tornen",
+                "is": false
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.scriptorium.26b"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use",
+            "open"
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "porta_capitular_oberta",
+                "is": false
+              },
+              {
+                "hasItem": "claus"
               }
             ]
           },
