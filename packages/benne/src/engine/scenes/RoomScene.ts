@@ -6131,8 +6131,12 @@ export class RoomScene extends Phaser.Scene {
 
     // Must use the scene AnimationManager (no `target` sprite). Passing a sprite registers clips only on
     // that sprite; other props would never get `play()` and would stay on atlas frame 0 (often untagged).
-    const created = this.anims.createFromAseprite(textureKey);
-    applyCharacterAnimationClips(created, mergedClips);
+    // Own change: restarting the room that is already on screen (loading a game saved in it) keeps its sheet and its
+    // clips (`releaseOtherRoomSheets`): creating them again only fills the console with «key already exists».
+    if (this.anims.getAnimsFromTexture(textureKey).length === 0) {
+      const created = this.anims.createFromAseprite(textureKey);
+      applyCharacterAnimationClips(created, mergedClips);
+    }
 
     const manager = resolveGameStateManager(this.game);
     for (const spawn of sorted) {
