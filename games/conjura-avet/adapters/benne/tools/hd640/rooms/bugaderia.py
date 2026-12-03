@@ -437,7 +437,8 @@ def _cilindre(e, sid, cx, cz, r, y0, y1, ramp, lvl, cercols=False):
             lv = (lambda s, t, P, l=lvl + sh: l + (0.0 if abs(P[1] - (y1 - y0) * 0.25 - y0) > 2 and
                                               abs(P[1] - (y1 - y0) * 0.75 - y0) > 2 else -1.4) - 0.6
                   * (1 if int(P[0] + P[2]) % 7 == 0 else 0))
-        e.quad(sid, P0, P1, (P1[0], y0, P1[2]), (P0[0], y0, P0[2]), ramp=ramp, lvl=lv)      # (la cara de fora)
+        # (la cara de fora; en aquest ordre, perquè la de davant no es descarti com si fos de darrere: tasca 357)
+        e.quad(sid, P1, P0, (P0[0], y0, P0[2]), (P1[0], y0, P1[2]), ramp=ramp, lvl=lv)
 
 
 def _disc_dalt(e, sid, cx, cz, r, y, ramp, lvl):
