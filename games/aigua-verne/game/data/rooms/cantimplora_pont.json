@@ -296,7 +296,21 @@
         {
           "who": "narrator",
           "text": "sala.cantimplora_pont.entra.1",
-          "sound": "pantalla"
+          "sound": "pantalla",
+          "stage": [
+            {
+              "who": "iri",
+              "face": "U"
+            },
+            {
+              "who": "vet",
+              "face": "U"
+            },
+            {
+              "who": "capitana",
+              "face": "U"
+            }
+          ]
         }
       ],
       "effects": [
@@ -407,6 +421,20 @@
     "pantalla_verne": {
       "visibleIf": {
         "flag": "trucada_activa"
+      }
+    },
+    "preu_97": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "trucada_activa"
+          },
+          {
+            "var": "preu_aigua",
+            "op": "==",
+            "value": 97
+          }
+        ]
       }
     }
   }

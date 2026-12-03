@@ -8,7 +8,21 @@
       "lines": [
         {
           "who": "verne",
-          "text": "dlg.trucada.inici.1"
+          "text": "dlg.trucada.inici.1",
+          "stage": [
+            {
+              "who": "iri",
+              "face": "U"
+            },
+            {
+              "who": "vet",
+              "face": "U"
+            },
+            {
+              "who": "capitana",
+              "face": "U"
+            }
+          ]
         },
         {
           "who": "verne",
@@ -51,7 +65,13 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.trucada.inici.7"
+          "text": "dlg.trucada.inici.7",
+          "stage": [
+            {
+              "who": "capitana",
+              "face": "D"
+            }
+          ]
         }
       ],
       "choices": [
@@ -80,7 +100,13 @@
         },
         {
           "who": "vet",
-          "text": "dlg.trucada.si.2"
+          "text": "dlg.trucada.si.2",
+          "stage": [
+            {
+              "who": "vet",
+              "face": "U"
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -94,7 +120,17 @@
         },
         {
           "who": "iri",
-          "text": "dlg.trucada.si.4"
+          "text": "dlg.trucada.si.4",
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            }
+          ]
         },
         {
           "who": "vet",
@@ -107,6 +143,18 @@
             {
               "prop": "pantalla_verne",
               "visible": true
+            },
+            {
+              "who": "iri",
+              "face": "U"
+            },
+            {
+              "who": "vet",
+              "face": "U"
+            },
+            {
+              "who": "capitana",
+              "face": "U"
             }
           ]
         }
@@ -149,13 +197,35 @@
             {
               "prop": "pantalla_verne",
               "visible": false
+            },
+            {
+              "prop": "preu_97",
+              "visible": true
             }
           ]
         },
         {
           "who": "narrator",
           "text": "dlg.trucada.no.4",
-          "sound": "videotelefon"
+          "sound": "videotelefon",
+          "stage": [
+            {
+              "prop": "pantalla_quim",
+              "visible": true
+            },
+            {
+              "who": "iri",
+              "face": "U"
+            },
+            {
+              "who": "vet",
+              "face": "U"
+            },
+            {
+              "who": "capitana",
+              "face": "U"
+            }
+          ]
         },
         {
           "who": "quim",
@@ -163,7 +233,13 @@
         },
         {
           "who": "quim",
-          "text": "dlg.trucada.no.6"
+          "text": "dlg.trucada.no.6",
+          "stageAfter": [
+            {
+              "prop": "pantalla_quim",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "iri",
@@ -171,14 +247,34 @@
           "if": {
             "flag": "fidel_tractor",
             "is": false
-          }
+          },
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            }
+          ]
         },
         {
           "who": "iri",
           "text": "dlg.trucada.no.7.tractor",
           "if": {
             "flag": "fidel_tractor"
-          }
+          },
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            }
+          ]
         },
         {
           "who": "iri",
@@ -189,7 +285,17 @@
               "node": "inici",
               "choice": "si"
             }
-          }
+          },
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            }
+          ]
         },
         {
           "who": "vet",
@@ -197,11 +303,35 @@
         },
         {
           "who": "capitana",
-          "text": "dlg.trucada.no.9"
+          "text": "dlg.trucada.no.9",
+          "stage": [
+            {
+              "who": "capitana",
+              "lookAt": "iri"
+            },
+            {
+              "who": "iri",
+              "lookAt": "capitana"
+            },
+            {
+              "who": "vet",
+              "lookAt": "capitana"
+            }
+          ]
         },
         {
           "who": "iri",
-          "text": "dlg.trucada.no.10"
+          "text": "dlg.trucada.no.10",
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            }
+          ]
         },
         {
           "who": "vet",

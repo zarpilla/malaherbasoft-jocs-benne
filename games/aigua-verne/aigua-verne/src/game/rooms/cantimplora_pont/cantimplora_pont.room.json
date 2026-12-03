@@ -372,6 +372,17 @@
       "clickable": false
     },
     {
+      "id": "pantalla_quim",
+      "tag": "pantalla_quim",
+      "animations": {
+        "pantalla_quim": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
       "id": "mapa_llums",
       "tag": "mapa_llums",
       "zIndex": 1,
@@ -408,7 +419,7 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 21,
+      "zIndex": 22,
       "baseline": 999
     },
     {
@@ -422,6 +433,17 @@
       },
       "zIndex": 20,
       "baseline": 204
+    },
+    {
+      "id": "preu_97",
+      "tag": "preu_97",
+      "animations": {
+        "preu_97": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

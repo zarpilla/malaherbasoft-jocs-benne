@@ -322,11 +322,68 @@ def _vista(planeta):
     return fn
 
 
+def cara_quim(cv, rect):
+    """En Quim, el pare, al videotelèfon de la residència Bon Repòs (tasca 508): el seu sprite de cara, de pit en
+    amunt, ampliat, sobre la paret groguenca d'una habitació, amb les ratlles d'una imatge de vídeo dolenta."""
+    from hd.characters import person
+    from hd.personatges import QUIM
+    x0, y0, x1, y1 = rect
+    cv.rect(x0, y0, x1, y1, [(96, 86, 62), (132, 120, 88), (168, 154, 116), (196, 182, 142)],
+            lambda x, y: 2.4 - abs(x - (x0 + x1) / 2) / (x1 - x0) * 1.6, lit=0)
+    cv.rect(x0 + 8, y0 + 10, x0 + 30, y0 + 40, [(70, 90, 110), (110, 140, 160), (150, 180, 196)], 1.6, lit=0)
+    fig = person(QUIM, 'D')
+    k = 2
+    crop = fig.crop((0, 2, fig.width, 2 + (y1 - y0 + 1) // k))
+    big = crop.resize((crop.width * k * cv.S, crop.height * k * cv.S), Image.NEAREST)
+    cx = (x0 + x1) // 2 + 4
+    cv.img.alpha_composite(big, ((cx - fig.width * k // 2) * cv.S, y0 * cv.S))
+    P = cv.img.load()
+    for Y in range(y0 * cv.S, (y1 + 1) * cv.S):                       # les ratlles i el blau de la imatge
+        for X in range(x0 * cv.S, (x1 + 1) * cv.S):
+            r, g, b, a = P[X, Y]
+            f = 0.78 if (Y // cv.S) % 2 else 1.0
+            P[X, Y] = (int(r * f * 0.9), int(g * f * 0.96), min(255, int(b * f * 1.08 + 10)), a)
+
+
+def _preu(cv):
+    """El preu de l'aigua a la pantalleta del radar de la consola: «97», en ambre (tasca 508)."""
+    from hd.rooms.comu import _glyph
+    from hd640.rooms.nau_comu import AMBER
+    rx0, ry0, rx1, ry1 = 286, 130, 346, 152
+    cv.rect(rx0, ry0, rx1, ry1, AMBER, lambda x, y: 0.4 + (0.3 if (y - ry0) % 2 else 0), lit=0)
+    x = rx0 + 17
+    for ch in '97':
+        g, top = _glyph(ch)
+        for j, row in enumerate(g):
+            for i, bit in enumerate(row):
+                if bit == '1':
+                    for a in range(3):
+                        for b in range(3):
+                            cv.flat(x + i * 3 + a, ry0 + 4 + j * 3 + b, AMBER[6] if (a, b) == (0, 0) else AMBER[5])
+        x += len(g[0]) * 3 + 3
+    cv.glow((rx0 + rx1) // 2, (ry0 + ry1) // 2, 34, (255, 170, 60), 0.25)
+
+
+def preu_97(cv):
+    _, e = _base()
+    flat = Canvas(light=PL.LIGHT, img=_consola(0).copy())
+    _preu(flat)
+    cv.img.alpha_composite(e.capa(_diff(flat.img, _consola(0)), {'consola_dalt', 'consola_davant'}))
+
+
+def pantalla_quim(cv):
+    _pantalla(cv, cara_quim)
+
+
 def pantalla_verne(cv):
     """La cara del Magnat a la pantalla i la claror blanca que fa a la paret i a la consola."""
+    _pantalla(cv, cara_verne)
+
+
+def _pantalla(cv, cara):
     base, e = _base()
     face = Canvas(light=PL.LIGHT, transparent=True)
-    cara_verne(face, PL.SCREEN_IN)
+    cara(face, PL.SCREEN_IN)
     on = base.copy()
     on.alpha_composite(e.capa(face.img, {'paret_fons'}))
     c = e.cam.projecta(((PL.SCREEN[0] + PL.SCREEN[2]) / 2 - XL, 128, ZW))
@@ -349,6 +406,8 @@ PROPS = {
     'vista_ferrum': _vista('ferrum'),
     'vista_verdant': _vista('verdant'),
     'pantalla_verne': pantalla_verne,
+    'pantalla_quim': pantalla_quim,
+    'preu_97': preu_97,
 }
 
 

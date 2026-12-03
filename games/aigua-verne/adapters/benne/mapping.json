@@ -175,5 +175,20 @@
     "cantimplora_pont.escala": "porta_metall",
     "ferrum_carrer.porta_fosa": "porta_metall",
     "fosa_forn.porta": "porta_metall"
+  },
+  "offstage": {
+    "$comment": "D'on surten les línies de qui parla sense veure's, a cada sala (la part de baix del text): el Magnat i el pare, a la pantalla del pont (tasca 508).",
+    "cantimplora_pont": {
+      "verne": {
+        "x": 486,
+        "y": 116,
+        "nom": false
+      },
+      "quim": {
+        "x": 486,
+        "y": 116,
+        "nom": false
+      }
+    }
   }
 }
