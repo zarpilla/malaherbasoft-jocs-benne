@@ -689,7 +689,8 @@ export function npcFacingPlayer(benneId: string): 'L' | 'R' | 'DL' | 'DR' | null
   if (def.walkToPoint.x <= def.feet.x || def.walkToPoint.y !== def.feet.y) return null;
   const handle = benneCharacter(fromBenne('characters', benneId)) as { position?: Point } | undefined;
   const at = handle?.position;
-  if (!at) return null;
+  // Amb una animació posada a propòsit (adormit a la taula) no es gira: es despertaria de cop (tasca 600).
+  if (!at || !plainAnim((handle as unknown as Actor).animation)) return null;
   const dx = player.position.x - at.x;
   return Math.abs(dx) < 2 ? null : sideFacing(benneId, dx);
 }
