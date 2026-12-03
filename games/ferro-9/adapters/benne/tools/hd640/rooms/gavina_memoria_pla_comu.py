@@ -134,7 +134,7 @@ def bg(cv, mira=False, t=0.0):
     tx = 293 - tw // 2
     cv.rect(tx - 19, 18, tx + tw + 5, 32, CORPG, lambda x, y: 2.5 - (0.5 if y == 32 else 0), 0.2)
     cv.hline(tx - 19, tx + tw + 5, 18, CORPG, 4.5, 0.2)
-    text(cv, tx, 22, title, SIGN, 4.5, 0)
+    # (els textos dels rètols els escriu la sala, a la mida de la pantalla: hd640/retol.py)
     smile(cv, tx - 10, 25, 5, lit=0, lvl=3.8)
     cv.darken(tx - 19, 33, tx + tw + 5, 35, 0.4)
     for sx in (tx - 4, tx + tw - 8):                                        # els cables que el pengen
@@ -176,7 +176,6 @@ def bg(cv, mira=False, t=0.0):
     # rètol de sortida
     cv.rect(29, 63, 69, 74, PILOT, 1.5, 0)
     cv.hline(29, 69, 63, PILOT, 2.0, 0)
-    text(cv, 33, 65, 'SORTIDA', PILOT, 3.5, 0)
     cv.glow(49, 69, 24, (90, 255, 140), 0.35)
     # lector d'accés
     cv.rect(DX1 + 9, 131, DX1 + 16, 144, MUSE, lambda x, y: 1.6 if x == DX1 + 16 else 4.0)
@@ -299,7 +298,6 @@ def bg(cv, mira=False, t=0.0):
     def mp(x, y, lvl=4.5, rmp=CYAN):
         cv.put(x, y, rmp, lvl, 0)
 
-    text(cv, MX0 + 5, MY0 + 4, 'LA GAVINA', CYAN, 4.5, 0)
     # l'estació: anell de mòduls al voltant d'un nucli
     cx, cy = 284, 83
     for a in range(0, 360, 2):
@@ -315,7 +313,6 @@ def bg(cv, mira=False, t=0.0):
             mp(xx, my_ - 5); mp(xx, my_ + 5)
         for yy in range(my_ - 5, my_ + 6):
             mp(mx_ - 6, yy); mp(mx_ + 6, yy)
-        text(cv, mx_ - 1, my_ - 3, name, CYAN, 4.5 if name != 'C' else 5.5, 0)
     cv.disc(cx, cy, 7, 4, CYAN, lambda nx, ny: 2.5 + (1.0 if nx * nx + ny * ny > 0.6 else 0), 0)
     # «Vostè és aquí» (estrella al mòdul C)
     sx_, sy_ = round(cx + math.cos(math.radians(100)) * 32) + 10, round(cy + math.sin(math.radians(100)) * 17) - 1
@@ -429,7 +426,6 @@ def bg(cv, mira=False, t=0.0):
     cv.hline(EX0, EX1, 184, STEEL, 1.2)
     # capçalera
     cv.rect(EX0 - 1, 132, EX1 + 1, 141, CORPG, lambda x, y: 2.5 + (0.6 if y == 132 else 0), 0.3)
-    text(cv, (EX0 + EX1) // 2 - text_w('GAVINA') // 2, 133, 'GAVINA', SIGN, 4.5, 0)
     for row, y0 in enumerate((143, 156, 169)):
         for col, x0 in enumerate((EX0 + 3, EX0 + 25)):
             # fullet: capçalera verda, el somriure i text
@@ -518,6 +514,8 @@ def _director(cv, tt=0.0):
             # detalls de la cara i el vestit (la mateixa cara del retrat del despatx)
             cx = HX + glitch
             ax = abs(x - cx)
+            if 66 <= y <= 85:
+                v -= 1.6                                                  # la cara, més fosca: s'hi veu el somriure
             if 61 <= y <= 67 and ax >= 4:
                 v += 1.0                                                  # cabells grisos
             if y == 62 and ax < 4:
@@ -526,10 +524,12 @@ def _director(cv, tt=0.0):
                 v -= 0.8                                                  # celles
             if y == 70 and ax in (3, 4):
                 v = 0.8                                                   # ulls
-            if y == 76 and ax <= 5:
+            if y in (74, 75) and ax <= 5:
                 v = 4.2                                                   # bigoti
-            if y == 79 and ax <= 4:
-                v = 4.6 if ax <= 3 else 1.2                               # el somriure
+            if 76 <= y <= 82 and ax <= 7:                                 # el somriure, ample (tasca 592)
+                v = 1.2
+                if y in (round(81 - 4 * (ax / 7) ** 2), round(80 - 4 * (ax / 7) ** 2)):
+                    v = 6.0
             if 84 <= y <= 104 and ax <= 1:
                 v = 4.0 if y < 88 else 1.4                                # camisa i corbata
             if 85 <= y <= 99 and abs(ax - (3 + (y - 85) // 3)) < 0.6:

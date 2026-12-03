@@ -467,21 +467,15 @@ def vitrina(cv):
             cv.put(x, y, CREAM, 2.8 + (y - GT) / 80, 0.6)
     cv.rect(VX0 + 3, 144, VX1 - 3, 159, VELVET, lambda x, y: 3.4 - (y - 144) * 0.09)
     cv.hline(VX0 + 3, VX1 - 3, 144, VELVET, 4.6)
-    cv.darken(484, 153, 531, 155, 0.8)                                      # ombra de la clau
-    # la clau: mànec de ferro-9 polit i dues boques
-    for x in range(488, 522):
-        for dy, lv in enumerate((6.4, 5.4, 4.2, 2.8)):
-            cv.put(x, 149 + dy, FE9, lv, 0)
-    cv.disc(485, 151, 4.5, 3.7, FE9, lambda nx, ny: 5.4 - nx * 1.2 - ny * 1.6, 0)
-    cv.disc(523, 151, 4.8, 4.0, FE9, lambda nx, ny: 5.4 - nx * 1.2 - ny * 1.6, 0)
-    cv.rect(481, 149, 484, 152, VELVET, 3.4)
-    cv.rect(525, 149, 529, 152, VELVET, 3.4)
-    for x in range(496, 513, 3):
-        cv.put(x, 150, FE9, 3.6, 0)                                       # el segell gravat
-        cv.put(x + 1, 151, FE9, 6.0, 0)
-    cv.glow(504, 149, 24, (220, 236, 255), 0.35)
-    cv.poly([(488, 156), (504, 156), (503, 159), (489, 159)], PAPER, 4.4)
-    cv.hline(491, 499, 157, PAPER, 3.0, 0)                                 # (la fitxa, escrita a mà)
+    # buida (la Vet s'ha endut la clau): el clot que hi ha deixat al vellut i el cartell nou (tasca 633)
+    for y in range(148, 154):
+        for x in range(483, 526):
+            if y in (150, 151, 152) or x < 490 or x > 518:
+                cv.put(x, y, VELVET, 1.2 + (y - 148) * 0.15, 0.6)
+    cv.poly([(490, 138), (527, 138), (528, 158), (489, 158)], PAPER, 4.6)
+    cv.vline(528, 139, 158, PAPER, 2.6)
+    for y, x1 in ((142, 520), (146, 524), (149, 512), (153, 522)):
+        cv.hline(494, x1, y, WALNUT, 1.6, 0)
     # la tapa i els muntants de fusta, i el vidre
     cv.rect(VX0 - 1, GT - 4, VX1 + 1, GT - 1, WALNUT, lambda x, y: 5.0 - (y - GT + 4) * 0.8)
     cv.hline(VX0 + 3, VX1 - 3, GT, [(255, 240, 210)], 0, 0)

@@ -122,20 +122,20 @@
       "zIndex": 1,
       "points": [
         {
-          "x": 348,
-          "y": 53
+          "x": 352,
+          "y": 42
         },
         {
-          "x": 457,
-          "y": 53
+          "x": 437,
+          "y": 42
         },
         {
-          "x": 457,
-          "y": 96
+          "x": 437,
+          "y": 73
         },
         {
-          "x": 348,
-          "y": 96
+          "x": 352,
+          "y": 73
         }
       ],
       "walkToPoint": {
@@ -143,8 +143,8 @@
         "y": 186
       },
       "lookAtPoint": {
-        "x": 402,
-        "y": 96
+        "x": 394,
+        "y": 73
       }
     },
     {
@@ -220,11 +220,11 @@
       "points": [
         {
           "x": 379,
-          "y": 93
+          "y": 74
         },
         {
           "x": 430,
-          "y": 93
+          "y": 74
         },
         {
           "x": 430,
@@ -301,8 +301,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 365,
-        "y": 190
+        "x": 398,
+        "y": 189
       },
       "lookAtPoint": {
         "x": 364,
@@ -333,8 +333,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 488,
-        "y": 200
+        "x": 442,
+        "y": 203
       },
       "lookAtPoint": {
         "x": 488,
@@ -477,6 +477,29 @@
       "tag": "cartell_arrencat",
       "animations": {
         "cartell_arrencat": {}
+      },
+      "zIndex": 21,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 168
+    },
+    {
+      "id": "porta_cella_oberta",
+      "tag": "porta_cella_oberta",
+      "animations": {
+        "porta_cella_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "porta_memoria_oberta",
+      "tag": "porta_memoria_oberta",
+      "animations": {
+        "porta_memoria_oberta": {}
       },
       "zIndex": 21,
       "visible": false,

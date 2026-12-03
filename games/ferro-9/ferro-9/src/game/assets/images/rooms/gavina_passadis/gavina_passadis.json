@@ -23,7 +23,7 @@
     },
     "gavina_passadis 1.aseprite": {
       "frame": {
-        "x": 208,
+        "x": 398,
         "y": 360,
         "w": 74,
         "h": 35
@@ -44,18 +44,18 @@
     },
     "gavina_passadis 2.aseprite": {
       "frame": {
-        "x": 282,
+        "x": 472,
         "y": 360,
-        "w": 20,
-        "h": 14
+        "w": 18,
+        "h": 15
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 350,
-        "y": 70,
-        "w": 20,
-        "h": 14
+        "y": 60,
+        "w": 18,
+        "h": 15
       },
       "sourceSize": {
         "w": 640,
@@ -65,18 +65,18 @@
     },
     "gavina_passadis 3.aseprite": {
       "frame": {
-        "x": 312,
-        "y": 360,
-        "w": 1,
-        "h": 1
+        "x": 1412,
+        "y": 0,
+        "w": 45,
+        "h": 126
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 93,
+        "y": 80,
+        "w": 45,
+        "h": 126
       },
       "sourceSize": {
         "w": 640,
@@ -86,18 +86,18 @@
     },
     "gavina_passadis 4.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
-        "w": 52,
-        "h": 43
+        "x": 1457,
+        "y": 0,
+        "w": 42,
+        "h": 86
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 290,
-        "y": 38,
-        "w": 52,
-        "h": 43
+        "x": 383,
+        "y": 88,
+        "w": 42,
+        "h": 86
       },
       "sourceSize": {
         "w": 640,
@@ -107,7 +107,28 @@
     },
     "gavina_passadis 5.aseprite": {
       "frame": {
-        "x": 52,
+        "x": 500,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_passadis 6.aseprite": {
+      "frame": {
+        "x": 190,
         "y": 360,
         "w": 52,
         "h": 43
@@ -126,41 +147,20 @@
       },
       "duration": 100
     },
-    "gavina_passadis 6.aseprite": {
-      "frame": {
-        "x": 2440,
-        "y": 0,
-        "w": 180,
-        "h": 64
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 162,
-        "y": 38,
-        "w": 180,
-        "h": 64
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_passadis 7.aseprite": {
       "frame": {
-        "x": 2620,
-        "y": 0,
-        "w": 180,
-        "h": 64
+        "x": 242,
+        "y": 360,
+        "w": 52,
+        "h": 43
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 162,
+        "x": 290,
         "y": 38,
-        "w": 180,
-        "h": 64
+        "w": 52,
+        "h": 43
       },
       "sourceSize": {
         "w": 640,
@@ -170,7 +170,49 @@
     },
     "gavina_passadis 8.aseprite": {
       "frame": {
-        "x": 1804,
+        "x": 2527,
+        "y": 0,
+        "w": 180,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 162,
+        "y": 38,
+        "w": 180,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_passadis 9.aseprite": {
+      "frame": {
+        "x": 2707,
+        "y": 0,
+        "w": 180,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 162,
+        "y": 38,
+        "w": 180,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_passadis 10.aseprite": {
+      "frame": {
+        "x": 1891,
         "y": 0,
         "w": 318,
         "h": 68
@@ -189,9 +231,9 @@
       },
       "duration": 100
     },
-    "gavina_passadis 9.aseprite": {
+    "gavina_passadis 11.aseprite": {
       "frame": {
-        "x": 302,
+        "x": 490,
         "y": 360,
         "w": 10,
         "h": 9
@@ -210,62 +252,20 @@
       },
       "duration": 100
     },
-    "gavina_passadis 10.aseprite": {
-      "frame": {
-        "x": 104,
-        "y": 360,
-        "w": 52,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 290,
-        "y": 38,
-        "w": 52,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_passadis 11.aseprite": {
-      "frame": {
-        "x": 156,
-        "y": 360,
-        "w": 52,
-        "h": 43
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 290,
-        "y": 38,
-        "w": 52,
-        "h": 43
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_passadis 12.aseprite": {
       "frame": {
-        "x": 2800,
-        "y": 0,
-        "w": 180,
-        "h": 64
+        "x": 294,
+        "y": 360,
+        "w": 52,
+        "h": 43
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 162,
+        "x": 290,
         "y": 38,
-        "w": 180,
-        "h": 64
+        "w": 52,
+        "h": 43
       },
       "sourceSize": {
         "w": 640,
@@ -275,18 +275,18 @@
     },
     "gavina_passadis 13.aseprite": {
       "frame": {
-        "x": 2980,
-        "y": 0,
-        "w": 180,
-        "h": 64
+        "x": 346,
+        "y": 360,
+        "w": 52,
+        "h": 43
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 162,
+        "x": 290,
         "y": 38,
-        "w": 180,
-        "h": 64
+        "w": 52,
+        "h": 43
       },
       "sourceSize": {
         "w": 640,
@@ -296,7 +296,7 @@
     },
     "gavina_passadis 14.aseprite": {
       "frame": {
-        "x": 3160,
+        "x": 2887,
         "y": 0,
         "w": 180,
         "h": 64
@@ -317,7 +317,49 @@
     },
     "gavina_passadis 15.aseprite": {
       "frame": {
-        "x": 312,
+        "x": 3067,
+        "y": 0,
+        "w": 180,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 162,
+        "y": 38,
+        "w": 180,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_passadis 16.aseprite": {
+      "frame": {
+        "x": 3247,
+        "y": 0,
+        "w": 180,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 162,
+        "y": 38,
+        "w": 180,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_passadis 17.aseprite": {
+      "frame": {
+        "x": 500,
         "y": 360,
         "w": 1,
         "h": 1
@@ -336,62 +378,20 @@
       },
       "duration": 100
     },
-    "gavina_passadis 16.aseprite": {
-      "frame": {
-        "x": 3671,
-        "y": 0,
-        "w": 190,
-        "h": 47
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 290,
-        "y": 34,
-        "w": 190,
-        "h": 47
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_passadis 17.aseprite": {
-      "frame": {
-        "x": 3861,
-        "y": 0,
-        "w": 190,
-        "h": 47
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 290,
-        "y": 34,
-        "w": 190,
-        "h": 47
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_passadis 18.aseprite": {
       "frame": {
-        "x": 2440,
+        "x": 3759,
         "y": 0,
-        "w": 180,
-        "h": 64
+        "w": 190,
+        "h": 47
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 162,
-        "y": 38,
-        "w": 180,
-        "h": 64
+        "x": 290,
+        "y": 34,
+        "w": 190,
+        "h": 47
       },
       "sourceSize": {
         "w": 640,
@@ -401,18 +401,18 @@
     },
     "gavina_passadis 19.aseprite": {
       "frame": {
-        "x": 2620,
-        "y": 0,
-        "w": 180,
-        "h": 64
+        "x": 0,
+        "y": 360,
+        "w": 190,
+        "h": 47
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 162,
-        "y": 38,
-        "w": 180,
-        "h": 64
+        "x": 290,
+        "y": 34,
+        "w": 190,
+        "h": 47
       },
       "sourceSize": {
         "w": 640,
@@ -422,7 +422,7 @@
     },
     "gavina_passadis 20.aseprite": {
       "frame": {
-        "x": 3340,
+        "x": 2527,
         "y": 0,
         "w": 180,
         "h": 64
@@ -443,7 +443,49 @@
     },
     "gavina_passadis 21.aseprite": {
       "frame": {
-        "x": 312,
+        "x": 2707,
+        "y": 0,
+        "w": 180,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 162,
+        "y": 38,
+        "w": 180,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_passadis 22.aseprite": {
+      "frame": {
+        "x": 3427,
+        "y": 0,
+        "w": 180,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 162,
+        "y": 38,
+        "w": 180,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_passadis 23.aseprite": {
+      "frame": {
+        "x": 500,
         "y": 360,
         "w": 1,
         "h": 1
@@ -462,20 +504,20 @@
       },
       "duration": 100
     },
-    "gavina_passadis 22.aseprite": {
+    "gavina_passadis 24.aseprite": {
       "frame": {
-        "x": 3520,
+        "x": 3607,
         "y": 0,
-        "w": 151,
-        "h": 64
+        "w": 152,
+        "h": 60
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 290,
         "y": 21,
-        "w": 151,
-        "h": 64
+        "w": 152,
+        "h": 60
       },
       "sourceSize": {
         "w": 640,
@@ -483,9 +525,9 @@
       },
       "duration": 100
     },
-    "gavina_passadis 23.aseprite": {
+    "gavina_passadis 25.aseprite": {
       "frame": {
-        "x": 156,
+        "x": 346,
         "y": 360,
         "w": 52,
         "h": 43
@@ -504,9 +546,9 @@
       },
       "duration": 100
     },
-    "gavina_passadis 24.aseprite": {
+    "gavina_passadis 26.aseprite": {
       "frame": {
-        "x": 1412,
+        "x": 1499,
         "y": 0,
         "w": 318,
         "h": 81
@@ -525,9 +567,9 @@
       },
       "duration": 100
     },
-    "gavina_passadis 25.aseprite": {
+    "gavina_passadis 27.aseprite": {
       "frame": {
-        "x": 2122,
+        "x": 2209,
         "y": 0,
         "w": 318,
         "h": 68
@@ -546,9 +588,9 @@
       },
       "duration": 100
     },
-    "gavina_passadis 26.aseprite": {
+    "gavina_passadis 28.aseprite": {
       "frame": {
-        "x": 3160,
+        "x": 3247,
         "y": 0,
         "w": 180,
         "h": 64
@@ -567,7 +609,7 @@
       },
       "duration": 100
     },
-    "gavina_passadis 27.aseprite": {
+    "gavina_passadis 29.aseprite": {
       "frame": {
         "x": 1227,
         "y": 0,
@@ -588,9 +630,9 @@
       },
       "duration": 100
     },
-    "gavina_passadis 28.aseprite": {
+    "gavina_passadis 30.aseprite": {
       "frame": {
-        "x": 1730,
+        "x": 1817,
         "y": 0,
         "w": 74,
         "h": 77
@@ -609,7 +651,7 @@
       },
       "duration": 100
     },
-    "gavina_passadis 29.aseprite": {
+    "gavina_passadis 31.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -637,8 +679,8 @@
     "image": "gavina_passadis.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4051,
-      "h": 403
+      "w": 3949,
+      "h": 407
     },
     "scale": "1",
     "frameTags": [
@@ -664,30 +706,44 @@
         "color": "#000000ff"
       },
       {
-        "name": "ambient",
+        "name": "porta_cella_oberta",
         "from": 3,
-        "to": 26,
+        "to": 3,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_boca",
-        "from": 27,
-        "to": 27,
+        "name": "porta_memoria_oberta",
+        "from": 4,
+        "to": 4,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_contenidor",
-        "from": 28,
+        "name": "ambient",
+        "from": 5,
         "to": 28,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_boca",
         "from": 29,
         "to": 29,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_contenidor",
+        "from": 30,
+        "to": 30,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 31,
+        "to": 31,
         "direction": "forward",
         "color": "#000000ff"
       }

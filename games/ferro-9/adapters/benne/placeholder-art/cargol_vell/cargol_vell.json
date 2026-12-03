@@ -377,6 +377,384 @@
         "h": 84
       },
       "duration": 100
+    },
+    "cargol_vell 18.aseprite": {
+      "frame": {
+        "x": 657,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 19.aseprite": {
+      "frame": {
+        "x": 657,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 20.aseprite": {
+      "frame": {
+        "x": 657,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 21.aseprite": {
+      "frame": {
+        "x": 730,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 22.aseprite": {
+      "frame": {
+        "x": 657,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 23.aseprite": {
+      "frame": {
+        "x": 803,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 24.aseprite": {
+      "frame": {
+        "x": 876,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 25.aseprite": {
+      "frame": {
+        "x": 876,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 26.aseprite": {
+      "frame": {
+        "x": 876,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 27.aseprite": {
+      "frame": {
+        "x": 949,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 28.aseprite": {
+      "frame": {
+        "x": 876,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 29.aseprite": {
+      "frame": {
+        "x": 1022,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 30.aseprite": {
+      "frame": {
+        "x": 1095,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 31.aseprite": {
+      "frame": {
+        "x": 1095,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 32.aseprite": {
+      "frame": {
+        "x": 1095,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 33.aseprite": {
+      "frame": {
+        "x": 1168,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 34.aseprite": {
+      "frame": {
+        "x": 1095,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
+    },
+    "cargol_vell 35.aseprite": {
+      "frame": {
+        "x": 1241,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 84
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -385,7 +763,7 @@
     "image": "cargol_vell.png",
     "format": "RGBA8888",
     "size": {
-      "w": 657,
+      "w": 1314,
       "h": 84
     },
     "scale": "1",
@@ -405,30 +783,72 @@
         "color": "#000000ff"
       },
       {
-        "name": "IdleL",
+        "name": "PlacaIdleD",
         "from": 6,
         "to": 9,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "TalkL",
+        "name": "PlacaTalkD",
         "from": 10,
         "to": 11,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "IdleU",
+        "name": "IdleL",
         "from": 12,
         "to": 15,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "TalkU",
+        "name": "TalkL",
         "from": 16,
         "to": 17,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PlacaIdleL",
+        "from": 18,
+        "to": 21,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PlacaTalkL",
+        "from": 22,
+        "to": 23,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "IdleU",
+        "from": 24,
+        "to": 27,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "TalkU",
+        "from": 28,
+        "to": 29,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PlacaIdleU",
+        "from": 30,
+        "to": 33,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "PlacaTalkU",
+        "from": 34,
+        "to": 35,
         "direction": "forward",
         "color": "#000000ff"
       }

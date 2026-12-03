@@ -684,6 +684,8 @@ REPOS = {
 CARACTER = {'iri': 'protagonista', 'vet': 'protagonista', 'mira': 'nervios', 'directora': 'quiet', 'guardia': 'quiet', 'mos': 'quiet'}
 # Els que no es poden emmirallar sense que es noti (un estampat, una cosa en una mà, la trena...): no fan els girs que hi van.
 SENSE_MIRALL = ('iri', 'vet', 'mos', 'guardia')
+# El 9 de la placa de la Vet, escrit al revés: per al dibuix de mig perfil que després s'emmiralla (tasca 543).
+NOU_AL_REVES = False
 ALTRES = {n: _amb_bracos(POSES[n]) for n in ('directora', 'sic', 'mira', 'guardia')}
 ALTRES['mos'] = {**POSES['mos'], 'el': [(12.6, 42), (36.2, 41.6)], 'wr': [(22.0, 46.2), (29.6, 33.6)],   # una mà a la barba
                  'side': [((-1.8, 10.2), (-6.4, 2.6)), ((-2.5, 10), (-8.0, 15.4))],
@@ -1839,7 +1841,7 @@ def spiral_lvl(cx, cy, pitch=4.2, turn=1.0):
     return f
 
 
-def cargol(facing, blink=False, talk=False, old=False):
+def cargol(facing, blink=False, talk=False, old=False, placa=False):
     fg = Fig(55, 63)
     ST = RUSTY if old else CHROME
     BR = RUST_BRASS if old else BRASS

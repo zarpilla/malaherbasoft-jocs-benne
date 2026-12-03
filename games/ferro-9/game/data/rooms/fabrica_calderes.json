@@ -19,11 +19,42 @@
             {
               "who": "player",
               "text": "sala.fabrica_calderes.capatas.signar1",
-              "sound": "escriure"
+              "sound": "escriure",
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 341,
+                    "y": 206
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "who": "capatas",
+                  "anim": "Signa"
+                }
+              ]
             },
             {
               "who": "capatas",
-              "text": "sala.fabrica_calderes.capatas.signar2"
+              "text": "sala.fabrica_calderes.capatas.signar2",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "who": "capatas",
+                  "anim": "DormSenseSegell"
+                }
+              ]
             },
             {
               "who": "player",
@@ -177,8 +208,11 @@
                   "visible": false
                 },
                 {
-                  "who": "capatas",
-                  "anim": "IdleD"
+                  "who": "player",
+                  "walk": {
+                    "x": 341,
+                    "y": 206
+                  }
                 },
                 {
                   "who": "player",
@@ -187,6 +221,10 @@
                 {
                   "who": "player",
                   "gest": "Fa"
+                },
+                {
+                  "prop": "plomall_ma",
+                  "visible": true
                 }
               ]
             },
@@ -196,8 +234,8 @@
               "sound": "segell",
               "stage": [
                 {
-                  "who": "player",
-                  "gest": null
+                  "who": "capatas",
+                  "anim": "Riu"
                 }
               ]
             },
@@ -206,9 +244,23 @@
               "text": "sala.fabrica_calderes.capatas.plomall3",
               "stage": [
                 {
+                  "prop": "plomall_ma",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
                   "prop": "segell",
                   "visible": true
                 },
+                {
+                  "who": "capatas",
+                  "anim": "Grata"
+                }
+              ],
+              "stageAfter": [
                 {
                   "who": "capatas",
                   "anim": "DormSenseSegell"
@@ -251,7 +303,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.fabrica_calderes.segell.agafar"
+              "text": "sala.fabrica_calderes.segell.agafar",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -447,7 +515,20 @@
             {
               "who": "player",
               "text": "sala.fabrica_calderes.porta_cambra.obrir",
-              "sound": "clac"
+              "sound": "clac",
+              "stage": [
+                {
+                  "prop": "porta_cambra_oberta",
+                  "visible": false
+                }
+              ],
+              "stageAfter": [
+                {
+                  "prop": "porta_cambra_oberta",
+                  "visible": true,
+                  "hold": 0.6
+                }
+              ]
             }
           ],
           "effects": [
@@ -669,6 +750,22 @@
         "flag": "alarma_apagada",
         "is": false
       }
-    }
+    },
+    "plomall_ma": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "porta_magatzem_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "porta_moll_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "porta_cambra_oberta": { "visibleIf": { "all": [{ "flag": "porta_cambra_oberta" }, { "flag": "iri_descoberta", "is": false }] } }
   }
 }

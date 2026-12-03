@@ -451,7 +451,28 @@
           },
           {
             "who": "narrator",
-            "text": "obj.nota_iri.correspondencia.inici"
+            "text": "obj.nota_iri.correspondencia.inici",
+            "sound": "vibracio",
+            "stage": [
+              {
+                "shake": 0.3
+              },
+              {
+                "prop": "fase_panell",
+                "anim": "envia",
+                "hold": 0.9
+              },
+              {
+                "prop": "fase_panell",
+                "anim": "rep",
+                "hold": 0.9
+              },
+              {
+                "prop": "fase_panell",
+                "anim": "envia",
+                "hold": 0.9
+              }
+            ]
           },
           {
             "who": "narrator",
@@ -2085,7 +2106,17 @@
           },
           {
             "who": "mare",
-            "text": "obj.nota_iri_nom.mare1"
+            "text": "obj.nota_iri_nom.mare1",
+            "stage": [
+              {
+                "who": "player",
+                "at": {
+                  "x": 410,
+                  "y": 216
+                },
+                "face": "L"
+              }
+            ]
           },
           {
             "who": "mare",
@@ -2137,14 +2168,6 @@
           {
             "who": "title",
             "text": "acte.3"
-          },
-          {
-            "who": "mare",
-            "text": "obj.nota_iri_nom.mare1"
-          },
-          {
-            "who": "mare",
-            "text": "obj.nota_iri_nom.mare2"
           }
         ],
         "effects": [
@@ -2160,7 +2183,8 @@
           {
             "setFlag": "directora_per_entrar"
           }
-        ]
+        ],
+        "goTo": "gavina_cella"
       },
       {
         "verb": "look",

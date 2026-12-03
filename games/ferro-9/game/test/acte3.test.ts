@@ -185,15 +185,14 @@ describe('Ferro-9 · Acte 3 · Acorralades', () => {
     expect(n.resolveEnding()).toBe('fugida');
   });
 
-  it("si la Vet llegeix el nom de l'Iri fora de la cel·la, la Directora hi entra quan la Vet torna", () => {
+  it("si la Vet llegeix el nom de l'Iri fora de la cel·la, l'Acte 3 també comença a la cel·la", () => {
     const { p, n } = partida({ fins: 'acte2_acabat' });
     jugarActe1(p);
     jugarActe2(p, { nota: () => p.do('open', 'porta') });
     expect(n.flag('acte3_iniciat')).toBe(true);
-    expect(n.isHotspotVisible('gavina_cella', 'directora')).toBe(false);
-    const entra = keys(p.goTo('gavina_cella'));
-    expect(entra).toContain('obj.nota_iri_nom.directora');
-    expect(entra).toContain('dlg.directora.primera1');
+    // L'acte comença a la cel·la, on la Vet es desperta (tasca 593).
+    expect(p.room).toBe('gavina_cella');
+    expect(n.flag('vet_sap_tub')).toBe(true);
     expect(n.isHotspotVisible('gavina_cella', 'directora')).toBe(true);
     expect(keys(p.goTo('gavina_cella'))).not.toContain('obj.nota_iri_nom.directora');
   });

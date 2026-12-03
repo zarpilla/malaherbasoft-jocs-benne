@@ -69,6 +69,14 @@
   },
   "cargol_vell": {
     "name": "pj.cargol_vell.nom",
-    "description": "pj.cargol_vell.desc"
+    "description": "pj.cargol_vell.desc",
+    "outfit": [
+      {
+        "if": {
+          "flag": "cargol_memoria"
+        },
+        "name": "Placa"
+      }
+    ]
   }
 }

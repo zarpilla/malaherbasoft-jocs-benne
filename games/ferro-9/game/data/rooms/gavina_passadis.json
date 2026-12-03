@@ -7,6 +7,16 @@
       "visibleIf": {
         "flag": "tros_cartell_agafat"
       }
+    },
+    "porta_cella_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "porta_memoria_oberta": {
+      "visibleIf": {
+        "any": []
+      }
     }
   },
   "hotspots": {

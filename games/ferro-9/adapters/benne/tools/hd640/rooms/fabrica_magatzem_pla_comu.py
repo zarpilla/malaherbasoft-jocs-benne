@@ -143,9 +143,7 @@ def room(cv, parts=PARTS):
         for x in range(7, 82, 15):                                          # els junts de la llinda
             cv.vline(x, 80, 85, STONE, 1.2)
         plank_door(cv, 11, 87, 77, 207, base=2.2)
-        s = 'CALDERES'
         cv.rect(21, 99, 67, 109, ENAMEL, lambda x, y: 3.8 if 21 < x < 67 and 99 < y < 109 else 1.6, 0.6)
-        text(cv, 44 - text_w(s) // 2, 101, s, IRON, 1.0, 0)
 
         # ─── Porta del despatx del director (87..145 × 81..207) ───────────────────
         PX0, PY0, PX1 = 88, 83, 144
@@ -185,16 +183,7 @@ def room(cv, parts=PARTS):
         cv.vline(GX0 - 1, GY0 - 1, GY1 + 1, WALNUT, 1.2)
         cv.hline(GX0 - 1, GX1 + 1, GY1 + 1, WALNUT, 3.4)
         cv.vline(GX1 + 1, GY0 - 1, GY1 + 1, WALNUT, 3.0)
-        # «DIRECCIÓ»: una placa d'esmalt damunt la porta, com la de CALDERES (al vidre no hi cabia, i en escorç les
-        # ratlles daurades no es llegien)
-        s = 'DIRECCIO'
-        w = text_w(s) * 3 // 2                                             # a 1,5 d'ample (_Ample), com les normes
-        sx = 116 - w // 2
-        cv.rect(sx - 3, 69, sx + w + 2, 78, ENAMEL, lambda x, y: 3.8 if sx - 3 < x < sx + w + 2 and 69 < y < 78 else 1.6, 0.6)
-        ample = _Ample(cv, sx)
-        ox = text(ample, sx, 71, s, IRON, 1.0, 0) - 5                      # on comença la O (en coordenades estretes)
-        ample.put(ox + 2, 70, IRON, 1.0, 0)                                # l'accent de la Ó
-        ample.put(ox + 3, 69, IRON, 1.0, 0)
+        # (els rètols els escriu fabrica_magatzem.py, a la mida de la pantalla: tasca 532)
         cv.glow(116, 123, 32, (240, 200, 120), 0.2)
         # pom de llautó amb l'escut
         cv.rect(LX1 - 8, 149, LX1 - 4, 163, GOLD, lambda x, y: 2.8 - (x - LX1 + 8) * 0.3 + (0.6 if y == 149 else 0))
@@ -203,12 +192,8 @@ def room(cv, parts=PARTS):
         cv.vline(LX1 - 6, 158, 160, GOLD, 0.2)
 
         # Rètol de les normes del Cargol, damunt les portes
-        # (la lletra, fosca i a 1,5 d'ample: a la paret de l'esquerra, en escorç, la vermella no es llegia)
         cv.rect(11, 37, 147, 67, ENAMEL, lambda x, y: (1.4 if x in (11, 147) or y in (37, 67) else 3.9) - (y - 37) * 0.015, 0.5)
         cv.rect(13, 39, 145, 65, ENAMEL, lambda x, y: 4.0 + (hr(x // 3, y // 3, 7) - 0.5) * 0.15 if not (x in (13, 145) or y in (39, 65)) else 2.6, 0.5)
-        for s, y in (('SENSE FORMULARI', 44), ('NO HI HA MATERIAL', 55)):
-            w = text_w(s) * 3 // 2
-            text(_Ample(cv, 79 - w // 2), 79 - w // 2, y, s, RED, 0.9, 0.2)
         for cx, cy in ((16, 42), (142, 42), (16, 62), (142, 62)):
             cv.put(cx, cy, IRON, 1.0, 0.3)
             cv.put(cx + 1, cy + 1, ENAMEL, 2.0, 0.3)
@@ -418,8 +403,6 @@ def room(cv, parts=PARTS):
                                                cv.vline(x + ox, 78 + oy, 93 + oy, PAPER if sil else F9, 2.2 if sil else 4.0)))
         # tira de rètol al tauler
         cv.rect(475, 109, 560, 123, ENAMEL, lambda x, y: 3.8 if 475 < x < 560 and 109 < y < 123 else 1.6, 0.5)
-        s = 'INVENTARI'
-        text(cv, 517 - text_w(s) // 2, 113, s, IRON, 0.6, 0)
 
     if 'banc' in parts:
         # banc: potes, travesser, tauler gruixut

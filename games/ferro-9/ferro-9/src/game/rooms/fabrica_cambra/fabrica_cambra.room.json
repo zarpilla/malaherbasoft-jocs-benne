@@ -189,7 +189,7 @@
         }
       ],
       "walkToPoint": {
-        "x": 222,
+        "x": 253,
         "y": 144
       },
       "lookAtPoint": {
@@ -705,8 +705,41 @@
         "vidre_baixa": {
           "loop": false,
           "frameDuration": 70
+        },
+        "envia": {
+          "loop": false,
+          "frameDuration": 90
+        },
+        "rep": {
+          "loop": false,
+          "frameDuration": 90
         }
       }
+    },
+    {
+      "id": "arribada",
+      "tag": "arribada",
+      "zIndex": 4,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "arribada": {
+          "loop": false,
+          "frameDuration": 90
+        }
+      }
+    },
+    {
+      "id": "porta_oberta",
+      "tag": "porta_oberta",
+      "animations": {
+        "porta_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -729,7 +762,7 @@
       "initialAnimation": "Idle",
       "visible": false,
       "clickable": false,
-      "zIndex": 1
+      "zIndex": 10
     }
   ],
   "characterLights": {

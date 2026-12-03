@@ -174,7 +174,7 @@ def bg(cv, t=0.0):
     for i in range(-6, 7):                                        # el somriure
         cv.put(125 + i, 88 + round(math.sqrt(max(0, 36 - i * i)) * 0.45) - 1, SIL, 0.4, 0)
     cv.put(118, 86, SIL, 0.4, 0); cv.put(132, 86, SIL, 0.4, 0)
-    text(cv, 111, 98, 'SOMRIU', [(140, 40, 60), (180, 60, 80)], 0.6, 0)
+    # («SOMRIU», «ARXIU» i «MOLL L-1» els escriu la sala, a la mida de la pantalla: hd640/retol.py)
     cv.put(111, 68, GRAY, 1.0); cv.put(139, 68, GRAY, 1.0)
     cv.darken(137, 101, 141, 109, lambda x, y: 0.4)                # cantonada pelada
     for x in range(109, 142):
@@ -199,9 +199,6 @@ def bg(cv, t=0.0):
                 cv.put(x, y, STEEL, 2.6 + (0.6 if y == GY0 else 0), 0.4)
             elif (x - GX0) % 5 == 1:
                 cv.put(x, y, STEEL, 1.2, 0.4)
-    cv.rect(128, 149, 154, 157, MANILA, 3.0, 0.4)
-    cv.hline(128, 154, 157, MANILA, 1.8, 0.4)
-    text(cv, 130, 150, 'ARXIU', [(30, 24, 20), (40, 30, 24)], 0.4, 0)
     for i in range(24):                                            # cadena
         x = 128 + i
         y = 163 + round(math.sin(i / 23 * math.pi) * 4)
@@ -392,7 +389,6 @@ def comporta(cv):
                    + (0.4 if y == Y1 - 8 else 0))
     cv.hline(X0 + 5, X1 - 5, Y1 + 1, SIL, 0.0, 0)
     # rètol de plantilla
-    text(cv, 507, 80, 'MOLL L-1', WARN, 2.2, 0.6)
     # encaix de la palanca, buit
     EX, EY0, EY1 = 301, 115, 184
     cv.rect(EX - 8, EY0, EX + 8, EY1, STEEL, lambda x, y: 3.4 - (x - EX + 8) * 0.16)

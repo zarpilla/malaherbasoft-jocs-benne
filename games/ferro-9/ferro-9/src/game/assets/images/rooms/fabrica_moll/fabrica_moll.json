@@ -23,8 +23,8 @@
     },
     "fabrica_moll 1.aseprite": {
       "frame": {
-        "x": 1924,
-        "y": 930,
+        "x": 1468,
+        "y": 791,
         "w": 142,
         "h": 16
       },
@@ -44,8 +44,8 @@
     },
     "fabrica_moll 2.aseprite": {
       "frame": {
-        "x": 1811,
-        "y": 930,
+        "x": 1355,
+        "y": 791,
         "w": 113,
         "h": 20
       },
@@ -65,8 +65,8 @@
     },
     "fabrica_moll 3.aseprite": {
       "frame": {
-        "x": 2066,
-        "y": 930,
+        "x": 1610,
+        "y": 791,
         "w": 41,
         "h": 16
       },
@@ -86,8 +86,8 @@
     },
     "fabrica_moll 4.aseprite": {
       "frame": {
-        "x": 1806,
-        "y": 930,
+        "x": 1350,
+        "y": 791,
         "w": 5,
         "h": 34
       },
@@ -107,8 +107,8 @@
     },
     "fabrica_moll 5.aseprite": {
       "frame": {
-        "x": 958,
-        "y": 751,
+        "x": 1269,
+        "y": 0,
         "w": 28,
         "h": 160
       },
@@ -128,8 +128,8 @@
     },
     "fabrica_moll 6.aseprite": {
       "frame": {
-        "x": 986,
-        "y": 751,
+        "x": 1297,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -149,8 +149,8 @@
     },
     "fabrica_moll 7.aseprite": {
       "frame": {
-        "x": 456,
-        "y": 930,
+        "x": 0,
+        "y": 791,
         "w": 419,
         "h": 89
       },
@@ -170,18 +170,18 @@
     },
     "fabrica_moll 8.aseprite": {
       "frame": {
-        "x": 1777,
-        "y": 557,
+        "x": 913,
+        "y": 656,
         "w": 482,
-        "h": 180
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 482,
-        "h": 180
+        "h": 121
       },
       "sourceSize": {
         "w": 640,
@@ -191,18 +191,18 @@
     },
     "fabrica_moll 9.aseprite": {
       "frame": {
-        "x": 2259,
-        "y": 557,
+        "x": 1395,
+        "y": 656,
         "w": 479,
-        "h": 180
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 161,
-        "y": 1,
+        "y": 60,
         "w": 479,
-        "h": 180
+        "h": 121
       },
       "sourceSize": {
         "w": 640,
@@ -212,18 +212,18 @@
     },
     "fabrica_moll 10.aseprite": {
       "frame": {
-        "x": 2738,
-        "y": 557,
-        "w": 484,
-        "h": 180
+        "x": 1874,
+        "y": 656,
+        "w": 483,
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 156,
-        "y": 1,
-        "w": 484,
-        "h": 180
+        "x": 157,
+        "y": 60,
+        "w": 483,
+        "h": 121
       },
       "sourceSize": {
         "w": 640,
@@ -233,18 +233,18 @@
     },
     "fabrica_moll 11.aseprite": {
       "frame": {
-        "x": 1296,
-        "y": 557,
+        "x": 432,
+        "y": 656,
         "w": 481,
-        "h": 193
+        "h": 134
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
-        "y": 1,
+        "y": 60,
         "w": 481,
-        "h": 193
+        "h": 134
       },
       "sourceSize": {
         "w": 640,
@@ -254,18 +254,18 @@
     },
     "fabrica_moll 12.aseprite": {
       "frame": {
-        "x": 2364,
-        "y": 360,
+        "x": 1886,
+        "y": 518,
         "w": 434,
-        "h": 194
+        "h": 135
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
-        "y": 1,
+        "y": 60,
         "w": 434,
-        "h": 194
+        "h": 135
       },
       "sourceSize": {
         "w": 640,
@@ -275,18 +275,18 @@
     },
     "fabrica_moll 13.aseprite": {
       "frame": {
-        "x": 2798,
-        "y": 360,
-        "w": 434,
-        "h": 194
+        "x": 2320,
+        "y": 518,
+        "w": 430,
+        "h": 135
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
-        "w": 434,
-        "h": 194
+        "y": 60,
+        "w": 430,
+        "h": 135
       },
       "sourceSize": {
         "w": 640,
@@ -296,18 +296,18 @@
     },
     "fabrica_moll 14.aseprite": {
       "frame": {
-        "x": 3232,
-        "y": 360,
-        "w": 434,
-        "h": 194
+        "x": 2750,
+        "y": 518,
+        "w": 431,
+        "h": 135
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
-        "w": 434,
-        "h": 194
+        "y": 60,
+        "w": 431,
+        "h": 135
       },
       "sourceSize": {
         "w": 640,
@@ -317,18 +317,18 @@
     },
     "fabrica_moll 15.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 557,
-        "w": 434,
-        "h": 194
+        "x": 3181,
+        "y": 518,
+        "w": 432,
+        "h": 135
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
-        "w": 434,
-        "h": 194
+        "y": 60,
+        "w": 432,
+        "h": 135
       },
       "sourceSize": {
         "w": 640,
@@ -338,18 +338,18 @@
     },
     "fabrica_moll 16.aseprite": {
       "frame": {
-        "x": 434,
-        "y": 557,
-        "w": 428,
-        "h": 194
+        "x": 3613,
+        "y": 518,
+        "w": 425,
+        "h": 135
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 162,
-        "y": 1,
-        "w": 428,
-        "h": 194
+        "y": 60,
+        "w": 425,
+        "h": 135
       },
       "sourceSize": {
         "w": 640,
@@ -359,18 +359,18 @@
     },
     "fabrica_moll 17.aseprite": {
       "frame": {
-        "x": 862,
-        "y": 557,
-        "w": 434,
-        "h": 194
+        "x": 0,
+        "y": 656,
+        "w": 432,
+        "h": 135
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
-        "w": 434,
-        "h": 194
+        "y": 60,
+        "w": 432,
+        "h": 135
       },
       "sourceSize": {
         "w": 640,
@@ -380,18 +380,18 @@
     },
     "fabrica_moll 18.aseprite": {
       "frame": {
-        "x": 1426,
-        "y": 360,
+        "x": 948,
+        "y": 518,
         "w": 467,
-        "h": 195
+        "h": 136
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 159,
-        "y": 1,
+        "y": 60,
         "w": 467,
-        "h": 195
+        "h": 136
       },
       "sourceSize": {
         "w": 640,
@@ -401,18 +401,18 @@
     },
     "fabrica_moll 19.aseprite": {
       "frame": {
-        "x": 1893,
-        "y": 360,
+        "x": 1415,
+        "y": 518,
         "w": 471,
-        "h": 195
+        "h": 136
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 471,
-        "h": 195
+        "h": 136
       },
       "sourceSize": {
         "w": 640,
@@ -422,18 +422,18 @@
     },
     "fabrica_moll 20.aseprite": {
       "frame": {
-        "x": 955,
-        "y": 360,
+        "x": 477,
+        "y": 518,
         "w": 471,
-        "h": 196
+        "h": 137
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 471,
-        "h": 196
+        "h": 137
       },
       "sourceSize": {
         "w": 640,
@@ -443,18 +443,18 @@
     },
     "fabrica_moll 21.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 3161,
         "y": 360,
         "w": 478,
-        "h": 197
+        "h": 138
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 478,
-        "h": 197
+        "h": 138
       },
       "sourceSize": {
         "w": 640,
@@ -464,18 +464,18 @@
     },
     "fabrica_moll 22.aseprite": {
       "frame": {
-        "x": 478,
-        "y": 360,
+        "x": 0,
+        "y": 518,
         "w": 477,
-        "h": 197
+        "h": 138
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
-        "y": 1,
+        "y": 60,
         "w": 477,
-        "h": 197
+        "h": 138
       },
       "sourceSize": {
         "w": 640,
@@ -485,18 +485,18 @@
     },
     "fabrica_moll 23.aseprite": {
       "frame": {
-        "x": 3191,
-        "y": 0,
+        "x": 2682,
+        "y": 360,
         "w": 479,
-        "h": 198
+        "h": 139
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
-        "y": 1,
+        "y": 60,
         "w": 479,
-        "h": 198
+        "h": 139
       },
       "sourceSize": {
         "w": 640,
@@ -506,18 +506,18 @@
     },
     "fabrica_moll 24.aseprite": {
       "frame": {
-        "x": 1269,
-        "y": 0,
+        "x": 760,
+        "y": 360,
         "w": 481,
-        "h": 199
+        "h": 140
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
-        "y": 1,
+        "y": 60,
         "w": 481,
-        "h": 199
+        "h": 140
       },
       "sourceSize": {
         "w": 640,
@@ -527,18 +527,18 @@
     },
     "fabrica_moll 25.aseprite": {
       "frame": {
-        "x": 1750,
-        "y": 0,
+        "x": 1241,
+        "y": 360,
         "w": 483,
-        "h": 199
+        "h": 140
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
-        "y": 1,
+        "y": 60,
         "w": 483,
-        "h": 199
+        "h": 140
       },
       "sourceSize": {
         "w": 640,
@@ -548,18 +548,18 @@
     },
     "fabrica_moll 26.aseprite": {
       "frame": {
-        "x": 2233,
-        "y": 0,
+        "x": 1724,
+        "y": 360,
         "w": 484,
-        "h": 199
+        "h": 140
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 484,
-        "h": 199
+        "h": 140
       },
       "sourceSize": {
         "w": 640,
@@ -569,18 +569,18 @@
     },
     "fabrica_moll 27.aseprite": {
       "frame": {
-        "x": 2717,
-        "y": 0,
+        "x": 2208,
+        "y": 360,
         "w": 474,
-        "h": 199
+        "h": 140
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 164,
-        "y": 1,
+        "y": 60,
         "w": 474,
-        "h": 199
+        "h": 140
       },
       "sourceSize": {
         "w": 640,
@@ -590,18 +590,18 @@
     },
     "fabrica_moll 28.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 751,
+        "x": 2835,
+        "y": 656,
         "w": 480,
-        "h": 179
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 480,
-        "h": 179
+        "h": 120
       },
       "sourceSize": {
         "w": 640,
@@ -611,18 +611,18 @@
     },
     "fabrica_moll 29.aseprite": {
       "frame": {
-        "x": 480,
-        "y": 751,
+        "x": 3315,
+        "y": 656,
         "w": 478,
-        "h": 179
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 478,
-        "h": 179
+        "h": 120
       },
       "sourceSize": {
         "w": 640,
@@ -632,18 +632,18 @@
     },
     "fabrica_moll 30.aseprite": {
       "frame": {
-        "x": 3222,
-        "y": 557,
+        "x": 2357,
+        "y": 656,
         "w": 478,
-        "h": 180
+        "h": 121
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
-        "y": 1,
+        "y": 60,
         "w": 478,
-        "h": 180
+        "h": 121
       },
       "sourceSize": {
         "w": 640,
@@ -653,8 +653,8 @@
     },
     "fabrica_moll 31.aseprite": {
       "frame": {
-        "x": 972,
-        "y": 930,
+        "x": 516,
+        "y": 791,
         "w": 51,
         "h": 86
       },
@@ -674,8 +674,8 @@
     },
     "fabrica_moll 32.aseprite": {
       "frame": {
-        "x": 1023,
-        "y": 930,
+        "x": 567,
+        "y": 791,
         "w": 51,
         "h": 86
       },
@@ -695,8 +695,8 @@
     },
     "fabrica_moll 33.aseprite": {
       "frame": {
-        "x": 1074,
-        "y": 930,
+        "x": 618,
+        "y": 791,
         "w": 51,
         "h": 86
       },
@@ -716,8 +716,8 @@
     },
     "fabrica_moll 34.aseprite": {
       "frame": {
-        "x": 875,
-        "y": 930,
+        "x": 419,
+        "y": 791,
         "w": 51,
         "h": 89
       },
@@ -737,8 +737,8 @@
     },
     "fabrica_moll 35.aseprite": {
       "frame": {
-        "x": 926,
-        "y": 930,
+        "x": 470,
+        "y": 791,
         "w": 46,
         "h": 87
       },
@@ -758,8 +758,8 @@
     },
     "fabrica_moll 36.aseprite": {
       "frame": {
-        "x": 1166,
-        "y": 930,
+        "x": 710,
+        "y": 791,
         "w": 43,
         "h": 84
       },
@@ -779,8 +779,8 @@
     },
     "fabrica_moll 37.aseprite": {
       "frame": {
-        "x": 1125,
-        "y": 930,
+        "x": 669,
+        "y": 791,
         "w": 41,
         "h": 86
       },
@@ -800,8 +800,8 @@
     },
     "fabrica_moll 38.aseprite": {
       "frame": {
-        "x": 1209,
-        "y": 930,
+        "x": 753,
+        "y": 791,
         "w": 36,
         "h": 84
       },
@@ -821,8 +821,8 @@
     },
     "fabrica_moll 39.aseprite": {
       "frame": {
-        "x": 1280,
-        "y": 930,
+        "x": 824,
+        "y": 791,
         "w": 35,
         "h": 83
       },
@@ -842,8 +842,8 @@
     },
     "fabrica_moll 40.aseprite": {
       "frame": {
-        "x": 1245,
-        "y": 930,
+        "x": 789,
+        "y": 791,
         "w": 35,
         "h": 84
       },
@@ -863,8 +863,8 @@
     },
     "fabrica_moll 41.aseprite": {
       "frame": {
-        "x": 1315,
-        "y": 930,
+        "x": 859,
+        "y": 791,
         "w": 36,
         "h": 82
       },
@@ -884,8 +884,8 @@
     },
     "fabrica_moll 42.aseprite": {
       "frame": {
-        "x": 1351,
-        "y": 930,
+        "x": 895,
+        "y": 791,
         "w": 37,
         "h": 76
       },
@@ -905,8 +905,8 @@
     },
     "fabrica_moll 43.aseprite": {
       "frame": {
-        "x": 1388,
-        "y": 930,
+        "x": 932,
+        "y": 791,
         "w": 37,
         "h": 65
       },
@@ -926,8 +926,8 @@
     },
     "fabrica_moll 44.aseprite": {
       "frame": {
-        "x": 1425,
-        "y": 930,
+        "x": 969,
+        "y": 791,
         "w": 38,
         "h": 57
       },
@@ -947,8 +947,8 @@
     },
     "fabrica_moll 45.aseprite": {
       "frame": {
-        "x": 1636,
-        "y": 930,
+        "x": 1180,
+        "y": 791,
         "w": 35,
         "h": 42
       },
@@ -968,8 +968,8 @@
     },
     "fabrica_moll 46.aseprite": {
       "frame": {
-        "x": 1671,
-        "y": 930,
+        "x": 1215,
+        "y": 791,
         "w": 35,
         "h": 42
       },
@@ -989,8 +989,8 @@
     },
     "fabrica_moll 47.aseprite": {
       "frame": {
-        "x": 1706,
-        "y": 930,
+        "x": 1250,
+        "y": 791,
         "w": 35,
         "h": 42
       },
@@ -1010,8 +1010,8 @@
     },
     "fabrica_moll 48.aseprite": {
       "frame": {
-        "x": 1741,
-        "y": 930,
+        "x": 1285,
+        "y": 791,
         "w": 27,
         "h": 42
       },
@@ -1031,8 +1031,8 @@
     },
     "fabrica_moll 49.aseprite": {
       "frame": {
-        "x": 1768,
-        "y": 930,
+        "x": 1312,
+        "y": 791,
         "w": 19,
         "h": 42
       },
@@ -1052,8 +1052,8 @@
     },
     "fabrica_moll 50.aseprite": {
       "frame": {
-        "x": 1787,
-        "y": 930,
+        "x": 1331,
+        "y": 791,
         "w": 19,
         "h": 42
       },
@@ -1073,8 +1073,8 @@
     },
     "fabrica_moll 51.aseprite": {
       "frame": {
-        "x": 2107,
-        "y": 930,
+        "x": 1651,
+        "y": 791,
         "w": 1,
         "h": 1
       },
@@ -1094,8 +1094,8 @@
     },
     "fabrica_moll 52.aseprite": {
       "frame": {
-        "x": 2107,
-        "y": 930,
+        "x": 1651,
+        "y": 791,
         "w": 1,
         "h": 1
       },
@@ -1115,8 +1115,8 @@
     },
     "fabrica_moll 53.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 930,
+        "x": 456,
+        "y": 360,
         "w": 152,
         "h": 142
       },
@@ -1136,8 +1136,8 @@
     },
     "fabrica_moll 54.aseprite": {
       "frame": {
-        "x": 152,
-        "y": 930,
+        "x": 608,
+        "y": 360,
         "w": 152,
         "h": 142
       },
@@ -1157,10 +1157,10 @@
     },
     "fabrica_moll 55.aseprite": {
       "frame": {
-        "x": 304,
-        "y": 930,
+        "x": 0,
+        "y": 360,
         "w": 152,
-        "h": 142
+        "h": 158
       },
       "rotated": false,
       "trimmed": true,
@@ -1168,7 +1168,7 @@
         "x": 438,
         "y": 1,
         "w": 152,
-        "h": 142
+        "h": 158
       },
       "sourceSize": {
         "w": 640,
@@ -1178,8 +1178,8 @@
     },
     "fabrica_moll 56.aseprite": {
       "frame": {
-        "x": 3446,
-        "y": 751,
+        "x": 152,
+        "y": 360,
         "w": 152,
         "h": 158
       },
@@ -1199,8 +1199,8 @@
     },
     "fabrica_moll 57.aseprite": {
       "frame": {
-        "x": 3598,
-        "y": 751,
+        "x": 304,
+        "y": 360,
         "w": 152,
         "h": 158
       },
@@ -1220,50 +1220,8 @@
     },
     "fabrica_moll 58.aseprite": {
       "frame": {
-        "x": 3750,
-        "y": 751,
-        "w": 152,
-        "h": 158
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 438,
-        "y": 1,
-        "w": 152,
-        "h": 158
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "fabrica_moll 59.aseprite": {
-      "frame": {
-        "x": 3902,
-        "y": 751,
-        "w": 152,
-        "h": 158
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 438,
-        "y": 1,
-        "w": 152,
-        "h": 158
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "fabrica_moll 60.aseprite": {
-      "frame": {
-        "x": 1138,
-        "y": 751,
+        "x": 1449,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1273,6 +1231,48 @@
         "x": 438,
         "y": 1,
         "w": 152,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_moll 59.aseprite": {
+      "frame": {
+        "x": 1601,
+        "y": 0,
+        "w": 152,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 438,
+        "y": 1,
+        "w": 152,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_moll 60.aseprite": {
+      "frame": {
+        "x": 1753,
+        "y": 0,
+        "w": 156,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 434,
+        "y": 1,
+        "w": 156,
         "h": 160
       },
       "sourceSize": {
@@ -1283,8 +1283,8 @@
     },
     "fabrica_moll 61.aseprite": {
       "frame": {
-        "x": 1290,
-        "y": 751,
+        "x": 1909,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1304,8 +1304,8 @@
     },
     "fabrica_moll 62.aseprite": {
       "frame": {
-        "x": 1442,
-        "y": 751,
+        "x": 2061,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1325,8 +1325,8 @@
     },
     "fabrica_moll 63.aseprite": {
       "frame": {
-        "x": 1594,
-        "y": 751,
+        "x": 2213,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1346,8 +1346,8 @@
     },
     "fabrica_moll 64.aseprite": {
       "frame": {
-        "x": 1746,
-        "y": 751,
+        "x": 2365,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1367,8 +1367,8 @@
     },
     "fabrica_moll 65.aseprite": {
       "frame": {
-        "x": 1898,
-        "y": 751,
+        "x": 2517,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1388,8 +1388,8 @@
     },
     "fabrica_moll 66.aseprite": {
       "frame": {
-        "x": 2050,
-        "y": 751,
+        "x": 2669,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1409,8 +1409,8 @@
     },
     "fabrica_moll 67.aseprite": {
       "frame": {
-        "x": 2202,
-        "y": 751,
+        "x": 2821,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1430,8 +1430,8 @@
     },
     "fabrica_moll 68.aseprite": {
       "frame": {
-        "x": 2354,
-        "y": 751,
+        "x": 2973,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1451,8 +1451,8 @@
     },
     "fabrica_moll 69.aseprite": {
       "frame": {
-        "x": 2506,
-        "y": 751,
+        "x": 3125,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1472,8 +1472,8 @@
     },
     "fabrica_moll 70.aseprite": {
       "frame": {
-        "x": 2658,
-        "y": 751,
+        "x": 3277,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1493,8 +1493,8 @@
     },
     "fabrica_moll 71.aseprite": {
       "frame": {
-        "x": 2810,
-        "y": 751,
+        "x": 3429,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1514,8 +1514,8 @@
     },
     "fabrica_moll 72.aseprite": {
       "frame": {
-        "x": 2962,
-        "y": 751,
+        "x": 3581,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1535,8 +1535,8 @@
     },
     "fabrica_moll 73.aseprite": {
       "frame": {
-        "x": 3114,
-        "y": 751,
+        "x": 3733,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1556,8 +1556,8 @@
     },
     "fabrica_moll 74.aseprite": {
       "frame": {
-        "x": 3266,
-        "y": 751,
+        "x": 3885,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1577,8 +1577,8 @@
     },
     "fabrica_moll 75.aseprite": {
       "frame": {
-        "x": 986,
-        "y": 751,
+        "x": 1297,
+        "y": 0,
         "w": 152,
         "h": 160
       },
@@ -1598,8 +1598,8 @@
     },
     "fabrica_moll 76.aseprite": {
       "frame": {
-        "x": 1463,
-        "y": 930,
+        "x": 1007,
+        "y": 791,
         "w": 38,
         "h": 47
       },
@@ -1619,8 +1619,8 @@
     },
     "fabrica_moll 77.aseprite": {
       "frame": {
-        "x": 1501,
-        "y": 930,
+        "x": 1045,
+        "y": 791,
         "w": 135,
         "h": 46
       },
@@ -1640,8 +1640,8 @@
     },
     "fabrica_moll 78.aseprite": {
       "frame": {
-        "x": 3418,
-        "y": 751,
+        "x": 4037,
+        "y": 0,
         "w": 28,
         "h": 160
       },
@@ -1687,8 +1687,8 @@
     "image": "fabrica_moll.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4054,
-      "h": 1072
+      "w": 4065,
+      "h": 880
     },
     "scale": "1",
     "frameTags": [

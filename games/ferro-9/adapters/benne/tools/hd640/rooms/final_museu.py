@@ -267,7 +267,7 @@ def expositor(e):
 
 def cordo(e):
     """El cordó de vellut entre pals de llautó, davant la foto: el primer pla."""
-    pals = [(-160.0, 220.0), (-5.0, 290.0), (95.0, 340.0)]
+    pals = [(-160.0, 220.0), (-5.0, 290.0), (42.0, 313.0)]     # (l'últim, abans del banc: hi semblava clavat; 633)
     for x, z in pals:
         e.tub('cordo', (x, 0, z), (x, 4, z), 11.0, GOLD, 2.4, llum_dir=(-0.4, -1.0))
         e.tub('cordo', (x, 4, z), (x, 92, z), 3.2, GOLD, 3.0, llum_dir=(-0.4, -1.0))

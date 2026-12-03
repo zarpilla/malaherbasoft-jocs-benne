@@ -13,7 +13,7 @@
   },
   "talkPoint": {
     "x": 36,
-    "y": 0
+    "y": -49
   },
   "feet": {
     "x": 36,
@@ -48,6 +48,14 @@
       "loop": true,
       "frameDuration": 140
     },
+    "PlacaIdleD": {
+      "loop": true,
+      "frameDuration": 250
+    },
+    "PlacaTalkD": {
+      "loop": true,
+      "frameDuration": 140
+    },
     "IdleL": {
       "loop": true,
       "frameDuration": 250
@@ -56,11 +64,27 @@
       "loop": true,
       "frameDuration": 140
     },
+    "PlacaIdleL": {
+      "loop": true,
+      "frameDuration": 250
+    },
+    "PlacaTalkL": {
+      "loop": true,
+      "frameDuration": 140
+    },
     "IdleU": {
       "loop": true,
       "frameDuration": 250
     },
     "TalkU": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "PlacaIdleU": {
+      "loop": true,
+      "frameDuration": 250
+    },
+    "PlacaTalkU": {
       "loop": true,
       "frameDuration": 140
     }

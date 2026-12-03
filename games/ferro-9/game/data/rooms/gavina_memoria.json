@@ -21,9 +21,13 @@
             {
               "who": "vet",
               "walk": {
-                "x": 200,
-                "y": 252
+                "x": 208,
+                "y": 200
               }
+            },
+            {
+              "who": "vet",
+              "face": "R"
             }
           ]
         },
@@ -231,11 +235,32 @@
             {
               "who": "player",
               "text": "sala.gavina_memoria.vitrina.obrir1",
-              "sound": "clac"
+              "sound": "clac",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "prop": "vitrina_oberta",
+                  "visible": false
+                }
+              ]
             },
             {
               "who": "player",
-              "text": "sala.gavina_memoria.vitrina.obrir2"
+              "text": "sala.gavina_memoria.vitrina.obrir2",
+              "stage": [
+                {
+                  "prop": "vitrina_oberta",
+                  "visible": true,
+                  "hold": 0.6
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -512,12 +537,30 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.gavina_memoria.cargol_vell.placa1"
+              "text": "sala.gavina_memoria.cargol_vell.placa1",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "cargol_vell",
               "text": "sala.gavina_memoria.cargol_vell.placa2",
-              "sound": "consola"
+              "sound": "consola",
+              "stage": [
+                {
+                  "who": "cargol_vell",
+                  "roba": true
+                }
+              ]
             },
             {
               "who": "cargol_vell",
@@ -674,6 +717,16 @@
       "visibleIf": {
         "flag": "vitrina_oberta",
         "is": false
+      }
+    },
+    "porta_passadis_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "vitrina_oberta": {
+      "visibleIf": {
+        "flag": "vitrina_oberta"
       }
     }
   }

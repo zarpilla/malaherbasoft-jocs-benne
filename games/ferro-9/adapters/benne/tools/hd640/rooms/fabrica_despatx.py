@@ -27,6 +27,7 @@ from PIL import Image
 from hd.pix import Canvas, Light, W, H, hr, mix, WALNUT, GREEN, FLOOR, GOLD, RED, NAVY, PAPER, IRON, LAMPG
 from hd640.rooms import fabrica_despatx_pla_comu as PL
 from hd640.rooms.fabrica_calderes_pla_comu import frame_diff
+from hd640.retol import porta_oberta
 from hd640.tres_d import Camera, Escena, Llum
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
@@ -112,13 +113,13 @@ def _mobles(obert=False):
     calaix del pany estirat."""
     cv = Canvas(light=_tex_light(), transparent=True)
     PL.desk(cv, obert)
-    PL.lectern(cv)
     PL.shelves(cv)
     img = cv.img
     for y in range(PL.FLOOR_Y, H):                                   # (l'ombra de l'escriptori al terra: la fa el món)
         for x in range(W):
             img.putpixel((x, y), (0, 0, 0, 0))
-    return img
+    PL.lectern(cv)                                                   # (després: el peu també és sota el terra del pla)
+    return cv.img
 
 
 DESK_FRONT = (355, 161, 492, 205)                  # el davant de l'escriptori, amb els calaixos i el pany
@@ -213,7 +214,7 @@ def _rug_pt(lx, y, lz):
     return (cx + lx * c - lz * s, y, cz + lx * s + lz * c)
 
 
-def escena(cv, tex=None, obert=False):
+def escena(cv, tex=None, obert=False, porta=False):
     """Tota la sala, de lluny a prop. → l'Escena (qui ha pintat què). `obert`: el calaix del pany, estirat."""
     e = Escena(cv, CAM, LLUMS, ambient=-0.45)
     zn = CAM.pos[2] + 60
@@ -224,6 +225,9 @@ def escena(cv, tex=None, obert=False):
     e.quad('paret_esq_prop', (0, HW, zn), (0, HW, ZW - XL), (0, 0, ZW - XL), (0, 0, zn), ramp=GREEN,
            lvl=lambda s, t, P: _paper(s, t, P) if 20 <= t < 142 else 0)
     e.quad('paret_esq', (0, HW, ZW - XL), (0, HW, ZW), (0, 0, ZW), (0, 0, ZW - XL), tex=(paret, (0, 0, XL, HW)))
+    if porta:                                                      # (decorat; tasca 654) la llum del magatzem
+        porta_oberta(e, (0.4, _wz(16)), (0.4, _wz(72)), _y(89), (-1, 0), fosc=1.4,
+                     fons=((10, 7, 7), (28, 18, 14), (56, 36, 22), (96, 64, 36)))
     # la paret del fons (z = 300): el dibuix pla (x 240..640) i, a la dreta, més paper pintat
     e.quad('paret_fons', (0, HW, ZW), (W - XL, HW, ZW), (W - XL, 0, ZW), (0, 0, ZW), tex=(paret, (XL, 0, W, HW)))
     e.quad('paret_fons_dreta', (W - XL, HW, ZW), (XR, HW, ZW), (XR, 0, ZW), (W - XL, 0, ZW), ramp=GREEN,
@@ -366,10 +370,10 @@ def fbm_pel(s, t):
 
 # ─── Composició ─────────────────────────────────────────────────────────────
 
-def _render(tex=None, obert=False):
+def _render(tex=None, obert=False, porta=False):
     cv = Canvas(light=LIGHT)
     cv.S = 1                                                       # (tres_d: un píxel de sala per píxel real)
-    e = escena(cv, tex, obert)
+    e = escena(cv, tex, obert, porta)
     cv.rect(0, BOTTOM + 1, W - 1, H - 1, [(0, 0, 0)], 0, lit=0)    # la barra de verbs: negre
     return cv.img, e
 
@@ -391,7 +395,12 @@ def _calaix_prop(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {'calaix_obert': _calaix_prop}
+def _porta_prop(cv):
+    cv.img.alpha_composite(frame_diff(_render(porta=True)[0], _base()[0]))
+    cv.P = cv.img.load()
+
+
+PROPS = {'calaix_obert': _calaix_prop, 'porta_magatzem_oberta': _porta_prop}
 
 
 # ─── Animació: el fum, les estrelles, els forns i la pols al raig de la lluna ─
@@ -540,9 +549,9 @@ GEOMETRIA = {
     'things': {
         'porta_magatzem': {'rect': _rect_mon((0, _DOOR[2], _DOOR[0]), (0, 0, _DOOR[1])), 'walk': _p(40, (_DOOR[0] + _DOOR[1]) / 2)},
         'retrat': {'rect': _rect_mon((_PORTRAIT[0], _PORTRAIT[3], ZW), (_PORTRAIT[1], _PORTRAIT[2], ZW)), 'walk': _p(80, 250)},
-        'calaix': {'rect': _calaix(), 'walk': _p(DESK[0] + 6, DESK[1] - 48)},
-        'expedient_sic': {'rect': _expedient(), 'walk': _p(DESK[0] - 6, DESK[1] - 46)},
-        'llibre_inventari': {'rect': _llibre(), 'walk': _p(LECT[0] - 10, LECT[1] - 34)},
+        'calaix': {'rect': _calaix(), 'walk': _p(DESK[0] + 6, DESK[1] - 64)},
+        'expedient_sic': {'rect': _expedient(), 'walk': _p(DESK[0] - 6, DESK[1] - 64)},
+        'llibre_inventari': {'rect': _llibre(), 'walk': _p(LECT[0] - 40, LECT[1] - 12)},
     },
     'spawns': {'iri': _p(46, 120)},
     'walkable': _WALK,

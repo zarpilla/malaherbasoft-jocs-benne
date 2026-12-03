@@ -553,14 +553,7 @@ def bg(cv, t=0.0, arrencat=False):
     cv.hline(OPEN_X0 - 5, OPEN_X1 + 5, OPEN_TOP - 1, HULL, 0.4)
     for x in range(OPEN_X0 + 6, OPEN_X1 - 4, 37):
         rivet(cv, x, OPEN_TOP - 4, HULL, 2.8)
-    # rètol del mòdul sobre l'obertura
-    s = 'MÒDUL C'
-    tw = text_w(s)
-    cv.rect(312 - tw // 2 - 5, 1, 312 + tw - tw // 2 + 4, 13, SIGN, lambda x, y: 3.0 - (y - 1) * 0.04, 0.3)
-    cv.hline(312 - tw // 2 - 5, 312 + tw - tw // 2 + 4, 13, SIGN, 1.6, 0.3)
-    for sx in (312 - tw // 2 - 3, 312 + tw - tw // 2 + 2):
-        cv.put(sx, 3, SIGN, 1.4, 0.3)                                    # cargols del rètol
-    text(cv, 312 - tw // 2, 5, s, HULL, 1.0, 0.1)
+    # (el rètol del mòdul, MÒDUL C, el posa gavina_passadis.py)
     # safata de cables al llarg del sostre
     for x in range(0, W):
         if OPEN_X0 - 5 <= x <= OPEN_X1 + 5:
@@ -691,9 +684,9 @@ def bg(cv, t=0.0, arrencat=False):
     if not strip_off:
         cv.glow(499, 34, 53, (200, 235, 255), 0.35)
 
-    # Cartell del reciclatge (432..547 × 36..88): somriure, fletxa cap al fons. Més amunt i més estret que abans, perquè
+    # Cartell del reciclatge (436..543 × 36..74): somriure, fletxa cap al fons. Més amunt i més estret que abans, perquè
     # el rètol de la Sala de la Memòria hi càpiga a sota amb marc propi i no toqui la càmera.
-    PX0, PY0, PX1, PY1 = 436, 38, 543, 85
+    PX0, PY0, PX1, PY1 = 436, 36, 543, 74
     # Amb `arrencat` (decorat), la Vet n'ha arrencat un tros del marge: el cantó de baix a l'esquerra, amb l'esquinç
     # en ziga-zaga, i la cinta d'aquell cantó se n'ha anat amb el paper.
     def tros(x, y):
@@ -714,17 +707,16 @@ def bg(cv, t=0.0, arrencat=False):
                 lvl -= 0.6
             cv.put(x, y, SIGN, lvl, 0.4)
     cv.rect(PX0, PY0, PX1, PY0 + 10, CORPG, lambda x, y: 2.5 + (0.6 if y == PY0 else 0) - (0.5 if y == PY0 + 10 else 0), 0)
-    text(cv, PX0 + 8, PY0 + 2, 'RECICLATGE', SIGN, 4.5, 0.0)
-    smile(cv, 470, 65, 13)
-    # fletxa gran cap a l'esquerra (cap al passadís)
-    for y in range(59, 72):
-        k = abs(y - 65)
-        for x in range(491 + round(k * 1.7), 516):
-            cv.put(x, y, CORPG, 2.5 + (1 if y < 63 else 0) - (0.6 if y == 71 else 0), 0)
-    for y in range(61, 70):
-        for x in range(512, 536):
-            cv.put(x, y, CORPG, 2.5 + (1 if y < 64 else 0) - (0.6 if y == 69 else 0), 0)
-    text(cv, 496, 75, 'PER AQUÍ', HULL, 1.4, 0.2)
+    # (els textos dels rètols els escriu la sala, a la mida de la pantalla: hd640/retol.py)
+    smile(cv, 458, 60, 11)
+    # fletxa gran cap a la dreta, com la diu la Vet («RECICLATGE →»)
+    for y in range(49, 60):
+        k = abs(y - 54)
+        for x in range(514, 535 - round(k * 1.9)):
+            cv.put(x, y, CORPG, 2.5 + (1 if y < 53 else 0) - (0.6 if y == 59 else 0), 0)
+    for y in range(51, 58):
+        for x in range(482, 515):
+            cv.put(x, y, CORPG, 2.5 + (1 if y < 53 else 0) - (0.6 if y == 57 else 0), 0)
     # les puntes de cinta adhesiva
     for x, y in ((PX0 - 1, PY0 - 1), (PX1 - 3, PY0 - 1), (PX0 - 1, PY1 - 3), (PX1 - 3, PY1 - 3)):
         if tros(x + 2, y + 2):
@@ -772,12 +764,12 @@ def bg(cv, t=0.0, arrencat=False):
     cv.line(588, 18, 627, 18, HULL, 1.4)
     cv.darken(552, 41, 592, 45, 0.35)
 
-    # Porta de la Sala de la Memòria (472..539 × 101..205): porta enretirada amb rètol
-    MX0, MX1, MT = 480, 529, 127
-    cv.rect(472, 117, 537, WALL_B, HULL, lambda x, y: 3.6 if x <= 475 else (1.2 if x >= 534 else 2.8))
-    cv.rect(476, 124, 533, WALL_B, HULL, 0.5, 0.4)                              # bruna de l'obertura
+    # Porta de la Sala de la Memòria (472..539 × 76..205): porta enretirada amb rètol
+    MX0, MX1, MT = 480, 529, 94
+    cv.rect(472, 88, 537, WALL_B, HULL, lambda x, y: 3.6 if x <= 475 else (1.2 if x >= 534 else 2.8))
+    cv.rect(476, 91, 533, WALL_B, HULL, 0.5, 0.4)                              # bruna de l'obertura
     for x in range(476, 480):                                                  # brancal il·luminat (perspectiva)
-        cv.vline(x, 124, WALL_B, HULL, 2.6 - (x - 476) * 0.35)
+        cv.vline(x, 91, WALL_B, HULL, 2.6 - (x - 476) * 0.35)
     for y in range(MT, FLOOR_Y):
         for x in range(MX0, MX1 + 1):
             u = (x - MX0) / (MX1 - MX0)
@@ -786,25 +778,16 @@ def bg(cv, t=0.0, arrencat=False):
                 lvl = 0.8                                                     # porta corredissa de dues fulles
             elif abs(x - (MX0 + MX1) / 2 - 1) < 0.6:
                 lvl += 0.6
-            if 160 <= y <= 161:
-                lvl += 0.8 if y == 160 else -0.6
+            if 140 <= y <= 141:
+                lvl += 0.8 if y == 140 else -0.6
             if y < MT + 2:
                 lvl -= 0.8                                                    # ombra de la llinda
             cv.put(x, y, PANEL, lvl, 0.6)
     for hx in (501, 510):                                                     # nanses empotrades
-        cv.rect(hx, 170, hx + 1, 182, PANEL, 1.2, 0.6)
+        cv.rect(hx, 148, hx + 1, 164, PANEL, 1.2, 0.6)
     # rètol lluminós «SALA DE LA MEMÒRIA» amb el somriure
-    # (caixa de llum pròpia, penjada a la paret per sobre del marc de la porta, amb dos suports)
-    for sx in (482, 527):
-        cv.rect(sx, 115, sx + 1, 117, HULL, 1.2)
-    cv.rect(473, 88, 537, 115, HULL, lambda x, y: 1.0 if y == 115 or x == 537 else 2.0)
-    cv.rect(475, 90, 535, 113, SIGN, 4.2, 0.2)
-    cv.hline(475, 535, 90, SIGN, 5.0, 0)
-    cv.hline(475, 535, 113, SIGN, 2.6, 0)
-    text(cv, 479, 92, 'SALA DE LA', CORPG, 1.6, 0.0)
-    text(cv, 479, 103, 'MEMÒRIA', CORPG, 1.6, 0.0)
-    smile(cv, 526, 107, 4, lit=0, lvl=3.8)
-    cv.glow(504, 102, 27, (220, 250, 240), 0.3)
+    # (l'escriu la sala, a sobre del marc)
+    cv.glow(504, 82, 27, (220, 250, 240), 0.3)
     # control d'accés (tancat: vermell)
     cv.rect(541, 149, 549, 165, HULL, lambda x, y: 1.0 if x == 549 else (4.2 if x == 541 else 3.2))
     cv.rect(543, 153, 547, 157, ALARM, lambda x, y: 3.8 if y < 155 else 3.2, 0)

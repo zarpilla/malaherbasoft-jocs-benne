@@ -23,18 +23,18 @@
     },
     "fabrica_calderes 1.aseprite": {
       "frame": {
-        "x": 4010,
-        "y": 0,
-        "w": 37,
-        "h": 33
+        "x": 137,
+        "y": 360,
+        "w": 26,
+        "h": 21
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 387,
-        "y": 190,
-        "w": 37,
-        "h": 33
+        "x": 392,
+        "y": 200,
+        "w": 26,
+        "h": 21
       },
       "sourceSize": {
         "w": 640,
@@ -65,6 +65,90 @@
     },
     "fabrica_calderes 3.aseprite": {
       "frame": {
+        "x": 109,
+        "y": 360,
+        "w": 28,
+        "h": 27
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 368,
+        "y": 124,
+        "w": 28,
+        "h": 27
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_calderes 4.aseprite": {
+      "frame": {
+        "x": 3840,
+        "y": 0,
+        "w": 62,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 68,
+        "y": 50,
+        "w": 62,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_calderes 5.aseprite": {
+      "frame": {
+        "x": 3931,
+        "y": 0,
+        "w": 51,
+        "h": 71
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 280,
+        "y": 50,
+        "w": 51,
+        "h": 71
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_calderes 6.aseprite": {
+      "frame": {
+        "x": 3902,
+        "y": 0,
+        "w": 29,
+        "h": 87
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 431,
+        "y": 51,
+        "w": 29,
+        "h": 87
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_calderes 7.aseprite": {
+      "frame": {
         "x": 1232,
         "y": 0,
         "w": 146,
@@ -84,7 +168,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 4.aseprite": {
+    "fabrica_calderes 8.aseprite": {
       "frame": {
         "x": 1378,
         "y": 0,
@@ -105,7 +189,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 5.aseprite": {
+    "fabrica_calderes 9.aseprite": {
       "frame": {
         "x": 1526,
         "y": 0,
@@ -126,7 +210,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 6.aseprite": {
+    "fabrica_calderes 10.aseprite": {
       "frame": {
         "x": 1674,
         "y": 0,
@@ -147,7 +231,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 7.aseprite": {
+    "fabrica_calderes 11.aseprite": {
       "frame": {
         "x": 1824,
         "y": 0,
@@ -168,7 +252,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 8.aseprite": {
+    "fabrica_calderes 12.aseprite": {
       "frame": {
         "x": 1974,
         "y": 0,
@@ -189,7 +273,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 9.aseprite": {
+    "fabrica_calderes 13.aseprite": {
       "frame": {
         "x": 2124,
         "y": 0,
@@ -210,7 +294,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 10.aseprite": {
+    "fabrica_calderes 14.aseprite": {
       "frame": {
         "x": 2274,
         "y": 0,
@@ -231,7 +315,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 11.aseprite": {
+    "fabrica_calderes 15.aseprite": {
       "frame": {
         "x": 2420,
         "y": 0,
@@ -252,7 +336,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 12.aseprite": {
+    "fabrica_calderes 16.aseprite": {
       "frame": {
         "x": 2566,
         "y": 0,
@@ -273,7 +357,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 13.aseprite": {
+    "fabrica_calderes 17.aseprite": {
       "frame": {
         "x": 2714,
         "y": 0,
@@ -294,7 +378,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 14.aseprite": {
+    "fabrica_calderes 18.aseprite": {
       "frame": {
         "x": 2862,
         "y": 0,
@@ -315,7 +399,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 15.aseprite": {
+    "fabrica_calderes 19.aseprite": {
       "frame": {
         "x": 3012,
         "y": 0,
@@ -336,7 +420,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 16.aseprite": {
+    "fabrica_calderes 20.aseprite": {
       "frame": {
         "x": 3162,
         "y": 0,
@@ -357,7 +441,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 17.aseprite": {
+    "fabrica_calderes 21.aseprite": {
       "frame": {
         "x": 3312,
         "y": 0,
@@ -378,7 +462,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 18.aseprite": {
+    "fabrica_calderes 22.aseprite": {
       "frame": {
         "x": 3462,
         "y": 0,
@@ -399,10 +483,10 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 19.aseprite": {
+    "fabrica_calderes 23.aseprite": {
       "frame": {
-        "x": 3901,
-        "y": 0,
+        "x": 0,
+        "y": 360,
         "w": 55,
         "h": 63
       },
@@ -420,10 +504,10 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 20.aseprite": {
+    "fabrica_calderes 24.aseprite": {
       "frame": {
-        "x": 3956,
-        "y": 0,
+        "x": 55,
+        "y": 360,
         "w": 54,
         "h": 37
       },
@@ -441,9 +525,9 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 21.aseprite": {
+    "fabrica_calderes 25.aseprite": {
       "frame": {
-        "x": 3840,
+        "x": 3982,
         "y": 0,
         "w": 61,
         "h": 64
@@ -462,7 +546,7 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 22.aseprite": {
+    "fabrica_calderes 26.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -483,10 +567,10 @@
       },
       "duration": 100
     },
-    "fabrica_calderes 23.aseprite": {
+    "fabrica_calderes 27.aseprite": {
       "frame": {
-        "x": 4047,
-        "y": 0,
+        "x": 163,
+        "y": 360,
         "w": 1,
         "h": 1
       },
@@ -511,8 +595,8 @@
     "image": "fabrica_calderes.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4048,
-      "h": 360
+      "w": 4043,
+      "h": 423
     },
     "scale": "1",
     "frameTags": [
@@ -538,44 +622,72 @@
         "color": "#000000ff"
       },
       {
-        "name": "ambient",
+        "name": "plomall_ma",
         "from": 3,
-        "to": 18,
+        "to": 3,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_taula",
-        "from": 19,
-        "to": 19,
+        "name": "porta_magatzem_oberta",
+        "from": 4,
+        "to": 4,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "alarma_encesa__davant_taula",
-        "from": 20,
-        "to": 20,
+        "name": "porta_moll_oberta",
+        "from": 5,
+        "to": 5,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_vagoneta",
-        "from": 21,
-        "to": 21,
+        "name": "porta_cambra_oberta",
+        "from": 6,
+        "to": 6,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
-        "from": 22,
+        "name": "ambient",
+        "from": 7,
         "to": 22,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "alarma_encesa__davant",
+        "name": "davant_taula",
         "from": 23,
         "to": 23,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "alarma_encesa__davant_taula",
+        "from": 24,
+        "to": 24,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_vagoneta",
+        "from": 25,
+        "to": 25,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 26,
+        "to": 26,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "alarma_encesa__davant",
+        "from": 27,
+        "to": 27,
         "direction": "forward",
         "color": "#000000ff"
       }

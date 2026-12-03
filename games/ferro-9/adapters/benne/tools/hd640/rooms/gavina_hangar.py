@@ -33,11 +33,12 @@ from hd.rooms.gavina_hangar import WATER, DUST
 from hd640.rooms import gavina_hangar_pla_comu as PL
 from hd640.rooms.fabrica_moll_pla_comu import pillar, carved_mark, shuttle, text, hr
 from hd640.rooms.gavina_passadis_pla_comu import diff
+from hd640.retol import porta_oberta, retol
 from hd640.tres_d import Camera, Escena, Llum
 import hd640.rooms.final_llancadora as FL
 from hd640 import escena_viva as V
 from hd.rooms.fabrica_moll import OLDHULL
-from hd.pix import COPPER, B4
+from hd.pix import COPPER, B4, RED
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
 ZW = 300                                           # la paret del fons
@@ -142,7 +143,7 @@ def _nua():
         if hr(x // 5, 77) > 0.7:
             cv.put(x, 24 + (x % 2), RUST, 2.2)
     text(cv, 300, 120, 'MOLL L-2', WARN, 2.0, 0.6)
-    # un armari elèctric amb el rètol de perill, un extintor i una mànega enrotllada (la paret de prop)
+    # un armari elèctric amb el rètol de perill (l'extintor i la mànega, de volum, a `_contra_incendis`)
     cv.rect(380, 70, 440, 170, STEEL, lambda x, y: 2.4 - (x - 380) * 0.01 + (1.0 if x == 380 or y == 70 else 0)
             - (1.0 if x == 440 or y == 170 else 0))
     cv.vline(410, 72, 168, STEEL, 0.8)
@@ -152,12 +153,6 @@ def _nua():
     cv.poly([(395, 96), (410, 78), (425, 96)], WARN, 3.4, 0.4)
     cv.vline(410, 84, 91, STEEL, 0.4)
     cv.put(410, 93, STEEL, 0.4)
-    cv.rect(500, 120, 512, 168, ORANGE, lambda x, y: 2.6 - (x - 500) * 0.1 + (0.8 if x == 500 else 0))
-    cv.rect(502, 112, 509, 119, IRON, 2.6)
-    cv.rect(502, 134, 510, 146, PAPER, 3.2, 0.3)
-    cv.disc(580, 120, 22, 22, ORANGE, lambda nx, ny: 2.2 - nx * 0.6 - ny * 0.4 + (0.8 if int((nx * nx + ny * ny) * 9) % 2 else 0))
-    cv.disc(580, 120, 7, 7, STEEL, 1.4)
-    cv.rect(556, 90, 604, 96, STEEL, 2.6)
     cv.tint(0, 0, W - 1, H - 1, (40, 70, 110), 0.10)
     return cv.img
 
@@ -490,6 +485,46 @@ def _franja(s, t, P):
 FOSC = [(4, 5, 8), (8, 10, 14), (13, 15, 20), (19, 22, 28), (27, 30, 38), (37, 41, 50)]
 
 
+def _contra_incendis(e):
+    """L'extintor, penjat del suport, i la mànega enrotllada al seu tambor, a la paret de la porta (tasca 558)."""
+    z = 64                                                        # l'extintor
+    e.foscor('extintor', (0.3, 94, z + 14), (0.3, 94, z - 12), (0.3, 34, z - 12), (0.3, 34, z + 14),
+             lambda s, t: 0.45 * max(0.0, 1 - abs(s - 12) / 14) * min(1.0, t / 10, (60 - t) / 10))
+    for y in (50, 78):                                            # les abraçadores del suport
+        e.caixa('extintor', 0, 5, y, y + 3, z - 9, z + 9, STEEL, 2.6)
+    e.tub('extintor', (9, 40, z), (9, 84, z), 7.5, RED, 2.8)
+    e.tub('extintor', (9, 84, z), (9, 88, z), 5, RED, 3.4)
+    e.tub('extintor', (9, 88, z), (9, 94, z), 2.4, STEEL, 3.4)     # el coll, la maneta i el manòmetre
+    e.cable('extintor', [(9, 94, z - 1), (12, 97, z - 8), (13, 95, z - 13)], STEEL, 4.0, gruix=2.0)
+    e.cable('extintor', [(10, 92, z + 2), (15, 88, z + 12), (16, 66, z + 13), (15, 50, z + 11)],
+            [(8, 8, 10), (16, 16, 20), (30, 30, 36), (52, 52, 60)], 2.2, gruix=2.4)   # el tub i el broc
+    e.tub('extintor', (15, 50, z + 11), (15, 40, z + 10), 2.6, STEEL, 1.6)
+    e.quad('extintor', (16.8, 70, z - 4), (16.8, 70, z + 4), (16.8, 56, z + 4), (16.8, 56, z - 4), ramp=PAPER,
+           lvl=lambda s, t, P: 3.8 - (2.2 if int(t) % 4 == 2 and s > 1 else 0), dues_cares=True)
+    z, y = 140, 90                                                # la mànega: el suport, el tambor i la punta
+    e.foscor('manega', (0.3, y + 30, z - 30), (0.3, y + 30, z + 30), (0.3, y - 34, z + 30), (0.3, y - 34, z - 30),
+             lambda s, t: 0.5 * max(0.0, 1 - math.hypot(s - 30, t - 34) / 30) ** 0.5 if math.hypot(s - 30, t - 34) < 30 else 0)
+    e.caixa('manega', 0, 6, y - 3, y + 3, z - 4, z + 4, STEEL, 2.4)
+
+    def rodona(r0, r1):
+        return lambda s, t: r0 <= math.hypot(s - 24, t - 24) < r1
+    for x, r0, r1, ramp, lvl in (
+            (4, 0, 23, STEEL, lambda s, t, P: 1.6),                # la galta de darrere
+            (7, 8, 20, ORANGE, lambda s, t, P: 1.8 + (1.2 if int(math.hypot(s - 24, t - 24) * 10) % 30 < 14 else 0)
+             + 0.5 * (24 - t) / 24),                              # les voltes de la mànega
+            (12, 8, 20, ORANGE, lambda s, t, P: 2.6 + (1.0 if int(math.hypot(s - 24, t - 24) * 10) % 30 < 14 else -0.6)
+             + 0.7 * (24 - t) / 24),
+            (14, 0, 8.5, STEEL, lambda s, t, P: 3.4 - math.hypot(s - 20, t - 20) * 0.14)):   # el botó del mig
+        e.quad('manega', (x, y + 24, z - 24), (x, y + 24, z + 24), (x, y - 24, z + 24), (x, y - 24, z - 24), ramp=ramp,
+               lvl=lvl, forma=rodona(r0, r1), dues_cares=True)
+    for a in range(5):                                            # els radis que aguanten la mànega
+        an = 0.5 + a * 2 * math.pi / 5
+        e.cable('manega', [(14.5, y + 7 * math.sin(an), z + 7 * math.cos(an)),
+                           (14.5, y + 22 * math.sin(an), z + 22 * math.cos(an))], STEEL, 3.6, gruix=1.6)
+    e.cable('manega', [(12, y - 8, z - 18), (14, y - 24, z - 19), (13, y - 34, z - 17)], ORANGE, 2.8, gruix=3.4)
+    e.tub('manega', (13, y - 32, z - 17), (13, y - 44, z - 16), 2.4, COPPER, 3.2)       # la punta, de llautó
+
+
 def escena(cv, tex, estat=frozenset()):
     """Tot el moll, de lluny a prop. `estat`: els decorats que hi són ('oberta', 'porta', 'aigua', 'caixa',
     'marca', 'nota'). → l'Escena."""
@@ -570,6 +605,30 @@ def escena(cv, tex, estat=frozenset()):
     e.quad('paret_fons', (bx1, HW, ZW), (_w(W), HW, ZW), (_w(W), 0, ZW), (bx1, 0, ZW), tex=(paret, (CX1, 0, W, HW)))
     e.quad('paret_fons_lluny', (_w(W), HW, ZW), (XR, HW, ZW), (XR, 0, ZW), (_w(W), 0, ZW),
            tex=(nua, (0, 0, XR - _w(W), HW)))
+    # els rètols (tasca 555)
+    retol(e, 'SOMRIU', (_w(125), _y(101), ZW - 0.1), col=(168, 30, 48), petit=True)
+    retol(e, 'ARXIU', (_w(142), _y(122), ZW - 0.1), col=(40, 32, 26), fons=(196, 176, 130), marge=3)
+    alt = by * pujada if 'oberta' in estat else 0
+    if alt + 1 < by - (_y(80) if alt else 0) or 'oberta' not in estat:
+        retol(e, 'MOLL L-1', (_w(530), _y(80) + alt, ZW - 0.1), col=(206, 164, 50))
+    # la reixa de l'arxiu oberta: sense cadena ni cadenat, la fulla enganxada al costat (tasca 575)
+    if 'arxiu_obert' in estat:
+        e.quad('arxiu', (_w(124), _y(146), ZW - 0.2), (_w(159), _y(146), ZW - 0.2), (_w(159), _y(181), ZW - 0.2),
+               (_w(124), _y(181), ZW - 0.2), ramp=SPACE, lvl=lambda s, t, P: 1.0 - t * 0.02)
+        e.quad('arxiu', (_w(125), _y(147), ZW - 0.4), (_w(134), _y(147), ZW - 0.4), (_w(134), _y(183), ZW - 0.4),
+               (_w(125), _y(179), ZW - 0.4), ramp=STEEL,
+               lvl=lambda s, t, P: 3.2 if t < 1.4 or t > 33 else (2.8 if int(s) % 3 == 0 else 0.4))
+    if 'porta_passadis_oberta' in estat:                          # (en sortir-ne; tasca 654)
+        porta_oberta(e, (0, _wz(16)), (0, _wz(82)), _y(66), (-1, 0), fosc=0.8,
+                     fons=((6, 8, 12), (16, 20, 28), (32, 38, 50), (58, 68, 84)))
+    _contra_incendis(e)
+    # la biga, encaixada, i la clau anglesa, mesurant-hi (tasca 564)
+    if 'biga_encaix' in estat:
+        e.tub('biga', (_w(301), 44, ZW - 6), (_w(301) + 74, 84, ZW - 26), 4.5, STEEL, 4.8, brides=24)
+    if 'clau_encaix' in estat:
+        from hd640 import items as IT
+        ic = IT.render('clau_anglesa')
+        e.sprite('clau', ic, (ic.width / 2, ic.height / 2), (_w(301) + 2, 58, ZW - 3), escala_img=0.55)
     # ── el terra: planxes, la franja de perill davant la comporta i les reixes ──
     e.quad('terra', (0, 0, ZW), (XR, 0, ZW), (XR, 0, zn), (0, 0, zn), ramp=STEEL, lvl=_terra)
     e.quad('franja', (bx0 - 6, 0.2, ZW - 6), (bx1 + 6, 0.2, ZW - 6), (bx1 + 6, 0.2, ZW - 20), (bx0 - 6, 0.2, ZW - 20),
@@ -587,6 +646,11 @@ def escena(cv, tex, estat=frozenset()):
                      * max(0.0, 1 - (ZW - t) / 260) if t > 0 else 0)
         e.claror((0, 1.2, ZW), (XR, 1.2, ZW), (XR, 1.2, zn), (0, 1.2, zn), (110, 170, 200),
                  lambda s, t: 0.35 if math.sin(s / 7.0 + t * 0.9) > 0.93 else 0.0)
+        # la vora d'aigua al peu del que hi ha dins: el pilar i la caixa de recanvis (tasca 578)
+        for wx, wz, ra, rb in ((PILAR[0], PILAR[1], 24, 24), (CAIXA[0], CAIXA[1], 40, 32)):
+            e.claror((wx - 60, 1.4, wz + 50), (wx + 60, 1.4, wz + 50), (wx + 60, 1.4, wz - 50), (wx - 60, 1.4, wz - 50),
+                     (150, 210, 230), lambda s, t, ra=ra, rb=rb: 0.6 if 0.9 < math.hypot((s - 60) / ra, (t - 50) / rb) < 1.02
+                     else 0.25 if 1.2 < math.hypot((s - 60) / ra, (t - 50) / rb) < 1.28 and int(s / 7) % 3 else 0.0)
     # la foscor dels racons
     e.foscor('racons', (0, 0.5, ZW), (XR, 0.5, ZW), (XR, 0.5, zn), (0, 0.5, zn),
              lambda s, t: 0.0 if bx0 < s < bx1 and 'oberta' in estat and t < 2
@@ -628,6 +692,10 @@ def escena(cv, tex, estat=frozenset()):
                           'dalt': {'ramp': WALNUT, 'lvl': lambda s, t, P: 3.4 - (0.8 if int(s) % 9 == 8 else 0)},
                           'esquerra': {'ramp': WALNUT, 'lvl': lambda s, t, P: 1.6 - (0.6 if int(t) % 8 == 7 else 0)},
                           'dreta': {'ramp': WALNUT, 'lvl': 1.3}})
+    if True:                                                      # l'etiqueta (tasca 555), al davant de la caixa
+        c, s_ = math.cos(ca), math.sin(ca)
+        retol(e, 'RECANVIS', (cx_ + (cd / 2 + 0.3) * s_ - 2 * c, ch - 13, cz_ - (cd / 2 + 0.3) * c - 2 * s_), d=(c, 0, s_),
+              col=(48, 34, 24), fons=(190, 166, 116), marge=2)
     if 'nota' in estat:
         c, s_ = math.cos(ca), math.sin(ca)
 
@@ -684,8 +752,6 @@ def _recanvis_tex():
                 lvl = 1.4 if x == cw - 1 else 3.4
             cv.put(x, y, WALNUT, lvl)
     cv.hline(0, cw - 1, 4, WALNUT, 0.8)
-    cv.rect(8, 9, 44, 18, MANILA, 2.4)
-    text(cv, 10, 10, 'RECAN', [(40, 30, 24), (60, 44, 30)], 0.4, 0)
     for x, y in ((3, 20), (44, 8), (28, 24), (6, 9)):
         cv.put(x, y, RUST, 3.0)
     return cv.img
@@ -730,6 +796,10 @@ def _decorat(estat, sobre=()):
 
 
 PROPS = {
+    'porta_passadis_oberta': _decorat(('porta_passadis_oberta',)),
+    'arxiu_obert': _decorat(('arxiu_obert',)),
+    'biga_encaix': _decorat(('biga_encaix',)),
+    'clau_encaix': _decorat(('clau_encaix',)),
     'llancadora': _decorat(('oberta',)),
     'porta_llancadora': _decorat(('porta',), ('oberta',)),
     'aigua': _decorat(('aigua',)),
@@ -1011,7 +1081,7 @@ GEOMETRIA = {
     'things': {
         'porta_passadis': {'rect': _rect_mon((0, _y(59), _wz(9)), (0, 0, _wz(88))), 'walk': _p(32, _wz(48))},
         'comporta': {'rect': _rect_mon((_w(CX0) - 6, _y(CTOP - 6), ZW), (_w(CX1) + 6, 0, ZW)),
-                     'walk': _p((_w(CX0) + _w(CX1)) / 2, 262)},
+                     'walk': _p(_w(301) + 10, 262)},       # (davant de l'encaix, a la vora esquerra; tasca 564)
         'pilar': {'rect': _rect_pts([(PILAR[0] + dx, y, PILAR[1] + dz) for dx in (-13, 13) for dz in (-13, 13)
                                      for y in (0, _y(28))]),
                   'walk': _p(PILAR[0] + 40, PILAR[1] - 40)},
@@ -1055,8 +1125,8 @@ GEOMETRIA = {
 
 # Coses per mirar (tasca 259): rectangles de pantalla i el punt on s'hi va.
 GEOMETRIA['things'].update({
-    'manega': {'rect': (95, 102, 124, 148), 'walk': (140, 205)},
-    'extintor': {'rect': (48, 139, 64, 196), 'walk': (110, 225)},
+    'manega': {'rect': (92, 102, 126, 158), 'walk': (140, 205)},
+    'extintor': {'rect': (44, 136, 74, 196), 'walk': (110, 225)},
     'cartell_somriu': {'rect': (189, 63, 214, 96), 'walk': (205, 172)},
     'reixa_desguas': {'rect': (370, 188, 440, 205), 'walk': (405, 212)},
     'reixa_desguas2': {'rect': (424, 243, 500, 259), 'walk': (462, 240)},

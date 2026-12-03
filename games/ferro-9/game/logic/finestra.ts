@@ -65,9 +65,23 @@ const v = {
   enceses: 'enceses_restants',
   transferencies: 'transferencies',
   objecte: (costat: string) => `finestra_objecte_${costat}`,
+  arribada: 'arribada',
 };
 
 const line = (text: string, params?: Record<string, string | number>, sound?: string) => ({ who: 'player' as const, text, params, sound });
+
+/** La capa de cada cambra on es veuen els enviaments (`envia` i `rep` són animacions d'un cop de l'art; tasca 570). */
+const FASE: Record<string, string> = { iri: 'fase_cambra', vet: 'fase_panell' };
+/** Com `line`, amb el gest de posar-hi la cosa i l'espetec que se l'endú (`envia`) o que la porta (`rep`). */
+const lineFase = (costat: string, anim: 'envia' | 'rep', text: string) => ({
+  ...line(text, undefined, SONS_FINESTRA.fase),
+  stage: [
+    { who: 'player' as const, face: 'U' as const },
+    ...(anim === 'envia' ? [{ who: 'player' as const, gest: 'Fa' }] : []),
+    { prop: FASE[costat]!, anim },
+  ],
+  ...(anim === 'envia' ? { stageAfter: [{ who: 'player' as const, gest: null }] } : {}),
+});
 
 /** Sons de la cambra (`game/audio/sfx/`). */
 export const SONS_FINESTRA = { posar: 'cambra_posa', armar: 'cambra_arma', fase: 'fase' };
@@ -101,7 +115,12 @@ function rebre(n: Narrative, costat: string) {
     ...(item ? [{ giveItem: item, who: costat }] : []),
     { event: 'finestra.transferencia', args: { de: emissora, a: costat, objecte: item } },
   ]);
-  const lines = [line(item ? perObjecte(n, 'finestra.rebut', item) : 'finestra.rebut_res', undefined, SONS_FINESTRA.fase)];
+  const lines: NonNullable<ActionResult['lines']> = [
+    // (la clau anglesa, a la cel·la, ja té el seu espetec: `gavina_cella`, `panell.cop3`)
+    item && !(item === 'clau_anglesa' && costat === 'vet') ? lineFase(costat, 'rep', perObjecte(n, 'finestra.rebut', item))
+      : item ? line(perObjecte(n, 'finestra.rebut', item), undefined, SONS_FINESTRA.fase)
+      : line('finestra.rebut_res', undefined, SONS_FINESTRA.fase),
+  ];
   if (!n.flag(v.automatica) && Number(n.getVar(v.transferencies)) >= TRANSFERENCIES_RITUAL) {
     n.apply({ setFlag: v.automatica });
     lines.push(line('finestra.automatica'));
@@ -153,13 +172,14 @@ export function installFinestra(n: Narrative) {
         { giveItem: item, who: altra },
         { addVar: v.enceses, amount: -1 },
         { addVar: v.transferencies, amount: 1 },
+        { setVar: v.arribada, value: altra },
         { event: 'finestra.transferencia', args: { de: costat, a: altra, objecte: item } },
         { event: 'protagonista', args: { id: altra } },
       ]);
       // El salt a l'altra protagonista, sobre negre i amb la targeta de l'època (no de cop).
       return {
         lines: [
-          line(perObjecte(n, 'finestra.enviat', item), undefined, SONS_FINESTRA.fase),
+          lineFase(costat, 'envia', perObjecte(n, 'finestra.enviat', item)),
           { who: 'title', text: `finestra.mentrestant.${altra}` },
         ],
       };
@@ -212,6 +232,8 @@ export function installFinestra(n: Narrative) {
   n.onEnterRoom((room): ActionResult | void => {
     const costat = n.world.activeProtagonist();
     const estat = estatFinestra(n);
+    // L'espetec de l'arribada (el decorat `arribada`) és només en tornar a la cambra just després d'un enviament.
+    if (n.getVar(v.arribada) && CAMBRES[String(n.getVar(v.arribada))] !== room) n.apply({ setVar: v.arribada, value: '' });
     if (!n.flag(v.automatica) || CAMBRES[costat] !== room) return;
     if (!estat.armada || estat.armada === costat || !estat.objecte(estat.armada)) return;
     if (n.peekEnter(room)?.goTo) return;

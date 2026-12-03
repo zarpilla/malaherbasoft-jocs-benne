@@ -407,7 +407,7 @@ def patch(fg, x, y, w=6, h=5, digits=((2, 1), (3, 1), (2, 2), (4, 2), (3, 3), (4
 def _digit9(fg, X, Y, ink=(36, 36, 48)):
     """Un 9 de 3×5 píxels reals amb la cantonada de dalt a (X, Y)."""
     for dx, dy in ((0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2), (2, 3), (1, 4), (0, 4)):
-        fg.rpx(X + dx, Y + dy, ink, 0)
+        fg.rpx(X + (2 - dx if C.NOU_AL_REVES else dx), Y + dy, ink, 0)
 
 
 # ─── Els ganxos de hd/characters.py redibuixats a la mida nova ──────────────
@@ -598,7 +598,7 @@ def _ganxos():
 
 # ─── En Cargol (robot), a la mida nova ──────────────────────────────────────
 
-def cargol(facing, blink=False, talk=False, old=False):
+def cargol(facing, blink=False, talk=False, old=False, placa=False):
     """En Cargol a ×4/3 (73×84, erugues a terra a (36, 80)): els volums com a 480; la reixa de la boca, els
     reblons, els ulls, la lluentor de la closca i els forats de les rodes, en píxels reals."""
     install()
@@ -609,7 +609,7 @@ def cargol(facing, blink=False, talk=False, old=False):
     RUBBER, SCREEN = C.RUBBER, C.SCREEN
     F = fg.F
     lamp_lvl = 1.0 if blink else (4.0 if talk else 3.0)
-    if old:
+    if old and not placa:                              # (qui recorda qui és torna a tenir els ulls encesos)
         lamp_lvl -= 0.6
     up = -1 if talk else 0
 
@@ -667,6 +667,25 @@ def cargol(facing, blink=False, talk=False, old=False):
             X, Y = F(ex), F(ey)
             fg.rpx(X - 1, Y - 1, LP, lamp_lvl + 1.4)
 
+    def plomall(x0, y0, x1, y1):
+        """El plomall del Conserge, de la mà (x0, y0) a les plomes (x1, y1) (tasca 592)."""
+        fg.line(x0, y0, x1, y1, C.BRASS, 2.6)
+        fg.ell(x1, y1 - 1, 3.4, 4.2, C.SNEAKER, 2.8, amp=1.4, cont=(0.2, 0.6))
+        for k in range(-2, 3):
+            X, Y = round(F(x1 + k * 1.5)), round(F(y1 - 4 + abs(k) * 0.9))
+            fg.rpx(X, Y, C.SNEAKER, 4.0 - abs(k) * 0.3); fg.rpx(X, Y - 1, C.SNEAKER, 3.0)
+
+    def placa_pit(x, w):
+        """La placa amb el nom, al pit com una medalla (tasca 604)."""
+        X, Y = round(F(x)), round(F(42.5))
+        for dy in range(6):
+            for dx in range(w):
+                vora = dy in (0, 5) or dx in (0, w - 1)
+                fg.rpx(X + dx, Y + dy, C.BRASS, 4.6 if dy == 0 else 2.0 if vora else 3.8)
+        for dx in range(2, w - 2):
+            if dx % 4 != 1:
+                fg.rpx(X + dx, Y + 2 + dx % 2, C.BRASS, 0.4)
+
     if facing == 'D':
         tracks(9, 21, False)
         tracks(33, 45, False)
@@ -686,12 +705,17 @@ def cargol(facing, blink=False, talk=False, old=False):
         fg.limb((15.5, 31), (11.5, 41), 1.8, 1.6, ST, 2.6, amp=1.6, cont=(0.2, 0.8))
         fg.ell(11.5, 42, 2.2, 1.8, ST, 2.2, amp=1.4)
         fg.limb((38.5, 31), (43, 40), 1.8, 1.6, ST, 2.4, amp=1.6, cont=(0.2, 0.8))
-        fg.limb((43.5, 38), (44.5, 48), 1.3, 1.3, ST, 3.4, amp=1.6)                               # clau anglesa
-        fg.ell(44.5, 49.5, 2.4, 2.0, ST, 3.0, amp=1.4)
+        if old:
+            plomall(42.5, 43, 47, 29)
+        else:
+            fg.limb((43.5, 38), (44.5, 48), 1.3, 1.3, ST, 3.4, amp=1.6)                           # clau anglesa
+            fg.ell(44.5, 49.5, 2.4, 2.0, ST, 3.0, amp=1.4)
         X = round(F(44.5))                                                                         # la boca de la clau
-        for Y in range(round(F(49.8)), round(F(51.5)) + 1):
+        for Y in range(round(F(49.8)), round(F(51.5)) + 1) if not old else ():
             for dx in (-1, 0, 1):
                 fg.buf[Y][X + dx] = None
+        if placa:
+            placa_pit(22, 14)
         antenna(21, 22, 19, 9 + up)
         antenna(33, 22, 35, 9 + up)
         shine(19, 26)
@@ -707,8 +731,13 @@ def cargol(facing, blink=False, talk=False, old=False):
             fg.rshade(X, round(F(44)), -1.2, ST); fg.rshade(X, round(F(44)) + 1, -0.4, ST)
             fg.rshade(X, round(F(45)) + 1, 0.8, ST)
         fg.limb((22, 32), (13, 39), 1.8, 1.6, ST, 2.8, amp=1.6, cont=(0.3, 1.0))
-        fg.limb((12, 39), (8, 46), 1.3, 1.3, ST, 3.4, amp=1.6)
-        fg.ell(7.5, 47.5, 2.2, 1.8, ST, 3.0, amp=1.4)
+        if old:
+            plomall(13, 41, 7, 29)
+        else:
+            fg.limb((12, 39), (8, 46), 1.3, 1.3, ST, 3.4, amp=1.6)
+            fg.ell(7.5, 47.5, 2.2, 1.8, ST, 3.0, amp=1.4)
+        if placa:
+            placa_pit(12.5, 8)
         antenna(16, 22, 12, 9 + up)
         antenna(21, 22, 21, 7 + up)
         rivet(13, 47)

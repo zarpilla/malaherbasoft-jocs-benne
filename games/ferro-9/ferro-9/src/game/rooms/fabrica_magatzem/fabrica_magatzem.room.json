@@ -193,8 +193,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 300,
-        "y": 200
+        "x": 167,
+        "y": 154
       },
       "lookAtPoint": {
         "x": 248,
@@ -258,8 +258,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 455,
-        "y": 200
+        "x": 494,
+        "y": 206
       },
       "lookAtPoint": {
         "x": 497,
@@ -474,8 +474,8 @@
         ]
       },
       "walkToPoint": {
-        "x": 310,
-        "y": 212
+        "x": 356,
+        "y": 216
       },
       "lookAtPoint": {
         "x": 325,
@@ -557,6 +557,28 @@
       },
       "zIndex": 28,
       "baseline": 999
+    },
+    {
+      "id": "porta_calderes_oberta",
+      "tag": "porta_calderes_oberta",
+      "animations": {
+        "porta_calderes_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "porta_despatx_oberta",
+      "tag": "porta_despatx_oberta",
+      "animations": {
+        "porta_despatx_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -599,7 +621,7 @@
         "y": 70,
         "radius": 230,
         "color": "#ffd08c",
-        "intensity": 1.0
+        "intensity": 1
       },
       {
         "x": 233,

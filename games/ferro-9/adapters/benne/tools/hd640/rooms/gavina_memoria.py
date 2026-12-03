@@ -30,6 +30,7 @@ from hd.pix import Canvas, Light, W, H, STEEL, CYAN, WARN, PAPER, IRON, GOLD  # 
 from hd.rooms.gavina_memoria import MUSE, RESIN, FRAME, VELVET, HOLO  # noqa: F401
 from hd640.rooms import gavina_memoria_pla_comu as PL
 from hd640.rooms.gavina_passadis_pla_comu import FLOOR_Y, hr, diff
+from hd640.retol import porta_oberta, retol
 from hd640.tres_d import Camera, Escena, Llum
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
@@ -212,6 +213,17 @@ def escena(cv, tex, estat=frozenset()):
     e.quad('paret_fons', (0, HW, ZW), (_w(W), HW, ZW), (_w(W), 0, ZW), (0, 0, ZW), tex=(paret, (XC, 0, W, HW)))
     e.quad('paret_fons_lluny', (_w(W), HW, ZW), (XR, HW, ZW), (XR, 0, ZW), (_w(W), 0, ZW),
            tex=(nua, (0, 0, XR - _w(W), HW)))
+    # els rètols (tasca 555) i la porta oberta (654)
+    verd, clar, cian = (24, 112, 70), (226, 238, 222), (150, 226, 240)
+    retol(e, 'LA GAVINA · AQUÍ VA COMENÇAR TOT', (_w(306), _y(25), ZW - 0.1), col=clar, fons=verd, marge=5)
+    retol(e, 'LA GAVINA', (_w(272), _y(50), ZW - 0.1), col=cian)
+    for nom, a in (('A', -40), ('B', 30), ('C', 100), ('D', 170), ('E', 240)):
+        retol(e, nom, (_w(284 + math.cos(math.radians(a)) * 32), _y(83 + math.sin(math.radians(a)) * 17), ZW - 0.1),
+              col=(255, 255, 255) if nom == 'C' else cian, petit=True)
+    if 'porta_passadis_oberta' in estat:
+        porta_oberta(e, (0, _wz(17)), (0, _wz(80)), _y(82), (-1, 0), fosc=0.8,
+                     fons=((6, 8, 12), (16, 20, 28), (32, 38, 50), (58, 68, 84)))
+    retol(e, 'SORTIDA', (0.1, _y(69), _wz(49)), d=(0, 0, 1), col=(190, 255, 206), fons=(20, 92, 54), marge=2, petit=True)
     # ── el terra polit: les rajoles, els bassals dels focus i la claror cian de l'holograma ──
     e.quad('terra', (0, 0, ZW), (XR, 0, ZW), (XR, 0, zn), (0, 0, zn), ramp=RESIN, lvl=_terra)
     hx, hz = HOLO_P
@@ -238,6 +250,7 @@ def escena(cv, tex, estat=frozenset()):
     e.caixa_girada('fullets', fx, fz, fw, 6, FUL_BOX[3] - FUL_BOX[1], fa, STEEL, 1.6, y0=_y(185),
                    cares={'davant': {'tex': (tex['pla'], FUL_BOX)}, 'dalt': {'ramp': STEEL, 'lvl': 3.6}})
     e.caixa_girada('fullets', fx, fz, fw - 6, 14, 3, fa, STEEL, 2.4)
+    retol(e, 'GAVINA', (fx + 3.3 * s_, _y(137), fz - 3.3 * c), d=(c, 0, s_), col=clar, petit=True)
     # ── la vitrina, girada: el pedestal, el vellut, la caixa de vidre amb la tapa il·luminada ──
     vx, vz, va = VITRINA
     pw, ph = PED_BOX[2] - PED_BOX[0], PED_BOX[3] - PED_BOX[1]
@@ -256,9 +269,15 @@ def escena(cv, tex, estat=frozenset()):
     for lx, lz in ((-a, b), (a, b), (-a, -b), (a, -b)):                   # els muntants d'acer
         P = Pv(lx, 0, lz)
         e.caixa_girada('vitrina', P[0], P[2], 2, 2, gh, va, STEEL, 4.0, y0=ph)
-    e.caixa_girada('vitrina', vx, vz, pw + 2, 42, 4, va, STEEL, 4.2, y0=ph + gh,
-                   cares={'sota': {'ramp': [(200, 190, 160), (255, 245, 220)], 'lvl': 1.0}})
-    for P0, P1, P2, P3 in ((Pv(-a, ph + gh, -b), Pv(a, ph + gh, -b), Pv(a, ph, -b), Pv(-a, ph, -b)),
+    oberta = 'oberta' in estat                                    # la tapa, aixecada per la frontissa del darrere (604)
+    if oberta:
+        T = [Pv(-a - 1, ph + gh, b + 1), Pv(a + 1, ph + gh, b + 1), Pv(a + 1, ph + gh + 36, b + 16), Pv(-a - 1, ph + gh + 36, b + 16)]
+        e.quad('vitrina', T[3], T[2], T[1], T[0], ramp=[(150, 144, 124), (214, 204, 172), (255, 245, 220)], dues_cares=True,
+               lvl=lambda s, t, P: 0.4 if s < 2 or s > pw or t < 2 or t > 36 else 1.6)
+    else:
+        e.caixa_girada('vitrina', vx, vz, pw + 2, 42, 4, va, STEEL, 4.2, y0=ph + gh,
+                       cares={'sota': {'ramp': [(200, 190, 160), (255, 245, 220)], 'lvl': 1.0}})
+    for P0, P1, P2, P3 in () if oberta else ((Pv(-a, ph + gh, -b), Pv(a, ph + gh, -b), Pv(a, ph, -b), Pv(-a, ph, -b)),
                            (Pv(a, ph + gh, -b), Pv(a, ph + gh, b), Pv(a, ph, b), Pv(a, ph, -b))):
         e.claror(P0, P1, P2, P3, (190, 220, 235),
                  lambda s, t: 0.16 + (0.3 if 6 < (s + t * 0.8) % 46 < 9 else 0))   # el vidre, amb els reflexos
@@ -343,7 +362,8 @@ def _decorat(*estat):
     return draw
 
 
-PROPS = {'socol': _decorat('nota'), 'foto_mira': _decorat('mira'), 'placa_robot': _decorat('placa')}
+PROPS = {'porta_passadis_oberta': _decorat('porta_passadis_oberta'), 'vitrina_oberta': _decorat('oberta'),
+         'socol': _decorat('nota'), 'foto_mira': _decorat('mira'), 'placa_robot': _decorat('placa')}
 
 
 # ─── Animació de fons: l'holograma tremola i el raig respira; al mapa, la ruta avança i l'estrella parpelleja ──
@@ -396,7 +416,7 @@ FRONT = [
     {'id': 'davant_socol', 'mask': _amo({'socol'}), 'baseline': _p(HOLO_P[0], HOLO_P[1] - 10)[1], 'zIndex': 20,
      'props': ('socol',)},
     {'id': 'davant_vitrina', 'mask': _amo({'vitrina'}), 'baseline': _p(VITRINA[0], VITRINA[1] - 12)[1], 'zIndex': 20,
-     'props': ('placa_robot',)},
+     'props': ('placa_robot', 'vitrina_oberta')},
     {'id': 'davant_fullets', 'mask': _amo({'fullets'}), 'baseline': _p(FULLETS[0], FULLETS[1] - 4)[1], 'zIndex': 20},
 ]
 
@@ -487,7 +507,7 @@ GEOMETRIA = {
         'fullets': {'rect': _caixa_rect(FULLETS[0], FULLETS[1], 50, 10, 74, FULLETS[2]),
                     'walk': _p(FULLETS[0] - 40, FULLETS[1] - 52)},
     },
-    'spawns': {'vet': _p(60, 170), 'cargol_vell': _p(180, 150)},
+    'spawns': {'vet': _p(60, 170), 'cargol_vell': (436, 222)},
     'walkable': _WALK,
     'forats': [_forat(HOLO_P[0], HOLO_P[1], 66, 30, 0.0, m=6), _forat(VITRINA[0], VITRINA[1], 64, 42, VITRINA[2], m=6),
                _forat(FULLETS[0], FULLETS[1], 50, 14, FULLETS[2], m=6)],

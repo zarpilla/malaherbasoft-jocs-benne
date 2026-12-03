@@ -28,6 +28,8 @@ from hd.pix import Canvas, Light, W, H, STEEL, PANEL, ORANGE, NAVY, IRON, PAPER
 from hd.rooms.gavina_cella import DECK, MATT, SHEET
 from hd640.rooms import gavina_cella_pla_comu as PL
 from hd640.rooms.gavina_passadis_pla_comu import diff
+from hd640 import fase
+from hd640.retol import porta_oberta
 from hd640.tres_d import Camera, Escena, Llum
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
@@ -322,6 +324,9 @@ def escena(cv, estat=frozenset()):
         e.foscor('ombra_paret', (bx0 + 6, top - 18, ZW - 0.5), (bx1 + 24, top - 18, ZW - 0.5),
                  (bx1 + 24, top - 52, ZW - 0.5), (bx0 + 6, top - 52, ZW - 0.5),
                  lambda s, t: 0.55 * max(0.0, 1 - t / 34) * min(1.0, s / 14))
+    if 'porta_oberta' in estat:                             # (en sortir-ne; tasca 654)
+        porta_oberta(e, (0, _wz(20)), (0, _wz(78)), _y(75), (-1, 0), fosc=0.8,
+                     fons=((6, 7, 12), (20, 18, 26), (44, 34, 44), (80, 56, 62)))
     # els decorats de terra
     for nom, (x, z) in (('avis', AVIS), ('escarabat', ESCARABAT), ('safata', SAFATA)):
         if nom in estat:
@@ -371,7 +376,76 @@ def _decorat(nom):
     return fn
 
 
+# ─── En Mos es desmaia i la Directora hi acut (tasca 636) ────────────────────
+
+def _figura(cid, etiqueta):
+    """Un fotograma d'un personatge (el full de draw_characters.py), retallat a la figura."""
+    import json
+    from pathlib import Path
+    d = Path(__file__).resolve().parents[3] / 'placeholder-art' / cid
+    full, img = json.loads((d / f'{cid}.json').read_text()), Image.open(d / f'{cid}.png').convert('RGBA')
+    fr = full['frames']
+    fr = list(fr.values()) if isinstance(fr, dict) else fr
+    f = fr[next(t['from'] for t in full['meta']['frameTags'] if t['name'] == etiqueta)]['frame']
+    img = img.crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
+    return img.crop(img.getbbox())
+
+
+MOS_TERRA = (472, 214)                             # on queda estès: el mig de l'esquena, a terra (pantalla)
+
+
+def _desmai(directora):
+    """En Mos, estès a terra panxa enlaire (la figura de perfil, ajaguda), i, amb `directora`, ella agenollada al
+    darrere, que se'l mira."""
+    def fn(cv):
+        from PIL import ImageDraw, ImageEnhance
+        mx, my = MOS_TERRA
+        d = ImageDraw.Draw(cv.img)
+        k = _escala_a(my)
+
+        def a_mida(im):
+            return im.resize((round(im.width * k), round(im.height * k)), Image.NEAREST)
+        if directora:
+            t = a_mida(_figura('directora', 'IdleL')).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            cintura = round(t.height * 0.60)
+            peu = my - 5
+            x = mx - 52
+            fosc = t.getpixel((t.width // 2, round(t.height * 0.52)))[:3]
+            mig, clar = tuple(round(c * 0.75) for c in fosc), tuple(min(255, round(c * 1.2)) for c in fosc)
+            # les cames plegades, sota la faldilla: els genolls cap a en Mos
+            d.polygon([(x + 2, peu - 15), (x + t.width - 3, peu - 15), (x + t.width + 13, peu - 5), (x + t.width + 13, peu),
+                       (x - 5, peu), (x - 5, peu - 4)], fill=mig + (255,), outline=(22, 20, 28, 255))
+            d.line([(x + 6, peu - 12), (x + t.width + 8, peu - 6)], fill=clar + (255,))
+            cv.img.alpha_composite(t.crop((0, 0, t.width, cintura)), (x, peu - 12 - cintura))
+        m = a_mida(_figura('mos', 'BlinkL')).rotate(-90, expand=True, resample=Image.NEAREST)   # el cap, a la dreta
+        m = ImageEnhance.Brightness(m).enhance(0.92)
+        x0, y0 = mx - m.width // 2, my - m.height + 4
+        ombra = Image.new('RGBA', cv.img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(ombra).ellipse((x0 + 2, my - 3, x0 + m.width - 2, my + 8), fill=(6, 8, 12, 130))
+        cv.img.alpha_composite(ombra)
+        cv.img.alpha_composite(m, (x0, y0))
+        cv.P = cv.img.load()
+    return fn
+
+
+def _carta_ma(cv):
+    """La carta, entre la mà de la Vet i les d'en Mos (tasca 572)."""
+    x, y = CARTA_MA
+    for dy in range(6):
+        for dx in range(9):
+            cv.flat(x + dx, y + dy - dx // 5, (150, 140, 116) if dy in (0, 5) or dx in (0, 8) else (228, 220, 196))
+    cv.flat(x + 4, y + 2, (170, 40, 40))
+    cv.flat(x + 5, y + 2, (170, 40, 40))
+
+
+CARTA_MA = (462, 148)
+
+
 PROPS = {
+    'porta_oberta': _decorat('porta_oberta'),
+    'desmai': _desmai(False),
+    'desmai_directora': _desmai(True),
+    'carta_ma': _carta_ma,
     'avis': _decorat('avis'),
     'escarabat': _decorat('escarabat'),
     'safata': _decorat('safata'),
@@ -449,11 +523,18 @@ def _frames_espetec():
     return out
 
 
+_PANELL = CAM.projecta((_w(349), _y(136), ZW - 1))[:2]
+
 ANIMS = {
     'ambient': {'frames': _ambient_frames, 'frameDuration': 125},
     'fase_panell': {'frames': lambda: [Image.new('RGBA', (W, H), (0, 0, 0, 0))], 'frameDuration': 1000, 'loop': False,
                     'zIndex': 4},
     'espetec': {'frames': _frames_espetec, 'frameDuration': 90, 'loop': False, 'prop': 'fase_panell'},
+    # els enviaments (tasca 570): en enviar, en rebre, i la rebuda quan es canvia de protagonista (decorat `arribada`)
+    'envia': {'frames': lambda: fase.frames(_PANELL, 34), 'frameDuration': 90, 'loop': False, 'prop': 'fase_panell'},
+    'rep': {'frames': lambda: fase.frames(_PANELL, 34, rep=True), 'frameDuration': 90, 'loop': False, 'prop': 'fase_panell'},
+    'arribada': {'frames': lambda: fase.frames(_PANELL, 34, rep=True, espera=9), 'frameDuration': 90, 'loop': False,
+                 'zIndex': 4},
 }
 
 
@@ -591,11 +672,12 @@ GEOMETRIA = {
         'reixa': {'rect': _wall(112, 152, 184, 201), 'walk': _p(_w(220), 262)},
         'esquerda': {'rect': _wall(268, 116, 299, 157), 'walk': _p(_w(284), 250)},
     },
-    'spawns': {'vet': _p(250, 150), 'mos': _p(*_bunk_mon(-_L / 2 + 26, -_D / 2 - 30)), 'mare': _HEART,
+    'spawns': {'vet': _p(195, 118), 'mos': _p(*_bunk_mon(-_L / 2 + 26, -_D / 2 - 30)), 'mare': _HEART,
                'directora': _p(150, 120)},
     'walkable': _WALK,
     # (tasca 327) en Mos, dret davant la llitera i a tocar de la paret: no es travessa; el camí li passa pel davant
-    'forats': [[(470, 186), (504, 186), (504, 211), (470, 211)]],
+    'forats': [[(470, 186), (504, 186), (504, 211), (470, 211)],
+               [(354, 173), (404, 173), (404, 187), (354, 187)]],             # la safata de sopar (554)
     'floorSquash': 0.4,                            # (la càmera, picada: el terra es veu aixafat)
     # L'ombra de contacte: el fluorescent (el punt del terra just a sota); curta, és llum de dalt.
     'characterShadow': {'enabled': True, 'color': '#06080e', 'alpha': 0.42, 'squash': 0.4, 'core': 0.6,

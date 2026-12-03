@@ -200,6 +200,44 @@
     "GiraBDL": {
       "loop": false
     },
+    "IdleDR": {
+      "loop": true,
+      "frameDuration": 650
+    },
+    "WalkDR": {
+      "loop": true,
+      "frameDuration": 90
+    },
+    "TalkDR": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "BlinkDR": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "LookDR": {
+      "loop": false,
+      "frameDuration": 260
+    },
+    "PosaDR": {
+      "loop": false
+    },
+    "PesADR": {
+      "loop": false
+    },
+    "PesBDR": {
+      "loop": false
+    },
+    "PesCDR": {
+      "loop": false
+    },
+    "GiraADR": {
+      "loop": false
+    },
+    "GiraBDR": {
+      "loop": false
+    },
     "FaL": {
       "loop": false,
       "frameDuration": 90

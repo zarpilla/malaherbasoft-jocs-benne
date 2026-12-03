@@ -29,6 +29,7 @@ from hd.pix import Canvas, Light, W, H, hr, WALNUT, GOLD, COPPER, RUST, BRICK, I
 from hd640.rooms import fabrica_calderes_pla_comu as PL
 from hd640.rooms.fabrica_calderes_pla_comu import (STONE, STEAM, COAL, ENAMEL, frame_diff, steam, drift,  # noqa: F401
                                                     contact_shadow)
+from hd640.retol import porta_oberta, retol
 from hd640.tres_d import Camera, Escena, Llum
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
@@ -123,7 +124,6 @@ def _paret(alarm=False):
         cv.vline(x, 80, 85, STONE, 1.2)
     PL.plank_door(cv, 11, 87, 77, 207, base=2.2)
     cv.rect(28, 99, 60, 109, ENAMEL, lambda x, y: 3.8 if 28 < x < 60 and 99 < y < 109 else 1.6, 0.6)
-    PL.text(cv, 44 - PL.text_w('EINES') // 2, 101, 'EINES', IRON, 1.0, 0)
     # el tub de la caldera al sostre (la caldera ara és lluny de la paret: només en queda la boca)
     PL.front(cv, alarm)
     # l'escriptori del capatàs ara és un moble: a la paret, el maó de sempre
@@ -232,6 +232,21 @@ def _cyl(sid, e, cx, cz, r, y0, y1, n, tex=None, ramp=COPPER, lvl=2.4, a0=-math.
         e.quad(sid, P(aa, y1), P(ab, y1), P(ab, y0), P(aa, y0), **kw)
 
 
+ESMALT = (206, 202, 186)
+
+
+def _retols(e, estat):
+    """Els rètols, escrits a la mida de la pantalla (tasca 532)."""
+    retol(e, 'MAGATZEM', (44, _y(104), ZW), col=(34, 32, 44), fons=(176, 166, 146))
+    retol(e, 'MOLL', (321, _y(114), ZW), col=(30, 36, 80), fons=ESMALT)
+    retol(e, 'RECORDEU', (300, _y(51), ZW), col=(150, 24, 24), petit=True)
+    retol(e, '27-B', (312, _y(67), ZW), col=(150, 24, 24), petit=True)
+    if 'porta_cambra_oberta' in estat:
+        return
+    retol(e, 'CAMBRA', (XC, _y(126), _wz(596)), d=(0, 0, -1), col=(60, 34, 8), fons=(176, 134, 44),
+          marge=1, petit=True)
+
+
 def escena(cv, estat=frozenset(), t=0.0):
     """Tota la sala, de lluny a prop. `estat`: els decorats que hi són ('segell', 'alarma'). → l'Escena."""
     alarma = 'alarma' in estat
@@ -245,6 +260,15 @@ def escena(cv, estat=frozenset(), t=0.0):
     e.quad('paret_dreta', (XC, HW, ZW), (XC, HW, _wz(W)), (XC, 0, _wz(W)), (XC, 0, ZW), tex=(paret, (XC, 0, W, HW)))
     e.quad('paret_dreta_prop', (XC, HW, _wz(W)), (XC, HW, ZR), (XC, 0, ZR), (XC, 0, _wz(W)), ramp=BRICK,
            lvl=_mao(1.6, seed=9))
+    _retols(e, estat)
+    # les portes obertes (decorats; tasca 654)
+    if 'porta_magatzem_oberta' in estat:
+        porta_oberta(e, (15, ZW), (73, ZW), _y(91), (0, 1), ramp=WALNUT, lvl=4.2)
+    if 'porta_moll_oberta' in estat:
+        porta_oberta(e, (283, ZW), (360, ZW), _y(107), (0, 1), frontissa=1, ramp=WALNUT, lvl=4.2)
+    if 'porta_cambra_oberta' in estat:
+        porta_oberta(e, (XC, _wz(570)), (XC, _wz(622)), _y(100), (1, 0), fosc=1.7,
+                     fons=((10, 6, 18), (24, 14, 44), (46, 28, 84), (84, 56, 150)))
     # el terra
     e.quad('terra', (XL, 0, ZW), (XC, 0, ZW), (XC, 0, zn), (XL, 0, zn), ramp=STONE, lvl=_lloses)
     # la llum del foc al terra, davant la boca, i (si està encès) el vermell de l'alarma
@@ -355,12 +379,13 @@ def escena(cv, estat=frozenset(), t=0.0):
     # el segell (decorat), dret a terra, amb l'empremta vermella
     if 'segell' in estat:
         sx, sz = SEGELL
-        e.quad('segell', (sx + 6, 0.5, sz + 2), (sx + 18, 0.5, sz + 2), (sx + 18, 0.5, sz - 6), (sx + 6, 0.5, sz - 6),
-               ramp=RED, lvl=lambda s, t, P: 2.2 if (s < 1 or s > 11 or t < 1 or t > 7) and hr(int(s), int(t), 2) > 0.2
-               else -9, forma=lambda s, t: (s < 1 or s > 11 or t < 1 or t > 7) and hr(int(s), int(t), 2) > 0.2)
-        e.foscor('segell', (sx - 14, 0.6, sz + 8), (sx + 14, 0.6, sz + 8), (sx + 14, 0.6, sz - 8), (sx - 14, 0.6, sz - 8),
-                 lambda s, t: 0.6 * max(0.0, 1 - ((s - 14) / 14) ** 2 - ((t - 8) / 8) ** 2) * 1.5)
-        e.sprite('segell', pk.crop(SEG_BOX), (420 - SEG_BOX[0], 247 - SEG_BOX[1]), (sx, 0, sz))
+        e.quad('segell', (sx + 8, 0.5, sz + 1), (sx + 16, 0.5, sz + 1), (sx + 16, 0.5, sz - 5), (sx + 8, 0.5, sz - 5),
+               ramp=RED, lvl=lambda s, t, P: 2.2 if (s < 1 or s > 7 or t < 1 or t > 5) and hr(int(s), int(t), 2) > 0.2
+               else -9, forma=lambda s, t: (s < 1 or s > 7 or t < 1 or t > 5) and hr(int(s), int(t), 2) > 0.2)
+        e.foscor('segell', (sx - 10, 0.6, sz + 6), (sx + 10, 0.6, sz + 6), (sx + 10, 0.6, sz - 6), (sx - 10, 0.6, sz - 6),
+                 lambda s, t: 0.6 * max(0.0, 1 - ((s - 10) / 10) ** 2 - ((t - 6) / 6) ** 2) * 1.5)
+        e.sprite('segell', pk.crop(SEG_BOX), (420 - SEG_BOX[0], 247 - SEG_BOX[1]), (sx, 0, sz),
+                 escala_img=0.62)
     # ─ la vagoneta de carbó, girada, amb les rodes i el carbó a dalt ─
     vx, vz, vw, vd, vh, va = VAG
     c_, s_ = math.cos(va), math.sin(va)
@@ -447,8 +472,24 @@ def _decorat(*estat, box=None):
     return draw
 
 
+def _plomall_ma(cv):
+    """El plomall, de la mà de l'Iri (a 341, 206, amb el braç estirat) al nas d'en Tul (tasca 529)."""
+    cv.line(368, 149, 384, 131, WALNUT, 3.6, 0)
+    cv.line(368, 150, 384, 132, WALNUT, 1.8, 0)
+    for k in range(9):                                             # les plomes, en ventall
+        a = -0.95 + k * 0.17
+        for r in range(2, 12 - abs(k - 4) // 2):
+            x, y = 384 + math.cos(a) * r, 131 + math.sin(a) * r
+            cv.put(round(x), round(y), PAPER, 4.4 - abs(k - 4) * 0.35 - (1.0 if (r + k) % 3 == 0 else 0), 0)
+    cv.P = cv.img.load()
+
+
 PROPS = {
+    'plomall_ma': _plomall_ma,
     'segell': _decorat('segell'),
+    'porta_magatzem_oberta': _decorat('porta_magatzem_oberta'),
+    'porta_moll_oberta': _decorat('porta_moll_oberta'),
+    'porta_cambra_oberta': _decorat('porta_cambra_oberta'),
     'alarma_encesa': _decorat('alarma', box=(330, 0, W, BOTTOM + 1)),
 }
 
@@ -573,8 +614,8 @@ def _forat(cx, cz, w, d, a, m=8):
 
 _DOOR_M = (11, 77, _y(87))                          # la porta del magatzem: x0, x1, y de dalt
 _DOOR_C = (_wz(563), _wz(629), _y(88))              # la porta de la cambra: z0, z1, y de dalt
-_DOOR_L = (279, 364, _y(133))                       # la porta del moll
-_TAULER = (265, 375, _y(43), _y(117))
+_DOOR_L = (279, 364, _y(103))                       # la porta del moll
+_TAULER = (265, 377, _y(39), _y(95))
 
 # (tasca 327) L'escriptori i, davant, en Tul a la cadira, retallats del contorn del terra (no com a forat): entre tots
 # dos no s'hi passa (l'Iri s'hi enganxava, mig dins seu), ni per darrere de l'escriptori; el camí li passa pel davant.
@@ -594,15 +635,15 @@ GEOMETRIA = {
         'porta_magatzem': {'rect': _rect_mon((_DOOR_M[0], _DOOR_M[2], ZW), (_DOOR_M[1], 0, ZW)), 'walk': _p(44, 270)},
         # (tasca 260) davant de la porta i a la dreta de l'escriptori: a la cantonada del darrere, qui entrava de la
         # cambra quedava tapat per l'escriptori d'en Tul
-        'porta_cambra': {'rect': _rect_mon((XC, _DOOR_C[2], _DOOR_C[0]), (XC, 0, _DOOR_C[1])), 'walk': (440, 150)},
+        'porta_cambra': {'rect': _rect_mon((XC, _DOOR_C[2], _DOOR_C[0]), (XC, 0, _DOOR_C[1])), 'walk': (420, 160)},
         'tauler': {'rect': _rect_mon((_TAULER[0], _TAULER[2], ZW), (_TAULER[1], _TAULER[3], ZW)), 'walk': _p(320, 262)},
         'alarma': {'rect': _rect_mon((XC, _y(52), _wz(578)), (XC, _y(88), _wz(616))), 'walk': (440, 150)},
-        'segell': {'rect': _rect_mon(*[(SEGELL[0] + dx, y, SEGELL[1] + dz) for dx in (-12, 20) for dz in (-8, 8)
-                                       for y in (0, 34)]),
-                   'walk': _p(SEGELL[0] - 26, SEGELL[1] - 12)},
+        'segell': {'rect': _rect_mon(*[(SEGELL[0] + dx, y, SEGELL[1] + dz) for dx in (-9, 13) for dz in (-6, 6)
+                                       for y in (0, 22)]),
+                   'walk': _p(SEGELL[0] - 20, SEGELL[1] + 2)},
         'porta_moll': {'rect': _rect_mon((_DOOR_L[0], _DOOR_L[2], ZW), (_DOOR_L[1], 0, ZW)), 'walk': _p(321, 276)},
     },
-    'spawns': {'iri': _p(200, 90), 'capatas': _p(VAG[0] + 83, VAG[1] - 41), 'sic': _p(452, 214)},
+    'spawns': {'iri': _p(200, 90), 'capatas': _p(VAG[0] + 83, VAG[1] - 41), 'sic': (460, 139)},
     'walkable': _walk_tul(_WALK),
     'forats': [_forat(VAG[0], VAG[1], VAG[2], VAG[3], VAG[5], m=6)],
     'floorSquash': 0.4,                            # (la càmera, picada: el terra es veu aixafat)

@@ -673,8 +673,8 @@ def front(cv, alarm=False):
     # manòmetre petit damunt
     gauge(cv, 252, 96, 8, -30)
 
-    # ─── Tauler d'anuncis (267..373 × 44..107) ────────────────────────────────
-    TX0, TY0, TX1, TY1 = 267, 44, 373, 107
+    # ─── Tauler d'anuncis (267..373 × 40..94) ────────────────────────────────
+    TX0, TY0, TX1, TY1 = 267, 40, 373, 94
     cv.rect(TX0, TY0, TX1, TY1, WALNUT, lambda x, y: 3.4 if (x - TX0 < 3 or y - TY0 < 3) else (1.2 if (TX1 - x < 3 or TY1 - y < 3) else 2.6))
     cv.rect(TX0 + 4, TY0 + 4, TX1 - 4, TY1 - 4, CORK, lambda x, y: 2.6 + (hr(x, y, 4) - 0.5) * 0.9 - (0.8 if y == TY0 + 4 or x == TX0 + 4 else 0))
     for x, y in ((TX0 + 1, TY0 + 1), (TX1 - 1, TY0 + 1), (TX0 + 1, TY1 - 1), (TX1 - 1, TY1 - 1)):
@@ -714,51 +714,44 @@ def front(cv, alarm=False):
             cv.flat(cx + 1, y0 + 2, mix(pin, (0, 0, 0), 0.3))
 
     # avís gran: «RECORDEU ... 27-B»
-    note(273, 49, 327, 81, PAPER, 4.0, lines=False)
-    text(cv, 300 - text_w('RECORDEU') // 2, 54, 'RECORDEU', RED, 3.0, 0.4)
-    for ly in (64, 68, 72):
+    note(273, 45, 327, 73, PAPER, 4.0, lines=False)
+    for ly in (57, 60):
         for x in range(277, 324):
             if hr(x // 3, ly) > 0.25 and x % 4 != 3:
                 cv.put(x, ly, PAPER, 1.6)
-    text(cv, 322 - text_w('27-B'), 74, '27-B', RED, 2.8, 0.4)
-    note(332, 49, 351, 73, MANILA, 4.0)
-    note(355, 52, 368, 67, PAPER, 3.6, tilt=0.1)
-    note(273, 87, 296, 101, PAPER, 3.4, pin=(40, 90, 170))
-    note(301, 85, 325, 100, MANILA, 3.2, pin=(40, 140, 60))
+    note(332, 45, 351, 66, MANILA, 4.0)
+    note(355, 46, 368, 61, PAPER, 3.6, tilt=0.1)
+    note(273, 78, 296, 90, PAPER, 3.4, pin=(40, 90, 170))
+    note(301, 77, 325, 89, MANILA, 3.2, pin=(40, 140, 60))
     # retrat-cartell de «treballador del mes» (el Cargol, és clar)
-    note(332, 79, 348, 99, PAPER, 3.8, lines=False, pin=(200, 160, 40))
-    cv.rect(335, 83, 345, 92, IRON, lambda x, y: 2.4 + (0.6 if y == 83 else 0), 0.4)
-    cv.rect(337, 85, 343, 89, IRON, 4.0, 0.4)
-    cv.flat(338, 86, (90, 220, 150)); cv.flat(342, 86, (90, 220, 150))
-    cv.hline(339, 341, 88, IRON, 2.0, 0.4)
-    cv.vline(336, 79, 82, IRON, 3.0, 0.4); cv.vline(344, 79, 82, IRON, 3.0, 0.4)
-    cv.put(336, 79, IRON, 4.6, 0.4); cv.put(344, 79, IRON, 4.6, 0.4)
+    note(332, 70, 348, 90, PAPER, 3.8, lines=False, pin=(200, 160, 40))
+    cv.rect(335, 74, 345, 83, IRON, lambda x, y: 2.4 + (0.6 if y == 74 else 0), 0.4)
+    cv.rect(337, 76, 343, 80, IRON, 4.0, 0.4)
+    cv.flat(338, 77, (90, 220, 150)); cv.flat(342, 77, (90, 220, 150))
+    cv.hline(339, 341, 79, IRON, 2.0, 0.4)
+    cv.vline(336, 70, 73, IRON, 3.0, 0.4); cv.vline(344, 70, 73, IRON, 3.0, 0.4)
+    cv.put(336, 70, IRON, 4.6, 0.4); cv.put(344, 70, IRON, 4.6, 0.4)
     for x in range(335, 346):
         if x % 2:
-            cv.put(x, 96, PAPER, 1.8)
+            cv.put(x, 87, PAPER, 1.8)
     # safata de filferro amb la pila de formularis 27-B
     for i in range(8):
-        y = 104 - i
+        y = 90 - i
         cv.rect(352 + (i % 2), y, 372 + (i % 2), y, PAPER, 4.2 - (0.9 if i % 2 else 0), 0.5)
-    cv.hline(352, 372, 105, PAPER, 2.0, 0.5)
-    note(353, 83, 372, 92, MANILA, 4.2, lines=False, pin=None)
-    text(cv, 355, 85, '27-B', IRON, 0.6, 0.2)
-    cv.rect(349, 105, 376, 108, IRON, lambda x, y: 3.2 - (y - 105) * 0.7)
-    cv.vline(349, 93, 108, IRON, 3.0)
-    cv.vline(376, 93, 108, IRON, 1.6)
-    cv.put(350, 98, IRON, 4.0); cv.put(375, 98, IRON, 2.4)          # els caps del filferro
+    cv.hline(352, 372, 91, PAPER, 2.0, 0.5)
+    note(353, 69, 372, 78, MANILA, 4.2, lines=False, pin=None)
+    cv.rect(349, 91, 376, 94, IRON, lambda x, y: 3.2 - (y - 91) * 0.7)
+    cv.vline(349, 79, 94, IRON, 3.0)
+    cv.vline(376, 79, 94, IRON, 1.6)
+    cv.put(350, 84, IRON, 4.0); cv.put(375, 84, IRON, 2.4)          # els caps del filferro
 
-    # ─── Porta del moll de càrrega (276..368 × 112..207) ──────────────────────
-    cv.rect(285, 115, 357, 125, ENAMEL, lambda x, y: 4.2 if 285 < x < 357 and 115 < y < 125 else 1.2, 0.6)
-    text(cv, 321 - text_w('MOLL') // 2, 117, 'MOLL', NAVY_INK, 0, 0)
-    cv.put(288, 117, IRON, 1.0); cv.put(354, 117, IRON, 1.0)
-    cv.put(288, 122, IRON, 1.0); cv.put(354, 122, IRON, 1.0)
+    # ─── Porta del moll de càrrega (276..368 × 98..207; tasca 531: hi cap qui hi passa) ──────────────────────
     # porta doble, més ampla, de taulons amb ferros
-    cv.rect(276, 128, 367, 132, STONE, lambda x, y: [3.6, 3.2, 2.8, 2.2, 1.0][y - 128] + (hr(x // 5, 128) - 0.5) * 0.3)
-    plank_door(cv, 279, 133, 364, 207, base=2.0, knob=False, frame=4)
-    cv.vline(321, 137, 207, WALNUT, 0.4)
-    cv.vline(322, 137, 207, WALNUT, 3.2)
-    for yb in (149, 189):
+    cv.rect(276, 98, 367, 102, STONE, lambda x, y: [3.6, 3.2, 2.8, 2.2, 1.0][y - 98] + (hr(x // 5, 128) - 0.5) * 0.3)
+    plank_door(cv, 279, 103, 364, 207, base=2.0, knob=False, frame=4)
+    cv.vline(321, 107, 207, WALNUT, 0.4)
+    cv.vline(322, 107, 207, WALNUT, 3.2)
+    for yb in (127, 189):
         cv.rect(283, yb, 360, yb + 3, IRON, lambda x, y: 3.0 - (y - yb) * 0.7 + (hr(x // 4, yb, 2) > 0.85) * -0.6)
         for x in range(286, 360, 8):
             cv.put(x, yb + 1, IRON, 4.6)
@@ -837,7 +830,6 @@ def front(cv, alarm=False):
     # placa de llautó i forrellat amb pany
     cv.rect(576, 120, 616, 131, GOLD, lambda x, y: 3.4 if 576 < x < 616 and 120 < y < 131 else 1.4, 0.6)
     cv.put(578, 122, GOLD, 5.0, 0.4); cv.put(614, 122, GOLD, 5.0, 0.4)
-    text(cv, 596 - text_w('CAMBRA') // 2, 123, 'CAMBRA', GOLD, 0.8, 0.3)
     cv.rect(605, 149, 616, 168, IRON, lambda x, y: 3.6 - (x - 605) * 0.2)
     cv.rect(593, 155, 608, 159, IRON, lambda x, y: 4.0 - (y - 155) * 0.7)
     cv.rect(590, 154, 592, 160, IRON, 2.4)
@@ -971,7 +963,7 @@ def _room(alarm=False, t=0.0):
 
 
 def segell(cv):
-    """El segell oficial, dret a terra (403..440 × 225..255): pom de fusta, coll de llautó i base amb goma vermella."""
+    """El segell oficial, dret a terra (403..440 × 225..255): pom vermell, coll de llautó i base amb goma vermella."""
     SX = 420
     # empremta vermella al terra, de quan ha caigut
     for y in range(248, 254):
@@ -998,8 +990,8 @@ def segell(cv):
     cv.rect(SX - 3, 232, SX + 2, 236, GOLD, lambda x, y: 4.2 - (x - SX + 3) * 0.6, 0.5)
     cv.hline(SX - 4, SX + 3, 236, GOLD, 2.0, 0.5)
     cv.hline(SX - 3, SX + 2, 232, GOLD, 4.6, 0.5)
-    # pom de fusta envernissada
-    cv.disc(SX - 0.5, 227, 5.6, 5.6, WALNUT, lambda nx, ny: 3.8 - nx * 1.6 - ny * 1.6, 0.5)
+    # el pom vermell, com el del que abraça en Tul
+    cv.disc(SX - 0.5, 227, 5.6, 5.6, RED, lambda nx, ny: 3.8 - nx * 1.6 - ny * 1.6, 0.5)
     cv.put(SX - 3, 224, PAPER, 4.0, 0.3)
     cv.put(SX - 2, 224, PAPER, 3.0, 0.3)
     outline(cv, 400, 213, 443, 247)

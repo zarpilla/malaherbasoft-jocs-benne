@@ -23,7 +23,7 @@
     },
     "gavina_cella 1.aseprite": {
       "frame": {
-        "x": 1214,
+        "x": 2405,
         "y": 360,
         "w": 25,
         "h": 16
@@ -44,7 +44,7 @@
     },
     "gavina_cella 2.aseprite": {
       "frame": {
-        "x": 1289,
+        "x": 2480,
         "y": 360,
         "w": 21,
         "h": 9
@@ -65,7 +65,7 @@
     },
     "gavina_cella 3.aseprite": {
       "frame": {
-        "x": 1163,
+        "x": 2354,
         "y": 360,
         "w": 43,
         "h": 24
@@ -86,8 +86,8 @@
     },
     "gavina_cella 4.aseprite": {
       "frame": {
-        "x": 3997,
-        "y": 0,
+        "x": 670,
+        "y": 360,
         "w": 35,
         "h": 41
       },
@@ -107,7 +107,7 @@
     },
     "gavina_cella 5.aseprite": {
       "frame": {
-        "x": 1757,
+        "x": 2401,
         "y": 0,
         "w": 80,
         "h": 74
@@ -149,8 +149,8 @@
     },
     "gavina_cella 7.aseprite": {
       "frame": {
-        "x": 3502,
-        "y": 0,
+        "x": 175,
+        "y": 360,
         "w": 74,
         "h": 47
       },
@@ -170,7 +170,7 @@
     },
     "gavina_cella 8.aseprite": {
       "frame": {
-        "x": 1329,
+        "x": 2520,
         "y": 360,
         "w": 6,
         "h": 7
@@ -191,7 +191,7 @@
     },
     "gavina_cella 9.aseprite": {
       "frame": {
-        "x": 1310,
+        "x": 2501,
         "y": 360,
         "w": 19,
         "h": 9
@@ -212,7 +212,7 @@
     },
     "gavina_cella 10.aseprite": {
       "frame": {
-        "x": 1837,
+        "x": 2481,
         "y": 0,
         "w": 83,
         "h": 74
@@ -233,7 +233,7 @@
     },
     "gavina_cella 11.aseprite": {
       "frame": {
-        "x": 1206,
+        "x": 2397,
         "y": 360,
         "w": 8,
         "h": 18
@@ -254,7 +254,7 @@
     },
     "gavina_cella 12.aseprite": {
       "frame": {
-        "x": 1361,
+        "x": 2561,
         "y": 360,
         "w": 1,
         "h": 1
@@ -275,18 +275,18 @@
     },
     "gavina_cella 13.aseprite": {
       "frame": {
-        "x": 1361,
-        "y": 360,
-        "w": 1,
-        "h": 1
+        "x": 1589,
+        "y": 0,
+        "w": 27,
+        "h": 92
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 169,
+        "y": 64,
+        "w": 27,
+        "h": 92
       },
       "sourceSize": {
         "w": 640,
@@ -296,7 +296,70 @@
     },
     "gavina_cella 14.aseprite": {
       "frame": {
-        "x": 1361,
+        "x": 1852,
+        "y": 360,
+        "w": 99,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 423,
+        "y": 191,
+        "w": 99,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 15.aseprite": {
+      "frame": {
+        "x": 1804,
+        "y": 0,
+        "w": 107,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 415,
+        "y": 133,
+        "w": 107,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 16.aseprite": {
+      "frame": {
+        "x": 2526,
+        "y": 360,
+        "w": 9,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 462,
+        "y": 147,
+        "w": 9,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 17.aseprite": {
+      "frame": {
+        "x": 2561,
         "y": 360,
         "w": 1,
         "h": 1
@@ -315,9 +378,30 @@
       },
       "duration": 100
     },
-    "gavina_cella 15.aseprite": {
+    "gavina_cella 18.aseprite": {
       "frame": {
-        "x": 1335,
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 19.aseprite": {
+      "frame": {
+        "x": 2535,
         "y": 360,
         "w": 23,
         "h": 5
@@ -336,9 +420,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 16.aseprite": {
+    "gavina_cella 20.aseprite": {
       "frame": {
-        "x": 836,
+        "x": 2027,
         "y": 360,
         "w": 28,
         "h": 27
@@ -357,9 +441,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 17.aseprite": {
+    "gavina_cella 21.aseprite": {
       "frame": {
-        "x": 2171,
+        "x": 2939,
         "y": 0,
         "w": 181,
         "h": 58
@@ -378,9 +462,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 18.aseprite": {
+    "gavina_cella 22.aseprite": {
       "frame": {
-        "x": 2352,
+        "x": 3120,
         "y": 0,
         "w": 216,
         "h": 58
@@ -399,9 +483,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 19.aseprite": {
+    "gavina_cella 23.aseprite": {
       "frame": {
-        "x": 2568,
+        "x": 3336,
         "y": 0,
         "w": 216,
         "h": 58
@@ -420,9 +504,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 20.aseprite": {
+    "gavina_cella 24.aseprite": {
       "frame": {
-        "x": 2784,
+        "x": 3552,
         "y": 0,
         "w": 203,
         "h": 58
@@ -441,9 +525,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 21.aseprite": {
+    "gavina_cella 25.aseprite": {
       "frame": {
-        "x": 760,
+        "x": 1951,
         "y": 360,
         "w": 22,
         "h": 31
@@ -462,9 +546,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 22.aseprite": {
+    "gavina_cella 26.aseprite": {
       "frame": {
-        "x": 782,
+        "x": 1973,
         "y": 360,
         "w": 20,
         "h": 31
@@ -483,104 +567,20 @@
       },
       "duration": 100
     },
-    "gavina_cella 23.aseprite": {
-      "frame": {
-        "x": 864,
-        "y": 360,
-        "w": 21,
-        "h": 27
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 402,
-        "y": 47,
-        "w": 21,
-        "h": 27
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_cella 24.aseprite": {
-      "frame": {
-        "x": 885,
-        "y": 360,
-        "w": 28,
-        "h": 27
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 402,
-        "y": 47,
-        "w": 28,
-        "h": 27
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_cella 25.aseprite": {
-      "frame": {
-        "x": 913,
-        "y": 360,
-        "w": 34,
-        "h": 27
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 402,
-        "y": 47,
-        "w": 34,
-        "h": 27
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_cella 26.aseprite": {
-      "frame": {
-        "x": 0,
-        "y": 360,
-        "w": 216,
-        "h": 38
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 220,
-        "y": 36,
-        "w": 216,
-        "h": 38
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_cella 27.aseprite": {
       "frame": {
-        "x": 216,
+        "x": 2055,
         "y": 360,
-        "w": 216,
-        "h": 38
+        "w": 21,
+        "h": 27
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 220,
-        "y": 36,
-        "w": 216,
-        "h": 38
+        "x": 402,
+        "y": 47,
+        "w": 21,
+        "h": 27
       },
       "sourceSize": {
         "w": 640,
@@ -590,8 +590,92 @@
     },
     "gavina_cella 28.aseprite": {
       "frame": {
-        "x": 3576,
-        "y": 0,
+        "x": 2076,
+        "y": 360,
+        "w": 28,
+        "h": 27
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 402,
+        "y": 47,
+        "w": 28,
+        "h": 27
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 29.aseprite": {
+      "frame": {
+        "x": 2104,
+        "y": 360,
+        "w": 34,
+        "h": 27
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 402,
+        "y": 47,
+        "w": 34,
+        "h": 27
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 30.aseprite": {
+      "frame": {
+        "x": 828,
+        "y": 360,
+        "w": 216,
+        "h": 38
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 220,
+        "y": 36,
+        "w": 216,
+        "h": 38
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 31.aseprite": {
+      "frame": {
+        "x": 1044,
+        "y": 360,
+        "w": 216,
+        "h": 38
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 220,
+        "y": 36,
+        "w": 216,
+        "h": 38
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 32.aseprite": {
+      "frame": {
+        "x": 249,
+        "y": 360,
         "w": 205,
         "h": 42
       },
@@ -609,9 +693,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 29.aseprite": {
+    "gavina_cella 33.aseprite": {
       "frame": {
-        "x": 2987,
+        "x": 3755,
         "y": 0,
         "w": 170,
         "h": 58
@@ -630,9 +714,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 30.aseprite": {
+    "gavina_cella 34.aseprite": {
       "frame": {
-        "x": 2001,
+        "x": 2769,
         "y": 0,
         "w": 170,
         "h": 62
@@ -651,9 +735,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 31.aseprite": {
+    "gavina_cella 35.aseprite": {
       "frame": {
-        "x": 3157,
+        "x": 3925,
         "y": 0,
         "w": 170,
         "h": 58
@@ -672,10 +756,10 @@
       },
       "duration": 100
     },
-    "gavina_cella 32.aseprite": {
+    "gavina_cella 36.aseprite": {
       "frame": {
-        "x": 3327,
-        "y": 0,
+        "x": 0,
+        "y": 360,
         "w": 175,
         "h": 58
       },
@@ -693,9 +777,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 33.aseprite": {
+    "gavina_cella 37.aseprite": {
       "frame": {
-        "x": 802,
+        "x": 1993,
         "y": 360,
         "w": 34,
         "h": 29
@@ -714,10 +798,10 @@
       },
       "duration": 100
     },
-    "gavina_cella 34.aseprite": {
+    "gavina_cella 38.aseprite": {
       "frame": {
-        "x": 3781,
-        "y": 0,
+        "x": 454,
+        "y": 360,
         "w": 216,
         "h": 42
       },
@@ -735,9 +819,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 35.aseprite": {
+    "gavina_cella 39.aseprite": {
       "frame": {
-        "x": 947,
+        "x": 2138,
         "y": 360,
         "w": 216,
         "h": 26
@@ -756,9 +840,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 36.aseprite": {
+    "gavina_cella 40.aseprite": {
       "frame": {
-        "x": 1358,
+        "x": 2558,
         "y": 360,
         "w": 3,
         "h": 5
@@ -777,9 +861,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 37.aseprite": {
+    "gavina_cella 41.aseprite": {
       "frame": {
-        "x": 1361,
+        "x": 2561,
         "y": 360,
         "w": 1,
         "h": 1
@@ -798,9 +882,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 38.aseprite": {
+    "gavina_cella 42.aseprite": {
       "frame": {
-        "x": 1589,
+        "x": 2001,
         "y": 0,
         "w": 93,
         "h": 84
@@ -819,9 +903,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 39.aseprite": {
+    "gavina_cella 43.aseprite": {
       "frame": {
-        "x": 1920,
+        "x": 2564,
         "y": 0,
         "w": 81,
         "h": 73
@@ -840,9 +924,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 40.aseprite": {
+    "gavina_cella 44.aseprite": {
       "frame": {
-        "x": 1682,
+        "x": 2094,
         "y": 0,
         "w": 75,
         "h": 76
@@ -861,7 +945,7 @@
       },
       "duration": 100
     },
-    "gavina_cella 41.aseprite": {
+    "gavina_cella 45.aseprite": {
       "frame": {
         "x": 1413,
         "y": 0,
@@ -882,9 +966,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 42.aseprite": {
+    "gavina_cella 46.aseprite": {
       "frame": {
-        "x": 1239,
+        "x": 2430,
         "y": 360,
         "w": 25,
         "h": 14
@@ -903,9 +987,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 43.aseprite": {
+    "gavina_cella 47.aseprite": {
       "frame": {
-        "x": 1264,
+        "x": 2455,
         "y": 360,
         "w": 25,
         "h": 14
@@ -924,93 +1008,9 @@
       },
       "duration": 100
     },
-    "gavina_cella 44.aseprite": {
-      "frame": {
-        "x": 432,
-        "y": 360,
-        "w": 41,
-        "h": 37
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 352,
-        "y": 144,
-        "w": 41,
-        "h": 37
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_cella 45.aseprite": {
-      "frame": {
-        "x": 473,
-        "y": 360,
-        "w": 41,
-        "h": 37
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 352,
-        "y": 144,
-        "w": 41,
-        "h": 37
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_cella 46.aseprite": {
-      "frame": {
-        "x": 514,
-        "y": 360,
-        "w": 41,
-        "h": 37
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 352,
-        "y": 144,
-        "w": 41,
-        "h": 37
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_cella 47.aseprite": {
-      "frame": {
-        "x": 555,
-        "y": 360,
-        "w": 41,
-        "h": 37
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 352,
-        "y": 144,
-        "w": 41,
-        "h": 37
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_cella 48.aseprite": {
       "frame": {
-        "x": 596,
+        "x": 1260,
         "y": 360,
         "w": 41,
         "h": 37
@@ -1031,7 +1031,7 @@
     },
     "gavina_cella 49.aseprite": {
       "frame": {
-        "x": 637,
+        "x": 1301,
         "y": 360,
         "w": 41,
         "h": 37
@@ -1052,7 +1052,7 @@
     },
     "gavina_cella 50.aseprite": {
       "frame": {
-        "x": 678,
+        "x": 1342,
         "y": 360,
         "w": 41,
         "h": 37
@@ -1073,7 +1073,7 @@
     },
     "gavina_cella 51.aseprite": {
       "frame": {
-        "x": 719,
+        "x": 1383,
         "y": 360,
         "w": 41,
         "h": 37
@@ -1094,18 +1094,18 @@
     },
     "gavina_cella 52.aseprite": {
       "frame": {
-        "x": 1361,
+        "x": 1424,
         "y": 360,
-        "w": 1,
-        "h": 1
+        "w": 41,
+        "h": 37
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 352,
+        "y": 144,
+        "w": 41,
+        "h": 37
       },
       "sourceSize": {
         "w": 640,
@@ -1115,18 +1115,18 @@
     },
     "gavina_cella 53.aseprite": {
       "frame": {
-        "x": 1361,
+        "x": 1465,
         "y": 360,
-        "w": 1,
-        "h": 1
+        "w": 41,
+        "h": 37
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 352,
+        "y": 144,
+        "w": 41,
+        "h": 37
       },
       "sourceSize": {
         "w": 640,
@@ -1136,7 +1136,49 @@
     },
     "gavina_cella 54.aseprite": {
       "frame": {
-        "x": 1361,
+        "x": 1506,
+        "y": 360,
+        "w": 41,
+        "h": 37
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 352,
+        "y": 144,
+        "w": 41,
+        "h": 37
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 55.aseprite": {
+      "frame": {
+        "x": 1547,
+        "y": 360,
+        "w": 41,
+        "h": 37
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 352,
+        "y": 144,
+        "w": 41,
+        "h": 37
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 56.aseprite": {
+      "frame": {
+        "x": 2561,
         "y": 360,
         "w": 1,
         "h": 1
@@ -1155,7 +1197,973 @@
       },
       "duration": 100
     },
-    "gavina_cella 55.aseprite": {
+    "gavina_cella 57.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 58.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 59.aseprite": {
+      "frame": {
+        "x": 705,
+        "y": 360,
+        "w": 41,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 327,
+        "y": 88,
+        "w": 41,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 60.aseprite": {
+      "frame": {
+        "x": 1588,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 61.aseprite": {
+      "frame": {
+        "x": 746,
+        "y": 360,
+        "w": 41,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 327,
+        "y": 88,
+        "w": 41,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 62.aseprite": {
+      "frame": {
+        "x": 1621,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 63.aseprite": {
+      "frame": {
+        "x": 787,
+        "y": 360,
+        "w": 41,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 327,
+        "y": 88,
+        "w": 41,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 64.aseprite": {
+      "frame": {
+        "x": 1911,
+        "y": 0,
+        "w": 90,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 302,
+        "y": 63,
+        "w": 90,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 65.aseprite": {
+      "frame": {
+        "x": 2169,
+        "y": 0,
+        "w": 76,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 309,
+        "y": 70,
+        "w": 76,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 66.aseprite": {
+      "frame": {
+        "x": 2645,
+        "y": 0,
+        "w": 62,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 316,
+        "y": 77,
+        "w": 62,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 67.aseprite": {
+      "frame": {
+        "x": 2245,
+        "y": 0,
+        "w": 78,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 308,
+        "y": 72,
+        "w": 78,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 68.aseprite": {
+      "frame": {
+        "x": 1616,
+        "y": 0,
+        "w": 94,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 300,
+        "y": 67,
+        "w": 94,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 69.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 70.aseprite": {
+      "frame": {
+        "x": 1911,
+        "y": 0,
+        "w": 90,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 302,
+        "y": 63,
+        "w": 90,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 71.aseprite": {
+      "frame": {
+        "x": 2169,
+        "y": 0,
+        "w": 76,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 309,
+        "y": 70,
+        "w": 76,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 72.aseprite": {
+      "frame": {
+        "x": 2707,
+        "y": 0,
+        "w": 62,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 316,
+        "y": 77,
+        "w": 62,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 73.aseprite": {
+      "frame": {
+        "x": 2323,
+        "y": 0,
+        "w": 78,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 308,
+        "y": 72,
+        "w": 78,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 74.aseprite": {
+      "frame": {
+        "x": 1710,
+        "y": 0,
+        "w": 94,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 300,
+        "y": 67,
+        "w": 94,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 75.aseprite": {
+      "frame": {
+        "x": 1654,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 76.aseprite": {
+      "frame": {
+        "x": 1687,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 77.aseprite": {
+      "frame": {
+        "x": 1720,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 78.aseprite": {
+      "frame": {
+        "x": 1753,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 79.aseprite": {
+      "frame": {
+        "x": 1786,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 80.aseprite": {
+      "frame": {
+        "x": 1819,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 81.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 82.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 83.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 84.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 85.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 86.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 87.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 88.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 89.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 90.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 91.aseprite": {
+      "frame": {
+        "x": 1911,
+        "y": 0,
+        "w": 90,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 302,
+        "y": 63,
+        "w": 90,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 92.aseprite": {
+      "frame": {
+        "x": 2169,
+        "y": 0,
+        "w": 76,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 309,
+        "y": 70,
+        "w": 76,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 93.aseprite": {
+      "frame": {
+        "x": 2707,
+        "y": 0,
+        "w": 62,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 316,
+        "y": 77,
+        "w": 62,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 94.aseprite": {
+      "frame": {
+        "x": 2323,
+        "y": 0,
+        "w": 78,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 308,
+        "y": 72,
+        "w": 78,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 95.aseprite": {
+      "frame": {
+        "x": 1710,
+        "y": 0,
+        "w": 94,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 300,
+        "y": 67,
+        "w": 94,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 96.aseprite": {
+      "frame": {
+        "x": 1654,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 97.aseprite": {
+      "frame": {
+        "x": 1687,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 98.aseprite": {
+      "frame": {
+        "x": 1720,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 99.aseprite": {
+      "frame": {
+        "x": 1753,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 100.aseprite": {
+      "frame": {
+        "x": 1786,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 101.aseprite": {
+      "frame": {
+        "x": 1819,
+        "y": 360,
+        "w": 33,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 331,
+        "y": 92,
+        "w": 33,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 102.aseprite": {
+      "frame": {
+        "x": 2561,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_cella 103.aseprite": {
       "frame": {
         "x": 1274,
         "y": 0,
@@ -1176,7 +2184,7 @@
       },
       "duration": 100
     },
-    "gavina_cella 56.aseprite": {
+    "gavina_cella 104.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -1204,8 +2212,8 @@
     "image": "gavina_cella.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4032,
-      "h": 398
+      "w": 4095,
+      "h": 418
     },
     "scale": "1",
     "frameTags": [
@@ -1301,37 +2309,86 @@
         "color": "#000000ff"
       },
       {
-        "name": "ambient",
+        "name": "porta_oberta",
         "from": 13,
-        "to": 36,
+        "to": 13,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "desmai",
+        "from": 14,
+        "to": 14,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "desmai_directora",
+        "from": 15,
+        "to": 15,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "carta_ma",
+        "from": 16,
+        "to": 16,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "ambient",
+        "from": 17,
+        "to": 40,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "fase_panell",
-        "from": 37,
-        "to": 37,
+        "from": 41,
+        "to": 41,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "espetec",
-        "from": 38,
-        "to": 54,
+        "from": 42,
+        "to": 58,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "envia",
+        "from": 59,
+        "to": 69,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "rep",
+        "from": 70,
+        "to": 81,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "arribada",
+        "from": 82,
+        "to": 102,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_llitera",
-        "from": 55,
-        "to": 55,
+        "from": 103,
+        "to": 103,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant",
-        "from": 56,
-        "to": 56,
+        "from": 104,
+        "to": 104,
         "direction": "forward",
         "color": "#000000ff"
       }

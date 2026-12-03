@@ -2,5 +2,6 @@
   "$schema": "../../schemas/room.schema.json",
   "name": "sala.final_cargol.nom",
   "cutscene": {},
-  "hotspots": {}
+  "hotspots": {},
+  "narrador": "baix"
 }

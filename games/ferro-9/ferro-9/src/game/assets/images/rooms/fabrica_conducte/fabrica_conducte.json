@@ -23,7 +23,7 @@
     },
     "fabrica_conducte 1.aseprite": {
       "frame": {
-        "x": 1757,
+        "x": 1734,
         "y": 548,
         "w": 40,
         "h": 30
@@ -44,7 +44,7 @@
     },
     "fabrica_conducte 2.aseprite": {
       "frame": {
-        "x": 1817,
+        "x": 1774,
         "y": 548,
         "w": 28,
         "h": 15
@@ -65,18 +65,18 @@
     },
     "fabrica_conducte 3.aseprite": {
       "frame": {
-        "x": 1797,
+        "x": 1802,
         "y": 548,
-        "w": 20,
-        "h": 17
+        "w": 13,
+        "h": 10
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 320,
-        "y": 169,
-        "w": 20,
-        "h": 17
+        "x": 323,
+        "y": 175,
+        "w": 13,
+        "h": 10
       },
       "sourceSize": {
         "w": 640,
@@ -88,16 +88,16 @@
       "frame": {
         "x": 1707,
         "y": 548,
-        "w": 50,
-        "h": 56
+        "w": 27,
+        "h": 31
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
-        "y": 83,
-        "w": 50,
-        "h": 56
+        "x": 449,
+        "y": 95,
+        "w": 27,
+        "h": 31
       },
       "sourceSize": {
         "w": 640,

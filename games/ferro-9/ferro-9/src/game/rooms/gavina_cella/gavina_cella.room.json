@@ -76,6 +76,28 @@
                 "y": 211
               }
             ]
+          },
+          {
+            "id": "forat-2",
+            "active": true,
+            "points": [
+              {
+                "x": 354,
+                "y": 173
+              },
+              {
+                "x": 404,
+                "y": 173
+              },
+              {
+                "x": 404,
+                "y": 187
+              },
+              {
+                "x": 354,
+                "y": 187
+              }
+            ]
           }
         ]
       }
@@ -667,6 +689,14 @@
         "espetec": {
           "loop": false,
           "frameDuration": 90
+        },
+        "envia": {
+          "loop": false,
+          "frameDuration": 90
+        },
+        "rep": {
+          "loop": false,
+          "frameDuration": 90
         }
       }
     },
@@ -709,14 +739,72 @@
         "y": 111
       },
       "description": "la clau anglesa"
+    },
+    {
+      "id": "arribada",
+      "tag": "arribada",
+      "animations": {
+        "arribada": {
+          "loop": false,
+          "frameDuration": 90
+        }
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "porta_oberta",
+      "tag": "porta_oberta",
+      "animations": {
+        "porta_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "desmai",
+      "tag": "desmai",
+      "animations": {
+        "desmai": {}
+      },
+      "zIndex": 23,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "desmai_directora",
+      "tag": "desmai_directora",
+      "animations": {
+        "desmai_directora": {}
+      },
+      "zIndex": 23,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "carta_ma",
+      "tag": "carta_ma",
+      "animations": {
+        "carta_ma": {}
+      },
+      "zIndex": 23,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
     {
       "instanceId": "vet-1",
       "definition": "vet/vet.character.json",
-      "x": 309,
-      "y": 191,
+      "x": 254,
+      "y": 194,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

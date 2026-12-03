@@ -26,6 +26,7 @@ from PIL import Image
 from hd.pix import Canvas, Light, B4, W, H, mix, STEEL, RUST, WARN, IRON, PAPER, WALNUT, RED, SUIT, SKIN
 from hd640.draw_characters import person, VET
 from hd640.rooms import final_anell_pla_comu as PL
+from hd640.rooms.final_museu_pla_comu import DENIM, JACKET
 from hd640.rooms.final_anell_pla_comu import (HAZE, ROSE, MINT, OCHRE, BLUE, LEAF, CLOTH, WD, HC, CURV, HAZE_Z,
                                               hr, diff, glyph_pixels, wrench, garment, mat_floor, mat_ceil)
 
@@ -519,7 +520,10 @@ VET_AT = (0.3, 6.6)                    # x, z: al mig del carrer, una mica a l'e
 
 @lru_cache(maxsize=None)
 def _vet():
-    img = person(VET, 'U', walk=1)
+    # (amb la roba de carrer del museu: fa mesos que no és cap presa; tasca 633)
+    spec = dict(VET, legs=DENIM, top=JACKET, forearm=JACKET)
+    spec['hooks'] = {k: v for k, v in VET['hooks'].items() if k in ('hair_back', 'hair')}
+    img = person(spec, 'U', walk=1)
     x, z = VET_AT
     k = 1.66 * F / dist(x, 0.8, z) / 106
     w, h = max(1, round(img.width * k)), max(1, round(img.height * k))

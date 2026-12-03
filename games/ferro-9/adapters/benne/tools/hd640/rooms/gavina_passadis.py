@@ -29,6 +29,7 @@ from hd.pix import Canvas, Light, W, H, STEEL, CYAN, WARN, ORANGE, PAPER, IRON, 
 from hd640.rooms import gavina_passadis_pla_comu as PL
 from hd640.rooms.gavina_passadis_pla_comu import (HULL, DECK, LAMPW, ALARM, SIGN, CORPG, PILOT, hr, text, text_w,
                                                   smile, rivet, hazard, diff)
+from hd640.retol import porta_oberta, retol
 from hd640.tres_d import Camera, Escena, Llum
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
@@ -328,6 +329,18 @@ def escena(cv, tex, estat=frozenset()):
            tex=(paret, (PL.OPEN_X1 + 1, 0, W, HW)))
     e.quad('paret_fons_lluny', (_w(W), HW, ZW), (XR, HW, ZW), (XR, 0, ZW), (_w(W), 0, ZW),
            tex=(nua, (0, 0, XR - _w(W), HW)))
+    # els rètols (tasca 555) i les portes obertes (654)
+    paper, tinta = (206, 208, 196), (24, 28, 36)
+    retol(e, 'MÒDUL C', (OX0 + 66, _y(7), ZW - 0.1), col=tinta, fons=paper)
+    retol(e, 'RECICLATGE', (_w(478), _y(41), ZW - 0.1), col=(226, 236, 222))
+    retol(e, 'PER AQUÍ', (_w(508), _y(67), ZW - 0.1), col=tinta)
+    retol(e, 'SALA DE LA MEMÒRIA', (_w(505), _y(84), ZW - 0.1), col=(20, 84, 52), fons=(220, 228, 214), petit=True)
+    if 'porta_cella_oberta' in estat:
+        porta_oberta(e, (0, _wz(20)), (0, _wz(80)), _y(77), (-1, 0), fosc=0.8,
+                     fons=((6, 8, 12), (16, 20, 28), (32, 38, 50), (58, 68, 84)))
+    if 'porta_memoria_oberta' in estat:
+        porta_oberta(e, (_w(480), ZW), (_w(529), ZW), _y(94), (0, 1), fosc=1.4,
+                     fons=((20, 22, 30), (52, 58, 74), (92, 102, 124), (140, 152, 172)))
     # la canonada de la paret de la cel·la, que s'enfonsa pel passadís
     e.tub('canonada', (6, 158, ZW), (6, 158, zn + 30), 4, IRON, 2.6, brides=70, llum_dir=(0.6, 1.0))
     # el terra
@@ -424,7 +437,9 @@ def _decorat(*estat):
     return draw
 
 
-PROPS = {'rajola': _decorat('rajola'), 'cartell_arrencat': _decorat('cartell_arrencat')}
+PROPS = {'porta_cella_oberta': _decorat('porta_cella_oberta'),
+         'porta_memoria_oberta': _decorat('porta_memoria_oberta'),
+         'rajola': _decorat('rajola'), 'cartell_arrencat': _decorat('cartell_arrencat')}
 
 
 # ─── Animació de fons ───────────────────────────────────────────────────────
@@ -486,7 +501,7 @@ FRONT = [
     {'id': 'davant_contenidor', 'mask': _amo({'contenidor'}), 'baseline': _p(BIN[0], BIN[1] - 6)[1], 'zIndex': 20},
     # (el cartell arrencat és en aquesta paret: el decorat va just a sobre de la capa, o la capa el taparia)
     {'id': 'davant_boca', 'mask': _amo({'paret_fons_dreta', 'trastos'}), 'baseline': _p(OX1, ZW + 4)[1],
-     'zIndex': 20, 'props': ('cartell_arrencat',)},
+     'zIndex': 20, 'props': ('cartell_arrencat', 'porta_memoria_oberta')},
 ]
 
 
@@ -576,11 +591,11 @@ def _forat_contenidor():
 GEOMETRIA = {
     'things': {
         'porta_cella': {'rect': _rect_mon((0, _y(61), _wz(10)), (0, 0, _wz(89))), 'walk': _p(34, _wz(50))},
-        'cartell': {'rect': _rect_mon((_w(432), _y(50), ZW), (_w(568), _y(102), ZW)), 'walk': _p(_w(495), 250)},
+        'cartell': {'rect': _rect_mon((_w(436), _y(36), ZW), (_w(543), _y(74), ZW)), 'walk': _p(_w(495), 250)},
         'camera_vigilancia': {'rect': _rect_mon((_w(545), _y(12), ZW), (_w(597), _y(48), ZW)), 'walk': _p(_w(560), 250)},
         'porta_hangar': {'rect': _rect_mon((OX0 + DOOR[0] - 4, _y(DOOR[2] - 22), ZF), (OX0 + DOOR[1] + 4, 0, ZF)),
                          'walk': _p(DOOR_X, ZC - 8)},
-        'porta_memoria': {'rect': _rect_mon((_w(472), _y(101), ZW), (_w(539), 0, ZW)), 'walk': _p(_w(505), 274)},
+        'porta_memoria': {'rect': _rect_mon((_w(472), _y(77), ZW), (_w(539), 0, ZW)), 'walk': _p(_w(505), 274)},
         'rajola': {'rect': _rect_mon((TILE[0] - 2, 0, TILE[3] + 2), (TILE[1] + 10, 12, TILE[2] - 14)),
                    'walk': _p(TILE[1] + 30, TILE[2] - 10)},
     },
@@ -612,6 +627,6 @@ GEOMETRIA = {
 # Coses per mirar (tasca 259): rectangles de pantalla i el punt on s'hi va.
 GEOMETRIA['things'].update({
     'contenidor': {'rect': (467, 154, 542, 230), 'walk': (445, 225)},
-    'caixa_eines': {'rect': (349, 159, 379, 179), 'walk': (365, 190)},
-    'avis_paret': {'rect': (472, 89, 504, 117), 'walk': (488, 200)},
+    'caixa_eines': {'rect': (349, 159, 379, 179), 'walk': (398, 189)},
+    'avis_paret': {'rect': (472, 89, 504, 117), 'walk': (442, 203)},
 })

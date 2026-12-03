@@ -1041,6 +1041,27 @@
               "text": "sala.fabrica_moll.conducte.look"
             }
           ]
+        },
+        {
+          "verb": "walkTo",
+          "if": {
+            "any": []
+          },
+          "goTo": "fabrica_cambra"
+        },
+        {
+          "verb": "walkTo",
+          "if": {
+            "any": []
+          },
+          "goTo": "fabrica_conducte_revolt"
+        },
+        {
+          "verb": "walkTo",
+          "if": {
+            "any": []
+          },
+          "goTo": "fabrica_conducte"
         }
       ]
     },

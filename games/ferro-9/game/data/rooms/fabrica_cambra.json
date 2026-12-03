@@ -25,6 +25,14 @@
                 {
                   "prop": "palanca_baixada",
                   "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
                 }
               ]
             },
@@ -41,6 +49,12 @@
                   "prop": "palanca_baixada",
                   "visible": true
                 }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
               ]
             },
             {
@@ -53,6 +67,18 @@
               "sound": "cambra_posa",
               "stage": [
                 {
+                  "who": "player",
+                  "walk": "cambra"
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
                   "prop": "clau_cambra",
                   "visible": true
                 }
@@ -62,7 +88,13 @@
                   "takeItem": "clau_anglesa"
                 }
               ],
-              "itemsNow": true
+              "itemsNow": true,
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -816,7 +848,7 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "sala.fabrica.descoberta1",
+          "text": "sala.fabrica.descoberta2",
           "stage": [
             {
               "who": "iri",
@@ -829,12 +861,33 @@
           ]
         },
         {
-          "who": "narrator",
-          "text": "sala.fabrica.descoberta2"
+          "who": "player",
+          "text": "sala.fabrica.descoberta3"
         },
         {
           "who": "player",
-          "text": "sala.fabrica.descoberta3"
+          "text": "sala.fabrica_cambra.mapa_amagat",
+          "if": {
+            "hasItem": "mapa_fuga",
+            "who": "iri"
+          },
+          "sound": "paper",
+          "stage": [
+            {
+              "who": "player",
+              "face": "U"
+            },
+            {
+              "who": "player",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "player",
@@ -968,6 +1021,18 @@
         "var": "finestra_objecte_iri",
         "op": "==",
         "value": "clau_anglesa"
+      }
+    },
+    "porta_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "arribada": {
+      "visibleIf": {
+        "var": "arribada",
+        "op": "==",
+        "value": "iri"
       }
     }
   }

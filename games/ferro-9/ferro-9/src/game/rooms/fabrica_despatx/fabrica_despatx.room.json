@@ -147,8 +147,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 284,
-        "y": 163
+        "x": 279,
+        "y": 168
       },
       "lookAtPoint": {
         "x": 286,
@@ -179,8 +179,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 276,
-        "y": 161
+        "x": 269,
+        "y": 166
       },
       "lookAtPoint": {
         "x": 291,
@@ -211,8 +211,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 378,
-        "y": 197
+        "x": 354,
+        "y": 184
       },
       "lookAtPoint": {
         "x": 399,
@@ -352,7 +352,18 @@
       "visible": false,
       "alpha": 1,
       "clickable": false,
-      "baseline": 165
+      "baseline": 156
+    },
+    {
+      "id": "porta_magatzem_oberta",
+      "tag": "porta_magatzem_oberta",
+      "animations": {
+        "porta_magatzem_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

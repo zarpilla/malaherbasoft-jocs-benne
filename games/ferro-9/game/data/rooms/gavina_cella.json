@@ -31,11 +31,34 @@
             },
             {
               "who": "mos",
-              "text": "sala.gavina_cella.panell.mos2"
+              "text": "sala.gavina_cella.panell.mos2",
+              "stage": [
+                {
+                  "who": "mos",
+                  "visible": false
+                },
+                {
+                  "prop": "desmai",
+                  "visible": true
+                }
+              ]
             },
             {
               "who": "directora",
-              "text": "sala.gavina_cella.panell.mos3"
+              "text": "sala.gavina_cella.panell.mos3",
+              "stage": [
+                {
+                  "who": "directora",
+                  "walk": {
+                    "x": 434,
+                    "y": 212
+                  }
+                },
+                {
+                  "who": "directora",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -43,14 +66,29 @@
               "stage": [
                 {
                   "who": "directora",
-                  "walk": {
-                    "x": 505,
-                    "y": 248
-                  }
+                  "visible": false
                 },
                 {
-                  "who": "directora",
-                  "face": "R"
+                  "prop": "desmai",
+                  "visible": false
+                },
+                {
+                  "prop": "desmai_directora",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
                 }
               ]
             },
@@ -66,6 +104,33 @@
                 {
                   "who": "directora",
                   "visible": false
+                },
+                {
+                  "prop": "desmai",
+                  "visible": false
+                },
+                {
+                  "who": "mos",
+                  "visible": true
+                }
+              ],
+              "stage": [
+                {
+                  "prop": "desmai_directora",
+                  "visible": false
+                },
+                {
+                  "prop": "desmai",
+                  "visible": true
+                },
+                {
+                  "who": "directora",
+                  "at": {
+                    "x": 434,
+                    "y": 212
+                  },
+                  "face": "L",
+                  "visible": true
                 }
               ]
             }
@@ -342,6 +407,10 @@
                   "face": "U"
                 },
                 {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
                   "shake": 0.3
                 }
               ]
@@ -354,6 +423,12 @@
                   "prop": "fase_panell",
                   "anim": "espetec",
                   "hold": 1.5
+                }
+              ],
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": null
                 }
               ]
             }
@@ -869,11 +944,48 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.gavina_cella.mos.carta1"
+              "text": "sala.gavina_cella.mos.carta1",
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 436,
+                    "y": 206
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "mos",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "prop": "carta_ma",
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "mos",
-              "text": "sala.gavina_cella.mos.carta2"
+              "text": "sala.gavina_cella.mos.carta2",
+              "stageAfter": [
+                {
+                  "prop": "carta_ma",
+                  "visible": false
+                }
+              ]
             },
             {
               "who": "mos",
@@ -976,7 +1088,27 @@
             {
               "who": "player",
               "text": "sala.gavina_cella.llitera.molla",
-              "sound": "ronc"
+              "sound": "ronc",
+              "stage": [
+                {
+                  "who": "mos",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -1124,7 +1256,27 @@
             {
               "who": "player",
               "text": "sala.gavina_cella.llitera.molla",
-              "sound": "ronc"
+              "sound": "ronc",
+              "stage": [
+                {
+                  "who": "mos",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -1481,8 +1633,8 @@
                 {
                   "who": "directora",
                   "walk": {
-                    "x": 286,
-                    "y": 192
+                    "x": 345,
+                    "y": 208
                   }
                 },
                 {
@@ -1589,7 +1741,24 @@
             {
               "who": "player",
               "text": "sala.gavina_cella.reixa.fugir_altra2",
-              "sound": "conducte"
+              "sound": "conducte",
+              "stage": [
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "who": "directora",
+                  "walk": {
+                    "x": 290,
+                    "y": 190
+                  }
+                },
+                {
+                  "who": "directora",
+                  "face": "L"
+                }
+              ]
             }
           ],
           "goTo": "gavina_hangar"
@@ -1620,6 +1789,17 @@
               "stage": [
                 {
                   "shake": 0.5
+                },
+                {
+                  "who": "directora",
+                  "walk": {
+                    "x": 345,
+                    "y": 208
+                  }
+                },
+                {
+                  "who": "directora",
+                  "face": "L"
                 }
               ]
             },
@@ -1628,14 +1808,7 @@
               "text": "sala.gavina_cella.reixa.fugir1",
               "stage": [
                 {
-                  "who": "directora",
-                  "walk": {
-                    "x": 278,
-                    "y": 176
-                  }
-                },
-                {
-                  "who": "directora",
+                  "who": "player",
                   "face": "L"
                 }
               ]
@@ -1667,7 +1840,24 @@
               "sound": "conducte",
               "if": {
                 "flag": "ruta_marcada"
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "who": "directora",
+                  "walk": {
+                    "x": 290,
+                    "y": 190
+                  }
+                },
+                {
+                  "who": "directora",
+                  "face": "L"
+                }
+              ]
             },
             {
               "who": "player",
@@ -1676,7 +1866,24 @@
               "if": {
                 "flag": "ruta_marcada",
                 "is": false
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "who": "directora",
+                  "walk": {
+                    "x": 290,
+                    "y": 190
+                  }
+                },
+                {
+                  "who": "directora",
+                  "face": "L"
+                }
+              ]
             }
           ],
           "goTo": "gavina_hangar",
@@ -1983,6 +2190,33 @@
       "visibleIf": {
         "flag": "clau_recuperada"
       }
+    },
+    "arribada": {
+      "visibleIf": {
+        "var": "arribada",
+        "op": "==",
+        "value": "vet"
+      }
+    },
+    "porta_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "desmai": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "desmai_directora": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "carta_ma": {
+      "visibleIf": {
+        "any": []
+      }
     }
   },
   "onEnter": [
@@ -1992,7 +2226,27 @@
       "if": {
         "flag": "directora_per_entrar"
       },
-      "dialogue": "directora"
+      "dialogue": "directora",
+      "lines": [
+        {
+          "who": "mare",
+          "text": "obj.nota_iri_nom.mare1",
+          "stage": [
+            {
+              "who": "player",
+              "at": {
+                "x": 410,
+                "y": 216
+              },
+              "face": "L"
+            }
+          ]
+        },
+        {
+          "who": "mare",
+          "text": "obj.nota_iri_nom.mare2"
+        }
+      ]
     },
     {
       "verb": "*",
@@ -2015,11 +2269,30 @@
               "visible": true
             },
             {
+              "who": "player",
+              "walk": {
+                "x": 345,
+                "y": 206
+              }
+            },
+            {
+              "who": "player",
+              "face": "L"
+            },
+            {
+              "who": "mos",
+              "face": "L"
+            },
+            {
               "who": "directora",
               "walk": {
-                "x": 190,
-                "y": 251
+                "x": 205,
+                "y": 214
               }
+            },
+            {
+              "who": "directora",
+              "face": "R"
             }
           ]
         },
@@ -2052,8 +2325,8 @@
             {
               "who": "directora",
               "walk": {
-                "x": 268,
-                "y": 236
+                "x": 262,
+                "y": 212
               }
             },
             {
@@ -2154,5 +2427,6 @@
         }
       ]
     }
-  ]
+  ],
+  "narrador": "esquerra"
 }

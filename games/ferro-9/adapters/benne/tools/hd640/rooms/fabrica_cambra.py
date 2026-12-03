@@ -31,6 +31,8 @@ from hd.rooms.exterior import fbm
 from hd640.rooms import fabrica_cambra_pla_comu as PL
 from hd640.rooms.fabrica_cambra_pla_comu import STONE, FE9
 from hd.rooms.fabrica_magatzem import WOOD2
+from hd640 import fase
+from hd640.retol import porta_oberta, retol
 from hd640.tres_d import Camera, Escena, Llum
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
@@ -225,6 +227,10 @@ def escena(cv, tex, estat=frozenset()):
     e.quad('paret_fons', (OFF, HW, ZW), (x1, HW, ZW), (x1, 0, ZW), (OFF, 0, ZW), tex=(paret, (XL, TOPY, W, FY)))
     e.quad('paret_fons_dreta', (x1, HW, ZW), (XR, HW, ZW), (XR, 0, ZW), (x1, 0, ZW),
            tex=(mao, (0, TOPY, XR - x1, FY)))
+    if 'porta_oberta' in estat:                        # (decorat; tasca 654) el foc de la sala de calderes, a l'altra banda
+        porta_oberta(e, (0, _wz(12)), (0, _wz(75)), _y(85), (-1, 0), fosc=1.8,
+                     fons=((20, 8, 6), (52, 20, 10), (104, 44, 16), (168, 84, 30)))
+    retol(e, 'CALDERES', (0.1, _y(72), _wz(44)), d=(0, 0, 1), col=(40, 34, 40), fons=(178, 170, 154), marge=2)
     # el terra de lloses
     e.quad('terra', (0, 0, ZW), (XR, 0, ZW), (XR, 0, zn), (0, 0, zn), ramp=STONE, lvl=_terra)
     # la llum: el foc de l'espiell, el camp violeta davant la cambra i els bassals sota les làmpades
@@ -272,6 +278,7 @@ def escena(cv, tex, estat=frozenset()):
             cares={'davant': {'tex': (cam, GLASS_BOX)}, 'dalt': {'ramp': IRON, 'lvl': _ferro(2.8, 5, reblons=11)},
                    'dreta': {'ramp': IRON, 'lvl': _ferro(1.2, 6, reblons=13)},
                    'esquerra': {'ramp': IRON, 'lvl': _ferro(1.6, 6, reblons=13)}})
+    retol(e, 'RESSONÀNCIA', (_w(346), 17 + 188 - 36, gz0 - 0.5), col=(52, 30, 6), fons=(186, 144, 52), alt=12)
     top = 17 + 161
     for fx in (280, 296, 395, 411):                                               # els aïlladors i els cables al sostre
         x = _w(fx)
@@ -436,7 +443,8 @@ def _decorat(*estat, tex=None):
 # camp és armat per ella). A dins, damunt la plataforma, el que hi ha posat (`clau_cambra`: la clau anglesa).
 
 _GZ0 = CHAMBER[2] + 8                               # la cara de davant de la caixa de vidre (z)
-_GY0, _GY1 = 17, 17 + (188 - 27)                    # de la plataforma a la caixa de dalt (y)
+_GY0, _GY1 = 17, 17 + (188 - 45)                    # de la plataforma a la caixa de dalt (y)
+_GX0, _GX1 = _w(287), _w(404)                       # el forat, entre els muntants
 
 
 def _quad_pantalla(x0, x1, y0, y1, z):
@@ -449,23 +457,23 @@ def _vidre(cv, frac=1.0, flash=0.0):
     from PIL import Image, ImageDraw
     if frac <= 0:
         return
-    cx0, cx1 = CHAMBER[0] + 3, CHAMBER[1] - 3
+    cx0, cx1 = _GX0, _GX1
     yb = _GY1 - (_GY1 - _GY0) * frac                # la vora de baix del vidre
     capa = Image.new('RGBA', cv.img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(capa)
-    d.polygon(_quad_pantalla(cx0, cx1, yb, _GY1, _GZ0 - 1), fill=(170, 205, 255, 70 + round(90 * flash)))
+    d.polygon(_quad_pantalla(cx0, cx1, yb, _GY1, _GZ0), fill=(170, 205, 255, 70 + round(90 * flash)))
     for k in range(4):                              # reflexos en diagonal
         a = cx0 + (cx1 - cx0) * (0.12 + 0.24 * k)
-        y_a, y_b = _GY1 - 6, max(yb + 4, _GY1 - 6 - 70)
+        y_a, y_b = _GY1 - 4, max(yb + 4, _GY1 - 4 - 64)
         if y_b >= y_a:
             continue
         p0 = CAM.projecta((a, y_a, _GZ0 - 1.5))[:2]
-        p1 = CAM.projecta((a + 26, y_b, _GZ0 - 1.5))[:2]
+        p1 = CAM.projecta((min(cx1 - 2, a + 24), y_b, _GZ0 - 1.5))[:2]
         d.line([tuple(map(round, p0)), tuple(map(round, p1))], fill=(235, 245, 255, 110), width=2 if k % 2 else 1)
     # el travesser de baix del vidre (acer), que és el que es veu baixar
-    d.polygon(_quad_pantalla(cx0 - 2, cx1 + 2, yb, yb + 5, _GZ0 - 2), fill=(62, 68, 84, 255))
-    d.line([tuple(map(round, CAM.projecta((cx0 - 2, yb + 5, _GZ0 - 2))[:2])),
-            tuple(map(round, CAM.projecta((cx1 + 2, yb + 5, _GZ0 - 2))[:2]))], fill=(150, 160, 182, 255), width=1)
+    d.polygon(_quad_pantalla(cx0, cx1, yb, yb + 5, _GZ0 - 2), fill=(62, 68, 84, 255))
+    d.line([tuple(map(round, CAM.projecta((cx0, yb + 5, _GZ0 - 2))[:2])),
+            tuple(map(round, CAM.projecta((cx1, yb + 5, _GZ0 - 2))[:2]))], fill=(150, 160, 182, 255), width=1)
     cv.img.alpha_composite(capa)
     if flash:
         u, v = _proj(CORE)
@@ -505,7 +513,10 @@ def _frames_vidre_baixa(n=8):
     return out
 
 
+_COSA = CAM.projecta(((CHAMBER[0] + CHAMBER[1]) / 2, _GY0 + 8, (_GZ0 + CHAMBER[3]) / 2))[:2]   # el que s'hi posa
+
 PROPS = {
+    'porta_oberta': _decorat('porta_oberta'),
     'vidre_baixat': _vidre,
     'clau_cambra': _clau_dins,
     'boto': _decorat(tex=lambda: {**_textures(), 'consola': _consola(boto=True)}),
@@ -541,6 +552,11 @@ ANIMS = {
     # la finestra de fase (vegeu `_vidre`): un prop buit, i l'animació que s'hi posa a la línia de l'accident
     'fase_cambra': {'frames': _buit, 'frameDuration': 1000, 'loop': False, 'zIndex': 4},
     'vidre_baixa': {'frames': _frames_vidre_baixa, 'frameDuration': 70, 'loop': False, 'prop': 'fase_cambra'},
+    # els enviaments (tasca 570): en enviar, en rebre, i la rebuda quan es canvia de protagonista (decorat `arribada`)
+    'envia': {'frames': lambda: fase.frames(_COSA, 46), 'frameDuration': 90, 'loop': False, 'prop': 'fase_cambra'},
+    'rep': {'frames': lambda: fase.frames(_COSA, 46, rep=True), 'frameDuration': 90, 'loop': False, 'prop': 'fase_cambra'},
+    'arribada': {'frames': lambda: fase.frames(_COSA, 46, rep=True, espera=9), 'frameDuration': 90, 'loop': False,
+                 'zIndex': 4},
 }
 
 
@@ -638,7 +654,7 @@ GEOMETRIA = {
         'porta': {'rect': _rect_mon((0, _DOOR[3], _DOOR[0]), (0, _DOOR[2], _DOOR[1])), 'walk': _p(26, _DOOR[0] + 30)},
         'palanca': {'rect': _rect_mon(*[(PIVOT[0] + dx, PIVOT[1] + dy, PIVOT[2] + dz) for dx in (-14, 14)
                                         for dy in (-4, 44) for dz in (-6, 6)]),
-                    'walk': _p(*_con(_lx(222), 0, -CONSOLE[3] / 2 - 34)[::2])},
+                    'walk': _p(174, 234)},           # (a la dreta de la consola: no la tapa; tasca 541)
         'cambra': {'rect': _rect_mon((_cx0, 17 + 161 + 12, _cz0 + 8), (_cx1, 0, _cz0 - 9), (_cx1, 17 + 161, _cz1)),
                    'walk': _p((_cx0 + _cx1) / 2, _cz0 - 30)},
         'boto': {'rect': _rect_mon(_con(_BOTO[0], CON_TOP + 4, 0), _con(_BOTO[1], CON_H - 2, -CONSOLE[3] / 2),

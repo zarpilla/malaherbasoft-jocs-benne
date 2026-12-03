@@ -465,6 +465,29 @@
       },
       "zIndex": 26,
       "baseline": 999
+    },
+    {
+      "id": "porta_passadis_oberta",
+      "tag": "porta_passadis_oberta",
+      "animations": {
+        "porta_passadis_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "vitrina_oberta",
+      "tag": "vitrina_oberta",
+      "animations": {
+        "vitrina_oberta": {}
+      },
+      "zIndex": 25,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 217
     }
   ],
   "characters": [
@@ -481,8 +504,8 @@
     {
       "instanceId": "cargol_vell-1",
       "definition": "cargol_vell/cargol_vell.character.json",
-      "x": 274,
-      "y": 210,
+      "x": 436,
+      "y": 222,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

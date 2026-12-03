@@ -32,6 +32,7 @@ from hd.pix import (Canvas, Light, W, H, hr, mix, B4, WALNUT, FLOOR, GOLD, COPPE
 from hd.rooms.exterior import fbm
 from hd640.rooms import fabrica_moll_pla_comu as PL
 from hd640.rooms.fabrica_moll_pla_comu import ClipCanvas, F9, ACER, MORTAR, FLOOR_Y
+from hd640.retol import retol
 from hd640.tres_d import Camera, Escena, Llum
 from hd640 import escena_viva as V
 
@@ -308,13 +309,17 @@ def escena(cv, tex, estat=frozenset()):
         dx = nau[2] if len(nau) > 2 else 0.0
         if dy is None:
             return
-        e.quad('llancadora', (_w(sx0) + dx, 207 - sy0 + dy, zs), (_w(sx1) + dx, 207 - sy0 + dy, zs),
-               (_w(sx1) + dx, 207 - sy1 + dy, zs), (_w(sx0) + dx, 207 - sy1 + dy, zs),
-               tex=(tex['llancadora'], (0, 0, sx1 - sx0, sy1 - sy0)))
-        if surt is not None and dy > 0:                                 # la tobera encesa, a popa (a la dreta)
-            tx, ty = _w(sx1) - 6 + dx, 207 - (sy0 + sy1) / 2 + dy - 4
-            e.tub('llancadora', (tx, ty, zs - 2), (tx + 26, ty, zs - 2), 7.0, NIT, 9.0, llum_dir=(0.0, 1.0))
-            e.tub('llancadora', (tx, ty, zs - 3), (tx + 16, ty, zs - 3), 4.0, NIT, 10.0, llum_dir=(0.0, 1.0))
+        if surt is None:
+            e.quad('llancadora', (_w(sx0) + dx, 207 - sy0 + dy, zs), (_w(sx1) + dx, 207 - sy0 + dy, zs),
+                   (_w(sx1) + dx, 207 - sy1 + dy, zs), (_w(sx0) + dx, 207 - sy1 + dy, zs),
+                   tex=(tex['llancadora'], (0, 0, sx1 - sx0, sy1 - sy0)))
+            return
+        _nau_surt(e, tex['llancadora'], surt, (_w(sx0) + dx, 207 - sy0 + dy, zs), sx1 - sx0)
+
+    def bressol():
+        """Els dos suports, que es queden al moll (tasca 631)."""
+        e.quad('badia', (_w(sx0), 207 - sy0, ZS), (_w(sx1), 207 - sy0, ZS), (_w(sx1), 207 - sy1, ZS),
+               (_w(sx0), 207 - sy1, ZS), tex=(_trossos(tex['llancadora'])[1], (0, 0, sx1 - sx0, sy1 - sy0)))
     # ── la badia: la comporta al fons (pujant, i la nit a fora), les parets, el sostre i el terra ──
     if obre > 0:
         e.quad('comporta', (BX0 - 60, hc + 60, ZB + 60), (BX1 + 60, hc + 60, ZB + 60), (BX1 + 60, -30, ZB + 60),
@@ -348,8 +353,12 @@ def escena(cv, tex, estat=frozenset()):
         k_om = max(0.0, 1 - nau[0] / 30)
         e.foscor('badia_ombra', (_w(sx0) + 10, 0.7, ZS + 22), (_w(sx1) - 10, 0.7, ZS + 22), (_w(sx1) - 10, 0.7, ZS - 26),
                  (_w(sx0) + 10, 0.7, ZS - 26), lambda s, t: 0.55 * k_om * max(0.0, 1 - abs(t - 24) / 24))
+    if surt is not None and nau[1] > ZS + 1:
+        bressol()
     if nau[1] <= ZB:
         llancadora()
+    if surt is not None and nau[1] <= ZS + 1:
+        bressol()
     # ── la paret del fons (z = 300): el dibuix pla fins a la badia, la llinda, el muntant i més maó ──
     e.quad('paret_fons', (0, HW, ZW), (_w(FB0), HW, ZW), (_w(FB0), 0, ZW), (0, 0, ZW), tex=(paret, (XL, 0, FB0, HW)))
     e.quad('paret_fons', (BX0, HW, ZW), (BX1, HW, ZW), (BX1, _y(12), ZW), (BX0, _y(12), ZW),
@@ -361,6 +370,8 @@ def escena(cv, tex, estat=frozenset()):
     e.quad('paret_esq_prop', (0, HW, zn), (0, HW, ZW - XL), (0, 0, ZW - XL), (0, 0, zn), ramp=BRICK,
            lvl=_mao(1.8, seed=4))
     e.quad('paret_esq', (0, HW, ZW - XL), (0, HW, ZW), (0, 0, ZW), (0, 0, ZW - XL), tex=(paret, (0, 0, XL, HW)))
+    retol(e, 'CALDERES', (0.1, _y(72), _wz(44)), d=(0, 0, 1), col=(30, 34, 70), fons=(188, 180, 160), marge=2)
+    retol(e, 'MATERIAL F-9', (_w(193), _y(69), ZW - 0.1), col=(44, 40, 62), fons=(150, 138, 118), marge=4, alt=12)
     # el conducte de coure continua per la paret de l'esquerra, cap a la paret de les calderes (on el pla no arriba)
     e.tub('conducte_esq', (1 + 7, _y(42), zn + 40), (1 + 7, _y(42), ZW - XL), 7, COPPER, 2.6, brides=61,
           llum_dir=(0.6, 1.0))
@@ -504,13 +515,56 @@ def _ease(x):
     return x * x * (3 - 2 * x)
 
 
+def _trossos(img):
+    """La llançadora del dibuix pla: (el casc, els suports)."""
+    casc, peus = img.copy(), Image.new('RGBA', img.size, (0, 0, 0, 0))
+    P, Q = casc.load(), peus.load()
+    for y in range(82, img.height):
+        for x in range(img.width):
+            if x < 60 or (124 <= x < 150 and (x < 143 or y > 112)):
+                if y >= 88:
+                    Q[x, y], P[x, y] = P[x, y], (0, 0, 0, 0)
+    return casc, peus
+
+
+def _nau_surt(e, img, k, P0, ample):
+    """La nau que se'n va (tasca 631): el motor encès, i el morro que gira cap a la comporta: en lloc d'allunyar-se de
+    costat, se'n veu la popa amb la flama. `P0`: el cantó de dalt a l'esquerra del dibuix pla, sense girar."""
+    gir = _ease((k - 0.26) / 0.3) * 1.2
+    c, s = math.cos(gir), math.sin(gir)
+    cx, dalt, cz = P0[0] + ample / 2, P0[1], P0[2]
+    eix = dalt - 56                                                      # l'alçada de l'eix del casc
+
+    def P(lx, y):                                                         # lx: des del mig, cap a la popa
+        return (cx + lx * c, y, cz - lx * s)
+    if gir > 0.1:                                                         # el volum del casc, que de costat no es veu
+        e.tub('llancadora', P(-74, eix), P(78, eix), 30.0, ACER, 2.6, llum_dir=(-0.5, 0.8))
+    h = img.height
+    e.quad('llancadora', P(-ample / 2, dalt), P(ample / 2, dalt), P(ample / 2, dalt - h), P(-ample / 2, dalt - h),
+           tex=(_trossos(img)[0], (0, 0, img.width, h)), dues_cares=True)
+    f = _ease(k / 0.14) * (0.9 + 0.1 * math.sin(k * 60))
+    if f <= 0.02:
+        return
+    q = P(84, eix)
+    if gir > 0.1:                                                         # la popa, rodona, amb la tobera
+        r = 30.0
+        for rr, ramp, lv in ((r, ACER, 1.4), (15, NIT, 9.0), (8, NIT, 10.0)):
+            e.quad('llancadora', (q[0] - rr * s, q[1] + rr, q[2] - rr * c), (q[0] + rr * s, q[1] + rr, q[2] + rr * c),
+                   (q[0] + rr * s, q[1] - rr, q[2] + rr * c), (q[0] - rr * s, q[1] - rr, q[2] - rr * c), ramp=ramp, lvl=lv,
+                   dues_cares=True, forma=lambda a, b, rr=rr: (a - rr) ** 2 + (b - rr) ** 2 < rr * rr)
+    for rr, ll in ((8.0, 30 * f), (4.5, 18 * f)):
+        e.tub('llancadora', q, P(84 + ll, eix), rr, NIT, 9.0 + (rr < 5), llum_dir=(0.0, 1.0))
+    u, v, _ = e.cam.projecta(q)
+    e.cv.glow(round(u), round(v), max(4, round(70 * f * e.cam.escala(q))), (150, 200, 255), 0.7 * f)
+
+
 def _surt_moll(k):
     """L'animació de sortir del moll, al moment k → (obertura de la comporta, (alçada de la nau, z de la nau)): la
     comporta puja, la nau s'enlaira del bressol i se'n va per la comporta, cap a la nit, fent-se petita."""
     obre = _ease(k / 0.35)
     if k >= 1:
         return obre, (None, ZS)
-    dy = _ease((k - 0.15) / 0.3) * 26
+    dy = _ease((k - 0.12) / 0.26) * 26
     va = _ease((k - 0.4) / 0.6)
     sx0, sy0, sx1, sy1 = SHUT_BOX
     c0 = ((_w(sx0) + _w(sx1)) / 2, 207 - (sy0 + sy1) / 2 + dy, ZS)
@@ -659,7 +713,8 @@ def _ambient_frames():
     out = []
     for i in range(N_AMBIENT):
         t = i / N_AMBIENT
-        capa = e.capa(_paret_t(t), {'paret_esq', 'comporta'}) if i else None
+        # (només el que hi canvia: la paret sencera taparia els rètols)
+        capa = e.capa(_diff(_paret_t(t), _paret_t(0)), {'paret_esq', 'comporta'}) if i else None
         img = _base()[0].copy()
         if capa is not None:
             img.alpha_composite(capa)

@@ -153,7 +153,15 @@ def _paret_rect(crop, x0, y1, k=1.7):
 
 
 CARTELL_W = _paret_rect(CARTELL, 112, 124)
-FORMULARI_W = _paret_rect(FORMULARI, 300, 128)
+_FORMULARI_CLIC = _paret_rect(FORMULARI, 300, 128)  # on es clica: més gran que el full, que és a mida (tasca 617)
+
+
+def _encongeix(Ps, k):
+    c = tuple(sum(P[i] for P in Ps) / len(Ps) for i in range(3))
+    return tuple(tuple(c[i] + (P[i] - c[i]) * k for i in range(3)) for P in Ps)
+
+
+FORMULARI_W = _encongeix(_FORMULARI_CLIC, 0.55)
 AIXETA_W = _paret_rect(AIXETA, 312, HW - 4, k=2.2)
 _spx = AIXETA_W[0][0] + (PL.DRIP_X - AIXETA[0]) * 2.2
 GOTA = (_spx, AIXETA_W[0][1] - (PL.DRIP_Y0 - AIXETA[1]) * 2.2, CD - 9)   # on surt la gota (el broc, una mica enfora)
@@ -273,9 +281,9 @@ def escena(cv, estat=frozenset(), lampada=True):
         e.sprite('guant', _pla('guant').crop((378, 227, 410, 243)), (16, 15), (gx, 0, gz), escala_img=1.15)
     if 'tassa' in estat:
         tx, tz = TASSA
-        e.foscor('tassa', (tx - 12, 0.7, tz + 6), (tx + 12, 0.7, tz + 6), (tx + 12, 0.7, tz - 6), (tx - 12, 0.7, tz - 6),
-                 lambda s, t: 0.6 * max(0.0, 1 - ((s - 12) / 12) ** 2 - ((t - 6) / 6) ** 2) * 1.5)
-        e.sprite('tassa', _pla('tassa').crop((218, 222, 245, 241)), (14, 18), (tx, 0, tz), escala_img=1.25)
+        e.foscor('tassa', (tx - 6, 0.7, tz + 3), (tx + 6, 0.7, tz + 3), (tx + 6, 0.7, tz - 3), (tx - 6, 0.7, tz - 3),
+                 lambda s, t: 0.6 * max(0.0, 1 - ((s - 6) / 6) ** 2 - ((t - 3) / 3) ** 2) * 1.5)
+        e.sprite('tassa', _pla('tassa').crop((218, 222, 245, 241)), (14, 18), (tx, 0, tz), escala_img=0.8)
     # ── la columna de la vàlvula: un tub gruixut que baixa del sostre i es fica a la reixeta, amb el volant ──
     rx_, rz_ = RISER
     e.foscor('ombra_columna', (rx_ - 20, 0.6, rz_ + 14), (rx_ + 26, 0.6, rz_ + 14), (rx_ + 26, 0.6, rz_ - 18),
@@ -606,7 +614,7 @@ GEOMETRIA = {
                    'walk': _p(GOTA[0] - 30, CD - 40)},
         'tassa': {'rect': _rect_quad([(TASSA[0] + dx, y, TASSA[1]) for dx in (-14, 14) for y in (0, 22)], 3),
                   'walk': _p(TASSA[0] + 30, TASSA[1] - 20)},
-        'formulari': {'rect': _rect_quad(FORMULARI_W), 'walk': _p(236, CD - 40)},
+        'formulari': {'rect': _rect_quad(_FORMULARI_CLIC), 'walk': _p(236, CD - 40)},
     },
     'spawns': {'iri': _p(150, 20)},
     'walkable': _WALK,

@@ -153,7 +153,8 @@
         "x": 186,
         "y": 172
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "open"
     },
     {
       "id": "recte",
@@ -186,7 +187,8 @@
         "x": 395,
         "y": 165
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "open"
     },
     {
       "id": "dreta",
@@ -219,7 +221,8 @@
         "x": 594,
         "y": 187
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "open"
     },
     {
       "id": "enrere",
@@ -252,7 +255,8 @@
         "x": 60,
         "y": 259
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "open"
     }
   ],
   "points": [],

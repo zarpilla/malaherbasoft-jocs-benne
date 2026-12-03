@@ -15,7 +15,20 @@
       "lines": [
         {
           "who": "player",
-          "text": "sala.gavina_hangar.inundat1"
+          "text": "sala.gavina_hangar.inundat1",
+          "stage": [
+            {
+              "who": "vet",
+              "walk": {
+                "x": 300,
+                "y": 205
+              }
+            },
+            {
+              "who": "vet",
+              "face": "L"
+            }
+          ]
         },
         {
           "who": "player",
@@ -193,6 +206,10 @@
                 {
                   "who": "player",
                   "gest": "Fa"
+                },
+                {
+                  "prop": "biga_encaix",
+                  "visible": true
                 }
               ]
             },
@@ -218,6 +235,10 @@
                 {
                   "who": "player",
                   "gest": null
+                },
+                {
+                  "prop": "biga_encaix",
+                  "visible": false
                 }
               ]
             },
@@ -262,6 +283,10 @@
                 {
                   "who": "player",
                   "gest": "Fa"
+                },
+                {
+                  "prop": "biga_encaix",
+                  "visible": true
                 }
               ]
             },
@@ -287,6 +312,10 @@
                 {
                   "who": "player",
                   "gest": null
+                },
+                {
+                  "prop": "biga_encaix",
+                  "visible": false
                 }
               ]
             },
@@ -348,7 +377,21 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.gavina_hangar.comporta.mesurar1"
+              "text": "sala.gavina_hangar.comporta.mesurar1",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "prop": "clau_encaix",
+                  "visible": true
+                }
+              ]
             },
             {
               "who": "player",
@@ -356,7 +399,17 @@
             },
             {
               "who": "player",
-              "text": "sala.gavina_hangar.comporta.mesurar3"
+              "text": "sala.gavina_hangar.comporta.mesurar3",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "prop": "clau_encaix",
+                  "visible": false
+                }
+              ]
             }
           ],
           "effects": [
@@ -409,7 +462,13 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.gavina_hangar.comporta.look"
+              "text": "sala.gavina_hangar.comporta.look",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                }
+              ]
             },
             {
               "who": "player",
@@ -1785,6 +1844,35 @@
           {
             "flag": "acte3_iniciat",
             "is": false
+          }
+        ]
+      }
+    },
+    "porta_passadis_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "biga_encaix": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "clau_encaix": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "arxiu_obert": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "reixa_arxiu_oberta"
+          },
+          {
+            "var": "valvula",
+            "op": "!=",
+            "value": "tancada"
           }
         ]
       }

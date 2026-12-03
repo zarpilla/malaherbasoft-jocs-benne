@@ -27,6 +27,7 @@ from hd.rooms.exterior import fbm
 from hd.rooms.fabrica_magatzem import F9, WOOD2
 from hd640.rooms import fabrica_magatzem_pla_comu as PL
 from hd640.rooms.fabrica_despatx_pla_comu import dust
+from hd640.retol import porta_oberta, retol
 from hd640.tres_d import Camera, Escena, Llum
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
@@ -190,6 +191,20 @@ def escena(cv, tex, estat=frozenset()):
     e.quad('paret_fons', (0, HW, ZW), (W - XL, HW, ZW), (W - XL, 0, ZW), (0, 0, ZW), tex=(paret, (XL, TOPY, W, FY)))
     e.quad('paret_fons_dreta', (W - XL, HW, ZW), (XR, HW, ZW), (XR, 0, ZW), (W - XL, 0, ZW),
            tex=(paret, (XL, TOPY, XL + XR - (W - XL), FY)))
+    # les portes obertes (decorats; tasca 654) i els rètols (532)
+    if 'porta_calderes_oberta' in estat:
+        porta_oberta(e, (0, _wz(15)), (0, _wz(73)), _y(91), (-1, 0), fosc=0.7,
+                     fons=((14, 6, 5), (36, 15, 9), (72, 30, 13), (120, 54, 20)))
+    else:
+        retol(e, 'CALDERES', (0.1, _y(104), _wz(44)), d=(0, 0, 1), col=(40, 34, 40), fons=(190, 184, 168), marge=2)
+    if 'porta_despatx_oberta' in estat:
+        porta_oberta(e, (0, _wz(93)), (0, _wz(139)), _y(88), (-1, 0), fosc=1.0,
+                     fons=((10, 8, 12), (30, 22, 20), (56, 40, 30), (96, 70, 46)))
+    esm = (196, 190, 174)
+    retol(e, 'DIRECCIÓ', (0.1, _y(76), _wz(114)), d=(0, 0, 1), col=(40, 34, 40), fons=esm, marge=2)
+    retol(e, 'SENSE FORMULARI', (0.1, _y(46), _wz(72)), d=(0, 0, 1), col=(140, 26, 26))
+    retol(e, 'NO HI HA MATERIAL', (0.1, _y(59), _wz(72)), d=(0, 0, 1), col=(140, 26, 26))
+    retol(e, 'INVENTARI', (_w(517), _y(116), ZW - 0.1), col=(40, 34, 40))
     # el terra
     e.quad('terra', (0, 0, ZW), (XR, 0, ZW), (XR, 0, zn), (0, 0, zn), ramp=FLOOR, lvl=_terra)
     # la llum: el bassal sota el llum del banc, la claror de la bombeta i el reflex del vidre del despatx
@@ -339,8 +354,8 @@ def escena(cv, tex, estat=frozenset()):
                               'dreta': {'ramp': DARK, 'lvl': 2.0}})
     e.roca('primer_pla', (352, 0, 62), 34, DARK, lvl=2.2, llum_dir=(-0.7, -0.6), aplana=0.55, seed=6)   # un sac de llimadures
     e.tub('primer_pla', (PILLAR[0], 0, PILLAR[1]), (PILLAR[0], HW, PILLAR[1]), 9, DARK, 2.0, brides=46, llum_dir=(-0.8, 0.3))
-    e.cable('primer_pla', [(430, HW, 40), (434, 150, 40), (430, 112, 42)], DARK, 2.6, gruix=2.4)
-    e.cable('primer_pla', [(446, HW, 44), (442, 160, 44), (444, 130, 43)], DARK, 2.0, gruix=2.4)
+    e.cable('primer_pla', [(430, HW, 40), (433, 182, 40), (430, 173, 42)], DARK, 2.6, gruix=2.4)
+    e.cable('primer_pla', [(446, HW, 44), (443, 184, 44), (444, 177, 43)], DARK, 2.0, gruix=2.4)
     return e
 
 
@@ -403,7 +418,9 @@ def _decorat(*estat):
     return draw
 
 
-PROPS = {'plomall': _decorat('plomall'), 'caixa_eines': _decorat('caixa_eines')}
+PROPS = {'porta_calderes_oberta': _decorat('porta_calderes_oberta'),
+         'porta_despatx_oberta': _decorat('porta_despatx_oberta'),
+         'plomall': _decorat('plomall'), 'caixa_eines': _decorat('caixa_eines')}
 
 
 # ─── Animació: la pols a la llum de les bombetes i una arna que volta el llum ───
@@ -562,9 +579,9 @@ GEOMETRIA = {
         'porta_despatx': {'rect': _rect_mon((0, _DOOR_D[3], _DOOR_D[0]), (0, _DOOR_D[2], _DOOR_D[1])), 'walk': _p(26, 230)},
         'plomall': {'rect': _rect_sprite(PLOM_PEU, PLOM_BOX, (164, 80)), 'walk': _p(30, 248)},
         'prestatges': {'rect': _rect_mon((SHELF[0], SHELF[4], SHELF[2]), (SHELF[1], 0, SHELF[2]), (SHELF[1], SHELF[4], SHELF[3])),
-                       'walk': (300, 200)},          # (davant la pila: el passadís de darrere ja no és terra, 322)
+                       'walk': _p(34, 224)},         # (a l'esquerra: no els tapa ni queda darrere la pila; 322, 660)
         'caixa_eines': {'rect': _rect_mon(*[(x, y, z) for x, z in _cantons(*TOOLBOX[:4], TOOLBOX[5]) for y in (0, TOOLBOX[4] + 20)]),
-                        'walk': _p(TOOLBOX[0] + 4, TOOLBOX[1] - 52)},
+                        'walk': _p(TOOLBOX[0] + 48, TOOLBOX[1] - 44)},
     },
     'spawns': {'iri': _p(70, 150), 'cargol': _p(196, 238), 'mira': _p(440, 230)},
     'walkable': _WALK,
@@ -591,7 +608,7 @@ GEOMETRIA = {
 
 # Coses per mirar (tasca 065): rectangles de pantalla i el punt on s'hi va.
 GEOMETRIA['things'].update({
-    'taquilla': {'rect': (472, 60, 522, 185), 'walk': (455, 200)},
+    'taquilla': {'rect': (472, 60, 522, 185), 'walk': (494, 206)},
     'tauler_inventari': {'rect': (357, 40, 457, 105), 'walk': (400, 200)},
     'banc': {'rect': (362, 118, 472, 200), 'walk': (400, 210)},
     'retol': {'rect': (62, 17, 155, 45), 'walk': GEOMETRIA['things']['porta_calderes']['walk']},

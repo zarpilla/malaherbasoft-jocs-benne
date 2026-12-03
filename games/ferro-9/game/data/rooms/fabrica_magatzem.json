@@ -560,5 +560,17 @@
         }
       ]
     }
-  ]
+  ],
+  "decor": {
+    "porta_calderes_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "porta_despatx_oberta": {
+      "visibleIf": {
+        "any": []
+      }
+    }
+  }
 }

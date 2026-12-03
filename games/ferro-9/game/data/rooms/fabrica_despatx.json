@@ -416,6 +416,11 @@
       "visibleIf": {
         "flag": "planols_robats"
       }
+    },
+    "porta_magatzem_oberta": {
+      "visibleIf": {
+        "any": []
+      }
     }
   }
 }

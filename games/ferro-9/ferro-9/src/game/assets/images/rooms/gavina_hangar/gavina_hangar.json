@@ -44,7 +44,7 @@
     },
     "gavina_hangar 2.aseprite": {
       "frame": {
-        "x": 292,
+        "x": 355,
         "y": 1348,
         "w": 31,
         "h": 31
@@ -86,7 +86,7 @@
     },
     "gavina_hangar 4.aseprite": {
       "frame": {
-        "x": 1168,
+        "x": 1255,
         "y": 1348,
         "w": 57,
         "h": 22
@@ -107,7 +107,7 @@
     },
     "gavina_hangar 5.aseprite": {
       "frame": {
-        "x": 1509,
+        "x": 1619,
         "y": 1348,
         "w": 1,
         "h": 1
@@ -128,7 +128,7 @@
     },
     "gavina_hangar 6.aseprite": {
       "frame": {
-        "x": 3970,
+        "x": 4003,
         "y": 1114,
         "w": 18,
         "h": 69
@@ -149,7 +149,7 @@
     },
     "gavina_hangar 7.aseprite": {
       "frame": {
-        "x": 1491,
+        "x": 1601,
         "y": 1348,
         "w": 17,
         "h": 8
@@ -170,7 +170,91 @@
     },
     "gavina_hangar 8.aseprite": {
       "frame": {
-        "x": 956,
+        "x": 2371,
+        "y": 1114,
+        "w": 33,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 149,
+        "y": 64,
+        "w": 33,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 9.aseprite": {
+      "frame": {
+        "x": 240,
+        "y": 1348,
+        "w": 63,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 320,
+        "y": 109,
+        "w": 63,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 10.aseprite": {
+      "frame": {
+        "x": 1578,
+        "y": 1348,
+        "w": 23,
+        "h": 13
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 314,
+        "y": 120,
+        "w": 23,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 11.aseprite": {
+      "frame": {
+        "x": 1193,
+        "y": 1348,
+        "w": 24,
+        "h": 25
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 202,
+        "y": 120,
+        "w": 24,
+        "h": 25
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 12.aseprite": {
+      "frame": {
+        "x": 1019,
         "y": 1348,
         "w": 48,
         "h": 26
@@ -189,9 +273,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 9.aseprite": {
+    "gavina_hangar 13.aseprite": {
       "frame": {
-        "x": 545,
+        "x": 608,
         "y": 1348,
         "w": 50,
         "h": 30
@@ -210,9 +294,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 10.aseprite": {
+    "gavina_hangar 14.aseprite": {
       "frame": {
-        "x": 595,
+        "x": 658,
         "y": 1348,
         "w": 42,
         "h": 30
@@ -231,7 +315,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 11.aseprite": {
+    "gavina_hangar 15.aseprite": {
       "frame": {
         "x": 3688,
         "y": 1289,
@@ -252,9 +336,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 12.aseprite": {
+    "gavina_hangar 16.aseprite": {
       "frame": {
-        "x": 1130,
+        "x": 1217,
         "y": 1348,
         "w": 38,
         "h": 24
@@ -273,9 +357,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 13.aseprite": {
+    "gavina_hangar 17.aseprite": {
       "frame": {
-        "x": 1004,
+        "x": 1067,
         "y": 1348,
         "w": 42,
         "h": 26
@@ -294,9 +378,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 14.aseprite": {
+    "gavina_hangar 18.aseprite": {
       "frame": {
-        "x": 637,
+        "x": 700,
         "y": 1348,
         "w": 46,
         "h": 30
@@ -315,7 +399,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 15.aseprite": {
+    "gavina_hangar 19.aseprite": {
       "frame": {
         "x": 3730,
         "y": 1289,
@@ -336,91 +420,91 @@
       },
       "duration": 100
     },
-    "gavina_hangar 16.aseprite": {
-      "frame": {
-        "x": 1046,
-        "y": 1348,
-        "w": 42,
-        "h": 26
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 511,
-        "y": 92,
-        "w": 42,
-        "h": 26
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 17.aseprite": {
-      "frame": {
-        "x": 683,
-        "y": 1348,
-        "w": 46,
-        "h": 30
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 511,
-        "y": 88,
-        "w": 46,
-        "h": 30
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 18.aseprite": {
-      "frame": {
-        "x": 1088,
-        "y": 1348,
-        "w": 42,
-        "h": 26
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 511,
-        "y": 92,
-        "w": 42,
-        "h": 26
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 19.aseprite": {
-      "frame": {
-        "x": 729,
-        "y": 1348,
-        "w": 44,
-        "h": 30
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 511,
-        "y": 88,
-        "w": 44,
-        "h": 30
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_hangar 20.aseprite": {
+      "frame": {
+        "x": 1109,
+        "y": 1348,
+        "w": 42,
+        "h": 26
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 511,
+        "y": 92,
+        "w": 42,
+        "h": 26
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 21.aseprite": {
+      "frame": {
+        "x": 746,
+        "y": 1348,
+        "w": 46,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 511,
+        "y": 88,
+        "w": 46,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 22.aseprite": {
+      "frame": {
+        "x": 1151,
+        "y": 1348,
+        "w": 42,
+        "h": 26
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 511,
+        "y": 92,
+        "w": 42,
+        "h": 26
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 23.aseprite": {
+      "frame": {
+        "x": 792,
+        "y": 1348,
+        "w": 44,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 511,
+        "y": 88,
+        "w": 44,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 24.aseprite": {
       "frame": {
         "x": 3776,
         "y": 1289,
@@ -441,9 +525,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 21.aseprite": {
+    "gavina_hangar 25.aseprite": {
       "frame": {
-        "x": 907,
+        "x": 970,
         "y": 1348,
         "w": 49,
         "h": 27
@@ -462,9 +546,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 22.aseprite": {
+    "gavina_hangar 26.aseprite": {
       "frame": {
-        "x": 323,
+        "x": 386,
         "y": 1348,
         "w": 49,
         "h": 31
@@ -483,9 +567,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 23.aseprite": {
+    "gavina_hangar 27.aseprite": {
       "frame": {
-        "x": 372,
+        "x": 435,
         "y": 1348,
         "w": 47,
         "h": 31
@@ -504,9 +588,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 24.aseprite": {
+    "gavina_hangar 28.aseprite": {
       "frame": {
-        "x": 419,
+        "x": 482,
         "y": 1348,
         "w": 37,
         "h": 31
@@ -525,9 +609,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 25.aseprite": {
+    "gavina_hangar 29.aseprite": {
       "frame": {
-        "x": 456,
+        "x": 519,
         "y": 1348,
         "w": 37,
         "h": 31
@@ -546,7 +630,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 26.aseprite": {
+    "gavina_hangar 30.aseprite": {
       "frame": {
         "x": 3375,
         "y": 1289,
@@ -567,7 +651,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 27.aseprite": {
+    "gavina_hangar 31.aseprite": {
       "frame": {
         "x": 3427,
         "y": 1289,
@@ -588,7 +672,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 28.aseprite": {
+    "gavina_hangar 32.aseprite": {
       "frame": {
         "x": 3639,
         "y": 1289,
@@ -609,7 +693,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 29.aseprite": {
+    "gavina_hangar 33.aseprite": {
       "frame": {
         "x": 3830,
         "y": 1289,
@@ -630,7 +714,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 30.aseprite": {
+    "gavina_hangar 34.aseprite": {
       "frame": {
         "x": 142,
         "y": 1348,
@@ -651,7 +735,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 31.aseprite": {
+    "gavina_hangar 35.aseprite": {
       "frame": {
         "x": 191,
         "y": 1348,
@@ -672,7 +756,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 32.aseprite": {
+    "gavina_hangar 36.aseprite": {
       "frame": {
         "x": 3884,
         "y": 1289,
@@ -693,7 +777,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 33.aseprite": {
+    "gavina_hangar 37.aseprite": {
       "frame": {
         "x": 3934,
         "y": 1289,
@@ -714,7 +798,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 34.aseprite": {
+    "gavina_hangar 38.aseprite": {
       "frame": {
         "x": 3481,
         "y": 1289,
@@ -735,7 +819,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 35.aseprite": {
+    "gavina_hangar 39.aseprite": {
       "frame": {
         "x": 3535,
         "y": 1289,
@@ -756,7 +840,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 36.aseprite": {
+    "gavina_hangar 40.aseprite": {
       "frame": {
         "x": 3984,
         "y": 1289,
@@ -777,7 +861,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 37.aseprite": {
+    "gavina_hangar 41.aseprite": {
       "frame": {
         "x": 4038,
         "y": 1289,
@@ -798,7 +882,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 38.aseprite": {
+    "gavina_hangar 42.aseprite": {
       "frame": {
         "x": 0,
         "y": 1348,
@@ -819,7 +903,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 39.aseprite": {
+    "gavina_hangar 43.aseprite": {
       "frame": {
         "x": 46,
         "y": 1348,
@@ -840,7 +924,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 40.aseprite": {
+    "gavina_hangar 44.aseprite": {
       "frame": {
         "x": 92,
         "y": 1348,
@@ -861,7 +945,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 41.aseprite": {
+    "gavina_hangar 45.aseprite": {
       "frame": {
         "x": 3589,
         "y": 1289,
@@ -882,9 +966,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 42.aseprite": {
+    "gavina_hangar 46.aseprite": {
       "frame": {
-        "x": 773,
+        "x": 836,
         "y": 1348,
         "w": 46,
         "h": 30
@@ -903,9 +987,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 43.aseprite": {
+    "gavina_hangar 47.aseprite": {
       "frame": {
-        "x": 819,
+        "x": 882,
         "y": 1348,
         "w": 46,
         "h": 30
@@ -924,9 +1008,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 44.aseprite": {
+    "gavina_hangar 48.aseprite": {
       "frame": {
-        "x": 3144,
+        "x": 3177,
         "y": 1114,
         "w": 67,
         "h": 87
@@ -945,9 +1029,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 45.aseprite": {
+    "gavina_hangar 49.aseprite": {
       "frame": {
-        "x": 3211,
+        "x": 3244,
         "y": 1114,
         "w": 62,
         "h": 85
@@ -966,9 +1050,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 46.aseprite": {
+    "gavina_hangar 50.aseprite": {
       "frame": {
-        "x": 3325,
+        "x": 3358,
         "y": 1114,
         "w": 57,
         "h": 82
@@ -987,9 +1071,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 47.aseprite": {
+    "gavina_hangar 51.aseprite": {
       "frame": {
-        "x": 3273,
+        "x": 3306,
         "y": 1114,
         "w": 52,
         "h": 83
@@ -1008,9 +1092,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 48.aseprite": {
+    "gavina_hangar 52.aseprite": {
       "frame": {
-        "x": 3710,
+        "x": 3743,
         "y": 1114,
         "w": 47,
         "h": 81
@@ -1029,9 +1113,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 49.aseprite": {
+    "gavina_hangar 53.aseprite": {
       "frame": {
-        "x": 3794,
+        "x": 3827,
         "y": 1114,
         "w": 42,
         "h": 80
@@ -1050,9 +1134,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 50.aseprite": {
+    "gavina_hangar 54.aseprite": {
       "frame": {
-        "x": 3757,
+        "x": 3790,
         "y": 1114,
         "w": 37,
         "h": 81
@@ -1071,9 +1155,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 51.aseprite": {
+    "gavina_hangar 55.aseprite": {
       "frame": {
-        "x": 3836,
+        "x": 3869,
         "y": 1114,
         "w": 34,
         "h": 79
@@ -1092,9 +1176,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 52.aseprite": {
+    "gavina_hangar 56.aseprite": {
       "frame": {
-        "x": 3904,
+        "x": 3937,
         "y": 1114,
         "w": 31,
         "h": 76
@@ -1113,9 +1197,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 53.aseprite": {
+    "gavina_hangar 57.aseprite": {
       "frame": {
-        "x": 3870,
+        "x": 3903,
         "y": 1114,
         "w": 34,
         "h": 78
@@ -1134,9 +1218,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 54.aseprite": {
+    "gavina_hangar 58.aseprite": {
       "frame": {
-        "x": 3935,
+        "x": 3968,
         "y": 1114,
         "w": 35,
         "h": 71
@@ -1155,9 +1239,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 55.aseprite": {
+    "gavina_hangar 59.aseprite": {
       "frame": {
-        "x": 3988,
+        "x": 4021,
         "y": 1114,
         "w": 35,
         "h": 61
@@ -1176,7 +1260,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 56.aseprite": {
+    "gavina_hangar 60.aseprite": {
       "frame": {
         "x": 2208,
         "y": 1289,
@@ -1197,9 +1281,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 57.aseprite": {
+    "gavina_hangar 61.aseprite": {
       "frame": {
-        "x": 493,
+        "x": 556,
         "y": 1348,
         "w": 31,
         "h": 31
@@ -1218,9 +1302,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 58.aseprite": {
+    "gavina_hangar 62.aseprite": {
       "frame": {
-        "x": 240,
+        "x": 303,
         "y": 1348,
         "w": 31,
         "h": 32
@@ -1239,9 +1323,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 59.aseprite": {
+    "gavina_hangar 63.aseprite": {
       "frame": {
-        "x": 292,
+        "x": 355,
         "y": 1348,
         "w": 31,
         "h": 31
@@ -1260,104 +1344,20 @@
       },
       "duration": 100
     },
-    "gavina_hangar 60.aseprite": {
-      "frame": {
-        "x": 886,
-        "y": 1348,
-        "w": 21,
-        "h": 28
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 434,
-        "y": 105,
-        "w": 21,
-        "h": 28
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 61.aseprite": {
-      "frame": {
-        "x": 271,
-        "y": 1348,
-        "w": 21,
-        "h": 32
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 434,
-        "y": 105,
-        "w": 21,
-        "h": 32
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 62.aseprite": {
-      "frame": {
-        "x": 524,
-        "y": 1348,
-        "w": 21,
-        "h": 31
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 434,
-        "y": 105,
-        "w": 21,
-        "h": 31
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 63.aseprite": {
-      "frame": {
-        "x": 865,
-        "y": 1348,
-        "w": 21,
-        "h": 29
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 434,
-        "y": 105,
-        "w": 21,
-        "h": 29
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_hangar 64.aseprite": {
       "frame": {
-        "x": 1509,
+        "x": 949,
         "y": 1348,
-        "w": 1,
-        "h": 1
+        "w": 21,
+        "h": 28
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 434,
+        "y": 105,
+        "w": 21,
+        "h": 28
       },
       "sourceSize": {
         "w": 640,
@@ -1367,7 +1367,70 @@
     },
     "gavina_hangar 65.aseprite": {
       "frame": {
-        "x": 1509,
+        "x": 334,
+        "y": 1348,
+        "w": 21,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 434,
+        "y": 105,
+        "w": 21,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 66.aseprite": {
+      "frame": {
+        "x": 587,
+        "y": 1348,
+        "w": 21,
+        "h": 31
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 434,
+        "y": 105,
+        "w": 21,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 67.aseprite": {
+      "frame": {
+        "x": 928,
+        "y": 1348,
+        "w": 21,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 434,
+        "y": 105,
+        "w": 21,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 68.aseprite": {
+      "frame": {
+        "x": 1619,
         "y": 1348,
         "w": 1,
         "h": 1
@@ -1386,7 +1449,28 @@
       },
       "duration": 100
     },
-    "gavina_hangar 66.aseprite": {
+    "gavina_hangar 69.aseprite": {
+      "frame": {
+        "x": 1619,
+        "y": 1348,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 70.aseprite": {
       "frame": {
         "x": 645,
         "y": 1114,
@@ -1407,7 +1491,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 67.aseprite": {
+    "gavina_hangar 71.aseprite": {
       "frame": {
         "x": 1130,
         "y": 934,
@@ -1428,7 +1512,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 68.aseprite": {
+    "gavina_hangar 72.aseprite": {
       "frame": {
         "x": 3240,
         "y": 750,
@@ -1449,7 +1533,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 69.aseprite": {
+    "gavina_hangar 73.aseprite": {
       "frame": {
         "x": 1695,
         "y": 934,
@@ -1470,104 +1554,20 @@
       },
       "duration": 100
     },
-    "gavina_hangar 70.aseprite": {
-      "frame": {
-        "x": 0,
-        "y": 750,
-        "w": 565,
-        "h": 184
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 29,
-        "y": 76,
-        "w": 565,
-        "h": 184
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 71.aseprite": {
-      "frame": {
-        "x": 0,
-        "y": 934,
-        "w": 565,
-        "h": 180
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 29,
-        "y": 80,
-        "w": 565,
-        "h": 180
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 72.aseprite": {
-      "frame": {
-        "x": 565,
-        "y": 750,
-        "w": 565,
-        "h": 184
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 29,
-        "y": 76,
-        "w": 565,
-        "h": 184
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 73.aseprite": {
-      "frame": {
-        "x": 1130,
-        "y": 750,
-        "w": 565,
-        "h": 184
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 29,
-        "y": 76,
-        "w": 565,
-        "h": 184
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_hangar 74.aseprite": {
       "frame": {
-        "x": 2260,
-        "y": 934,
+        "x": 0,
+        "y": 750,
         "w": 565,
-        "h": 176
+        "h": 184
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 29,
-        "y": 84,
+        "y": 76,
         "w": 565,
-        "h": 176
+        "h": 184
       },
       "sourceSize": {
         "w": 640,
@@ -1577,7 +1577,7 @@
     },
     "gavina_hangar 75.aseprite": {
       "frame": {
-        "x": 565,
+        "x": 0,
         "y": 934,
         "w": 565,
         "h": 180
@@ -1598,7 +1598,7 @@
     },
     "gavina_hangar 76.aseprite": {
       "frame": {
-        "x": 1695,
+        "x": 565,
         "y": 750,
         "w": 565,
         "h": 184
@@ -1619,18 +1619,18 @@
     },
     "gavina_hangar 77.aseprite": {
       "frame": {
-        "x": 2825,
-        "y": 934,
+        "x": 1130,
+        "y": 750,
         "w": 565,
-        "h": 176
+        "h": 184
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 29,
-        "y": 84,
+        "y": 76,
         "w": 565,
-        "h": 176
+        "h": 184
       },
       "sourceSize": {
         "w": 640,
@@ -1640,7 +1640,7 @@
     },
     "gavina_hangar 78.aseprite": {
       "frame": {
-        "x": 3390,
+        "x": 2260,
         "y": 934,
         "w": 565,
         "h": 176
@@ -1661,6 +1661,90 @@
     },
     "gavina_hangar 79.aseprite": {
       "frame": {
+        "x": 565,
+        "y": 934,
+        "w": 565,
+        "h": 180
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 29,
+        "y": 80,
+        "w": 565,
+        "h": 180
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 80.aseprite": {
+      "frame": {
+        "x": 1695,
+        "y": 750,
+        "w": 565,
+        "h": 184
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 29,
+        "y": 76,
+        "w": 565,
+        "h": 184
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 81.aseprite": {
+      "frame": {
+        "x": 2825,
+        "y": 934,
+        "w": 565,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 29,
+        "y": 84,
+        "w": 565,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 82.aseprite": {
+      "frame": {
+        "x": 3390,
+        "y": 934,
+        "w": 565,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 29,
+        "y": 84,
+        "w": 565,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 83.aseprite": {
+      "frame": {
         "x": 1210,
         "y": 1114,
         "w": 565,
@@ -1680,7 +1764,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 80.aseprite": {
+    "gavina_hangar 84.aseprite": {
       "frame": {
         "x": 1806,
         "y": 1114,
@@ -1701,9 +1785,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 81.aseprite": {
+    "gavina_hangar 85.aseprite": {
       "frame": {
-        "x": 1509,
+        "x": 1619,
         "y": 1348,
         "w": 1,
         "h": 1
@@ -1722,7 +1806,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 82.aseprite": {
+    "gavina_hangar 86.aseprite": {
       "frame": {
         "x": 1471,
         "y": 1289,
@@ -1743,7 +1827,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 83.aseprite": {
+    "gavina_hangar 87.aseprite": {
       "frame": {
         "x": 76,
         "y": 1289,
@@ -1764,7 +1848,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 84.aseprite": {
+    "gavina_hangar 88.aseprite": {
       "frame": {
         "x": 1640,
         "y": 1289,
@@ -1785,7 +1869,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 85.aseprite": {
+    "gavina_hangar 89.aseprite": {
       "frame": {
         "x": 3217,
         "y": 1289,
@@ -1806,7 +1890,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 86.aseprite": {
+    "gavina_hangar 90.aseprite": {
       "frame": {
         "x": 2243,
         "y": 1289,
@@ -1827,7 +1911,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 87.aseprite": {
+    "gavina_hangar 91.aseprite": {
       "frame": {
         "x": 2401,
         "y": 1289,
@@ -1848,7 +1932,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 88.aseprite": {
+    "gavina_hangar 92.aseprite": {
       "frame": {
         "x": 2576,
         "y": 1289,
@@ -1869,9 +1953,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 89.aseprite": {
+    "gavina_hangar 93.aseprite": {
       "frame": {
-        "x": 1510,
+        "x": 1620,
         "y": 1348,
         "w": 1,
         "h": 1
@@ -1890,7 +1974,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 90.aseprite": {
+    "gavina_hangar 94.aseprite": {
       "frame": {
         "x": 1188,
         "y": 1289,
@@ -1911,9 +1995,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 91.aseprite": {
+    "gavina_hangar 95.aseprite": {
       "frame": {
-        "x": 3382,
+        "x": 3415,
         "y": 1114,
         "w": 328,
         "h": 82
@@ -1932,9 +2016,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 92.aseprite": {
+    "gavina_hangar 96.aseprite": {
       "frame": {
-        "x": 2686,
+        "x": 2719,
         "y": 1114,
         "w": 283,
         "h": 91
@@ -1953,9 +2037,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 93.aseprite": {
+    "gavina_hangar 97.aseprite": {
       "frame": {
-        "x": 2371,
+        "x": 2404,
         "y": 1114,
         "w": 158,
         "h": 92
@@ -1974,7 +2058,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 94.aseprite": {
+    "gavina_hangar 98.aseprite": {
       "frame": {
         "x": 2734,
         "y": 1289,
@@ -1995,7 +2079,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 95.aseprite": {
+    "gavina_hangar 99.aseprite": {
       "frame": {
         "x": 2884,
         "y": 1289,
@@ -2016,7 +2100,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 96.aseprite": {
+    "gavina_hangar 100.aseprite": {
       "frame": {
         "x": 406,
         "y": 1289,
@@ -2037,9 +2121,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 97.aseprite": {
+    "gavina_hangar 101.aseprite": {
       "frame": {
-        "x": 1508,
+        "x": 1618,
         "y": 1348,
         "w": 1,
         "h": 2
@@ -2058,7 +2142,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 98.aseprite": {
+    "gavina_hangar 102.aseprite": {
       "frame": {
         "x": 569,
         "y": 1289,
@@ -2079,7 +2163,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 99.aseprite": {
+    "gavina_hangar 103.aseprite": {
       "frame": {
         "x": 858,
         "y": 1289,
@@ -2100,7 +2184,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 100.aseprite": {
+    "gavina_hangar 104.aseprite": {
       "frame": {
         "x": 1924,
         "y": 1289,
@@ -2121,7 +2205,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 101.aseprite": {
+    "gavina_hangar 105.aseprite": {
       "frame": {
         "x": 3059,
         "y": 1289,
@@ -2142,7 +2226,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 102.aseprite": {
+    "gavina_hangar 106.aseprite": {
       "frame": {
         "x": 2734,
         "y": 1289,
@@ -2163,9 +2247,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 103.aseprite": {
+    "gavina_hangar 107.aseprite": {
       "frame": {
-        "x": 2969,
+        "x": 3002,
         "y": 1114,
         "w": 175,
         "h": 90
@@ -2184,9 +2268,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 104.aseprite": {
+    "gavina_hangar 108.aseprite": {
       "frame": {
-        "x": 2529,
+        "x": 2562,
         "y": 1114,
         "w": 157,
         "h": 92
@@ -2205,9 +2289,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 105.aseprite": {
+    "gavina_hangar 109.aseprite": {
       "frame": {
-        "x": 1225,
+        "x": 1312,
         "y": 1348,
         "w": 266,
         "h": 19
@@ -2226,7 +2310,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 106.aseprite": {
+    "gavina_hangar 110.aseprite": {
       "frame": {
         "x": 326,
         "y": 1114,
@@ -2247,7 +2331,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 107.aseprite": {
+    "gavina_hangar 111.aseprite": {
       "frame": {
         "x": 0,
         "y": 1114,
@@ -2268,7 +2352,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 108.aseprite": {
+    "gavina_hangar 112.aseprite": {
       "frame": {
         "x": 2260,
         "y": 750,
@@ -2289,7 +2373,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 109.aseprite": {
+    "gavina_hangar 113.aseprite": {
       "frame": {
         "x": 2586,
         "y": 750,
@@ -2310,7 +2394,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 110.aseprite": {
+    "gavina_hangar 114.aseprite": {
       "frame": {
         "x": 2912,
         "y": 750,
@@ -2331,7 +2415,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 111.aseprite": {
+    "gavina_hangar 115.aseprite": {
       "frame": {
         "x": 2961,
         "y": 555,
@@ -2352,7 +2436,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 112.aseprite": {
+    "gavina_hangar 116.aseprite": {
       "frame": {
         "x": 3289,
         "y": 555,
@@ -2373,7 +2457,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 113.aseprite": {
+    "gavina_hangar 117.aseprite": {
       "frame": {
         "x": 1609,
         "y": 0,
@@ -2394,7 +2478,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 114.aseprite": {
+    "gavina_hangar 118.aseprite": {
       "frame": {
         "x": 1937,
         "y": 0,
@@ -2415,7 +2499,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 115.aseprite": {
+    "gavina_hangar 119.aseprite": {
       "frame": {
         "x": 2266,
         "y": 0,
@@ -2436,7 +2520,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 116.aseprite": {
+    "gavina_hangar 120.aseprite": {
       "frame": {
         "x": 2595,
         "y": 0,
@@ -2457,7 +2541,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 117.aseprite": {
+    "gavina_hangar 121.aseprite": {
       "frame": {
         "x": 1280,
         "y": 0,
@@ -2478,7 +2562,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 118.aseprite": {
+    "gavina_hangar 122.aseprite": {
       "frame": {
         "x": 2924,
         "y": 0,
@@ -2499,7 +2583,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 119.aseprite": {
+    "gavina_hangar 123.aseprite": {
       "frame": {
         "x": 3253,
         "y": 0,
@@ -2520,7 +2604,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 120.aseprite": {
+    "gavina_hangar 124.aseprite": {
       "frame": {
         "x": 3582,
         "y": 0,
@@ -2541,93 +2625,9 @@
       },
       "duration": 100
     },
-    "gavina_hangar 121.aseprite": {
-      "frame": {
-        "x": 0,
-        "y": 360,
-        "w": 329,
-        "h": 195
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 281,
-        "y": 18,
-        "w": 329,
-        "h": 195
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 122.aseprite": {
-      "frame": {
-        "x": 329,
-        "y": 360,
-        "w": 329,
-        "h": 195
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 281,
-        "y": 18,
-        "w": 329,
-        "h": 195
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 123.aseprite": {
-      "frame": {
-        "x": 658,
-        "y": 360,
-        "w": 329,
-        "h": 195
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 281,
-        "y": 18,
-        "w": 329,
-        "h": 195
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "gavina_hangar 124.aseprite": {
-      "frame": {
-        "x": 987,
-        "y": 360,
-        "w": 329,
-        "h": 195
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 281,
-        "y": 18,
-        "w": 329,
-        "h": 195
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "gavina_hangar 125.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 0,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2648,7 +2648,7 @@
     },
     "gavina_hangar 126.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 329,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2669,7 +2669,7 @@
     },
     "gavina_hangar 127.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 658,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2690,7 +2690,7 @@
     },
     "gavina_hangar 128.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 987,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2711,7 +2711,7 @@
     },
     "gavina_hangar 129.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 1316,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2732,7 +2732,7 @@
     },
     "gavina_hangar 130.aseprite": {
       "frame": {
-        "x": 2961,
+        "x": 1645,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2753,7 +2753,7 @@
     },
     "gavina_hangar 131.aseprite": {
       "frame": {
-        "x": 3290,
+        "x": 1974,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2774,7 +2774,7 @@
     },
     "gavina_hangar 132.aseprite": {
       "frame": {
-        "x": 3619,
+        "x": 2303,
         "y": 360,
         "w": 329,
         "h": 195
@@ -2795,8 +2795,8 @@
     },
     "gavina_hangar 133.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 555,
+        "x": 2632,
+        "y": 360,
         "w": 329,
         "h": 195
       },
@@ -2816,8 +2816,8 @@
     },
     "gavina_hangar 134.aseprite": {
       "frame": {
-        "x": 329,
-        "y": 555,
+        "x": 2961,
+        "y": 360,
         "w": 329,
         "h": 195
       },
@@ -2837,8 +2837,8 @@
     },
     "gavina_hangar 135.aseprite": {
       "frame": {
-        "x": 658,
-        "y": 555,
+        "x": 3290,
+        "y": 360,
         "w": 329,
         "h": 195
       },
@@ -2858,8 +2858,8 @@
     },
     "gavina_hangar 136.aseprite": {
       "frame": {
-        "x": 987,
-        "y": 555,
+        "x": 3619,
+        "y": 360,
         "w": 329,
         "h": 195
       },
@@ -2879,7 +2879,7 @@
     },
     "gavina_hangar 137.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 0,
         "y": 555,
         "w": 329,
         "h": 195
@@ -2900,7 +2900,7 @@
     },
     "gavina_hangar 138.aseprite": {
       "frame": {
-        "x": 1645,
+        "x": 329,
         "y": 555,
         "w": 329,
         "h": 195
@@ -2921,7 +2921,7 @@
     },
     "gavina_hangar 139.aseprite": {
       "frame": {
-        "x": 1974,
+        "x": 658,
         "y": 555,
         "w": 329,
         "h": 195
@@ -2942,7 +2942,7 @@
     },
     "gavina_hangar 140.aseprite": {
       "frame": {
-        "x": 2303,
+        "x": 987,
         "y": 555,
         "w": 329,
         "h": 195
@@ -2963,7 +2963,7 @@
     },
     "gavina_hangar 141.aseprite": {
       "frame": {
-        "x": 2632,
+        "x": 1316,
         "y": 555,
         "w": 329,
         "h": 195
@@ -2984,6 +2984,90 @@
     },
     "gavina_hangar 142.aseprite": {
       "frame": {
+        "x": 1645,
+        "y": 555,
+        "w": 329,
+        "h": 195
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 281,
+        "y": 18,
+        "w": 329,
+        "h": 195
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 143.aseprite": {
+      "frame": {
+        "x": 1974,
+        "y": 555,
+        "w": 329,
+        "h": 195
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 281,
+        "y": 18,
+        "w": 329,
+        "h": 195
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 144.aseprite": {
+      "frame": {
+        "x": 2303,
+        "y": 555,
+        "w": 329,
+        "h": 195
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 281,
+        "y": 18,
+        "w": 329,
+        "h": 195
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 145.aseprite": {
+      "frame": {
+        "x": 2632,
+        "y": 555,
+        "w": 329,
+        "h": 195
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 281,
+        "y": 18,
+        "w": 329,
+        "h": 195
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "gavina_hangar 146.aseprite": {
+      "frame": {
         "x": 1775,
         "y": 1114,
         "w": 31,
@@ -3003,7 +3087,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 143.aseprite": {
+    "gavina_hangar 147.aseprite": {
       "frame": {
         "x": 0,
         "y": 1289,
@@ -3024,7 +3108,7 @@
       },
       "duration": 100
     },
-    "gavina_hangar 144.aseprite": {
+    "gavina_hangar 148.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -3114,72 +3198,100 @@
         "color": "#000000ff"
       },
       {
-        "name": "motor_ences",
+        "name": "porta_passadis_oberta",
         "from": 8,
-        "to": 19,
+        "to": 8,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "biga_encaix",
+        "from": 9,
+        "to": 9,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "clau_encaix",
+        "from": 10,
+        "to": 10,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "arxiu_obert",
+        "from": 11,
+        "to": 11,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "motor_ences",
+        "from": 12,
+        "to": 23,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "engega",
-        "from": 20,
-        "to": 43,
+        "from": 24,
+        "to": 47,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "entra",
-        "from": 44,
-        "to": 65,
+        "from": 48,
+        "to": 69,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "escapa",
-        "from": 66,
-        "to": 80,
+        "from": 70,
+        "to": 84,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "ambient",
-        "from": 81,
-        "to": 104,
+        "from": 85,
+        "to": 108,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "puja",
-        "from": 105,
-        "to": 117,
+        "from": 109,
+        "to": 121,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "surt",
-        "from": 118,
-        "to": 141,
+        "from": 122,
+        "to": 145,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_pilar",
-        "from": 142,
-        "to": 142,
+        "from": 146,
+        "to": 146,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_caixa",
-        "from": 143,
-        "to": 143,
+        "from": 147,
+        "to": 147,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant",
-        "from": 144,
-        "to": 144,
+        "from": 148,
+        "to": 148,
         "direction": "forward",
         "color": "#000000ff"
       }

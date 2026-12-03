@@ -155,8 +155,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 440,
-        "y": 150
+        "x": 420,
+        "y": 160
       },
       "lookAtPoint": {
         "x": 445,
@@ -172,19 +172,19 @@
       "points": [
         {
           "x": 266,
-          "y": 9
+          "y": 6
         },
         {
-          "x": 340,
-          "y": 9
+          "x": 341,
+          "y": 6
         },
         {
-          "x": 340,
-          "y": 56
+          "x": 341,
+          "y": 42
         },
         {
           "x": 266,
-          "y": 56
+          "y": 42
         }
       ],
       "walkToPoint": {
@@ -193,7 +193,7 @@
       },
       "lookAtPoint": {
         "x": 303,
-        "y": 56
+        "y": 42
       }
     },
     {
@@ -235,19 +235,19 @@
       "zIndex": 2,
       "points": [
         {
-          "x": 278,
-          "y": 71
+          "x": 277,
+          "y": 51
         },
         {
           "x": 333,
-          "y": 71
+          "y": 51
         },
         {
           "x": 333,
           "y": 115
         },
         {
-          "x": 278,
+          "x": 277,
           "y": 115
         }
       ],
@@ -443,30 +443,30 @@
       "collider": {
         "points": [
           {
-            "x": 385,
-            "y": 177
+            "x": 389,
+            "y": 191
           },
           {
-            "x": 427,
-            "y": 177
+            "x": 418,
+            "y": 191
           },
           {
-            "x": 427,
-            "y": 226
+            "x": 418,
+            "y": 224
           },
           {
-            "x": 385,
-            "y": 226
+            "x": 389,
+            "y": 224
           }
         ]
       },
       "walkToPoint": {
-        "x": 381,
-        "y": 231
+        "x": 380,
+        "y": 221
       },
       "lookAtPoint": {
-        "x": 406,
-        "y": 226
+        "x": 403,
+        "y": 224
       },
       "description": "el segell oficial"
     },
@@ -554,6 +554,50 @@
       },
       "zIndex": 25,
       "baseline": 999
+    },
+    {
+      "id": "plomall_ma",
+      "tag": "plomall_ma",
+      "animations": {
+        "plomall_ma": {}
+      },
+      "zIndex": 26,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "porta_magatzem_oberta",
+      "tag": "porta_magatzem_oberta",
+      "animations": {
+        "porta_magatzem_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "porta_moll_oberta",
+      "tag": "porta_moll_oberta",
+      "animations": {
+        "porta_moll_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "porta_cambra_oberta",
+      "tag": "porta_cambra_oberta",
+      "animations": {
+        "porta_cambra_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -580,8 +624,8 @@
     {
       "instanceId": "sic-1",
       "definition": "sic/sic.character.json",
-      "x": 410,
-      "y": 129,
+      "x": 460,
+      "y": 139,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -610,7 +654,7 @@
         "y": 31,
         "radius": 170,
         "color": "#ff3c28",
-        "intensity": 1.0,
+        "intensity": 1,
         "whenPropVisible": "alarma_encesa"
       }
     ]

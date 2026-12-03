@@ -264,8 +264,6 @@ def bg(cv, alarm=False, t=0.0, parts=PARTS):
         cv.rect(18, 66, 69, 78, PAPER, lambda x, y: 3.6 - (y - 66) * 0.1 + (hr(x, y, 65) - 0.5) * 0.2)
         cv.hline(18, 69, 66, IRON, 1.2); cv.hline(18, 69, 78, IRON, 0.8)
         cv.vline(18, 66, 78, IRON, 1.2); cv.vline(69, 66, 78, IRON, 0.8)
-        s = 'CALDERES'
-        text(cv, 44 - text_w(s) // 2, 69, s, IRON, 1.0, 0.6)
         for x, y in ((20, 68), (67, 68), (20, 76), (67, 76)):
             cv.put(x, y, IRON, 2.0)
         for x in range(19, 69):                                         # l'esmalt saltat a la vora de baix
@@ -376,8 +374,6 @@ def bg(cv, alarm=False, t=0.0, parts=PARTS):
         cv.rect(146, 188, 214, 195, GOLD, lambda x, y: 3.6 - (y - 188) * 0.25)
         cv.hline(146, 214, 188, GOLD, 4.6)
         cv.hline(146, 214, 195, GOLD, 1.4)
-        s = 'ALDAIA · FERRO-9'
-        text(cv, 180 - text_w(s, small=True) // 2, 189, s, GOLD, 0.6, 0, small=True)
         # sobre inclinat (112..139): on hi ha el botó i la palanca
         for y in range(117, 139):
             t = (y - 117) / 21
@@ -536,18 +532,7 @@ def bg(cv, alarm=False, t=0.0, parts=PARTS):
                     cv.glow(xa, ya, 4, (200, 180, 255), 0.5)
                 for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
                     cv.line(round(xa), round(ya), round(xb), round(yb), FIELD, 7.0, 0)
-        # el vidre: lleuger tint fred i reflexos en diagonal
-        cv.tint(GX0, GY0, GX1, GY1, (170, 200, 230), 0.06)
-
-        def streak(x, y):
-            u = x - GX0 + (y - GY0) * 0.55
-            return 0.32 if 11 <= u <= 19 else (0.2 if 24 <= u <= 25 else (0.16 if 93 <= u <= 101 else 0.0))
-
-        cv.tint(GX0, GY0, GX1, GY1, (230, 244, 255), streak)
-        cv.vline(GX0 + 1, GY0 + 2, GY1 - 2, PAPER, 4.4, 0)                          # cantell gruixut del vidre
-        cv.vline(GX0 + 2, GY0 + 2, GY1 - 2, FE9, 4.0, 0)
-        cv.vline(GX0 + 3, GY0 + 2, GY1 - 2, FE9, 3.0, 0)
-        cv.hline(GX0 + 1, GX1 - 1, GY1 - 1, FE9, 3.4, 0)
+        # (el vidre, amunt: el forat és obert fins que baixa; vegeu `_vidre` a fabrica_cambra.py. Tasca 542)
         # muntants laterals (guies del vidre que baixa)
         MUN = [1.0, 3.8, 3.5, 3.2, 3.0, 2.8, 2.6, 2.5, 2.4, 2.2, 2.0, 1.9, 1.8, 1.6, 1.4, 1.0, 0.4]
         for x0, lit in ((271, True), (404, False)):
@@ -567,8 +552,6 @@ def bg(cv, alarm=False, t=0.0, parts=PARTS):
         cv.rect(312, 31, 379, 40, GOLD, lambda x, y: 3.2 - (y - 31) * 0.2)          # placa
         cv.hline(312, 379, 31, GOLD, 4.6)
         cv.hline(312, 379, 40, GOLD, 1.6)
-        s = 'RESSONÀNCIA'
-        text(cv, 346 - text_w(s) // 2, 33, s, GOLD, 0.6, 0)
         for x in range(271, 424, 11):
             rivet(cv, x, 41, 2.0)
         for ix in (280, 296, 395, 411):                                              # aïlladors de porcellana

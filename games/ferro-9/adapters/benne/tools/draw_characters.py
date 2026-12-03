@@ -25,6 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from escala import SCALE, box, pt  # noqa: E402
+import hd.characters as C  # noqa: E402
 from hd.characters import (CARACTER, SENSE_MIRALL, POSES, REPOS, ALTRES, pesos, sobre_els_peus, IRI, VET, MOS, DIRECTORA, SIC, MIRA, GUARDIA,  # noqa: E402
                            person as hd_person, cargol, capatas, mare)
 
@@ -266,7 +267,7 @@ def durations(tags, walk=(90, 100), talk=140, extra=None):
         elif t.startswith('Fa'):                           # el gest: un sol cop i s'hi queda (l'últim fotograma)
             a = {'loop': False, 'frameDuration': 90}
         elif 'Walk' in t:
-            a['frameDuration'] = walk[0] if t.endswith('L') else walk[1]
+            a['frameDuration'] = walk[0] if t.endswith(('L', 'R')) else walk[1]
         elif 'Talk' in t:
             a['frameDuration'] = talk
         elif 'Idle' in t:
@@ -332,6 +333,16 @@ def amb_pesos(p):
 def walker(cid, p):
     p, gestos = amb_pesos(p)
     tags = quiet_tags(lambda f, walk=None, talk=False: person(p, f, walk=walk, talk=talk), gestos=gestos, emmiralla=cid not in SENSE_MIRALL)
+    if cid == 'vet':
+        # (543) de mig perfil cap a la dreta, dibuix propi: el motor emmirallaria el de l'esquerra, i el 9 de la placa
+        # es llegiria al revés
+        C.NOU_AL_REVES = True
+        try:
+            dreta = quiet_tags(lambda f, walk=None, talk=False: person(p, f, walk=walk, talk=talk), dirs=('DL',),
+                               gestos=gestos, emmiralla=False)
+        finally:
+            C.NOU_AL_REVES = False
+        tags += [(t[:-1] + 'R', [mirall(img) for img in imgs]) for t, imgs in dreta]
     for f in ('L', 'U'):
         tags.append((f'Fa{f}', [_amb({'estira': k}, lambda f=f: person(p, f)) for k in GEST_FA]))
     write(cid, tags, (36, 64), {
@@ -369,7 +380,7 @@ def main():
         tags.append((f'Idle{f}', [cargol(f), cargol(f), cargol(f), cargol(f, blink=True)]))
         tags.append((f'Talk{f}', [cargol(f, talk=False), cargol(f, talk=True)]))
     write('cargol', tags, (40, 46), {
-        'walkSpeed': 50, 'walkToPoint': {'x': 46, 'y': 44}, 'talkPoint': {'x': 20, 'y': 0}, 'feet': {'x': 20, 'y': 44},
+        'walkSpeed': 50, 'walkToPoint': {'x': 46, 'y': 44}, 'talkPoint': {'x': 20, 'y': -27}, 'feet': {'x': 20, 'y': 44},
         'collider': {'points': [{'x': 6, 'y': 4}, {'x': 34, 'y': 4}, {'x': 34, 'y': 45}, {'x': 6, 'y': 45}]},
         'animations': {t: {'loop': True, 'frameDuration': 250 if t.startswith('Idle') else 140} for t, _ in tags},
         'defaultVerb': 'talkTo',
@@ -379,10 +390,13 @@ def main():
     for f in 'DLU':
         tags.append((f'Idle{f}', [cargol(f, old=True), cargol(f, old=True), cargol(f, old=True), cargol(f, blink=True, old=True)]))
         tags.append((f'Talk{f}', [cargol(f, old=True, talk=False), cargol(f, old=True, talk=True)]))
+        # (604) amb la placa al pit, des que la Vet l'hi dona
+        tags.append((f'PlacaIdle{f}', [cargol(f, old=True, placa=True)] * 3 + [cargol(f, blink=True, old=True, placa=True)]))
+        tags.append((f'PlacaTalk{f}', [cargol(f, old=True, placa=True), cargol(f, old=True, talk=True, placa=True)]))
     write('cargol_vell', tags, (40, 46), {
-        'walkSpeed': 50, 'walkToPoint': {'x': 46, 'y': 44}, 'talkPoint': {'x': 20, 'y': 0}, 'feet': {'x': 20, 'y': 44},
+        'walkSpeed': 50, 'walkToPoint': {'x': 46, 'y': 44}, 'talkPoint': {'x': 20, 'y': -27}, 'feet': {'x': 20, 'y': 44},
         'collider': {'points': [{'x': 6, 'y': 4}, {'x': 34, 'y': 4}, {'x': 34, 'y': 45}, {'x': 6, 'y': 45}]},
-        'animations': {t: {'loop': True, 'frameDuration': 250 if t.startswith('Idle') else 140} for t, _ in tags},
+        'animations': {t: {'loop': True, 'frameDuration': 250 if 'Idle' in t else 140} for t, _ in tags},
         'defaultVerb': 'talkTo',
     })
 

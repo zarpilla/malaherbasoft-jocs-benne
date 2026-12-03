@@ -624,7 +624,6 @@ def bg(cv, t=0.0):
     cv.hline(19, 68, 67, PAPER, 5.0)
     cv.hline(20, 67, 68, PAPER, 2.6)
     cv.hline(19, 68, 78, PAPER, 1.6)
-    text(cv, 24, 70, 'CALDERES', [(30, 34, 70), (40, 46, 96)], 0.5, 0)
     cv.put(21, 76, IRON, 1.0); cv.put(66, 76, IRON, 1.0)
     cv.put(21, 69, IRON, 1.0); cv.put(66, 69, IRON, 1.0)
     cv.darken(62, 72, 68, 78, lambda x, y: 0.35 if hr(x, y, 77) > 0.5 else 0)   # esmalt saltat
@@ -648,14 +647,7 @@ def bg(cv, t=0.0):
             cv.put(bx, by, IRON, 4.8)
             cv.put(bx + 1, by + 1, IRON, 1.0)
         cv.darken(bx + 4, 117, bx + 7, 135, lambda x, y: 0.5)
-    # lletres pintades directament al maó
-    cv.rect(157, 63, 229, 76, PAPER, lambda x, y: 1.6 + (hr(x // 3, y // 2) - 0.5) * 0.5)
-    xe = text(cv, 161, 67, 'MATERIAL', PAINT, 1.8, 0.8)
-    text(cv, xe + 4, 67, 'F-9', [(20, 40, 70), (30, 60, 100), (50, 90, 140)], 1.4, 0.4)
-    cv.darken(157, 63, 229, 76, lambda x, y: 0.4 if hr(x // 2, y, 5) > 0.82 else 0)
-    for y in range(63, 77):                                       # la pintura segueix les juntes del maó
-        if (y - 28) % 7 == 6:
-            cv.darken(157, y, 229, y, 0.3)
+    # (el rètol «MATERIAL F-9», pintat al maó, el fa fabrica_moll.py a la mida de la pantalla)
 
     # ─── Cavallets (la biga d'acer hi va al damunt) ───────────────────────
     for tx in (133, 251):

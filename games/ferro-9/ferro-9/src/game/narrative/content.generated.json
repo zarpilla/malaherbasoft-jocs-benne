@@ -168,7 +168,8 @@
         "nota_perduda_4": false,
         "nota_perduda_5": false,
         "nota_mos_tornada": false,
-        "mos_distreu": false
+        "mos_distreu": false,
+        "sic_ha_llegit": false
       },
       "vars": {
         "finestra_armada": "",
@@ -187,7 +188,8 @@
         "ruta_conducte": "",
         "conducte_pas": 0,
         "conducte_errades": 0,
-        "conducte_vista": 0
+        "conducte_vista": 0,
+        "arribada": ""
       }
     },
     "characters": {
@@ -260,7 +262,15 @@
       },
       "cargol_vell": {
         "name": "pj.cargol_vell.nom",
-        "description": "pj.cargol_vell.desc"
+        "description": "pj.cargol_vell.desc",
+        "outfit": [
+          {
+            "if": {
+              "flag": "cargol_memoria"
+            },
+            "name": "Placa"
+          }
+        ]
       }
     },
     "items": {
@@ -715,7 +725,28 @@
               },
               {
                 "who": "narrator",
-                "text": "obj.nota_iri.correspondencia.inici"
+                "text": "obj.nota_iri.correspondencia.inici",
+                "sound": "vibracio",
+                "stage": [
+                  {
+                    "shake": 0.3
+                  },
+                  {
+                    "prop": "fase_panell",
+                    "anim": "envia",
+                    "hold": 0.9
+                  },
+                  {
+                    "prop": "fase_panell",
+                    "anim": "rep",
+                    "hold": 0.9
+                  },
+                  {
+                    "prop": "fase_panell",
+                    "anim": "envia",
+                    "hold": 0.9
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -2349,7 +2380,17 @@
               },
               {
                 "who": "mare",
-                "text": "obj.nota_iri_nom.mare1"
+                "text": "obj.nota_iri_nom.mare1",
+                "stage": [
+                  {
+                    "who": "player",
+                    "at": {
+                      "x": 410,
+                      "y": 216
+                    },
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "mare",
@@ -2401,14 +2442,6 @@
               {
                 "who": "title",
                 "text": "acte.3"
-              },
-              {
-                "who": "mare",
-                "text": "obj.nota_iri_nom.mare1"
-              },
-              {
-                "who": "mare",
-                "text": "obj.nota_iri_nom.mare2"
               }
             ],
             "effects": [
@@ -2424,7 +2457,8 @@
               {
                 "setFlag": "directora_per_entrar"
               }
-            ]
+            ],
+            "goTo": "gavina_cella"
           },
           {
             "verb": "look",
@@ -2820,11 +2854,42 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_calderes.capatas.signar1",
-                    "sound": "escriure"
+                    "sound": "escriure",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 341,
+                          "y": 206
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "who": "capatas",
+                        "anim": "Signa"
+                      }
+                    ]
                   },
                   {
                     "who": "capatas",
-                    "text": "sala.fabrica_calderes.capatas.signar2"
+                    "text": "sala.fabrica_calderes.capatas.signar2",
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "who": "capatas",
+                        "anim": "DormSenseSegell"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -2978,8 +3043,11 @@
                         "visible": false
                       },
                       {
-                        "who": "capatas",
-                        "anim": "IdleD"
+                        "who": "player",
+                        "walk": {
+                          "x": 341,
+                          "y": 206
+                        }
                       },
                       {
                         "who": "player",
@@ -2988,6 +3056,10 @@
                       {
                         "who": "player",
                         "gest": "Fa"
+                      },
+                      {
+                        "prop": "plomall_ma",
+                        "visible": true
                       }
                     ]
                   },
@@ -2997,8 +3069,8 @@
                     "sound": "segell",
                     "stage": [
                       {
-                        "who": "player",
-                        "gest": null
+                        "who": "capatas",
+                        "anim": "Riu"
                       }
                     ]
                   },
@@ -3007,9 +3079,23 @@
                     "text": "sala.fabrica_calderes.capatas.plomall3",
                     "stage": [
                       {
+                        "prop": "plomall_ma",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
                         "prop": "segell",
                         "visible": true
                       },
+                      {
+                        "who": "capatas",
+                        "anim": "Grata"
+                      }
+                    ],
+                    "stageAfter": [
                       {
                         "who": "capatas",
                         "anim": "DormSenseSegell"
@@ -3052,7 +3138,23 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.fabrica_calderes.segell.agafar"
+                    "text": "sala.fabrica_calderes.segell.agafar",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -3248,7 +3350,20 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_calderes.porta_cambra.obrir",
-                    "sound": "clac"
+                    "sound": "clac",
+                    "stage": [
+                      {
+                        "prop": "porta_cambra_oberta",
+                        "visible": false
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "porta_cambra_oberta",
+                        "visible": true,
+                        "hold": 0.6
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -3470,6 +3585,34 @@
               "flag": "alarma_apagada",
               "is": false
             }
+          },
+          "plomall_ma": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "porta_magatzem_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "porta_moll_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "porta_cambra_oberta": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "porta_cambra_oberta"
+                },
+                {
+                  "flag": "iri_descoberta",
+                  "is": false
+                }
+              ]
+            }
           }
         }
       },
@@ -3499,6 +3642,14 @@
                       {
                         "prop": "palanca_baixada",
                         "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
                       }
                     ]
                   },
@@ -3515,6 +3666,12 @@
                         "prop": "palanca_baixada",
                         "visible": true
                       }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
                     ]
                   },
                   {
@@ -3527,6 +3684,18 @@
                     "sound": "cambra_posa",
                     "stage": [
                       {
+                        "who": "player",
+                        "walk": "cambra"
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
                         "prop": "clau_cambra",
                         "visible": true
                       }
@@ -3536,7 +3705,13 @@
                         "takeItem": "clau_anglesa"
                       }
                     ],
-                    "itemsNow": true
+                    "itemsNow": true,
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -4290,7 +4465,7 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "sala.fabrica.descoberta1",
+                "text": "sala.fabrica.descoberta2",
                 "stage": [
                   {
                     "who": "iri",
@@ -4303,12 +4478,33 @@
                 ]
               },
               {
-                "who": "narrator",
-                "text": "sala.fabrica.descoberta2"
+                "who": "player",
+                "text": "sala.fabrica.descoberta3"
               },
               {
                 "who": "player",
-                "text": "sala.fabrica.descoberta3"
+                "text": "sala.fabrica_cambra.mapa_amagat",
+                "if": {
+                  "hasItem": "mapa_fuga",
+                  "who": "iri"
+                },
+                "sound": "paper",
+                "stage": [
+                  {
+                    "who": "player",
+                    "face": "U"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -4442,6 +4638,18 @@
               "var": "finestra_objecte_iri",
               "op": "==",
               "value": "clau_anglesa"
+            }
+          },
+          "porta_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "arribada": {
+            "visibleIf": {
+              "var": "arribada",
+              "op": "==",
+              "value": "iri"
             }
           }
         }
@@ -5114,6 +5322,18 @@
               },
               {
                 "verb": "look",
+                "if": {
+                  "flag": "planols_robats"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.fabrica_despatx.calaix.look_obert"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
                 "lines": [
                   {
                     "who": "player",
@@ -5170,7 +5390,54 @@
               {
                 "verb": "look",
                 "if": {
-                  "flag": "inventari_falsificat"
+                  "all": [
+                    {
+                      "flag": "iri_confessada"
+                    },
+                    {
+                      "flag": "sic_ha_llegit",
+                      "is": false
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.fabrica_despatx.expedient.espera_conf"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "inventari_falsificat"
+                    },
+                    {
+                      "flag": "sic_ha_llegit",
+                      "is": false
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.fabrica_despatx.expedient.espera_fals"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "inventari_falsificat"
+                    },
+                    {
+                      "flag": "sic_ha_llegit"
+                    }
+                  ]
                 },
                 "lines": [
                   {
@@ -5186,7 +5453,14 @@
               {
                 "verb": "look",
                 "if": {
-                  "flag": "iri_confessada"
+                  "all": [
+                    {
+                      "flag": "iri_confessada"
+                    },
+                    {
+                      "flag": "sic_ha_llegit"
+                    }
+                  ]
                 },
                 "lines": [
                   {
@@ -5291,6 +5565,18 @@
               },
               {
                 "verb": "look",
+                "if": {
+                  "flag": "inventari_falsificat"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.fabrica_despatx.llibre.look_fals"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
                 "lines": [
                   {
                     "who": "player",
@@ -5319,6 +5605,11 @@
           "calaix_obert": {
             "visibleIf": {
               "flag": "planols_robats"
+            }
+          },
+          "porta_magatzem_oberta": {
+            "visibleIf": {
+              "any": []
             }
           }
         }
@@ -5630,6 +5921,39 @@
                   "walkTo"
                 ],
                 "goTo": "fabrica_despatx"
+              },
+              {
+                "verb": "look",
+                "if": {
+                  "flag": "planols_robats"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.fabrica_magatzem.porta_despatx.look_fet"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "if": {
+                  "flag": "director_fora"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.fabrica_magatzem.porta_despatx.look_fora"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.fabrica_magatzem.porta_despatx.look"
+                  }
+                ]
               }
             ]
           },
@@ -5758,6 +6082,26 @@
         "onEnter": [
           {
             "verb": "*",
+            "id": "sic_llegeix",
+            "once": true,
+            "if": {
+              "any": [
+                {
+                  "flag": "inventari_falsificat"
+                },
+                {
+                  "flag": "iri_confessada"
+                }
+              ]
+            },
+            "effects": [
+              {
+                "setFlag": "sic_ha_llegit"
+              }
+            ]
+          },
+          {
+            "verb": "*",
             "if": {
               "all": [
                 {
@@ -5831,7 +6175,19 @@
               }
             ]
           }
-        ]
+        ],
+        "decor": {
+          "porta_calderes_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "porta_despatx_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          }
+        }
       },
       "fabrica_moll": {
         "name": "sala.fabrica_moll.nom",
@@ -6875,6 +7231,27 @@
                     "text": "sala.fabrica_moll.conducte.look"
                   }
                 ]
+              },
+              {
+                "verb": "walkTo",
+                "if": {
+                  "any": []
+                },
+                "goTo": "fabrica_cambra"
+              },
+              {
+                "verb": "walkTo",
+                "if": {
+                  "any": []
+                },
+                "goTo": "fabrica_conducte_revolt"
+              },
+              {
+                "verb": "walkTo",
+                "if": {
+                  "any": []
+                },
+                "goTo": "fabrica_conducte"
               }
             ]
           },
@@ -7006,12 +7383,14 @@
       "final_cargol": {
         "name": "sala.final_cargol.nom",
         "cutscene": {},
-        "hotspots": {}
+        "hotspots": {},
+        "narrador": "baix"
       },
       "final_estacio": {
         "name": "sala.final_estacio.nom",
         "cutscene": {},
-        "hotspots": {}
+        "hotspots": {},
+        "narrador": "baix"
       },
       "final_llancadora": {
         "name": "sala.final_llancadora.nom",
@@ -7353,11 +7732,34 @@
                   },
                   {
                     "who": "mos",
-                    "text": "sala.gavina_cella.panell.mos2"
+                    "text": "sala.gavina_cella.panell.mos2",
+                    "stage": [
+                      {
+                        "who": "mos",
+                        "visible": false
+                      },
+                      {
+                        "prop": "desmai",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "directora",
-                    "text": "sala.gavina_cella.panell.mos3"
+                    "text": "sala.gavina_cella.panell.mos3",
+                    "stage": [
+                      {
+                        "who": "directora",
+                        "walk": {
+                          "x": 434,
+                          "y": 212
+                        }
+                      },
+                      {
+                        "who": "directora",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -7365,14 +7767,29 @@
                     "stage": [
                       {
                         "who": "directora",
-                        "walk": {
-                          "x": 505,
-                          "y": 248
-                        }
+                        "visible": false
                       },
                       {
-                        "who": "directora",
-                        "face": "R"
+                        "prop": "desmai",
+                        "visible": false
+                      },
+                      {
+                        "prop": "desmai_directora",
+                        "visible": true
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
                       }
                     ]
                   },
@@ -7388,6 +7805,33 @@
                       {
                         "who": "directora",
                         "visible": false
+                      },
+                      {
+                        "prop": "desmai",
+                        "visible": false
+                      },
+                      {
+                        "who": "mos",
+                        "visible": true
+                      }
+                    ],
+                    "stage": [
+                      {
+                        "prop": "desmai_directora",
+                        "visible": false
+                      },
+                      {
+                        "prop": "desmai",
+                        "visible": true
+                      },
+                      {
+                        "who": "directora",
+                        "at": {
+                          "x": 434,
+                          "y": 212
+                        },
+                        "face": "L",
+                        "visible": true
                       }
                     ]
                   }
@@ -7664,6 +8108,10 @@
                         "face": "U"
                       },
                       {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
                         "shake": 0.3
                       }
                     ]
@@ -7676,6 +8124,12 @@
                         "prop": "fase_panell",
                         "anim": "espetec",
                         "hold": 1.5
+                      }
+                    ],
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": null
                       }
                     ]
                   }
@@ -8191,11 +8645,48 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.gavina_cella.mos.carta1"
+                    "text": "sala.gavina_cella.mos.carta1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 436,
+                          "y": 206
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "mos",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "carta_ma",
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "mos",
-                    "text": "sala.gavina_cella.mos.carta2"
+                    "text": "sala.gavina_cella.mos.carta2",
+                    "stageAfter": [
+                      {
+                        "prop": "carta_ma",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "mos",
@@ -8298,7 +8789,27 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_cella.llitera.molla",
-                    "sound": "ronc"
+                    "sound": "ronc",
+                    "stage": [
+                      {
+                        "who": "mos",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -8446,7 +8957,27 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_cella.llitera.molla",
-                    "sound": "ronc"
+                    "sound": "ronc",
+                    "stage": [
+                      {
+                        "who": "mos",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -8803,8 +9334,8 @@
                       {
                         "who": "directora",
                         "walk": {
-                          "x": 286,
-                          "y": 192
+                          "x": 345,
+                          "y": 208
                         }
                       },
                       {
@@ -8911,7 +9442,24 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_cella.reixa.fugir_altra2",
-                    "sound": "conducte"
+                    "sound": "conducte",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "visible": false
+                      },
+                      {
+                        "who": "directora",
+                        "walk": {
+                          "x": 290,
+                          "y": 190
+                        }
+                      },
+                      {
+                        "who": "directora",
+                        "face": "L"
+                      }
+                    ]
                   }
                 ],
                 "goTo": "gavina_hangar"
@@ -8942,6 +9490,17 @@
                     "stage": [
                       {
                         "shake": 0.5
+                      },
+                      {
+                        "who": "directora",
+                        "walk": {
+                          "x": 345,
+                          "y": 208
+                        }
+                      },
+                      {
+                        "who": "directora",
+                        "face": "L"
                       }
                     ]
                   },
@@ -8950,14 +9509,7 @@
                     "text": "sala.gavina_cella.reixa.fugir1",
                     "stage": [
                       {
-                        "who": "directora",
-                        "walk": {
-                          "x": 278,
-                          "y": 176
-                        }
-                      },
-                      {
-                        "who": "directora",
+                        "who": "player",
                         "face": "L"
                       }
                     ]
@@ -8989,7 +9541,24 @@
                     "sound": "conducte",
                     "if": {
                       "flag": "ruta_marcada"
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "player",
+                        "visible": false
+                      },
+                      {
+                        "who": "directora",
+                        "walk": {
+                          "x": 290,
+                          "y": 190
+                        }
+                      },
+                      {
+                        "who": "directora",
+                        "face": "L"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -8998,7 +9567,24 @@
                     "if": {
                       "flag": "ruta_marcada",
                       "is": false
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "player",
+                        "visible": false
+                      },
+                      {
+                        "who": "directora",
+                        "walk": {
+                          "x": 290,
+                          "y": 190
+                        }
+                      },
+                      {
+                        "who": "directora",
+                        "face": "L"
+                      }
+                    ]
                   }
                 ],
                 "goTo": "gavina_hangar",
@@ -9305,6 +9891,33 @@
             "visibleIf": {
               "flag": "clau_recuperada"
             }
+          },
+          "arribada": {
+            "visibleIf": {
+              "var": "arribada",
+              "op": "==",
+              "value": "vet"
+            }
+          },
+          "porta_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "desmai": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "desmai_directora": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "carta_ma": {
+            "visibleIf": {
+              "any": []
+            }
           }
         },
         "onEnter": [
@@ -9314,7 +9927,27 @@
             "if": {
               "flag": "directora_per_entrar"
             },
-            "dialogue": "directora"
+            "dialogue": "directora",
+            "lines": [
+              {
+                "who": "mare",
+                "text": "obj.nota_iri_nom.mare1",
+                "stage": [
+                  {
+                    "who": "player",
+                    "at": {
+                      "x": 410,
+                      "y": 216
+                    },
+                    "face": "L"
+                  }
+                ]
+              },
+              {
+                "who": "mare",
+                "text": "obj.nota_iri_nom.mare2"
+              }
+            ]
           },
           {
             "verb": "*",
@@ -9337,11 +9970,30 @@
                     "visible": true
                   },
                   {
+                    "who": "player",
+                    "walk": {
+                      "x": 345,
+                      "y": 206
+                    }
+                  },
+                  {
+                    "who": "player",
+                    "face": "L"
+                  },
+                  {
+                    "who": "mos",
+                    "face": "L"
+                  },
+                  {
                     "who": "directora",
                     "walk": {
-                      "x": 190,
-                      "y": 251
+                      "x": 205,
+                      "y": 214
                     }
+                  },
+                  {
+                    "who": "directora",
+                    "face": "R"
                   }
                 ]
               },
@@ -9374,8 +10026,8 @@
                   {
                     "who": "directora",
                     "walk": {
-                      "x": 268,
-                      "y": 236
+                      "x": 262,
+                      "y": 212
                     }
                   },
                   {
@@ -9476,7 +10128,8 @@
               }
             ]
           }
-        ]
+        ],
+        "narrador": "esquerra"
       },
       "gavina_hangar": {
         "name": "sala.gavina_hangar.nom",
@@ -9494,7 +10147,20 @@
             "lines": [
               {
                 "who": "player",
-                "text": "sala.gavina_hangar.inundat1"
+                "text": "sala.gavina_hangar.inundat1",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 300,
+                      "y": 205
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "L"
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -9672,6 +10338,10 @@
                       {
                         "who": "player",
                         "gest": "Fa"
+                      },
+                      {
+                        "prop": "biga_encaix",
+                        "visible": true
                       }
                     ]
                   },
@@ -9697,6 +10367,10 @@
                       {
                         "who": "player",
                         "gest": null
+                      },
+                      {
+                        "prop": "biga_encaix",
+                        "visible": false
                       }
                     ]
                   },
@@ -9741,6 +10415,10 @@
                       {
                         "who": "player",
                         "gest": "Fa"
+                      },
+                      {
+                        "prop": "biga_encaix",
+                        "visible": true
                       }
                     ]
                   },
@@ -9766,6 +10444,10 @@
                       {
                         "who": "player",
                         "gest": null
+                      },
+                      {
+                        "prop": "biga_encaix",
+                        "visible": false
                       }
                     ]
                   },
@@ -9827,7 +10509,21 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.gavina_hangar.comporta.mesurar1"
+                    "text": "sala.gavina_hangar.comporta.mesurar1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "clau_encaix",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -9835,7 +10531,17 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.gavina_hangar.comporta.mesurar3"
+                    "text": "sala.gavina_hangar.comporta.mesurar3",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "prop": "clau_encaix",
+                        "visible": false
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -9888,7 +10594,13 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.gavina_hangar.comporta.look"
+                    "text": "sala.gavina_hangar.comporta.look",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "U"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -10583,18 +11295,6 @@
             "name": "sala.gavina_hangar.pany.nom",
             "interactions": [
               {
-                "verb": "look",
-                "if": {
-                  "flag": "pany_sonic_obert"
-                },
-                "lines": [
-                  {
-                    "who": "player",
-                    "text": "sala.gavina_hangar.pany.obert"
-                  }
-                ]
-              },
-              {
                 "verb": "use",
                 "item": "diapaso",
                 "if": {
@@ -10612,17 +11312,40 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_hangar.llancadora.obrir1",
-                    "sound": "diapaso_2"
+                    "sound": "diapaso_2",
+                    "stage": [
+                      {
+                        "prop": "porta_llancadora",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
                     "text": "sala.gavina_hangar.llancadora.obrir2",
-                    "sound": "clac"
+                    "sound": "clac",
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
                     "text": "sala.gavina_hangar.llancadora.obrir3",
-                    "sound": "porta_llancadora"
+                    "sound": "porta_llancadora",
+                    "stage": [
+                      {
+                        "prop": "porta_llancadora",
+                        "visible": true,
+                        "fade": 0.6
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -10756,6 +11479,10 @@
                 },
                 {
                   "flag": "pany_vist"
+                },
+                {
+                  "flag": "pany_sonic_obert",
+                  "is": false
                 }
               ]
             }
@@ -11252,6 +11979,35 @@
                 }
               ]
             }
+          },
+          "porta_passadis_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "biga_encaix": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "clau_encaix": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "arxiu_obert": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "reixa_arxiu_oberta"
+                },
+                {
+                  "var": "valvula",
+                  "op": "!=",
+                  "value": "tancada"
+                }
+              ]
+            }
           }
         }
       },
@@ -11277,9 +12033,13 @@
                   {
                     "who": "vet",
                     "walk": {
-                      "x": 200,
-                      "y": 252
+                      "x": 208,
+                      "y": 200
                     }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "R"
                   }
                 ]
               },
@@ -11427,7 +12187,18 @@
                   },
                   {
                     "who": "player",
-                    "text": "sala.gavina_memoria.foto.vet2"
+                    "text": "sala.gavina_memoria.foto.vet2",
+                    "if": {
+                      "flag": "vet_coneix_mira",
+                      "is": false
+                    }
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_memoria.foto.vet2_mira",
+                    "if": {
+                      "flag": "vet_coneix_mira"
+                    }
                   }
                 ],
                 "effects": [
@@ -11476,11 +12247,32 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_memoria.vitrina.obrir1",
-                    "sound": "clac"
+                    "sound": "clac",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "vitrina_oberta",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "player",
-                    "text": "sala.gavina_memoria.vitrina.obrir2"
+                    "text": "sala.gavina_memoria.vitrina.obrir2",
+                    "stage": [
+                      {
+                        "prop": "vitrina_oberta",
+                        "visible": true,
+                        "hold": 0.6
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -11757,12 +12549,30 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.gavina_memoria.cargol_vell.placa1"
+                    "text": "sala.gavina_memoria.cargol_vell.placa1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "cargol_vell",
                     "text": "sala.gavina_memoria.cargol_vell.placa2",
-                    "sound": "consola"
+                    "sound": "consola",
+                    "stage": [
+                      {
+                        "who": "cargol_vell",
+                        "roba": true
+                      }
+                    ]
                   },
                   {
                     "who": "cargol_vell",
@@ -11920,6 +12730,16 @@
               "flag": "vitrina_oberta",
               "is": false
             }
+          },
+          "porta_passadis_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "vitrina_oberta": {
+            "visibleIf": {
+              "flag": "vitrina_oberta"
+            }
           }
         }
       },
@@ -11930,6 +12750,16 @@
           "cartell_arrencat": {
             "visibleIf": {
               "flag": "tros_cartell_agafat"
+            }
+          },
+          "porta_cella_oberta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "porta_memoria_oberta": {
+            "visibleIf": {
+              "any": []
             }
           }
         },
@@ -12037,6 +12867,27 @@
                   "walkTo"
                 ],
                 "goTo": "gavina_cella"
+              },
+              {
+                "verb": "look",
+                "if": {
+                  "flag": "cella_tancada"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_passadis.porta_cella.look_tancada"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_passadis.porta_cella.look"
+                  }
+                ]
               }
             ]
           },
@@ -12050,6 +12901,27 @@
                   "walkTo"
                 ],
                 "goTo": "gavina_hangar"
+              },
+              {
+                "verb": "look",
+                "if": {
+                  "visited": "gavina_hangar"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_passadis.porta_hangar.look_vist"
+                  }
+                ]
+              },
+              {
+                "verb": "look",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.gavina_passadis.porta_hangar.look"
+                  }
+                ]
               }
             ]
           },
@@ -12097,6 +12969,27 @@
               "flag": "mira_salvada"
             },
             "interactions": [
+              {
+                "verb": [
+                  "give",
+                  "use"
+                ],
+                "item": "fitxa_mira",
+                "lines": [
+                  {
+                    "who": "narrator",
+                    "text": "sala.gavina_passadis.guardia.fitxa1"
+                  },
+                  {
+                    "who": "guardia",
+                    "text": "sala.gavina_passadis.guardia.fitxa2"
+                  },
+                  {
+                    "who": "guardia",
+                    "text": "sala.gavina_passadis.guardia.fitxa3"
+                  }
+                ]
+              },
               {
                 "verb": "talkTo",
                 "dialogue": "guardia"
@@ -17645,7 +18538,18 @@
             "lines": [
               {
                 "who": "cargol",
-                "text": "dlg.cargol.adeu"
+                "text": "dlg.cargol.adeu",
+                "if": {
+                  "hasItem": "carnet_exemplar",
+                  "is": false
+                }
+              },
+              {
+                "who": "cargol",
+                "text": "dlg.cargol.adeu_carnet",
+                "if": {
+                  "hasItem": "carnet_exemplar"
+                }
               }
             ]
           },
@@ -18191,6 +19095,20 @@
                             {
                               "not": {
                                 "flag": "pany_sonic_obert"
+                              }
+                            },
+                            {
+                              "not": {
+                                "any": [
+                                  {
+                                    "hasItem": "diapaso",
+                                    "who": "iri"
+                                  },
+                                  {
+                                    "hasItem": "diapaso",
+                                    "who": "vet"
+                                  }
+                                ]
                               }
                             }
                           ]
@@ -18923,7 +19841,18 @@
               },
               {
                 "who": "player",
-                "text": "dlg.guardia.qui_vet"
+                "text": "dlg.guardia.qui_vet",
+                "if": {
+                  "flag": "vet_coneix_mira",
+                  "is": false
+                }
+              },
+              {
+                "who": "player",
+                "text": "dlg.guardia.qui_vet_mira",
+                "if": {
+                  "flag": "vet_coneix_mira"
+                }
               }
             ],
             "goto": "menu"
@@ -20434,6 +21363,27 @@
                 "stageAfter": [
                   {
                     "who": "sic",
+                    "walk": {
+                      "x": 448,
+                      "y": 205
+                    }
+                  },
+                  {
+                    "who": "sic",
+                    "walk": {
+                      "x": 300,
+                      "y": 224
+                    }
+                  },
+                  {
+                    "who": "sic",
+                    "walk": {
+                      "x": 150,
+                      "y": 205
+                    }
+                  },
+                  {
+                    "who": "sic",
                     "walk": "porta_magatzem"
                   },
                   {
@@ -20477,6 +21427,7 @@
       "dlg.cargol.perque3": "Abans del meu torn? Per què el meu?",
       "dlg.cargol.perque4": "Secret, senyora.",
       "dlg.cargol.adeu": "Recordi: un formulari a temps estalvia disgustos!",
+      "dlg.cargol.adeu_carnet": "Torni quan vulgui, senyora Iri. Encara que no em porti res per arxivar.",
       "dlg.mare.hola": "Hola, interna 9! Soc la MARE, el seu Mòdul d'Atenció i Reinserció Ecològica. Com la puc fer feliç?",
       "dlg.mare.opt.reciclatge": "Què és exactament el reciclatge?",
       "dlg.mare.opt.sortir": "Vull sortir d'aquí.",
@@ -20491,7 +21442,7 @@
       "dlg.mare.preso2": "La fàbrica va tancar fa cent vint anys, després d'un petit accident del torn de nit. Res de greu!",
       "dlg.mare.adeu": "Fins aviat, interna 9! Recordi: queden tres dies!",
       "dlg.mare.adeu_avui": "Fins aviat, interna 9! Recordi: el seu reciclatge és avui! O no. Ho estem revisant!",
-      "dlg.mos.primera1": "Ah, la nouvinguda està desperta. Tres dies, eh? Jo en porto vint, d'esperar.",
+      "dlg.mos.primera1": "Ah, la nouvinguda està desperta. Tres dies, eh? Jo fa vint anys que espero.",
       "dlg.mos.primera2": "Diuen que m'han oblidat. Jo dic que m'estan reservant per a una ocasió especial.",
       "dlg.mos.hola": "Digues, nena.",
       "dlg.mos.ofes": "Ah. La que creu que soc un vell inútil.",
@@ -20585,7 +21536,7 @@
       "dlg.mira.planols4": "Tu marxa. Jo me n'encarrego. I Iri... gràcies per no deixar que em culpessin a mi.",
       "dlg.mira.primera1": "Iri! Tothom diu que el Director et busca. Què has fet?",
       "dlg.mira.primera2": "No, no m'ho diguis. Si no ho sé, no ho puc explicar.",
-      "dlg.mira.hola": "Encara aquí? Vés amb compte.",
+      "dlg.mira.hola": "Encara aquí? Ves amb compte.",
       "dlg.mira.despres": "Ves-te'n, Iri. Jo m'encarrego dels plànols.",
       "dlg.mira.opt.que_dius": "Què diuen de mi?",
       "dlg.mira.que_dius1": "Que vas trencar la cambra del Director. I que el Sic t'ha de portar a declarar.",
@@ -20599,12 +21550,13 @@
       "dlg.guardia.opt.qui": "Qui ets?",
       "dlg.guardia.qui1": "Guàrdia d'Orís. La meva besàvia va treballar a la fàbrica d'aquí sota, al torn de nit.",
       "dlg.guardia.qui2": "Sempre deia que una tal I. li havia salvat la feina. I potser alguna cosa més.",
-      "dlg.guardia.qui_vet": "(a part) D'Orís... Algú del torn de nit de la I. I la I. li va salvar la feina.",
+      "dlg.guardia.qui_vet": "(a part) D'Orís... Algú del torn de nit de l'Iri. I l'Iri li va salvar la feina.",
+      "dlg.guardia.qui_vet_mira": "(a part) D'Orís... La Mira d'Orís de la fitxa! És la seva besneta. I l'Iri li va salvar la feina.",
       "dlg.guardia.opt.vitrina": "Tens la clau de les vitrines del museu?",
       "dlg.guardia.vitrina1": "Les vitrines? Sí, les tinc totes en aquest clauer. Per què?",
       "dlg.guardia.vitrina2": "...No m'ho diguis. Té. Si algú pregunta, se m'ha caigut.",
       "dlg.guardia.opt.adeu": "Fins després.",
-      "dlg.guardia.adeu": "Vés amb compte, interna 9.",
+      "dlg.guardia.adeu": "Ves amb compte, interna 9.",
       "dlg.cargol_vell.primera1": "Benvinguda a la Sala de la Memòria. No toqui la vitrina.",
       "dlg.cargol_vell.primera2": "No recordo per què. Però no la toqui.",
       "dlg.cargol_vell.hola": "No toqui la vitrina, interna.",
@@ -20651,7 +21603,7 @@
       "dlg.mos.veus3.4": "Ja saps per on? Doncs dibuixa-ho i envia-ho. Amb la Directora davant, això sí. O em desmaio jo, que ho tinc assajat.",
       "dlg.mos.veus3.5": "Ara li toca a ella. Tu, mira la reixa de tant en tant. Cent vint anys són molts per a un cargol.",
       "dlg.mos.veus3.6": "Per on sortir ja ho tens. Però la Directora va fer treure el tub de la llançadora, i sense tub no surt de l'hangar. Te l'ha d'enviar ella. L'últim.",
-      "dlg.mos.veus3.7": "Ja tens el tub? Doncs vés-te'n, nena: a l'hangar, i que no et vegi la Directora. I no em miris, que em poso sentimental.",
+      "dlg.mos.veus3.7": "Ja tens el tub? Doncs ves-te'n, nena: a l'hangar, i que no et vegi la Directora. I no em miris, que em poso sentimental.",
       "dlg.mos.veus3.0": "En Mos abaixa la veu i mira de reüll la Directora.",
       "dlg.mos.opt.veus": "Com ho veus, Mos?",
       "dlg.cargol.fabrica.1": "La cambra fa estona que calla, senyora Iri. Quan una cambra calla, és que a l'altra banda algú encara no ha acabat d'escriure.",
@@ -20670,11 +21622,11 @@
       "dlg.cargol.opt.fabrica": "Com va la fàbrica, Cargol?",
       "dlg.directora.que_vol.3": "Mentre sincronitzis, ningú no et reciclarà. Després, ja veurem.",
       "final.fugida.titol": "Final · La fugida",
-      "final.fugida.text": "La Vet somriu. Ella sap on va anar la I. Després pren el camí de l'Anell de Baix, on encara respiren amb els seus filtres.",
+      "final.fugida.text": "La Vet somriu. Ella sap on va anar l'Iri. Després pren el camí de l'Anell de Baix, on encara respiren amb els seus filtres.",
       "final.veritat.titol": "Final · La veritat a temps",
       "final.veritat.text": "En aquest món, la Vet no ha estat mai presa. Però ho recorda tot: el camp no esborra qui hi ha estat a dins. I a l'altra banda de cent vint anys, una enginyera del torn de nit també.",
       "final.correspondencia.titol": "Final · Correspondència",
-      "final.correspondencia.text": "La finestra torna a funcionar. Dins la cambra, una nota nova: «Hola, V. Tinc tantes coses per explicar-te. —I.»",
+      "final.correspondencia.text": "La finestra torna a funcionar. Dins la cambra, una nota nova: «Hola, Vet. Tinc tantes coses per explicar-te. —Iri»",
       "final.fugida.1": "La llançadora vella travessa la nit. A dins, una presonera, un tub de ferro-9 nou i una llibreta de torn de fa cent vint anys.",
       "final.fugida.2": "La Vet fa pública la llibreta. Una operària desapareguda fa cent vint anys explica, amb la seva lletra, que la cambra no va ser cap accident. I la Vet, l'única sincronitzadora que n'ha sortit viva, explica la resta: el reciclatge.",
       "final.fugida.3": "La Corporació Aldaia s'aguantava sobre una sola història: l'accident i la lliçó. Sense la història, uns mesos després La Gavina tanca. La corporació, també.",
@@ -20695,7 +21647,7 @@
       "final.correspondencia.4": "«Cent vint anys reparant la cambra, i ningú no ho sabia. Vaig esperar. Era la meva feina.»",
       "final.credits1": "Una aventura gràfica feta amb males herbes - malaherbasoft.cat",
       "final.credits2": "Durant la producció d'aquest joc no es va segellar cap formulari 27-B. Bé, tres: eren per triplicat.",
-      "final.correspondencia.carta": "«V.: he viscut molt, i he viscut lliure. La Mira et saluda. El Cargol m'ha promès arreglar la cambra. Escriu-me. —I.»",
+      "final.correspondencia.carta": "«Vet: he viscut molt, i he viscut lliure. La Mira et saluda. El Cargol m'ha promès arreglar la cambra. Escriu-me. —Iri»",
       "joc.titol": "Ferro-9",
       "ui.defecte": "Això no funciona.",
       "ui.defecte.look": "Res d'especial.",
@@ -21016,7 +21968,7 @@
       "obj.nota_iri.vet3": "Oh. Oh, no. Oh, sí!",
       "obj.nota_iri.correspondencia.inici": "Durant una hora, la cambra no para d'espetegar.",
       "obj.nota_iri.correspondencia.1": "«\"Brutal-plus\" vol dir que ets molt bona. \"Reciclar\" no ho sé: ningú no en torna. Pregunta rara, i no facis òrbita: què veus per la finestra? —La de la cel·la 9»",
-      "obj.nota_iri.correspondencia.2": "«Xemeneies, fum i el canal. Com cada nit. «Fer òrbita»? Aquí només en fan les arnes, al fanal. I torna'm la clau anglesa, que és la meva preferida. —I.»",
+      "obj.nota_iri.correspondencia.2": "«Xemeneies, fum i el canal. Com cada nit. \"Fer òrbita\"? Aquí només en fan les arnes, al fanal. I torna'm la clau anglesa, que és la meva preferida. —I.»",
       "obj.nota_iri.correspondencia.3": "«Per la meva finestra hi ha estrelles, i la Terra, petita i blava. La Gavina dona voltes al món. I la teva clau porta un segell: \"Aldaia · Ferro-9 · Lot 1\". Aquest metall fa cent vint anys que no es fabrica: aquí dalt és tan de rovell que la posarien en un museu. —La de la cel·la 9»",
       "obj.nota_iri.correspondencia.4": "«... —I.»",
       "obj.nota_iri.correspondencia.vet1": "Un full en blanc i tres punts. Ja ho ha entès.",
@@ -21122,7 +22074,7 @@
       "obj.llapis_ulls.massa": "MASSA. Amb tres exclamacions. I que afluixi.",
       "obj.planols.text": "«Cambra de ressonància 1. Finalitat: obrir una finestra de fase. Prova de camp: torn de nit, operària I. No informar l'operària. —Dir. Aldaia.»",
       "obj.planols.iri1": "No va ser un accident. Va construir la cambra per a això, i em va triar a mi.",
-      "obj.planols.iri2": "La Mira, la meva companya de torn, i jo ho podríem fer públic. Algun dia.",
+      "obj.planols.iri2": "La Mira i jo ho podríem fer públic. Algun dia.",
       "obj.planols.nom": "els plànols",
       "obj.planols.desc": "Els plànols originals de la cambra de ressonància.",
       "obj.carta_mos.nom": "la carta d'en Mos",
@@ -21153,18 +22105,18 @@
       "obj.llapis_ulls.mapa_on": "El conducte comença al mòdul C. Però on, exactament? Abans de dibuixar-lo, el vull veure.",
       "obj.mapa_fuga.nom": "el mapa de fuga",
       "obj.mapa_fuga.desc": "El fullet de la Sala de la Memòria, amb la ruta dibuixada per darrere amb llapis d'ulls.",
-      "obj.mapa_fuga.text": "«I.: per fugir, el conducte de servei. Comença a la reixa de la paret de la teva cambra i baixa fins al moll. Cinc revolts, un signe per revolt:",
-      "obj.mapa_fuga.conducte": "El fullet de la V.: un signe per revolt. La fletxa amunt vol dir recte.",
-      "obj.mapa_fuga.iri1": "Una ruta per fugir. I la V. també la necessita.",
+      "obj.mapa_fuga.text": "«Iri: per fugir, el conducte de servei. Comença a la reixa de la paret de la teva cambra i baixa fins al moll. Cinc revolts, un signe per revolt:",
+      "obj.mapa_fuga.conducte": "El fullet de la Vet: un signe per revolt. La fletxa amunt vol dir recte.",
+      "obj.mapa_fuga.iri1": "Una ruta per fugir. I la Vet també la necessita.",
       "obj.mapa_fuga.iri2": "La reixa té quatre cargols d'acer. En cent vint anys, el rovell els soldarà.",
       "obj.mapa_fuga.iri3": "Si els llimo fins que s'aguantin per un fil, no hi quedarà res per soldar.",
       "obj.llapis_ulls.mapa_tub": "Abans de dibuixar res, vull saber què em vol la Directora.",
       "obj.mapa_fuga.iri4": "I un tub de vàlvula per a la llançadora. De ferro-9, com les peces que li van arrencar.",
       "obj.mapa_fuga.iri5": "L'últim enviament. Després jo desapareixeré, d'una manera o d'una altra, i aquí el Director explicarà el que vulgui. Ningú no el contradirà.",
-      "obj.mapa_fuga.iri6": "Però el que passa per la cambra arriba intacte a l'altra banda. La meva llibreta de torn ho té tot apuntat: si l'envio amb el tub, la V. tindrà les proves, i allà no les podrà fer desaparèixer ningú.",
+      "obj.mapa_fuga.iri6": "Però el que passa per la cambra arriba intacte a l'altra banda. La meva llibreta de torn ho té tot apuntat: si l'envio amb el tub, la Vet tindrà les proves, i allà no les podrà fer desaparèixer ningú.",
       "obj.tub_ferro9.nom": "el tub de ferro-9",
       "obj.tub_ferro9.desc": "Un tub de vàlvula de ferro-9. Buit per dins.",
-      "obj.tub_ferro9.enrotllar1": "Enrotllo la llibreta de torn i la fico dins el tub. Hi he apuntat tot: la cambra, el Director, les notes de la V.",
+      "obj.tub_ferro9.enrotllar1": "Enrotllo la llibreta de torn i la fico dins el tub. Hi he apuntat tot: la cambra, el Director, les notes de la Vet.",
       "obj.tub_ferro9.enrotllar2": "Un sol objecte, d'un quilo i mig. Hi passarà.",
       "obj.tub_amb_llibreta.nom": "el tub amb la llibreta",
       "obj.tub_amb_llibreta.desc": "El tub de vàlvula de ferro-9, amb la llibreta de torn de l'Iri enrotllada a dins.",
@@ -21259,7 +22211,7 @@
       "obj.imant_ferro9.vet": "Un imant de ferro-9: obre els panys M-3. Sense bateria. A l'època de la I. tot funcionava per fe.",
       "obj.mapa_fuga.iri0": "Per davant, el fullet d'un museu. Hi surt la meva clau anglesa: «objecte ritual de l'era de les fàbriques». És una clau anglesa.",
       "obj.mapa_fuga.signes": "{ruta_conducte}   (↑ = recte)",
-      "obj.mapa_fuga.text2": "El Director no hi vigila. PD: al meu temps, aquesta reixa és una sola peça de rovell, i jo també n'he de sortir. Fes que s'obri d'aquí a cent vint anys. PD 2: la Directora ha fet treure el tub de la vàlvula de la llançadora, i sense no engega. Si me'n fas un, que sigui l'últim enviament. —V.»",
+      "obj.mapa_fuga.text2": "El Director no hi vigila. PD: al meu temps, aquesta reixa és una sola peça de rovell, i jo també n'he de sortir. Fes que s'obri d'aquí a cent vint anys. PD 2: la Directora ha fet treure el tub de la vàlvula de la llançadora, i sense no engega. Si me'n fas un, que sigui l'últim enviament. —Vet»",
       "obj.molla.nota": "«I.: fes-me una cosa de ferro-9 que soni EXACTAMENT com aquesta molla. És per obrir un pany. No la toquis, que està afinada. I zero-g, eh. —V.»",
       "obj.formulari_27b.llapis": "L'omplo en un minut: nom, torn, material. Ara falta el que de debò compta aquí: un segell.",
       "obj.llapis_ulls.fullet_porta": "Podria escriure a la I. pel darrere del fullet. Però què li explico? Que soc en una cel·la, tancada amb... La porta! Aquell pany vell. L'he de tornar a mirar bé.",
@@ -21478,11 +22430,11 @@
       "pista.vet_memoria.2": "La Sala de la Memòria és al passadís.",
       "pista.vet_foto.1": "En aquesta sala hi ha fotos de la fàbrica.",
       "pista.vet_foto.2": "Miro la foto del torn de nit.",
-      "pista.vet_mapa_fuga.1": "Si la I. ha de fugir de la fàbrica, necessito saber per on.",
+      "pista.vet_mapa_fuga.1": "Si l'Iri ha de fugir de la fàbrica, necessito saber per on.",
       "pista.vet_mapa_fuga.2": "Miro el mapa de La Gavina.",
       "pista.vet_fullet_mapa.1": "Per dibuixar-li la ruta, em cal paper.",
       "pista.vet_fullet_mapa.2": "Agafo un fullet de l'expositor.",
-      "pista.vet_canvia_iri.1": "I a l'altra banda? Què li deu estar passant, a la I.?",
+      "pista.vet_canvia_iri.1": "I a l'altra banda? Què li deu estar passant, a l'Iri?",
       "pista.vet_canvia_iri.2": "Canvio a l'Iri.",
       "pista.iri_sic.1": "El Sic vigila la porta de la cambra.",
       "pista.iri_sic.2": "Parlo amb el Sic.",
@@ -21495,7 +22447,7 @@
       "pista.vet_veure_marca.2": "Torno al moll de l'hangar i miro el pilar 7.",
       "pista.vet_reixa.1": "El conducte comença al mòdul C. On hi ha una entrada?",
       "pista.vet_reixa.2": "Miro la reixa de la paret de la cel·la.",
-      "pista.vet_dibuixar.1": "Ja sé per on ha de fugir la I. Li ho he de dibuixar.",
+      "pista.vet_dibuixar.1": "Ja sé per on ha de fugir l'Iri. Li ho he de dibuixar.",
       "pista.vet_dibuixar.2": "Faig servir el llapis d'ulls amb el fullet.",
       "pista.vet_pacte.1": "La Directora no em deixa tocar el panell. Potser, si li dic que sí... O si algú la distreu.",
       "pista.vet_pacte.2": "Parlo amb la Directora i accepto el pacte, de mentida. O demano a en Mos que la distregui.",
@@ -21510,21 +22462,21 @@
       "pista.iri_enganyar.3": "Li pregunto què ha passat, i després li dic que he vist algú al magatzem.",
       "pista.iri_tornar_cambra.1": "La porta de la cambra està lliure.",
       "pista.iri_tornar_cambra.2": "Entro a la cambra.",
-      "pista.iri_esperar_mapa.1": "Què deu estar fent, la V.?",
+      "pista.iri_esperar_mapa.1": "Què deu estar fent, la Vet?",
       "pista.iri_esperar_mapa.2": "Canvio a la Vet.",
-      "pista.iri_llegir_mapa.1": "La V. m'ha enviat un fullet.",
+      "pista.iri_llegir_mapa.1": "La Vet m'ha enviat un fullet.",
       "pista.iri_llegir_mapa.2": "Miro el mapa de fuga de l'inventari.",
       "pista.iri_reixa.1": "La reixa del conducte és aquí, a la cambra.",
       "pista.iri_reixa.2": "Si els cargols no hi són, el rovell no té res per soldar.",
       "pista.iri_reixa.3": "Faig servir la llima amb la reixa.",
-      "pista.iri_conducte.1": "La reixa ja cedeix. Abans de dir-ho a la V., vull provar la seva ruta fins al moll.",
-      "pista.iri_conducte.2": "Al fullet de la V. hi ha cinc signes, un per revolt: ← esquerra, ↑ recte, → dreta.",
+      "pista.iri_conducte.1": "La reixa ja cedeix. Abans de dir-ho a la Vet, vull provar la seva ruta fins al moll.",
+      "pista.iri_conducte.2": "Al fullet de la Vet hi ha cinc signes, un per revolt: ← esquerra, ↑ recte, → dreta.",
       "pista.iri_conducte.3": "Miro el mapa de fuga i, a cada revolt, trio el passadís del signe que toca, per ordre. Si m'hi perdo, torno a mirar el fullet.",
-      "pista.vet_esperar_ruta.1": "La reixa ja s'obre: la I. ha llimat els cargols. Ara deu estar provant la ruta del fullet.",
-      "pista.vet_esperar_ruta.2": "El conducte l'ha de recórrer la I., amb els signes del fullet. Canvio a l'Iri.",
-      "pista.iri_esperar_reixa.1": "La reixa ja està. La V. ho hauria de notar.",
+      "pista.vet_esperar_ruta.1": "La reixa ja s'obre: l'Iri ha llimat els cargols. Ara deu estar provant la ruta del fullet.",
+      "pista.vet_esperar_ruta.2": "El conducte l'ha de recórrer l'Iri, amb els signes del fullet. Canvio a l'Iri.",
+      "pista.iri_esperar_reixa.1": "La reixa ja està. La Vet ho hauria de notar.",
       "pista.iri_esperar_reixa.2": "Canvio a la Vet.",
-      "pista.vet_esperar_reixa.1": "La I. ja té el mapa. Què farà amb la reixa?",
+      "pista.vet_esperar_reixa.1": "L'Iri ja té el mapa. Què farà amb la reixa?",
       "pista.vet_esperar_reixa.2": "Canvio a l'Iri.",
       "pista.vet_obrir_reixa.1": "La reixa ha canviat.",
       "pista.vet_obrir_reixa.2": "Obro la reixa de la cel·la.",
@@ -21537,9 +22489,9 @@
       "pista.iri_tub_llibreta.3": "Faig servir la llibreta de torn amb el tub.",
       "pista.iri_enviar_tub.1": "Tot a punt. A la cambra.",
       "pista.iri_enviar_tub.2": "Poso el tub a la cambra.",
-      "pista.iri_fugir.1": "La V. ja té el tub. Ara em toca a mi.",
+      "pista.iri_fugir.1": "La Vet ja té el tub. Ara em toca a mi.",
       "pista.iri_fugir.2": "Fujo per la reixa del conducte i, al moll, pujo a la llançadora.",
-      "pista.vet_esperar_tub.1": "La I. m'ha d'enviar el tub.",
+      "pista.vet_esperar_tub.1": "L'Iri m'ha d'enviar el tub.",
       "pista.vet_esperar_tub.2": "Canvio a l'Iri.",
       "pista.vet_tub.1": "La Directora vol el tub. Hora de marxar.",
       "pista.vet_tub.2": "Per la reixa, fins a l'hangar. I el tub, a la llançadora.",
@@ -21746,7 +22698,7 @@
       "sala.fabrica_moll.comporta.nom": "la comporta",
       "sala.fabrica_moll.comporta.look": "La comporta del moll. S'obre amb una palanca de dos metres. Aquí, de palanques, en tenim de sobres.",
       "sala.gavina_hangar.nom": "Moll de l'hangar",
-      "sala.gavina_hangar.intro1": "L'hangar. I la comporta de què parla la nota.",
+      "sala.gavina_hangar.intro1": "L'hangar. I una comporta de les grosses.",
       "sala.gavina_hangar.intro2": "Si darrere hi ha el que crec que hi ha, aquesta és la meva sortida.",
       "sala.gavina_hangar.comporta.obrir1": "Amunt... amunt... AMUNT!",
       "sala.gavina_hangar.comporta.obrir2": "La comporta puja amb un gemec de cent vint anys.",
@@ -21848,7 +22800,7 @@
       "sala.gavina_hangar.llancadora.escapa": "Premo el botó d'engegada. La pressió s'escapa pel forat del conducte. Res.",
       "sala.gavina_hangar.llancadora.sense_pressio": "Premo el botó d'engegada. Res. L'agulla del manòmetre ni es mou: el motor no té pressió.",
       "sala.gavina_hangar.llancadora.sense_pressio2": "Del motor surt un tub que es fica dins la paret del moll. Ve de la part vella: la de la fàbrica.",
-      "sala.gavina_passadis.cartell.altre": "N'arrenco un altre tros. El somriure del cartell cada vegada és més petit.",
+      "sala.gavina_passadis.cartell.altre": "N'arrenco un altre tros del marge. El somriure, ni s'immuta.",
       "sala.fabrica_despatx.nom": "Despatx del director",
       "sala.fabrica_despatx.intro": "El despatx del Director Aldaia. De nit, sense ell, fa menys por. Una mica menys.",
       "sala.fabrica_despatx.porta_magatzem.nom": "el magatzem",
@@ -21858,11 +22810,14 @@
       "sala.fabrica_despatx.calaix.buit": "Buit. Els plànols ja els tinc jo.",
       "sala.fabrica_despatx.calaix.tancat": "Tancat. Pany M-3: s'obre amb un imant de ferro-9.",
       "sala.fabrica_despatx.calaix.look": "Un calaix amb pany M-3. El mateix model que la porta de la cel·la de la V.",
+      "sala.fabrica_despatx.calaix.look_obert": "El calaix, obert i buit. Un pany M-3 ja no és el que era.",
       "sala.fabrica_despatx.expedient.confessar1": "Hi escric, amb la meva lletra: «Ho vaig fer jo. La Mira no hi té res a veure. —Iri.»",
       "sala.fabrica_despatx.expedient.confessar2": "Si m'han de fer desaparèixer, que no s'emportin ningú més.",
       "sala.fabrica_despatx.expedient.nom": "l'expedient",
       "sala.fabrica_despatx.expedient.falsificat": "«Robatoris de ferro-9: material donat de baixa per rovell. Cas arxivat. —Insp. Sic.»",
       "sala.fabrica_despatx.expedient.falsificat_iri": "S'ho ha empassat. Té més fe en els segells que en la química.",
+      "sala.fabrica_despatx.expedient.espera_conf": "La meva confessió, amb la meva lletra. A veure quan la llegeix l'Inspector.",
+      "sala.fabrica_despatx.expedient.espera_fals": "Encara hi diu el mateix. A veure què hi posa l'Inspector quan llegeixi el llibre.",
       "sala.fabrica_despatx.expedient.confessat": "«Confessió de l'operària I. del torn de nit. Cas obert contra ella. —Insp. Sic.»",
       "sala.fabrica_despatx.expedient.capatas": "«Sospitós principal: el capatàs Tul. Material inventariat trobat a la seva butxaca. —Insp. Sic.»",
       "sala.fabrica_despatx.expedient.mira": "«Robatoris de material inventariat. Sospitosa principal: M. d'Orís, ajudant del torn de nit. Proposta: acomiadament i denúncia. —Insp. Sic.»",
@@ -21873,6 +22828,7 @@
       "sala.fabrica_despatx.llibre.falsificar1": "Hi afegeixo una línia: «Material de ferro-9 donat de baixa per rovell.»",
       "sala.fabrica_despatx.llibre.falsificar2": "I el segell oficial a sobre. El ferro-9 no s'oxida mai, però el Sic no és químic.",
       "sala.fabrica_despatx.llibre.look": "El llibre d'inventari. Tot el ferro-9 de la fàbrica, apuntat a mà, gram a gram.",
+      "sala.fabrica_despatx.llibre.look_fals": "El llibre d'inventari, gram a gram. Menys els grams que ara són rovell.",
       "sala.fabrica_despatx.retrat.nom": "el retrat",
       "sala.fabrica_despatx.retrat.look": "El Director Aldaia. Somriu com qui ja sap com acaba la pel·lícula.",
       "sala.gavina_arxiu.nom": "Arxiu",
@@ -21904,7 +22860,7 @@
       "sala.gavina_cella.mos.carta2": "...La meva carta a la Nura. No va sortir mai d'aquí.",
       "sala.gavina_cella.mos.carta3": "Gràcies, noia. Et diré una cosa que fa anys que sé i no dic: als del reciclatge no els reciclen.",
       "sala.gavina_cella.mos.carta4": "Els posen davant d'una cambra vella i esperen que funcioni. Quan el camp crema, crema la persona.",
-      "sala.gavina_cella.mos.carta5": "Tu l'has fet funcionar, oi? Doncs ara et voldran viva. Vés amb compte.",
+      "sala.gavina_cella.mos.carta5": "Tu l'has fet funcionar, oi? Doncs ara et voldran viva. Ves amb compte.",
       "sala.gavina_cella.directora.nom": "la Directora Aldaia",
       "sala.gavina_cella.directora.look": "La Directora Aldaia. Vestit fosc, pin d'or i un somriure que no arriba als ulls.",
       "sala.gavina_cella.panell.directora": "Les mans lluny del panell, interna. Ara és meu.",
@@ -21923,8 +22879,9 @@
       "sala.gavina_memoria.foto.nom": "la foto del torn de nit",
       "sala.gavina_memoria.foto.text": "Una foto del torn de nit de la fàbrica. Hi ha un robot de manteniment, nou de trinca. I una cara ratllada, amb un nom mig esborrat: «I... (desapareguda)».",
       "sala.gavina_memoria.foto.mira": "Al costat, una noia somrient. A sota hi diu: «M. d'Orís».",
-      "sala.gavina_memoria.foto.vet1": "És ella. La I. Algú li va ratllar la cara.",
-      "sala.gavina_memoria.foto.vet2": "I la noia del costat, la M. d'Orís, somriu al costat de la I. Com una amiga.",
+      "sala.gavina_memoria.foto.vet1": "És ella. L'Iri. Algú li va ratllar la cara.",
+      "sala.gavina_memoria.foto.vet2": "I la noia del costat, la M. d'Orís, somriu al costat de l'Iri. Com una amiga.",
+      "sala.gavina_memoria.foto.vet2_mira": "I la del costat és la Mira d'Orís, la de la fitxa. Somriu al costat de l'Iri. Com una amiga.",
       "sala.gavina_memoria.foto.forat": "Al costat, un forat: algú en va retallar una altra persona.",
       "sala.gavina_memoria.vitrina.nom": "la vitrina",
       "sala.gavina_memoria.vitrina.text": "Una vitrina. El cartell diu: «Clau anglesa Lot 1, la primera peça de ferro-9 (desapareguda). Ús ritual desconegut». A dins, només l'espai buit de la clau.",
@@ -21933,7 +22890,7 @@
       "sala.gavina_memoria.mapa.nom": "el mapa de La Gavina",
       "sala.gavina_memoria.mapa.text": "Un mapa de La Gavina, amb una estrella: «Vostè és aquí». Per sota del mòdul C hi passa una línia discontínua: «Conducte de servei de l'antiga fàbrica (en desús)».",
       "sala.gavina_memoria.mapa.vet1": "Un conducte de servei de la fàbrica, que arriba fins a l'hangar.",
-      "sala.gavina_memoria.mapa.vet2": "Al temps de la I. encara s'hi deu poder passar. Per allà no la veuria ningú.",
+      "sala.gavina_memoria.mapa.vet2": "Al temps de l'Iri encara s'hi deu poder passar. Per allà no la veuria ningú.",
       "sala.gavina_memoria.mapa.ruta": "La línia fa cinc revolts entre el mòdul C i l'hangar. Els copiaré al fullet, amb la ruta.",
       "sala.gavina_memoria.mapa.ruta_copiada": "Els cinc revolts. Els mateixos que vaig copiar al fullet.",
       "sala.gavina_memoria.mapa.fullet": "El paper ja el tinc. Ara em falta alguna cosa per dibuixar-hi la ruta... Una cosa que pinti.",
@@ -21950,7 +22907,6 @@
       "sala.fabrica.descoberta_cambra": "El Sic ja és aquí. M'acompanya a fora de la cambra, amb molta educació i cap mena de dubte.",
       "sala.gavina_hangar.llancadora.porta_tancada": "La porta no té maneta. Només el pany sònic, el disc taronja del mig. És amb ell que m'he d'entendre.",
       "sala.gavina_hangar.pany.nom": "el pany sònic",
-      "sala.gavina_hangar.pany.obert": "El pany sònic. Ara la porta està oberta.",
       "sala.gavina_hangar.pany.look": "Un pany rodó, com un ressonador. Sense forat per a cap clau.",
       "sala.fabrica_moll.primer_marca": "Abans, el pilar 7. Que la V. sàpiga que he rebut la nota i que soc aquí mateix.",
       "sala.fabrica_moll.pilar.nom": "el pilar",
@@ -21967,9 +22923,9 @@
       "sala.gavina_hangar.marca3": "Fa cent vint anys que hi és... des de fa un minut. Rebut, I.",
       "sala.gavina_hangar.pilar.look_marca": "El pilar 7. Una I. i una clau anglesa, gravades fa cent vint anys. La I. ha fet servir la paret de bústia.",
       "sala.gavina_hangar.sortida_conducte.nom": "la sortida del conducte",
-      "sala.gavina_hangar.sortida_conducte.entrar": "Torno a la cel·la pel conducte, seguint les fletxes de la I. al revés.",
+      "sala.gavina_hangar.sortida_conducte.entrar": "Torno a la cel·la pel conducte, seguint les fletxes de l'Iri al revés.",
       "sala.gavina_hangar.sortida_conducte.entrar_mapa": "Torno a la cel·la pel conducte, amb els revolts del mapa al revés.",
-      "sala.gavina_hangar.sortida_conducte.look": "La reixa del terra per on surt el conducte de servei. Les fletxes de la I. arriben fins aquí.",
+      "sala.gavina_hangar.sortida_conducte.look": "La reixa del terra per on surt el conducte de servei. Les fletxes de l'Iri arriben fins aquí.",
       "sala.gavina_hangar.sortida_conducte.look_mapa": "La reixa del terra per on surt el conducte de servei.",
       "sala.gavina_cella.reixa.nom": "la reixa",
       "sala.gavina_cella.reixa.reajust1": "Ai. Mal de cap. Un altre reajust.",
@@ -21978,8 +22934,8 @@
       "sala.gavina_cella.reixa.obrir1": "Els cargols cedeixen com si fossin de galeta.",
       "sala.gavina_cella.reixa.obrir2": "A dins, a la paret del conducte, una I. gravada i una fletxa. La mateixa marca que al pilar 7.",
       "sala.gavina_cella.reixa.obrir2_fosc": "A dins, fosc i revolts. Però el camí me'l sé: el del mapa de la Sala de la Memòria.",
-      "sala.gavina_cella.reixa.obrir3": "M'has obert la porta des de fa cent vint anys, I.",
-      "sala.gavina_cella.reixa.entrar": "M'hi fico de quatre grapes i segueixo les fletxes de la I. fins a l'hangar.",
+      "sala.gavina_cella.reixa.obrir3": "M'has obert la porta des de fa cent vint anys, Iri.",
+      "sala.gavina_cella.reixa.entrar": "M'hi fico de quatre grapes i segueixo les fletxes de l'Iri fins a l'hangar.",
       "sala.gavina_cella.reixa.entrar_mapa": "M'hi fico de quatre grapes i segueixo els revolts del mapa fins a l'hangar.",
       "sala.gavina_cella.reixa.look_oberta": "La reixa del conducte, oberta. A dins, la I. i la fletxa.",
       "sala.gavina_cella.reixa.look_oberta_fosc": "La reixa del conducte, oberta. A dins, fosc i revolts.",
@@ -21993,23 +22949,31 @@
       "sala.gavina_cella.panell.mapa2": "Un fullet de la Sala de la Memòria. Que vegi que m'he reformat.",
       "sala.gavina_cella.panell.mapa3": "Un fullet del museu del meu rebesavi. No cal girar-lo: me'l sé de memòria. La reeducació funciona.",
       "sala.gavina_cella.panell.mapa4": "MARE: quan acabi, tanca la cel·la. La interna no surt d'aquí fins al vespre.",
-      "sala.gavina_cella.panell.no_vibra": "El panell no vibra. A l'altra banda no hi ha ningú: la I. no és a la cambra.",
+      "sala.gavina_cella.panell.no_vibra": "El panell no vibra. A l'altra banda no hi ha ningú: l'Iri no és a la cambra.",
       "sala.gavina_cella.panell.pacte_res": "Quan jo t'ho digui, interna. Ni un minut abans.",
       "sala.gavina_cella.porta.tancada_mare": "Tancada. La MARE ha canviat el pany, i ja no em queden imants.",
       "sala.gavina_passadis.porta_cella.tancada": "La MARE l'ha tancada. Si vull tornar a la cel·la, haurà de ser pel conducte.",
+      "sala.gavina_passadis.guardia.fitxa1": "La guàrdia llegeix la fitxa de personal dues vegades.",
+      "sala.gavina_passadis.guardia.fitxa2": "Mira d'Orís. És la meva besàvia. A casa no en tenim cap paper, només les històries.",
+      "sala.gavina_passadis.guardia.fitxa3": "Guarda-la tu, que aquí a mi m'escorcollen més que a les internes. Però... gràcies.",
+      "sala.gavina_passadis.porta_hangar.look": "Al fons del passadís, la part vella de l'estació. Ningú no en torna per explicar què hi ha.",
+      "sala.gavina_passadis.porta_hangar.look_vist": "La porta de l'hangar. A l'altra banda, la llançadora m'espera. O li és igual: és una llançadora.",
+      "sala.gavina_passadis.porta_cella.look": "La cel·la 9. Des de fora sembla més petita. Des de dins, també.",
+      "sala.gavina_passadis.porta_cella.look_tancada": "La cel·la 9, tancada amb tots els panys. I jo a fora. M'agrada així.",
       "sala.fabrica_cambra.tornar1": "La cambra. El Sic trigarà a tornar: el magatzem del ferro-9 és al soterrani, i té molts racons.",
-      "sala.fabrica_cambra.tornar2": "V., si m'has d'enviar alguna cosa, ara és el moment.",
+      "sala.fabrica_cambra.tornar2": "Vet, si m'has d'enviar alguna cosa, ara és el moment.",
+      "sala.fabrica_cambra.mapa_amagat": "Un espetec, i un fullet amb la lletra de la Vet. A la butxaca de la bata, i cara de no saber res.",
       "sala.fabrica_cambra.reixa.nom": "la reixa",
       "sala.fabrica_cambra.reixa.llimar1": "Llimo els quatre cargols fins que la reixa s'aguanta per costum. No quedarà res que el rovell pugui soldar.",
-      "sala.fabrica_cambra.reixa.llimar2": "Ara, a provar la ruta de la V. abans que el Sic trobi el seu lladre. Si arribo al moll, li marcaré el camí.",
+      "sala.fabrica_cambra.reixa.llimar2": "Ara, a provar la ruta de la Vet abans que el Sic trobi el seu lladre. Si arribo al moll, li marcaré el camí.",
       "sala.fabrica_cambra.reixa.entrar1": "Aparto la reixa, que surt com si res, i m'hi fico.",
-      "sala.fabrica_cambra.reixa.entrar2": "A dins s'eixampla: hi caben els robots de manteniment. Cinc revolts fins al moll, i al fullet de la V. hi ha un signe per a cada un.",
+      "sala.fabrica_cambra.reixa.entrar2": "A dins s'eixampla: hi caben els robots de manteniment. Cinc revolts fins al moll, i al fullet de la Vet hi ha un signe per a cada un.",
       "sala.fabrica_cambra.reixa.ja_llimada": "Ja està. Una passada més i em quedo amb la reixa a la mà.",
       "sala.fabrica_cambra.reixa.per_que": "Fer malbé una reixa nova? El capatàs ho veuria i em faria omplir un formulari per cada cargol.",
       "sala.fabrica_cambra.reixa.look_llimada": "La reixa del conducte, amb els cargols llimats. Sembla ben cargolada. No ho està.",
       "sala.fabrica_cambra.reixa.look_mapa": "La reixa del conducte de servei: quatre cargols d'acer. D'aquí a cent vint anys, el rovell els soldarà.",
       "sala.fabrica_cambra.reixa.look": "Una reixa de ventilació arran de terra, amb quatre cargols d'acer. Darrere, el conducte de servei.",
-      "sala.fabrica_cambra.reixa.encara_no": "Encara no. El camí ja està marcat, però no fugiré fins que la V. estigui a punt.",
+      "sala.fabrica_cambra.reixa.encara_no": "Encara no. El camí ja està marcat, però no fugiré fins que la Vet estigui a punt.",
       "sala.fabrica_cambra.reixa.cargolada_clau": "Ben cargolada. Quatre cargols d'acer, nous de trinca. Amb la clau anglesa la desmuntaria en un minut, però què hi perdo, jo, al conducte de servei?",
       "sala.fabrica_cambra.reixa.cargolada": "Ben cargolada. Quatre cargols d'acer, nous de trinca. La meva clau anglesa aniria de primera, però és a cent vint anys d'aquí.",
       "sala.gavina_cella.panell.molla_no": "Encara no sona com el pany. Si l'envio així, la I. afinarà una nota equivocada.",
@@ -22024,7 +22988,7 @@
       "sala.gavina_cella.reixa.compte_directora": "Què fas amb aquesta reixa? Aparta-te'n, interna!",
       "sala.gavina_cella.reixa.fugir_mare": "Visita! Els guàrdies ja són al passadís. Rebi'ls amb un somriure, interna 9!",
       "sala.gavina_cella.reixa.fugir_botes": "Al passadís, les botes s'aturen davant la cel·la. El pany comença a girar.",
-      "sala.gavina_cella.reixa.fugir2": "Massa tard. Ja soc dins el conducte, seguint les fletxes de la I.",
+      "sala.gavina_cella.reixa.fugir2": "Massa tard. Ja soc dins el conducte, seguint les fletxes de l'Iri.",
       "sala.gavina_cella.reixa.fugir2_mapa": "Massa tard. Ja soc dins el conducte, comptant els revolts del mapa.",
       "sala.fabrica_cambra.cambra.diapaso_no": "Encara no sona com la molla. Si l'envio així, a la V. no li servirà de res.",
       "sala.fabrica_cambra.cambra.imant_no": "Un altre imant per a la V.? Ja és fora de la cel·la. Me'l quedo, que aquí també hi ha panys M-3.",
@@ -22036,7 +23000,7 @@
       "sala.fabrica_conducte.revolt2": "Segon revolt. Igual que el primer.",
       "sala.fabrica_conducte.revolt3": "Tercer revolt. O el segon un altre cop?",
       "sala.fabrica_conducte.revolt4": "Quart revolt. Crec.",
-      "sala.fabrica_conducte.revolt5": "Cinquè revolt. L'últim, si la V. ha comptat bé.",
+      "sala.fabrica_conducte.revolt5": "Cinquè revolt. L'últim, si la Vet ha comptat bé.",
       "sala.fabrica_conducte.esquerra.nom": "el passadís de l'esquerra",
       "sala.fabrica_conducte.esquerra.anar": "Giro a l'esquerra.",
       "sala.fabrica_conducte.esquerra.look": "Un passadís que gira a l'esquerra. Igual que el de la dreta. I que el del fons.",
@@ -22063,28 +23027,31 @@
       "sala.fabrica_conducte.formulari.agafar": "És un document oficial. Si el toco, el capatàs ho sabrà. No sé com, però ho sabrà.",
       "sala.fabrica_conducte_revolt.nom": "Conducte de servei",
       "sala.fabrica_conducte_revolt.arribada": "Després del cinquè revolt... llum al fons. El moll! El pilar del 7 és allà mateix.",
-      "sala.fabrica_conducte_revolt.gravar": "Torno pel mateix camí i, a cada revolt, hi gravo una I. i una fletxa. La V. ja coneix la meva marca.",
-      "sala.fabrica_conducte_revolt.tornar": "I soc a la cambra abans que el Sic trobi el seu lladre. Ja està, V.",
-      "sala.fabrica_conducte_revolt.fugir": "A cada revolt hi he gravat una I. i una fletxa: si la V. passa per aquí, que sàpiga que hi vaig passar jo.",
+      "sala.fabrica_conducte_revolt.gravar": "Torno pel mateix camí i, a cada revolt, hi gravo una I. i una fletxa. La Vet ja coneix la meva marca.",
+      "sala.fabrica_conducte_revolt.tornar": "I soc a la cambra abans que el Sic trobi el seu lladre. Ja està, Vet.",
+      "sala.fabrica_conducte_revolt.fugir": "A cada revolt hi he gravat una I. i una fletxa: si la Vet passa per aquí, que sàpiga que hi vaig passar jo.",
       "sala.fabrica_conducte_revolt.perdut1": "Després del cinquè revolt... llum al fons. Una reixa.",
       "sala.fabrica_conducte_revolt.perdut2": "La reixa de la meva cambra. He sortit per on he entrat. M'he perdut.",
-      "sala.fabrica_conducte_revolt.perdut3": "Algun revolt no era el bo. Hauré de tornar a mirar els signes del fullet de la V.",
+      "sala.fabrica_conducte_revolt.perdut3": "Algun revolt no era el bo. Hauré de tornar a mirar els signes del fullet de la Vet.",
       "sala.fabrica_moll.llancadora.look_fugir": "La llançadora, nova de trinca. I avui ningú no la vigila.",
-      "sala.fabrica_moll.llancadora.fugir1": "Pujo a la llançadora. És la mateixa que la V. ha arreglat al seu hangar, cent vint anys més tard. Que ens porti a totes dues.",
+      "sala.fabrica_moll.llancadora.fugir1": "Pujo a la llançadora. És la mateixa que la Vet ha arreglat al seu hangar, cent vint anys més tard. Que ens porti a totes dues.",
       "sala.fabrica_moll.llancadora.fugir2": "Adéu, Director. Adéu, formulari 27-B.",
       "sala.fabrica_moll.llancadora.fugir3": "La comporta s'obre i la fàbrica es fa petita. Desapareguda, diran. Que ho diguin.",
-      "sala.gavina_hangar.llancadora.tub1": "Desenrotllo la llibreta de dins el tub. És la llibreta de torn de la I.: la cambra, el Director, les proves. Tot.",
-      "sala.gavina_hangar.llancadora.tub2": "Cent vint anys d'holograma dient que va ser un accident. I aquí ho tinc, nit per nit, amb la lletra de la I. Això no ho ratllarà ningú.",
+      "sala.gavina_hangar.llancadora.tub1": "Desenrotllo la llibreta de dins el tub. És la llibreta de torn de l'Iri: la cambra, el Director, les proves. Tot.",
+      "sala.gavina_hangar.llancadora.tub2": "Cent vint anys d'holograma dient que va ser un accident. I aquí ho tinc, nit per nit, amb la lletra de l'Iri. Això no ho ratllarà ningú.",
       "sala.gavina_hangar.llancadora.tub2b": "Me la guardo. Quan sigui lluny, ho llegirà tothom.",
       "sala.gavina_hangar.llancadora.tub3": "I munto el tub on hi havia l'altre. Ferro-9 de fa cent vint anys, nou de trinca.",
       "sala.gavina_hangar.llancadora.look_tub": "La llançadora, amb el tub nou. A punt per marxar.",
       "sala.gavina_hangar.llancadora.fugir1": "Premo el botó d'engegada. El motor arrenca a la primera.",
       "sala.gavina_hangar.llancadora.fugir2": "La comporta s'obre a l'espai. Adéu, Gavina. Adéu, MARE.",
-      "sala.gavina_hangar.llancadora.fugir3": "I gràcies, I. Ara et toca a tu.",
+      "sala.gavina_hangar.llancadora.fugir3": "I gràcies, Iri. Ara et toca a tu.",
       "sala.gavina_hangar.llancadora.sense_tub": "Premo el botó d'engegada. Res. Sense el tub de la vàlvula, la pressió no arriba al motor.",
       "sala.gavina_hangar.llancadora.look_sense_tub": "La llançadora. On hi havia el tub de la vàlvula, un forat i una etiqueta: «Retirat per ordre de la Directora. Per si de cas.»",
-      "sala.fabrica_moll.conducte.mig3": "Pels altaveus: «Director Aldaia a les calderes. Caiguda de pressió.» El seu despatx es quedarà buit una estona.",
+      "sala.fabrica_moll.conducte.mig3": "Pels altaveus: «Director Aldaia a la sala de bombes. Caiguda de pressió.» El seu despatx es quedarà buit una estona.",
       "sala.fabrica_magatzem.porta_despatx.reunio": "Hi ha llum sota la porta i se senten veus: el Director i l'Inspector Sic, reunits. No penso entrar-hi a saludar.",
+      "sala.fabrica_magatzem.porta_despatx.look": "El despatx del Director. La placa és més grossa que la porta del lavabo.",
+      "sala.fabrica_magatzem.porta_despatx.look_fora": "El despatx del Director. Sense llum sota la porta. I sense Director.",
+      "sala.fabrica_magatzem.porta_despatx.look_fet": "El despatx del Director. Jo hi he estat, i els seus plànols ja no.",
       "sala.fabrica_moll.biga_per_que": "Una biga? Per a què la vull? Prou feina tinc amb les calderes.",
       "sala.fabrica_magatzem.cargol.segell1": "Agafo el seu formulari de revisió, ratllo «esborrar» i hi escric «permanent». I hi planto el segell oficial.",
       "sala.fabrica_magatzem.cargol.segell2": "Un canvi segellat pel capatàs! Doncs és oficial: no m'esborraran res.",
@@ -22155,7 +23122,7 @@
       "sala.gavina_cella.panell.mos1": "(Tus, tus.)",
       "sala.gavina_cella.panell.mos2": "Ai... ai, el cor! Directora, crec que em reciclo tot sol!",
       "sala.gavina_cella.panell.mos3": "Intern! No se t'acudeixi morir-te sense formulari. MARE, el metge!",
-      "sala.gavina_cella.panell.mos4": "Mentre la Directora s'ajup al costat d'en Mos, la Vet posa el mapa a la cambra.",
+      "sala.gavina_cella.panell.mos4": "Mentre la Directora s'ajup al costat d'en Mos, la Vet posa el mapa al panell.",
       "sala.gavina_cella.panell.mos5": "Aquesta cel·la és un circ. MARE: quan acabi, tanca-la. La interna 9 no surt d'aquí fins al vespre.",
       "sala.proleg_gavina.nom": "La Gavina",
       "sala.proleg_cella.nom": "Cel·la 9",
