@@ -66,9 +66,12 @@ const voicesOn = (() => {
 })();
 
 const voiceStems = new Set(
-  Object.keys(import.meta.glob('../assets/audio/voice/*.{mp3,ogg,wav}', { query: '?url', import: 'default' }))
-    .map((path) => path.slice(path.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '')),
+  Object.keys(import.meta.glob('../assets/audio/voice/**/*.{mp3,ogg,wav}', { query: '?url', import: 'default' }))
+    .map((path) => path.slice(path.indexOf('/voice/') + '/voice/'.length).replace(/\.[^.]+$/, '')),
 );
+
+/** La carpeta de veus de l'idioma actiu: l'arrel per al del joc, i `<idioma>` per als altres (`voice/en/vet123.mp3`). */
+const voiceFolder = () => (narrative.i18n.locale === content.manifest.defaultLocale ? '' : narrative.i18n.locale);
 
 /** El número de veu d'una clau de text: FNV-1a de 32 bits, en decimal (el mateix que calcula tools/veus.py). */
 export function voiceNumber(key: string): string {
@@ -83,8 +86,10 @@ export function voiceNumber(key: string): string {
  */
 function recordedVoiceNumber(benneId: string, key: string | undefined, text: string | undefined): string | null {
   if (!key || !voicesOn || !voiceStems.size) return null;
+  // Només les de l'idioma actiu: una línia que no en té va amb text i prou (no es diu en un idioma i es llegeix en un altre).
+  const carpeta = voiceFolder();
   for (const n of [voiceNumber(key), ...(text === undefined ? [] : [voiceNumber(`${key}|${text}`)])]) {
-    if (voiceStems.has(`${benneId}${n}`)) return n;
+    if (voiceStems.has(`${carpeta ? `${carpeta}/` : ''}${benneId}${n}`)) return n;
   }
   return null;
 }
