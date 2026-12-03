@@ -86,7 +86,7 @@
     },
     "ferrum_carrer 4.aseprite": {
       "frame": {
-        "x": 3616,
+        "x": 3617,
         "y": 0,
         "w": 50,
         "h": 55
@@ -107,7 +107,7 @@
     },
     "ferrum_carrer 5.aseprite": {
       "frame": {
-        "x": 3666,
+        "x": 3667,
         "y": 0,
         "w": 50,
         "h": 55
@@ -128,7 +128,7 @@
     },
     "ferrum_carrer 6.aseprite": {
       "frame": {
-        "x": 3716,
+        "x": 3717,
         "y": 0,
         "w": 50,
         "h": 55
@@ -149,9 +149,9 @@
     },
     "ferrum_carrer 7.aseprite": {
       "frame": {
-        "x": 3766,
+        "x": 3767,
         "y": 0,
-        "w": 50,
+        "w": 51,
         "h": 55
       },
       "rotated": false,
@@ -159,7 +159,7 @@
       "spriteSourceSize": {
         "x": 542,
         "y": 133,
-        "w": 50,
+        "w": 51,
         "h": 55
       },
       "sourceSize": {
@@ -170,7 +170,7 @@
     },
     "ferrum_carrer 8.aseprite": {
       "frame": {
-        "x": 3816,
+        "x": 3818,
         "y": 0,
         "w": 51,
         "h": 55
@@ -191,7 +191,7 @@
     },
     "ferrum_carrer 9.aseprite": {
       "frame": {
-        "x": 3867,
+        "x": 3869,
         "y": 0,
         "w": 51,
         "h": 55
@@ -212,7 +212,7 @@
     },
     "ferrum_carrer 10.aseprite": {
       "frame": {
-        "x": 3918,
+        "x": 3920,
         "y": 0,
         "w": 51,
         "h": 55
@@ -233,7 +233,7 @@
     },
     "ferrum_carrer 11.aseprite": {
       "frame": {
-        "x": 3969,
+        "x": 3971,
         "y": 0,
         "w": 51,
         "h": 55
@@ -254,7 +254,7 @@
     },
     "ferrum_carrer 12.aseprite": {
       "frame": {
-        "x": 4020,
+        "x": 4022,
         "y": 0,
         "w": 51,
         "h": 55
@@ -382,7 +382,7 @@
       "frame": {
         "x": 3206,
         "y": 0,
-        "w": 53,
+        "w": 54,
         "h": 56
       },
       "rotated": false,
@@ -390,7 +390,7 @@
       "spriteSourceSize": {
         "x": 539,
         "y": 133,
-        "w": 53,
+        "w": 54,
         "h": 56
       },
       "sourceSize": {
@@ -401,7 +401,7 @@
     },
     "ferrum_carrer 19.aseprite": {
       "frame": {
-        "x": 3259,
+        "x": 3260,
         "y": 0,
         "w": 53,
         "h": 56
@@ -422,7 +422,7 @@
     },
     "ferrum_carrer 20.aseprite": {
       "frame": {
-        "x": 3312,
+        "x": 3313,
         "y": 0,
         "w": 53,
         "h": 56
@@ -443,7 +443,7 @@
     },
     "ferrum_carrer 21.aseprite": {
       "frame": {
-        "x": 3312,
+        "x": 3313,
         "y": 0,
         "w": 53,
         "h": 56
@@ -464,7 +464,7 @@
     },
     "ferrum_carrer 22.aseprite": {
       "frame": {
-        "x": 3365,
+        "x": 3366,
         "y": 0,
         "w": 53,
         "h": 56
@@ -485,7 +485,7 @@
     },
     "ferrum_carrer 23.aseprite": {
       "frame": {
-        "x": 3418,
+        "x": 3419,
         "y": 0,
         "w": 53,
         "h": 56
@@ -506,7 +506,7 @@
     },
     "ferrum_carrer 24.aseprite": {
       "frame": {
-        "x": 3471,
+        "x": 3472,
         "y": 0,
         "w": 53,
         "h": 56
@@ -527,7 +527,7 @@
     },
     "ferrum_carrer 25.aseprite": {
       "frame": {
-        "x": 3524,
+        "x": 3525,
         "y": 0,
         "w": 53,
         "h": 56
@@ -4685,7 +4685,7 @@
     },
     "ferrum_carrer 223.aseprite": {
       "frame": {
-        "x": 3577,
+        "x": 3578,
         "y": 0,
         "w": 21,
         "h": 56
@@ -6344,7 +6344,7 @@
     },
     "ferrum_carrer 302.aseprite": {
       "frame": {
-        "x": 3598,
+        "x": 3599,
         "y": 0,
         "w": 18,
         "h": 56
@@ -7126,7 +7126,7 @@
     "image": "ferrum_carrer.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4071,
+      "w": 4073,
       "h": 434
     },
     "scale": "1",

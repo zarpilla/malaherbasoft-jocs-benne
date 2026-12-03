@@ -21148,7 +21148,26 @@
                       "who": "vet"
                     }
                   ]
-                }
+                },
+                "stage": [
+                  {
+                    "who": "vet",
+                    "walk": "barril"
+                  },
+                  {
+                    "who": "vet",
+                    "face": "U"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa",
+                    "hold": 1.2
+                  },
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -21166,15 +21185,61 @@
                       }
                     ]
                   }
-                }
-              }
-            ],
-            "effects": [
-              {
-                "setFlag": "barril_donat"
+                },
+                "stage": [
+                  {
+                    "who": "player",
+                    "walk": "barril"
+                  },
+                  {
+                    "who": "player",
+                    "face": "U"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Fa",
+                    "hold": 1.2
+                  },
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
-                "setFlag": "canalla_beu"
+                "who": "narrator",
+                "text": "dlg.barril.baixar.2",
+                "stage": [
+                  {
+                    "prop": "barril",
+                    "visible": false
+                  },
+                  {
+                    "who": "iri",
+                    "walk": "rampa",
+                    "wait": false
+                  },
+                  {
+                    "who": "vet",
+                    "walk": "rampa"
+                  },
+                  {
+                    "who": "vet",
+                    "visible": false
+                  },
+                  {
+                    "who": "iri",
+                    "visible": false
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "barril_donat"
+                  },
+                  {
+                    "setFlag": "canalla_beu"
+                  }
+                ]
               }
             ]
           }
@@ -32747,8 +32812,9 @@
       "dlg.barril.vet.1": "Per si de cas. (sospira) Això és el cas, oi?",
       "dlg.barril.vet.2": "Ho és.",
       "dlg.barril.vet.1.sola": "Per si de cas. (sospira) La canalla del piquet té tres garrafes per a quaranta. Això és el cas.",
-      "dlg.barril.baixar.1": "Baixen el barril amb el carro de la bodega fins al piquet. La canalla fa cua amb gots.",
-      "dlg.barril.baixar.1.sola": "Baixa el barril amb el carro de la bodega fins al piquet. La canalla fa cua amb gots.",
+      "dlg.barril.baixar.1": "Baixen el barril rodolant per la rampa fins al piquet.",
+      "dlg.barril.baixar.2": "La canalla fa cua amb gots.",
+      "dlg.barril.baixar.1.sola": "Baixa el barril rodolant per la rampa fins al piquet.",
       "dlg.tauler.inici.1": "Els paperets del tauler, amb la lletra de la Vet:",
       "dlg.tauler.inici.2": "Trobar l'escriptura de la granja (el pare ho sap: que l'Iri li truqui pel videotelèfon de la casa).",
       "dlg.tauler.inici.3": "Què fa una bomba de Verne al nostre pou?",

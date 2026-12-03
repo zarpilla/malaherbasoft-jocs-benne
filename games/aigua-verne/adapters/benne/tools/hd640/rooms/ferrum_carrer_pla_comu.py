@@ -559,7 +559,9 @@ def bg(cv):
 # ─── Decorats ──────────────────────────────────────────────────────────────
 
 def barril_piquet(cv):
-    """L'últim barril de la Cantimplora, al piquet, amb gots de llauna a sobre."""
+    """L'últim barril de la Cantimplora, al piquet, amb gots de llauna a sobre: el mateix de la bodega (blau, amb el
+    cartró de la Vet que diu «NO.»; tasca 482)."""
+    from hd640.rooms.cantimplora_bodega_pla_comu import DRUM
     cx, base = 322, 232
     shadow_k = Canvas(light=LIGHT, transparent=True)
     for y in range(base - 26, base + 1):
@@ -568,17 +570,26 @@ def barril_piquet(cv):
             bulge = 1 - ((y - base + 13) / 14) ** 2 * 0.08
             if abs(u) > bulge:
                 continue
-            v = 3.4 - u * 1.4 - abs(u) ** 4 * 1.2
+            v = 3.8 - u * 1.5 - abs(u) ** 4 * 1.4 + (fbm(x / 6, y / 8, 27) - 0.5) * 0.4
             if (y - base + 26) in (3, 4, 22, 23):
-                v = 4.4 - u * 1.2                                                      # els cèrcols
-            cv.put(x, y, SAFE if (y - base + 26) in (11, 12, 13) else [(20, 24, 14)] + OLIVE[1:], v)
-    cv.disc(cx, base - 26, 10, 2.5, OLIVE, lambda nx, ny: 4.2 - nx)
+                v = 4.6 - u * 1.2                                                      # els cèrcols
+            cv.put(x, y, DRUM, v)
+    cv.disc(cx, base - 26, 10, 2.5, DRUM, lambda nx, ny: 4.6 - nx)
     cv.disc(cx + 3, base - 26, 1.6, 1, COAL, 1.0)                                       # el tap
     for gx in (cx - 6, cx - 1):                                                         # els gots
         cv.rect(gx, base - 32, gx + 3, base - 27, TIN, lambda x, y: 4.6 - (x - gx) * 0.5)
         cv.rect(gx, base - 32, gx + 3, base - 32, WATER, 3.6, lit=0)
+    # el cartró de la Vet, penjat al davant: «NO.» en vermell
+    sx0, sy0, sx1, sy1 = cx - 9, base - 20, cx + 5, base - 11
+    cv.rect(sx0, sy0, sx1, sy1, [(110, 90, 60), (150, 126, 86), (190, 166, 120), (214, 194, 150)],
+            lambda x, y: 2.6 - (x - sx0) * 0.06, lit=0.4)
+    cv.hline(sx0, sx1, sy1 + 1, [(20, 16, 12)], 0, lit=0)
+    # (a mà: la N de la font petita, tan petita, es llegia «HO.»)
+    for j, fila in enumerate(('11001 0110  ', '11101 1001  ', '10111 1001  ', '10011 1001  ', '10001 0110 1')):
+        for i, bit in enumerate(fila):
+            if bit == '1':
+                cv.flat(sx0 + 1 + i, sy0 + 2 + j, (190, 30, 24))
     cv.rect(cx + 6, base - 13, cx + 9, base - 10, TIN, 4.4)                            # l'aixeta del barril
-    text(cv, 'C', cx - 6, base - 20, COAL, 1.0)
     # l'ombra cap a la dreta
     for y in range(base - 1, base + 3):
         for x in range(cx - 6, cx + 30):

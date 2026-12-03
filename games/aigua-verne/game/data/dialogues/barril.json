@@ -184,7 +184,26 @@
                 "who": "vet"
               }
             ]
-          }
+          },
+          "stage": [
+            {
+              "who": "vet",
+              "walk": "barril"
+            },
+            {
+              "who": "vet",
+              "face": "U"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa",
+              "hold": 1.2
+            },
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -202,15 +221,61 @@
                 }
               ]
             }
-          }
-        }
-      ],
-      "effects": [
-        {
-          "setFlag": "barril_donat"
+          },
+          "stage": [
+            {
+              "who": "player",
+              "walk": "barril"
+            },
+            {
+              "who": "player",
+              "face": "U"
+            },
+            {
+              "who": "player",
+              "gest": "Fa",
+              "hold": 1.2
+            },
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
-          "setFlag": "canalla_beu"
+          "who": "narrator",
+          "text": "dlg.barril.baixar.2",
+          "stage": [
+            {
+              "prop": "barril",
+              "visible": false
+            },
+            {
+              "who": "iri",
+              "walk": "rampa",
+              "wait": false
+            },
+            {
+              "who": "vet",
+              "walk": "rampa"
+            },
+            {
+              "who": "vet",
+              "visible": false
+            },
+            {
+              "who": "iri",
+              "visible": false
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "barril_donat"
+            },
+            {
+              "setFlag": "canalla_beu"
+            }
+          ]
         }
       ]
     }

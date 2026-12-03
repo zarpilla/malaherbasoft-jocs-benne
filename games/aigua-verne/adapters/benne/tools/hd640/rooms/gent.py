@@ -173,7 +173,9 @@ def got(fg, p, spec, i):
         return
     w = p.arms[0][2] if p.f == 'L' else p.wrist[i]
     x, y = w[0] - (2.0 if p.f == 'L' else 0.6), w[1] - 0.6
-    fg.poly([(x - 1.8, y - 3.4), (x + 1.8, y - 3.4), (x + 1.5, y + 1.0), (x - 1.5, y + 1.0)], STEELB, 2.8, cont=(0.2, 0.8))
+    # (un xic més gran i més clar que la mà: de lluny, el got de llauna gris es perdia damunt la roba; tasca 482)
+    fg.poly([(x - 2.2, y - 4.2), (x + 2.2, y - 4.2), (x + 1.8, y + 1.0), (x - 1.8, y + 1.0)], STEELB, 3.6, cont=(0.2, 0.8))
+    fg.line(x - 2.2, y - 4.2, x + 2.2, y - 4.2, STEELB, 4.6)
 
 
 def petita(factor=0.72, ample=0.86, cap=0.86):
