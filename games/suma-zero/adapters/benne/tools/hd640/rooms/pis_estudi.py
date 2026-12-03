@@ -51,7 +51,8 @@ NIGHT = (430, 514, -80, -40, 96)                   # la calaixera, en primer pla
 CLOCK = (16, 8, 8)                                 # el despertador, damunt: ample, alt, fons
 
 _FONT3 = {'0': ('111', '101', '101', '101', '111'), '1': ('010', '110', '010', '010', '111'),
-          '2': ('111', '001', '111', '100', '111'), '3': ('111', '001', '111', '001', '111')}
+          '2': ('111', '001', '111', '100', '111'), '3': ('111', '001', '111', '001', '111'),
+          '7': ('111', '001', '001', '010', '010')}
 
 
 def _digits(txt, w, h):
@@ -481,7 +482,7 @@ def escena(cv, tex, estat=frozenset()):
                                (xx + 4, 112 - k * 24, 20 + k * 10)], [(4, 4, 8), (14, 12, 20), (26, 22, 34)], 1.2,
                 gruix=2.0)
     # la calaixera, a baix a la dreta (l'última: és el més proper a la càmera i ho tapa tot): una silueta amb el
-    # cantell tocat pel cian de les pantalles, i el despertador damunt (les 03:12, en vermell)
+    # cantell tocat pel cian de les pantalles, i el despertador damunt (les 22:07, en vermell)
     RIM = [(4, 3, 6), (9, 8, 14), (14, 18, 26), (20, 40, 48), (40, 90, 100), (90, 170, 175)]
     tx0, tx1, tz0, tz1, th = NIGHT
     BRASA = [(4, 3, 6), (14, 6, 10), (30, 10, 14), (60, 16, 20), (110, 30, 30), (170, 60, 50)]
@@ -504,7 +505,7 @@ def escena(cv, tex, estat=frozenset()):
                    'davant': {'ramp': RIM, 'lvl': calaixos}})
     cx0, cz0 = tx0 + 8, tz1 - 12
     e.caixa('primer_pla', cx0, cx0 + CLOCK[0], th, th + CLOCK[1], cz0, cz0 + CLOCK[2], FOSC, 1.4,
-            cares={'davant': {'ramp': RED, 'lvl': _digits('0312', CLOCK[0], CLOCK[1])},
+            cares={'davant': {'ramp': RED, 'lvl': _digits('2207', CLOCK[0], CLOCK[1])},
                    'esquerra': {'ramp': RIM, 'lvl': 2.6}, 'dalt': {'ramp': RIM, 'lvl': 2.2}})
     return e
 
