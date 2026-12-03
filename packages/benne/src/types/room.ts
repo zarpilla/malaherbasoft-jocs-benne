@@ -159,6 +159,12 @@ export interface RoomCharacterLightsData {
   /** Hex RGB; `#ffffff` = as drawn, darker = a darker room. Omitted = `#ffffff`. */
   ambient?: string;
   lights?: RoomCharacterLightData[];
+  /**
+   * How the light falls on the sheet. `overlay` (omitted): dark pixels get darker and light ones keep their contrast —
+   * in a dark room skin keeps its red channel and looks sunburnt. `hard-light`: every pixel is dimmed by the light
+   * (skin as much as cloth), and light above 1 lifts the whole figure a little.
+   */
+  blend?: 'overlay' | 'hard-light';
   /** Where the top corners sample the light, as a fraction of the sprite height from its top. Omitted = `0.15`. */
   topSample?: number;
 }

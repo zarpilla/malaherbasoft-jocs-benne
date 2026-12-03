@@ -2704,7 +2704,7 @@ diff -ruN src/engine/rendering/benneCharacterPerspectiveBatch.ts src/engine/rend
 diff -ruN src/engine/room/characterLights.ts src/engine/room/characterLights.ts
 --- src/engine/room/characterLights.ts
 +++ src/engine/room/characterLights.ts
-@@ -0,0 +1,138 @@
+@@ -0,0 +1,144 @@
 +/**
 + * Character lights: the room's light falls on its characters at runtime.
 + *
@@ -2750,6 +2750,7 @@ diff -ruN src/engine/room/characterLights.ts src/engine/room/characterLights.ts
 +  lights: CompiledLight[];
 +  /** Fraction of the sprite height, from the top, that samples the light for the top corners. */
 +  topSample: number;
++  hardLight: boolean;
 +}
 +
 +const cache = new WeakMap<RoomCharacterLightsData, CompiledCharacterLights>();
@@ -2781,6 +2782,7 @@ diff -ruN src/engine/room/characterLights.ts src/engine/room/characterLights.ts
 +    ambient: parseHexRgb(data.ambient, [1, 1, 1]),
 +    lights,
 +    topSample: Math.max(0, Math.min(1, data.topSample ?? 0.15)),
++    hardLight: data.blend === 'hard-light',
 +  };
 +  cache.set(data, out);
 +  return out;
@@ -2813,9 +2815,13 @@ diff -ruN src/engine/room/characterLights.ts src/engine/room/characterLights.ts
 +  return v;
 +}
 +
-+/** Overlay tint for a light value: half of it (so `1`, unlit, is the neutral `0.5` grey), packed `0xRRGGBB`. */
-+function overlayTint(v: Rgb): number {
-+  const c = (n: number): number => Math.max(0, Math.min(255, Math.round(n * 0.5 * 255)));
++/** In hard light, how much of the light above `1` counts (it screens the dark cloth too). */
++const HARD_LIGHT_LIFT = 0.3;
++
++/** Tint for a light value: half of it (so `1`, unlit, is the neutral `0.5` grey), packed `0xRRGGBB`. */
++function overlayTint(v: Rgb, hardLight: boolean): number {
++  const c = (n: number): number =>
++    Math.max(0, Math.min(255, Math.round((hardLight && n > 1 ? 1 + (n - 1) * HARD_LIGHT_LIFT : n) * 0.5 * 255)));
 +  return (c(v[0]) << 16) | (c(v[1]) << 8) | c(v[2]);
 +}
 +
@@ -2831,17 +2837,17 @@ diff -ruN src/engine/room/characterLights.ts src/engine/room/characterLights.ts
 +  const b = sprite.getBounds();
 +  const top = b.top + b.height * cl.topSample;
 +  const bottom = b.bottom;
-+  const tl = overlayTint(sampleCharacterLight(cl, b.left, top, isPropVisible));
-+  const tr = overlayTint(sampleCharacterLight(cl, b.right, top, isPropVisible));
-+  const bl = overlayTint(sampleCharacterLight(cl, b.left, bottom, isPropVisible));
-+  const br = overlayTint(sampleCharacterLight(cl, b.right, bottom, isPropVisible));
++  const tl = overlayTint(sampleCharacterLight(cl, b.left, top, isPropVisible), cl.hardLight);
++  const tr = overlayTint(sampleCharacterLight(cl, b.right, top, isPropVisible), cl.hardLight);
++  const bl = overlayTint(sampleCharacterLight(cl, b.left, bottom, isPropVisible), cl.hardLight);
++  const br = overlayTint(sampleCharacterLight(cl, b.right, bottom, isPropVisible), cl.hardLight);
 +  // a flipped sprite swaps its corners: the tint is in room space, so swap them back
 +  if (sprite.flipX) {
 +    sprite.setTint(tr, tl, br, bl);
 +  } else {
 +    sprite.setTint(tl, tr, bl, br);
 +  }
-+  sprite.setTintMode(Phaser.TintModes.OVERLAY);
++  sprite.setTintMode(cl.hardLight ? Phaser.TintModes.HARD_LIGHT : Phaser.TintModes.OVERLAY);
 +}
 diff -ruN src/engine/room/characterOutline.ts src/engine/room/characterOutline.ts
 --- src/engine/room/characterOutline.ts
@@ -6438,7 +6444,7 @@ diff -ruN src/types/room.ts src/types/room.ts
    /** Enables object-level fallback dispatch when no supported verb matches. */
    onVerbFallback?: boolean;
    /**
-@@ -125,6 +130,118 @@
+@@ -125,6 +130,124 @@
    tintAlpha?: number;
  }
  
@@ -6471,6 +6477,12 @@ diff -ruN src/types/room.ts src/types/room.ts
 +  /** Hex RGB; `#ffffff` = as drawn, darker = a darker room. Omitted = `#ffffff`. */
 +  ambient?: string;
 +  lights?: RoomCharacterLightData[];
++  /**
++   * How the light falls on the sheet. `overlay` (omitted): dark pixels get darker and light ones keep their contrast —
++   * in a dark room skin keeps its red channel and looks sunburnt. `hard-light`: every pixel is dimmed by the light
++   * (skin as much as cloth), and light above 1 lifts the whole figure a little.
++   */
++  blend?: 'overlay' | 'hard-light';
 +  /** Where the top corners sample the light, as a fraction of the sprite height from its top. Omitted = `0.15`. */
 +  topSample?: number;
 +}
@@ -6557,7 +6569,7 @@ diff -ruN src/types/room.ts src/types/room.ts
  export interface RoomCharacterInstance {
    /** Unique id for this placement in the room (Phaser texture key suffix). */
    instanceId: string;
-@@ -245,6 +362,19 @@
+@@ -245,6 +368,19 @@
     * The character can walk beyond scroll bounds but the camera stops panning before reaching the room edge.
     */
    scrollBounds?: { x: number; y: number; width: number; height: number };
@@ -6577,7 +6589,7 @@ diff -ruN src/types/room.ts src/types/room.ts
    walkable: {
      polygons: WalkablePolygon[];
    };
-@@ -253,6 +383,29 @@
+@@ -253,6 +389,29 @@
    points?: RoomPointData[];
    /** Closed polygons for regions (optional; editor + future gameplay). */
    regions?: RoomRegionData[];
