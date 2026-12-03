@@ -793,7 +793,7 @@ class _CapatasFig(FigK):
 ZETA = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (3, 1), (2, 2), (1, 3), (0, 4), (1, 4), (2, 4), (3, 4), (4, 4)]
 
 
-def capatas(breath=0, with_seal=True, talk=False, zz=0):
+def capatas(breath=0, with_seal=True, talk=False, zz=0, grata=None, signa=None):
     """El capatàs adormit a ×4/3 (87×109, peus a (44, 106)): el cos amb FigK; els ulls tancats, la boca, els
     botons i les zetes (de 5×5), en píxels reals."""
     install()
@@ -801,7 +801,7 @@ def capatas(breath=0, with_seal=True, talk=False, zz=0):
     old = C.Fig
     C.Fig = cls
     try:
-        img = C.capatas(breath, with_seal, talk, zz=0)
+        img = C.capatas(breath, with_seal, talk, zz=0, grata=grata, signa=signa)
     finally:
         C.Fig = old
     if zz:

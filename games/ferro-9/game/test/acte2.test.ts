@@ -555,6 +555,10 @@ describe("Ferro-9 · Acte 2 · L'arxiu i el despatx", () => {
     expect(n.flag('mira_salvada')).toBe(true);
     expect(n.getVar('sospita_sic')).toBe(0);
     expect(n.state.quests.salvar_mira!.status).toBe('completed');
+    // L'Inspector no llegeix el llibre fins que l'Iri surt del despatx.
+    expect(texts(p.do('look', 'expedient_sic'))).not.toContain('rovell');
+    p.goTo('fabrica_magatzem');
+    p.goTo('fabrica_despatx');
     expect(texts(p.do('look', 'expedient_sic'))).toContain('rovell');
     // Al present, l'arxiu ha canviat.
     p.switchTo('vet');

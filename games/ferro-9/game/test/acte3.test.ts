@@ -280,7 +280,7 @@ describe('Ferro-9 · Acte 3 · El conducte', () => {
     p.do('walkTo', ruta[0]!);
     // Dins el conducte, el mapa només recorda els revolts.
     const dins = texts(p.do('look', item('mapa_fuga')));
-    expect(dins).toBe(`El fullet de la V.: un signe per revolt. La fletxa amunt vol dir recte. ${String(n.getVar('ruta_conducte'))}   (↑ = recte)`);
+    expect(dins).toBe(`El fullet de la Vet: un signe per revolt. La fletxa amunt vol dir recte. ${String(n.getVar('ruta_conducte'))}   (↑ = recte)`);
     p.do('walkTo', 'enrere');
     expect(p.room).toBe('fabrica_cambra');
     expect(texts(recorrerConducte(p))).toContain('El moll!');
@@ -306,7 +306,7 @@ describe('Ferro-9 · Acte 3 · El conducte', () => {
   it("si l'Iri fuig abans d'haver marcat el camí, l'encerta i surt directament al moll", () => {
     const { p, n } = finsALaReixa();
     n.apply({ setFlag: 'tub_muntat' });
-    expect(texts(recorrerConducte(p))).toContain('si la V. passa per aquí');
+    expect(texts(recorrerConducte(p))).toContain('si la Vet passa per aquí');
     expect(p.room).toBe('fabrica_moll');
     expect(n.flag('ruta_marcada')).toBe(true);
   });

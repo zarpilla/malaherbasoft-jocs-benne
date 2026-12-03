@@ -1948,7 +1948,8 @@ SHIRT_C = M((60, 50, 54), (110, 98, 92), (160, 148, 130), (204, 194, 172), (232,
 BRACES = M((40, 8, 14), (80, 18, 24), (122, 32, 32), (164, 52, 42))
 
 
-def capatas(breath=0, with_seal=True, talk=False, zz=0):
+def capatas(breath=0, with_seal=True, talk=False, zz=0, grata=None, signa=None):
+    """`grata`: es grata el nas (0 o 1: on és la mà). `signa`: amb un paper a la falda i el llapis a la mà (0 o 1)."""
     fg = Fig(65, 82)
     S = SKIN_RUDDY
     # cadira: respatller, seient, potes
@@ -1978,9 +1979,14 @@ def capatas(breath=0, with_seal=True, talk=False, zz=0):
     fg.px(33, 53, BRASS, 3); fg.px(34, 53, BRASS, 2)
     # braços creuats
     fg.limb((20, 33), (22, 46), 3.6, 3.4, SHIRT_C, 2.4, amp=1.6, cont=(0.2, 0.9))
-    fg.limb((46, 33), (44, 46), 3.6, 3.4, SHIRT_C, 2.0, amp=1.6, cont=(0.2, 0.9))
+    fg.limb((46, 33), (44, 46) if grata is None else (51, 41), 3.6, 3.4, SHIRT_C, 2.0, amp=1.6, cont=(0.2, 0.9))
     fg.limb((22, 46), (40, 44), 3.2, 3.0, SHIRT_C, 2.8, amp=1.6, cont=(0.3, 1.0))
-    fg.limb((44, 46), (27, 47), 3.2, 3.0, SHIRT_C, 3.0, amp=1.6, cont=(0.3, 1.0))
+    if grata is None:
+        fg.limb((44, 46), (27, 47), 3.2, 3.0, SHIRT_C, 3.0, amp=1.6, cont=(0.3, 1.0))
+    if signa is not None:                                                     # el paper a la falda i el llapis
+        fg.poly([(20, 49), (38, 48), (40, 57), (21, 58)], CREAM, 4.4, amp=0.0, cont=(0.2, 0.8),
+                lvlfn=lambda x, y: -1.6 if y in (51, 53, 55) and 23 < x < 35 else 0)
+        fg.line(29 + signa * 3, 54, 32 + signa * 3, 45, BRASS, 3.6)
     if with_seal:
         fg.limb((33, 38), (33, 42), 1.5, 1.8, RED, 2.6, amp=1.6, cont=(0.2, 0.8))   # mànec vermell
         fg.ell(33, 36.5, 2.8, 2.4, RED, 2.8, amp=1.8, cont=(0.2, 0.8))
@@ -1988,7 +1994,8 @@ def capatas(breath=0, with_seal=True, talk=False, zz=0):
                 lvlfn=lambda x, y: 0.8 if y == 42 else 0)                     # base de fusta
         fg.line(28, 46, 38, 46, BRASS, 2.0)
     fg.ell(40.5, 44.5, 2.6, 2.3, S, 2.8, amp=1.4)                             # mans
-    fg.ell(26.5, 46.5, 2.6, 2.3, S, 2.8, amp=1.4)
+    if grata is None:
+        fg.ell(26.5 + (3 + 3 * signa if signa is not None else 0), 46.5, 2.6, 2.3, S, 2.8, amp=1.4)
     # cap decantat, gorra sobre els ulls
     hx, hy = 36, 19
     fg.limb((hx - 1, hy + 4), (hx - 2.5, hy + 10), 4.0, 4.4, S, 2.0, amp=1.2)
@@ -2014,6 +2021,9 @@ def capatas(breath=0, with_seal=True, talk=False, zz=0):
         fg.px(hx - 2, my, MOUTH, 0); fg.px(hx - 1, my, MOUTH, 0); fg.px(hx, my, MOUTH, 0); fg.px(hx - 1, my + 1, MOUTH, 0)
     else:
         fg.px(hx - 1, my, MOUTH, 0); fg.px(hx - 2, my, mix(MOUTH, (150, 70, 70), 0.5), 0)
+    if grata is not None:                                                     # l'avantbraç i la mà al nas
+        fg.limb((51, 41), (hx + 5 - grata * 2, ey + 6), 3.2, 2.6, SHIRT_C, 3.0, amp=1.6, cont=(0.3, 1.0))
+        fg.ell(hx + 2 - grata * 2, ey + 3.4, 2.7, 2.4, S, 3.0, amp=1.4, cont=(0.3, 0.9))
     img = fg.render()
     # zetes (sense contorn de la figura, però amb una ombra)
     if zz:

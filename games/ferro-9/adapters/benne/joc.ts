@@ -11,7 +11,7 @@ export default {
   projecte: 'ferro-9',
   paquet: 'ferro9-benne',
   fonts: { regular: 'ferro-regular', negreta: 'ferro-negreta', script: 'tools/font/ferro_font.py' },
-  colorsVeu: { iri: '#f0a050', vet: '#60d8d8', cargol: '#a8f0c0', capatas: '#d8a878', mos: '#c8b8f0', mare: '#ff90c8' },
+  colorsVeu: { iri: '#f0a050', vet: '#60d8d8', cargol: '#a8f0c0', capatas: '#b8c8f0', mos: '#c8b8f0', mare: '#ff90c8' },
   textosGui: {
     'game-menu': { canviar: 'ui.menu.canviar', pista: 'ui.menu.pista', historial: 'ui.menu.historial' },
     historial: { titol: 'ui.menu.historial', tanca: 'ui.menu.tornar' },

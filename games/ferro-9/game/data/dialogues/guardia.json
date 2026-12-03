@@ -105,7 +105,18 @@
         },
         {
           "who": "player",
-          "text": "dlg.guardia.qui_vet"
+          "text": "dlg.guardia.qui_vet",
+          "if": {
+            "flag": "vet_coneix_mira",
+            "is": false
+          }
+        },
+        {
+          "who": "player",
+          "text": "dlg.guardia.qui_vet_mira",
+          "if": {
+            "flag": "vet_coneix_mira"
+          }
         }
       ],
       "goto": "menu"

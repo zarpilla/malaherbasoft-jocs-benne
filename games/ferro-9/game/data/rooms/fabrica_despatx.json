@@ -132,6 +132,18 @@
         },
         {
           "verb": "look",
+          "if": {
+            "flag": "planols_robats"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.fabrica_despatx.calaix.look_obert"
+            }
+          ]
+        },
+        {
+          "verb": "look",
           "lines": [
             {
               "who": "player",
@@ -188,7 +200,54 @@
         {
           "verb": "look",
           "if": {
-            "flag": "inventari_falsificat"
+            "all": [
+              {
+                "flag": "iri_confessada"
+              },
+              {
+                "flag": "sic_ha_llegit",
+                "is": false
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.fabrica_despatx.expedient.espera_conf"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
+            "all": [
+              {
+                "flag": "inventari_falsificat"
+              },
+              {
+                "flag": "sic_ha_llegit",
+                "is": false
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.fabrica_despatx.expedient.espera_fals"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
+            "all": [
+              {
+                "flag": "inventari_falsificat"
+              },
+              {
+                "flag": "sic_ha_llegit"
+              }
+            ]
           },
           "lines": [
             {
@@ -204,7 +263,14 @@
         {
           "verb": "look",
           "if": {
-            "flag": "iri_confessada"
+            "all": [
+              {
+                "flag": "iri_confessada"
+              },
+              {
+                "flag": "sic_ha_llegit"
+              }
+            ]
           },
           "lines": [
             {
@@ -304,6 +370,18 @@
             {
               "setVar": "sospita_sic",
               "value": 0
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
+            "flag": "inventari_falsificat"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.fabrica_despatx.llibre.look_fals"
             }
           ]
         },

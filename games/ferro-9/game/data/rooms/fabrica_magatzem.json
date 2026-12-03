@@ -306,6 +306,39 @@
             "walkTo"
           ],
           "goTo": "fabrica_despatx"
+        },
+        {
+          "verb": "look",
+          "if": {
+            "flag": "planols_robats"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.fabrica_magatzem.porta_despatx.look_fet"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
+            "flag": "director_fora"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.fabrica_magatzem.porta_despatx.look_fora"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.fabrica_magatzem.porta_despatx.look"
+            }
+          ]
         }
       ]
     },
@@ -432,6 +465,26 @@
     }
   },
   "onEnter": [
+    {
+      "verb": "*",
+      "id": "sic_llegeix",
+      "once": true,
+      "if": {
+        "any": [
+          {
+            "flag": "inventari_falsificat"
+          },
+          {
+            "flag": "iri_confessada"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "setFlag": "sic_ha_llegit"
+        }
+      ]
+    },
     {
       "verb": "*",
       "if": {

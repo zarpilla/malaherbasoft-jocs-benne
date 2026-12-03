@@ -1104,18 +1104,6 @@
       "name": "sala.gavina_hangar.pany.nom",
       "interactions": [
         {
-          "verb": "look",
-          "if": {
-            "flag": "pany_sonic_obert"
-          },
-          "lines": [
-            {
-              "who": "player",
-              "text": "sala.gavina_hangar.pany.obert"
-            }
-          ]
-        },
-        {
           "verb": "use",
           "item": "diapaso",
           "if": {
@@ -1133,17 +1121,40 @@
             {
               "who": "player",
               "text": "sala.gavina_hangar.llancadora.obrir1",
-              "sound": "diapaso_2"
+              "sound": "diapaso_2",
+              "stage": [
+                {
+                  "prop": "porta_llancadora",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ]
             },
             {
               "who": "player",
               "text": "sala.gavina_hangar.llancadora.obrir2",
-              "sound": "clac"
+              "sound": "clac",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",
               "text": "sala.gavina_hangar.llancadora.obrir3",
-              "sound": "porta_llancadora"
+              "sound": "porta_llancadora",
+              "stage": [
+                {
+                  "prop": "porta_llancadora",
+                  "visible": true,
+                  "fade": 0.6
+                }
+              ]
             },
             {
               "who": "player",
@@ -1277,6 +1288,10 @@
           },
           {
             "flag": "pany_vist"
+          },
+          {
+            "flag": "pany_sonic_obert",
+            "is": false
           }
         ]
       }

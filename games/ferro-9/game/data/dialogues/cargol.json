@@ -41,7 +41,16 @@
           "id": "clau",
           "text": "dlg.cargol.opt.clau",
           "next": "clau",
-          "nova": { "any": [{ "hasItem": "formulari_segellat" }, { "hasItem": "formulari_triplicat" }] },
+          "nova": {
+            "any": [
+              {
+                "hasItem": "formulari_segellat"
+              },
+              {
+                "hasItem": "formulari_triplicat"
+              }
+            ]
+          },
           "if": {
             "all": [
               {
@@ -59,7 +68,16 @@
           "id": "imant",
           "text": "dlg.cargol.opt.imant",
           "next": "imant",
-          "nova": { "any": [{ "hasItem": "carnet_exemplar" }, { "hasItem": "formulari_triplicat" }] },
+          "nova": {
+            "any": [
+              {
+                "hasItem": "carnet_exemplar"
+              },
+              {
+                "hasItem": "formulari_triplicat"
+              }
+            ]
+          },
           "if": {
             "all": [
               {
@@ -91,7 +109,16 @@
           "id": "diapaso",
           "text": "dlg.cargol.opt.diapaso",
           "next": "diapaso",
-          "nova": { "any": [{ "hasItem": "carnet_exemplar" }, { "hasItem": "formulari_triplicat" }] },
+          "nova": {
+            "any": [
+              {
+                "hasItem": "carnet_exemplar"
+              },
+              {
+                "hasItem": "formulari_triplicat"
+              }
+            ]
+          },
           "if": {
             "all": [
               {
@@ -118,7 +145,16 @@
           "id": "imant2",
           "text": "dlg.cargol.opt.imant2",
           "next": "imant2",
-          "nova": { "any": [{ "hasItem": "carnet_exemplar" }, { "hasItem": "formulari_triplicat" }] },
+          "nova": {
+            "any": [
+              {
+                "hasItem": "carnet_exemplar"
+              },
+              {
+                "hasItem": "formulari_triplicat"
+              }
+            ]
+          },
           "if": {
             "all": [
               {
@@ -509,7 +545,18 @@
       "lines": [
         {
           "who": "cargol",
-          "text": "dlg.cargol.adeu"
+          "text": "dlg.cargol.adeu",
+          "if": {
+            "hasItem": "carnet_exemplar",
+            "is": false
+          }
+        },
+        {
+          "who": "cargol",
+          "text": "dlg.cargol.adeu_carnet",
+          "if": {
+            "hasItem": "carnet_exemplar"
+          }
         }
       ]
     },
@@ -1055,6 +1102,20 @@
                       {
                         "not": {
                           "flag": "pany_sonic_obert"
+                        }
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "hasItem": "diapaso",
+                              "who": "iri"
+                            },
+                            {
+                              "hasItem": "diapaso",
+                              "who": "vet"
+                            }
+                          ]
                         }
                       }
                     ]

@@ -67,6 +67,18 @@
     "DormSenseSegell": {
       "loop": true,
       "frameDuration": 600
+    },
+    "Riu": {
+      "loop": true,
+      "frameDuration": 160
+    },
+    "Grata": {
+      "loop": true,
+      "frameDuration": 160
+    },
+    "Signa": {
+      "loop": true,
+      "frameDuration": 260
     }
   },
   "defaultVerb": "look"

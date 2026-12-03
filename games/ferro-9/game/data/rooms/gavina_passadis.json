@@ -113,6 +113,27 @@
             "walkTo"
           ],
           "goTo": "gavina_cella"
+        },
+        {
+          "verb": "look",
+          "if": {
+            "flag": "cella_tancada"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.gavina_passadis.porta_cella.look_tancada"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.gavina_passadis.porta_cella.look"
+            }
+          ]
         }
       ]
     },
@@ -126,6 +147,27 @@
             "walkTo"
           ],
           "goTo": "gavina_hangar"
+        },
+        {
+          "verb": "look",
+          "if": {
+            "visited": "gavina_hangar"
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.gavina_passadis.porta_hangar.look_vist"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.gavina_passadis.porta_hangar.look"
+            }
+          ]
         }
       ]
     },
@@ -173,6 +215,27 @@
         "flag": "mira_salvada"
       },
       "interactions": [
+        {
+          "verb": [
+            "give",
+            "use"
+          ],
+          "item": "fitxa_mira",
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "sala.gavina_passadis.guardia.fitxa1"
+            },
+            {
+              "who": "guardia",
+              "text": "sala.gavina_passadis.guardia.fitxa2"
+            },
+            {
+              "who": "guardia",
+              "text": "sala.gavina_passadis.guardia.fitxa3"
+            }
+          ]
+        },
         {
           "verb": "talkTo",
           "dialogue": "guardia"

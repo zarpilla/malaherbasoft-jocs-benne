@@ -461,6 +461,174 @@
         "h": 109
       },
       "duration": 100
+    },
+    "capatas 22.aseprite": {
+      "frame": {
+        "x": 348,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
+    },
+    "capatas 23.aseprite": {
+      "frame": {
+        "x": 783,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
+    },
+    "capatas 24.aseprite": {
+      "frame": {
+        "x": 348,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
+    },
+    "capatas 25.aseprite": {
+      "frame": {
+        "x": 870,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
+    },
+    "capatas 26.aseprite": {
+      "frame": {
+        "x": 957,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
+    },
+    "capatas 27.aseprite": {
+      "frame": {
+        "x": 1044,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
+    },
+    "capatas 28.aseprite": {
+      "frame": {
+        "x": 1131,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
+    },
+    "capatas 29.aseprite": {
+      "frame": {
+        "x": 1218,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 87,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 87,
+        "h": 109
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -469,7 +637,7 @@
     "image": "capatas.png",
     "format": "RGBA8888",
     "size": {
-      "w": 783,
+      "w": 1305,
       "h": 109
     },
     "scale": "1",
@@ -520,6 +688,27 @@
         "name": "DormSenseSegell",
         "from": 18,
         "to": 21,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "Riu",
+        "from": 22,
+        "to": 25,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "Grata",
+        "from": 26,
+        "to": 27,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "Signa",
+        "from": 28,
+        "to": 29,
         "direction": "forward",
         "color": "#000000ff"
       }

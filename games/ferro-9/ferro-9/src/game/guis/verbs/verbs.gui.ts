@@ -4,7 +4,7 @@ import {
   gui, closeBtn, giveBtn, lookAtBtn, menuBtn, openBtn, pickUpBtn, pullBtn, pushBtn, talkToBtn, useBtn, verbLineText, canviaBtn,
 } from './verbs.ids';
 import { switchProtagonist } from '../../narrative/narrative.script';
-import { fromBenne, narrative } from '../../narrative/narrative';
+import { narrative } from '../../narrative/narrative';
 import config from '../../game-config.json';
 
 const buttons = new Map([
@@ -52,12 +52,16 @@ function frase(): string {
 
 // Els personatges, amb l'article i en minúscula («Parla amb el Cargol», «Mira el capatàs Tul»): el seu nom és també
 // el de qui parla, i per a la frase n'hi ha un altre (`ui.amb_article.<personatge>`; tasca 324).
+// Mentre la protagonista hi va i ho fa, el ratolí ja no hi és a sobre però la frase és la mateixa: per això es mira com
+// acaba la frase i no què hi ha sota el ratolí (tasca 533).
 function ambArticle(frase: string): string {
-  const hover = pointer.hover
-  if (hover?.kind !== 'character' || !hover.id || !hover.description || !frase.endsWith(hover.description)) return frase
-  const clau = `ui.amb_article.${fromBenne('characters', hover.id)}`
-  if (!narrative.i18n.has(clau)) return frase
-  return frase.slice(0, -hover.description.length) + narrative.t(clau)
+  for (const [id, c] of Object.entries(narrative.content.characters)) {
+    const nom = narrative.t(c.name)
+    const clau = `ui.amb_article.${id}`
+    if (!frase.endsWith(` ${nom}`) || !narrative.i18n.has(clau)) continue
+    return frase.slice(0, -nom.length) + narrative.t(clau)
+  }
+  return frase
 }
 
 function refresh() {

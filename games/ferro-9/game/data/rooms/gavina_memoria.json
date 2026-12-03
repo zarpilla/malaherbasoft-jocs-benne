@@ -171,7 +171,18 @@
             },
             {
               "who": "player",
-              "text": "sala.gavina_memoria.foto.vet2"
+              "text": "sala.gavina_memoria.foto.vet2",
+              "if": {
+                "flag": "vet_coneix_mira",
+                "is": false
+              }
+            },
+            {
+              "who": "player",
+              "text": "sala.gavina_memoria.foto.vet2_mira",
+              "if": {
+                "flag": "vet_coneix_mira"
+              }
             }
           ],
           "effects": [

@@ -390,11 +390,17 @@ def main():
     snore_empty = [capatas(0, False, zz=0), capatas(1, False, zz=1), capatas(1, False, zz=2), capatas(0, False, zz=3)]
     talk = [capatas(0, talk=True), capatas(0)]
     tags = [('IdleD', snore), ('TalkD', talk), ('IdleL', snore), ('TalkL', talk), ('IdleU', snore), ('TalkU', talk),
-            ('DormSenseSegell', snore_empty)]
+            ('DormSenseSegell', snore_empty),
+            # (529) el plomall al nas: riu abraçant el segell, i es grata el nas (i llavors el segell li cau); i, a l'Acte 2,
+            # signa adormit
+            ('Riu', [capatas(0, talk=True), capatas(2), capatas(0, talk=True), capatas(1)]),
+            ('Grata', [capatas(0, False, grata=0), capatas(0, False, grata=1)]),
+            ('Signa', [capatas(0, False, signa=0), capatas(0, False, signa=1)])]
     write('capatas', tags, (48, 60), {
         'walkSpeed': 40, 'walkToPoint': {'x': 52, 'y': 58}, 'talkPoint': {'x': 24, 'y': 0}, 'feet': {'x': 24, 'y': 58},
         'collider': {'points': [{'x': 8, 'y': 4}, {'x': 38, 'y': 4}, {'x': 38, 'y': 59}, {'x': 8, 'y': 59}]},
-        'animations': {t: {'loop': True, 'frameDuration': 600 if t != 'TalkD' and not t.startswith('Talk') else 160} for t, _ in tags},
+        'animations': {t: {'loop': True, 'frameDuration': 160 if t.startswith('Talk') or t in ('Riu', 'Grata') else 260 if t == 'Signa' else 600}
+                       for t, _ in tags},
         'defaultVerb': 'look',
     })
 
