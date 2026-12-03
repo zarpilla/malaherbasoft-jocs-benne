@@ -532,6 +532,36 @@ export function quitAfterSaving(leave: () => void) {
   tick()
 }
 
+/** Quan s'ha clicat «Surt» el primer cop (vegeu `quitOrConfirm`). */
+let quitArmedAt = 0
+const QUIT_CONFIRM_MS = 4000
+
+/**
+ * «Surt» del menú, en dos clics (tasca 671): el primer canvia el botó per la pregunta (`ui.menu.sortir_segur`, «Segur?
+ * Surt») i només un segon clic abans de 4 s crida `quit`. Si no hi torna, el botó torna a ser com era. Un joc sense
+ * aquest text surt al primer clic, com sempre.
+ */
+export function quitOrConfirm(button: { text: string }, quit: () => void) {
+  const key = 'ui.menu.sortir_segur'
+  const tornaAEstar = () => {
+    if (narrative.i18n.has('ui.menu.sortir')) button.text = narrative.i18n.t('ui.menu.sortir')
+  }
+  if (!narrative.i18n.has(key) || Date.now() - quitArmedAt < QUIT_CONFIRM_MS) {
+    quitArmedAt = 0
+    tornaAEstar()
+    quit()
+    return
+  }
+  quitArmedAt = Date.now()
+  button.text = narrative.i18n.t(key)
+  window.setTimeout(() => {
+    if (quitArmedAt && Date.now() - quitArmedAt >= QUIT_CONFIRM_MS) {
+      quitArmedAt = 0
+      tornaAEstar()
+    }
+  }, QUIT_CONFIRM_MS)
+}
+
 /** Qui vol saber que s'ha clicat «Comença» (la targeta «Com es juga», als jocs tàctils: vegeu controls.ts). */
 const enComencar: Array<() => void> = []
 
