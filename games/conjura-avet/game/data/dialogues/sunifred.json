@@ -167,7 +167,29 @@
           "id": "vi",
           "text": "dlg.sunifred.opt.vi",
           "silent": true,
-          "next": "vi"
+          "next": "vi",
+          "if": {
+            "flag": "vi_drogat",
+            "is": false
+          }
+        },
+        {
+          "id": "vi_d",
+          "text": "dlg.sunifred.opt.vi",
+          "silent": true,
+          "next": "vi_drogat",
+          "if": {
+            "all": [
+              {
+                "flag": "vi_drogat"
+              },
+              {
+                "flag": "sunifred_dorm",
+                "is": false
+              }
+            ]
+          },
+          "end": true
         },
         {
           "id": "adeu_c",
@@ -311,6 +333,86 @@
         {
           "who": "sunifred",
           "text": "dlg.sunifred.19"
+        }
+      ]
+    },
+    "vi_drogat": {
+      "lines": [
+        {
+          "who": "vet",
+          "text": "dlg.sunifred.13"
+        },
+        {
+          "who": "vet",
+          "text": "sala.cuina.22",
+          "stage": [
+            {
+              "prop": "sunifred_dorm",
+              "visible": false
+            },
+            {
+              "prop": "sunifred_dorm__davant_taula",
+              "visible": false
+            },
+            {
+              "who": "sunifred",
+              "anim": null
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "sunifred",
+              "anim": "BeuD",
+              "hold": 1.5
+            },
+            {
+              "who": "sunifred",
+              "anim": null
+            }
+          ]
+        },
+        {
+          "who": "sunifred",
+          "text": "sala.cuina.23",
+          "stageAfter": [
+            {
+              "who": "sunifred",
+              "anim": "BeuD",
+              "hold": 1.5
+            },
+            {
+              "who": "sunifred",
+              "anim": "BadallaD",
+              "hold": 1.3
+            },
+            {
+              "who": "sunifred",
+              "anim": "BeuD",
+              "hold": 1.3
+            },
+            {
+              "who": "sunifred",
+              "anim": "DormD"
+            },
+            {
+              "prop": "sunifred_dorm__davant_taula",
+              "visible": true
+            },
+            {
+              "prop": "sunifred_dorm",
+              "visible": true,
+              "hold": 0.8
+            }
+          ]
+        },
+        {
+          "who": "sunifred",
+          "text": "sala.cuina.25"
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "sunifred_dorm"
         }
       ]
     }
