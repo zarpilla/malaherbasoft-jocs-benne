@@ -23,7 +23,7 @@ export function getBenneRendererConfigFields(): Pick<
 > {
   return {
     type: Phaser.WEBGL,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#000000', // (negre: es veu fora dels límits d'una sala, p. ex. una escena centrada amb franges a dalt i a baix)
     pixelArt: true,
     roundPixels: true,
     antialias: false,

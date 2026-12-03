@@ -38,7 +38,7 @@ diff -ruN electron-builder.config.cjs electron-builder.config.cjs
 diff -ruN index.html index.html
 --- index.html
 +++ index.html
-@@ -1,12 +1,49 @@
+@@ -1,12 +1,50 @@
  <!doctype html>
 -<html lang="en">
 +<html lang="ca">
@@ -86,6 +86,7 @@ diff -ruN index.html index.html
 +      <span class="barra" aria-hidden="true"><i></i></span>
 +      <span class="text">Carregant</span>
 +    </div>
++    <!--benne:idiomes-->
      <div id="game-container"></div>
      <script type="module" src="/src/main.ts"></script>
    </body>
@@ -619,7 +620,7 @@ diff -ruN src/engine/bennescript/dialogs.ts src/engine/bennescript/dialogs.ts
 diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
 --- src/engine/bennescript/game.ts
 +++ src/engine/bennescript/game.ts
-@@ -30,16 +30,20 @@
+@@ -30,16 +30,21 @@
  import {
    readPersistedMusicSessionVolume,
    readPersistedSfxSessionVolume,
@@ -629,6 +630,7 @@ diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
 +  writePersistedVoiceSessionVolume,
  } from '../sound/audioGameState.js';
  import { tryGetBenneSoundManager } from '../sound/benneSoundRegistry.js';
++import { setBenneVoiceFolder } from '../sound/benneAudioCacheKeys.js';
 +import { loadVoice } from '../sound/benneVoiceLoader.js';
  import { getActionSentence } from '../verbs/actionSentence.js';
  import { inventoryItemLabel } from '../verbs/targetLabel.js';
@@ -640,7 +642,7 @@ diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
  import { registerAnyRoomHandler } from './globalHandlers.js';
  import { endHandler, runDetached, warnIfUntransformed } from './interactionContext.js';
  import type { ItemHandle, VerbHandle } from './handles.js';
-@@ -59,6 +63,11 @@
+@@ -59,6 +64,11 @@
  
  /** The running game (§4.16, §4.17). */
  export const game = {
@@ -652,7 +654,7 @@ diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
    /** True in the desktop (Electron) build, where `quit()` closes the window. */
    get isDesktop(): boolean {
      return getBenneEnvironment() === 'electron';
-@@ -70,6 +79,42 @@
+@@ -70,6 +80,47 @@
    },
  
    /**
@@ -683,6 +685,11 @@ diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
 +    }
 +  },
 +
++  /** Plays voices from this subfolder of `assets/audio/voice/` (one per language, `'en'`); `''` is the root. */
++  setVoiceFolder(folder: string): void {
++    setBenneVoiceFolder(folder);
++  },
++
 +  /**
 +   * Glowing threads from the player to some things of the room (prop, hotspot or character ids), for a few seconds:
 +   * a hint that points without words. Doesn't wait.
@@ -695,7 +702,7 @@ diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
     * Starts a fresh game: resets all state, then goes to `startRoom` (the configured starting room
     * by default). Ends the handler.
     */
-@@ -124,6 +169,11 @@
+@@ -124,6 +175,11 @@
      return activeRoomScene()?.isCutsceneActive() ?? false;
    },
  
@@ -707,7 +714,7 @@ diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
    /** Every room change, before the room is left. */
    onLeaveAnyRoom(handler: () => void): void {
      registerAnyRoomHandler('leave', handler);
-@@ -291,6 +341,25 @@
+@@ -291,6 +347,25 @@
      settingsChanged();
    },
  
@@ -733,7 +740,7 @@ diff -ruN src/engine/bennescript/game.ts src/engine/bennescript/game.ts
    /** How long speech lines stay up: a multiplier, 1 = as configured, 2 = twice as long. Same as `speech.durationMultiplier`. */
    get textSpeed(): number {
      return speechSettings.durationMultiplier;
-@@ -377,6 +446,21 @@
+@@ -377,6 +452,21 @@
      }
    },
  
@@ -1225,6 +1232,66 @@ diff -ruN src/engine/content/registerDialogDefinitions.ts src/engine/content/reg
    return true;
  }
  
+diff -ruN src/engine/content/resolveGameAssetUrl.ts src/engine/content/resolveGameAssetUrl.ts
+--- src/engine/content/resolveGameAssetUrl.ts
++++ src/engine/content/resolveGameAssetUrl.ts
+@@ -1,7 +1,7 @@
+ import {
+   benneMusicCacheKey,
+   benneSfxCacheKey,
+-  benneVoiceCacheKey,
++  benneVoiceFileCacheKey,
+ } from '../sound/benneAudioCacheKeys.js';
+ import { benneVideoCacheKey } from '../video/benneVideoCacheKeys.js';
+ 
+@@ -139,10 +139,18 @@
+   return file.slice(0, file.lastIndexOf('.'));
+ }
+ 
+-function groupAudioByStem(urlMap: Record<string, string>): Map<string, string[]> {
++/** Voices keep their subfolder (the language), so the same line in two languages doesn't collide: `en/vet123`. */
++function voiceFileFromGlobKey(globKey: string): string {
++  return globKey.slice(globKey.indexOf('/audio/voice/') + '/audio/voice/'.length).replace(/\.[^.]+$/, '');
++}
++
++function groupAudioByStem(
++  urlMap: Record<string, string>,
++  stemOf: (globKey: string) => string | null = stemFromAudioGlobKey,
++): Map<string, string[]> {
+   const byStem = new Map<string, Set<string>>();
+   for (const [globKey, rawUrl] of Object.entries(urlMap)) {
+-    const stem = stemFromAudioGlobKey(globKey);
++    const stem = stemOf(globKey);
+     if (stem == null || stem.length === 0) {
+       continue;
+     }
+@@ -164,7 +172,7 @@
+  * Entries for {@link import('../sound/queueBenneAudioBoot.js').queueBenneAudioForBootLoader}.
+  * Keys match {@link import('../sound/benneAudioCacheKeys.js').benneSfxCacheKey} /
+  * {@link import('../sound/benneAudioCacheKeys.js').benneMusicCacheKey} /
+- * {@link import('../sound/benneAudioCacheKeys.js').benneVoiceCacheKey}.
++ * {@link import('../sound/benneAudioCacheKeys.js').benneVoiceFileCacheKey}.
+  */
+ export function getBenneAudioBootEntries(): {
+   sfx: BenneAudioBootEntry[];
+@@ -173,7 +181,7 @@
+ } {
+   const sfxGrouped = groupAudioByStem(sfxAudioUrls);
+   const musicGrouped = groupAudioByStem(musicAudioUrls);
+-  const voiceGrouped = groupAudioByStem(voiceAudioUrls);
++  const voiceGrouped = groupAudioByStem(voiceAudioUrls, voiceFileFromGlobKey);
+ 
+   const sfx: BenneAudioBootEntry[] = [];
+   for (const [stem, urls] of sfxGrouped) {
+@@ -189,7 +197,7 @@
+ 
+   const voice: BenneAudioBootEntry[] = [];
+   for (const [stem, urls] of voiceGrouped) {
+-    voice.push({ cacheKey: benneVoiceCacheKey(stem), urls });
++    voice.push({ cacheKey: benneVoiceFileCacheKey(stem), urls });
+   }
+   voice.sort((a, b) => a.cacheKey.localeCompare(b.cacheKey));
+ 
 diff -ruN src/engine/dialog/dialogChoiceGuiRuntime.ts src/engine/dialog/dialogChoiceGuiRuntime.ts
 --- src/engine/dialog/dialogChoiceGuiRuntime.ts
 +++ src/engine/dialog/dialogChoiceGuiRuntime.ts
@@ -1349,6 +1416,18 @@ diff -ruN src/engine/directionalCharacterAnimation.ts src/engine/directionalChar
      }
    }
  }
+diff -ruN src/engine/gameConfig.ts src/engine/gameConfig.ts
+--- src/engine/gameConfig.ts
++++ src/engine/gameConfig.ts
+@@ -23,7 +23,7 @@
+ > {
+   return {
+     type: Phaser.WEBGL,
+-    backgroundColor: '#1a1a2e',
++    backgroundColor: '#000000', // (negre: es veu fora dels límits d'una sala, p. ex. una escena centrada amb franges a dalt i a baix)
+     pixelArt: true,
+     roundPixels: true,
+     antialias: false,
 diff -ruN src/engine/gameState/GameStateManager.ts src/engine/gameState/GameStateManager.ts
 --- src/engine/gameState/GameStateManager.ts
 +++ src/engine/gameState/GameStateManager.ts
@@ -1531,7 +1610,15 @@ diff -ruN src/engine/gameState/GameStateManager.ts src/engine/gameState/GameStat
 diff -ruN src/engine/gui/GuiRuntime.ts src/engine/gui/GuiRuntime.ts
 --- src/engine/gui/GuiRuntime.ts
 +++ src/engine/gui/GuiRuntime.ts
-@@ -48,7 +48,7 @@
+@@ -23,6 +23,7 @@
+ } from './guiSliderRuntime.js';
+ import {
+   BENNE_GUI_BUTTON_DATA_KEY,
++  BENNE_GUI_BUTTON_LABEL_DATA_KEY,
+   BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY,
+   benneGuiButtonReadEnabled,
+   type BenneGuiButtonSetEnabledFn,
+@@ -48,7 +49,7 @@
    type BenneGuiListBoxSetRowTextFn,
    type BenneGuiListBoxSetSelectedIndexFn,
  } from './guiListBoxRuntime.js';
@@ -1540,7 +1627,7 @@ diff -ruN src/engine/gui/GuiRuntime.ts src/engine/gui/GuiRuntime.ts
  
  /**
   * One GUI control's live Phaser object, with the operations scripts use on it. Every operation is
-@@ -108,6 +108,10 @@
+@@ -108,6 +109,10 @@
      } else {
        go.visible = visible;
      }
@@ -1551,7 +1638,22 @@ diff -ruN src/engine/gui/GuiRuntime.ts src/engine/gui/GuiRuntime.ts
    }
  
    setAlpha(alpha: number): void {
-@@ -161,6 +165,29 @@
+@@ -124,10 +129,12 @@
+     if (go instanceof Phaser.GameObjects.BitmapText || go instanceof Phaser.GameObjects.Text) {
+       return go;
+     }
+-    return null;
++    // Own change: a button's text is its label.
++    const label: unknown = go.getData(BENNE_GUI_BUTTON_LABEL_DATA_KEY);
++    return label instanceof Phaser.GameObjects.BitmapText ? label : null;
+   }
+ 
+-  /** **`text`** controls (`BitmapText` / `Text`). Throws if this control is not text-backed. */
++  /** **`text`** controls (`BitmapText` / `Text`) and buttons (their label). Throws if this control is not text-backed. */
+   get text(): string {
+     const textInput = this.tryGetTextInputContainer();
+     if (textInput) {
+@@ -161,6 +168,29 @@
      }
    }
  
@@ -1620,15 +1722,17 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    GAME_STATE_ACTIVE_PLAYER_CHARACTER_CHANGED_EVENT,
    GAME_STATE_INVENTORY_CHANGED_EVENT,
    GAME_STATE_REPLACED_EVENT,
-@@ -107,6 +111,7 @@
+@@ -106,7 +110,9 @@
+   BENNE_GUI_BUTTON_ID_DATA_KEY,
    type BenneGuiButtonIdData,
    BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY,
++  BENNE_GUI_BUTTON_LABEL_DATA_KEY,
    BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY,
 +  BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY,
    benneGuiButtonReadEnabled,
    type BenneGuiButtonSetEnabledFn,
  } from './guiButtonRuntime.js';
-@@ -117,7 +122,8 @@
+@@ -117,7 +123,8 @@
    shouldDropActiveInventoryOnUse,
  } from '../verbs/dispatchInventoryVerb';
  import { getEffectiveInputProfile } from '../verbs/verbConfig';
@@ -1638,7 +1742,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  import { inventoryItemLabel } from '../verbs/targetLabel';
  import {
    getAsepriteSpriteSourceInset,
-@@ -139,6 +145,9 @@
+@@ -139,6 +146,9 @@
  /** Cell stroke for `grid` controls when `debug.showGuiOutlines` is true. */
  const DEBUG_GUI_GRID_CELL_STROKE = 0xffcc66;
  
@@ -1648,7 +1752,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  const manifest = gameFontsManifest as GameFontsManifest;
  
  /** Renders above the room stack (`RoomScene` assigns sequential depths from `ROOM_STACK_DEPTH_BASE`). */
-@@ -154,7 +163,7 @@
+@@ -154,7 +164,7 @@
   * Minimum gap between Speaking Text (primary line + outline clones) and the internal canvas edges when using
   * {@link GuiOverlayHandle.setPrimaryScreenPositionBottomCenter}.
   */
@@ -1657,7 +1761,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  
  function unionOutlinedBitmapTextScreenBounds(main: Phaser.GameObjects.BitmapText): {
    left: number;
-@@ -848,6 +857,9 @@
+@@ -848,6 +858,9 @@
    const z = c.zIndex ?? 0;
    const d = baseDepth + z;
    const overlayVisible = startVisible && c.visible !== false;
@@ -1667,7 +1771,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    const bgAnchor = guiSpriteAnchorOrDefault(c.backgroundAnchor);
    const bgOffX = c.backgroundOffsetX ?? 0;
    const bgOffY = c.backgroundOffsetY ?? 0;
-@@ -872,7 +884,7 @@
+@@ -872,7 +885,7 @@
      const rect = scene.add.rectangle(w / 2, h / 2, w, h, hexStringToTint(defaultBgColor));
      rect.setDepth(GUI_BUTTON_BG_DEPTH);
      rect.setScrollFactor(0, 0);
@@ -1676,7 +1780,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
      placeGuiButtonBackgroundRectLocal(rect, bgAnchor, w, h, worldTL, bgOffX, bgOffY);
      hitTarget.add(rect);
      bg = rect;
-@@ -884,7 +896,7 @@
+@@ -884,7 +897,7 @@
      if (!tryApplyGuiSheetTag(scene, sprite, guiTextureKey, defaultBgTag, gui.id)) {
        sprite.destroy();
      } else {
@@ -1685,7 +1789,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        if (import.meta.env.DEV) {
          warnDevIfAsepriteJsonMissingSpriteSourceSize(
            sprite.frame,
-@@ -925,12 +937,12 @@
+@@ -925,12 +938,12 @@
        }
      }
      bt.setScrollFactor(0, 0);
@@ -1700,7 +1804,15 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        GUI_BUTTON_OUTLINE_DEPTH_BELOW_LABEL,
      );
      for (const o of outs) {
-@@ -997,7 +1009,7 @@
+@@ -940,6 +953,7 @@
+     bt.setDepth(GUI_BUTTON_LABEL_DEPTH);
+     hitTarget.add(bt);
+     label = bt;
++    hitTarget.setData(BENNE_GUI_BUTTON_LABEL_DATA_KEY, bt);
+   } else if (c.font.trim().length > 0) {
+     console.warn(`[Benne] GUI button "${c.id}": unknown or unloaded font "${c.font}".`);
+   }
+@@ -997,7 +1011,7 @@
    };
  
    const syncButtonChromeAlpha = (a: number): void => {
@@ -1709,7 +1821,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
      bg?.setAlpha(a);
      label?.setAlpha(a);
      for (const lo of labelOutlines) {
-@@ -1368,11 +1380,16 @@
+@@ -1368,11 +1382,16 @@
      wireBenneGuiAsepriteTrimmedPlacementAfterFrameChanges(sprite);
    }
    /** Opaque pixels block room input unless a higher-priority GUI widget occupies the pointer (see defer list). */
@@ -1730,7 +1842,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    const cid = c.id?.trim();
    if (cid) {
      controlsById.set(cid, sprite);
-@@ -1602,12 +1619,17 @@
+@@ -1602,12 +1621,17 @@
   * Rebuilds all children of `panel` (backdrop + slot rows) for the current inventory slice starting at
   * `scrollState.offset` (row-major: slot `(r,c)` shows item index `offset + r * cols + c`).
   */
@@ -1749,7 +1861,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    startVisible: boolean,
    invPointerCtx: InventoryPanelPointerContext | undefined,
    /**
-@@ -1649,22 +1671,9 @@
+@@ -1649,22 +1673,9 @@
      /* e.g. GUI preview without GameStateManager on game.registry */
    }
  
@@ -1774,7 +1886,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  
    const bgTag = c.backgroundTag?.trim() ?? '';
    const panelBgOffX = c.backgroundOffsetX ?? 0;
-@@ -1742,6 +1751,15 @@
+@@ -1742,6 +1753,15 @@
  
        if (invIndex < inventoryItems.length) {
          const entry = inventoryItems[invIndex]!;
@@ -1790,7 +1902,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
          const defRaw = getInventoryDefinition(entry.id);
          const def = defRaw as InventoryItemData | undefined;
          const iconTag =
-@@ -1841,8 +1859,8 @@
+@@ -1841,8 +1861,8 @@
          }
          slotContainer.setData('benneInventorySlot', true);
          slotContainer.setData('benneInventoryItemId', itemId);
@@ -1801,7 +1913,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
              return;
            }
            if (invPointerCtx.isInputSuppressed()) {
-@@ -1853,6 +1871,17 @@
+@@ -1853,6 +1873,17 @@
            }
            const profile = getEffectiveInputProfile(getGameSettings());
            const manager = resolveGameStateManager(scene.game);
@@ -1819,7 +1931,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
            const invDef = getInventoryDefinition(itemId) as InventoryItemData | undefined;
            const resolution = resolvePointerVerbForInventoryItem(
              pointer,
-@@ -1860,6 +1889,7 @@
+@@ -1860,6 +1891,7 @@
              { defaultVerb: invDef?.defaultVerb },
              manager.getActiveVerb(),
              manager.getActiveInventoryItemId(),
@@ -1827,7 +1939,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
            );
            if (resolution.kind === 'none') {
              return;
-@@ -1915,7 +1945,8 @@
+@@ -1915,7 +1947,8 @@
                manager.clearActiveVerb();
              });
            }
@@ -1837,7 +1949,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        }
  
        panel.add(slotContainer);
-@@ -2007,6 +2038,9 @@
+@@ -2007,6 +2040,9 @@
    // every side. Deriving bottom padding from the placeholder's bottom is unreliable — if the
    // placeholder is short it inflates the gap, and if it overflows the panel it collapses to 0.
    const authoredPadBottom = authoredPadTop;
@@ -1847,7 +1959,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
  
    return (text: string): void => {
      syncOutlinedGuiBitmapTextAll(textLine, text);
-@@ -2017,19 +2051,61 @@
+@@ -2017,19 +2053,61 @@
  
      tryResizeGuiNineSlicePanel(bgRt, newBgW, newBgH);
  
@@ -1915,7 +2027,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    const depth = options?.depth ?? GUI_TEXT_OVERLAY_DEPTH;
    const startVisible = options?.startVisible ?? false;
    const placeholder = options?.emptyTextPlaceholder;
-@@ -2087,7 +2163,7 @@
+@@ -2087,7 +2165,7 @@
  
    const controls = gui.controls ?? [];
    const buttonIds = collectGuiButtonIds(controls);
@@ -1924,7 +2036,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
    const invScrollStateByControlIndex = new Map<number, InvScrollState>();
    const buttonPreEmitById = new Map<string, Array<() => void>>();
  
-@@ -2150,7 +2226,7 @@
+@@ -2150,7 +2228,7 @@
      if (c.type !== 'inventoryPanel' || !inventoryPanelScrollConfigured(c, buttonIds)) {
        continue;
      }
@@ -1933,7 +2045,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
      invScrollStateByControlIndex.set(i, st);
      const step = c.scrollDirection === 'horizontal' ? 1 : c.cols;
      appendPreEmitForButtonId(buttonPreEmitById, c.forwardButton!, () => {
-@@ -2192,7 +2268,40 @@
+@@ -2192,7 +2270,40 @@
          panel.setPosition(px, py);
        }
        const scrollSt = invScrollStateByControlIndex.get(i);
@@ -1975,7 +2087,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        const refreshInventoryPanel = (): void => {
          fillInventoryPanelContent(
            panel,
-@@ -2205,14 +2314,41 @@
+@@ -2205,14 +2316,41 @@
            panelAnchorInRoot,
            isBehindVisibleModal,
          );
@@ -2021,7 +2133,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
        const shouldRefreshForCharacterBag = (changedCharacterId: string): boolean => {
          if (boundCharacterId != null) {
            return changedCharacterId === boundCharacterId;
-@@ -2228,6 +2364,7 @@
+@@ -2228,6 +2366,7 @@
          if (typeof p.characterId === 'string' && !shouldRefreshForCharacterBag(p.characterId)) {
            return;
          }
@@ -2029,7 +2141,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
          refreshInventoryPanel();
        };
        const onInventoryAnimationVariable = (payload: unknown): void => {
-@@ -2238,15 +2375,20 @@
+@@ -2238,15 +2377,20 @@
        };
        const onActivePlayerChanged = (): void => {
          if (boundCharacterId == null) {
@@ -2050,7 +2162,7 @@ diff -ruN src/engine/gui/buildGuiOverlay.ts src/engine/gui/buildGuiOverlay.ts
          gameEvents.off(GAME_STATE_REPLACED_EVENT, onGameStateInventory);
          gameEvents.off(GAME_STATE_VARIABLE_CHANGED_EVENT, onInventoryAnimationVariable);
          gameEvents.off(GAME_STATE_ACTIVE_PLAYER_CHARACTER_CHANGED_EVENT, onActivePlayerChanged);
-@@ -2680,6 +2822,11 @@
+@@ -2680,6 +2824,11 @@
      ...guiListBoxes.map((lb) => lb.hitTarget as Phaser.GameObjects.GameObject),
    ]);
  
@@ -2267,12 +2379,15 @@ diff -ruN src/engine/gui/buildGuiSlider.ts src/engine/gui/buildGuiSlider.ts
 diff -ruN src/engine/gui/guiButtonRuntime.ts src/engine/gui/guiButtonRuntime.ts
 --- src/engine/gui/guiButtonRuntime.ts
 +++ src/engine/gui/guiButtonRuntime.ts
-@@ -11,6 +11,9 @@
+@@ -11,6 +11,12 @@
  export const BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY = 'benneGuiButtonSetEnabled';
  export const BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY = 'benneGuiButtonReadEnabled';
  
 +/** Opacity the button rests at (1 by default), multiplied by that of its visual state (see the inventory arrows). */
 +export const BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY = 'benneGuiButtonRestAlpha';
++
++/** Own change: the button's label (`BitmapText`), so scripts can change its `.text` (the language switch). */
++export const BENNE_GUI_BUTTON_LABEL_DATA_KEY = 'benneGuiButtonLabel';
 +
  export type BenneGuiButtonSetEnabledFn = (enabled: boolean) => void;
  
@@ -5766,6 +5881,31 @@ diff -ruN src/engine/sound/audioGameState.ts src/engine/sound/audioGameState.ts
  }
  
  /**
+diff -ruN src/engine/sound/benneAudioCacheKeys.ts src/engine/sound/benneAudioCacheKeys.ts
+--- src/engine/sound/benneAudioCacheKeys.ts
++++ src/engine/sound/benneAudioCacheKeys.ts
+@@ -8,7 +8,19 @@
+   return `benne:music:${stem}`;
+ }
+ 
+-/** Phaser loader / cache key for one voice stem under `assets/audio/voice/`. */
++/** Phaser loader / cache key for one voice file under `assets/audio/voice/`, by its path without extension (`en/vet123`). */
++export function benneVoiceFileCacheKey(file: string): string {
++  return `benne:voice:${file}`;
++}
++
++let voiceFolder = '';
++
++/** The subfolder of `assets/audio/voice/` voices play from: one per language (`'en'`), or `''` for the root. */
++export function setBenneVoiceFolder(folder: string): void {
++  voiceFolder = folder;
++}
++
++/** Cache key for one voice stem, in the current voice folder. */
+ export function benneVoiceCacheKey(stem: string): string {
+-  return `benne:voice:${stem}`;
++  return benneVoiceFileCacheKey(voiceFolder ? `${voiceFolder}/${stem}` : stem);
+ }
 diff -ruN src/engine/sound/benneSoundTypes.ts src/engine/sound/benneSoundTypes.ts
 --- src/engine/sound/benneSoundTypes.ts
 +++ src/engine/sound/benneSoundTypes.ts
@@ -5784,7 +5924,7 @@ diff -ruN src/engine/sound/benneSoundTypes.ts src/engine/sound/benneSoundTypes.t
 diff -ruN src/engine/sound/benneVoiceLoader.ts src/engine/sound/benneVoiceLoader.ts
 --- src/engine/sound/benneVoiceLoader.ts
 +++ src/engine/sound/benneVoiceLoader.ts
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,145 @@
 +import * as Phaser from 'phaser';
 +import { getBenneAudioBootEntries } from '../content/resolveGameAssetUrl.js';
 +import { benneVoiceCacheKey } from './benneAudioCacheKeys.js';
@@ -5797,6 +5937,43 @@ diff -ruN src/engine/sound/benneVoiceLoader.ts src/engine/sound/benneVoiceLoader
 +
 +let voiceUrls: Map<string, string[]> | null = null;
 +const loading = new Map<string, Promise<boolean>>();
++
++/**
++ * In a build, voices come in packs (`vite-plugin-benne-voices.ts`): a URL is `<pack>#bytes=<first>-<last>`, and only
++ * that slice is requested. A server that ignores `Range` answers with the whole pack: it is kept, and the next slices
++ * come from it. The first request to each pack finds out which of the two it is; the others wait for it.
++ */
++const packs = new Map<string, Promise<ArrayBuffer | null>>();
++
++export async function fetchVoiceSlice(url: string): Promise<ArrayBuffer> {
++  const [, pack, first, last] = /^(.*)#bytes=(\d+)-(\d+)$/.exec(url)!;
++  const start = Number(first);
++  const end = Number(last) + 1;
++  const request = async (): Promise<{ slice: ArrayBuffer; whole: ArrayBuffer | null }> => {
++    const res = await fetch(pack!, { headers: { Range: `bytes=${first}-${last}` } });
++    if (!res.ok) {
++      throw new Error(`Voice pack ${pack}: HTTP ${res.status}`);
++    }
++    const data = await res.arrayBuffer();
++    const whole = res.status === 206 ? null : data;
++    const slice = whole ? whole.slice(start, end) : data;
++    if (slice.byteLength !== end - start) {
++      throw new Error(`Voice pack ${pack}: got ${slice.byteLength} bytes of ${end - start}`);
++    }
++    return { slice, whole };
++  };
++  const known = packs.get(pack!);
++  if (known) {
++    const whole = await known;
++    return whole ? whole.slice(start, end) : (await request()).slice;
++  }
++  const probe = request();
++  const whole = probe.then((r) => r.whole);
++  packs.set(pack!, whole);
++  // A failed probe says nothing about the server: the next line tries again.
++  whole.catch(() => packs.delete(pack!));
++  return (await probe).slice;
++}
 +
 +function bundledVoices(): Map<string, string[]> {
 +  voiceUrls ??= new Map(getBenneAudioBootEntries().voice.map((e) => [e.cacheKey, [...e.urls]]));
@@ -5826,7 +6003,33 @@ diff -ruN src/engine/sound/benneVoiceLoader.ts src/engine/sound/benneVoiceLoader
 +  if (pending) {
 +    return pending;
 +  }
-+  const promise = new Promise<boolean>((resolve) => {
++  const promise = urls[0]!.includes('#bytes=') ? loadPackedVoice(scene, key, urls[0]!) : loadVoiceFile(scene, key, urls);
++  loading.set(key, promise);
++  void promise.finally(() => loading.delete(key));
++  return promise;
++}
++
++async function loadPackedVoice(scene: Phaser.Scene, key: string, url: string): Promise<boolean> {
++  let blobUrl: string;
++  try {
++    blobUrl = URL.createObjectURL(new Blob([await fetchVoiceSlice(url)], { type: 'audio/mpeg' }));
++  } catch (err) {
++    console.warn('[Benne] voice:', err);
++    return false;
++  }
++  try {
++    // The scene may have shut down during the download: its loader would never finish.
++    if (scene.sys.settings.status >= Phaser.Scenes.SHUTDOWN) {
++      return false;
++    }
++    return await loadVoiceFile(scene, key, [blobUrl]);
++  } finally {
++    URL.revokeObjectURL(blobUrl);
++  }
++}
++
++function loadVoiceFile(scene: Phaser.Scene, key: string, urls: string[]): Promise<boolean> {
++  return new Promise<boolean>((resolve) => {
 +    const load = scene.load;
 +    const completeEvent = `${Phaser.Loader.Events.FILE_KEY_COMPLETE}audio-${key}`;
 +    let settled = false;
@@ -5838,7 +6041,6 @@ diff -ruN src/engine/sound/benneVoiceLoader.ts src/engine/sound/benneVoiceLoader
 +      load.off(completeEvent, onComplete);
 +      load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, onError);
 +      scene.events.off(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
-+      loading.delete(key);
 +      resolve(ok && scene.game.cache.audio.has(key));
 +    };
 +    const onComplete = (): void => settle(true);
@@ -5856,8 +6058,6 @@ diff -ruN src/engine/sound/benneVoiceLoader.ts src/engine/sound/benneVoiceLoader
 +      load.start();
 +    }
 +  });
-+  loading.set(key, promise);
-+  return promise;
 +}
 +
 +/** {@link loadVoice}, but gives up (resolves `false`) after `maxMs`; the download goes on for the next time. */
@@ -6622,21 +6822,26 @@ diff -ruN src/types/room.ts src/types/room.ts
 diff -ruN vite.config.ts vite.config.ts
 --- vite.config.ts
 +++ vite.config.ts
-@@ -1,20 +1,83 @@
+@@ -1,20 +1,136 @@
  import path from 'node:path';
  import fs from 'node:fs';
++import { execFileSync } from 'node:child_process';
  import { fileURLToPath } from 'node:url';
 -import { defineConfig } from 'vite';
 +import { defineConfig, type Plugin } from 'vite';
  import { benneGenerateGameIdsPlugin } from './vite-plugin-bennegame-ids';
  import { benneScriptPlugin } from './vite-plugin-bennescript';
++import { benneVoicePacksPlugin } from './vite-plugin-benne-voices';
  
  const dir = path.dirname(fileURLToPath(import.meta.url));
  const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')) as {
    name?: string;
 -  benne?: { displayName?: string };
 +  version?: string;
-+  benne?: { displayName?: string; description?: string; url?: string; colors?: Record<string, string> };
++  benne?: {
++    displayName?: string; description?: string; url?: string; colors?: Record<string, string>;
++    idiomes?: Record<string, { displayName: string; carregant: string }>;
++  };
  };
  const slug = (pkg.name || 'benne-game').replace(/[^a-zA-Z0-9-]+/g, '-').replace(/^-|-$/g, '');
  const displayName = pkg.benne?.displayName?.trim() || slug.split('-').map(
@@ -6682,6 +6887,54 @@ diff -ruN vite.config.ts vite.config.ts
 +}
 +
 +/**
++ * La pantalla de càrrega en els altres idiomes del joc (`idiomes` al bloc `benne` del package.json): el nom i
++ * «Carregant». Surt abans que el JavaScript del joc, i per això tria l'idioma aquí mateix, amb el mateix ordre que
++ * `adapters/benne/runtime/idioma.ts` (`?lang=`, la tria desada, el navegador). Si el canvies allà, canvia'l aquí.
++ */
++function loadingLanguages(): string {
++  const idiomes = pkg.benne?.idiomes;
++  if (!idiomes || !Object.keys(idiomes).length) return '';
++  // La clau on `idioma.ts` desa la tria porta l'id del contingut, no el nom del projecte
++  const mapping = path.join(dir, 'src/game/narrative/mapping.generated.json');
++  const id = fs.existsSync(mapping) ? (JSON.parse(fs.readFileSync(mapping, 'utf8')) as { id?: string }).id : undefined;
++  const dades = JSON.stringify({ ca: null, ...idiomes }).replace(/</g, '\\u003c');
++  return `<script>(function () {
++      var t = ${dades}, desat = null;
++      try { desat = localStorage.getItem('benne-idioma:${id ?? 'joc'}'); } catch (e) {}
++      var codis = [new URLSearchParams(location.search).get('lang'), desat, navigator.language];
++      for (var i = 0; i < codis.length; i++) {
++        var c = (codis[i] || '').trim().toLowerCase().split(/[-_]/)[0];
++        if (!Object.prototype.hasOwnProperty.call(t, c)) continue;
++        if (!t[c]) return;
++        document.documentElement.lang = c;
++        document.querySelector('#carregant .nom').textContent = t[c].displayName;
++        document.querySelector('#carregant .text').textContent = t[c].carregant;
++        return;
++      }
++    })();</script>`;
++}
++
++/**
++ * La versió del joc, `game.version`: el major i el menor del `version` del package.json (p. ex. 0.9) i, com a
++ * tercer número, els commits que han tocat el joc (games/<joc>/) o el que comparteixen tots (packages/, adapters/).
++ * Puja sola a cada commit que el canvia, sense haver d'editar res. Sense git (o amb un clon superficial, que no
++ * té tota la història), es queda el `version` del package.json tal com és.
++ */
++function gameVersion(): string {
++  const base = pkg.version ?? '0.0.0';
++  const [major = '0', minor = '0'] = base.split('.');
++  try {
++    const git = (args: string[]) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
++    if (git(['rev-parse', '--is-shallow-repository']) === 'true') return base;
++    const root = git(['rev-parse', '--show-toplevel']);
++    const count = git(['rev-list', '--count', 'HEAD', '--', path.dirname(dir), path.join(root, 'packages'), path.join(root, 'adapters')]);
++    return /^\d+$/.test(count) ? `${major}.${minor}.${count}` : base;
++  } catch {
++    return base;
++  }
++}
++
++/**
 + * El motor és compartit (packages/benne) i aquí n'hi ha una còpia (`npm run motor`). Amb `npm run dev`,
 + * cada fitxer del motor que canvia es torna a copiar, i Vite el recarrega com qualsevol altre.
 + */
@@ -6708,12 +6961,12 @@ diff -ruN vite.config.ts vite.config.ts
  
  /**
   * Phaser publishes `browser` → UMD (`phaser.js`) and `module` → ESM (`phaser.esm.js`).
-@@ -24,13 +87,21 @@
+@@ -24,13 +140,22 @@
    // Allow itch.io and other static hosts to serve a game under a generated subdirectory.
    base: './',
    // BENNE Play and the editor previews merge this config, so they get the BenneScript transform too.
 -  plugins: [benneGenerateGameIdsPlugin(), benneScriptPlugin(), {
-+  plugins: [benneMotorSyncPlugin(), benneGenerateGameIdsPlugin(), benneScriptPlugin(), {
++  plugins: [benneMotorSyncPlugin(), benneGenerateGameIdsPlugin(), benneScriptPlugin(), benneVoicePacksPlugin(dir), {
      name: 'benne-game-page',
 -    transformIndexHtml(html: string) {
 -      return html.replace(/<title>[^<]*<\/title>/, `<title>${displayName.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>`)
@@ -6727,6 +6980,7 @@ diff -ruN vite.config.ts vite.config.ts
 +      return html.replace(/<title>[^<]*<\/title>/, `<title>${titol.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>${meta}`)
 +        .replace('<!--benne:nom-->', attr(displayName))                  // la pantalla de càrrega
 +        .replace('<!--benne:colors-->', loadingColors())
++        .replace('<!--benne:idiomes-->', () => loadingLanguages())
 +        // Sense icona pròpia del joc, es queda el favicon de Mala Herba Soft (public/favicon.*)
 +        .replace(/<link rel="icon"[^>]*\/>(\s*<link rel="icon"[^>]*\/>)*/, (m) => iconExists
            ? '<link rel="icon" type="image/png" href="./src/game/assets/images/icon.png" />'
@@ -6735,7 +6989,7 @@ diff -ruN vite.config.ts vite.config.ts
      },
    }],
    resolve: {
-@@ -41,6 +112,12 @@
+@@ -41,6 +166,12 @@
        '@game': path.join(dir, 'src/game/game.ids.ts'),
      },
    },
@@ -6743,7 +6997,7 @@ diff -ruN vite.config.ts vite.config.ts
 +  define: {
 +    'import.meta.env.VITE_BENNE_GAME_ID': JSON.stringify(slug),
 +    // La versió del joc (camp `version` del package.json), per a `game.version`.
-+    'import.meta.env.VITE_BENNE_GAME_VERSION': JSON.stringify(pkg.version ?? '0.0.0'),
++    'import.meta.env.VITE_BENNE_GAME_VERSION': JSON.stringify(gameVersion()),
 +  },
    build: {
      chunkSizeWarningLimit: 2000,
