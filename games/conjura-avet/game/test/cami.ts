@@ -32,6 +32,7 @@ export function acte1(p: Jugador, n: Narrative) {
   // La plaça: totes dues.
   p.do('walkTo', 'carrer');
   expect(p.room).toBe('placa_sant_pol');
+  p.do('look', 'queixa'); // el saig no la deixa llegir: d'aquí surt el pla de la campana
   p.do('look', 'campanar');
   p.talk('sanca', 'canem', 'tracte', 'adeu');
   p.switchTo('iri');
