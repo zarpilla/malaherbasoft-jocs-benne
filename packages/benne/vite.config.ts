@@ -1,5 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { benneGenerateGameIdsPlugin } from './vite-plugin-bennegame-ids';
@@ -53,6 +54,26 @@ function loadingColors(): string {
     .filter(([k, v]) => /^[a-z0-9]+$/.test(k) && /^#[0-9a-fA-F]{3,8}$/.test(v))
     .map(([k, v]) => `--${k}: ${v};`).join(' ');
   return vars ? `<style>:root { ${vars} }</style>` : '';
+}
+
+/**
+ * La versió del joc, `game.version`: el major i el menor del `version` del package.json (p. ex. 0.9) i, com a
+ * tercer número, els commits que han tocat el joc (games/<joc>/) o el que comparteixen tots (packages/, adapters/).
+ * Puja sola a cada commit que el canvia, sense haver d'editar res. Sense git (o amb un clon superficial, que no
+ * té tota la història), es queda el `version` del package.json tal com és.
+ */
+function gameVersion(): string {
+  const base = pkg.version ?? '0.0.0';
+  const [major = '0', minor = '0'] = base.split('.');
+  try {
+    const git = (args: string[]) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (git(['rev-parse', '--is-shallow-repository']) === 'true') return base;
+    const root = git(['rev-parse', '--show-toplevel']);
+    const count = git(['rev-list', '--count', 'HEAD', '--', path.dirname(dir), path.join(root, 'packages'), path.join(root, 'adapters')]);
+    return /^\d+$/.test(count) ? `${major}.${minor}.${count}` : base;
+  } catch {
+    return base;
+  }
 }
 
 /**
@@ -117,7 +138,7 @@ export default defineConfig({
   define: {
     'import.meta.env.VITE_BENNE_GAME_ID': JSON.stringify(slug),
     // La versió del joc (camp `version` del package.json), per a `game.version`.
-    'import.meta.env.VITE_BENNE_GAME_VERSION': JSON.stringify(pkg.version ?? '0.0.0'),
+    'import.meta.env.VITE_BENNE_GAME_VERSION': JSON.stringify(gameVersion()),
   },
   build: {
     chunkSizeWarningLimit: 2000,
