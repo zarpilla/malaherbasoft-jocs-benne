@@ -1169,19 +1169,9 @@
   "key": "dlg.barril.iri.1.sola",
   "who": "iri"
  },
- "iri1406522655": {
-  "hash": "d5a3aac2f60cb3af",
-  "key": "sala.cantimplora_bodega.motor.9",
-  "who": "iri"
- },
  "iri1408121818": {
   "hash": "a3b21e43b981fd0f",
   "key": "sala.cantimplora_bodega.carrega.4",
-  "who": "iri"
- },
- "iri1408364489": {
-  "hash": "8398ce108fa5b5bb",
-  "key": "dlg.grua.no_baix",
   "who": "iri"
  },
  "iri1408469565": {
@@ -1517,11 +1507,6 @@
  "iri1674229497": {
   "hash": "c5b364e5efd11083",
   "key": "ui.defecte.look.iri.3",
-  "who": "iri"
- },
- "iri1676595655": {
-  "hash": "bd693db93f405fe6",
-  "key": "dlg.grua.ja_avall",
   "who": "iri"
  },
  "iri1677461402": {
@@ -2069,11 +2054,6 @@
   "key": "mosca.arriba.fusible_apanyat",
   "who": "iri"
  },
- "iri2229357786": {
-  "hash": "3f0d7a8bfa166979",
-  "key": "dlg.grua.bolca_dalt",
-  "who": "iri"
- },
  "iri2231441747": {
   "hash": "2dc6b6deba5c672f",
   "key": "sala.cantimplora_bodega.carmanyola.7",
@@ -2177,11 +2157,6 @@
  "iri2332107461": {
   "hash": "853580d0a6989697",
   "key": "sala.cantimplora_bodega.carmanyola.1",
-  "who": "iri"
- },
- "iri233281120": {
-  "hash": "472f12031317cb0f",
-  "key": "dlg.teclat.opt.verne",
   "who": "iri"
  },
  "iri233450569": {
@@ -3449,11 +3424,6 @@
   "key": "sala.granja_graner.llavors.4",
   "who": "iri"
  },
- "iri3404073277": {
-  "hash": "b164afc0756f67e7",
-  "key": "dlg.grua.final",
-  "who": "iri"
- },
  "iri3404686863": {
   "hash": "b5573931a3a38d9f",
   "key": "pj.nil.1",
@@ -3909,11 +3879,6 @@
   "key": "dlg.rosa.cas.2",
   "who": "iri"
  },
- "iri3884321578": {
-  "hash": "f92d0b45c783f416",
-  "key": "dlg.teclat.opt.maria",
-  "who": "iri"
- },
  "iri3893409801": {
   "hash": "79c0de2377abb7e4",
   "key": "sala.granja_pati.panell_preu.2",
@@ -3952,11 +3917,6 @@
  "iri3912101285": {
   "hash": "dcfd500310ed3380",
   "key": "mosca.envia.carta_juana.vet",
-  "who": "iri"
- },
- "iri3913900201": {
-  "hash": "258d83c5aa68fc7c",
-  "key": "dlg.teclat.opt.titus",
   "who": "iri"
  },
  "iri3915428747": {
@@ -4119,11 +4079,6 @@
   "key": "sala.cantimplora_pont.finestral.1",
   "who": "iri"
  },
- "iri4091632562": {
-  "hash": "9dde5891c67d9b2c",
-  "key": "sala.fosa_colada.gresol.2",
-  "who": "iri"
- },
  "iri4100955013": {
   "hash": "def559f046eb1ff7",
   "key": "mosca.envia.claus.iri",
@@ -4239,19 +4194,9 @@
   "key": "sala.fosa_forn.forn.2",
   "who": "iri"
  },
- "iri4209075895": {
-  "hash": "8d8bc1b7d103c57e",
-  "key": "sala.fosa_colada.gresol.9",
-  "who": "iri"
- },
  "iri4220390403": {
   "hash": "563c8536227d0810",
   "key": "sala.fosa_forn.forn.3",
-  "who": "iri"
- },
- "iri4231308834": {
-  "hash": "86aeabc8e454d51a",
-  "key": "dlg.grua.ja_amunt",
   "who": "iri"
  },
  "iri425025817": {
@@ -7517,11 +7462,6 @@
  "vet140467928": {
   "hash": "20ae3e353b0fa5b8",
   "key": "dlg.barril.iri.1.sola",
-  "who": "vet"
- },
- "vet1406522655": {
-  "hash": "55fd10e857bc8383",
-  "key": "sala.cantimplora_bodega.motor.9",
   "who": "vet"
  },
  "vet1408121818": {
