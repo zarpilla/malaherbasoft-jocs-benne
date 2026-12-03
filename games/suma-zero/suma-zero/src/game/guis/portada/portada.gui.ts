@@ -24,3 +24,9 @@ gui.onBuilt(() => {
   syncBotons()
 })
 gui.onShow(() => syncBotons())
+
+// Afegit per adapters/benne/idioma.ts: el selector d'idioma (el text del botó el posa narrative.ts, `pintaGuis`).
+import { idioma } from './portada.ids'
+import { canviaIdioma } from '../../narrative/narrative'
+
+idioma.onClick(() => canviaIdioma())

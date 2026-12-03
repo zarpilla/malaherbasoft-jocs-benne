@@ -23,6 +23,14 @@ def bg(cv):
 
 PROPS = {}
 
-ANIMS = {'nit': {'frames': lambda: pr.nit_frames(VARIANT), 'frameDuration': 260}}
+def _retol_en():
+    """El rètol «FORA DE SERVEI» en anglès: el que canvia la pantalla de la façana, sense el llac (que l'anima `nit`)."""
+    return [pr._sense_llac(pr._diff(pr.base_llum('crèdits_en'), pr.base_llum(VARIANT)))]
+
+
+ANIMS = {'nit': {'frames': lambda: pr.nit_frames(VARIANT), 'frameDuration': 260},
+         # el rètol de la pantalla: en català és al fons (capa buida); en anglès, «OUT OF ORDER» (applyLocalizedArt)
+         'retol': {'frames': lambda: [pr._empty()], 'frameDuration': 1000, 'loop': False, 'zIndex': 1},
+         'retol_en': {'frames': _retol_en, 'frameDuration': 1000, 'loop': False, 'prop': 'retol'}}
 
 GEOMETRIA = {'things': {}, 'spawns': {}, 'walkable': [(200, 253), (267, 253), (267, 261), (200, 261)]}

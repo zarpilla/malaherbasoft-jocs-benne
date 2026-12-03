@@ -65,6 +65,24 @@
           "frameDuration": 260
         }
       }
+    },
+    {
+      "id": "retol",
+      "tag": "retol",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "retol": {
+          "loop": false,
+          "frameDuration": 1000
+        },
+        "retol_en": {
+          "loop": false,
+          "frameDuration": 1000
+        }
+      }
     }
   ],
   "characters": []

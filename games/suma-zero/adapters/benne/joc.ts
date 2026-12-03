@@ -20,6 +20,7 @@ export default {
   tactil: true,
   textosGui: {
     'game-menu': { historial: 'ui.menu.historial', pista: 'ui.menu.pista' },
+    'save-menu': { 'name-label': 'ui.desar.nom' },
   },
   configura(config, t) {
     // Temps de lectura: Benne talla les línies a 4,5 s, i les llargues (en Marcel) no es poden llegir.

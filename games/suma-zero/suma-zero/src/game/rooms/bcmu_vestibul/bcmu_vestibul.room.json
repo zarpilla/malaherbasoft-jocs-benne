@@ -444,7 +444,11 @@
       "id": "sospita",
       "tag": "sospita",
       "animations": {
-        "sospita": {}
+        "sospita": {},
+        "sospita_en": {
+          "loop": false,
+          "frameDuration": 1000
+        }
       },
       "zIndex": 4,
       "visible": false,

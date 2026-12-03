@@ -21,8 +21,9 @@ Canvas1x = Canvas                                   # (a 1×, com la sala en 3D)
 LIGHT = Light(ambient=0.0)
 
 
-def pantalla_apagada(cv):
-    """La pantalla de la façana, apagada: negra, amb el reflex de la lluna i un rètol de «FORA DE SERVEI»."""
+def pantalla_apagada(cv, retol='FORA DE SERVEI'):
+    """La pantalla de la façana, apagada: negra, amb el reflex de la lluna i un rètol de «FORA DE SERVEI» (o `retol`:
+    el de l'anglès, vegeu credits.py)."""
     x0, y0, x1, y1 = pr.SCREEN
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
@@ -31,7 +32,7 @@ def pantalla_apagada(cv):
     for y in range(y0, y1 + 1, 2):                                       # les línies de la pantalla
         cv.tint(x0, y, x1, y, (0, 0, 0), 0.25)
     cv.flat(x1 - 6, y1 - 5, (60, 10, 10))                                # el pilot d'espera, apagat
-    s = 'FORA DE SERVEI'
+    s = retol
     tw = text_width(s)
     tx = (x0 + x1) // 2 - tw // 2
     ty = (y0 + y1) // 2 - 1

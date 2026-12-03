@@ -275,10 +275,9 @@ def bar_sign(cv, on=True):
     cv.flat(558, 340, (200, 160, 80))                                    # el pom
 
 
-def title(cv):
+def title(cv, word='SUMA ZERO'):
     """«SUMA ZERO»: lletres de 5×7 a cel·les de 7 px, cos verd blavós amb degradat i bisell, vora fosca i
     ombra magenta."""
-    word = 'SUMA ZERO'
     width = len(word) * 6 * S - S
     x0 = (W - width) // 2
     cells = []

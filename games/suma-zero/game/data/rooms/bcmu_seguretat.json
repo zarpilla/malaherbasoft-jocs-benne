@@ -265,6 +265,25 @@
         {
           "verb": "look",
           "if": {
+            "all": [
+              {
+                "flag": "clau_canviada"
+              },
+              {
+                "flag": "clauer_al_coll"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.bcmu_seguretat.ballester.look_canvi_clauer"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
             "flag": "clau_canviada"
           },
           "lines": [

@@ -502,7 +502,7 @@ def build_menu_keys(game, name):
         if c.get('type') == 'textInput':
             c.update({'backgroundColor': '#090c17', 'hoverBackgroundColor': '#0d1222', 'color': LABEL,
                       'outlineColor': '#0a4e50', 'focusedOutlineColor': '#4fd3bf', 'caretColor': '#ff78d2',
-                      'placeholder': 'Nom de la partida...'})
+                      'placeholder': ''})
         if c.get('type') == 'listBox':
             # les files són pantalletes: fosques, la seleccionada amb llum verd blavós
             c.update({'normalBackgroundColor': '#0d1222', 'hoverBackgroundColor': '#18203a',

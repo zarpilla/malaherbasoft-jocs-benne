@@ -171,10 +171,14 @@ def _screen_img(**kw):
     return tmp.img.crop(SCR_BOX)
 
 
-def _apagada_img():
+# El rètol de la pantalla apagada a cada variant dels crèdits ('crèdits_en': la capa `retol_en` de credits.py)
+RETOLS = {'crèdits': 'FORA DE SERVEI', 'crèdits_en': 'OUT OF ORDER'}
+
+
+def _apagada_img(retol='FORA DE SERVEI'):
     from hd640.rooms import credits_pla_comu as CR
     tmp = Canvas(light=LIGHT)
-    CR.pantalla_apagada(tmp)
+    CR.pantalla_apagada(tmp, retol)
     return tmp.img.crop(SCR_BOX)
 
 
@@ -195,8 +199,8 @@ def _vidre_costat(apagades=False):
 def facana(variant='pròleg', **screen_kw):
     """La façana del davant: el vidre i la pantalla. `variant`: 'pròleg' (la pantalla amb `screen_kw`) o 'crèdits'
     (apagada, amb el rètol de «FORA DE SERVEI», i menys finestres enceses)."""
-    img = _vidre_davant(variant == 'crèdits').copy()
-    scr = _apagada_img() if variant == 'crèdits' else _screen_img(**screen_kw)
+    img = _vidre_davant(variant in RETOLS).copy()
+    scr = _apagada_img(RETOLS[variant]) if variant in RETOLS else _screen_img(**screen_kw)
     img.alpha_composite(scr, SCR_AT)
     return img
 
@@ -261,7 +265,7 @@ def torre(e, variant='pròleg', screen_kw=None):
                           'esquerra': {'ramp': STONE, 'lvl': 3.4}})
     y0 = PH + 14
     # el vidre: el costat (a l'esquerra, a l'ombra) i el davant, amb la pantalla
-    tex_c = _vidre_costat(variant == 'crèdits')
+    tex_c = _vidre_costat(variant in RETOLS)
     e.quad('costat', tp(-a, y0 + TH, b), tp(-a, y0 + TH, -b), tp(-a, y0, -b), tp(-a, y0, b), tex=(tex_c, (0, 0, SW, FH)))
     tex_d = facana(variant, **(screen_kw or {}))
     e.quad('facana', tp(-a, y0 + TH, -b), tp(a, y0 + TH, -b), tp(a, y0, -b), tp(-a, y0, -b), tex=(tex_d, (0, 0, FW, FH)))

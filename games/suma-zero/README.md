@@ -134,7 +134,7 @@ Regles:
 | Direcció d'art | Pixel art **caricaturesc**, estil LucasArts clàssic: personatges cabuts i exagerats, colors vius |
 | Protagonistes | Dues, l'Iri i la Vet, amb canvi lliure entre elles (excepte a les escenes de sincronització) |
 | Sincronització | **Per torns**: sense pantalla dividida ni rellotge real. Cada acció avança un comptador; si s'acaba, es repeteix el pas |
-| Idiomes | Només català (el sistema de claus permet afegir-ne més endavant) |
+| Idiomes | Català i anglès («Zero Sum»), en un sol build: botó a la portada i a Opcions, o `?lang=en`. L'anglès és una adaptació (britànic, sense referències locals), no una traducció literal. Els rètols pintats als fons són en català |
 | To | Comèdia per a adolescents i adults, crítica amb el sistema però mai panfletària. Cap atzucac ni derrota |
 | Títol | **Suma Zero**; projecte Benne `suma-zero` |
 | Font | Pròpia (`suma-regular`, `suma-negreta`), mai fonts amb llicència no comercial |

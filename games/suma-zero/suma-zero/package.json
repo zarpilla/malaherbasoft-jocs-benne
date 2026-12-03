@@ -15,6 +15,12 @@
       "nom2": "#18908c",
       "barra": "#3cc4aa",
       "vora": "#821864"
+    },
+    "idiomes": {
+      "en": {
+        "displayName": "Zero Sum",
+        "carregant": "Loading"
+      }
     }
   },
   "scripts": {

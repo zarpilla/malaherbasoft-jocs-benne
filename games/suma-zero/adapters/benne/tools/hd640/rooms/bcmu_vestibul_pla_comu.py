@@ -583,13 +583,15 @@ def _color(value):
     return stops[-1][1]
 
 
-def sospita(cv):
-    """La barra buida: plaqueta fosca, l'etiqueta SOSPITA, la guia i les marques dels quarts."""
+def sospita(cv, label='SOSPITA'):
+    """La barra buida: plaqueta fosca, l'etiqueta SOSPITA, la guia i les marques dels quarts. Una etiqueta d'un altre
+    idioma (`sospita_en`) no pot ser més ampla que SOSPITA: la guia comença on acaba aquesta."""
+    assert text_width(label) <= text_width('SOSPITA'), label
     x0, y0, x1, y1 = BAR
     cv.rect(x0, y0, x1, y1, [(14, 12, 22)], 0, lit=0)
     outline(cv, x0, y0, x1, y1, [(240, 200, 90)])
     outline(cv, x0 + 1, y0 + 1, x1 - 1, y1 - 1, [(70, 58, 40)])
-    text(cv, 'SOSPITA', x0 + 6, y0 + 5, [HUD_INK], 0, lit=0, flat=HUD_INK)
+    text(cv, label, x0 + 6, y0 + 5, [HUD_INK], 0, lit=0, flat=HUD_INK)
     tx0, ty0, tx1, ty1 = TRACK
     cv.rect(tx0, ty0, tx1, ty1, [(40, 36, 52)], 0, lit=0)
     cv.hline(tx0, tx1, ty0, [(30, 26, 40)], 0, lit=0)

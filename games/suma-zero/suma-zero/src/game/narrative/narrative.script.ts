@@ -13,7 +13,7 @@ import { guis, music } from '@game';
 import type { Effect, InteractionResult, ResolvedChoice, ResolvedLine, StageCue } from '@aventura/narrative-core';
 import {
   ALCADA, AMPLADA, AUTOSAVE, applyStageNow, holdStagedAppearances, primeStage, toBenne, roomProp, stageActor, stagePoint, adoptLoadedState, prepareSituation, type Situacio, applyAppearances, prepareEndingPreview, applyPlaces, facingToward, npcFacingPlayer, applySwitchButton, applyHotspotVisibility, resetStageAnims, showSpeaker, showDueCharacters, benneCharacter, benneDialog, benneRoom, ensureStarted, fromBenne, narrative, optionName, protagonistRoom, doorPoint,
-  musicSync, touchRouter, roomMusic, recordLine, setDoorSound, takeDoorSound, rememberProtagonistRoom, roomProtagonist, isSharedRoom, isClickableCutscene, setClickablePrompt, setEnteringProtagonist, takeEnteringProtagonist, takePendingEnding, takePendingSwitch, takePendingGoTo, flushPendingGives, leavesRoom, targetFromBenne, voiced, preloadLineVoices,
+  musicSync, touchRouter, roomMusic, recordLine, setDoorSound, takeDoorSound, rememberProtagonistRoom, roomProtagonist, isSharedRoom, isClickableCutscene, setClickablePrompt, setEnteringProtagonist, takeEnteringProtagonist, takePendingEnding, takePendingSwitch, takePendingGoTo, flushPendingGives, leavesRoom, targetFromBenne, voiced, preloadLineVoices, applyLocalizedArt,
   actionFootprint, wantsActionGesture, GEST_ACCIO, GEST_ACCIO_S, faceIntoRoom, faceEachOther, offstageLine, endOffstageLine, applyLineItems,
 } from './narrative';
 import { statsEnding, statsLoadedGame, statsNewGame } from './estadistiques';
@@ -407,6 +407,7 @@ export function onRoomEntered() {
     const titol = roomProp(room, 'titol')
     if (titol) titol.alpha = 1
   } else guis.portada.hide()
+  applyLocalizedArt()
   applySwitchButton()
   // A una sala compartida hi entra qui juga, o l'altra si s'hi va per canviar de protagonista.
   const entering = takeEnteringProtagonist()
@@ -709,7 +710,8 @@ function refreshOptions(dialog: DialogHandle, choices: ResolvedChoice[]) {
   }
   // Una opció amb variables al text (el teclat de la caixa forta: «TI···») es mostra amb els valors d'ara.
   for (const c of choices) {
-    if (narrative.i18n.t(c.key).includes('{')) dialog.options[optionName(c.node, c.id)]?.setText(c.text)
+    // (i, amb més d'un idioma, sempre: el text de Benne és el de l'idioma del sync)
+    if (narrative.content.manifest.locales.length > 1 || narrative.i18n.t(c.key).includes('{')) dialog.options[optionName(c.node, c.id)]?.setText(c.text)
   }
   // Una opció ja dita que ara té una resposta nova (`nova`) no surt en gris: és justament la que cal triar.
   for (const c of choices) if (c.nova) unmarkUsed(dialog, optionName(c.node, c.id))

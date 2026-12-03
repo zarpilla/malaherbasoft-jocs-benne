@@ -1,0 +1,48 @@
+{
+  "$comment": "GENERAT per adapters/benne/sync.ts",
+  "portada": {
+    "continua": "ui.portada.continua",
+    "comenca": "ui.portada.comenca",
+    "carrega": "ui.portada.carrega"
+  },
+  "game-menu": {
+    "title": "ui.menu.titol",
+    "save": "ui.menu.desar",
+    "load": "ui.menu.carregar",
+    "settings": "ui.menu.opcions",
+    "quit": "ui.menu.sortir",
+    "resume": "ui.menu.continuar",
+    "title-screen": "ui.menu.inici",
+    "historial": "ui.menu.historial",
+    "pista": "ui.menu.pista"
+  },
+  "load-menu": {
+    "title": "ui.menu.carregar",
+    "instructions": "ui.carregar.instruccions",
+    "load-btn": "ui.menu.carregar",
+    "back-btn": "ui.menu.tornar"
+  },
+  "save-menu": {
+    "title": "ui.menu.desar",
+    "instructions": "ui.desar.instruccions",
+    "save-btn": "ui.menu.desar",
+    "back-btn": "ui.menu.tornar",
+    "name-label": "ui.desar.nom"
+  },
+  "settings-menu": {
+    "title": "ui.menu.opcions",
+    "click-to-skip": "ui.opcions.clic_salta",
+    "sound-effects-volume": "ui.opcions.volum_efectes",
+    "music-volume": "ui.opcions.volum_musica",
+    "voice-volume": "ui.opcions.volum_veus",
+    "back": "ui.menu.tornar",
+    "dialog-text-speed": "ui.opcions.velocitat_text",
+    "botons-text": "ui.opcions.botons",
+    "controls": "ui.opcions.controls"
+  },
+  "controls": {
+    "titol": "ui.controls.titol",
+    "dacord": "ui.controls.dacord",
+    "intercanviaText": "ui.controls.intercanvia"
+  }
+}

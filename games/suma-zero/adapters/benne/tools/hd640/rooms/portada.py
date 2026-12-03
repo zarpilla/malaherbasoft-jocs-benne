@@ -693,9 +693,9 @@ def _empty():
     return Canvas(light=LIGHT, transparent=True).img
 
 
-def _title_frames():
+def _title_frames(word='SUMA ZERO'):
     cv = Canvas(light=LIGHT, transparent=True)
-    PL.title(cv)
+    PL.title(cv, word)
     return [cv.img]
 
 
@@ -741,6 +741,8 @@ SENYAL_VA = {'frames': _signal_frames, 'frameDuration': 110, 'loop': False, 'pro
 ANIMS = {
     'pis_vida': {**PIS_VIDA, 'zIndex': 1},
     'titol': {'frames': _title_frames, 'frameDuration': 1000, 'loop': False, 'zIndex': 3},
+    # el títol en anglès: el posa el runtime (applyLocalizedArt, `titol_<idioma>`)
+    'titol_en': {'frames': lambda: _title_frames('ZERO SUM'), 'frameDuration': 1000, 'loop': False, 'prop': 'titol'},
 }
 
 GEOMETRIA = {'things': {}, 'spawns': {}, 'walkable': [(200, 253), (267, 253), (267, 261), (200, 261)]}

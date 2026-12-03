@@ -77,6 +77,10 @@
         "titol": {
           "loop": false,
           "frameDuration": 1000
+        },
+        "titol_en": {
+          "loop": false,
+          "frameDuration": 1000
         }
       }
     }

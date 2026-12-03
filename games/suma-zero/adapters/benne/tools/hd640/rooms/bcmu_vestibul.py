@@ -439,7 +439,15 @@ def _frames_maquina():
     return [on] * 4 + [off, on, off, on]
 
 
+def _sospita_en():
+    cv = Canvas(light=LIGHT, transparent=True)
+    PL.sospita(cv, 'ALERT')
+    return [cv.img]
+
+
 ANIMS = {'ascensor': {'frames': _frames, 'frameDuration': 150},
+         # la barra en anglès: la posa el runtime (applyLocalizedArt, `sospita_<idioma>`); «ALERT», com ui.sync.sospita
+         'sospita_en': {'frames': _sospita_en, 'frameDuration': 1000, 'loop': False, 'prop': 'sospita'},
          'planta': {'frames': _frames_planta, 'frameDuration': 147},
          'maquina': {'frames': _frames_maquina, 'frameDuration': 380}}
 

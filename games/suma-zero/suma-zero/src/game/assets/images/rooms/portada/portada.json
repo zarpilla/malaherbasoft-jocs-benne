@@ -209,6 +209,27 @@
         "h": 360
       },
       "duration": 100
+    },
+    "portada 10.aseprite": {
+      "frame": {
+        "x": 427,
+        "y": 360,
+        "w": 334,
+        "h": 54
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 154,
+        "y": 39,
+        "w": 334,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -240,6 +261,13 @@
         "name": "titol",
         "from": 9,
         "to": 9,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "titol_en",
+        "from": 10,
+        "to": 10,
         "direction": "forward",
         "color": "#000000ff"
       }

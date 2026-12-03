@@ -558,19 +558,14 @@
           "who": "narrator",
           "text": "dlg.ballester.canvi_clauer",
           "if": {
-            "all": [
-              {
-                "hasItem": "clau_casa",
-                "is": false
-              },
-              {
-                "hasItem": "clauer"
-              }
-            ]
+            "hasItem": "clauer"
           },
           "effects": [
             {
               "takeItem": "clauer"
+            },
+            {
+              "setFlag": "clauer_al_coll"
             }
           ]
         },
@@ -578,7 +573,19 @@
           "who": "narrator",
           "text": "dlg.ballester.canvi_casa",
           "if": {
-            "hasItem": "clau_casa"
+            "all": [
+              {
+                "hasItem": "clau_casa"
+              },
+              {
+                "hasItem": "clauer",
+                "is": false
+              },
+              {
+                "flag": "clauer_al_coll",
+                "is": false
+              }
+            ]
           },
           "effects": [
             {
@@ -624,19 +631,14 @@
           "who": "narrator",
           "text": "dlg.ballester.canvi_clauer",
           "if": {
-            "all": [
-              {
-                "hasItem": "clau_casa",
-                "is": false
-              },
-              {
-                "hasItem": "clauer"
-              }
-            ]
+            "hasItem": "clauer"
           },
           "effects": [
             {
               "takeItem": "clauer"
+            },
+            {
+              "setFlag": "clauer_al_coll"
             }
           ]
         },
@@ -644,7 +646,19 @@
           "who": "narrator",
           "text": "dlg.ballester.canvi_casa",
           "if": {
-            "hasItem": "clau_casa"
+            "all": [
+              {
+                "hasItem": "clau_casa"
+              },
+              {
+                "hasItem": "clauer",
+                "is": false
+              },
+              {
+                "flag": "clauer_al_coll",
+                "is": false
+              }
+            ]
           },
           "effects": [
             {

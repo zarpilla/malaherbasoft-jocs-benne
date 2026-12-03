@@ -319,6 +319,25 @@ describe('Acte 2 · la sincronia del collaret', () => {
     expect(n.quests().find((q) => q.id === 'veritat_ballester')?.status).toBe('inactive');
   });
 
+  it('amb el clauer de «Visiteu Ginebra», el canvi es fa amb el clauer i la clau de casa es queda', () => {
+    const { n, p, world } = finsAlLlibre();
+    p.switchTo('vet');
+    p.do('pickUp', 'clauer');
+    expect(world.items('vet')).toContain('clauer');
+    p.talk('ballester', 'cantar', 'banquers', 'adeu');
+    p.switchTo('iri');
+    p.do('use', 'llibre');
+    p.do('use', 'llibre');
+    p.switchTo('vet');
+    const canvi = texts(p.talk('ballester', 'or'));
+    expect(canvi).toContain('Visiteu Ginebra');
+    expect(canvi).not.toContain('la clau de casa al lloc');
+    expect(n.flag('clau_canviada')).toBe(true);
+    expect(world.items('vet')).toContain('clau_casa');
+    expect(world.items('vet')).not.toContain('clauer');
+    expect(texts(p.do('look', 'ballester'))).toContain('Visiteu Ginebra');
+  });
+
   it('relaxat i amb la mentida: la missió d\'en Ballester falla', () => {
     const { n, p } = finsAlLlibre();
     p.switchTo('vet');

@@ -26,7 +26,10 @@ function defaultName(): string {
   const key = room ? narrative.content.rooms[room]?.name : undefined
   const sala = key ? narrative.t(key) : ''
   const ara = new Date()
-  const quan = `${ara.getDate()}/${ara.getMonth() + 1} ${ara.getHours()}:${String(ara.getMinutes()).padStart(2, '0')}`
+  // (en anglès, el mes amb lletres: 3/12 és el 12 de març o el 3 de desembre, segons qui ho llegeixi)
+  const dia = narrative.i18n.locale === 'ca' ? `${ara.getDate()}/${ara.getMonth() + 1}`
+    : `${ara.getDate()} ${ara.toLocaleDateString(narrative.i18n.locale, { month: 'short' })}`
+  const quan = `${dia} ${ara.getHours()}:${String(ara.getMinutes()).padStart(2, '0')}`
   if (!sala) return quan
   // El camp del nom té `maxLength`: si no hi cap, es retalla la sala, mai la data.
   const lloc = NAME_MAX - ` · ${quan}`.length
@@ -61,7 +64,7 @@ function refresh(autoSelect: boolean) {
   nomEscrit = false
   for (let i = 0; i < SLOTS; i++) {
     const nom = saves.get(i)?.name
-    savedList.setRowText(i, nom ? `${i + 1}. ${nom}` : `${i + 1}. (buida)`)
+    savedList.setRowText(i, nom ? `${i + 1}. ${nom}` : `${i + 1}. ${narrative.t('ui.desar.buida')}`)
   }
   if (autoSelect) selected = firstEmptySlot()
   savedList.selectedIndex = selected
