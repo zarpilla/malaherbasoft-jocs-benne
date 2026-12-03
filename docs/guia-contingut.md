@@ -420,5 +420,11 @@ En arribar al final, es tria el de més `priority` el `when` del qual es complei
 1. Copia `game/locales/ca/` a `game/locales/<codi>/` i tradueix-ne els valors (no les claus).
 2. Afegeix el codi a `locales` dins `game/data/game.json`.
 3. `npm run validate` avisa dels textos que falten (si en falta algun, s'ensenya en català).
-4. El text pintat als fons no és a `locales/`: s'ha de redibuixar a `adapters/benne/tools/hd640/rooms/*.py` (les
+4. `ui.idioma.nom` (a `interficie.json`) és el nom de l'idioma, en aquell idioma («English»). Amb més d'un idioma,
+   `npm run benne:sync` posa el botó de canviar-lo a la portada i a Opcions (`adapters/benne/idioma.ts`).
+5. Al `package.json` del projecte Benne, `benne.idiomes.<codi>`: el nom del joc i «Carregant» de la pantalla de càrrega.
+6. Si el títol de la portada és dibuixat, afegeix a l'art del prop `titol` l'animació `titol_<codi>`.
+7. El joc comença en l'idioma de `?lang=<codi>`; si no, en el que s'hi va triar, el del navegador o el de
+   `defaultLocale`, per aquest ordre (`adapters/benne/runtime/idioma.ts`).
+8. El text pintat als fons no és a `locales/`: s'ha de redibuixar a `adapters/benne/tools/hd640/rooms/*.py` (les
    crides `text`/`text2`/`sign`/`sign2`). Per això se'n pinta tan poc com es pot (vegeu la guia d'art).

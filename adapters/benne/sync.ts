@@ -231,6 +231,8 @@ function sync() {
 
   // 4. Sales, personatges, objectes, configuració i GUI de Benne
   const report = writeBenneContent(gameDir, content, table, fallback, joc);
+  // Amb més d'un idioma, el runtime ha de saber quina clau porta cada control de les GUI.
+  writeGenerated(join(narrativeDir, 'guis.generated.json'), json(content.manifest.locales.length > 1 ? report.guiTexts : {}), 'json');
   for (const c of report.created) console.log(`  + ${c}`);
   if (report.needsArt.length && !artCanviat(report.needsArt)) {
     console.log(`  (art provisional sense canvis: no es redibuixa; --redibuixa per forçar-ho)`);

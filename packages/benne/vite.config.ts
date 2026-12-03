@@ -11,7 +11,10 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')) as {
   name?: string;
   version?: string;
-  benne?: { displayName?: string; description?: string; url?: string; colors?: Record<string, string> };
+  benne?: {
+    displayName?: string; description?: string; url?: string; colors?: Record<string, string>;
+    idiomes?: Record<string, { displayName: string; carregant: string }>;
+  };
 };
 const slug = (pkg.name || 'benne-game').replace(/[^a-zA-Z0-9-]+/g, '-').replace(/^-|-$/g, '');
 const displayName = pkg.benne?.displayName?.trim() || slug.split('-').map(
@@ -54,6 +57,34 @@ function loadingColors(): string {
     .filter(([k, v]) => /^[a-z0-9]+$/.test(k) && /^#[0-9a-fA-F]{3,8}$/.test(v))
     .map(([k, v]) => `--${k}: ${v};`).join(' ');
   return vars ? `<style>:root { ${vars} }</style>` : '';
+}
+
+/**
+ * La pantalla de càrrega en els altres idiomes del joc (`idiomes` al bloc `benne` del package.json): el nom i
+ * «Carregant». Surt abans que el JavaScript del joc, i per això tria l'idioma aquí mateix, amb el mateix ordre que
+ * `adapters/benne/runtime/idioma.ts` (`?lang=`, la tria desada, el navegador). Si el canvies allà, canvia'l aquí.
+ */
+function loadingLanguages(): string {
+  const idiomes = pkg.benne?.idiomes;
+  if (!idiomes || !Object.keys(idiomes).length) return '';
+  // La clau on `idioma.ts` desa la tria porta l'id del contingut, no el nom del projecte
+  const mapping = path.join(dir, 'src/game/narrative/mapping.generated.json');
+  const id = fs.existsSync(mapping) ? (JSON.parse(fs.readFileSync(mapping, 'utf8')) as { id?: string }).id : undefined;
+  const dades = JSON.stringify({ ca: null, ...idiomes }).replace(/</g, '\\u003c');
+  return `<script>(function () {
+      var t = ${dades}, desat = null;
+      try { desat = localStorage.getItem('benne-idioma:${id ?? 'joc'}'); } catch (e) {}
+      var codis = [new URLSearchParams(location.search).get('lang'), desat, navigator.language];
+      for (var i = 0; i < codis.length; i++) {
+        var c = (codis[i] || '').trim().toLowerCase().split(/[-_]/)[0];
+        if (!Object.prototype.hasOwnProperty.call(t, c)) continue;
+        if (!t[c]) return;
+        document.documentElement.lang = c;
+        document.querySelector('#carregant .nom').textContent = t[c].displayName;
+        document.querySelector('#carregant .text').textContent = t[c].carregant;
+        return;
+      }
+    })();</script>`;
 }
 
 /**
@@ -120,6 +151,7 @@ export default defineConfig({
       return html.replace(/<title>[^<]*<\/title>/, `<title>${titol.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>${meta}`)
         .replace('<!--benne:nom-->', attr(displayName))                  // la pantalla de càrrega
         .replace('<!--benne:colors-->', loadingColors())
+        .replace('<!--benne:idiomes-->', () => loadingLanguages())
         // Sense icona pròpia del joc, es queda el favicon de Mala Herba Soft (public/favicon.*)
         .replace(/<link rel="icon"[^>]*\/>(\s*<link rel="icon"[^>]*\/>)*/, (m) => iconExists
           ? '<link rel="icon" type="image/png" href="./src/game/assets/images/icon.png" />'

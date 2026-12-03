@@ -16,6 +16,7 @@ import type { DialogueLineDef, GameContent, InteractionDef, LocaleTable, RoomDef
 import { jocAdapterDir, type JocBenne } from './joc-benne.js';
 import { configuraTactil, dialegTauler, FES, menuDialeg, opcionsTactils, TACTIL_TEXTOS } from './tactil/index.js';
 import { objecteSol } from './tactil/runtime/accions.js';
+import { selectorIdioma } from './idioma.js';
 import { filaVolumVeus } from './volum-veus.js';
 
 /** Art provisional dels personatges del joc (games/<joc>/adapters/benne/placeholder-art/). */
@@ -53,6 +54,8 @@ export interface BenneContentReport {
   created: string[];
   updated: string[];
   needsArt: string[];
+  /** GUI → control → clau de text: el runtime les torna a posar si es canvia d'idioma. */
+  guiTexts: Record<string, Record<string, string>>;
 }
 
 /** Camps del .character.json que venen del sprite (mides, peus, animacions). */
@@ -117,7 +120,7 @@ const GUI_TEXTS: Record<string, Record<string, string>> = {
 };
 
 export function writeBenneContent(gameDir: string, content: GameContent, text: LocaleTable, fallback: LocaleTable, joc: JocBenne): BenneContentReport {
-  const report: BenneContentReport = { created: [], updated: [], needsArt: [] };
+  const report: BenneContentReport = { created: [], updated: [], needsArt: [], guiTexts: {} };
   const t = (key: string | undefined, def = '') => (key ? (text[key] ?? fallback[key] ?? def) : def);
   const protagonists = content.manifest.protagonists;
   const first = protagonists[0]!;
@@ -152,11 +155,13 @@ export function writeBenneContent(gameDir: string, content: GameContent, text: L
   filaVolumVeus(gameDir);  // després d'opcionsTactils, que esborra el que hi ha sota la seva marca
   if (addSwitchButton(gameDir)) report.needsArt.push('guis/verbs');
   if (content.manifest.cover && addCoverGui(gameDir, joc)) report.needsArt.push('guis/portada');
+  if (content.manifest.locales.length > 1) selectorIdioma(gameDir);  // després de la portada i d'Opcions
   const guiTexts = structuredClone(GUI_TEXTS);
   // La interfície tàctil no té barra de verbs: la frase la posa el HUD (tactil/guis/verbs/hud.ts), que comença buida.
   if (joc.tactil) delete guiTexts.verbs;
   if (joc.tactil) for (const [gui, extra] of Object.entries(TACTIL_TEXTOS)) guiTexts[gui] = { ...guiTexts[gui], ...extra };
   for (const [gui, extra] of Object.entries(joc.textosGui ?? {})) guiTexts[gui] = { ...guiTexts[gui], ...extra };
+  report.guiTexts = guiTexts;
   for (const [gui, controls] of Object.entries(guiTexts)) {
     const path = join(gameDir, 'guis', gui, `${gui}.gui.json`);
     if (!existsSync(path)) continue;

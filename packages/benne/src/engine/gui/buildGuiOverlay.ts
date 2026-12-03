@@ -110,6 +110,7 @@ import {
   BENNE_GUI_BUTTON_ID_DATA_KEY,
   type BenneGuiButtonIdData,
   BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY,
+  BENNE_GUI_BUTTON_LABEL_DATA_KEY,
   BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY,
   BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY,
   benneGuiButtonReadEnabled,
@@ -952,6 +953,7 @@ export function buildGuiButton(
     bt.setDepth(GUI_BUTTON_LABEL_DEPTH);
     hitTarget.add(bt);
     label = bt;
+    hitTarget.setData(BENNE_GUI_BUTTON_LABEL_DATA_KEY, bt);
   } else if (c.font.trim().length > 0) {
     console.warn(`[Benne] GUI button "${c.id}": unknown or unloaded font "${c.font}".`);
   }

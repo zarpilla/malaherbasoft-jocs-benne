@@ -69,8 +69,11 @@ Benne és de codi obert i aquest motor en surt, amb canvis nostres:
   finestra canvia de forma (mida, pantalla completa, mòbil girat), es torna a triar l'alçada i, en un moment quiet
   (sense interacció, diàleg, cinemàtica ni menú obert), la sala es refà com en carregar una partida, amb l'estat
   passat a JSON i tornat a entrar (`src/engine/adaptiveResize.ts`; no toca cap partida desada);
+- el text d'un botó de GUI es pot canviar des d'un script (`.text`, com als controls de text): ho fa servir el canvi
+  d'idioma (`pintaGui`, adapters/benne/runtime/narrative.ts);
 - una pantalla de càrrega a `index.html` (el nom del joc i una barra que segueix el loader de la `BootScene`;
-  vegeu `src/engine/bootLoadingScreen.ts`), amb els colors de cada joc (`colors` al bloc `benne` del `package.json`).
+  vegeu `src/engine/bootLoadingScreen.ts`), amb els colors de cada joc (`colors` al bloc `benne` del `package.json`)
+  i, si el joc té més idiomes, el nom i «Carregant» en cada un (`idiomes` al mateix bloc).
 - la llum de la sala sobre els personatges (`characterLights` al `.room.json`: un `ambient` i llums puntuals amb
   `x`, `y`, `radius`, `color`, `intensity` i, si cal, `whenPropVisible`): cada fotograma es mira la llum als quatre
   cantons del sprite i es posa com a tint en mode overlay (gris 0.5 = com està dibuixat), de manera que un mateix

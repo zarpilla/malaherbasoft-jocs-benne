@@ -23,6 +23,7 @@ import {
 } from './guiSliderRuntime.js';
 import {
   BENNE_GUI_BUTTON_DATA_KEY,
+  BENNE_GUI_BUTTON_LABEL_DATA_KEY,
   BENNE_GUI_BUTTON_SET_ENABLED_DATA_KEY,
   benneGuiButtonReadEnabled,
   type BenneGuiButtonSetEnabledFn,
@@ -128,10 +129,12 @@ export class ControlFacade {
     if (go instanceof Phaser.GameObjects.BitmapText || go instanceof Phaser.GameObjects.Text) {
       return go;
     }
-    return null;
+    // Own change: a button's text is its label.
+    const label: unknown = go.getData(BENNE_GUI_BUTTON_LABEL_DATA_KEY);
+    return label instanceof Phaser.GameObjects.BitmapText ? label : null;
   }
 
-  /** **`text`** controls (`BitmapText` / `Text`). Throws if this control is not text-backed. */
+  /** **`text`** controls (`BitmapText` / `Text`) and buttons (their label). Throws if this control is not text-backed. */
   get text(): string {
     const textInput = this.tryGetTextInputContainer();
     if (textInput) {

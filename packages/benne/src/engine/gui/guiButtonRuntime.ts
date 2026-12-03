@@ -14,6 +14,9 @@ export const BENNE_GUI_BUTTON_READ_ENABLED_DATA_KEY = 'benneGuiButtonReadEnabled
 /** Opacity the button rests at (1 by default), multiplied by that of its visual state (see the inventory arrows). */
 export const BENNE_GUI_BUTTON_REST_ALPHA_DATA_KEY = 'benneGuiButtonRestAlpha';
 
+/** Own change: the button's label (`BitmapText`), so scripts can change its `.text` (the language switch). */
+export const BENNE_GUI_BUTTON_LABEL_DATA_KEY = 'benneGuiButtonLabel';
+
 export type BenneGuiButtonSetEnabledFn = (enabled: boolean) => void;
 
 export function benneGuiButtonReadEnabled(
