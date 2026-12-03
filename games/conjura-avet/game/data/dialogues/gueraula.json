@@ -400,7 +400,32 @@
         },
         {
           "who": "iri",
-          "text": "dlg.gueraula.21"
+          "text": "dlg.gueraula.21",
+          "stage": [
+            {
+              "who": "iri",
+              "at": "porta"
+            },
+            {
+              "who": "iri",
+              "visible": true
+            },
+            {
+              "who": "player",
+              "lookAt": "iri"
+            },
+            {
+              "who": "iri",
+              "walk": {
+                "x": 455,
+                "y": 200
+              }
+            },
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            }
+          ]
         },
         {
           "who": "vet",
@@ -411,12 +436,24 @@
           "text": "dlg.gueraula.23"
         },
         {
-          "who": "narrator",
+          "who": "iri",
           "text": "dlg.gueraula.25",
           "effects": [
             {
               "takeItem": "xarop",
               "who": "vet"
+            }
+          ],
+          "stage": [
+            {
+              "who": "iri",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "iri",
+              "gest": null
             }
           ]
         },

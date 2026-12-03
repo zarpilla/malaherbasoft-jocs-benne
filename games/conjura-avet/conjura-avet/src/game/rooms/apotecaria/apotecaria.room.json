@@ -722,6 +722,16 @@
       "initialAnimation": "Idle",
       "visible": true,
       "zIndex": 9
+    },
+    {
+      "instanceId": "iri-1",
+      "definition": "iri/iri.character.json",
+      "x": 509,
+      "y": 176,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 10
     }
   ],
   "characterLights": {
