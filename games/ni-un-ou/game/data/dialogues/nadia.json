@@ -332,7 +332,21 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.nadia.ultima.3"
+          "text": "dlg.nadia.ultima.3",
+          "stage": [
+            {
+              "who": "vet",
+              "walk": "boca"
+            },
+            {
+              "who": "vet",
+              "face": "L"
+            },
+            {
+              "who": "nadia",
+              "lookAt": "vet"
+            }
+          ]
         },
         {
           "who": "iri",

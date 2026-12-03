@@ -3942,6 +3942,14 @@
                     "text": "sala.cuina.armari.1",
                     "stage": [
                       {
+                        "prop": "armari_obert",
+                        "visible": false
+                      },
+                      {
+                        "prop": "cambra_oberta",
+                        "visible": false
+                      },
+                      {
                         "who": "player",
                         "walk": "armari"
                       },
@@ -3952,6 +3960,10 @@
                       {
                         "who": "player",
                         "visible": false
+                      },
+                      {
+                        "prop": "armari_escletxa",
+                        "visible": true
                       }
                     ]
                   },
@@ -3975,6 +3987,10 @@
                       {
                         "who": "nadia",
                         "face": "U"
+                      },
+                      {
+                        "prop": "cambra_oberta",
+                        "visible": true
                       }
                     ]
                   },
@@ -3986,6 +4002,14 @@
                     "who": "vet",
                     "text": "sala.cuina.armari.4",
                     "stage": [
+                      {
+                        "prop": "armari_escletxa",
+                        "visible": false
+                      },
+                      {
+                        "prop": "armari_obert",
+                        "visible": true
+                      },
                       {
                         "who": "player",
                         "visible": true
@@ -4002,7 +4026,32 @@
                   },
                   {
                     "who": "nadia",
-                    "text": "sala.cuina.armari.5"
+                    "text": "sala.cuina.armari.5",
+                    "stage": [
+                      {
+                        "who": "nadia",
+                        "walk": {
+                          "x": 372,
+                          "y": 200
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 440,
+                          "y": 204
+                        }
+                      },
+                      {
+                        "who": "nadia",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "nadia"
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -4247,6 +4296,29 @@
                   "is": false
                 }
               ]
+            }
+          },
+          "cambra_oberta": {
+            "visibleIf": {
+              "all": [
+                {
+                  "var": "escena",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "flag": "vet_amagada"
+                },
+                {
+                  "flag": "nadia_decidida",
+                  "is": false
+                }
+              ]
+            }
+          },
+          "armari_escletxa": {
+            "visibleIf": {
+              "any": []
             }
           },
           "ulls_dia": {
@@ -22900,7 +22972,21 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.nadia.ultima.3"
+                "text": "dlg.nadia.ultima.3",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "walk": "boca"
+                  },
+                  {
+                    "who": "vet",
+                    "face": "L"
+                  },
+                  {
+                    "who": "nadia",
+                    "lookAt": "vet"
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -29172,7 +29258,7 @@
       "sala.cuina.cambra_freda.nom": "la cambra freda",
       "sala.cuina.armari.1": "La Vet s'amaga dins l'armari de les olles i mira per l'escletxa.",
       "sala.cuina.armari.2": "Passa un minut. En passen tres.",
-      "sala.cuina.armari.3": "Entra la Nadia, amb el mòbil a la mà, i obre la cambra freda.",
+      "sala.cuina.armari.3": "Entra la Nadia, amb un auricular a l'orella, i obre la cambra freda.",
       "sala.cuina.armari.4": "Bon vespre.",
       "sala.cuina.armari.5": "...Tenia gana de postres.",
       "sala.cuina.armari.6": "Les postres d'avui són una mentida. L'hem dita pel walkie.",

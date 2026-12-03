@@ -265,7 +265,7 @@ def _sac(cv):
 
 # ─── Les textures: el dibuix pla de sempre ───────────────────────────────────
 
-def _paret(dia=False, safata=False, item=None, tancat=False):
+def _paret(dia=False, safata=False, item=None, tancat=False, cambra=False):
     """Les dues parets planes, de cara (sense els fogons, l'armari, el forn ni el marbre, que són en 3D)."""
     cv = Canvas(light=TEX_LIGHT)
     PL.wall(cv)
@@ -282,6 +282,8 @@ def _paret(dia=False, safata=False, item=None, tancat=False):
     PL.voice_tube(cv, 211, 101)
     _fogons_paret(cv)
     PL.cold_room(cv)
+    if cambra:
+        PL.cold_room_open(cv)
     _forner_paret(cv)
     if dia:
         day_porthole(cv, PORT[0], PORT[1], PORT[2], seed=3)
@@ -293,7 +295,7 @@ def _paret_base():
     return _paret()
 
 
-def _mobles(obert=False, forn=0.0, nomes_forn=False):
+def _mobles(obert=False, forn=0.0, nomes_forn=False, escletxa=False):
     """Els mobles plans, sobre transparent: el davant dels fogons, l'armari, el forn i el marbre."""
     cv = Canvas(light=TEX_LIGHT, transparent=True)
     PL._OVEN_K = forn
@@ -307,6 +309,8 @@ def _mobles(obert=False, forn=0.0, nomes_forn=False):
     PL.cupboard(cv)
     if obert:
         PL.cupboard_open(cv)
+    if escletxa:
+        PL.cupboard_crack(cv)
     _forner_cos(cv)
     return cv.img
 
@@ -421,6 +425,16 @@ def escena(cv, tex, estat=frozenset()):
     cx = (CFR[0] + CFR[1]) / 2
     e.claror((cx - 60, 0.4, ZW), (cx + 60, 0.4, ZW), (cx + 60, 0.4, ZW - 60), (cx - 60, 0.4, ZW - 60),
              (190, 220, 240), lambda s, t: 0.2 * max(0.0, 1 - math.hypot(s - 60, t * 1.6) / 64))
+    if 'cambra' in estat:                                        # la cambra freda oberta: la llum blanca a terra
+        e.claror((cx - 60, 0.45, ZW), (cx + 60, 0.45, ZW), (cx + 60, 0.45, ZW - 90), (cx - 60, 0.45, ZW - 90),
+                 (210, 235, 250), lambda s, t: 0.45 * max(0.0, 1 - math.hypot((s - 60) * 1.3, t) / 90))
+        c0, c1, ch = CFR                                         # la fulla, oberta del tot, de cara a la sala
+        dw = c1 - c0 - 8
+        e.quad('cambra', (c0 + 4, ch - 4, ZW - 1), (c0 + 4, ch - 4, ZW - 1 - dw), (c0 + 4, 1, ZW - 1 - dw),
+               (c0 + 4, 1, ZW - 1), ramp=ICE, dues_cares=True,
+               lvl=lambda s, t, P: 3.8 - (1.4 if s < 2 or s > dw - 3 or t < 2 else 0) - t * 0.004
+               + (0.8 if 8 < s < dw - 8 and abs(t - 32) < 1 else 0))
+        e.caixa('cambra', c0 + 3, c0 + 6, 1, ch - 4, ZW - 1 - dw, ZW - 1, ICE, 2.6)
     # la catifa de goma davant els fogons
     f0, f1, fz, fh = FOG
     e.quad('catifa', (f0 + 4, 0.5, fz - 6), (f1 - 4, 0.5, fz - 6), (f1 - 4, 0.5, fz - 40), (f0 + 4, 0.5, fz - 40),
@@ -595,6 +609,22 @@ def armari_obert(cv):
     cv.P = cv.img.load()
 
 
+def cambra_oberta(cv):
+    """La Nadia obre la cambra freda: a dins, la llum blanca i les prestatgeries; la fulla, oberta cap a la sala."""
+    tex = {**_textures(), 'paret': _paret(cambra=True)}
+    img, _ = _render(frozenset({'cambra'}), tex)
+    cv.img.alpha_composite(_diff(img, _base()[0]))
+    cv.P = cv.img.load()
+
+
+def armari_escletxa(cv):
+    """La Vet amagada a l'armari: la porta una mica oberta i els ulls per la reixeta."""
+    tex = {**_textures(), 'mobles': _mobles(escletxa=True)}
+    img, _ = _render(frozenset(), tex)
+    cv.img.alpha_composite(_diff(img, _base()[0]))
+    cv.P = cv.img.load()
+
+
 def ulls_dia(cv):
     """Escenes 2 i 3, de dia: l'ull de bou, clar."""
     _, e = _base()
@@ -617,7 +647,8 @@ def munta_tancat(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {'safata': safata, 'armari_obert': armari_obert, 'ulls_dia': ulls_dia, 'munta_tancat': munta_tancat,
+PROPS = {'safata': safata, 'armari_obert': armari_obert, 'cambra_oberta': cambra_oberta,
+         'armari_escletxa': armari_escletxa, 'ulls_dia': ulls_dia, 'munta_tancat': munta_tancat,
          **{f'safata_{item}': _safata_amb(item) for item in OBJECTES_SAFATA}}
 
 

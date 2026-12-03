@@ -783,6 +783,28 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "cambra_oberta",
+      "tag": "cambra_oberta",
+      "animations": {
+        "cambra_oberta": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "armari_escletxa",
+      "tag": "armari_escletxa",
+      "animations": {
+        "armari_escletxa": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

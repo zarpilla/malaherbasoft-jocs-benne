@@ -516,5 +516,14 @@
     "sala_maquines.porta_rebost": "porta_estanca",
     "sala_radio.porta": "porta",
     "taller.porta": "porta_estanca"
+  },
+  "offstage": {
+    "$comment": "D'on surten les línies de qui parla sense veure's, a cada sala (la part de baix del text): l'Iri, pel tub de veu de la cuina (tasca 484).",
+    "cuina": {
+      "iri": {
+        "x": 192,
+        "y": 58
+      }
+    }
   }
 }

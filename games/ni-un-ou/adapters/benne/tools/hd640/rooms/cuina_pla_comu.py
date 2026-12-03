@@ -463,6 +463,74 @@ def cold_room(cv):
     cv.darken(x0, y1 - 2, x1 + 4, y1 + 2, 0.6)
 
 
+def cold_room_open(cv):
+    """Decorat `cambra_oberta`: la porta de la cambra freda oberta (la fulla és en 3D, a cuina.py) i, a dins, la llum
+    blanca i freda, les prestatgeries d'acer amb la llet, els ous i el flam, i la boira que s'escapa per baix."""
+    x0, y0, x1, y1 = CFREDA
+    iy1 = y1 - 3
+    for y in range(y0, iy1 + 1):                                          # el fons, il·luminat de dalt
+        for x in range(x0, x1 + 1):
+            v = 4.4 - (y - y0) * 0.012 - abs(x - (x0 + x1) / 2) * 0.012 + (hr(x // 3, y // 3, 7) - 0.5) * 0.25
+            cv.put(x, y, ICE, v, lit=0)
+    for x in range(x0, x1 + 1):                                           # el gruix del marc, a l'ombra
+        for y in range(y0, y0 + 3):
+            cv.put(x, y, STEEL, 2.4, lit=0.4)
+    for y in range(y0, iy1 + 1):
+        cv.put(x0, y, STEEL, 2.4, lit=0.4)
+        cv.put(x1, y, STEEL, 3.4, lit=0.4)
+    cv.hline(x0 + 6, x1 - 6, y0 + 6, [(250, 252, 255)], 0, lit=0)         # el fluorescent
+    for sy in (y0 + 38, y0 + 70, y0 + 102):                               # les prestatgeries
+        cv.hline(x0 + 3, x1 - 3, sy, STEEL, 5.4, lit=0)
+        cv.hline(x0 + 3, x1 - 3, sy + 1, STEEL, 2.6, lit=0)
+    for vx in (x0 + 4, x1 - 4):
+        cv.vline(vx, y0 + 30, iy1 - 2, STEEL, 3.6, lit=0)
+    # damunt: les ampolles de llet; al mig, els ous i el flam; a baix, les caixes de peix
+    for k, bx in enumerate(range(x0 + 9, x1 - 8, 7)):
+        cv.rect(bx, y0 + 27, bx + 4, y0 + 37, WHITEP, 4.6 - (k % 2) * 0.4, lit=0)
+        cv.rect(bx + 1, y0 + 24, bx + 3, y0 + 26, WHITEP, 4.2, lit=0)
+        cv.put(bx + 2, y0 + 23, [(40, 90, 170)], 0, lit=0)
+    for ex in (x0 + 8, x0 + 26):
+        cv.rect(ex, y0 + 63, ex + 14, y0 + 69, FLOUR, 3.0, lit=0)        # la capsa d'ous, de cartró
+        for i in range(4):
+            cv.disc(ex + 2 + i * 3.5, y0 + 62, 1.5, 1.5, CREAM, 4.6, lit=0)
+    fx = x1 - 16                                                          # el flam, trist
+    cv.disc(fx, y0 + 69, 7, 2, WHITEP, 3.2, lit=0)
+    cv.poly([(fx - 5, y0 + 68), (fx + 5, y0 + 68), (fx + 4, y0 + 62), (fx - 4, y0 + 62)], YELL, 4.4, lit=0)
+    cv.hline(fx - 4, fx + 4, y0 + 62, [(120, 60, 20)], 0, lit=0)
+    cv.hline(fx - 3, fx + 3, y0 + 61, [(150, 80, 30)], 0, lit=0)
+    for bx in (x0 + 7, x0 + 33):
+        box(cv, bx, y0 + 88, bx + 22, y0 + 101, SEAG, 3.4)
+    # la boira freda, que surt per baix
+    for y in range(iy1 - 22, iy1 + 1):
+        for x in range(x0, x1 + 1):
+            if hr(x // 2, y // 2, 9) > 0.35 + (iy1 - y) * 0.03:
+                cv.put(x, y, ICE, 5.0, lit=0)
+
+
+def cupboard_crack(cv):
+    """Decorat `armari_escletxa`: la Vet, a dins de l'armari, mira per la reixeta (dos ulls entre les llistons) i la
+    porta queda una mica oberta (un fil fosc al cantó de la balda)."""
+    x0, y0, x1, y1 = ARMARI
+    dx0, dy0, dx1, dy1 = x0 + 3, y0 + 3, x1 - 3, y1 - 5
+    for y in range(dy0, dy1 + 1):                                          # l'escletxa de la porta
+        cv.put(dx1, y, DARK, 0.6, lit=0.2)
+        cv.put(dx1 - 1, y, DARK, 1.4, lit=0.3)
+    gx0, gx1 = dx0 + 10, dx1 - 10                                          # la reixeta: més fosca darrere els ulls
+    ey = dy0 + 22                                                          # una ranura de la reixeta (y0 + 10 + 4k)
+    for x in range(gx0 + 6, gx1 - 5):
+        cv.put(x, ey, DARK, 0.4, lit=0)
+        cv.put(x, ey - 4, DARK, 0.8, lit=0)
+        cv.put(x, ey + 4, DARK, 0.8, lit=0)
+    cx = (gx0 + gx1) // 2 + 2
+    skin = [(70, 44, 30), (120, 80, 56), (176, 128, 96)]
+    for ex in (cx - 5, cx + 3):                                            # els ulls: el blanc i la nina
+        cv.put(ex - 1, ey, skin, 1.0, lit=0)
+        cv.flat(ex, ey, (236, 232, 222))
+        cv.flat(ex + 1, ey, (30, 22, 18))
+        cv.flat(ex + 2, ey, (220, 216, 206))
+        cv.put(ex + 3, ey, skin, 1.0, lit=0)
+
+
 def cupboard(cv):
     """L'armari de les olles, de fusta, tancat, amb reixeta (l'escletxa per on es mira) i la balda de mar."""
     x0, y0, x1, y1 = ARMARI
