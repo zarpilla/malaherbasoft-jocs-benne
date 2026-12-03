@@ -213,6 +213,13 @@ function sync() {
   mkdirSync(voiceDir, { recursive: true });
   for (const file of readdirSync(voiceDir)) if (SOUND_EXTENSIONS.some((e) => file.endsWith(e))) rmSync(join(voiceDir, file));
   if (gameVoicesMode()) for (const file of gameVoiceFiles()) copyFileSync(file, join(voiceDir, basename(file)));
+  // Les dels altres idiomes, a la seva subcarpeta (`game/audio/voice/en/` → `assets/audio/voice/en/`).
+  for (const l of content.manifest.locales.filter((l) => l !== content.manifest.defaultLocale)) {
+    rmSync(join(voiceDir, l), { recursive: true, force: true });
+    const files = gameVoicesMode() ? gameVoiceFiles(undefined, l) : [];
+    if (files.length) mkdirSync(join(voiceDir, l), { recursive: true });
+    for (const file of files) copyFileSync(file, join(voiceDir, l, basename(file)));
+  }
 
   // 3. Diàlegs
   for (const d of Object.values(content.dialogues)) {

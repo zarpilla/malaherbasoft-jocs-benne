@@ -110,6 +110,11 @@ El pla Creator admet tres peticions alhora; si n'hi ha errors, tornar a executar
 Els MP3 van a `game/audio/voice/` (`<personatge><número>.mp3`, el número és l'empremta de la clau del text) i es
 guarden a git, amb `veus.lock.json`.
 
+Les veus d'un altre idioma van a `game/audio/voice/<idioma>/`, amb els mateixos noms (`voice/en/vet123.mp3`): el sync les
+porta al joc, i una línia que no en té va només amb text. Es generen amb
+`npm run veus -- --idioma en --tot`, amb la configuració d'`idiomes.en` de veus.json. Mentre `validat` hi sigui `false` (els
+textos encara no són bons), només funciona amb `--prova`, i no s'envia res a ElevenLabs.
+
 ## 6. El to (si cal)
 
 Si una veu sona massa gran, es pot pujar el to de totes les seves línies. A L'Última Arrel: l'Iri un 4% i la Vet un

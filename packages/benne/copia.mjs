@@ -10,7 +10,8 @@
  *  - els deixa de només lectura, perquè no s'editin per error: el motor s'edita aquí;
  *  - esborra els que ja no hi són (llista a `.motor-copiat.json`);
  *  - posa al dia el bloc del motor al .gitignore del projecte (les còpies no van a git);
- *  - posa al dia scripts i dependències del package.json des de `package.base.json`.
+ *  - posa al dia scripts i dependències del package.json des de `package.base.json`;
+ *  - copia el LLICENCIES.txt del joc (games/<joc>/), si en té, a `public/`, d'on Vite el porta a `dist/`.
  *
  * Es fa sola abans de `dev`, `build` i les previsualitzacions. Amb `npm run dev`, a més, Vite
  * torna a copiar cada fitxer del motor que canviï (vegeu vite.config.ts).
@@ -94,6 +95,14 @@ function updatePackageJson(project) {
   return true;
 }
 
+/** El LLICENCIES.txt del joc (la carpeta de sobre del projecte Benne) a public/: així el build sempre porta l'últim. */
+function copyLlicencies(project) {
+  const from = join(project, '..', 'LLICENCIES.txt');
+  if (!existsSync(from)) return;
+  mkdirSync(join(project, 'public'), { recursive: true });
+  copyFileSync(from, join(project, 'public', 'LLICENCIES.txt'));
+}
+
 export function copyMotor(project) {
   const files = motorFiles();
   const manifestPath = join(project, MANIFEST);
@@ -110,6 +119,7 @@ export function copyMotor(project) {
   writeFileSync(manifestPath, JSON.stringify({ origen: relative(project, MOTOR).split(sep).join('/'), files }, null, 2) + '\n');
   updateGitignore(project, files);
   const pkgChanged = updatePackageJson(project);
+  copyLlicencies(project);
   return { changed, removed, pkgChanged, total: files.length };
 }
 

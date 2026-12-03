@@ -112,5 +112,59 @@
   ],
   "clons": {
     "ueeDWvUDboMZyQgcFkIa": "FxR8HLgb9hRDBxmaB6uE"
+  },
+  "idiomes": {
+    "en": {
+      "validat": false,
+      "language": "en",
+      "voices": {},
+      "text": {
+        "dlg.ballester.cantar1": "[sings] Money, money, why won't you let me sleep...",
+        "dlg.soler.opt.plorar": "[crying] WAAAAAAH! MY BABY!",
+        "aliat.rius": "Rius has joined the crew.",
+        "aliat.pons": "Mrs Pons has joined the crew.",
+        "aliat.ballester": "Ballester has joined the crew.",
+        "aliat.neta": "Neta three has joined the crew.",
+        "sync.aeroport.queden": "Ortega takes a long drag.",
+        "sync.mobil.queden": "The Director's hand creeps towards his phone."
+      },
+      "pronuncia": {
+        "BCMU-07": "B, C, M, U, oh seven",
+        "BCMU": "B, C, M, U",
+        "8-4-2-6": "eight, four, two, six",
+        "8426": "eight, four, two, six",
+        "1-2-3-4": "one, two, three, four",
+        "4-1-9-7": "four, one, nine, seven",
+        "2-8-0-5": "two, eight, zero, five",
+        "6-6-3-1": "six, six, three, one",
+        "Keys 2, 4, 6 and 8": "Keys two, four, six and eight",
+        "1. Open tin. 2. Pour.": "One: open tin. Two: pour.",
+        "ROBIN HOOD 2.0": "Robin Hood two point zero",
+        "ROBIN HOOD 3.0": "Robin Hood three point zero",
+        "NETA-3": "Neta three",
+        "NETA": "Neta",
+        "checkin1": "checkin one",
+        "propina48": "propina forty-eight",
+        "Rockefeller2016": "Rockefeller twenty sixteen",
+        "€4,200": "four thousand two hundred euros",
+        "€2,900": "two thousand nine hundred euros",
+        "one of those €19.99 ones": "one of those nineteen ninety-nine ones",
+        "€19.99": "nineteen euros ninety-nine",
+        "An €8.50 sandwich": "An eight-euro-fifty sandwich",
+        "€8.50": "eight euros fifty",
+        "€9.20": "nine euros twenty",
+        "0001": "zero zero zero one",
+        "1984": "nineteen eighty-four",
+        "1958": "nineteen fifty-eight",
+        "2019": "twenty nineteen",
+        "2016": "twenty sixteen",
+        "404": "four oh four",
+        "WIFI": "Wi-Fi",
+        "Y/N": "Yes or no",
+        " → ": " to ",
+        "malaherbasoft.cat": "malaherbasoft dot cat",
+        "♪": ""
+      }
+    }
   }
 }

@@ -36,6 +36,7 @@ import {
   writePersistedVoiceSessionVolume,
 } from '../sound/audioGameState.js';
 import { tryGetBenneSoundManager } from '../sound/benneSoundRegistry.js';
+import { setBenneVoiceFolder } from '../sound/benneAudioCacheKeys.js';
 import { loadVoice } from '../sound/benneVoiceLoader.js';
 import { getActionSentence } from '../verbs/actionSentence.js';
 import { inventoryItemLabel } from '../verbs/targetLabel.js';
@@ -104,6 +105,11 @@ export const game = {
     for (const stem of stems) {
       void loadVoice(scene, stem);
     }
+  },
+
+  /** Plays voices from this subfolder of `assets/audio/voice/` (one per language, `'en'`); `''` is the root. */
+  setVoiceFolder(folder: string): void {
+    setBenneVoiceFolder(folder);
   },
 
   /**

@@ -18,6 +18,8 @@ al dia `npm run benne:sync`) i la configuració `game/audio/veus.json`:
       "tempo": { "narrator": 1.15 },   // opcional: accelera (o alenteix) les preses d'una veu amb ffmpeg, sense canviar-ne el to
       "jugadora": { "bosc_obert": "vet", "walkie.e3": "vet" }   // opcional: qui juga a una sala compartida, a un
                                                               // diàleg o a un node d'un diàleg (si no, es dedueix)
+      // opcional: els altres idiomes (vegeu --idioma)
+      "idiomes": { "en": { "validat": false, "language": "en", "voices": {}, "text": {}, "pronuncia": {} } }
     }
 
 Escriu `game/audio/voice/<personatge de Benne><número>.mp3` (el número és l'FNV-1a de la clau del text, el mateix
@@ -37,6 +39,13 @@ Què es genera (es poden combinar; sense cap, res):
     --qui <pj>         només les d'aquest personatge (`player` = les protagonistes)
     --refes            torna a generar encara que no hagi canviat (una presa nova)
     --prova            no genera res: diu què faria i quants caràcters costaria
+    --idioma <codi>    les veus d'un altre idioma del joc (`en`), a `game/audio/voice/<codi>/`, amb el seu veus.lock.json
+
+Els altres idiomes es configuren a `idiomes` de veus.json. Mentre `validat` no sigui true (els textos traduïts encara no
+són bons), amb --idioma només funciona --prova: no s'envia res a ElevenLabs. `text`, `pronuncia` i `etiqueta` són els de
+l'idioma i prou (els del joc són en la llengua del joc); `voices` i `tempo` s'afegeixen als del joc: un personatge que no
+hi surt fa servir la mateixa veu. La resta (`codi`, `jugadora`, `sense_veu`, `veu`, `variables`, `clons`, `model`...) val
+la del joc si l'idioma no la canvia.
 
 La clau d'API es llegeix d'ELEVENLABS_API_KEY o de ~/.elevenlabs.env.
 El narrador també té veu, si n'hi ha a `voices` (`"narrator": "<voice_id>"`; fitxers `narrator<número>.mp3`, que
@@ -74,6 +83,36 @@ ETIQUETES = [
     (r"veu sintètica", "[robotic]"),
     (r"silenci", "[pause]"),
 ]
+
+# Les acotacions dels textos traduïts (s'afegeixen a les d'abans amb --idioma).
+ETIQUETES_IDIOMA = {
+    "en": [
+        (r"whisper|under (his|her|their) breath", "[whispers]"),
+        (r"\bsigh", "[sighs]"),
+        (r"\bsmil(e|es|ing)\b", "[smiles]"),
+        (r"grumbl", "[grumbling]"),
+        (r"\boffended\b", "[offended]"),
+        (r"embarrass", "[embarrassed]"),
+        (r"mouth full", "[mouth full]"),
+        (r"\bshout|\byell", "[shouting]"),
+        (r"from (inside|afar|the door)", "[from afar]"),
+        (r"\baside\b|\bquietly\b", "[quietly]"),
+        (r"synthetic voice", "[robotic]"),
+        (r"\bsilence\b", "[pause]"),
+    ],
+}
+
+
+def config_idioma(cfg: dict, idioma: str) -> dict:
+    """La configuració de veus.json per a un altre idioma: la del joc, amb el que digui `idiomes.<idioma>`."""
+    propi = cfg.get("idiomes", {}).get(idioma)
+    if propi is None:
+        sys.exit(f"Falta `idiomes.{idioma}` a game/audio/veus.json (vegeu el de Suma Zero).")
+    out = {k: v for k, v in cfg.items() if k not in ("idiomes", "text", "pronuncia", "etiqueta")}
+    out.update({"language": idioma, **propi})
+    for k in ("voices", "tempo"):
+        out[k] = {**cfg.get(k, {}), **propi.get(k, {})}
+    return out
 
 
 def etiquetes(acotacio: str) -> str:
@@ -303,6 +342,7 @@ def main():
     ap.add_argument("--tot", action="store_true")
     ap.add_argument("--refes", action="store_true")
     ap.add_argument("--prova", action="store_true")
+    ap.add_argument("--idioma")
     a = ap.parse_args()
 
     joc = pathlib.Path.cwd()
@@ -310,15 +350,26 @@ def main():
     if not found:
         sys.exit("Executa'l des de games/<joc>/ (i fes abans npm run benne:sync).")
     bundle = json.loads(pathlib.Path(found[0]).read_text())
-    content, table = bundle["content"], bundle["locales"][bundle["locale"]]
+    content = bundle["content"]
+    idioma = a.idioma if a.idioma and a.idioma != bundle["locale"] else None
+    if idioma and idioma not in bundle["locales"]:
+        sys.exit(f"El joc no té l'idioma «{idioma}» (en té: {', '.join(bundle['locales'])}). Si és nou, fes abans npm run benne:sync.")
+    table = bundle["locales"][idioma or bundle["locale"]]
     cfg_path = joc / "game/audio/veus.json"
     if not cfg_path.exists():
         sys.exit("Aquest joc encara no té game/audio/veus.json (vegeu el de Ferro-9).")
     cfg = json.loads(cfg_path.read_text())
+    if idioma:
+        cfg = config_idioma(cfg, idioma)
+        ETIQUETES.extend(ETIQUETES_IDIOMA.get(idioma, []))
+        if not a.prova and cfg.get("validat") is not True:
+            sys.exit(f"Els textos en «{idioma}» encara no estan validats: no s'envia res a ElevenLabs. Amb --prova es veu què es\n"
+                     f"generaria. Quan siguin bons, posa `idiomes.{idioma}.validat` a true a game/audio/veus.json.")
     mapping_path = joc / "adapters/benne/mapping.json"
     to_benne = json.loads(mapping_path.read_text()).get("characters", {}) if mapping_path.exists() else {}
-    out_dir = joc / "game/audio/voice"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = joc / "game/audio/voice" / (idioma or "")
+    if not a.prova:
+        out_dir.mkdir(parents=True, exist_ok=True)
     lock_path = out_dir / "veus.lock.json"
     lock = json.loads(lock_path.read_text()) if lock_path.exists() else {}
     voices, overrides = cfg["voices"], cfg.get("text", {})

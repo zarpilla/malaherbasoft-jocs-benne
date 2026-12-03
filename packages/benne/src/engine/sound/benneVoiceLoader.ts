@@ -11,6 +11,43 @@ import { benneVoiceCacheKey } from './benneAudioCacheKeys.js';
 let voiceUrls: Map<string, string[]> | null = null;
 const loading = new Map<string, Promise<boolean>>();
 
+/**
+ * In a build, voices come in packs (`vite-plugin-benne-voices.ts`): a URL is `<pack>#bytes=<first>-<last>`, and only
+ * that slice is requested. A server that ignores `Range` answers with the whole pack: it is kept, and the next slices
+ * come from it. The first request to each pack finds out which of the two it is; the others wait for it.
+ */
+const packs = new Map<string, Promise<ArrayBuffer | null>>();
+
+export async function fetchVoiceSlice(url: string): Promise<ArrayBuffer> {
+  const [, pack, first, last] = /^(.*)#bytes=(\d+)-(\d+)$/.exec(url)!;
+  const start = Number(first);
+  const end = Number(last) + 1;
+  const request = async (): Promise<{ slice: ArrayBuffer; whole: ArrayBuffer | null }> => {
+    const res = await fetch(pack!, { headers: { Range: `bytes=${first}-${last}` } });
+    if (!res.ok) {
+      throw new Error(`Voice pack ${pack}: HTTP ${res.status}`);
+    }
+    const data = await res.arrayBuffer();
+    const whole = res.status === 206 ? null : data;
+    const slice = whole ? whole.slice(start, end) : data;
+    if (slice.byteLength !== end - start) {
+      throw new Error(`Voice pack ${pack}: got ${slice.byteLength} bytes of ${end - start}`);
+    }
+    return { slice, whole };
+  };
+  const known = packs.get(pack!);
+  if (known) {
+    const whole = await known;
+    return whole ? whole.slice(start, end) : (await request()).slice;
+  }
+  const probe = request();
+  const whole = probe.then((r) => r.whole);
+  packs.set(pack!, whole);
+  // A failed probe says nothing about the server: the next line tries again.
+  whole.catch(() => packs.delete(pack!));
+  return (await probe).slice;
+}
+
 function bundledVoices(): Map<string, string[]> {
   voiceUrls ??= new Map(getBenneAudioBootEntries().voice.map((e) => [e.cacheKey, [...e.urls]]));
   return voiceUrls;
@@ -39,7 +76,33 @@ export function loadVoice(scene: Phaser.Scene, id: string): Promise<boolean> {
   if (pending) {
     return pending;
   }
-  const promise = new Promise<boolean>((resolve) => {
+  const promise = urls[0]!.includes('#bytes=') ? loadPackedVoice(scene, key, urls[0]!) : loadVoiceFile(scene, key, urls);
+  loading.set(key, promise);
+  void promise.finally(() => loading.delete(key));
+  return promise;
+}
+
+async function loadPackedVoice(scene: Phaser.Scene, key: string, url: string): Promise<boolean> {
+  let blobUrl: string;
+  try {
+    blobUrl = URL.createObjectURL(new Blob([await fetchVoiceSlice(url)], { type: 'audio/mpeg' }));
+  } catch (err) {
+    console.warn('[Benne] voice:', err);
+    return false;
+  }
+  try {
+    // The scene may have shut down during the download: its loader would never finish.
+    if (scene.sys.settings.status >= Phaser.Scenes.SHUTDOWN) {
+      return false;
+    }
+    return await loadVoiceFile(scene, key, [blobUrl]);
+  } finally {
+    URL.revokeObjectURL(blobUrl);
+  }
+}
+
+function loadVoiceFile(scene: Phaser.Scene, key: string, urls: string[]): Promise<boolean> {
+  return new Promise<boolean>((resolve) => {
     const load = scene.load;
     const completeEvent = `${Phaser.Loader.Events.FILE_KEY_COMPLETE}audio-${key}`;
     let settled = false;
@@ -51,7 +114,6 @@ export function loadVoice(scene: Phaser.Scene, id: string): Promise<boolean> {
       load.off(completeEvent, onComplete);
       load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, onError);
       scene.events.off(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
-      loading.delete(key);
       resolve(ok && scene.game.cache.audio.has(key));
     };
     const onComplete = (): void => settle(true);
@@ -69,8 +131,6 @@ export function loadVoice(scene: Phaser.Scene, id: string): Promise<boolean> {
       load.start();
     }
   });
-  loading.set(key, promise);
-  return promise;
 }
 
 /** {@link loadVoice}, but gives up (resolves `false`) after `maxMs`; the download goes on for the next time. */

@@ -1,7 +1,7 @@
 import {
   benneMusicCacheKey,
   benneSfxCacheKey,
-  benneVoiceCacheKey,
+  benneVoiceFileCacheKey,
 } from '../sound/benneAudioCacheKeys.js';
 import { benneVideoCacheKey } from '../video/benneVideoCacheKeys.js';
 
@@ -139,10 +139,18 @@ function stemFromAudioGlobKey(globKey: string): string | null {
   return file.slice(0, file.lastIndexOf('.'));
 }
 
-function groupAudioByStem(urlMap: Record<string, string>): Map<string, string[]> {
+/** Voices keep their subfolder (the language), so the same line in two languages doesn't collide: `en/vet123`. */
+function voiceFileFromGlobKey(globKey: string): string {
+  return globKey.slice(globKey.indexOf('/audio/voice/') + '/audio/voice/'.length).replace(/\.[^.]+$/, '');
+}
+
+function groupAudioByStem(
+  urlMap: Record<string, string>,
+  stemOf: (globKey: string) => string | null = stemFromAudioGlobKey,
+): Map<string, string[]> {
   const byStem = new Map<string, Set<string>>();
   for (const [globKey, rawUrl] of Object.entries(urlMap)) {
-    const stem = stemFromAudioGlobKey(globKey);
+    const stem = stemOf(globKey);
     if (stem == null || stem.length === 0) {
       continue;
     }
@@ -164,7 +172,7 @@ function groupAudioByStem(urlMap: Record<string, string>): Map<string, string[]>
  * Entries for {@link import('../sound/queueBenneAudioBoot.js').queueBenneAudioForBootLoader}.
  * Keys match {@link import('../sound/benneAudioCacheKeys.js').benneSfxCacheKey} /
  * {@link import('../sound/benneAudioCacheKeys.js').benneMusicCacheKey} /
- * {@link import('../sound/benneAudioCacheKeys.js').benneVoiceCacheKey}.
+ * {@link import('../sound/benneAudioCacheKeys.js').benneVoiceFileCacheKey}.
  */
 export function getBenneAudioBootEntries(): {
   sfx: BenneAudioBootEntry[];
@@ -173,7 +181,7 @@ export function getBenneAudioBootEntries(): {
 } {
   const sfxGrouped = groupAudioByStem(sfxAudioUrls);
   const musicGrouped = groupAudioByStem(musicAudioUrls);
-  const voiceGrouped = groupAudioByStem(voiceAudioUrls);
+  const voiceGrouped = groupAudioByStem(voiceAudioUrls, voiceFileFromGlobKey);
 
   const sfx: BenneAudioBootEntry[] = [];
   for (const [stem, urls] of sfxGrouped) {
@@ -189,7 +197,7 @@ export function getBenneAudioBootEntries(): {
 
   const voice: BenneAudioBootEntry[] = [];
   for (const [stem, urls] of voiceGrouped) {
-    voice.push({ cacheKey: benneVoiceCacheKey(stem), urls });
+    voice.push({ cacheKey: benneVoiceFileCacheKey(stem), urls });
   }
   voice.sort((a, b) => a.cacheKey.localeCompare(b.cacheKey));
 

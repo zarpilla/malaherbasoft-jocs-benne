@@ -103,9 +103,9 @@ export function gameVoicesMode(dir = gameDir()): 'sempre' | 'url' | null {
   return actiu === true ? 'sempre' : actiu === 'url' ? 'url' : null;
 }
 
-/** Veus gravades de `game/audio/voice/` (les genera `npm run veus`): `<personatge de Benne><número>.mp3`. */
-export function gameVoiceFiles(dir = gameDir()) {
-  const voice = join(dir, 'audio', 'voice');
+/** Veus gravades de `game/audio/voice/` (les genera `npm run veus`): `<personatge de Benne><número>.mp3`. Amb `idioma`, les de `voice/<idioma>/`. */
+export function gameVoiceFiles(dir = gameDir(), idioma = '') {
+  const voice = join(dir, 'audio', 'voice', idioma);
   if (!existsSync(voice)) return [];
   return readdirSync(voice).filter((f) => SOUND_EXTENSIONS.some((e) => f.endsWith(e))).map((f) => join(voice, f));
 }

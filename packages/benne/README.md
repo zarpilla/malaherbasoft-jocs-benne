@@ -14,7 +14,8 @@ Vite, tsc, Electron i l'extensió de VS Code esperen el motor dins el projecte B
 - els deixa de **només lectura**, perquè no s'editin allà per error;
 - esborra els que ja no hi són (`.motor-copiat.json`) i els treu de git (un bloc al `.gitignore`);
 - posa al dia els scripts i les dependències del `package.json` del projecte des de `package.base.json`
-  (el nom, `benne` i les dependències pròpies del joc es conserven). Si canvien, cal `npm install`.
+  (el nom, `benne` i les dependències pròpies del joc es conserven). Si canvien, cal `npm install`;
+- copia el `LLICENCIES.txt` del joc (`games/<joc>/`), si en té, a `public/`: s'edita allà, i el build el porta a `dist/`.
 
 Es fa sola abans de `npm run dev`, `npm run build` i les previsualitzacions. Amb `npm run dev`, a
 més, cada fitxer d'aquí que canviï es torna a copiar a l'instant (`benneMotorSyncPlugin` a
@@ -31,6 +32,9 @@ Benne és de codi obert i aquest motor en surt, amb canvis nostres:
 - el text de pantalla (Display Text) per sobre del fos a negre;
 - veu al text de pantalla: `display('|<número>| text')` fa sonar `assets/audio/voice/narrator<número>` mentre es
   mostra (la mateixa marca que `say`), i la talla en tancar-lo; és la veu del narrador;
+- al build, les veus van en paquets d'1 MB com a màxim, per idioma i personatge (`vite-plugin-benne-voices.ts`; itch.io no accepta més de
+  1.000 fitxers), i el joc en demana només el tros de cada línia; amb `dev`, van soltes;
+- `game.setVoiceFolder('en')`: les veus d'un altre idioma, a `assets/audio/voice/en/`;
 - `walkToLabel` a `game-config.json`, per traduir «Walk to»;
 - `shade.set(alpha, { color, seconds })`: una capa de color damunt de la sala i dels personatges, per sota de la
   interfície i del text (una sala sense llum); passa d'una sala a l'altra fins que es canvia;

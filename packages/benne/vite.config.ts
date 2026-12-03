@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { benneGenerateGameIdsPlugin } from './vite-plugin-bennegame-ids';
 import { benneScriptPlugin } from './vite-plugin-bennescript';
+import { benneVoicePacksPlugin } from './vite-plugin-benne-voices';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')) as {
@@ -87,7 +88,7 @@ export default defineConfig({
   // Allow itch.io and other static hosts to serve a game under a generated subdirectory.
   base: './',
   // BENNE Play and the editor previews merge this config, so they get the BenneScript transform too.
-  plugins: [benneMotorSyncPlugin(), benneGenerateGameIdsPlugin(), benneScriptPlugin(), {
+  plugins: [benneMotorSyncPlugin(), benneGenerateGameIdsPlugin(), benneScriptPlugin(), benneVoicePacksPlugin(dir), {
     name: 'benne-game-page',
     transformIndexHtml(html: string, ctx) {
       // La descripció només a la pàgina del joc (no als editors ni a les previsualitzacions)
