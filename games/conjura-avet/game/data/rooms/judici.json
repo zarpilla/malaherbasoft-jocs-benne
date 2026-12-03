@@ -242,7 +242,23 @@
           "lines": [
             {
               "who": "vet",
-              "text": "sala.judici.21"
+              "text": "sala.judici.21",
+              "stage": [
+                {
+                  "who": "vet",
+                  "face": "L"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Mostra"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "sanca",

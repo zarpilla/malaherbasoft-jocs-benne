@@ -388,7 +388,23 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.carbonet.cera.1"
+            "text": "obj.carbonet.cera.1",
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -483,7 +499,23 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.carbonet.cera.1"
+            "text": "obj.carbonet.cera.1",
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [

@@ -1420,7 +1420,23 @@
             "lines": [
               {
                 "who": "player",
-                "text": "obj.carbonet.cera.1"
+                "text": "obj.carbonet.cera.1",
+                "stage": [
+                  {
+                    "who": "player",
+                    "face": "L"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Feina"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               }
             ],
             "effects": [
@@ -1515,7 +1531,23 @@
             "lines": [
               {
                 "who": "player",
-                "text": "obj.carbonet.cera.1"
+                "text": "obj.carbonet.cera.1",
+                "stage": [
+                  {
+                    "who": "player",
+                    "face": "L"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Feina"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               }
             ],
             "effects": [
@@ -5310,7 +5342,23 @@
                 "lines": [
                   {
                     "who": "ingilberga",
-                    "text": "sala.claustre.19"
+                    "text": "sala.claustre.19",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "ingilberga"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Mostra"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -5329,7 +5377,23 @@
                 "lines": [
                   {
                     "who": "ingilberga",
-                    "text": "sala.claustre.20"
+                    "text": "sala.claustre.20",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "ingilberga"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "ingilberga",
@@ -7243,7 +7307,23 @@
                 "lines": [
                   {
                     "who": "vet",
-                    "text": "sala.judici.21"
+                    "text": "sala.judici.21",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Mostra"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "sanca",
@@ -17056,7 +17136,7 @@
                   },
                   {
                     "who": "vet",
-                    "gest": "Fa"
+                    "gest": "Mostra"
                   }
                 ],
                 "stageAfter": [

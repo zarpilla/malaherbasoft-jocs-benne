@@ -307,7 +307,23 @@
           "lines": [
             {
               "who": "ingilberga",
-              "text": "sala.claustre.19"
+              "text": "sala.claustre.19",
+              "stage": [
+                {
+                  "who": "player",
+                  "lookAt": "ingilberga"
+                },
+                {
+                  "who": "player",
+                  "gest": "Mostra"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -326,7 +342,23 @@
           "lines": [
             {
               "who": "ingilberga",
-              "text": "sala.claustre.20"
+              "text": "sala.claustre.20",
+              "stage": [
+                {
+                  "who": "player",
+                  "lookAt": "ingilberga"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "ingilberga",
