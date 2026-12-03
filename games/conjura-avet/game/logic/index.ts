@@ -13,7 +13,9 @@ export const GAME_TEXT_KEYS: string[] = ['donar.dona', 'donar.no', 'donar.ja', '
 
 /** Les de `GAME_TEXT_KEYS` més les que depenen del contingut: el nom amb article de cada objecte. */
 export function gameTextKeys(content: GameContent): string[] {
-  return [...GAME_TEXT_KEYS, ...Object.keys(content.items).map((id) => `obj.${id}.amb_article`)];
+  const reps = Object.values(content.items).flatMap((it) =>
+    Object.entries(it.props ?? {}).filter(([k, v]) => k.startsWith('rep_') && typeof v === 'string').map(([, v]) => v as string));
+  return [...GAME_TEXT_KEYS, ...Object.keys(content.items).map((id) => `obj.${id}.amb_article`), ...reps];
 }
 
 export function donar(n: Narrative, item: string): ActionResult {
@@ -29,10 +31,16 @@ export function donar(n: Narrative, item: string): ActionResult {
   if (typeof props.dona === 'string') {
     if (n.world.hasItem(props.dona, other)) return { lines: [{ who: 'player', text: 'donar.ja' }] };
     n.apply([{ giveItem: props.dona, who: other }]);
-    return { lines: [dona(other)] };
+    return { lines: [dona(other), ...rep(n.content.items[props.dona]?.props ?? {}, other)] };
   }
   n.apply([{ takeItem: item }, { giveItem: item, who: other }]);
-  return { lines: [dona(other)] };
+  return { lines: [dona(other), ...rep(props, other)] };
+}
+
+/** El que diu la que el rep (`rep_iri`, `rep_vet` a les `props` de l'objecte), si en té: una prova no passa en silenci. */
+function rep(props: Record<string, unknown>, other: string): NonNullable<ActionResult['lines']> {
+  const text = props[`rep_${other}`];
+  return typeof text === 'string' ? [{ who: other, text }] : [];
 }
 
 /** «Té.», amb el gest d'allargar el braç (`Fa`). Les germanes es giren l'una cap a l'altra, sigui quin sigui el costat. */

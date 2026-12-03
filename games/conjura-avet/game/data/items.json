@@ -56,7 +56,10 @@
   },
   "pegot": {
     "name": "obj.pegot.nom",
-    "description": "obj.pegot.desc"
+    "description": "obj.pegot.desc",
+    "props": {
+      "rep_vet": "obj.pegot.rep_vet"
+    }
   },
   "cera": {
     "name": "obj.cera.nom",
@@ -76,12 +79,16 @@
       }
     ],
     "props": {
-      "guarda": "vet"
+      "guarda": "vet",
+      "rep_vet": "obj.cera.rep_vet"
     }
   },
   "canem": {
     "name": "obj.canem.nom",
-    "description": "obj.canem.desc"
+    "description": "obj.canem.desc",
+    "props": {
+      "rep_iri": "obj.canem.rep_iri"
+    }
   },
   "salabre": {
     "name": "obj.salabre.nom",
@@ -91,7 +98,8 @@
     "name": "obj.serra.nom",
     "description": "obj.serra.desc",
     "props": {
-      "guarda": "vet"
+      "guarda": "vet",
+      "rep_vet": "obj.serra.rep_vet"
     }
   },
   "clofolles": {
@@ -241,7 +249,10 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "rep_vet": "obj.retalls.rep_vet"
+    }
   },
   "pot_apotecari": {
     "name": "obj.pot_apotecari.nom",
@@ -749,7 +760,10 @@
   },
   "barbes": {
     "name": "obj.barbes.nom",
-    "description": "obj.barbes.desc"
+    "description": "obj.barbes.desc",
+    "props": {
+      "rep_iri": "obj.barbes.rep_iri"
+    }
   },
   "mel": {
     "name": "obj.mel.nom",
@@ -842,7 +856,10 @@
   },
   "unguent": {
     "name": "obj.unguent.nom",
-    "description": "obj.unguent.desc"
+    "description": "obj.unguent.desc",
+    "props": {
+      "rep_iri": "obj.unguent.rep_iri"
+    }
   },
   "valeriana": {
     "name": "obj.valeriana.nom",
@@ -850,7 +867,10 @@
   },
   "caparros": {
     "name": "obj.caparros.nom",
-    "description": "obj.caparros.desc"
+    "description": "obj.caparros.desc",
+    "props": {
+      "rep_iri": "obj.caparros.rep_iri"
+    }
   },
   "salconduit_brut": {
     "name": "obj.salconduit_brut.nom",
