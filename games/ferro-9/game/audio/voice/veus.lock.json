@@ -39,6 +39,11 @@
   "key": "dlg.cargol.fabrica3.3",
   "who": "cargol"
  },
+ "cargol1250880287": {
+  "hash": "c1ce7bbe5048d710",
+  "key": "dlg.cargol.adeu_carnet",
+  "who": "cargol"
+ },
  "cargol1267368387": {
   "hash": "0834620ae5cb628b",
   "key": "dlg.cargol.fabrica3.2",
@@ -564,6 +569,16 @@
   "key": "sala.gavina_cella.panell.pacte_res",
   "who": "directora"
  },
+ "guardia1314305872": {
+  "hash": "b75f33515318269a",
+  "key": "sala.gavina_passadis.guardia.fitxa2",
+  "who": "guardia"
+ },
+ "guardia1331083491": {
+  "hash": "b42e866dcfa9baea",
+  "key": "sala.gavina_passadis.guardia.fitxa3",
+  "who": "guardia"
+ },
  "guardia1425918083": {
   "hash": "a8f7a2664b8680fe",
   "key": "dlg.guardia.qui1",
@@ -575,7 +590,7 @@
   "who": "guardia"
  },
  "guardia1456595060": {
-  "hash": "959d9f7295ffb6c1",
+  "hash": "34c3008691cec4e8",
   "key": "dlg.guardia.adeu",
   "who": "guardia"
  },
@@ -664,6 +679,11 @@
   "key": "dlg.cargol.memoria_iri",
   "who": "iri"
  },
+ "iri1062638443": {
+  "hash": "a2a28d9c871e32f3",
+  "key": "sala.fabrica_magatzem.porta_despatx.look_fora",
+  "who": "iri"
+ },
  "iri1064861746": {
   "hash": "4dd70ad95a149cbb",
   "key": "sala.fabrica_despatx.calaix.obrir2",
@@ -695,7 +715,7 @@
   "who": "iri"
  },
  "iri1109054613": {
-  "hash": "a52ca9eb31ef4e63",
+  "hash": "c32fc2469ab6a720",
   "key": "sala.fabrica_conducte.revolt5",
   "who": "iri"
  },
@@ -930,13 +950,18 @@
   "who": "iri"
  },
  "iri1445461645": {
-  "hash": "81bc1766fc05b7f0",
+  "hash": "74dcadc130c8bb35",
   "key": "sala.fabrica_cambra.tornar2",
   "who": "iri"
  },
  "iri1451512989": {
   "hash": "f3c408963b93bff1",
   "key": "ui.defecte.push.iri",
+  "who": "iri"
+ },
+ "iri1454353384": {
+  "hash": "b57f716c2b7e0986",
+  "key": "sala.fabrica_magatzem.porta_despatx.look_fet",
   "who": "iri"
  },
  "iri1454602636": {
@@ -985,7 +1010,7 @@
   "who": "iri"
  },
  "iri1535992865": {
-  "hash": "548405d8c400c24c",
+  "hash": "6b47395d3c6eb076",
   "key": "sala.fabrica_cambra.reixa.llimar2",
   "who": "iri"
  },
@@ -1025,7 +1050,7 @@
   "who": "iri"
  },
  "iri1577143560": {
-  "hash": "9375af718edd425b",
+  "hash": "6df8c3b0b19c45ec",
   "key": "sala.fabrica_moll.llancadora.fugir1",
   "who": "iri"
  },
@@ -1285,7 +1310,7 @@
   "who": "iri"
  },
  "iri1971849852": {
-  "hash": "689775772a968ab2",
+  "hash": "babbfd311b79cf13",
   "key": "obj.mapa_fuga.conducte",
   "who": "iri"
  },
@@ -1409,6 +1434,11 @@
   "key": "sala.fabrica_conducte.recte.anar",
   "who": "iri"
  },
+ "iri2194781696": {
+  "hash": "9700b8457585ded0",
+  "key": "sala.fabrica_cambra.mapa_amagat",
+  "who": "iri"
+ },
  "iri2197101317": {
   "hash": "e82fd2243e450d22",
   "key": "sala.fabrica_magatzem.porta_despatx.reunio",
@@ -1489,13 +1519,18 @@
   "key": "sala.fabrica.descoberta3",
   "who": "iri"
  },
+ "iri2356174546": {
+  "hash": "84cb0d327da6d837",
+  "key": "sala.fabrica_despatx.llibre.look_fals",
+  "who": "iri"
+ },
  "iri2360261900": {
   "hash": "0a44984fa425bef5",
   "key": "obj.planols.desc",
   "who": "iri"
  },
  "iri2366800786": {
-  "hash": "d88d243d0b05ca11",
+  "hash": "9672a730e0d27e5e",
   "key": "sala.fabrica_conducte_revolt.fugir",
   "who": "iri"
  },
@@ -1710,7 +1745,7 @@
   "who": "iri"
  },
  "iri2812424320": {
-  "hash": "c4adc5c37d4381bf",
+  "hash": "4d5b7f10eed29e37",
   "key": "sala.fabrica_cambra.reixa.encara_no",
   "who": "iri"
  },
@@ -2235,7 +2270,7 @@
   "who": "iri"
  },
  "iri3655546200": {
-  "hash": "d896ed39b38fc7e7",
+  "hash": "b57113847b7f6529",
   "key": "sala.fabrica_conducte_revolt.gravar",
   "who": "iri"
  },
@@ -2342,6 +2377,11 @@
  "iri3804339469": {
   "hash": "68cb658c73294b06",
   "key": "finestra.rebut.nota_massa",
+  "who": "iri"
+ },
+ "iri3804742835": {
+  "hash": "56263de1682bbe99",
+  "key": "sala.fabrica_despatx.expedient.espera_conf",
   "who": "iri"
  },
  "iri3807948746": {
@@ -2470,7 +2510,7 @@
   "who": "iri"
  },
  "iri4056576275": {
-  "hash": "9b0674e42cf06a14",
+  "hash": "b66659e9b4c679ed",
   "key": "obj.tub_ferro9.enrotllar1",
   "who": "iri"
  },
@@ -2512,6 +2552,11 @@
  "iri4124728575": {
   "hash": "47195ccf4899d723",
   "key": "sala.fabrica_cambra.cambra.armada",
+  "who": "iri"
+ },
+ "iri4132446353": {
+  "hash": "c453e5a652a2b2c8",
+  "key": "sala.fabrica_despatx.expedient.espera_fals",
   "who": "iri"
  },
  "iri4134717432": {
@@ -2614,6 +2659,11 @@
   "key": "sala.fabrica_conducte.guant.agafar",
   "who": "iri"
  },
+ "iri4240105040": {
+  "hash": "b3a11b289a197c6a",
+  "key": "sala.fabrica_magatzem.porta_despatx.look",
+  "who": "iri"
+ },
  "iri4260819822": {
   "hash": "2c6d97b0b2e12c9c",
   "key": "sala.fabrica_calderes.capatas.signar1",
@@ -2624,8 +2674,13 @@
   "key": "sala.fabrica_conducte.aixeta.look",
   "who": "iri"
  },
+ "iri4292654636": {
+  "hash": "8dee25b9402d97b0",
+  "key": "sala.fabrica_despatx.calaix.look_obert",
+  "who": "iri"
+ },
  "iri431870675": {
-  "hash": "79a4528d5fa4f677",
+  "hash": "c349d8f3a1f2f7bc",
   "key": "obj.mapa_fuga.iri6",
   "who": "iri"
  },
@@ -2665,7 +2720,7 @@
   "who": "iri"
  },
  "iri482239754": {
-  "hash": "140b92dfed50fec2",
+  "hash": "c993704723ed566b",
   "key": "sala.fabrica_conducte_revolt.perdut3",
   "who": "iri"
  },
@@ -2705,7 +2760,7 @@
   "who": "iri"
  },
  "iri515758770": {
-  "hash": "67902e8188c63acf",
+  "hash": "5a08e462c5dd50b0",
   "key": "obj.mapa_fuga.iri1",
   "who": "iri"
  },
@@ -2800,7 +2855,7 @@
   "who": "iri"
  },
  "iri725210885": {
-  "hash": "23163779aabbdc4a",
+  "hash": "6a3094ccf10fdc10",
   "key": "obj.planols.iri2",
   "who": "iri"
  },
@@ -2835,7 +2890,7 @@
   "who": "iri"
  },
  "iri792265467": {
-  "hash": "37417e0f40aa769c",
+  "hash": "1b8595b53502a78f",
   "key": "sala.fabrica_conducte_revolt.tornar",
   "who": "iri"
  },
@@ -2875,7 +2930,7 @@
   "who": "iri"
  },
  "iri852241576": {
-  "hash": "918a5229b3eaa26c",
+  "hash": "35b92e0767c365ab",
   "key": "sala.fabrica_cambra.reixa.entrar2",
   "who": "iri"
  },
@@ -3040,7 +3095,7 @@
   "who": "mira"
  },
  "mira2302405189": {
-  "hash": "631cf161d8ea342d",
+  "hash": "f6a80ce392e52b56",
   "key": "dlg.mira.hola",
   "who": "mira"
  },
@@ -3095,7 +3150,7 @@
   "who": "mos"
  },
  "mos1664006228": {
-  "hash": "866dcd140e2472c0",
+  "hash": "53e5a91be5d7e2c7",
   "key": "dlg.mos.primera1",
   "who": "mos"
  },
@@ -3135,7 +3190,7 @@
   "who": "mos"
  },
  "mos252638043": {
-  "hash": "ece8189db4cdfe08",
+  "hash": "bac317d6f6e101b4",
   "key": "sala.gavina_cella.mos.carta5",
   "who": "mos"
  },
@@ -3185,7 +3240,7 @@
   "who": "mos"
  },
  "mos3919100270": {
-  "hash": "af3446f73b4acbc5",
+  "hash": "a1ce8327e116b901",
   "key": "dlg.mos.veus3.7",
   "who": "mos"
  },
@@ -3349,6 +3404,11 @@
   "key": "sala.fabrica_despatx.expedient.mira",
   "who": "narrator"
  },
+ "narrator1364638729": {
+  "hash": "ce76925f943222dd",
+  "key": "sala.gavina_passadis.guardia.fitxa1",
+  "who": "narrator"
+ },
  "narrator1434819313": {
   "hash": "8ac95f5adbd9d75d",
   "key": "sala.fabrica_calderes.intro1",
@@ -3360,7 +3420,7 @@
   "who": "narrator"
  },
  "narrator1598129475": {
-  "hash": "18b93352df4db235",
+  "hash": "bc693d95e25c51cf",
   "key": "final.correspondencia.carta",
   "who": "iri"
  },
@@ -3475,7 +3535,7 @@
   "who": "narrator"
  },
  "narrator2428755077": {
-  "hash": "4d0b43a307639ced",
+  "hash": "5fe3d96b49acb5d0",
   "key": "sala.gavina_cella.panell.mos4",
   "who": "narrator"
  },
@@ -3535,7 +3595,7 @@
   "who": "vet"
  },
  "narrator277866241": {
-  "hash": "41605b393ffc1c09",
+  "hash": "b2222c9cf101e946",
   "key": "final.correspondencia.text",
   "who": "narrator"
  },
@@ -3640,7 +3700,7 @@
   "who": "narrator"
  },
  "narrator3752790622": {
-  "hash": "efc80f56caf824bf",
+  "hash": "685cf7393dee99f1",
   "key": "obj.nota_iri.correspondencia.2",
   "who": "iri"
  },
@@ -3655,7 +3715,7 @@
   "who": "narrator"
  },
  "narrator3804710084": {
-  "hash": "83a711273525100b",
+  "hash": "416babd6de5a7dbb",
   "key": "obj.mapa_fuga.text",
   "who": "vet"
  },
@@ -3680,7 +3740,7 @@
   "who": "narrator"
  },
  "narrator3872373332": {
-  "hash": "27570111e9834db9",
+  "hash": "8d2a7cae327125a0",
   "key": "sala.fabrica_moll.conducte.mig3",
   "who": "narrator"
  },
@@ -3725,7 +3785,7 @@
   "who": "vet"
  },
  "narrator4122054466": {
-  "hash": "af908938adbf9bf3",
+  "hash": "a5987c6c06496229",
   "key": "obj.mapa_fuga.text2",
   "who": "vet"
  },
@@ -3745,7 +3805,7 @@
   "who": "narrator"
  },
  "narrator579244490": {
-  "hash": "607af2392c3b5a6a",
+  "hash": "139cea7b9ed06574",
   "key": "final.fugida.text",
   "who": "narrator"
  },
@@ -4015,7 +4075,7 @@
   "who": "vet"
  },
  "vet1324352743": {
-  "hash": "e7986870e355f936",
+  "hash": "7fdd986de20be3fc",
   "key": "sala.gavina_cella.reixa.entrar",
   "who": "vet"
  },
@@ -4285,7 +4345,7 @@
   "who": "vet"
  },
  "vet1863453890": {
-  "hash": "5fa6c0cab2d58f03",
+  "hash": "d55924ca24fb3425",
   "key": "sala.gavina_passadis.cartell.altre",
   "who": "vet"
  },
@@ -4335,7 +4395,7 @@
   "who": "vet"
  },
  "vet1893677533": {
-  "hash": "241d23b35b3ed96f",
+  "hash": "e7c4684e6b0de545",
   "key": "sala.gavina_memoria.mapa.vet2",
   "who": "vet"
  },
@@ -4385,7 +4445,7 @@
   "who": "vet"
  },
  "vet1971849852": {
-  "hash": "b3ce5c7e4e33c23c",
+  "hash": "5dffcebd6e42afba",
   "key": "obj.mapa_fuga.conducte",
   "who": "vet"
  },
@@ -4455,7 +4515,7 @@
   "who": "vet"
  },
  "vet2047010733": {
-  "hash": "8ef782039a5d6eea",
+  "hash": "79bbea25e93f156b",
   "key": "sala.gavina_hangar.intro1",
   "who": "vet"
  },
@@ -4530,7 +4590,7 @@
   "who": "vet"
  },
  "vet2135990388": {
-  "hash": "24be86c8c1ec9ad1",
+  "hash": "3a6b080c801558b7",
   "key": "sala.gavina_memoria.foto.vet2",
   "who": "vet"
  },
@@ -4570,7 +4630,7 @@
   "who": "vet"
  },
  "vet2186323245": {
-  "hash": "7984ae65d4da12f2",
+  "hash": "dfb890b6050994d1",
   "key": "sala.gavina_memoria.foto.vet1",
   "who": "vet"
  },
@@ -4760,7 +4820,7 @@
   "who": "vet"
  },
  "vet2564027599": {
-  "hash": "1e8c7de704285281",
+  "hash": "d57d66433b145fcf",
   "key": "sala.gavina_hangar.sortida_conducte.look",
   "who": "vet"
  },
@@ -4790,7 +4850,7 @@
   "who": "vet"
  },
  "vet2600995304": {
-  "hash": "de418775a0f4a98f",
+  "hash": "69694fb1a8681108",
   "key": "sala.gavina_cella.reixa.fugir2",
   "who": "vet"
  },
@@ -4899,6 +4959,11 @@
   "key": "sala.gavina_cella.reixa.fletxes",
   "who": "vet"
  },
+ "vet2729881257": {
+  "hash": "a7542ecd10fe9e36",
+  "key": "sala.gavina_passadis.porta_hangar.look_vist",
+  "who": "vet"
+ },
  "vet2732386277": {
   "hash": "7b950e2f42130c62",
   "key": "sala.gavina_cella.tub2",
@@ -4944,6 +5009,11 @@
   "key": "obj.molla.estirar",
   "who": "vet"
  },
+ "vet2796654194": {
+  "hash": "5faa8640197a80e3",
+  "key": "sala.gavina_passadis.porta_hangar.look",
+  "who": "vet"
+ },
  "vet2800992571": {
   "hash": "ee1d7dfe5d74818f",
   "key": "dlg.mos.opt.adeu",
@@ -4985,7 +5055,7 @@
   "who": "vet"
  },
  "vet2881268589": {
-  "hash": "d5ac703365ad9a67",
+  "hash": "e8aa54a5711cbf1b",
   "key": "sala.gavina_hangar.llancadora.fugir3",
   "who": "vet"
  },
@@ -5235,7 +5305,7 @@
   "who": "vet"
  },
  "vet3243214600": {
-  "hash": "dcb7e4c2887d6e25",
+  "hash": "7a1548e0c06debea",
   "key": "dlg.guardia.qui_vet",
   "who": "vet"
  },
@@ -5292,6 +5362,11 @@
  "vet3330933910": {
   "hash": "14663597c67cb192",
   "key": "dlg.mos.opt.perdo",
+  "who": "vet"
+ },
+ "vet3348444178": {
+  "hash": "319d85771aefc962",
+  "key": "sala.gavina_passadis.porta_cella.look",
   "who": "vet"
  },
  "vet3358550137": {
@@ -5485,13 +5560,18 @@
   "who": "vet"
  },
  "vet3641115878": {
-  "hash": "877daacf375ca955",
+  "hash": "7bf19691e27e3fd6",
   "key": "sala.gavina_hangar.sortida_conducte.entrar",
   "who": "vet"
  },
  "vet3643808135": {
   "hash": "80c12b6def4c8808",
   "key": "obj.clau_anglesa.vet1",
+  "who": "vet"
+ },
+ "vet3651679178": {
+  "hash": "a1cbe28c256b7b86",
+  "key": "sala.gavina_memoria.foto.vet2_mira",
   "who": "vet"
  },
  "vet3652488242": {
@@ -5685,7 +5765,7 @@
   "who": "vet"
  },
  "vet3861638894": {
-  "hash": "3293025f3a946b7b",
+  "hash": "c578079fcd5ca344",
   "key": "sala.gavina_cella.panell.no_vibra",
   "who": "vet"
  },
@@ -5707,6 +5787,11 @@
  "vet3889509704": {
   "hash": "2d420e13085dfd30",
   "key": "dlg.cargol_vell.opt.qui",
+  "who": "vet"
+ },
+ "vet3897239365": {
+  "hash": "2c5cd44480c089b2",
+  "key": "sala.gavina_passadis.porta_cella.look_tancada",
   "who": "vet"
  },
  "vet3913944880": {
@@ -5745,7 +5830,7 @@
   "who": "vet"
  },
  "vet3978196732": {
-  "hash": "ca13d04e1e9b4970",
+  "hash": "cef6ecb155d908cb",
   "key": "sala.gavina_hangar.llancadora.tub2",
   "who": "vet"
  },
@@ -5775,7 +5860,7 @@
   "who": "vet"
  },
  "vet4028529589": {
-  "hash": "b93b5ed4231452e8",
+  "hash": "81fa294b51cfa9e1",
   "key": "sala.gavina_hangar.llancadora.tub1",
   "who": "vet"
  },
@@ -5800,7 +5885,7 @@
   "who": "vet"
  },
  "vet4056576275": {
-  "hash": "d11b2ac0cc1ac8c5",
+  "hash": "265eb91da73c34f7",
   "key": "obj.tub_ferro9.enrotllar1",
   "who": "vet"
  },
@@ -6005,8 +6090,13 @@
   "who": "vet"
  },
  "vet505682650": {
-  "hash": "47abc200f877a39e",
+  "hash": "359f348d1e9d8c3c",
   "key": "sala.gavina_cella.reixa.obrir3",
+  "who": "vet"
+ },
+ "vet512495990": {
+  "hash": "8042ba07de50324f",
+  "key": "dlg.guardia.qui_vet_mira",
   "who": "vet"
  },
  "vet515642643": {
@@ -6170,7 +6260,7 @@
   "who": "vet"
  },
  "vet725210885": {
-  "hash": "bae0f57b0e20eb9e",
+  "hash": "e5e8d9bffce04166",
   "key": "obj.planols.iri2",
   "who": "vet"
  },
