@@ -50,7 +50,36 @@
     },
     "habits_estesos": {
       "visibleIf": {
-        "flag": "habits_tenyits"
+        "all": [
+          {
+            "flag": "habits_tenyits"
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "hasItem": "habits",
+                  "who": "iri"
+                },
+                {
+                  "hasItem": "habits_curts",
+                  "who": "iri"
+                },
+                {
+                  "hasItem": "habits",
+                  "who": "vet"
+                },
+                {
+                  "hasItem": "habits_curts",
+                  "who": "vet"
+                },
+                {
+                  "flag": "disfressades"
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     "bagul_obert_foc": {
@@ -73,6 +102,31 @@
           },
           {
             "flag": "habits_tenyits"
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "hasItem": "habits",
+                  "who": "iri"
+                },
+                {
+                  "hasItem": "habits_curts",
+                  "who": "iri"
+                },
+                {
+                  "hasItem": "habits",
+                  "who": "vet"
+                },
+                {
+                  "hasItem": "habits_curts",
+                  "who": "vet"
+                },
+                {
+                  "flag": "disfressades"
+                }
+              ]
+            }
           }
         ]
       }
@@ -406,7 +460,19 @@
             },
             {
               "who": "player",
-              "text": "sala.bugaderia.15"
+              "text": "sala.bugaderia.15",
+              "effects": [
+                {
+                  "setFlag": "habits_tenyits"
+                }
+              ],
+              "stage": [
+                {
+                  "prop": "habits_estesos_foc",
+                  "visible": true,
+                  "fade": 0.6
+                }
+              ]
             },
             {
               "who": "player",
@@ -425,6 +491,16 @@
                 {
                   "who": "player",
                   "gest": null
+                },
+                {
+                  "prop": "habits_estesos_foc",
+                  "visible": false,
+                  "fade": 0.4
+                }
+              ],
+              "effects": [
+                {
+                  "giveItem": "habits"
                 }
               ]
             }
@@ -432,12 +508,6 @@
           "effects": [
             {
               "takeItem": "tuniques"
-            },
-            {
-              "giveItem": "habits"
-            },
-            {
-              "setFlag": "habits_tenyits"
             }
           ]
         },
