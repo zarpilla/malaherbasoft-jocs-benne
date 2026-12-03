@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/room.schema.json",
   "name": "sala.epileg_gronxador.nom",
+  "narrador": "esquerra",
   "cutscene": {},
   "hotspots": {}
 }

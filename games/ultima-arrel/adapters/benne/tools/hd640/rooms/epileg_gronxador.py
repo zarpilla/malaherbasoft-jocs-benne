@@ -27,9 +27,17 @@ def _fons():
     hud = C.hud_negre
     C.hud_negre = lambda cv: None
     try:
-        return C._render(frozenset({'sense_gronxador'})).copy()
+        img = C._render(frozenset({'sense_gronxador'})).copy()
     finally:
         C.hud_negre = hud
+    # Ampliat ×2, el sol de la clariana quedava rentat: més contrast i color, i una mica més fosc, perquè el cable negre
+    # i les fades hi destaquin (tasca 430).
+    from PIL import ImageEnhance
+    rgb = img.convert('RGB')
+    rgb = rgb.point([round(255 * (v / 255) ** 1.9) for v in range(256)] * 3)    # els clars, cap als tons mitjans
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.15)
+    rgb = ImageEnhance.Color(rgb).enhance(1.35)
+    return rgb.convert(img.mode)
 
 
 def gronxador(cv):
@@ -74,11 +82,12 @@ def fades(cv):
     card = card.rotate(GIR * 0.6, resample=0, expand=True)
     cv.img.alpha_composite(card, (round(sx - card.width / 2), round(sy - card.height + 13)))
     pica = _fada('pica', 'D', k=1)
-    cv.img.alpha_composite(pica, (round(sx - 92), round(sy - 128)))      # (a dalt: la caixa del text va al mig)
+    cv.img.alpha_composite(pica, (round(sx - 82), round(sy - 92)))       # (sota la caixa del text, a l'esquerra del cable)
     cv.P = cv.img.load()
 
 
-ZOOM = (318, 14, 638, 194)                            # el tros del campament que es veu, ampliat ×2
+ZOOM = (290, 14, 610, 194)                            # el tros del campament que es veu, ampliat ×2 (el nus del cable,
+#                                                       a la dreta de la caixa del narrador, que va a l'esquerra)
 
 
 @functools.lru_cache(maxsize=None)
