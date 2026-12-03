@@ -794,6 +794,34 @@
           }
         ]
       }
+    ],
+    "place": [
+      {
+        "if": {
+          "any": [
+            {
+              "all": [
+                {
+                  "var": "fase",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "flag": "canonges_fora",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "flag": "canonges_tornen"
+            }
+          ]
+        },
+        "room": "scriptorium",
+        "x": 286,
+        "y": 188,
+        "face": "R"
+      }
     ]
   },
   "arnulf": {
@@ -816,6 +844,34 @@
             "text": "pj.arnulf.parla.1"
           }
         ]
+      }
+    ],
+    "place": [
+      {
+        "if": {
+          "any": [
+            {
+              "all": [
+                {
+                  "var": "fase",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "flag": "canonges_fora",
+                  "is": false
+                }
+              ]
+            },
+            {
+              "flag": "canonges_tornen"
+            }
+          ]
+        },
+        "room": "scriptorium",
+        "x": 352,
+        "y": 188,
+        "face": "L"
       }
     ]
   }

@@ -949,6 +949,34 @@
               }
             ]
           }
+        ],
+        "place": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 4
+                    },
+                    {
+                      "flag": "canonges_fora",
+                      "is": false
+                    }
+                  ]
+                },
+                {
+                  "flag": "canonges_tornen"
+                }
+              ]
+            },
+            "room": "scriptorium",
+            "x": 286,
+            "y": 188,
+            "face": "R"
+          }
         ]
       },
       "arnulf": {
@@ -971,6 +999,34 @@
                 "text": "pj.arnulf.parla.1"
               }
             ]
+          }
+        ],
+        "place": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 4
+                    },
+                    {
+                      "flag": "canonges_fora",
+                      "is": false
+                    }
+                  ]
+                },
+                {
+                  "flag": "canonges_tornen"
+                }
+              ]
+            },
+            "room": "scriptorium",
+            "x": 352,
+            "y": 188,
+            "face": "L"
           }
         ]
       }
@@ -2682,6 +2738,16 @@
             "visibleIf": {
               "flag": "contrapes_despenjat"
             }
+          },
+          "banc_apartat": {
+            "visibleIf": {
+              "flag": "trapa_oberta"
+            }
+          },
+          "pedra_cau": {
+            "visibleIf": {
+              "any": []
+            }
           }
         },
         "hotspots": {
@@ -2952,6 +3018,30 @@
               {
                 "verb": [
                   "open",
+                  "use",
+                  "push"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "flag": "doble_fons_obert"
+                    },
+                    {
+                      "flag": "cofre_agafat",
+                      "is": false
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.arxiu.37"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "open",
                   "use"
                 ],
                 "lines": [
@@ -3108,12 +3198,81 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.arxiu.29"
+                    "text": "sala.arxiu.29",
+                    "stage": [
+                      {
+                        "prop": "contrapes_terra",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "walk": "estendard"
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "who": "player",
+                        "at": {
+                          "x": 500,
+                          "y": 120
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Feina"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
                     "text": "sala.arxiu.30",
-                    "sound": "pedra"
+                    "sound": "pedra",
+                    "stage": [
+                      {
+                        "prop": "contrapes",
+                        "visible": false
+                      },
+                      {
+                        "prop": "pedra_cau",
+                        "visible": true,
+                        "anim": "cau",
+                        "hold": 0.42
+                      },
+                      {
+                        "prop": "contrapes_terra",
+                        "visible": true
+                      },
+                      {
+                        "prop": "pedra_cau",
+                        "visible": false
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "who": "player",
+                        "at": "estendard"
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      }
+                    ]
                   },
                   {
                     "who": "gombau",
@@ -3275,11 +3434,56 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.arxiu.38"
+                    "text": "sala.arxiu.38",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "visible": false
+                      },
+                      {
+                        "prop": "gueraula_finestra",
+                        "visible": false
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "at": "porta_capitular"
+                      },
+                      {
+                        "who": "vet",
+                        "visible": true
+                      },
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 246,
+                          "y": 212
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "vet"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.arxiu.39"
+                    "text": "sala.arxiu.39",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Llegeix"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "vet"
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -3308,7 +3512,13 @@
                   {
                     "who": "narrator",
                     "text": "sala.arxiu.46",
-                    "sound": "alarma"
+                    "sound": "alarma",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "sunifred",
@@ -3316,7 +3526,21 @@
                   },
                   {
                     "who": "gueraula",
-                    "text": "sala.arxiu.48"
+                    "text": "sala.arxiu.48",
+                    "stage": [
+                      {
+                        "prop": "gueraula_finestra",
+                        "visible": true
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -3415,12 +3639,61 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.arxiu.52"
+                    "text": "sala.arxiu.52",
+                    "stage": [
+                      {
+                        "prop": "trapa_oberta",
+                        "visible": false
+                      },
+                      {
+                        "prop": "banc_apartat",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Feina"
+                      },
+                      {
+                        "prop": "trapa_oberta",
+                        "visible": true,
+                        "fade": 0.5
+                      },
+                      {
+                        "prop": "banc_apartat",
+                        "visible": true,
+                        "fade": 0.5,
+                        "hold": 0.7
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
                   {
                     "setFlag": "trapa_oberta"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "push",
+                  "pull",
+                  "use"
+                ],
+                "if": {
+                  "flag": "trapa_oberta"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.arxiu.53b"
                   }
                 ]
               },
@@ -7647,7 +7920,17 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.moli.8"
+                    "text": "sala.moli.8",
+                    "stage": [
+                      {
+                        "prop": "falca_tallada",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -7656,7 +7939,36 @@
                   {
                     "who": "player",
                     "text": "sala.moli.10",
-                    "sound": "destral"
+                    "sound": "destral",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Destral"
+                      },
+                      {
+                        "prop": "falca",
+                        "visible": true,
+                        "hold": 0.85
+                      },
+                      {
+                        "prop": "falca",
+                        "visible": false
+                      },
+                      {
+                        "prop": "falca_tallada",
+                        "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -7746,7 +8058,35 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.moli.16"
+                    "text": "sala.moli.16",
+                    "stage": [
+                      {
+                        "prop": "pastera_aigua",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Feina"
+                      },
+                      {
+                        "prop": "pastera_aigua",
+                        "visible": true,
+                        "fade": 0.7,
+                        "hold": 0.8
+                      },
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -7991,8 +8331,15 @@
                       {
                         "prop": "pastera_mou",
                         "anim": "pastera_surt",
-                        "hold": 2.2,
+                        "hold": 0.3,
                         "visible": true
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "prop": "pastera_mou",
+                        "visible": true,
+                        "hold": 0.6
                       }
                     ]
                   },
@@ -11473,6 +11820,11 @@
             "visibleIf": {
               "flag": "porta_capitular_oberta"
             }
+          },
+          "faristol_buit": {
+            "visibleIf": {
+              "flag": "carta_calcada_feta"
+            }
           }
         },
         "hotspots": {
@@ -11526,6 +11878,19 @@
                     "who": "player",
                     "text": "sala.scriptorium.6"
                   }
+                ],
+                "if": {
+                  "flag": "carta_calcada_feta",
+                  "is": false
+                }
+              },
+              {
+                "verb": "look",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.scriptorium.6b"
+                  }
                 ]
               }
             ]
@@ -11535,23 +11900,10 @@
             "interactions": [
               {
                 "verb": "look",
-                "if": {
-                  "flag": "carta_calcada_feta",
-                  "is": false
-                },
                 "lines": [
                   {
                     "who": "player",
                     "text": "sala.scriptorium.7"
-                  }
-                ]
-              },
-              {
-                "verb": "look",
-                "lines": [
-                  {
-                    "who": "player",
-                    "text": "sala.scriptorium.8"
                   }
                 ]
               },
@@ -11588,10 +11940,6 @@
               {
                 "verb": "use",
                 "item": "carbonet",
-                "if": {
-                  "flag": "carta_calcada_feta",
-                  "is": false
-                },
                 "lines": [
                   {
                     "who": "player",
@@ -11630,18 +11978,12 @@
                     }
                   }
                 ]
-              },
-              {
-                "verb": "use",
-                "item": "carbonet",
-                "lines": [
-                  {
-                    "who": "player",
-                    "text": "sala.scriptorium.11"
-                  }
-                ]
               }
-            ]
+            ],
+            "visibleIf": {
+              "flag": "carta_calcada_feta",
+              "is": false
+            }
           },
           "espelma_hores": {
             "name": "sala.scriptorium.espelma_hores.nom",
@@ -11727,13 +12069,25 @@
                     "text": "sala.scriptorium.17",
                     "stageAfter": [
                       {
-                        "who": "gombau",
+                        "who": "arnulf",
                         "walk": "porta_passadis",
                         "wait": false
                       },
                       {
+                        "who": "gombau",
+                        "walk": "porta_passadis"
+                      },
+                      {
+                        "who": "gombau",
+                        "visible": false
+                      },
+                      {
                         "who": "arnulf",
                         "walk": "porta_passadis"
+                      },
+                      {
+                        "who": "arnulf",
+                        "visible": false
                       }
                     ]
                   }
@@ -11837,15 +12191,107 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.scriptorium.23"
+                    "text": "sala.scriptorium.23",
+                    "stage": [
+                      {
+                        "prop": "porta_oberta",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "prop": "porta_oberta",
+                        "visible": true
+                      }
+                    ]
                   },
                   {
                     "who": "player",
-                    "text": "sala.scriptorium.24"
+                    "text": "sala.scriptorium.24",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "at": "porta_passadis"
+                      },
+                      {
+                        "who": "iri",
+                        "visible": true
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "iri"
+                      },
+                      {
+                        "who": "iri",
+                        "walk": {
+                          "x": 420,
+                          "y": 176
+                        },
+                        "wait": false
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "iri",
+                        "walk": {
+                          "x": 420,
+                          "y": 176
+                        }
+                      },
+                      {
+                        "who": "iri",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "iri"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      },
+                      {
+                        "who": "iri",
+                        "gest": "Fa"
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
-                    "text": "sala.scriptorium.25"
+                    "text": "sala.scriptorium.25",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      },
+                      {
+                        "who": "iri",
+                        "gest": null
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "iri",
+                        "walk": "porta_capitular"
+                      },
+                      {
+                        "who": "iri",
+                        "face": "U"
+                      },
+                      {
+                        "who": "iri",
+                        "visible": false
+                      }
+                    ],
+                    "itemsNow": true
                   }
                 ],
                 "effects": [
@@ -11996,11 +12442,27 @@
                 "lines": [
                   {
                     "who": "vet",
-                    "text": "sala.scriptorium.30"
+                    "text": "sala.scriptorium.30",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "gombau"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Mostra"
+                      }
+                    ]
                   },
                   {
                     "who": "gombau",
-                    "text": "sala.scriptorium.31"
+                    "text": "sala.scriptorium.31",
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "arnulf",
@@ -12030,24 +12492,52 @@
                 "lines": [
                   {
                     "who": "vet",
-                    "text": "sala.scriptorium.35"
+                    "text": "sala.scriptorium.35",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "gombau"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Mostra"
+                      }
+                    ]
                   },
                   {
                     "who": "gombau",
-                    "text": "sala.scriptorium.36"
+                    "text": "sala.scriptorium.36",
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "arnulf",
                     "text": "sala.scriptorium.37",
                     "stageAfter": [
                       {
-                        "who": "gombau",
+                        "who": "arnulf",
                         "walk": "porta_passadis",
                         "wait": false
                       },
                       {
+                        "who": "gombau",
+                        "walk": "porta_passadis"
+                      },
+                      {
+                        "who": "gombau",
+                        "visible": false
+                      },
+                      {
                         "who": "arnulf",
                         "walk": "porta_passadis"
+                      },
+                      {
+                        "who": "arnulf",
+                        "visible": false
                       }
                     ]
                   }
@@ -12117,11 +12607,33 @@
                 "lines": [
                   {
                     "who": "arnulf",
-                    "text": "sala.scriptorium.41"
+                    "text": "sala.scriptorium.41",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "lookAt": "arnulf"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Mostra"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ]
               }
             ]
+          },
+          "iri": {
+            "visibleIf": {
+              "any": []
+            },
+            "interactions": []
           }
         }
       }
@@ -20364,6 +20876,7 @@
       "sala.arxiu.51": "Un banc de fusta, al fons.",
       "sala.arxiu.52": "L'aparto... a sota hi ha una trapa! I una escala que baixa a l'aigua.",
       "sala.arxiu.53": "Pesa, i no hi ha res a sota que m'interessi. De moment.",
+      "sala.arxiu.53b": "Ja l'he apartat. El camí és la trapa.",
       "sala.arxiu.54": "La trapa del rec. Baixa al molí.",
       "sala.arxiu.55": "Avall!",
       "sala.arxiu.56": "Una finestra petita i alta.",
@@ -20922,7 +21435,6 @@
       "sala.proleg.nom": "Pròleg",
       "sala.scriptorium.1": "Un germà nou? Copiem l'ordre d'expulsió. Per triplicat.",
       "sala.scriptorium.10": "Carbonet, i a fregar.",
-      "sala.scriptorium.11": "Ja l'he calcat.",
       "sala.scriptorium.12": "L'espelma de les hores: quan cremi fins a la ratlla vermella, matines. Falten dues ratlles.",
       "sala.scriptorium.13": "L'espelma, retallada. Segons ella, ja són matines. Segons la lluna, no.",
       "sala.scriptorium.14": "Germà, l'espelma no es toca.",
@@ -20959,8 +21471,8 @@
       "sala.scriptorium.41": "Pregunteu-ho al germà Gombau, que sap més lletra que jo. Bé, això diu ell.",
       "sala.scriptorium.5": "Si me n'enduc una, en faran una quarta. Amb més errates.",
       "sala.scriptorium.6": "El faristol d'en Sunifred. Net com les seves mans. Hi ha un pergamí en blanc.",
+      "sala.scriptorium.6b": "El faristol d'en Sunifred, buit. El seu pergamí, ara, el porto jo.",
       "sala.scriptorium.7": "Un pergamí en blanc. Però si el miro de biaix... té solcs. Hi van escriure al damunt, amb una altra fulla.",
-      "sala.scriptorium.8": "El pergamí del calc, ple de carbó.",
       "sala.scriptorium.9": "Amb els canonges mirant, no.",
       "sala.scriptorium.copies.nom": "les còpies de l'ordre",
       "sala.scriptorium.espelma_hores.nom": "l'espelma de les hores",
@@ -21020,6 +21532,9 @@
     "pont_ter": [
       "comporta",
       "comporta_mati"
+    ],
+    "scriptorium": [
+      "pergami"
     ]
   }
 }

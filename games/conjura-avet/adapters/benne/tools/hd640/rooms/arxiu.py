@@ -42,6 +42,7 @@ import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360
 
 from hd.pix import Canvas, Light, W, mix
 from hd640.tres_d import Camera, Escena, Llum
+from hd640.rooms.gueraula_comu import PELL, brac, bust
 from hd640.rooms.nit_comu import (BOTTOM, PEDRA, LLOSA, FUSTA, FERRO, FOC, CERA, VERMELL, PERGAMI, TINTA, LLUNA,
                                   TELA, fbm, hr, carreus, lloses, taulons, veta, flama, espelma, ombra, hud_negre,
                                   sense, sense_hud, mascara, llum_personatge, rect_de, _diff)
@@ -226,25 +227,22 @@ def _tapis_recollit():
 # ─── La bandera de l'estendard ────────────────────────────────────────────
 
 @functools.lru_cache(maxsize=None)
-def _bandera(plegada=False):
-    """La bandera del monestir: verd fosc d'avet amb una creu d'or vell i flocs; plegada, un drap que penja."""
-    w, h = (34, 64) if not plegada else (18, 58)
+def _bandera():
+    """La bandera del monestir: verd fosc d'avet amb una creu d'or vell i flocs (48 × 88, una unitat per píxel)."""
+    w, h = 48, 88
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    VERD, OR = (34, 58, 38), (176, 140, 66)
-    if not plegada:
-        d.polygon([(0, 0), (w - 1, 0), (w - 1, h - 14), (w / 2, h - 1), (0, h - 14)], fill=VERD)
-        d.rectangle([w / 2 - 3, 8, w / 2 + 2, h - 18], fill=OR)
-        d.rectangle([5, 20, w - 6, 25], fill=OR)
-    else:
-        d.polygon([(0, 0), (w - 1, 0), (w - 3, h - 1), (2, h - 6)], fill=VERD)
-        d.rectangle([w / 2 - 2, 10, w / 2 + 1, h - 14], fill=OR)
+    VERD, OR = (38, 66, 43), (186, 148, 70)
+    d.polygon([(0, 0), (w - 1, 0), (w - 1, h - 20), (w / 2, h - 1), (0, h - 20)], fill=VERD)
+    d.line([(0, h - 21), (w / 2, h - 2), (w - 1, h - 21)], fill=OR, width=3)
+    d.rectangle([w / 2 - 4, 12, w / 2 + 3, h - 26], fill=OR)
+    d.rectangle([8, 28, w - 9, 35], fill=OR)
     px = img.load()
     for y in range(h):
         for x in range(w):
             c = px[x, y]
             if c[3]:
-                k = 0.8 + 0.3 * math.sin(x * (1.1 if plegada else 0.35) + y * 0.05) + (hr(x, y, 81) - 0.5) * 0.1
+                k = 0.84 + 0.26 * math.sin(x * 0.3 + y * 0.04) + (hr(x, y, 81) - 0.5) * 0.1
                 px[x, y] = (int(c[0] * k), int(c[1] * k), int(c[2] * k), 255)
     return img
 
@@ -279,17 +277,19 @@ def parets(e):
                    'davant': {'ramp': PEDRA, 'lvl': lambda s, t, P: carreus(s, t, alt=30.0, seed=8, base=2.6)}})
 
 
-def finestra(e, cv, gueraula=False):
-    """La finestra petita i alta de la paret de l'esquerra: un forat amb arc, el cel de nit i la lluna que hi entra;
-    amb `gueraula`, la cara de la Gueraula hi treu el cap."""
+def _forat_finestra():
+    """El forat de la finestra, en pantalla."""
+    z0, z1, y0, y1 = FINESTRA
+    zc, r = (z0 + z1) / 2, (z1 - z0) / 2
+    arc = [_p(XL, y1 - r + math.sin(math.pi * k / 12) * r, zc + math.cos(math.pi * k / 12) * r) for k in range(13)]
+    return [_p(XL, y0, z1)] + arc + [_p(XL, y0, z0)]
+
+
+def finestra(e, cv):
+    """La finestra petita i alta de la paret de l'esquerra: un forat amb arc, el cel de nit i la lluna que hi entra."""
     z0, z1, y0, y1 = FINESTRA
     # l'esqueixada (el gruix del mur): un forat fosc més gran
-    pts = []
-    for k in range(13):
-        a = math.pi * k / 12
-        zc, r = (z0 + z1) / 2, (z1 - z0) / 2
-        pts.append(_p(XL, y1 - r + math.sin(a) * r, zc + math.cos(a) * r))
-    pts = [_p(XL, y0, z1)] + pts + [_p(XL, y0, z0)]
+    pts = _forat_finestra()
     cv.poly(pts, LLUNA, lambda x, y: 4.2 + (fbm(x / 3, y / 3, 41) - 0.5) * 0.8, lit=0)
     # els estels i el marc fosc
     for k in range(3):
@@ -298,29 +298,27 @@ def finestra(e, cv, gueraula=False):
     cv.line(pts[0][0], pts[0][1], pts[-1][0], pts[-1][1], PEDRA, 5.4, lit=0)   # l'ampit, que la lluna toca
     for a, b in zip(pts, pts[1:]):
         cv.line(a[0], a[1], b[0], b[1], PEDRA, 1.2, lit=0)
-    if gueraula:
-        _gueraula(cv)
 
 
 def _gueraula(cv):
-    """La Gueraula a la finestra: la toca blanca, la cara rodona, la mà que fa senyals cap avall."""
+    """La Gueraula a la finestra: la seva figura (`gueraula_comu`) retallada pel forat, i el braç que penja de l'ampit
+    i assenyala cap al terra."""
     z0, z1, y0, y1 = FINESTRA
-    u, v = _p(XL, y0 + 2, (z0 + z1) / 2)
-    k = CAM.escala((XL, y0, (z0 + z1) / 2))
-    TOCA = [(60, 62, 70), (110, 112, 120), (160, 160, 166), (204, 204, 206), (232, 230, 226)]
-    CARA = [(70, 42, 34), (120, 78, 60), (170, 120, 92), (204, 156, 122), (226, 186, 152)]
-    r = 9 * k
-    cv.disc(u, v - r * 1.1, r * 1.15, r * 1.25, TOCA, lambda nx, ny: 2.6 + nx * 0.6 - ny * 0.4, lit=0)
-    cv.disc(u + 0.5, v - r * 0.95, r * 0.72, r * 0.82, CARA, lambda nx, ny: 3.2 + nx * 0.5 - ny * 0.3, lit=0)
-    for dx in (-0.3, 0.3):                                               # els ulls oberts de bat a bat
-        cv.flat(u + 0.5 + dx * r, v - r * 1.05, (30, 20, 20))
-    cv.flat(u + 0.5, v - r * 0.62, (90, 40, 34))                         # la boca, cridant
-    cv.flat(u + 1.5, v - r * 0.62, (90, 40, 34))
-    # el braç que assenyala avall
-    for i in range(int(r * 1.6)):
-        cv.put(u + r * 0.9 + i * 0.25, v - r * 0.5 + i, TELA, 2.6, lit=0)
-        cv.put(u + r * 0.9 + i * 0.25 + 1, v - r * 0.5 + i, TELA, 1.6, lit=0)
-    cv.disc(u + r * 0.9 + r * 0.42, v + r * 1.15, 1.8, 1.8, CARA, 3.0, lit=0)
+    u, v = _p(XL, y0, (z0 + z1) / 2)
+    b = bust(0.74, crida=True)
+    lay = Image.new('RGBA', cv.img.size, (0, 0, 0, 0))
+    lay.alpha_composite(b, (u - b.width // 2 + 1, v - round(b.height * 0.82)))
+    pts = _forat_finestra()
+    px = lay.load()
+    for y in range(0, v + 12):
+        for x in range(0, u + 40):
+            if px[x, y][3] and not _dins(pts, x + 0.5, y + 0.5):
+                px[x, y] = (0, 0, 0, 0)
+    cv.img.alpha_composite(lay)
+    cv.P = cv.img.load()
+    brac(cv, [(u + 4, v - 8), (u + 8, v - 1), (u + 9, v + 9)])
+    cv.flat(u + 9, v + 12, PELL[3])                                     # el dit, cap avall
+    cv.flat(u + 9, v + 13, PELL[2])
 
 
 def clapa_lluna(e):
@@ -558,7 +556,8 @@ def cordill(e, cv, estat):
         pts += [(TAPIS[0] + 4, 60, ZB - 1)]
     COR = [(30, 24, 16), (70, 58, 40), (120, 100, 70), (170, 150, 110)]
     for A, B in zip(pts, pts[1:]):
-        e.linia(A, B, COR, 2.6)
+        if 'terra' not in estat:                 # (amb la pedra a terra, el cordill és fluix: `pedra_terra`)
+            e.linia(A, B, COR, 2.6)
     if 'tapis' in estat:
         # la corriola: una roda de ferro clavada a la paret
         u, v = _p(CORRIOLA[0], CORRIOLA[1], ZB - 1)
@@ -585,11 +584,9 @@ def pedra_terra(e, cv):
     cv.line(u - 9 * k, v - 2 * k, u + 9 * k, v - 4 * k, COR, 1.4, lit=0)
     # el cordill fluix: de la pedra, pel terra, cap al bagul (fa ziga-zagues) i un tros que puja una mica per la paret
     pts = [(x - 6, 1, z - 2), (x - 30, 0.5, z - 18), (x - 52, 0.5, z - 4), (x - 80, 0.5, z - 20), (x - 104, 0.5, z - 8),
-           (TAPIS[0] - 2, 0.5, ZB - 6)]
+           (TAPIS[0] - 2, 0.5, ZB - 6), _suni_pt(SUNI[2] / 2 - 6, 3, SUNI[3] / 2)]
     for A, B in zip(pts, pts[1:]):
         e.linia(A, B, COR, 2.6)
-    e.linia((x + 2, 4, ZB - 1), (x + 2, 30, ZB - 1), COR, 2.4)
-    e.linia((x + 2, 4, ZB - 1), (x - 4, 2, z), COR, 2.4)
 
 
 def pedra(e, cv):
@@ -631,94 +628,115 @@ def tapis(e, cv, estat):
                  (150, 116, 84), lambda s, t: 0.12)
 
 
+FREIXE = [(26, 18, 12), (52, 38, 24), (86, 64, 40), (120, 94, 60), (156, 126, 84), (190, 160, 110)]
+OR_VELL = [(60, 46, 20), (120, 96, 40), (180, 146, 70), (220, 190, 110)]
+PAL_PEU, PAL_DALT = (228, 0, ZB - 44), (CORRIOLA[0] + 14, CORRIOLA[1] - 46, ZB - 8)     # el pal, recolzat
+
+
+def _pal(e, A, B, g=5.0):
+    """Un pal de freixe de A (peu) a B, de `g` de gruix: la cara clara, la fosca i la vora d'ombra."""
+    for d0, d1, lv in ((-g / 2, 0.0, 4.2), (0.0, g / 2, 2.6)):
+        e.quad('estendard', (B[0] + d0, B[1], B[2]), (B[0] + d1, B[1], B[2]), (A[0] + d1, A[1], A[2]),
+               (A[0] + d0, A[1], A[2]), ramp=FREIXE, lvl=lambda s, t, P, lv=lv: lv + (fbm(s, t / 14, 83) - 0.5),
+               dues_cares=True)
+
+
 def estendard(e, cv, paret=False):
-    """L'estendard: un pal de freixe llarg amb la bandera; dret en un peu de ferro, o bé recolzat a la paret, al
-    costat del tapís (sota la corriola). El peu sempre hi és."""
+    """L'estendard: un pal de freixe llarg i ferm amb la bandera penjada d'un travesser; dret en un peu de ferro, o bé
+    recolzat a la paret, al costat del tapís, fins al contrapès (la mateixa bandera, caiguda). El peu sempre hi és."""
     x, z = ESTENDARD
     # el peu: tres potes de ferro
     for ang in (0.3, 2.4, 4.4):
         e.cable('estendard', [(x, 18, z), (x + math.cos(ang) * 14, 0, z + math.sin(ang) * 10)], FERRO, 3.0, gruix=3.0)
     e.cable('estendard', [(x, 0, z), (x, 20, z)], FERRO, 3.6, gruix=4.0)
-    FREIXE = [(26, 18, 12), (52, 38, 24), (86, 64, 40), (120, 94, 60), (156, 126, 84), (190, 160, 110)]
-    if not paret:
-        e.cable('estendard', [(x, 0, z), (x, 200, z)], FREIXE, 3.4, gruix=4.0)
-        e.cable('estendard', [(x - 26, 196, z), (x + 26, 196, z)], FREIXE, 3.0, gruix=3.0)
-        u0, v0 = _p(x - 24, 194, z)
-        u1, v1 = _p(x + 24, 194, z)
-        k = (u1 - u0) / 34
-        ban = _bandera()
-        from pixels import nearest
-        b = nearest(ban, (max(1, round(ban.width * k)), max(1, round(ban.height * k))))
-        cv.img.alpha_composite(b, (round(u0), round(v0)))
-        cv.P = cv.img.load()
-        u, v = _p(x, 204, z)
-        cv.disc(u, v, 2.4, 2.4, [(60, 46, 20), (120, 96, 40), (180, 146, 70), (220, 190, 110)], 2.4, lit=0)
-    else:
-        top = (CORRIOLA[0] + 20, CORRIOLA[1] - 46, ZB - 2)
-        foot = (x + 30, 0, ZB - 40)
-        e.cable('estendard', [foot, top], FREIXE, 3.4, gruix=4.0)
-        # la bandera, plegada al llarg del pal
-        u0, v0 = _p(*[foot[i] + (top[i] - foot[i]) * 0.97 for i in range(3)])
-        k = CAM.escala(top)
-        ban = _bandera(True)
-        from pixels import nearest
-        b = nearest(ban, (max(1, round(ban.width * k)), max(1, round(ban.height * k))))
-        cv.img.alpha_composite(b, (round(u0 - b.width / 2), round(v0)))
-        cv.P = cv.img.load()
+    A, B = (PAL_PEU, PAL_DALT) if paret else ((x, 0, z), (x, 206, z))
+    d = tuple(b - a for a, b in zip(A, B))
+    L = math.sqrt(sum(c * c for c in d))
+    t = (L - 12) / L                                                    # on és el travesser
+    cx, cy, cz = (a + c * t for a, c in zip(A, d))
+    n = math.hypot(d[0], d[1])
+    px, py = d[1] / n, -d[0] / n                                        # el travesser, de través del pal
+    _pal(e, A, B)
+    ban = _bandera()
+    w, h = 24, 88
+    e.quad('estendard', (cx - px * w, cy - py * w, cz - 3), (cx + px * w, cy + py * w, cz - 3),
+           (cx + px * w, cy + py * w - h, cz - 3), (cx - px * w, cy - py * w - h, cz - 3),
+           tex=(ban, (0, 0, ban.width, ban.height), 1), dues_cares=True)
+    e.cable('estendard', [(cx - px * (w + 3), cy - py * (w + 3), cz - 4), (cx + px * (w + 3), cy + py * (w + 3), cz - 4)],
+            FREIXE, 3.4, gruix=4.0)
+    u, v = _p(*B)
+    cv.disc(u, v, 2.6, 2.6, OR_VELL, 2.4, lit=0)
+
+
+BANC_APARTAT = (124, 378, -0.12)                    # cx, cz, angle: davant de l'estendard, sencer a terra
 
 
 def banc_fons(e, cv, apartat=False):
-    """El banc del fons, de fusta; apartat, girat cap a la dreta, i la trapa oberta amb l'escala que baixa a l'aigua."""
+    """El banc del fons, de fusta; `apartat`, cap a nosaltres i una mica girat."""
     cx, cz, w, d, h = BANC
+    ang = 0.0
     if apartat:
-        trapa(e, cv)
-        cx, cz, ang = cx - 14, cz - 66, 0.32
-    else:
-        ang = 0.0
+        cx, cz, ang = BANC_APARTAT
+        e.foscor('ombra', (cx - 60, 0.3, cz + 50), (cx + 60, 0.3, cz + 50), (cx + 60, 0.3, cz - 50), (cx - 60, 0.3, cz - 50),
+                 lambda s, t: 0.5 * max(0.0, 1 - math.hypot((s - 60) / 52, (t - 50) / 40)) ** 0.6)
     fusta = {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=41, base=3.6)}
-    # el seient i les dues potes de taulell
+    G = _gir(cx, cz, ang)
+    # les dues potes de taulell (primer la de més lluny) i el seient
+    for lx in sorted((-w / 2 + 8, w / 2 - 14), key=lambda q: -G(q, 0, 0)[2]):
+        ex, _, ez = G(lx + 3, 0, 0)
+        e.caixa_girada('banc_fons', ex, ez, 6, d - 6, h - 6, ang, FUSTA, 2.4,
+                       cares={'davant': {'ramp': FUSTA, 'lvl': 2.8}, 'esquerra': {'ramp': FUSTA, 'lvl': 1.8},
+                              'dreta': {'ramp': FUSTA, 'lvl': 2.2}})
     e.caixa_girada('banc_fons', cx, cz, w, d, 6, ang, FUSTA, 3.4, y0=h - 6,
                    cares={'dalt': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=42, base=4.4)},
                           'davant': fusta, 'esquerra': fusta, 'dreta': fusta})
-    G = _gir(cx, cz, ang)
-    for lx in (-w / 2 + 8, w / 2 - 12):
-        P = lambda a, y, b: G(lx + a, y, b)  # noqa: E731
-        e.quad('banc_fons', P(0, h - 6, -d / 2 + 3), P(4, h - 6, -d / 2 + 3), P(4, 0, -d / 2 + 3), P(0, 0, -d / 2 + 3),
-               ramp=FUSTA, lvl=2.6, dues_cares=True)
-        e.quad('banc_fons', P(4, h - 6, -d / 2 + 3), P(4, h - 6, d / 2 - 3), P(4, 0, d / 2 - 3), P(4, 0, -d / 2 + 3),
-               ramp=FUSTA, lvl=1.8, dues_cares=True)
 
 
-TRAPA = (282, 446, 58, 40)     # cx, cz, ample, fons
+TRAPA = (276, 440, 64, 56)     # cx, cz, ample, fons
 
 
 def trapa(e, cv):
-    """La trapa del rec, oberta: el forat a terra, l'escala de pedra que baixa, l'aigua fosca amb un reflex blau, i la
-    tapa de taulons aixecada contra la paret."""
+    """La trapa del rec, oberta: un forat a terra amb la vora de pedra, els graons que hi baixen (d'esquerra a dreta),
+    l'aigua fosca amb reflexos blaus, i la tapa de taulons, oberta i recolzada a la paret."""
     cx, cz, w, d = TRAPA
     x0, x1, z0, z1 = cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2
-    # el forat: les parets de dins (fosques) i el fons d'aigua
-    e.quad('trapa', (x0, 0, z1), (x1, 0, z1), (x1, -60, z1), (x0, -60, z1), ramp=PEDRA,
-           lvl=lambda s, t, P: carreus(s, t, alt=14, seed=61, base=1.6) - t / 30)
-    e.quad('trapa', (x0, 0, z0), (x0, 0, z1), (x0, -60, z1), (x0, -60, z0), ramp=PEDRA,
-           lvl=lambda s, t, P: carreus(s, t, alt=14, seed=62, base=1.2) - t / 30, dues_cares=True)
-    e.quad('trapa', (x1, 0, z1), (x1, 0, z0), (x1, -60, z0), (x1, -60, z1), ramp=PEDRA,
-           lvl=lambda s, t, P: carreus(s, t, alt=14, seed=63, base=1.0) - t / 30, dues_cares=True)
-    e.quad('trapa', (x0, -34, z1), (x1, -34, z1), (x1, -34, z0), (x0, -34, z0), ramp=LLUNA,
-           lvl=lambda s, t, P: 2.8 + (1.6 if math.sin(s / 3 + t / 1.5) > 0.7 else 0))
-    # els graons que baixen (de la vora del davant cap al fons)
-    for i in range(4):
-        y = -6 - i * 8
-        zz = z0 + 4 + i * 6
-        e.caixa('trapa', x0 + 6, x1 - 6, y - 3, y, zz - 3, zz + 3, PEDRA, 3.2 - i * 0.5)
-    # la tapa, aixecada: taulons de cara, recolzada enrere
-    e.quad('trapa', (x0, 44, z1 + 18), (x1, 44, z1 + 18), (x1, 0, z1), (x0, 0, z1), ramp=FUSTA,
-           lvl=lambda s, t, P: taulons(t, s, ample=10.0, seed=64, base=3.0), dues_cares=True)
-    a, b = _p(cx - 6, 20, z1 + 9), _p(cx + 6, 20, z1 + 9)
-    cv.line(a[0], a[1], b[0], b[1], FERRO, 3.0, lit=0)
-    u, v = _p(cx, 0, z0)
-    # la vora del forat
-    e.linia((x0, 0.5, z0), (x1, 0.5, z0), PEDRA, 4.6)
+    # la tapa: taulons amb dos travessers i l'anella
+    tapa = ((x0, 52, ZB - 2), (x1, 52, ZB - 2), (x1, 0, z1 + 3), (x0, 0, z1 + 3))
+    e.foscor('ombra', (x1, 50, ZB - 0.5), (x1 + 10, 44, ZB - 0.5), (x1 + 10, 0, ZB - 0.5), (x1, 0, ZB - 0.5),
+             lambda s, t: 0.5 * (1 - s / 10))
+    e.quad('trapa', *tapa, ramp=FUSTA, dues_cares=True,
+           lvl=lambda s, t, P: taulons(t, s, ample=11.0, seed=64, base=4.6) + (1.4 if 8 < t < 14 or 38 < t < 44 else 0)
+           - (1.6 if t < 1.4 or s < 1.4 or s > w - 1.4 else 0))
+    u, v = _p(cx, 27, (z1 + ZB) / 2 - 1)
+    cv.ring(u, v, 3, FERRO, 5.0, lit=0, step=20)
+    # la vora de pedra, que sobresurt una mica
+    g = 5
+    e.quad('trapa', (x0 - g, 0.4, z1 + g), (x1 + g, 0.4, z1 + g), (x1 + g, 0.4, z0 - g), (x0 - g, 0.4, z0 - g), ramp=PEDRA,
+           lvl=lambda s, t, P: 5.0 + (fbm(s / 5, t / 5, 65) - 0.5) - (1.6 if int(s + t * 0) % 18 == 0 else 0))
+    # el forat: es pinta l'interior, i el que cau fora de l'obertura es torna a deixar com era
+    boca = [_p(x0, 0.4, z1), _p(x1, 0.4, z1), _p(x1, 0.4, z0), _p(x0, 0.4, z0)]
+    abans, amo = cv.img.copy(), list(e.amo)
+    YW = -15
+    e.quad('trapa', (x0, 0, z1), (x1, 0, z1), (x1, YW, z1), (x0, YW, z1), ramp=PEDRA,
+           lvl=lambda s, t, P: carreus(s, t, alt=9, ample=(14, 22), seed=61, base=4.4) - t / 12)
+    e.quad('trapa', (x0, 0, z0), (x0, 0, z1), (x0, YW, z1), (x0, YW, z0), ramp=PEDRA, lvl=2.6, dues_cares=True)
+    e.quad('trapa', (x1, 0, z1), (x1, 0, z0), (x1, YW, z0), (x1, YW, z1), ramp=PEDRA, lvl=1.6, dues_cares=True)
+    e.quad('trapa', (x0, YW, z1), (x1, YW, z1), (x1, YW, z0 - 30), (x0, YW, z0 - 30), ramp=LLUNA,
+           lvl=lambda s, t, P: 4.6 + (2.2 if math.sin(s / 2.6 + t / 1.4) + fbm(s / 9, t / 5, 66) > 1.2 else 0))
+    for i in range(3):                                                  # els graons
+        xa = x0 + i * 13
+        y = -2.5 - i * 4.5
+        e.quad('trapa', (xa, y, z1), (xa + 13, y, z1), (xa + 13, y, z0 - 30), (xa, y, z0 - 30), ramp=PEDRA,
+               lvl=lambda s, t, P, i=i: 7.2 - i * 1.2 - (2.6 if s > 11.4 else 0) + (fbm(s / 4, t / 4, 67 + i) - 0.5))
+    img, P0, P1 = cv.img, abans.load(), cv.img.load()
+    bx0, bx1 = min(p[0] for p in boca) - 60, max(p[0] for p in boca) + 60
+    by0, by1 = min(p[1] for p in boca) - 30, max(p[1] for p in boca) + 60
+    for y in range(max(0, by0), min(img.height, by1)):
+        for x in range(max(0, bx0), min(img.width, bx1)):
+            if not _dins(boca, x + 0.5, y + 0.5):
+                P1[x, y] = P0[x, y]
+                e.amo[y * W + x] = amo[y * W + x]
+    cv.P = P1
 
 
 def canelobre(e, cv, fase=0.0, flama_on=True):
@@ -811,7 +829,7 @@ def _escena(estat=frozenset()):
     e = Escena(cv, CAM, LLUMS, ambient=AMBIENT)
     parets(e)
     clapa_lluna(e)
-    finestra(e, cv, 'gueraula' in estat)
+    finestra(e, cv)
     porta(e, cv)
     ombres(e)
     tapis(e, cv, estat)
@@ -820,9 +838,14 @@ def _escena(estat=frozenset()):
     bagul_sunifred(e, cv, estat)
     canelobre(e, cv)
     estendard(e, cv, 'estendard' in estat)
-    banc_fons(e, cv, 'trapa' in estat)
+    if 'trapa' in estat:
+        trapa(e, cv)
+    if 'trapa' not in estat or 'banc' in estat:
+        banc_fons(e, cv, 'trapa' in estat)
     pila(e, cv)
     raig_lluna(cv)
+    if 'gueraula' in estat:                  # (per sobre del raig: no li passa per la cara)
+        _gueraula(cv)
     # la claror de l'espelma a l'aire
     u, v = _p(*FLAMA)
     cv.glow(u, v - 4, 70, (255, 190, 110), 0.22)
@@ -875,6 +898,39 @@ def _contrapes_terra(cv):
     cv.P = cv.img.load()
 
 
+def _buit(cv):
+    pass
+
+
+def _frames_pedra():
+    """El contrapès que cau: la pedra i el cordill fluix que l'acompanya, de la corriola a terra."""
+    sense_pedra = _render(frozenset(('tapis',)))
+    out = []
+    n = 6
+    COR = [(30, 24, 16), (70, 58, 40), (120, 100, 70), (170, 150, 110)]
+    paret = Canvas(light=LIGHT, transparent=True)
+    _contrapes_terra(paret)
+    z = ZB - 10
+    for i in range(n):
+        t = ((i + 0.6) / n) ** 2
+        cv = Canvas(light=LIGHT, img=paret.img.copy())
+        x, y = CORRIOLA[0] + 3, CORRIOLA[1] - 46 - (CORRIOLA[1] - 54) * t
+        u, v = _p(x, y, z)
+        k = CAM.escala((x, y, z))
+        # (la pedra de terra encara no hi és: la paret i el terra nets)
+        pu, pv = _p(CORRIOLA[0] + 4, 8, ZB - 16)
+        box = (pu - 16, pv - 12, pu + 20, pv + 12)
+        cv.img.paste(sense_pedra.convert('RGBA').crop(box), box[:2])
+        cv.P = cv.img.load()
+        a, b = _p(CORRIOLA[0] + 3, CORRIOLA[1], ZB - 2), (u, round(v - 10 * k))
+        for q in range(b[1] - a[1] if b[1] > a[1] else 0):              # el cordill, fluix: fa una ona
+            f = q / max(1, b[1] - a[1])
+            cv.put(a[0] + (b[0] - a[0]) * f + math.sin(f * 7 + i) * 3 * math.sin(f * math.pi), a[1] + q, COR, 2.6, lit=0)
+        cv.disc(u, v, 10 * k, 12 * k, PEDRA, lambda nx, ny: 6.2 - nx * 1.6 - ny * 1.8 + (fbm(nx * 3, ny * 3, 5) - 0.5), lit=0)
+        out.append(sense(cv.img, _davant()))
+    return out
+
+
 PROPS = {
     'bagul_obert': _decorat(('obert',)),
     # (doble_fons es pinta per sobre de cofre_dins: no en toca els píxels)
@@ -886,9 +942,12 @@ PROPS = {
     'contrapes': _decorat(('tapis', 'pedra'), ('tapis',)),
     # (la pedra a terra: es mira sobre el tapís apartat, que sempre hi és quan s'ha despenjat)
     'contrapes_terra': lambda cv: _contrapes_terra(cv),
-    'estendard_paret': _decorat(('estendard',)),
+    # (només es recolza amb el tapís ja apartat)
+    'estendard_paret': _decorat(('tapis', 'estendard'), ('tapis',)),
     'gueraula_finestra': _decorat(('gueraula',)),
     'trapa_oberta': _decorat(('trapa',)),
+    'banc_apartat': _decorat(('trapa', 'banc'), ('trapa',)),
+    'pedra_cau': _buit,
 }
 
 
@@ -932,7 +991,8 @@ def _sense_flama():
     return cv.img
 
 
-ANIMS = {'espelma': {'frames': _frames_espelma, 'frameDuration': 110}}
+ANIMS = {'espelma': {'frames': _frames_espelma, 'frameDuration': 110},
+         'cau': {'frames': _frames_pedra, 'frameDuration': 70, 'loop': False, 'prop': 'pedra_cau'}}
 
 
 # ─── Capes del davant ─────────────────────────────────────────────────────
@@ -970,6 +1030,9 @@ def _caixa_de(sid, pad=2):
     return tuple(round(c) for c in e.caixes[sid])
 
 
+PAL = _p(PAL_PEU[0] - 44, 100, ZB - 26)                   # on té els peus l'Iri quan s'enfila pel pal
+
+
 def _geometria():
     img, e = _escena(frozenset())
     C = e.caixes
@@ -1004,13 +1067,13 @@ def _geometria():
     pu, pv = _p(CORRIOLA[0] + 3, CORRIOLA[1] - 46, ZB - 6)
     things['contrapes'] = {'rect': (pu - 12, pv - 34, pu + 12, pv + 12), 'walk': _p(CORRIOLA[0] + 20, 0, ZB - 56)}
     sx, sz = ESTENDARD
-    things['estendard'] = {'rect': rect_de(_p(sx - 26, 206, sz), _p(sx + 26, 0, sz), pad=2),
+    things['estendard'] = {'rect': rect_de(_p(CORRIOLA[0] + 20, 206, sz), _p(sx + 34, 0, sz), pad=2),
                            'walk': _p(sx - 18, 0, sz - 36)}
     bc = C['banc_fons']
-    things['banc_fons'] = {'rect': rc(bc, 2), 'walk': _p(BANC[0] - 10, 0, BANC[1] - 46)}
+    things['banc_fons'] = {'rect': rc(bc, 2), 'walk': _p(BANC[0] - BANC[2] / 2 - 24, 0, BANC[1] - 46)}
     tx, tz, tw, td = TRAPA
-    things['trapa'] = {'rect': rect_de(_p(tx - tw / 2, 44, tz + td / 2 + 18), _p(tx + tw / 2, -10, tz - td / 2), pad=2),
-                       'walk': _p(tx - 10, 0, tz - td / 2 - 16)}
+    things['trapa'] = {'rect': rect_de(_p(tx - tw / 2, 52, ZB), _p(tx + tw / 2, 0, tz - td / 2), pad=2),
+                       'walk': _p(tx - tw / 2 - 24, 0, tz - td / 2 - 8)}
     z0, z1, fy0, fy1 = FINESTRA
     things['finestra'] = {'rect': rect_de(_p(XL, fy1 + 4, z0 - 4), _p(XL, fy0 - 4, z1 + 4), pad=3),
                           'walk': _p(XL + 70, 0, (z0 + z1) / 2 - 20)}
@@ -1033,6 +1096,12 @@ def _geometria():
     llum_lluna = llum_personatge(CAM, (XL + 120, 60, 400), 220, (150, 176, 220), 0.35)
     llum_porta = llum_personatge(CAM, (XL + 20, 60, 296), 130, (255, 170, 90), 0.4)
     peu = _p(XL + 74, 0, 312)
+    # l'Iri enfilada al pal de l'estendard (una illa: només s'hi arriba amb una indicació `at`)
+    ix, iy = PAL
+    escala_pal = round(CAM.escala((PAL_PEU[0], 60, ZB - 40)), 3)
+    tx0, tx1, tz0, tz1 = tx - tw / 2 - 5, tx + tw / 2 + 5, tz - td / 2 - 5, ZB
+    Gb = _gir(*BANC_APARTAT)
+    bw, bd = BANC[2] / 2 + 4, BANC[3] / 2 + 4
     return {
         'things': things,
         'spawns': {'iri': peu, 'vet': _p(XL + 160, 0, 324)},
@@ -1041,7 +1110,15 @@ def _geometria():
         'floorSquash': 0.42,
         'regions': [{'id': 'perspectiva', 'active': True, 'scaleEnabled': True, 'scaleWalkSpeed': True,
                      'scaleTop': round(_escala_a(v_top - 4), 3), 'scaleBottom': round(_escala_a(v_bot + 4), 3),
-                     'points': [(0, v_top - 4), (W - 1, v_top - 4), (W - 1, v_bot + 4), (0, v_bot + 4)]}],
+                     'points': [(0, v_top - 4), (W - 1, v_top - 4), (W - 1, v_bot + 4), (0, v_bot + 4)]},
+                    {'id': 'pal', 'active': True, 'scaleEnabled': True, 'scaleWalkSpeed': True, 'scaleTop': escala_pal,
+                     'scaleBottom': escala_pal,
+                     'points': [(ix - 10, iy - 10), (ix + 10, iy - 10), (ix + 10, iy + 10), (ix - 10, iy + 10)]},
+                    {'id': 'sota_trapa_oberta', 'active': True, 'walkable': False,
+                     'points': [_p(tx0, 0, tz1), _p(tx1, 0, tz1), _p(tx1, 0, tz0), _p(tx0, 0, tz0)]},
+                    {'id': 'sota_banc_apartat', 'active': True, 'walkable': False,
+                     'points': [_p(*Gb(a, 0, b)) for a, b in ((-bw, bd), (bw, bd), (bw, -bd), (-bw, -bd))]}],
+        'illes': [[(ix - 4, iy - 2), (ix + 4, iy - 2), (ix + 4, iy + 2), (ix - 4, iy + 2)]],
         # la llum dominant és l'espelma, al fons a l'esquerra: les ombres cauen cap a la dreta i cap a nosaltres
         'characterShadow': {'enabled': True, 'color': '#0a0608', 'alpha': 0.45, 'squash': 0.4, 'core': 0.6,
                             'light': {'x': _p(FLAMA[0], 0, FLAMA[2])[0], 'y': _p(FLAMA[0], 0, FLAMA[2])[1],

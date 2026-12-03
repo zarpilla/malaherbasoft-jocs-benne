@@ -372,8 +372,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 474,
-        "y": 180
+        "x": 454,
+        "y": 178
       },
       "lookAtPoint": {
         "x": 469,
@@ -577,6 +577,29 @@
           "frameDuration": 110
         }
       }
+    },
+    {
+      "id": "faristol_buit__davant_sunifred",
+      "tag": "faristol_buit__davant_sunifred",
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "faristol_buit__davant_sunifred": {}
+      },
+      "zIndex": 27,
+      "baseline": 225
+    },
+    {
+      "id": "faristol_buit",
+      "tag": "faristol_buit",
+      "animations": {
+        "faristol_buit": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -593,8 +616,8 @@
     {
       "instanceId": "gombau-1",
       "definition": "gombau/gombau.character.json",
-      "x": 278,
-      "y": 177,
+      "x": 286,
+      "y": 188,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -603,8 +626,18 @@
     {
       "instanceId": "arnulf-1",
       "definition": "arnulf/arnulf.character.json",
-      "x": 344,
-      "y": 175,
+      "x": 352,
+      "y": 188,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "iri-1",
+      "definition": "iri/iri.character.json",
+      "x": 512,
+      "y": 236,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

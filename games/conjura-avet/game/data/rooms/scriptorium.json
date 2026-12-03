@@ -44,6 +44,11 @@
       "visibleIf": {
         "flag": "porta_capitular_oberta"
       }
+    },
+    "faristol_buit": {
+      "visibleIf": {
+        "flag": "carta_calcada_feta"
+      }
     }
   },
   "hotspots": {
@@ -97,6 +102,19 @@
               "who": "player",
               "text": "sala.scriptorium.6"
             }
+          ],
+          "if": {
+            "flag": "carta_calcada_feta",
+            "is": false
+          }
+        },
+        {
+          "verb": "look",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.scriptorium.6b"
+            }
           ]
         }
       ]
@@ -106,23 +124,10 @@
       "interactions": [
         {
           "verb": "look",
-          "if": {
-            "flag": "carta_calcada_feta",
-            "is": false
-          },
           "lines": [
             {
               "who": "player",
               "text": "sala.scriptorium.7"
-            }
-          ]
-        },
-        {
-          "verb": "look",
-          "lines": [
-            {
-              "who": "player",
-              "text": "sala.scriptorium.8"
             }
           ]
         },
@@ -159,10 +164,6 @@
         {
           "verb": "use",
           "item": "carbonet",
-          "if": {
-            "flag": "carta_calcada_feta",
-            "is": false
-          },
           "lines": [
             {
               "who": "player",
@@ -201,18 +202,12 @@
               }
             }
           ]
-        },
-        {
-          "verb": "use",
-          "item": "carbonet",
-          "lines": [
-            {
-              "who": "player",
-              "text": "sala.scriptorium.11"
-            }
-          ]
         }
-      ]
+      ],
+      "visibleIf": {
+        "flag": "carta_calcada_feta",
+        "is": false
+      }
     },
     "espelma_hores": {
       "name": "sala.scriptorium.espelma_hores.nom",
@@ -298,13 +293,25 @@
               "text": "sala.scriptorium.17",
               "stageAfter": [
                 {
-                  "who": "gombau",
+                  "who": "arnulf",
                   "walk": "porta_passadis",
                   "wait": false
                 },
                 {
+                  "who": "gombau",
+                  "walk": "porta_passadis"
+                },
+                {
+                  "who": "gombau",
+                  "visible": false
+                },
+                {
                   "who": "arnulf",
                   "walk": "porta_passadis"
+                },
+                {
+                  "who": "arnulf",
+                  "visible": false
                 }
               ]
             }
@@ -408,15 +415,107 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.scriptorium.23"
+              "text": "sala.scriptorium.23",
+              "stage": [
+                {
+                  "prop": "porta_oberta",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "prop": "porta_oberta",
+                  "visible": true
+                }
+              ]
             },
             {
               "who": "player",
-              "text": "sala.scriptorium.24"
+              "text": "sala.scriptorium.24",
+              "stage": [
+                {
+                  "who": "iri",
+                  "at": "porta_passadis"
+                },
+                {
+                  "who": "iri",
+                  "visible": true
+                },
+                {
+                  "who": "player",
+                  "lookAt": "iri"
+                },
+                {
+                  "who": "iri",
+                  "walk": {
+                    "x": 420,
+                    "y": 176
+                  },
+                  "wait": false
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "iri",
+                  "walk": {
+                    "x": 420,
+                    "y": 176
+                  }
+                },
+                {
+                  "who": "iri",
+                  "lookAt": "player"
+                },
+                {
+                  "who": "player",
+                  "lookAt": "iri"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                },
+                {
+                  "who": "iri",
+                  "gest": "Fa"
+                }
+              ]
             },
             {
               "who": "iri",
-              "text": "sala.scriptorium.25"
+              "text": "sala.scriptorium.25",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "who": "iri",
+                  "gest": null
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "iri",
+                  "walk": "porta_capitular"
+                },
+                {
+                  "who": "iri",
+                  "face": "U"
+                },
+                {
+                  "who": "iri",
+                  "visible": false
+                }
+              ],
+              "itemsNow": true
             }
           ],
           "effects": [
@@ -567,11 +666,27 @@
           "lines": [
             {
               "who": "vet",
-              "text": "sala.scriptorium.30"
+              "text": "sala.scriptorium.30",
+              "stage": [
+                {
+                  "who": "player",
+                  "lookAt": "gombau"
+                },
+                {
+                  "who": "player",
+                  "gest": "Mostra"
+                }
+              ]
             },
             {
               "who": "gombau",
-              "text": "sala.scriptorium.31"
+              "text": "sala.scriptorium.31",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "arnulf",
@@ -601,24 +716,52 @@
           "lines": [
             {
               "who": "vet",
-              "text": "sala.scriptorium.35"
+              "text": "sala.scriptorium.35",
+              "stage": [
+                {
+                  "who": "player",
+                  "lookAt": "gombau"
+                },
+                {
+                  "who": "player",
+                  "gest": "Mostra"
+                }
+              ]
             },
             {
               "who": "gombau",
-              "text": "sala.scriptorium.36"
+              "text": "sala.scriptorium.36",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "arnulf",
               "text": "sala.scriptorium.37",
               "stageAfter": [
                 {
-                  "who": "gombau",
+                  "who": "arnulf",
                   "walk": "porta_passadis",
                   "wait": false
                 },
                 {
+                  "who": "gombau",
+                  "walk": "porta_passadis"
+                },
+                {
+                  "who": "gombau",
+                  "visible": false
+                },
+                {
                   "who": "arnulf",
                   "walk": "porta_passadis"
+                },
+                {
+                  "who": "arnulf",
+                  "visible": false
                 }
               ]
             }
@@ -688,11 +831,33 @@
           "lines": [
             {
               "who": "arnulf",
-              "text": "sala.scriptorium.41"
+              "text": "sala.scriptorium.41",
+              "stage": [
+                {
+                  "who": "player",
+                  "lookAt": "arnulf"
+                },
+                {
+                  "who": "player",
+                  "gest": "Mostra"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ]
         }
       ]
+    },
+    "iri": {
+      "visibleIf": {
+        "any": []
+      },
+      "interactions": []
     }
   }
 }

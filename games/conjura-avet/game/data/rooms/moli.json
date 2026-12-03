@@ -136,7 +136,17 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.moli.8"
+              "text": "sala.moli.8",
+              "stage": [
+                {
+                  "prop": "falca_tallada",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "vet",
@@ -145,7 +155,36 @@
             {
               "who": "player",
               "text": "sala.moli.10",
-              "sound": "destral"
+              "sound": "destral",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Destral"
+                },
+                {
+                  "prop": "falca",
+                  "visible": true,
+                  "hold": 0.85
+                },
+                {
+                  "prop": "falca",
+                  "visible": false
+                },
+                {
+                  "prop": "falca_tallada",
+                  "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -235,7 +274,35 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.moli.16"
+              "text": "sala.moli.16",
+              "stage": [
+                {
+                  "prop": "pastera_aigua",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                },
+                {
+                  "prop": "pastera_aigua",
+                  "visible": true,
+                  "fade": 0.7,
+                  "hold": 0.8
+                },
+                {
+                  "who": "player",
+                  "gest": null
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                }
+              ]
             }
           ],
           "effects": [
@@ -480,8 +547,15 @@
                 {
                   "prop": "pastera_mou",
                   "anim": "pastera_surt",
-                  "hold": 2.2,
+                  "hold": 0.3,
                   "visible": true
+                }
+              ],
+              "stageAfter": [
+                {
+                  "prop": "pastera_mou",
+                  "visible": true,
+                  "hold": 0.6
                 }
               ]
             },

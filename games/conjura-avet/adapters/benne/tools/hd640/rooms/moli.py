@@ -29,6 +29,7 @@ import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360
 
 from hd.pix import Canvas, Light, W, mix
 from hd640.tres_d import Camera, Escena, Llum
+from hd640.rooms.gueraula_comu import brac, bust, monjo_bust
 from hd640.rooms.nit_comu import (BOTTOM, PEDRA, LLOSA, FUSTA, FERRO, FOC, LLUNA, TELA, fbm, hr, carreus, taulons, veta,
                                   flama, ombra, hud_negre, sense, sense_hud, mascara, llum_personatge, rect_de, _diff)
 
@@ -47,7 +48,9 @@ ROD = (96, 56, 438, 112, 30)  # la roda: centre x, y, z, radi, gruix
 COMPORTA = (250, 318)          # x0, x1 a la paret del fons
 FINESTRA = (246, 326, 150, 206)    # la finestra de dalt (a la paret del fons): x0, x1, y0, y1
 ARC = (CZ0 - 4, ZB, 84)        # l'arc del canal a la paret de l'esquerra: z0, z1, alçada de la clau
-PASTERA = (XL + 4, 290, 96)    # recolzada a la paret de l'esquerra: x, z0, llargada (de z0 cap al fons)
+PASTERA = (XL + 48, 318, 1.42)  # a terra, arrambada a la paret de l'esquerra: cx, cz, angle
+PASTERA_MIDA = (112, 40, 27)   # llarg, ample i alt (la mateixa a terra i a l'aigua)
+PASTERA_AIGUA = (-258, (CZ0 + ZB) / 2 + 2)
 MOLES = (-130, 340, 0.3)       # la caixa de les moles: cx, cz, angle
 FANAL = (-34, 150, 300)         # el fanal (penja d'una biga)
 FALCA = (ROD[0] - 64, CZ0 + 4)     # on és clavada la falca (x, z)
@@ -252,32 +255,21 @@ def finestra(e, cv):
     for x in (x0 - 3, x1 + 3):
         e.quad('finestra', (x - 3, y1 + 4, ZB - 2), (x + 3, y1 + 4, ZB - 2), (x + 3, y0, ZB - 2), (x - 3, y0, ZB - 2),
                ramp=MULLA, lvl=3.2)
-    # el torn: una roda de radis, al costat de la finestra
-    tu, tv = _p(x1 - 4, y0 + 20, ZB - 8)
+    # el torn: una roda de radis, a l'ampit de la finestra
+    tu, tv = _p(x1 - 10, y0 + 22, ZB - 8)
     k = CAM.escala((x1, y0, ZB))
     rr = 15 * k
-    cv.ring(tu, tv, rr, MULLA, 4.6, lit=0, step=6)
-    cv.ring(tu, tv, rr - 1, MULLA, 3.0, lit=0, step=6)
-    for a in range(0, 360, 60):
-        cv.line(tu, tv, tu + math.cos(math.radians(a)) * rr, tv + math.sin(math.radians(a)) * rr, MULLA, 3.6, lit=0)
-    cv.disc(tu, tv, 2, 2, FERRO, 4.0, lit=0)
-    # la Gueraula: la toca blanca, la cara, el braç que va al torn
-    u, v = _p((x0 + x1) / 2 - 10, y0 + 2, ZB - 6)
-    r = 12.5 * k                                   # (prou gran per veure-la des de baix: les pistes hi envien)
-    TOCA = [(50, 54, 66), (96, 100, 112), (146, 148, 156), (194, 196, 200), (226, 226, 224)]
-    CARA = [(70, 42, 34), (120, 78, 60), (166, 116, 90), (200, 152, 120), (224, 184, 150)]
-    HABIT = [(10, 10, 12), (20, 20, 24), (32, 32, 38), (48, 48, 56)]
-    cv.disc(u, v + r * 0.3, r * 1.5, r * 0.8, HABIT, lambda nx, ny: 2.0 - ny * 0.6, lit=0)     # les espatlles
-    cv.disc(u, v - r * 1.1, r * 1.15, r * 1.3, TOCA, lambda nx, ny: 2.8 + nx * 0.4 - ny * 0.6, lit=0)
-    cv.disc(u + 0.5, v - r * 0.95, r * 0.7, r * 0.82, CARA, lambda nx, ny: 3.0 + nx * 0.4 - ny * 0.3, lit=0)
-    for dx in (-0.3, 0.3):
-        cv.flat(u + 0.5 + dx * r, v - r * 1.05, (30, 20, 20))
-    cv.flat(u + 0.5, v - r * 0.6, (110, 60, 50))
-    for i in range(int(rr + 10)):
-        t = i / (rr + 10)
-        cv.put(u + r * 1.1 + (tu - u - r * 1.1) * t, v + (tv - v) * t, HABIT, 2.6, lit=0)
-        cv.put(u + r * 1.1 + (tu - u - r * 1.1) * t, v + 1 + (tv - v) * t, HABIT, 1.6, lit=0)
-    cv.disc(tu - 2, tv + 1, 2.2, 2.2, CARA, 3.2, lit=0)
+    for dr, lv in ((0, 5.2), (-1, 4.2), (-2, 2.6)):
+        cv.ring(tu, tv, rr + dr, ALZINA, lv, lit=0, step=4)
+    for a in range(15, 375, 60):
+        cv.line(tu, tv, tu + math.cos(math.radians(a)) * (rr - 1), tv + math.sin(math.radians(a)) * (rr - 1), ALZINA, 3.6, lit=0)
+    cv.disc(tu, tv, 2.4, 2.4, FERRO, 5.0, lit=0)
+    # la Gueraula (la seva figura, retallada per l'ampit), amb el braç al torn
+    u, v = _p((x0 + x1) / 2 - 12, y0 + 2, ZB - 6)
+    b = bust(0.74, tall=40)
+    cv.img.alpha_composite(b, (u - b.width // 2, v - b.height))
+    cv.P = cv.img.load()
+    brac(cv, [(u + 8, v - 9), (u + 14, v - 5), (round(tu - rr * 0.8), round(tv + rr * 0.3))], gruix=4)
 
 
 # ─── La roda ───────────────────────────────────────────────────────────────
@@ -328,35 +320,64 @@ def roda(e, cv, banda):
         return best
 
     dl = {'aigua': -1.8, 'canal': -0.7, 'aire': 0.0}[banda]
+    ull = CAM.ull()
+
+    def anell(dz, r0, r1, lv):
+        """Una llanta: una corona de fusta plana (r0..r1), a `dz` de l'eix."""
+        for k in range(seg):
+            a0, a1 = 2 * math.pi * k / seg, 2 * math.pi * (k + 1) / seg
+            for m0, m1 in ((r0, (r0 + r1) / 2), ((r0 + r1) / 2, r1)):
+                if dins(_rpt((a0 + a1) / 2, (m0 + m1) / 2, dz)):
+                    junta = 1.2 if k % 6 == 0 else 0.0
+                    e.quad('roda', _rpt(a0, m1, dz), _rpt(a1, m1, dz), _rpt(a1, m0, dz), _rpt(a0, m0, dz), ramp=MULLA,
+                           lvl=lambda s, t, P, v=lv + math.sin((a0 + a1) / 2) * 0.7 + dl, j=junta: v
+                           + (fbm(s / 5, t / 5, 8) - 0.5) * 0.8 - (j if s < 1.5 else 0), dues_cares=True)
+
     # l'eix, que surt de la paret
     if banda == 'aire':
         e.tub('roda', _rpt(0, 0, (ZB - cz) / math.cos(ROD_GIR)), _rpt(0, 0, G / 2), 7, MULLA, 3.0)
-    # la llanta del darrere, els radis del darrere
-    for k in range(seg):
-        c = clip(_rpt(2 * math.pi * k / seg, R, G / 2), _rpt(2 * math.pi * (k + 1) / seg, R, G / 2))
-        if c:
-            e.cable('roda', list(c), MULLA, 2.4 + dl, gruix=10.0)
+    # la llanta i els radis del darrere
     for k in range(8):
-        c = clip(_rpt(0, 0, G / 2), _rpt(2 * math.pi * k / 8 + 0.2, R, G / 2))
+        c = clip(_rpt(0, 0, G / 2), _rpt(2 * math.pi * k / 8 + 0.2, R - 8, G / 2))
         if c:
-            e.cable('roda', list(c), MULLA, 2.0 + dl, gruix=6.0)
-    # les pales: de la llanta cap enfora, entre les dues llantes (de les de dalt a les de baix)
-    angs = sorted((2 * math.pi * k / n + 0.1 for k in range(n)), key=lambda a: -math.sin(a))
-    for a in angs:
-        P0, P1 = _rpt(a, R - 6, -G / 2 - 2), _rpt(a, R + 24, -G / 2 - 2)
-        P2, P3 = _rpt(a, R + 24, G / 2 + 2), _rpt(a, R - 6, G / 2 + 2)
-        if dins(_rpt(a, R + 9, 0)):
-            lv = 3.4 + math.cos(a + 0.8) * 0.9 + dl
-            e.quad('roda', P1, P2, P3, P0, ramp=MULLA, lvl=lambda s, t, P, lv=lv: lv + (fbm(s / 4, t / 4, 7) - 0.5)
-                   - (1.2 if s < 2 or t < 2 else 0), dues_cares=True)
-    # la llanta del davant i els radis del davant
+            e.cable('roda', list(c), MULLA, 1.8 + dl, gruix=6.0)
+    anell(G / 2, R - 14, R, 2.2)
+    # el soler (la fusta que tanca la roda entre les dues llantes) i les pales, que en surten cap enfora, de la més
+    # llunyana a la més propera; on el soler es veu per dins, la pala li queda al darrere
+    peces = []
     for k in range(seg):
-        c = clip(_rpt(2 * math.pi * k / seg, R, -G / 2), _rpt(2 * math.pi * (k + 1) / seg, R, -G / 2))
-        if c:
-            ang = 2 * math.pi * (k + 0.5) / seg
-            e.cable('roda', list(c), MULLA, 4.4 + math.sin(ang) * 0.8 + dl, gruix=12.0)
+        a0, a1 = 2 * math.pi * k / seg, 2 * math.pi * (k + 1) / seg
+        peces.append(('soler', (a0 + a1) / 2, a0, a1))
+    for k in range(n):
+        peces.append(('pala', 2 * math.pi * k / n + 0.1, 0, 0))
+
+    def fora(a):
+        """Si a l'angle `a` es veu la cara de fora del soler."""
+        c, o = _rpt(a, R - 8, 0), _rpt(0, 0, 0)
+        return sum((c[i] - o[i]) * (ull[i] - c[i]) for i in range(3)) > 0
+
+    def ordre(q):
+        c = _rpt(q[1], R, 0)
+        return (fora(q[1]), (q[0] == 'pala') == fora(q[1]), -sum((c[i] - ull[i]) ** 2 for i in range(3)))
+    for tipus, a, a0, a1 in sorted(peces, key=ordre):
+        if tipus == 'soler':
+            if dins(_rpt(a, R - 8, 0)):
+                lv = (2.8 if fora(a) else 1.6) + math.sin(a) * 0.6 + dl
+                e.quad('roda', _rpt(a0, R - 8, -G / 2), _rpt(a1, R - 8, -G / 2), _rpt(a1, R - 8, G / 2),
+                       _rpt(a0, R - 8, G / 2), ramp=MULLA,
+                       lvl=lambda s, t, P, lv=lv: lv + (fbm(s / 4, t / 10, 9) - 0.5) * 0.8 - (0.9 if s < 1 else 0),
+                       dues_cares=True)
+            continue
+        for m0, m1 in ((R - 8, R + 8), (R + 8, R + 24)):
+            if dins(_rpt(a, (m0 + m1) / 2, 0)):
+                lv = 3.6 + math.cos(a + 0.8) * 0.8 + dl
+                e.quad('roda', _rpt(a, m1, -G / 2), _rpt(a, m1, G / 2), _rpt(a, m0, G / 2), _rpt(a, m0, -G / 2), ramp=MULLA,
+                       lvl=lambda s, t, P, lv=lv, u=m1 > R + 9: lv + (fbm(s / 4, t / 4, 7) - 0.5)
+                       - (1.2 if s < 1.5 or s > G - 1.5 or (u and t < 1.5) else 0), dues_cares=True)
+    # la llanta i els radis del davant
+    anell(-G / 2, R - 14, R, 4.4)
     for k in range(8):
-        c = clip(_rpt(0, 0, -G / 2), _rpt(2 * math.pi * k / 8 + 0.2, R, -G / 2))
+        c = clip(_rpt(0, 0, -G / 2), _rpt(2 * math.pi * k / 8 + 0.2, R - 8, -G / 2))
         if c:
             e.cable('roda', list(c), MULLA, 4.0 + dl, gruix=8.0)
     if banda == 'aire':
@@ -395,58 +416,83 @@ def falca_tallada(e, cv):
         cv.put(u + 1, v, ALZINA, 4.2, lit=0)
 
 
-def pastera(e, cv, al_canal=False, dx=0.0):
-    """La pastera de pastar el pa: una caixa llarga de fusta, de costats inclinats. Dreta, recolzada a la paret de
-    l'esquerra (es veu el clot de dins); o bé al canal, surant, lligada a una anella de la vora."""
+def _pastera_lloc(al_canal, dx=0.0):
+    """On és la pastera: (punt local → punt del món)."""
+    if al_canal:
+        return _gir(PASTERA_AIGUA[0] + dx, PASTERA_AIGUA[1], 0.0), YA - 7
+    return _gir(*PASTERA), 0.0
+
+
+def pastera(e, cv, al_canal=False, dx=0.0, gent=False):
+    """La pastera de pastar el pa: una caixa llarga de fusta, de costats inclinats i amb una nansa a cada cap. A terra,
+    arrambada a la paret de l'esquerra; o bé la mateixa al canal, surant, lligada a una anella de la vora. Amb `gent`,
+    les dues germanes assegudes a dins (de perfil, cap a on va), amb el pot a la falda."""
+    G, y0 = _pastera_lloc(al_canal, dx)
+    L, wd, h = PASTERA_MIDA
+    sid = 'pastera_aigua' if al_canal else 'pastera'
+
+    def P(lx, y, lz):
+        return G(lx, y0 + y, lz)
+
     def fusta(seed, base):
-        return {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=seed, base=base)}
+        return {'ramp': FUSTA, 'lvl': lambda s, t, P_: veta(s, t, seed=seed, base=base), 'dues_cares': True}
+    a, b, w0, w1 = L / 2, L / 2 - 9, wd / 2, wd / 2 - 7                  # dalt i baix, de llarg i d'ample
     if not al_canal:
-        x, z0, L = PASTERA
-        z1 = z0 + 38
-        top = L
-        # dreta sobre un cap, amb el clot de cara a la sala; una mica inclinada contra la paret
-        lean = 10
-        e.quad('pastera', (x + 2, top, z1), (x + 2, top, z0), (x + 26, 0, z0), (x + 26, 0, z1), **fusta(81, 2.2),
-               dues_cares=True)                                           # el fons de dins (fosc)
-        for zz, sd in ((z0, 82), (z1, 83)):
-            e.quad('pastera', (x + 2, top, zz), (x + 2 + lean + 26, top, zz), (x + 26 + 30, 0, zz), (x + 26, 0, zz),
-                   **fusta(sd, 3.2 if zz == z0 else 4.4), dues_cares=True)
-        e.quad('pastera', (x + 2 + lean + 26, top, z0), (x + 2 + lean + 26, top, z1), (x + 56, 0, z1), (x + 56, 0, z0),
-               **fusta(84, 3.0), dues_cares=True)
-        e.linia((x + 2, top + 0.5, z0), (x + 2 + lean + 26, top + 0.5, z0), FUSTA, 6.4)
-        e.linia((x + 2, top + 0.5, z1), (x + 2 + lean + 26, top + 0.5, z1), FUSTA, 5.4)
-        # una mica de pasta seca i farina al clot
-        for i in range(10):
-            u, v = _p(x + 18 + hr(i, 1, 85) * 10, 10 + hr(i, 2, 85) * 70, z0 + 6 + hr(i, 3, 85) * 26)
-            cv.put(u, v, FARINA, 3.6, lit=0)
-    else:
-        cx, cz, L, wd = -250 + dx, (CZ0 + ZB) / 2 + 4, 96, 34
-        y0 = YA - 6
-        x0, x1, z0, z1 = cx - L / 2, cx + L / 2, cz - wd / 2, cz + wd / 2
-        # el clot (fosc) i les quatre parets, de costats inclinats
-        e.quad('pastera_aigua', (x0 + 8, y0 + 2, z1 - 6), (x1 - 8, y0 + 2, z1 - 6), (x1 - 8, y0 + 2, z0 + 6),
-               (x0 + 8, y0 + 2, z0 + 6), **fusta(86, 1.6))
-        e.quad('pastera_aigua', (x0, y0 + 24, z1), (x1, y0 + 24, z1), (x1 - 8, y0 + 2, z1 - 6), (x0 + 8, y0 + 2, z1 - 6),
-               **fusta(87, 3.4), dues_cares=True)
-        e.quad('pastera_aigua', (x0, y0 + 24, z1), (x0, y0 + 24, z0), (x0 + 8, y0 + 2, z0 + 6), (x0 + 8, y0 + 2, z1 - 6),
-               **fusta(88, 2.6), dues_cares=True)
-        e.quad('pastera_aigua', (x1, y0 + 24, z0), (x1, y0 + 24, z1), (x1 - 8, y0 + 2, z1 - 6), (x1 - 8, y0 + 2, z0 + 6),
-               **fusta(89, 2.6), dues_cares=True)
-        e.quad('pastera_aigua', (x0, y0 + 24, z0), (x1, y0 + 24, z0), (x1 - 8, y0, z0 + 6), (x0 + 8, y0, z0 + 6),
-               **fusta(90, 3.8), dues_cares=True)
-        for (a, b) in (((x0, z0), (x1, z0)), ((x0, z1), (x1, z1)), ((x0, z0), (x0, z1)), ((x1, z0), (x1, z1))):
-            e.linia((a[0], y0 + 24.5, a[1]), (b[0], y0 + 24.5, b[1]), FUSTA, 6.0)
-        # l'aigua que l'envolta: una línia d'escuma
-        for i in range(40):
-            t = i / 39
-            u, v = _p(x0 + 2 + t * (L - 4), YA + 0.5, z0 - 1)
+        e.foscor('ombra', P(-a - 8, 0.4, w0 + 6), P(a + 8, 0.4, w0 + 6), P(a + 8, 0.4, -w0 - 8), P(-a - 8, 0.4, -w0 - 8),
+                 lambda s, t: 0.55 * max(0.0, 1 - max(abs(s - a - 8) / (a + 8), abs(t - w0 - 7) / (w0 + 7)) ** 6))
+    # les quatre parets, cadascuna amb la cara de fora i la de dins (es veu la que mira cap a nosaltres)
+    parets = [((-a, w0), (a, w0), (b, w1), (-b, w1), 87), ((-a, -w0), (-a, w0), (-b, w1), (-b, -w1), 88),
+              ((a, w0), (a, -w0), (b, -w1), (b, w1), 89), ((a, -w0), (-a, -w0), (-b, -w1), (b, -w1), 90)]
+    ull = CAM.ull()
+
+    def de_cara(p):                                                     # la cara de fora mira cap a la càmera?
+        (ax, az), (bx, bz) = p[0], p[1]
+        m = P((ax + bx) / 2, h / 2, (az + bz) / 2)
+        c = P(0, h / 2, 0)
+        return (m[0] - c[0]) * (ull[0] - m[0]) + (m[2] - c[2]) * (ull[2] - m[2]) > 0
+    e.quad(sid, P(-b, 2, w1), P(b, 2, w1), P(b, 2, -w1), P(-b, 2, -w1), **fusta(86, 1.8))
+    for fora in (False, True):
+        if fora and gent:
+            for ox, qui in ((6, 'vet'), (-25, 'iri')):
+                u, v = _p(*P(ox, 10, 0))
+                k = CAM.escala(P(ox, 10, 0))
+                im = monjo_bust(qui, k)
+                cv.img.alpha_composite(im, (max(0, u - im.width // 2), max(0, v - im.height)), (max(0, im.width // 2 - u), 0))
+                cv.P = cv.img.load()
+            u, v = _p(*P(-41, 24, -6))
+            cv.disc(u, v, 4, 5, [(60, 40, 24), (110, 78, 44), (160, 120, 70), (200, 160, 100)], lambda nx, ny: 2.0 - nx - ny,
+                    lit=0)                                              # el pot
+            cv.rect(u - 2, v - 6, u + 2, v - 5, [(120, 90, 30), (210, 170, 70)], 1, lit=0)
+        for p in sorted(parets, key=lambda q: -P((q[0][0] + q[1][0]) / 2, 0, (q[0][1] + q[1][1]) / 2)[2]):
+            if de_cara(p) != fora:
+                continue
+            (ax, az), (bx, bz), (cx_, cz_), (dx_, dz_), sd = p
+            base = (4.2 if abs(az - bz) < 1 else 3.2) if fora else (3.0 if abs(az - bz) < 1 else 2.4)
+            e.quad(sid, P(ax, h, az), P(bx, h, bz), P(cx_, 1, cz_), P(dx_, 1, dz_), **fusta(sd, base))
+        if not fora:
+            for i in range(22):                                         # farina i pasta seca al clot
+                u, v = _p(*P(-b + hr(i, 1, 85) * 2 * b, 2.5, -w1 + 3 + hr(i, 2, 85) * (2 * w1 - 6)))
+                cv.put(u, v, FARINA, 3.4, lit=0)
+    for (p, q) in (((-a, w0), (a, w0)), ((-a, -w0), (-a, w0)), ((a, w0), (a, -w0)), ((a, -w0), (-a, -w0))):
+        e.linia(P(p[0], h + 0.5, p[1]), P(q[0], h + 0.5, q[1]), FUSTA, 6.4)
+    for sx in (-1, 1):                                                  # les nanses
+        e.cable(sid, [P(sx * a, h - 4, -7), P(sx * (a + 8), h - 3, -6), P(sx * (a + 8), h - 3, 6), P(sx * a, h - 4, 7)],
+                FUSTA, 4.0, gruix=3.0)
+    if al_canal:
+        # l'aigua que l'envolta: tapa el que és sota l'aigua i hi fa una línia d'escuma
+        cx = PASTERA_AIGUA[0] + dx
+        zf = PASTERA_AIGUA[1] - w0 + 5
+        for i in range(90):
+            u, v = _p(cx - b + i / 89 * 2 * b, YA + 0.5, zf)
             cv.flat(u, v, (150, 180, 186) if hr(i, 1, 91) > 0.3 else (80, 110, 120))
-        # la corda, lligada a una anella de la vora
-        if dx == 0.0:                              # (deslligada, ja marxa: sense la corda)
-            e.cable('pastera_aigua', [(x1 - 4, y0 + 24, z0 + 2), (x1 + 8, -10, CZ0 + 2), (x1 + 16, 1, CZ0 - 2)], CORDA,
-                    3.0, gruix=1.6)
-        u, v = _p(x1 + 16, 1, CZ0 - 3)
+            for j in range(1, 6):
+                if 0 <= v + j < 260:
+                    cv.flat(u, v + j, (28, 54, 78) if (i * 3 + j * 5) % 7 else (44, 76, 100))
+        # la corda, lligada a una anella de la vora (deslligada, ja marxa: sense la corda)
         if dx == 0.0:
+            e.cable('pastera_aigua', [P(a + 6, h - 3, -5), (cx + a + 14, -6, CZ0 + 4), (cx + a + 20, 1, CZ0 - 2)], CORDA,
+                    3.0, gruix=1.6)
+            u, v = _p(cx + a + 20, 1, CZ0 - 3)
             cv.ring(u, v, 2, FERRO, 4.0, lit=0, step=30)
 
 
@@ -459,16 +505,20 @@ def _cilindre(e, sid, cx, cz, r, y0, y1, ramp, lvl, n=20, llum=(-0.6, -0.8)):
         B = (cx + math.cos(a1) * r, cz + math.sin(a1) * r)
         am = (a0 + a1) / 2
         lv = lvl + (math.cos(am) * lx + math.sin(am) * lz) * 1.2
-        e.quad(sid, (A[0], y1, A[1]), (B[0], y1, B[1]), (B[0], y0, B[1]), (A[0], y0, A[1]), ramp=ramp,
+        e.quad(sid, (B[0], y1, B[1]), (A[0], y1, A[1]), (A[0], y0, A[1]), (B[0], y0, B[1]), ramp=ramp,
                lvl=lambda s, t, P, lv=lv: lv + (fbm(s / 3, t / 8, 3) - 0.5) * 0.7)
     e.quad(sid, (cx - r, y1, cz + r), (cx + r, y1, cz + r), (cx + r, y1, cz - r), (cx - r, y1, cz - r), ramp=ramp,
            lvl=lambda s, t, P: lvl + 1.2 + (fbm(s / 6, t / 6, 4) - 0.5) * 0.6,
            forma=lambda s, t: (s - r) ** 2 + (t - r) ** 2 <= r * r)
 
 
+MOLA = [(22, 21, 22), (40, 38, 38), (62, 59, 57), (86, 82, 78), (112, 107, 100), (140, 134, 125), (168, 162, 151),
+        (194, 188, 176)]
+
+
 def moles(e, cv):
-    """Les moles: la plataforma de taulons, la caixa rodona de fusta que les tapa (la tolva), la tremuja quadrada a
-    sobre amb el seu bastiment, i sacs de farina al voltant."""
+    """Les moles: la plataforma de taulons, les dues moles de pedra (la de sota, quieta, i la de sobre, amb l'ull i un
+    cèrcol de ferro), i la tremuja quadrada aguantada per un bastiment de quatre pals que pugen de la plataforma."""
     cx, cz, ang = MOLES
     G = _gir(cx, cz, ang)
     fusta = {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=95, base=3.4)}
@@ -476,29 +526,64 @@ def moles(e, cv):
                    cares={'dalt': {'ramp': FUSTA, 'lvl': lambda s, t, P: taulons(s, t, ample=14, seed=96, base=4.0)
                                    + _farina_terra(P[0], P[2]) * 1.6},
                           'davant': fusta, 'esquerra': fusta, 'dreta': fusta})
-    # la caixa rodona de les moles (tolva), enfarinada
-    _cilindre(e, 'moles', cx, cz + 4, 34, 20, 50, FUSTA, 3.6)
-    # la mola de dalt treu el cap: pedra
-    u, v = _p(cx, 50.5, cz + 4)
+    px, pz, yt, yb, yv = 44, 33, 118, 78, 100
+
+    def pal(lx, lz):
+        x, _, z = G(lx, 0, lz)
+        e.caixa_girada('moles', x, z, 6, 6, yt - 14, ang, FUSTA, 3.2, y0=20,
+                       cares={'davant': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(t, s, seed=94, base=4.0)},
+                              'esquerra': {'ramp': FUSTA, 'lvl': 2.4}, 'dreta': {'ramp': FUSTA, 'lvl': 3.4}})
+
+    def travesser(a, b, y):
+        (ax, az), (bx, bz) = a, b
+        mx, _, mz = G((ax + bx) / 2, 0, (az + bz) / 2)
+        llarg = math.hypot(bx - ax, bz - az) + 6
+        gir = ang + (math.pi / 2 if abs(bx - ax) < 1 else 0.0)
+        e.caixa_girada('moles', mx, mz, llarg, 5, 5, gir, FUSTA, 3.6, y0=y,
+                       cares={'dalt': {'ramp': FUSTA, 'lvl': 4.8}, 'davant': {'ramp': FUSTA, 'lvl': 3.8},
+                              'esquerra': {'ramp': FUSTA, 'lvl': 3.0}, 'dreta': {'ramp': FUSTA, 'lvl': 3.4}})
+    pal(-px, pz)
+    pal(px, pz)
+    travesser((-px, pz), (px, pz), yv)
+    # les dues moles, de pedra
+    _cilindre(e, 'moles', cx, cz, 37, 20, 32, MOLA, 3.0, n=32)
+    _cilindre(e, 'moles', cx, cz, 34, 33, 49, MOLA, 4.2, n=32)
+    for q in range(40):                                                 # el cèrcol de ferro
+        a0 = math.pi + q / 39 * math.pi
+        u, v = _p(cx + math.cos(a0) * 34.4, 40, cz + math.sin(a0) * 34.4)
+        cv.put(u, v, FERRO, 3.0, lit=0)
+        cv.put(u, v + 1, FERRO, 2.0, lit=0)
+    for q in range(12):                                                 # les estries de la cara de dalt
+        a0 = q / 12 * 2 * math.pi
+        A, B = (cx + math.cos(a0) * 11, 49.5, cz + math.sin(a0) * 11), (cx + math.cos(a0 + 0.35) * 31, 49.5,
+                                                                        cz + math.sin(a0 + 0.35) * 31)
+        e.linia(A, B, MOLA, 3.6)
+    u, v = _p(cx, 49.5, cz)
     k = CAM.escala((cx, 50, cz))
-    cv.disc(u, v, 25 * k, 7 * k, FARINA, lambda nx, ny: 3.2 - ny * 0.8, lit=0)
-    cv.disc(u, v, 8 * k, 2.6 * k, FUSTA, 1.6, lit=0)
-    # la tremuja: una piràmide al revés, damunt un bastiment de quatre pals
-    for dx, dz in ((-26, -22), (26, -22), (26, 22), (-26, 22)):
-        e.cable('moles', [(cx + dx * 0.9, 0, cz + 4 + dz), (cx + dx * 0.8, 112, cz + 4 + dz * 0.8)], FUSTA, 3.0,
-                gruix=4.0)
-    tq, bq = 26, 7
-    yt, yb = 116, 82
-    zc = cz + 4
-    e.quad('moles', (cx - tq, yt, zc - tq), (cx + tq, yt, zc - tq), (cx + bq, yb, zc - bq), (cx - bq, yb, zc - bq),
-           ramp=FUSTA, lvl=lambda s, t, P: taulons(s, t, ample=10, seed=97, base=4.0))
-    e.quad('moles', (cx - tq, yt, zc + tq), (cx - tq, yt, zc - tq), (cx - bq, yb, zc - bq), (cx - bq, yb, zc + bq),
-           ramp=FUSTA, lvl=lambda s, t, P: taulons(s, t, ample=10, seed=98, base=3.0))
-    e.quad('moles', (cx + tq, yt, zc - tq), (cx + tq, yt, zc + tq), (cx + bq, yb, zc + bq), (cx + bq, yb, zc - bq),
-           ramp=FUSTA, lvl=lambda s, t, P: taulons(s, t, ample=10, seed=99, base=3.4))
-    e.quad('moles', (cx - tq, yt, zc + tq), (cx + tq, yt, zc + tq), (cx + tq, yt, zc - tq), (cx - tq, yt, zc - tq),
-           ramp=FARINA, lvl=2.8, forma=lambda s, t: 4 < s < 2 * tq - 4 and 4 < t < 2 * tq - 4)
-    e.cable('moles', [(cx, yb, zc), (cx + 1, 52, zc - 4)], FARINA, 3.6, gruix=1.4)   # el raig de gra
+    cv.disc(u, v, 9 * k, 3.8 * k, MOLA, 1.0, lit=0)                     # l'ull, per on entra el gra
+    cv.disc(u, v + 0.6, 6 * k, 2.2 * k, FARINA, 2.6, lit=0)
+    e.cable('moles', [(cx, yb, cz), (cx, 50, cz)], FARINA, 3.6, gruix=1.6)    # el raig de gra
+    # els travessers de costat, la tremuja (una piràmide al revés, encaixada al bastiment) i el davant del bastiment
+    travesser((-px, pz), (-px, -pz), yv)
+    travesser((px, pz), (px, -pz), yv)
+    tx, tz, bq = 34, 27, 7
+    T = [G(-tx, yt + 4, tz), G(tx, yt + 4, tz), G(tx, yt + 4, -tz), G(-tx, yt + 4, -tz)]
+    B = [G(-bq, yb, bq), G(bq, yb, bq), G(bq, yb, -bq), G(-bq, yb, -bq)]
+
+    def cara(i, j, seed, base, dins=False):
+        e.quad('moles', T[i], T[j], B[j], B[i], ramp=FUSTA, dues_cares=True,
+               lvl=lambda s, t, P: taulons(s, t, ample=11, seed=seed, base=base) - (1.2 if dins else 0))
+    cara(0, 1, 97, 2.6, True)
+    cara(3, 0, 98, 3.0)
+    cara(1, 2, 99, 3.6)
+    cara(3, 2, 93, 4.4)
+    e.quad('moles', *(G(lx, yt + 1, lz) for lx, lz in ((-tx + 3, tz - 3), (tx - 3, tz - 3), (tx - 3, -tz + 3), (-tx + 3, -tz + 3))),
+           ramp=FARINA, dues_cares=True, lvl=lambda s, t, P: 2.6 + (fbm(s / 5, t / 5, 92) - 0.5) * 2.0)
+    for i in range(4):
+        e.linia(T[i], T[(i + 1) % 4], FUSTA, 6.2)
+    pal(-px, -pz)
+    pal(px, -pz)
+    travesser((-px, -pz), (px, -pz), yv)
 
 
 def sacs(e, cv, llista):
@@ -609,7 +694,7 @@ def _munta(estat=frozenset(), amb_reflexos=True):
     ombres(e)
     bigues(e)
     if 'pastera' in estat:
-        pastera(e, cv, al_canal=True, dx=pdx or 0.0)
+        pastera(e, cv, al_canal=True, dx=pdx or 0.0, gent='gent' in estat)
     roda(e, cv, 'aire')
     if 'falca' in estat:
         falca(e, cv)
@@ -762,19 +847,6 @@ def _frames_roda():
     return frames
 
 
-def _monjos(cv, dx):
-    """Les dues germanes, vestides de monjo i ajupides dins la pastera: dos caputxons negres, i el pot a la falda."""
-    cx, cz = -250 + dx, (CZ0 + ZB) / 2 + 4
-    k = CAM.escala((cx, YA, cz))
-    HABIT = [(8, 8, 10), (18, 16, 18), (30, 28, 30), (46, 42, 44)]
-    for ox in (-22, 14):
-        u, v = _p(cx + ox, YA + 18, cz)
-        cv.disc(u, v + 2 * k, 9 * k, 7 * k, HABIT, lambda nx, ny: 2.4 - ny * 0.8, lit=0)      # l'esquena
-        cv.disc(u - 2 * k, v - 6 * k, 5 * k, 6 * k, HABIT, lambda nx, ny: 2.8 - nx * 0.4 - ny * 0.6, lit=0)  # el caputxó
-    u, v = _p(cx - 2, YA + 20, cz - 6)
-    cv.disc(u, v, 3 * k, 3.4 * k, [(60, 40, 24), (110, 78, 44), (160, 120, 70)], 1.8, lit=0)    # el pot
-
-
 def _frames_pastera():
     """La pastera, deslligada, amb les germanes a dins, se'n va canal avall (a l'esquerra) i surt per l'arc."""
     img = _base()
@@ -785,11 +857,9 @@ def _frames_pastera():
     frames = []
     ref = sense(_diff(_munta(frozenset({'pastera', ('pdx', -400.0)}))[0], img), davant).copy()
     pref = ref.load()
-    for dx in (0, -10, -24, -42, -62, -84, -108, -134, -160, -190):
-        fr = _munta(frozenset({'pastera', ('pdx', float(dx) or 0.0001)}))[0].copy()
+    for dx in (0, 0, -3, -8, -15, -24, -35, -48, -62, -77, -93, -110, -128, -147, -167, -188):
+        fr = _munta(frozenset({'pastera', 'gent', ('pdx', float(dx) or 0.0001)}))[0].copy()
         cv = Canvas(light=LIGHT, img=fr)
-        _monjos(cv, dx)
-        cv.img.alpha_composite(_davant())
         d = sense(_diff(cv.img, img), davant).copy()
         px = d.load()
         for y in range(max(0, v_dalt), min(d.height, v_baix)):     # el que ja ha passat l'arc, no es veu
@@ -802,7 +872,7 @@ def _frames_pastera():
 
 ANIMS = {'aigua': {'frames': _frames_aigua, 'frameDuration': 110},
          'roda_gira': {'frames': _frames_roda, 'frameDuration': 90, 'prop': 'roda_mou'},
-         'pastera_surt': {'frames': _frames_pastera, 'frameDuration': 200, 'loop': False, 'prop': 'pastera_mou'},
+         'pastera_surt': {'frames': _frames_pastera, 'frameDuration': 400, 'loop': False, 'prop': 'pastera_mou'},
          'fanal': {'frames': _frames_fanal, 'frameDuration': 120}}
 
 
@@ -843,15 +913,16 @@ def _geometria():
     fx, fz = FALCA
     things = {
         'roda': {'rect': roda_r, 'walk': _p(cx + 10, 0, CZ0 - 36)},
-        'falca': {'rect': rect_de(_p(fx - 12, 18, fz), _p(fx + 16, 0, fz - 6), pad=4), 'walk': _p(fx - 20, 0, CZ0 - 34)},
+        'falca': {'rect': rect_de(_p(fx - 12, 18, fz), _p(fx + 16, 0, fz - 6), pad=4), 'walk': _p(fx - 40, 0, CZ0 - 22)},
         'comporta': {'rect': rect_de(_p(COMPORTA[0] - 10, 70, ZB), _p(COMPORTA[1] + 10, YA, ZB), pad=1),
                      'walk': _p((COMPORTA[0] + COMPORTA[1]) / 2, 0, CZ0 - 30)},
         'finestra_dalt': {'rect': rect_de(_p(FINESTRA[0] - 30, FINESTRA[3] + 6, ZB), _p(FINESTRA[1] + 30, FINESTRA[2] - 10, ZB),
                                           pad=2),
                           'walk': _p((FINESTRA[0] + FINESTRA[1]) / 2 - 30, 0, CZ0 - 40)},
-        'pastera': {'rect': rect_de(_p(PASTERA[0], PASTERA[2] + 4, PASTERA[1]), _p(PASTERA[0] + 58, 0, PASTERA[1] + 38),
-                                    pad=3),
-                    'walk': _p(PASTERA[0] + 80, 0, PASTERA[1] + 14)},
+        # (a terra, o després al canal: la mateixa cosa)
+        'pastera': {'rect': rect_de(*(_p(*Gp(a, y, b)) for Gp, y0 in (_pastera_lloc(False), _pastera_lloc(True))
+                                      for a in (-56, 56) for b in (-20, 20) for y in (y0, y0 + 28)), pad=2),
+                    'walk': _p(PASTERA[0] + 56, 0, CZ0 - 40)},
         'canal': {'rect': rect_de(_p(XL + 20, 2, ZB), _p(cx - R - 20, YA, CZ0), pad=0), 'walk': _p(-60, 0, CZ0 - 30)},
         'moles': {'rect': rect_de((C['moles'][0], C['moles'][1]), (C['moles'][2], C['moles'][3])),
                   'walk': _p(MOLES[0] + 90, 0, MOLES[1] - 70)},

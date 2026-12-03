@@ -23,9 +23,9 @@
     },
     "scriptorium 1.aseprite": {
       "frame": {
-        "x": 1141,
+        "x": 659,
         "y": 0,
-        "w": 64,
+        "w": 67,
         "h": 122
       },
       "rotated": false,
@@ -33,7 +33,7 @@
       "spriteSourceSize": {
         "x": 436,
         "y": 46,
-        "w": 64,
+        "w": 67,
         "h": 122
       },
       "sourceSize": {
@@ -44,7 +44,28 @@
     },
     "scriptorium 2.aseprite": {
       "frame": {
-        "x": 685,
+        "x": 1548,
+        "y": 0,
+        "w": 51,
+        "h": 28
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 480,
+        "y": 136,
+        "w": 51,
+        "h": 28
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "scriptorium 3.aseprite": {
+      "frame": {
+        "x": 430,
         "y": 360,
         "w": 1,
         "h": 1
@@ -63,41 +84,20 @@
       },
       "duration": 100
     },
-    "scriptorium 3.aseprite": {
-      "frame": {
-        "x": 2027,
-        "y": 0,
-        "w": 255,
-        "h": 24
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 228,
-        "y": 100,
-        "w": 255,
-        "h": 24
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "scriptorium 4.aseprite": {
       "frame": {
-        "x": 3300,
+        "x": 1599,
         "y": 0,
-        "w": 254,
-        "h": 23
+        "w": 255,
+        "h": 24
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 228,
         "y": 100,
-        "w": 254,
-        "h": 23
+        "w": 255,
+        "h": 24
       },
       "sourceSize": {
         "w": 640,
@@ -107,7 +107,28 @@
     },
     "scriptorium 5.aseprite": {
       "frame": {
-        "x": 2282,
+        "x": 2872,
+        "y": 0,
+        "w": 254,
+        "h": 23
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 228,
+        "y": 100,
+        "w": 254,
+        "h": 23
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "scriptorium 6.aseprite": {
+      "frame": {
+        "x": 1854,
         "y": 0,
         "w": 255,
         "h": 24
@@ -126,30 +147,9 @@
       },
       "duration": 100
     },
-    "scriptorium 6.aseprite": {
-      "frame": {
-        "x": 3554,
-        "y": 0,
-        "w": 254,
-        "h": 23
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 228,
-        "y": 100,
-        "w": 254,
-        "h": 23
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "scriptorium 7.aseprite": {
       "frame": {
-        "x": 3808,
+        "x": 3126,
         "y": 0,
         "w": 254,
         "h": 23
@@ -170,7 +170,28 @@
     },
     "scriptorium 8.aseprite": {
       "frame": {
-        "x": 510,
+        "x": 3380,
+        "y": 0,
+        "w": 254,
+        "h": 23
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 228,
+        "y": 100,
+        "w": 254,
+        "h": 23
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "scriptorium 9.aseprite": {
+      "frame": {
+        "x": 255,
         "y": 360,
         "w": 130,
         "h": 22
@@ -189,9 +210,9 @@
       },
       "duration": 100
     },
-    "scriptorium 9.aseprite": {
+    "scriptorium 10.aseprite": {
       "frame": {
-        "x": 2537,
+        "x": 2109,
         "y": 0,
         "w": 254,
         "h": 24
@@ -210,9 +231,9 @@
       },
       "duration": 100
     },
-    "scriptorium 10.aseprite": {
+    "scriptorium 11.aseprite": {
       "frame": {
-        "x": 2791,
+        "x": 2363,
         "y": 0,
         "w": 254,
         "h": 24
@@ -231,31 +252,10 @@
       },
       "duration": 100
     },
-    "scriptorium 11.aseprite": {
-      "frame": {
-        "x": 0,
-        "y": 360,
-        "w": 255,
-        "h": 23
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 227,
-        "y": 100,
-        "w": 255,
-        "h": 23
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "scriptorium 12.aseprite": {
       "frame": {
-        "x": 255,
-        "y": 360,
+        "x": 3634,
+        "y": 0,
         "w": 255,
         "h": 23
       },
@@ -275,7 +275,28 @@
     },
     "scriptorium 13.aseprite": {
       "frame": {
-        "x": 3045,
+        "x": 0,
+        "y": 360,
+        "w": 255,
+        "h": 23
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 227,
+        "y": 100,
+        "w": 255,
+        "h": 23
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "scriptorium 14.aseprite": {
+      "frame": {
+        "x": 2617,
         "y": 0,
         "w": 255,
         "h": 24
@@ -294,9 +315,9 @@
       },
       "duration": 100
     },
-    "scriptorium 14.aseprite": {
+    "scriptorium 15.aseprite": {
       "frame": {
-        "x": 685,
+        "x": 430,
         "y": 360,
         "w": 1,
         "h": 1
@@ -315,9 +336,9 @@
       },
       "duration": 100
     },
-    "scriptorium 15.aseprite": {
+    "scriptorium 16.aseprite": {
       "frame": {
-        "x": 667,
+        "x": 412,
         "y": 360,
         "w": 4,
         "h": 7
@@ -336,9 +357,9 @@
       },
       "duration": 100
     },
-    "scriptorium 16.aseprite": {
+    "scriptorium 17.aseprite": {
       "frame": {
-        "x": 640,
+        "x": 385,
         "y": 360,
         "w": 4,
         "h": 10
@@ -357,9 +378,9 @@
       },
       "duration": 100
     },
-    "scriptorium 17.aseprite": {
+    "scriptorium 18.aseprite": {
       "frame": {
-        "x": 654,
+        "x": 399,
         "y": 360,
         "w": 4,
         "h": 9
@@ -378,9 +399,9 @@
       },
       "duration": 100
     },
-    "scriptorium 18.aseprite": {
+    "scriptorium 19.aseprite": {
       "frame": {
-        "x": 682,
+        "x": 427,
         "y": 360,
         "w": 3,
         "h": 4
@@ -399,9 +420,9 @@
       },
       "duration": 100
     },
-    "scriptorium 19.aseprite": {
+    "scriptorium 20.aseprite": {
       "frame": {
-        "x": 671,
+        "x": 416,
         "y": 360,
         "w": 4,
         "h": 7
@@ -420,9 +441,9 @@
       },
       "duration": 100
     },
-    "scriptorium 20.aseprite": {
+    "scriptorium 21.aseprite": {
       "frame": {
-        "x": 644,
+        "x": 389,
         "y": 360,
         "w": 5,
         "h": 10
@@ -441,9 +462,9 @@
       },
       "duration": 100
     },
-    "scriptorium 21.aseprite": {
+    "scriptorium 22.aseprite": {
       "frame": {
-        "x": 658,
+        "x": 403,
         "y": 360,
         "w": 4,
         "h": 9
@@ -462,9 +483,9 @@
       },
       "duration": 100
     },
-    "scriptorium 22.aseprite": {
+    "scriptorium 23.aseprite": {
       "frame": {
-        "x": 675,
+        "x": 420,
         "y": 360,
         "w": 5,
         "h": 7
@@ -475,27 +496,6 @@
         "x": 564,
         "y": 92,
         "w": 5,
-        "h": 7
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
-    "scriptorium 23.aseprite": {
-      "frame": {
-        "x": 680,
-        "y": 360,
-        "w": 2,
-        "h": 7
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 565,
-        "y": 91,
-        "w": 2,
         "h": 7
       },
       "sourceSize": {
@@ -506,7 +506,28 @@
     },
     "scriptorium 24.aseprite": {
       "frame": {
-        "x": 649,
+        "x": 425,
+        "y": 360,
+        "w": 2,
+        "h": 7
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 565,
+        "y": 91,
+        "w": 2,
+        "h": 7
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "scriptorium 25.aseprite": {
+      "frame": {
+        "x": 394,
         "y": 360,
         "w": 5,
         "h": 10
@@ -525,9 +546,9 @@
       },
       "duration": 100
     },
-    "scriptorium 25.aseprite": {
+    "scriptorium 26.aseprite": {
       "frame": {
-        "x": 662,
+        "x": 407,
         "y": 360,
         "w": 5,
         "h": 8
@@ -546,30 +567,9 @@
       },
       "duration": 100
     },
-    "scriptorium 26.aseprite": {
-      "frame": {
-        "x": 1422,
-        "y": 0,
-        "w": 49,
-        "h": 63
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 544,
-        "y": 72,
-        "w": 49,
-        "h": 63
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "scriptorium 27.aseprite": {
       "frame": {
-        "x": 1471,
+        "x": 943,
         "y": 0,
         "w": 49,
         "h": 63
@@ -590,7 +590,7 @@
     },
     "scriptorium 28.aseprite": {
       "frame": {
-        "x": 1520,
+        "x": 992,
         "y": 0,
         "w": 49,
         "h": 63
@@ -611,7 +611,7 @@
     },
     "scriptorium 29.aseprite": {
       "frame": {
-        "x": 1569,
+        "x": 1041,
         "y": 0,
         "w": 49,
         "h": 63
@@ -632,7 +632,7 @@
     },
     "scriptorium 30.aseprite": {
       "frame": {
-        "x": 1618,
+        "x": 1090,
         "y": 0,
         "w": 49,
         "h": 63
@@ -653,7 +653,7 @@
     },
     "scriptorium 31.aseprite": {
       "frame": {
-        "x": 1667,
+        "x": 1139,
         "y": 0,
         "w": 49,
         "h": 63
@@ -674,7 +674,7 @@
     },
     "scriptorium 32.aseprite": {
       "frame": {
-        "x": 1716,
+        "x": 1188,
         "y": 0,
         "w": 49,
         "h": 63
@@ -695,7 +695,7 @@
     },
     "scriptorium 33.aseprite": {
       "frame": {
-        "x": 1765,
+        "x": 1237,
         "y": 0,
         "w": 49,
         "h": 63
@@ -716,7 +716,7 @@
     },
     "scriptorium 34.aseprite": {
       "frame": {
-        "x": 1814,
+        "x": 1286,
         "y": 0,
         "w": 49,
         "h": 63
@@ -737,7 +737,7 @@
     },
     "scriptorium 35.aseprite": {
       "frame": {
-        "x": 1863,
+        "x": 1335,
         "y": 0,
         "w": 49,
         "h": 63
@@ -758,7 +758,7 @@
     },
     "scriptorium 36.aseprite": {
       "frame": {
-        "x": 1912,
+        "x": 1384,
         "y": 0,
         "w": 49,
         "h": 63
@@ -779,7 +779,7 @@
     },
     "scriptorium 37.aseprite": {
       "frame": {
-        "x": 1961,
+        "x": 1433,
         "y": 0,
         "w": 49,
         "h": 63
@@ -800,7 +800,28 @@
     },
     "scriptorium 38.aseprite": {
       "frame": {
-        "x": 1368,
+        "x": 1482,
+        "y": 0,
+        "w": 49,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 544,
+        "y": 72,
+        "w": 49,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "scriptorium 39.aseprite": {
+      "frame": {
+        "x": 889,
         "y": 0,
         "w": 54,
         "h": 85
@@ -819,9 +840,9 @@
       },
       "duration": 100
     },
-    "scriptorium 39.aseprite": {
+    "scriptorium 40.aseprite": {
       "frame": {
-        "x": 1316,
+        "x": 837,
         "y": 0,
         "w": 52,
         "h": 87
@@ -840,9 +861,9 @@
       },
       "duration": 100
     },
-    "scriptorium 40.aseprite": {
+    "scriptorium 41.aseprite": {
       "frame": {
-        "x": 1205,
+        "x": 726,
         "y": 0,
         "w": 39,
         "h": 109
@@ -861,9 +882,9 @@
       },
       "duration": 100
     },
-    "scriptorium 41.aseprite": {
+    "scriptorium 42.aseprite": {
       "frame": {
-        "x": 2010,
+        "x": 1531,
         "y": 0,
         "w": 17,
         "h": 35
@@ -882,9 +903,9 @@
       },
       "duration": 100
     },
-    "scriptorium 42.aseprite": {
+    "scriptorium 43.aseprite": {
       "frame": {
-        "x": 1244,
+        "x": 765,
         "y": 0,
         "w": 72,
         "h": 105
@@ -903,19 +924,40 @@
       },
       "duration": 100
     },
-    "scriptorium 43.aseprite": {
+    "scriptorium 44.aseprite": {
+      "frame": {
+        "x": 1548,
+        "y": 0,
+        "w": 51,
+        "h": 28
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 480,
+        "y": 136,
+        "w": 51,
+        "h": 28
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "scriptorium 45.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
-        "w": 501,
+        "w": 19,
         "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 139,
+        "x": 621,
         "y": 0,
-        "w": 501,
+        "w": 19,
         "h": 260
       },
       "sourceSize": {
@@ -931,7 +973,7 @@
     "image": "scriptorium.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4062,
+      "w": 3889,
       "h": 383
     },
     "scale": "1",
@@ -951,65 +993,79 @@
         "color": "#000000ff"
       },
       {
-        "name": "espelmes",
+        "name": "faristol_buit",
         "from": 2,
-        "to": 13,
+        "to": 2,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "espelmes",
+        "from": 3,
+        "to": 14,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "flama_hores",
-        "from": 14,
-        "to": 25,
+        "from": 15,
+        "to": 26,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "espelma_retallada",
-        "from": 26,
-        "to": 37,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_faristol_2",
-        "from": 38,
+        "from": 27,
         "to": 38,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_faristol_1",
+        "name": "davant_faristol_2",
         "from": 39,
         "to": 39,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_espelma",
+        "name": "davant_faristol_1",
         "from": 40,
         "to": 40,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "espelma_retallada__davant_espelma",
+        "name": "davant_espelma",
         "from": 41,
         "to": 41,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_sunifred",
+        "name": "espelma_retallada__davant_espelma",
         "from": 42,
         "to": 42,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_sunifred",
         "from": 43,
         "to": 43,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "faristol_buit__davant_sunifred",
+        "from": 44,
+        "to": 44,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 45,
+        "to": 45,
         "direction": "forward",
         "color": "#000000ff"
       }

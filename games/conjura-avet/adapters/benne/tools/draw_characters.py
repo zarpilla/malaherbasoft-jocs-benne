@@ -127,6 +127,12 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
             a = {'loop': False, 'frameDuration': 90}       # el gest: un sol cop i s'hi queda (l'últim fotograma)
         elif 'Ploma' in t:                              # les pessigolles amb la ploma, fins que es treu el gest
             a = {'loop': True, 'frameDuration': 150}
+        elif 'Destral' in t:
+            a = {'loop': False, 'frameDuration': 100}
+        elif 'Mostra' in t:                             # ensenya la tauleta: un sol cop i s'hi queda
+            a = {'loop': False, 'frameDuration': 90}
+        elif 'Llegeix' in t:                            # llegeix amb l'espelma a l'altra mà (la flama belluga)
+            a = {'loop': True, 'frameDuration': 160}
         elif 'Ajup' in t:
             a = {'loop': False, 'frameDuration': 110}
         elif 'Feina' in t:                              # la feina: els braços van i vénen fins que es treu el gest
@@ -397,6 +403,67 @@ def ploma(spec, k):
     return K.figura(s, 'L')
 
 
+def mostra(spec, k):
+    """La Vet allarga la tauleta de cera (de perfil, `k` de 0 a 1), de cara a qui la mira."""
+    def tau(fg, p, s):
+        x, y = p.arms[0][2]
+        x, y = x - 2.6, y - 3.4
+        fg.poly([(x - 3.4, y - 5.0), (x + 2.6, y - 5.4), (x + 3.0, y + 4.4), (x - 3.0, y + 4.8)], K.FUSTA, 3.8, amp=0.6,
+                cont=(0.0, 0.8))
+        fg.poly([(x - 2.2, y - 3.8), (x + 1.5, y - 4.1), (x + 1.8, y + 3.2), (x - 1.9, y + 3.5)], K.CERA_T, 3.8)
+        for q in range(3):
+            fg.line(x - 1.4, y - 2.2 + q * 1.9, x + (0.9 if q % 2 else 0.2), y - 2.3 + q * 1.9, K.CERA_T, 0.8)
+        fg.ell(x + 2.6, y + 3.4, 1.9, 2.0, s['skin'], 2.9, amp=1.2)
+    h = spec['hooks']
+    return K.figura({**spec, 'estira': True, 'pose': _estira(k, spec.get('pose'), (50, 44)),
+                     'hooks': {**h, 'hair': K.hooks(h['hair'], tau)}}, 'L')
+
+
+def llegeix(spec, k):
+    """La Vet llegeix mig pergamí (tallat en ziga-zaga), amb l'espelma a l'altra mà (de perfil; `k`: la flama)."""
+    def full(fg, p, s):
+        x, y = p.arms[0][2]
+        cx, cy = x - 6.4, y - 1.6                                                  # l'espelma, més enllà del full
+        fg.line(cx, cy + 3.0, cx, cy - 5.0, K.LLI, 4.2)
+        fg.line(cx + 1, cy + 3.0, cx + 1, cy - 5.0, K.LLI, 3.0)
+        fg.ell(cx + 0.4, cy + 2.6, 1.9, 1.8, s['skin'], 2.6, amp=1.0)
+        fg.ell(cx + 0.4 + 0.3 * k, cy - 8.2, 1.5, 2.9 + 0.3 * k, K.PALLA, 4.6, amp=0.6)
+        fg.ell(cx + 0.4, cy - 7.2, 0.8, 1.4, K.PLOMA, 4.2, amp=0.2)
+        x, y = x - 0.6, y - 2.6
+        fg.poly([(x - 3.6, y - 4.6), (x + 3.4, y - 5.4), (x + 4.0, y + 3.4), (x + 2.2, y + 5.0), (x + 0.6, y + 3.2),
+                 (x - 1.0, y + 5.2), (x - 2.8, y + 3.6)], K.LLI, 3.2, amp=0.5, cont=(0.0, 0.5))
+        for q in range(4):
+            fg.line(x - 2.2, y - 2.8 + q * 1.7, x + (2.2 if q % 2 else 1.2), y - 3.2 + q * 1.7, K.CUIR, 2.0)
+        fg.ell(x + 2.4, y + 3.6, 1.9, 2.0, s['skin'], 2.9, amp=1.2)
+    h = spec['hooks']
+    return K.figura({**spec, 'estira': True, 'pose': _estira(1.0, spec.get('pose'), (34, 72)),
+                     'hooks': {**h, 'hair': K.hooks(h['hair'], full)}}, 'L')
+
+
+# La destralada (`Destral`, de perfil): amunt, avall, i un altre cop; s'hi queda amb la destral avall.
+COPS = ((90, 60), (100, 66), (40, 64), (12, 58), (8, 56), (50, 76), (100, 66), (40, 64), (12, 58), (8, 56))
+
+
+def destralada(spec, a, bend):
+    """L'Iri amb la destral, el braç a `a` graus (0: avall; 180: amunt) i el colze doblegat `bend`."""
+    import math
+
+    def des(fg, p, s):
+        (ex, ey), (x, y) = p.arms[0][1], p.arms[0][2]
+        n = math.hypot(x - ex, y - ey) or 1
+        dx, dy = (x - ex) / n, (y - ey) / n
+        for q in range(-6, 11):
+            fg.line(x + dx * q, y + dy * q, x + dx * q + 0.8, y + dy * q + 0.8, K.FREIXE, 3.4 if q % 5 else 2.6)
+        hx, hy = x + dx * 9, y + dy * 9
+        nx, ny = dy, -dx                                                            # el tall, cap endavant i avall
+        fg.poly([(hx - dx * 3, hy - dy * 3), (hx + dx * 3, hy + dy * 3), (hx + dx * 4 + nx * 7, hy + dy * 4 + ny * 7),
+                 (hx - dx * 4 + nx * 7, hy - dy * 4 + ny * 7)], K.ACER, 3.6, amp=0.8, cont=(0.0, 0.8))
+        fg.ell(x, y, 1.9, 2.0, s['skin'], 2.9, amp=1.2)
+    h = spec['hooks']
+    return K.figura({**spec, 'estira': True, 'pose': _estira(1.0, spec.get('pose'), (a, bend)),
+                     'hooks': {**h, 'hair': K.hooks(h['hair'], des)}}, 'L')
+
+
 def persona(cid, walk_speed, verb, walk=(90, 100), camina=True):
     """Totes les robes de `cid` (hd/conjura.PERSONES) al mateix full, cadascuna amb el seu prefix."""
     tags = []
@@ -407,6 +474,11 @@ def persona(cid, walk_speed, verb, walk=(90, 100), camina=True):
             tags += gestos_prota(spec, prefix)
         if (cid, prefix) == ('vet', 'Monjo'):
             tags.append((prefix + 'PlomaL', [ploma(spec, k) for k in (0.0, 1.0, 0.0, -1.0)]))
+            tags.append((prefix + 'LlegeixL', [llegeix(spec, k) for k in (0.0, 1.0, 0.0, -1.0)]))
+        if (cid, prefix) == ('iri', 'Monjo'):
+            tags.append((prefix + 'DestralL', [destralada(spec, *c) for c in COPS]))
+        if cid == 'vet':
+            tags.append((prefix + 'MostraL', [mostra(spec, k) for k in GEST_FA]))
     tags += [(n, [fn(k) for k in range(nf)]) for n, (fn, nf, _) in ALTRES.get(cid, {}).items()]
     anims = durations(tags, walk=walk)
     for n, (_, _, anim) in ALTRES.get(cid, {}).items():

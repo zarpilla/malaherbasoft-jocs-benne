@@ -224,6 +224,10 @@
       "loop": true,
       "frameDuration": 170
     },
+    "MostraL": {
+      "loop": false,
+      "frameDuration": 90
+    },
     "MonjoIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -404,6 +408,14 @@
       "loop": true,
       "frameDuration": 150
     },
+    "MonjoLlegeixL": {
+      "loop": true,
+      "frameDuration": 160
+    },
+    "MonjoMostraL": {
+      "loop": false,
+      "frameDuration": 90
+    },
     "HabitIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -579,6 +591,10 @@
     "HabitFeinaU": {
       "loop": true,
       "frameDuration": 170
+    },
+    "HabitMostraL": {
+      "loop": false,
+      "frameDuration": 90
     }
   },
   "defaultVerb": "look",

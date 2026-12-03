@@ -70,6 +70,28 @@
             ]
           }
         ]
+      },
+      {
+        "id": "illa-1",
+        "active": true,
+        "points": [
+          {
+            "x": 485,
+            "y": 118
+          },
+          {
+            "x": 493,
+            "y": 118
+          },
+          {
+            "x": 493,
+            "y": 122
+          },
+          {
+            "x": 485,
+            "y": 122
+          }
+        ]
       }
     ]
   },
@@ -81,29 +103,29 @@
       "zIndex": 0,
       "points": [
         {
-          "x": 527,
-          "y": 155
+          "x": 522,
+          "y": 150
         },
         {
-          "x": 601,
-          "y": 155
+          "x": 608,
+          "y": 150
         },
         {
-          "x": 601,
-          "y": 217
+          "x": 608,
+          "y": 214
         },
         {
-          "x": 527,
-          "y": 217
+          "x": 522,
+          "y": 214
         }
       ],
       "walkToPoint": {
-        "x": 575,
-        "y": 212
+        "x": 531,
+        "y": 213
       },
       "lookAtPoint": {
-        "x": 564,
-        "y": 217
+        "x": 565,
+        "y": 214
       },
       "defaultVerb": "open"
     },
@@ -306,20 +328,20 @@
       "zIndex": 7,
       "points": [
         {
-          "x": 487,
+          "x": 475,
           "y": 30
         },
         {
-          "x": 520,
+          "x": 526,
           "y": 30
         },
         {
-          "x": 520,
-          "y": 202
+          "x": 526,
+          "y": 203
         },
         {
-          "x": 487,
-          "y": 202
+          "x": 475,
+          "y": 203
         }
       ],
       "walkToPoint": {
@@ -327,8 +349,8 @@
         "y": 212
       },
       "lookAtPoint": {
-        "x": 503,
-        "y": 202
+        "x": 500,
+        "y": 203
       }
     },
     {
@@ -387,8 +409,8 @@
         }
       ],
       "walkToPoint": {
-        "x": 577,
-        "y": 213
+        "x": 523,
+        "y": 212
       },
       "lookAtPoint": {
         "x": 566,
@@ -485,6 +507,78 @@
         {
           "x": 0,
           "y": 254
+        }
+      ]
+    },
+    {
+      "id": "pal",
+      "active": true,
+      "scaleEnabled": true,
+      "scaleWalkSpeed": true,
+      "scaleTop": 0.818,
+      "scaleBottom": 0.818,
+      "points": [
+        {
+          "x": 479,
+          "y": 110
+        },
+        {
+          "x": 499,
+          "y": 110
+        },
+        {
+          "x": 499,
+          "y": 130
+        },
+        {
+          "x": 479,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "id": "sota_trapa_oberta",
+      "active": true,
+      "walkable": false,
+      "points": [
+        {
+          "x": 517,
+          "y": 189
+        },
+        {
+          "x": 573,
+          "y": 190
+        },
+        {
+          "x": 613,
+          "y": 214
+        },
+        {
+          "x": 547,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "id": "sota_banc_apartat",
+      "active": true,
+      "walkable": false,
+      "points": [
+        {
+          "x": 406,
+          "y": 210
+        },
+        {
+          "x": 497,
+          "y": 217
+        },
+        {
+          "x": 508,
+          "y": 233
+        },
+        {
+          "x": 407,
+          "y": 225
         }
       ]
     }
@@ -608,7 +702,7 @@
       "animations": {
         "estendard_paret": {}
       },
-      "zIndex": 4,
+      "zIndex": 6,
       "visible": false,
       "alpha": 1,
       "clickable": false
@@ -663,7 +757,7 @@
       "animations": {
         "contrapes_terra": {}
       },
-      "zIndex": 4,
+      "zIndex": 5,
       "visible": false,
       "alpha": 1,
       "clickable": false
@@ -705,6 +799,33 @@
       },
       "zIndex": 22,
       "baseline": 999
+    },
+    {
+      "id": "banc_apartat",
+      "tag": "banc_apartat",
+      "animations": {
+        "banc_apartat": {}
+      },
+      "zIndex": 21,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 224
+    },
+    {
+      "id": "pedra_cau",
+      "tag": "pedra_cau",
+      "animations": {
+        "pedra_cau": {},
+        "cau": {
+          "loop": false,
+          "frameDuration": 70
+        }
+      },
+      "zIndex": 7,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

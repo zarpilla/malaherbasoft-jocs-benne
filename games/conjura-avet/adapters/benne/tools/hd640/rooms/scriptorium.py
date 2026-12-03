@@ -9,9 +9,9 @@ La sala dels copistes, vista de biaix cap a la cantonada del fons a l'esquerra i
     Gombau i l'Arnulf hi són drets); l'arca amb les **còpies** de l'ordre, apilades;
   - davant a la dreta, el **faristol d'en Sunifred**, buit, amb el **pergamí** en blanc, i al costat, en un canelobre
     de ferro, l'**espelma de les hores**: gruixuda, amb ratlles, i una de vermella (l'únic vermell viu de la sala);
-  - primer pla: l'armari dels llibres, a la dreta, i un escambell a baix a l'esquerra, a contrallum.
+  - primer pla: l'armari dels llibres, a la dreta, a contrallum.
 Decorats: `flama_hores` (la flama de l'espelma de les hores, animada, mentre és sencera), `espelma_retallada` (animat) (l'espelma més curta: la flama ja toca la ratlla vermella; el tros tallat, al plat) i `porta_oberta` (la porta capitular
-oberta, i l'arxiu fosc a darrere). Animacions: les flames de les espelmes (`espelmes`).
+oberta, i l'arxiu fosc a darrere) i `faristol_buit` (el d'en Sunifred, sense el pergamí). Animacions: les flames de les espelmes (`espelmes`).
 """
 import functools
 import math
@@ -136,23 +136,29 @@ def parets(e):
 
 
 def finestrals(e):
-    """Dins cada finestral: l'esqueixada (els costats que s'eixamplen cap a dins) i el vidre fosc, blau de lluna."""
+    """Dins cada finestral: el vidre fosc, blau de lluna, una mica endins (omple tot l'arc: la paret el retalla), i
+    l'esqueixada de pedra tot al voltant: els brancals, l'ampit i l'intradós de l'arc."""
+    g = 12                                                              # el gruix que es veu del mur
+    zf = ZB + g
     for k, (x0, x1) in enumerate(FINESTRALS):
         ya = FIN_Y[1]
         r = (x1 - x0) / 2
-        zf = ZB + 26
-        e.quad('finestral', (x0 + 10, ya + r, zf), (x1 - 10, ya + r, zf), (x1 - 10, FIN_Y[0] + 10, zf),
-               (x0 + 10, FIN_Y[0] + 10, zf), ramp=LLUNA,
-               lvl=lambda s, t, P, k=k: 3.4 - t * 0.012 + (fbm(s / 4, t / 6, 60 + k) - 0.5) * 0.8
-               + (1.4 if abs(s - (x1 - x0 - 20) / 2) < 1.2 or int(t) % 22 == 0 else 0) * -1,
-               forma=lambda s, t, w=x1 - x0 - 20, h=ya + r - FIN_Y[0] - 10: _arc(s, h - t, w, h - w / 2))
-        # l'esqueixada: els costats i l'ampit de dins, inclinats
-        e.quad('finestral', (x0, ya, ZB), (x0 + 10, ya, zf), (x0 + 10, FIN_Y[0] + 10, zf), (x0, FIN_Y[0], ZB),
+        xm = (x0 + x1) / 2
+        e.quad('finestral', (x0 - 8, ya + r + 8, zf), (x1 + 8, ya + r + 8, zf), (x1 + 8, FIN_Y[0] - 4, zf),
+               (x0 - 8, FIN_Y[0] - 4, zf), ramp=LLUNA,
+               lvl=lambda s, t, P, k=k, xm=xm: 3.4 - t * 0.012 + (fbm(s / 4, t / 6, 60 + k) - 0.5) * 0.8
+               + (1.4 if abs(P[0] - xm) < 1.2 or int(t) % 22 == 0 else 0) * -1)
+        e.quad('finestral', (x0, ya, ZB), (x0, ya, zf), (x0, FIN_Y[0], zf), (x0, FIN_Y[0], ZB),
                ramp=PEDRA, lvl=2.6, dues_cares=True)
-        e.quad('finestral', (x1 - 10, ya, zf), (x1, ya, ZB), (x1, FIN_Y[0], ZB), (x1 - 10, FIN_Y[0] + 10, zf),
+        e.quad('finestral', (x1, ya, zf), (x1, ya, ZB), (x1, FIN_Y[0], ZB), (x1, FIN_Y[0], zf),
                ramp=PEDRA, lvl=1.6, dues_cares=True)
-        e.quad('finestral', (x0, FIN_Y[0], ZB), (x1, FIN_Y[0], ZB), (x1 - 10, FIN_Y[0] + 10, zf),
-               (x0 + 10, FIN_Y[0] + 10, zf), ramp=PEDRA, lvl=3.0, dues_cares=True)
+        e.quad('finestral', (x0, FIN_Y[0], ZB), (x1, FIN_Y[0], ZB), (x1, FIN_Y[0], zf), (x0, FIN_Y[0], zf),
+               ramp=PEDRA, lvl=3.0, dues_cares=True)
+        n = 10
+        pts = [(xm - r * math.cos(math.pi * j / n), ya + r * math.sin(math.pi * j / n)) for j in range(n + 1)]
+        for j, ((xa, yya), (xb, yyb)) in enumerate(zip(pts, pts[1:])):     # l'intradós, a trossos
+            e.quad('finestral', (xa, yya, ZB), (xb, yyb, ZB), (xb, yyb, zf), (xa, yya, zf), ramp=PEDRA,
+                   lvl=1.4 + abs(j - (n - 1) / 2) * 0.16, dues_cares=True)
 
 
 def lluna(cv):
@@ -211,6 +217,7 @@ def porta_capitular(e, oberta):
            lvl=lambda s, t, P: lloses(P[0], P[2], seed=33, base=-0.6))
     e.quad('porta_brancal', (x0, top, ZB), (x0, top, zf), (x0, 0, zf), (x0, 0, ZB), ramp=PEDRA, lvl=2.4)
     e.quad('porta_brancal', (x1, top, zf), (x1, top, ZB), (x1, 0, ZB), (x1, 0, zf), ramp=PEDRA, lvl=2.0)
+    e.quad('porta_brancal', (x0, 0, zf), (x1, 0, zf), (x1, 0, ZB), (x0, 0, ZB), ramp=LLOSA, lvl=1.8)   # el llindar
     ample = x1 - x0
 
     def forma(s, t):
@@ -224,8 +231,9 @@ def porta_capitular(e, oberta):
         e.quad('porta_fulla', Q(ample, top), Q(0, top), Q(0, 0), Q(ample, 0), ramp=FUSTA,
                lvl=lambda s, t, P: taulons(s, t, 14, seed=34, base=2.4), forma=forma, dues_cares=True)
         return
-    e.quad('porta_fulla', (x0, top, zf), (x1, top, zf), (x1, 0, zf), (x0, 0, zf), ramp=FUSTA,
-           lvl=lambda s, t, P: taulons(s, t, 14, seed=34, base=2.6), forma=forma)
+    # (una mica més gran que l'arc: la paret la retalla, i no queda cap escletxa negra)
+    e.quad('porta_fulla', (x0 - 8, top + 8, zf), (x1 + 8, top + 8, zf), (x1 + 8, 0, zf), (x0 - 8, 0, zf), ramp=FUSTA,
+           lvl=lambda s, t, P: taulons(s - 8, t - 8, 14, seed=34, base=2.6))
     zb = zf - 0.6
 
     def ferro(s, t, P):
@@ -259,6 +267,7 @@ def porta_passadis(e):
            dues_cares=True)
     e.quad('passadis', (xf - 160, 0, z1 + 40), (xf - 160, 0, z0 - 40), (xf, 0, z0 - 40), (xf, 0, z1 + 40),
            ramp=LLOSA, lvl=lambda s, t, P: lloses(P[0], P[2], seed=36, base=0.6 + s / 160), dues_cares=True)
+    e.quad('passadis', (xf, 0, z1), (xf, 0, z0), (XL, 0, z0), (XL, 0, z1), ramp=LLOSA, lvl=1.6, dues_cares=True)
     e.quad('passadis', (xf, top, z0), (XL, top, z0), (XL, 0, z0), (xf, 0, z0), ramp=PEDRA, lvl=2.0, dues_cares=True)
     e.quad('passadis', (xf, top, z1), (XL, top, z1), (XL, 0, z1), (xf, 0, z1), ramp=PEDRA, lvl=2.6, dues_cares=True)
 
@@ -306,7 +315,7 @@ def _pagina(blanc, seed):
     return cv.img
 
 
-def faristol(e, cv, x, z, a, sid, blanc=False, seed=0):
+def faristol(e, cv, x, z, a, sid, blanc=False, seed=0, full=True):
     """Un faristol de copista: el peu en creu, el pal, el pupitre inclinat amb el full, el tinter i la ploma, i
     l'espelma al braç de l'esquerra."""
     g = _girat(x, z, a)
@@ -319,8 +328,9 @@ def faristol(e, cv, x, z, a, sid, blanc=False, seed=0):
     e.quad(sid, g(-27, 13, hb), g(27, 13, hb), g(27, -13, hd), g(-27, -13, hd), ramp=FUSTA,
            lvl=lambda s, t, P: veta(s, t, seed=39 + seed, base=3.2), dues_cares=True)
     e.quad(sid, g(-27, -13, hd), g(27, -13, hd), g(27, -13, hd - 5), g(-27, -13, hd - 5), ramp=FUSTA, lvl=2.6)
-    e.quad(sid, g(-20, 11, hb + 0.8), g(20, 11, hb + 0.8), g(20, -11, hd + 0.8), g(-20, -11, hd + 0.8),
-           tex=(_pagina(blanc, 70 + seed), (0, 0, 40, 30)), dues_cares=True)
+    if full:
+        e.quad(sid, g(-20, 11, hb + 0.8), g(20, 11, hb + 0.8), g(20, -11, hd + 0.8), g(-20, -11, hd + 0.8),
+               tex=(_pagina(blanc, 70 + seed), (0, 0, 40, 30)), dues_cares=True)
     marca(e, sid, lambda: _detalls_faristol(e, cv, x, z, a, sid))
 
 
@@ -403,14 +413,12 @@ def _flames(cv, fase, retallada=False):
 
 
 def primer_pla(e, cv):
-    """L'armari dels llibres, a la dreta (tallat per la vora), i un escambell a baix a l'esquerra."""
+    """L'armari dels llibres, a la dreta (tallat per la vora)."""
     x0, x1, z0, z1 = ARMARI
     e.caixa('davant', x0, x1, 0, WALL_H, z0, z1, FUSTA, 1.8,
             cares={'esquerra': {'ramp': FUSTA, 'lvl': lambda s, t, P: taulons(s, t, 12, seed=41, base=2.4)
                                 - (1.4 if int(P[1]) % 54 < 4 else 0)},
                    'davant': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(t, s, seed=42, base=1.8)}})
-    e.caixa('davant', -150, -118, 0, 30, 226, 254, FUSTA, 2.0,
-            cares={'dalt': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=43, base=2.8)}})
 
 
 # ─── Composició ────────────────────────────────────────────────────────────
@@ -430,7 +438,7 @@ def escena(cv, estat):
     faristols = sorted([(f, 'faristols', False, i) for i, f in enumerate(FARISTOLS)] +
                        [(SUNIFRED, 'faristol_sunifred', True, 9)], key=lambda q: -q[0][1])
     for (x, z, a), sid, blanc, seed in faristols:
-        faristol(e, cv, x, z, a, sid, blanc=blanc, seed=seed)
+        faristol(e, cv, x, z, a, sid, blanc=blanc, seed=seed, full=not (blanc and 'buit' in estat))
     marca(e, 'canelobre', lambda: espelma_hores(e, cv, 'retallada' in estat))
     marca(e, 'davant', lambda: primer_pla(e, cv))
     e.silueta({'davant'}, k=0.5, col=(8, 6, 10))
@@ -483,6 +491,7 @@ def _decorat(estat):
 PROPS = {
     'espelma_retallada': _decorat(('retallada',)),
     'porta_oberta': _decorat(('oberta',)),
+    'faristol_buit': _decorat(('buit',)),
 }
 
 
@@ -554,7 +563,7 @@ FRONT = sorted([
     {'id': 'davant_faristol_1', 'mask': None, 'baseline': _baseline_faristol(*FARISTOLS[0]), 'zIndex': 20},
     {'id': 'davant_faristol_2', 'mask': None, 'baseline': _baseline_faristol(*FARISTOLS[1]), 'zIndex': 20},
     {'id': 'davant_sunifred', 'mask': _amo({'faristol_sunifred'}), 'baseline': _baseline_faristol(*SUNIFRED),
-     'zIndex': 20},
+     'zIndex': 20, 'variants': ('faristol_buit',)},
     {'id': 'davant_espelma', 'mask': _amo({'canelobre'}), 'baseline': _p(*ESPELMA)[1] + 4, 'zIndex': 20,
      'variants': ('espelma_retallada',)},
     {'id': 'davant', 'mask': _amo({'davant'}), 'baseline': 999, 'zIndex': 20},
@@ -587,6 +596,10 @@ def _escala_v(v):
 def _sota(x, z, a, mw=24, md=22):
     g = _girat(x, z, a)
     return [_p(*[g(lx, lz)[k] for k in (0, 2)]) for lx, lz in ((-mw, -md), (mw, -md), (mw, md), (-mw, md))]
+
+
+# On són els canonges (punts de pantalla; els mateixos que `place` a characters.json)
+GOMBAU, ARNULF = (286, 188), (352, 188)
 
 
 def _geometria():
@@ -626,7 +639,7 @@ def _geometria():
         'pergami': {'rect': pagina(sx, sz, sa), 'walk': _p(*[gs(-10, -46)[k] for k in (0, 2)])},
         'espelma_hores': {'rect': esp_r, 'walk': _p(ex - 30, ez - 40)},
         'finestrals': {'rect': (fin_r[0], max(0, fin_r[1]), fin_r[2], fin_r[3]), 'walk': _p(-40, ZB - 70)},
-        'porta_capitular': {'rect': cap_r, 'walk': _p((x0 + x1) / 2, ZB - 36)},
+        'porta_capitular': {'rect': cap_r, 'walk': _p(x0 + 18, ZB - 36)},
         'porta_passadis': {'rect': pas_r, 'walk': _p(XL + 30, (z0 + z1) / 2)},
     }
     # el terra on es camina: del peu de les parets fins on la Vet fa ≈1,2; a la dreta, fins a l'armari
@@ -641,9 +654,9 @@ def _geometria():
     lights.append({**llum_personatge(CAM, (-40, 60, ZB - 90), 260, (130, 160, 230), 0.25)})
     return {
         'things': things,
-        # la Vet ve del passadís; en Gombau i l'Arnulf, drets al costat del seu faristol (una mica darrere)
-        'spawns': {'vet': _p(XL + 60, 380), 'gombau': _p(*[g1(34, 14)[k] for k in (0, 2)]),
-                   'arnulf': _p(*[g2(-36, 12)[k] for k in (0, 2)])},
+        # la Vet ve del passadís; en Gombau i l'Arnulf, drets al costat del seu faristol, amb lloc entre tots dos perquè
+        # la Vet s'hi aturi sense quedar darrere de cap faristol
+        'spawns': {'vet': _p(XL + 60, 380), 'gombau': GOMBAU, 'arnulf': ARNULF},
         'walkable': walk,
         'forats': forats,
         'floorSquash': 0.42,

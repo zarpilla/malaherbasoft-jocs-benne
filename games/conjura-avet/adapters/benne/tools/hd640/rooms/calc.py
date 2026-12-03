@@ -12,8 +12,8 @@ Decorats (el motor els pinta per ordre alfabètic: `calc_1` < `calc_2` < `calc_3
   - `calc_1`, `calc_2`, `calc_3`: el carbó que va enfosquint el pergamí per franges (la de dalt, la del mig, la de
     baix), a traços de biaix i amb les vores esparracades. Són els mateixos per als dos casos.
   - `calc_segell` (el pergamí damunt el tros de cera) i `calc_carta` (damunt el pergamí ratllat): el relleu de sota,
-    en blanc mig transparent, i el bony que fa. Com que van per sobre del carbó, sobre el pergamí net el relleu
-    gairebé no es veu (una mica més clar: com quan es mira de biaix), i sobre el carbó surt en blanc.
+    del color del pergamí, i el bony que fa. Com que van per sobre del carbó, sobre el pergamí net el relleu gairebé no
+    es veu (una mica més fosc: com quan es mira de biaix), i sobre el carbó surt clar.
     · el segell: un cercle amb un avet al mig i «+ EMMA ABBATISSA» al voltant, trencat (en falta un tros, i amb ell
       la creu, la E i l'última A: es llegeix «...MMA ABBATISS...»);
     · la carta: les línies de lletra de la carta d'en Sunifred i, a baix a la dreta, el signe (una creu amb un llaç).
@@ -25,7 +25,7 @@ from PIL import Image
 
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
 
-from hd.pix import Canvas, Light, W, H, mix
+from hd.pix import B4, Canvas, Light, W, H, mix
 from hd640.font import GLYPHS
 from hd640.tres_d import _homografia, _inversa
 from hd640.rooms.nit_comu import FUSTA, FERRO, PERGAMI, TINTA, CERA, fbm, hr, flama, veta
@@ -52,9 +52,8 @@ def _coefs():
 
 def _projecta(img):
     """Un dibuix pla del pergamí (PW × PH, RGBA) → la capa de la pantalla (640 × 360)."""
-    out = img.transform((W, H), Image.Transform.PERSPECTIVE, _coefs(), Image.Resampling.BILINEAR)
-    # (els vores mig transparents del bilineal: o hi són o no hi són, llevat del que ja és mig transparent)
-    return out
+    out = img.transform((W, H), Image.Transform.PERSPECTIVE, _coefs(), Image.Resampling.NEAREST)
+    return out                                       # (píxel net: sense les vores mig transparents del bilineal)
 
 
 # ─── El pergamí ──────────────────────────────────────────────────────────────
@@ -86,9 +85,19 @@ def _pergami():
 
 
 # ─── El relleu del segell ────────────────────────────────────────────────────
-# El relleu es pinta del color del pergamí, gairebé opac: sobre el pergamí net quasi no es veu, i sobre el carbó és el
-# pergamí que el carbonet no ha tocat (les ratlles enfonsades): surt clar.
-BLANC = (216, 194, 150, 215)
+# El relleu és el mateix pergamí, una mica enfosquit (`_enfonsat`): sobre el pergamí net amb prou feines s'endevina, i
+# sobre el carbó és el que el carbonet no ha tocat (les ratlles enfonsades): surt clar.
+BLANC = (255, 0, 255, 255)                           # la marca: `_enfonsat` la canvia pel color del pergamí
+
+
+def _enfonsat(img):
+    import numpy as np
+    a = np.asarray(img).copy()
+    per = np.asarray(_pergami())
+    m = (a[..., :3] == BLANC[:3]).all(-1) & (a[..., 3] > 0)
+    a[m, :3] = (per[m, :3] * 0.93).astype('uint8')
+    a[m, 3] = np.where(per[m, 3] > 0, 255, 0)
+    return Image.fromarray(a, 'RGBA')
 
 
 def _angles(text=LLEGENDA, r=None, k=2):
@@ -225,9 +234,9 @@ def _relleu_segell():
     for y in range(PH):
         for x in range(PW):
             p = P[x, y]
-            if p[3] and p[1] > 150 and not _dins_segell(x, y):
+            if p == BLANC and not _dins_segell(x, y):
                 P[x, y] = (0, 0, 0, 0)
-    return img
+    return _enfonsat(img)
 
 
 # ─── El relleu de la carta ───────────────────────────────────────────────────
@@ -269,7 +278,7 @@ def _relleu_carta():
     for i in range(80):
         a = i / 80 * 2 * math.pi
         _punt(img, sx + math.sin(a) * 9 + math.sin(2 * a) * 3, sy + 26 + math.cos(a) * 6, blanc, 3)
-    return img
+    return _enfonsat(img)
 
 
 # ─── El carbó ────────────────────────────────────────────────────────────────
@@ -308,9 +317,16 @@ def _carbo(n):
             k = max(0.4, min(1.0, k))
             g = int(34 + (1 - k) * 70)
             vora = min(y - top, bot - y)                                 # a la vora de la passada, menys carregat
-            fa = min(1.0, max(0.25, vora / 8))
-            P[x, y] = (g, g - 2, g - 4, int(255 * min(1.0, 0.62 + k * 0.32) * fa))
+            fa = min(1.0, max(0.25, vora / 8)) * min(1.0, 0.62 + k * 0.4)
+            # píxel net: el carbó hi és o no hi és (a trama), i en tres grisos
+            if fa * 16 <= B4[y & 3][x & 3] + 0.5:
+                continue
+            g = 26 + 14 * min(3, int((g - 34) / 12))
+            P[x, y] = (g, g - 2, g - 4, 255)
     return img
+
+
+PLOMS = ((104, 30), (548, 22))                      # els pesos que tenen pla el pergamí (el carbonet no els toca)
 
 
 # ─── La taula ────────────────────────────────────────────────────────────────
@@ -336,7 +352,7 @@ def _fons():
     cv.img.alpha_composite(_projecta(_pergami()))
     cv.P = cv.img.load()
     # les pedres que el tenen pla (cantons de dalt): dos còdols
-    for x, y in ((104, 30), (548, 22)):
+    for x, y in PLOMS:
         cv.disc(x, y, 12, 8, [(20, 18, 18), (40, 36, 34), (64, 58, 52), (92, 84, 74), (124, 114, 100)],
                 lambda nx, ny: 2.8 - nx * 0.8 - ny * 1.0, lit=0)
     # el tinter i la ploma, a baix a la dreta (fora del pergamí)
@@ -363,7 +379,14 @@ def bg(cv):
 
 def _capa(fn):
     def draw(cv):
-        cv.img.alpha_composite(_projecta(fn()))
+        capa = _projecta(fn())
+        P = capa.load()
+        for px, py in PLOMS:
+            for y in range(py - 9, py + 10):
+                for x in range(px - 13, px + 14):
+                    if ((x - px) / 12.5) ** 2 + ((y - py) / 8.5) ** 2 <= 1:
+                        P[x, y] = (0, 0, 0, 0)
+        cv.img.alpha_composite(capa)
         cv.P = cv.img.load()
     return draw
 

@@ -207,6 +207,20 @@
         "y": 168,
         "nom": false
       }
+    },
+    "arxiu": {
+      "gueraula": {
+        "x": 100,
+        "y": 22,
+        "nom": false
+      }
+    },
+    "moli": {
+      "gueraula": {
+        "x": 560,
+        "y": 18,
+        "nom": false
+      }
     }
   }
 }

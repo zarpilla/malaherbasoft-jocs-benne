@@ -8,41 +8,41 @@
   },
   "walkSpeed": 120,
   "walkToPoint": {
-    "x": 47,
+    "x": 48,
     "y": 85
   },
   "talkPoint": {
-    "x": 25,
+    "x": 26,
     "y": -2
   },
   "feet": {
-    "x": 25,
+    "x": 26,
     "y": 85
   },
   "collider": {
     "points": [
       {
-        "x": 17,
+        "x": 18,
         "y": 4
       },
       {
-        "x": 33,
+        "x": 34,
         "y": 4
       },
       {
-        "x": 35,
+        "x": 36,
         "y": 46
       },
       {
-        "x": 33,
+        "x": 34,
         "y": 85
       },
       {
-        "x": 17,
+        "x": 18,
         "y": 85
       },
       {
-        "x": 15,
+        "x": 16,
         "y": 46
       }
     ]
@@ -399,6 +399,10 @@
     "MonjoFeinaU": {
       "loop": true,
       "frameDuration": 170
+    },
+    "MonjoDestralL": {
+      "loop": false,
+      "frameDuration": 100
     },
     "HabitIdleL": {
       "loop": true,
