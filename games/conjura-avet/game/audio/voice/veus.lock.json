@@ -310,7 +310,7 @@
   "who": "gueraula"
  },
  "gueraula1237601865": {
-  "hash": "e119f43efd22dbf9",
+  "hash": "0bf8a8c7ed5f054e",
   "key": "dlg.gueraula.3",
   "who": "gueraula"
  },
@@ -1790,7 +1790,7 @@
   "who": "iri"
  },
  "iri2643259874": {
-  "hash": "21858ab953fff073",
+  "hash": "4e633a34878ad68b",
   "key": "sala.epileg.8",
   "who": "iri"
  },
@@ -2390,7 +2390,7 @@
   "who": "iri"
  },
  "iri3457985250": {
-  "hash": "9467f91496a222cb",
+  "hash": "ec9360843c9e3fc3",
   "key": "dlg.bonfill.28",
   "who": "iri"
  },
@@ -3042,6 +3042,11 @@
  "iri670030409": {
   "hash": "da0a4d018adf7873",
   "key": "obj.carbonet.cera_bruta.1",
+  "who": "iri"
+ },
+ "iri672864695": {
+  "hash": "b213546e8876cec0",
+  "key": "sala.arxiu.53b",
   "who": "iri"
  },
  "iri680110275": {
@@ -5189,6 +5194,11 @@
   "key": "sala.arxiu.18",
   "who": "vet"
  },
+ "vet233379314": {
+  "hash": "9423e24b2fb5f70e",
+  "key": "sala.mur_avet.78b",
+  "who": "vet"
+ },
  "vet2334746467": {
   "hash": "3e871630c23f3fc1",
   "key": "pj.ingilberga.mira.1",
@@ -5262,6 +5272,11 @@
  "vet249802987": {
   "hash": "018ca64de47c9719",
   "key": "pj.gueraula.mira.1",
+  "who": "vet"
+ },
+ "vet250156933": {
+  "hash": "3db18a9e2cdd30b3",
+  "key": "sala.mur_avet.78c",
   "who": "vet"
  },
  "vet2504061348": {
@@ -5375,7 +5390,7 @@
   "who": "vet"
  },
  "vet2643259874": {
-  "hash": "5fc4528164cb4925",
+  "hash": "d7bb05c3dfc5b46f",
   "key": "sala.epileg.8",
   "who": "vet"
  },
@@ -5492,6 +5507,11 @@
  "vet2791282376": {
   "hash": "5759f9288664e81c",
   "key": "sala.placa_sant_pol.35",
+  "who": "vet"
+ },
+ "vet2792924127": {
+  "hash": "938216706ee1fc8f",
+  "key": "sala.scriptorium.6b",
   "who": "vet"
  },
  "vet2806372553": {
@@ -5940,7 +5960,7 @@
   "who": "vet"
  },
  "vet3474762869": {
-  "hash": "203731d268c3b2e6",
+  "hash": "47e88e294998b012",
   "key": "dlg.bonfill.29",
   "who": "vet"
  },
@@ -5950,7 +5970,7 @@
   "who": "vet"
  },
  "vet3479998948": {
-  "hash": "1a544b4b69780f93",
+  "hash": "5a8f6dd105a51222",
   "key": "sala.mur_avet.78",
   "who": "vet"
  },
@@ -6215,7 +6235,7 @@
   "who": "vet"
  },
  "vet3757180130": {
-  "hash": "25a8ff6b1393bf4e",
+  "hash": "efc0b08d3046cea6",
   "key": "sala.epileg.31",
   "who": "vet"
  },
@@ -6677,6 +6697,11 @@
  "vet670030409": {
   "hash": "69b2c748fff30ed5",
   "key": "obj.carbonet.cera_bruta.1",
+  "who": "vet"
+ },
+ "vet672864695": {
+  "hash": "862ff2bd1347f4c8",
+  "key": "sala.arxiu.53b",
   "who": "vet"
  },
  "vet678673668": {
