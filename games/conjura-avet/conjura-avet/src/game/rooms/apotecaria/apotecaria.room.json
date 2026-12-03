@@ -689,6 +689,17 @@
       },
       "zIndex": 24,
       "baseline": 999
+    },
+    {
+      "id": "flasco_agafat",
+      "tag": "flasco_agafat",
+      "animations": {
+        "flasco_agafat": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
@@ -705,8 +716,8 @@
     {
       "instanceId": "gueraula-1",
       "definition": "gueraula/gueraula.character.json",
-      "x": 250,
-      "y": 188,
+      "x": 208,
+      "y": 213,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

@@ -214,7 +214,23 @@
             },
             {
               "who": "player",
-              "text": "sala.placa_sant_pol.13"
+              "text": "sala.placa_sant_pol.13",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",

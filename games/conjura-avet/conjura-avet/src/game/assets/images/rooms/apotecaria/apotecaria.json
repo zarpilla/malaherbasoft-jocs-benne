@@ -65,7 +65,7 @@
     },
     "apotecaria 3.aseprite": {
       "frame": {
-        "x": 2198,
+        "x": 2217,
         "y": 0,
         "w": 4,
         "h": 13
@@ -86,7 +86,7 @@
     },
     "apotecaria 4.aseprite": {
       "frame": {
-        "x": 2202,
+        "x": 2221,
         "y": 0,
         "w": 19,
         "h": 8
@@ -107,6 +107,27 @@
     },
     "apotecaria 5.aseprite": {
       "frame": {
+        "x": 2198,
+        "y": 0,
+        "w": 19,
+        "h": 23
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 355,
+        "y": 95,
+        "w": 19,
+        "h": 23
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "apotecaria 6.aseprite": {
+      "frame": {
         "x": 895,
         "y": 0,
         "w": 222,
@@ -126,7 +147,7 @@
       },
       "duration": 100
     },
-    "apotecaria 6.aseprite": {
+    "apotecaria 7.aseprite": {
       "frame": {
         "x": 1755,
         "y": 0,
@@ -147,7 +168,7 @@
       },
       "duration": 100
     },
-    "apotecaria 7.aseprite": {
+    "apotecaria 8.aseprite": {
       "frame": {
         "x": 1117,
         "y": 0,
@@ -168,7 +189,7 @@
       },
       "duration": 100
     },
-    "apotecaria 8.aseprite": {
+    "apotecaria 9.aseprite": {
       "frame": {
         "x": 1325,
         "y": 0,
@@ -189,7 +210,7 @@
       },
       "duration": 100
     },
-    "apotecaria 9.aseprite": {
+    "apotecaria 10.aseprite": {
       "frame": {
         "x": 1957,
         "y": 0,
@@ -210,7 +231,7 @@
       },
       "duration": 100
     },
-    "apotecaria 10.aseprite": {
+    "apotecaria 11.aseprite": {
       "frame": {
         "x": 1547,
         "y": 0,
@@ -231,7 +252,7 @@
       },
       "duration": 100
     },
-    "apotecaria 11.aseprite": {
+    "apotecaria 12.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -252,7 +273,7 @@
       },
       "duration": 100
     },
-    "apotecaria 12.aseprite": {
+    "apotecaria 13.aseprite": {
       "frame": {
         "x": 809,
         "y": 0,
@@ -280,7 +301,7 @@
     "image": "apotecaria.png",
     "format": "RGBA8888",
     "size": {
-      "w": 2221,
+      "w": 2240,
       "h": 360
     },
     "scale": "1",
@@ -321,23 +342,30 @@
         "color": "#000000ff"
       },
       {
-        "name": "espelmes",
+        "name": "flasco_agafat",
         "from": 5,
-        "to": 10,
+        "to": 5,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant_taula",
-        "from": 11,
+        "name": "espelmes",
+        "from": 6,
         "to": 11,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_taula",
         "from": 12,
         "to": 12,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 13,
+        "to": 13,
         "direction": "forward",
         "color": "#000000ff"
       }

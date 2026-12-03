@@ -89,6 +89,19 @@
           }
         ]
       }
+    },
+    "tina_marro": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "clofolles_tina"
+          },
+          {
+            "flag": "caparros_tina",
+            "is": false
+          }
+        ]
+      }
     }
   },
   "hotspots": {
@@ -272,7 +285,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.bugaderia.10"
+              "text": "sala.bugaderia.10",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -290,7 +319,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.bugaderia.11"
+              "text": "sala.bugaderia.11",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -341,7 +386,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.bugaderia.14"
+              "text": "sala.bugaderia.14",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -349,7 +410,23 @@
             },
             {
               "who": "player",
-              "text": "sala.bugaderia.16"
+              "text": "sala.bugaderia.16",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -460,7 +537,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.bugaderia.23"
+              "text": "sala.bugaderia.23",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Ajup"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -489,7 +582,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.bugaderia.24"
+              "text": "sala.bugaderia.24",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Ajup"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -624,7 +733,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.bugaderia.33"
+              "text": "sala.bugaderia.33",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "gest": "Ajup"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [

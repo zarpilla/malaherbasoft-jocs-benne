@@ -227,6 +227,20 @@
                 {
                   "prop": "aigua_baixa",
                   "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
                 }
               ]
             },
@@ -694,7 +708,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.pont_ter.39"
+              "text": "sala.pont_ter.39",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Ajup"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "joanet",

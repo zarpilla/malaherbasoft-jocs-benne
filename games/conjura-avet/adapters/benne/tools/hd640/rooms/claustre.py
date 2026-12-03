@@ -68,8 +68,8 @@ class Mode:
         self.nom = nom
         if nom == 'capvespre':
             self.cel = [(18, 22, 44), (26, 32, 62), (40, 48, 84), (60, 66, 104), (90, 86, 118), (130, 110, 126)]
-            self.gespa = [(10, 22, 30), (16, 34, 44), (24, 48, 60), (32, 62, 76), (42, 78, 92), (54, 94, 106),
-                          (70, 110, 120), (90, 128, 134)]
+            self.gespa = [(8, 22, 12), (14, 36, 18), (22, 52, 24), (32, 70, 32), (44, 88, 40), (58, 106, 50),
+                          (76, 124, 62), (98, 142, 80)]
             self.ambient, self.k_tex = -1.3, 0.62
             self.llums = [Llum((-260, 260, 100), 900, 0.6, power=1.0)]
         elif nom == 'mati':
@@ -337,6 +337,8 @@ def _gespa_fn(mode):
     def fn(s, t, P):
         x, z = P[0], P[2]
         lvl = 3.4 + (fbm(x / 40, z / 40, 81) - 0.5) * 1.2 + (nz(x / 2.5, z / 1.5, 82) - 0.5) * 0.9
+        if mode.nom == 'capvespre':                                     # de nit, els brins: si no, sembla aigua
+            lvl += (1.7 if hr(int(x / 3) & 1023, int(z / 5) & 1023, 83) > 0.8 else -0.4) - (0.9 if fbm(x / 24, z / 24, 84) > 0.58 else 0)
         # el camí de lloses que va a la pica
         if abs(z - PICA[1]) < 10 and x > PICA[0]:
             lvl -= 0.4
@@ -539,6 +541,17 @@ def _llum_oli(cv, e):
     k = (1 - fosc)[..., None]
     nit = np.array([0.40, 0.45, 0.64], np.float32)
     calid = np.array([1.10, 0.86, 0.58], np.float32)
+    nit = np.broadcast_to(nit, a[..., :3].shape).copy()
+    g = mascara_amo(e, {'gespa'}).array
+    nit[g] = (0.62, 0.66, 0.58)                                       # la gespa, verda fosca
+    nit[mascara_amo(e, {'columna_davant'}).array] = (0.74, 0.74, 0.86)  # les columnes de prop, que es vegi la pedra
+    # la claror de les llànties a la vora de la gespa
+    d = np.ones((H, W), np.float32)
+    for z in llums:
+        u, v, _ = CAM.projecta((-40, 0, z))
+        s = CAM.escala((-40, 0, z))
+        d = np.minimum(d, np.hypot((xx - u) / (110 * s), (yy - v) / (46 * s)))
+    k = np.where(g[..., None], np.clip(1 - d, 0, 1)[..., None] ** 0.8 * 0.9, k)
     a[..., :3] = a[..., :3] * (nit * (1 - k) + calid * k)
     cv.img.paste(Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA'))
     cv.P = cv.img.load()
@@ -716,7 +729,7 @@ GEOMETRIA = {
         'porta_capitular': {'rect': _T['porta_capitular'], 'walk': _p((P_CAPITULAR[0] + P_CAPITULAR[1]) / 2, ZF - 70)},
     },
     'spawns': {'iri': _p(140, 60), 'vet': _p(80, 90), 'ingilberga': _p(BANC[0] - 18, 132),
-               'gueraula': _p(BANC[0] - 26, 182)},
+               'gueraula': _p(120, 220)},
     'walkable': _WALK,
     'floorSquash': 0.4,
     # La llum dominant ve de la gespa (el cel blanc, a l'esquerra): l'ombra cau cap a la dreta i una mica endavant.

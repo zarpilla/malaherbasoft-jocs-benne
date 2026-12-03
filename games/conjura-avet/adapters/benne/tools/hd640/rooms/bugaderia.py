@@ -38,8 +38,8 @@ LIGHT = Light(ambient=0.0, vignette=None, floor_fade=None)
 
 LLENYA = (10, 150, 52)                             # x0, x1 (a la paret del fons), fondària
 MUNTS = {'llenya_pi': (12, 54), 'llenya_pollancre': (58, 100), 'llenya_alzina': (104, 148)}
-FOGO = (176, 316, 46, 64)                         # x0, x1, alçada, fondària (contra la paret del fons)
-TINA = (246, ZW - 34, 50, 56)                     # cx, cz, radi, alçada (damunt el fogó)
+FOGO = (176, 316, 34, 64)                         # x0, x1, alçada, fondària (contra la paret del fons)
+TINA = (246, ZW - 34, 50, 34)                     # cx, cz, radi, alçada (damunt el fogó)
 PORTA = (346, 404, 120)                           # x0, x1, alçada (a la paret del fons)
 FINESTRA = (150, 196, 92, 128)                    # z0, z1, y0, y1 (a la paret de la dreta)
 TISORES = (96, 112)                               # z, y del clau (paret de la dreta)
@@ -62,6 +62,44 @@ def _llums(foc):
 
 
 # ─── Dibuixos plans ──────────────────────────────────────────────────────────
+
+def _claustre_fora(cv, x, y, u, a, blau):
+    """El que es veu per la porta: les lloses de la galeria, l'ampit, dues columnes amb els arcs i, més enllà, la gespa
+    i la galeria del davant, al capvespre. `u`: 0-1 d'esquerra a dreta; `a`: l'alçada."""
+    n = (nz(x / 4, y / 4, 4) - 0.5) * 0.6
+    if a < 20:
+        cv.put(x, y, LLOSA, 2.6 + n - (1.2 if a % 8 < 1 or int(x + a * 0.6) % 15 == 0 else 0) + (20 - a) * 0.03, lit=0)
+    elif a < 38:
+        cv.put(x, y, GRES, (4.2 if a > 35 else 2.6) + n - (1.0 if int(x) % 13 == 0 or a == 28 else 0), lit=0)
+    else:
+        col = min(abs(u - c) for c in (0.22, 0.78))
+        arc = a > 75 and math.hypot((u - 0.5) / 0.28, (a - 78) / 26) > 1 and abs(u - 0.5) < 0.28 or \
+            a > 75 and abs(u - 0.5) >= 0.28
+        if arc:
+            vora = abs(math.hypot((u - 0.5) / 0.28, (a - 78) / 26) - 1.08) < 0.1
+            cv.put(x, y, GRES if vora else BLANC, 3.6 if vora else 2.6 + n, lit=0)
+        elif col < (0.07 if a > 72 or a < 42 else 0.04):
+            cv.put(x, y, PEDRA, 1.4 + (0.8 if a > 72 else 0), lit=0)
+        elif a < 52:
+            cv.put(x, y, [(10, 24, 16), (18, 40, 24), (28, 56, 32), (40, 72, 42)], 1.6 + n * 2, lit=0)        # la gespa
+        elif a < 70:
+            cv.put(x, y, BLANC, 1.2 if (u * 5.2) % 1 < 0.66 else 2.8, lit=0)                                   # la galeria del davant
+        elif a < 76:
+            cv.put(x, y, GRES, 2.8 + n, lit=0)
+        else:
+            cv.put(x, y, blau, 3.0 + (a - 76) * 0.02 + n * 0.5, lit=0)
+
+
+def _penja_img():
+    """Un penjador buit: el ganxo i l'arc de fusta."""
+    cv = Canvas(26, 24, transparent=True)
+    cv.line(13, 0, 13, 8, FERRO, 5.0, lit=0)
+    for x in range(26):
+        y = 8 + abs(x - 12.5) * 0.8
+        cv.rect(x, y, x, y + 2, FUSTA, 6.4, lit=0)
+    cv.rect(1, 18, 24, 20, FUSTA, 5.6, lit=0)
+    return cv.img
+
 
 def _paret_fons():
     """La paret del fons vista de cara: XW × HW (x del món, y = HW − alçada). La porta (oberta a la galeria blava) i
@@ -88,11 +126,7 @@ def _paret_fons():
         for x in range(int(x0 - 9), int(x1 + 10)):
             d = math.hypot(x - cx, y - ya) if y < ya else abs(x - cx)
             if d <= r:
-                t = (y - (HW - ph)) / ph
-                lvl = 2.6 + t * 1.6 + (nz(x / 6, y / 6, 4) - 0.5) * 0.4
-                if abs(x - (x0 + 14)) < 3 and y > HW - ph * 0.8:
-                    lvl = 0.6                                         # una columna de la galeria, a fora
-                cv.put(x, y, blau, lvl, lit=0)
+                _claustre_fora(cv, x, y, (x - x0) / (x1 - x0), HW - y, blau)
             elif d <= r + 8:
                 a = int((math.atan2(y - ya, x - cx) + math.pi) * 5)
                 cv.put(x, y, GRES, 4.4 + (a % 2) * 0.6 - (1.2 if d - r < 1.3 else 0), lit=0)
@@ -252,7 +286,7 @@ def _textures():
 
 
 def escena(cv, foc=False, bagul_obert=False, tina_negra=False, habits=False, tisores=False, robes=True,
-           llenya=False):
+           llenya=False, tina_marro=False):
     fons, dreta = _textures()
     e = Escena(cv, CAM, _llums(foc), ambient=-0.1 if not foc else 0.2)
     e.quad('sostre', (-200, HW, -300), (XW, HW, -300), (XW, HW, ZW), (-200, HW, ZW), ramp=FUSTA, lvl=_sostre_fn,
@@ -296,7 +330,7 @@ def escena(cv, foc=False, bagul_obert=False, tina_negra=False, habits=False, tis
     def boca(s, t, P):
         x, y = P[0], P[1]
         cx = (f0 + f1) / 2
-        if abs(x - cx) < 34 and y < 34 and (y < 22 or math.hypot(x - cx, y - 22) < 34 * 0.9 and abs(x - cx) < 30):
+        if abs(x - cx) < 34 and y < 27 and (y < 17 or math.hypot(x - cx, (y - 17) * 2.6) < 31):
             return 0.2 if not foc else 1.6
         fila = int(y) // 12
         lvl = 3.6 + (hr(int(x + fila * 9) // 26 & 255, fila, 21) - 0.5) * 1.0 - (1.0 if int(y) % 12 == 0 else 0)
@@ -317,13 +351,19 @@ def escena(cv, foc=False, bagul_obert=False, tina_negra=False, habits=False, tis
         a = math.pi * 2 * k / 18
         e.sprite('tina', _reblo(), (0, 0), (tx + math.cos(a) * (tr + 0.5), fh + th - 4, tz + math.sin(a) * (tr + 0.5)))
     aigua = [(6, 8, 10), (12, 14, 18), (20, 22, 28), (34, 36, 42)] if tina_negra else \
+        [(34, 20, 8), (58, 34, 14), (86, 52, 22), (116, 74, 34), (150, 102, 54)] if tina_marro else \
         [(40, 50, 52), (64, 76, 76), (92, 104, 100), (124, 134, 126), (160, 168, 158)]
     _disc_dalt(e, 'tina', tx, tz, tr - 4, fh + th - 3, aigua, 2.4 if tina_negra else 2.6)
     # la perxa (al costat del fogó) amb, si de cas, els hàbits negres
     px_, pz0, pz1, ph = PERXA
     for z in (pz0, pz1):
-        e.caixa('perxa', px_ - 2, px_ + 2, 0, ph, z - 2, z + 2, FUSTA, 2.6)
+        e.caixa('perxa', px_ - 2, px_ + 2, 0, ph, z - 2, z + 2, FUSTA, 3.8)
     e.tub('perxa', (px_, ph, pz0), (px_, ph, pz1), 1.8, FUSTA, 3.4)
+    for z in (pz0, pz1):                                                   # els peus, i una tornapunta
+        e.caixa('perxa', px_ - 9, px_ + 9, 0, 4, z - 3, z + 3, FUSTA, 3.0)
+    if not habits:
+        for z in (pz0 + 20, pz1 - 18):
+            e.sprite('perxa', _penja_img(), (13, 0), (px_, ph + 2, z), escala_img=1.0)
     if habits:
         for k, z in enumerate((pz1 - 10, pz0 + 18)):
             e.sprite('habits', _habit_img(k * 3 + 1), (20, 3), (px_, ph + 2, z), escala_img=1.0)
@@ -362,11 +402,11 @@ def escena(cv, foc=False, bagul_obert=False, tina_negra=False, habits=False, tis
     if robes:
         A, B = CORDA
         e.cable('corda', [A, ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - 8, (A[2] + B[2]) / 2), B], FUSTA, 2.6, gruix=1.2)
-        for k, t in enumerate((0.10, 0.27, 0.70, 0.86)):
+        for k, t in enumerate((0.10, 0.27)):           # (cap a la dreta no: taparien la porta i el penjador)
             P0 = (A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t - 8 * math.sin(t * math.pi),
                   A[2] + (B[2] - A[2]) * t)
-            wimg = (46, 36, 34, 42)[k]
-            himg = (64, 50, 46, 58)[k]
+            wimg = (46, 36)[k]
+            himg = (64, 50)[k]
             img = _roba_img(k * 7 + 2, wimg, himg)
             # cada peça segueix la direcció de la corda (un quad dret, amb la textura)
             dx, dz = (B[0] - A[0]), (B[2] - A[2])
@@ -397,7 +437,7 @@ def _cilindre(e, sid, cx, cz, r, y0, y1, ramp, lvl, cercols=False):
             lv = (lambda s, t, P, l=lvl + sh: l + (0.0 if abs(P[1] - (y1 - y0) * 0.25 - y0) > 2 and
                                               abs(P[1] - (y1 - y0) * 0.75 - y0) > 2 else -1.4) - 0.6
                   * (1 if int(P[0] + P[2]) % 7 == 0 else 0))
-        e.quad(sid, P1, P0, (P0[0], y0, P0[2]), (P1[0], y0, P1[2]), ramp=ramp, lvl=lv)
+        e.quad(sid, P0, P1, (P1[0], y0, P1[2]), (P0[0], y0, P0[2]), ramp=ramp, lvl=lv)      # (la cara de fora)
 
 
 def _disc_dalt(e, sid, cx, cz, r, y, ramp, lvl):
@@ -532,6 +572,7 @@ def _decorat_foc(amos, **k):
 PROPS = {
     'tisores': _decorat(tisores=True),
     'bagul_obert': _decorat(bagul_obert=True),
+    'tina_marro': _decorat(tina_marro=True),
     'tina_negra': _decorat(tina_negra=True),
     'habits_estesos': _decorat(habits=True),
     # els que es veuen diferents amb el foc encès: damunt de `foc_ences`, la mateixa cosa il·luminada
@@ -585,7 +626,7 @@ def _foc_frames():
     base = np.asarray(_base()).astype(np.float32)[..., :3]
     lit = np.asarray(_render(foc=True)[0]).astype(np.float32)[..., :3]
     altres = np.zeros((H, W), bool)
-    for k in ({'tina_negra': True},):
+    for k in ({'tina_negra': True}, {'tina_marro': True}):
         altres |= np.asarray(diferencia(_render(**k)[0], _base()))[..., 3] > 0
     C = np.array([255, 146, 60], np.float32)
     alfa = np.clip(((lit - base) * (C - base)).sum(-1) / np.maximum(1.0, ((C - base) ** 2).sum(-1)), 0, 0.5)

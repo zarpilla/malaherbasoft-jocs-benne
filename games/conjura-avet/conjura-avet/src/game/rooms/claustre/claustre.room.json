@@ -534,8 +534,8 @@
     {
       "instanceId": "gueraula-1",
       "definition": "gueraula/gueraula.character.json",
-      "x": 476,
-      "y": 185,
+      "x": 421,
+      "y": 176,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

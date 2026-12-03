@@ -93,7 +93,8 @@ def _flasco(cv, cx, ybase, h, ramp, rètol='', seed=0, forma=0):
                         FUSTA, 1.0, lit=0)
 
 
-def _prestatges():
+@functools.lru_cache(maxsize=None)
+def _prestatges(sense=()):
     """Els prestatges vistos de cara (x de la textura = x del món − PREST[0]; y = HW − alçada): lleixes de fusta
     fosca plenes de flascons de tots els colors, pots de fang, capses i llibres, i els quatre de l'abast."""
     w = PREST[1] - PREST[0]
@@ -112,6 +113,8 @@ def _prestatges():
         if y0 == 58:
             # la lleixa de l'abast: els quatre flascons grans, i pots petits als costats
             for nom, (cx, ramp, rt) in FLASCONS.items():
+                if nom in sense:
+                    continue
                 _flasco(cv, cx - PREST[0], base - 4, 26, ramp, rt, forma=0 if nom != 'flasco_sense_nom' else 1)
             xs = [x for x in range(6, 90, 14)] + [x for x in range(220, w - 8, 13)]
         else:
@@ -180,6 +183,14 @@ def _paret_esq():
             o = cv.P[x, y]
             m = 1 - min(0.8, k)
             cv.P[x, y] = (int(o[0] * m), int(o[1] * m), int(o[2] * m), 255)
+    return cv.img
+
+
+def _paret_dreta():
+    """La paret de la dreta vista de cara: (ZW + 300) × HW (x = ZW − z): la mateixa pedra, més a l'ombra cap a nosaltres."""
+    w = ZW + 300
+    cv = Canvas(w, HW)
+    mur_pedra(cv, 0, 0, w, HW, 2.8, 37, gres=0.3)
     return cv.img
 
 
@@ -291,7 +302,7 @@ def _sostre_fn(s, t, P):
 
 @functools.lru_cache(maxsize=None)
 def _textures():
-    return _paret_fons(), _paret_esq(), _prestatges()
+    return _paret_fons(), _paret_esq(), _prestatges(), _paret_dreta()
 
 
 def _girat(cx, cz, ang):
@@ -305,7 +316,7 @@ def _cilindre(e, sid, cx, cz, r, y0, y1, ramp, lvl, llum=215, n=18):
         sh = math.cos((a0 + a1) / 2 - math.radians(llum)) * 1.4
         P0 = (cx + math.cos(a0) * r, y1, cz + math.sin(a0) * r)
         P1 = (cx + math.cos(a1) * r, y1, cz + math.sin(a1) * r)
-        e.quad(sid, P1, P0, (P0[0], y0, P0[2]), (P1[0], y0, P1[2]), ramp=ramp,
+        e.quad(sid, P0, P1, (P1[0], y0, P1[2]), (P0[0], y0, P0[2]), ramp=ramp,
                lvl=(lambda s, t, P, l=lvl + sh: l - (0.6 if P[1] < y0 + 3 else 0)))
 
 
@@ -315,14 +326,17 @@ def _disc(e, sid, cx, cz, r, y, ramp, lvl):
            forma=lambda s, t: math.hypot(s - r, t - r) <= r, dues_cares=True)
 
 
-def escena(cv, cardo=False, mel=False, cardo_agafat=False, mel_agafada=False):
-    fons, esq, prest = _textures()
+def escena(cv, cardo=False, mel=False, cardo_agafat=False, mel_agafada=False, flasco_agafat=False):
+    fons, esq, prest, dreta = _textures()
+    if flasco_agafat:
+        prest = _prestatges(sense=('flasco_sense_nom',))
     e = Escena(cv, CAM, _llums(), ambient=-0.6)
     e.quad('sostre', (-100, HW, -300), (XW + 200, HW, -300), (XW + 200, HW, ZW), (-100, HW, ZW), ramp=FUSTA,
            lvl=_sostre_fn, dues_cares=True)
     e.quad('paret_fons', (0, HW, ZW), (XW, HW, ZW), (XW, 0, ZW), (0, 0, ZW), tex=(fons, (0, 0, XW, HW)))
     e.quad('paret_esq', (0, HW, -300), (0, HW, ZW), (0, 0, ZW), (0, 0, -300), tex=(esq, (0, 0, ZW + 300, HW)))
-    e.quad('paret_dreta', (XW, HW, ZW), (XW, HW, -300), (XW, 0, -300), (XW, 0, ZW), ramp=PEDRA, lvl=2.0)
+    e.quad('paret_dreta', (XW, HW, ZW), (XW, HW, -300), (XW, 0, -300), (XW, 0, ZW),
+           tex=(dreta, (0, 0, ZW + 300, HW)))
     e.quad('terra', (0, 0, ZW), (XW, 0, ZW), (XW, 0, -300), (0, 0, -300), ramp=LLOSA, lvl=_terra_fn)
     # les bigues del sostre
     for z in range(-60, ZW, 64):
@@ -389,8 +403,15 @@ def escena(cv, cardo=False, mel=False, cardo_agafat=False, mel_agafada=False):
     _disc(e, 'pell_ovella', sx, sz, sr, sh, FUSTA, 3.0)
     pell = [(90, 84, 70), (130, 122, 100), (168, 160, 134), (200, 194, 168), (226, 222, 200)]
     _disc(e, 'pell_ovella', sx, sz, sr + 5, sh + 2,
-          pell, lambda s, t, P: 2.6 + (1.0 if nz(P[0] / 1.6, P[2] / 1.6, 61) > 0.5 else 0))
-    _cilindre(e, 'pell_ovella', sx, sz, sr + 5, sh - 10, sh + 2, pell, 2.4)
+          pell, lambda s, t, P: 2.8 + (1.2 if nz(P[0] / 2.2, P[2] / 2.2, 61) > 0.5 else 0) - (0.8 if nz(P[0] / 2.2, P[2] / 2.2, 62) > 0.62 else 0))
+    # la pell penja pels costats, amb els flocs de llana i la vora a dents
+    for i in range(22):
+        a0, a1 = math.pi * 2 * i / 22, math.pi * 2 * (i + 1) / 22
+        P0 = (sx + math.cos(a0) * (sr + 5), sh + 2, sz + math.sin(a0) * (sr + 5))
+        P1 = (sx + math.cos(a1) * (sr + 5), sh + 2, sz + math.sin(a1) * (sr + 5))
+        baixa = sh - 4 - hr(i, 3, 9) * 6
+        e.quad('pell_ovella', P0, P1, (P1[0], baixa, P1[2]), (P0[0], baixa, P0[2]), ramp=pell,
+               lvl=lambda s, t, P: 2.4 + (1.2 if nz(P[0] / 2 + P[2] / 2, P[1] / 2, 63) > 0.5 else 0) - t * 0.08)
     # la biga dels manats, i els manats penjats (el cardo, un prop)
     bz, by = BIGA
     e.caixa('biga', -100, XW, by, by + 10, bz - 5, bz + 5, FUSTA, 2.2,
@@ -477,6 +498,7 @@ PROPS = {
     'mel': _decorat(mel=True),
     'cardo_agafat': _decorat(cardo_agafat=True),
     'mel_agafada': _decorat(mel_agafada=True),
+    'flasco_agafat': _decorat(flasco_agafat=True),
 }
 
 
@@ -614,7 +636,7 @@ GEOMETRIA = {
         'taula': {'rect': _rect(*_tp), 'walk': _p(_cx, _cz - _td / 2 - 30)},
         'porta': {'rect': _rect((PORTA[0], PORTA[2], ZW), (PORTA[1], 0, ZW)), 'walk': _p((PORTA[0] + PORTA[1]) / 2, ZW - 14)},
     },
-    'spawns': {'vet': _p((PORTA[0] + PORTA[1]) / 2, ZW - 40), 'gueraula': _p(110, 120)},
+    'spawns': {'vet': _p((PORTA[0] + PORTA[1]) / 2, ZW - 40), 'gueraula': _p(106, 46)},
     'walkable': _WALK,
     'forats': [_sota(_cx, _cz, _tw, _td, _ang, marge=6),
                _sota(MORTER[0], MORTER[1], 2 * MORTER[2], 2 * MORTER[2], 0, marge=4),

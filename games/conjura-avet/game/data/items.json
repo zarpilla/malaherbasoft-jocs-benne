@@ -120,7 +120,23 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.escurcar.1"
+            "text": "obj.combo.escurcar.1",
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           },
           {
             "who": "player",
@@ -162,7 +178,58 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.cardar.1"
+            "text": "obj.combo.cardar.1",
+            "if": {
+              "inRoom": "apotecaria"
+            },
+            "stage": [
+              {
+                "who": "player",
+                "walk": {
+                  "x": 431,
+                  "y": 200
+                }
+              },
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "player",
+            "text": "obj.combo.cardar.1",
+            "if": {
+              "not": {
+                "inRoom": "apotecaria"
+              }
+            },
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -190,7 +257,23 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.segellar.1"
+            "text": "obj.combo.segellar.1",
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -460,7 +543,58 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.salconduit.1"
+            "text": "obj.combo.salconduit.1",
+            "if": {
+              "inRoom": "apotecaria"
+            },
+            "stage": [
+              {
+                "who": "player",
+                "walk": {
+                  "x": 431,
+                  "y": 200
+                }
+              },
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "player",
+            "text": "obj.combo.salconduit.1",
+            "if": {
+              "not": {
+                "inRoom": "apotecaria"
+              }
+            },
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           },
           {
             "who": "player",
@@ -516,7 +650,58 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.barbes.1"
+            "text": "obj.combo.barbes.1",
+            "if": {
+              "inRoom": "apotecaria"
+            },
+            "stage": [
+              {
+                "who": "player",
+                "walk": {
+                  "x": 431,
+                  "y": 200
+                }
+              },
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "player",
+            "text": "obj.combo.barbes.1",
+            "if": {
+              "not": {
+                "inRoom": "apotecaria"
+              }
+            },
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -544,7 +729,58 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.unguent.1"
+            "text": "obj.combo.unguent.1",
+            "if": {
+              "inRoom": "apotecaria"
+            },
+            "stage": [
+              {
+                "who": "player",
+                "walk": {
+                  "x": 431,
+                  "y": 200
+                }
+              },
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "player",
+            "text": "obj.combo.unguent.1",
+            "if": {
+              "not": {
+                "inRoom": "apotecaria"
+              }
+            },
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           },
           {
             "who": "gueraula",
@@ -594,7 +830,58 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.salc_resina.1"
+            "text": "obj.combo.salc_resina.1",
+            "if": {
+              "inRoom": "apotecaria"
+            },
+            "stage": [
+              {
+                "who": "player",
+                "walk": {
+                  "x": 431,
+                  "y": 200
+                }
+              },
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "player",
+            "text": "obj.combo.salc_resina.1",
+            "if": {
+              "not": {
+                "inRoom": "apotecaria"
+              }
+            },
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -628,7 +915,58 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.salc_cera.1"
+            "text": "obj.combo.salc_cera.1",
+            "if": {
+              "inRoom": "apotecaria"
+            },
+            "stage": [
+              {
+                "who": "player",
+                "walk": {
+                  "x": 431,
+                  "y": 200
+                }
+              },
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "player",
+            "text": "obj.combo.salc_cera.1",
+            "if": {
+              "not": {
+                "inRoom": "apotecaria"
+              }
+            },
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           },
           {
             "who": "player",
@@ -693,7 +1031,23 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.pot2.1"
+            "text": "obj.combo.pot2.1",
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -738,7 +1092,23 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.combo.pot.1"
+            "text": "obj.combo.pot.1",
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [

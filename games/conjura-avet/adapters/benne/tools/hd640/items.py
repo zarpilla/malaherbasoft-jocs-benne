@@ -43,6 +43,7 @@ PEDRA = M((26, 24, 22), (50, 46, 42), (78, 72, 66), (108, 100, 92), (140, 132, 1
 CAPAR = M((6, 30, 34), (14, 62, 70), (30, 104, 110), (60, 150, 150), (120, 200, 190), (200, 240, 230))   # vidriol verd-blau
 MENTA = M((6, 30, 14), (14, 60, 28), (30, 100, 50), (60, 150, 80), (110, 196, 120), (190, 236, 190))
 VIDRE = M((24, 34, 30), (52, 70, 62), (88, 112, 100), (130, 156, 142), (180, 204, 190), (232, 246, 236))
+VIDRE_A = M((40, 20, 8), (74, 40, 14), (112, 66, 24), (150, 96, 42), (192, 138, 74), (240, 210, 160))   # vidre ambrat
 ARREL = M((40, 28, 18), (80, 60, 40), (124, 100, 70), (168, 144, 106), (206, 186, 148), (232, 220, 190))
 FLOR = M((90, 60, 76), (150, 112, 130), (204, 170, 186), (236, 214, 224), (252, 244, 248))
 CERA_T = M((14, 16, 8), (28, 32, 14), (44, 50, 22), (64, 70, 32), (88, 94, 46), (116, 120, 64))   # la cera fosca de la tauleta
@@ -751,19 +752,29 @@ def unguent(f):
 
 
 def valeriana(f):
-    """Arrel de valeriana: un manoll d'arrels clares i fibroses, amb la terra, lligat, i les fulles tallades."""
-    f.ell(18, 18, 6, 5, TERRA_N, 3.0, amp=1.6, cont=(0.2, 0.9))             # la soca, amb terra
-    for k in range(9):                                                      # les arrels, que s'escampen
-        a = math.radians(-26 + k * 6.5)
-        n = 30 + hr(k, 4) * 12
-        pts = [(20 + math.cos(a) * t + math.sin(t * 0.4 + k) * 1.2, 18 + math.sin(a) * t) for t in range(0, int(n))]
-        for i, (x, y) in enumerate(pts):
-            f.px(x, y, ARREL, 4.0 - i * 0.04 - (k % 3) * 0.4)
-    f.limb((22, 16), (22, 21), 1.6, 1.6, CANEM, 3.6, amp=1.0)               # el lligall
-    for (a, b) in (((14, 15), (6, 4)), ((16, 14), (12, 2)), ((13, 17), (3, 12))):   # les fulles tallades
-        f.limb(a, b, 1.0, 1.6, FULLA, 3.2, amp=1.4)
-    for (x, y) in ((6, 3), (12, 1), (4, 11)):                               # una flor, encara
-        f.ell(x, y, 1.6, 1.4, FLOR, 3.4, amp=1.0)
+    """La valeriana: el flascó ambrat sense nom (l'etiqueta que no es llegeix), amb les arrels a dins."""
+    def edges(y):
+        if y < 9:
+            return (27, 37)
+        w = 5 + 9 * min(1.0, (y - 9) / 23 * 3.0)
+        return (32 - w, 32 + w)
+    pix = f.lathe(5, 33, edges, VIDRE_A, 3.2, amp=2.0, cont=(0.2, 1.0))
+    f.drop(set(pix), -1.4)
+    dins = set(pix)
+    for k in range(9):                                                      # les arrels, embolicades
+        for i in range(34):
+            x = 32 + math.sin(i * 0.28 + k * 1.1) * (9 - k % 3) + math.cos(k * 2.0) * 1.5
+            y = 14 + i * 0.52 + math.cos(i * 0.4 + k) * 1.2
+            if (int(x), int(y)) in dins and y < 31:
+                f.px(x, y, ARREL, 4.2 - (k % 3) * 0.7)
+    for y in range(12, 31):                                                 # el reflex del vidre
+        f.px(20 if y > 15 else 26, y, VIDRE_A, 5.6)
+    for y in range(20, 28):                                                 # l'etiqueta de la germana Adelaida
+        for x in range(25, 40):
+            f.px(x, y, PERG, 4.4 if x < 38 else 3.6)
+    for (x, y) in ((27, 22), (28, 23), (29, 22), (30, 24), (31, 22), (32, 23), (34, 24), (35, 22), (36, 23), (28, 26), (29, 25), (31, 26), (33, 25), (34, 26)):
+        f.px(x, y, TERRA_N, 1.4)
+    f.limb((32, 5), (32, 1), 4.0, 3.6, TAN, 3.8, amp=1.4, cont=(0.2, 0.8))  # el tap
 
 
 def caparros(f):

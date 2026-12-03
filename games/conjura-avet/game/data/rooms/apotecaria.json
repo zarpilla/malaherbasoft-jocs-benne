@@ -30,6 +30,19 @@
       "visibleIf": {
         "flag": "mel_agafada"
       }
+    },
+    "flasco_agafat": {
+      "visibleIf": {
+        "any": [
+          {
+            "hasItem": "valeriana",
+            "who": "vet"
+          },
+          {
+            "flag": "vi_drogat"
+          }
+        ]
+      }
     }
   },
   "hotspots": {
@@ -127,6 +140,19 @@
     },
     "flasco_sense_nom": {
       "name": "sala.apotecaria.flasco_sense_nom.nom",
+      "visibleIf": {
+        "not": {
+          "any": [
+            {
+              "hasItem": "valeriana",
+              "who": "vet"
+            },
+            {
+              "flag": "vi_drogat"
+            }
+          ]
+        }
+      },
       "interactions": [
         {
           "verb": "look",
@@ -142,11 +168,6 @@
             "use",
             "pickUp"
           ],
-          "if": {
-            "not": {
-              "hasItem": "valeriana"
-            }
-          },
           "lines": [
             {
               "who": "player",
@@ -160,18 +181,6 @@
           "effects": [
             {
               "giveItem": "valeriana"
-            }
-          ]
-        },
-        {
-          "verb": [
-            "use",
-            "pickUp"
-          ],
-          "lines": [
-            {
-              "who": "player",
-              "text": "sala.apotecaria.12"
             }
           ]
         }

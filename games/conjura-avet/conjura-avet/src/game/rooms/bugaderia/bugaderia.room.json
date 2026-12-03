@@ -240,20 +240,20 @@
       "zIndex": 2,
       "points": [
         {
-          "x": 246,
-          "y": 77
+          "x": 247,
+          "y": 107
         },
         {
           "x": 334,
-          "y": 77
+          "y": 107
         },
         {
           "x": 334,
-          "y": 126
+          "y": 136
         },
         {
-          "x": 246,
-          "y": 126
+          "x": 247,
+          "y": 136
         }
       ],
       "walkToPoint": {
@@ -262,7 +262,7 @@
       },
       "lookAtPoint": {
         "x": 290,
-        "y": 126
+        "y": 136
       }
     },
     {
@@ -272,19 +272,19 @@
       "zIndex": 3,
       "points": [
         {
-          "x": 229,
-          "y": 128
+          "x": 230,
+          "y": 138
         },
         {
           "x": 345,
-          "y": 128
+          "y": 138
         },
         {
           "x": 345,
           "y": 158
         },
         {
-          "x": 229,
+          "x": 230,
           "y": 158
         }
       ],
@@ -568,78 +568,6 @@
       }
     },
     {
-      "id": "davant_robes_28",
-      "tag": "davant_robes_28",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_robes_28": {}
-      },
-      "zIndex": 20,
-      "baseline": 170
-    },
-    {
-      "id": "davant_robes_27",
-      "tag": "davant_robes_27",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_robes_27": {}
-      },
-      "zIndex": 22,
-      "baseline": 174
-    },
-    {
-      "id": "davant_robes_26",
-      "tag": "davant_robes_26",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_robes_26": {}
-      },
-      "zIndex": 24,
-      "baseline": 178
-    },
-    {
-      "id": "davant_robes_24",
-      "tag": "davant_robes_24",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_robes_24": {}
-      },
-      "zIndex": 26,
-      "baseline": 187
-    },
-    {
-      "id": "davant_robes_23",
-      "tag": "davant_robes_23",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_robes_23": {}
-      },
-      "zIndex": 28,
-      "baseline": 191
-    },
-    {
-      "id": "davant_robes_22",
-      "tag": "davant_robes_22",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_robes_22": {}
-      },
-      "zIndex": 30,
-      "baseline": 195
-    },
-    {
       "id": "davant_robes_07",
       "tag": "davant_robes_07",
       "visible": true,
@@ -648,7 +576,7 @@
       "animations": {
         "davant_robes_07": {}
       },
-      "zIndex": 32,
+      "zIndex": 20,
       "baseline": 254
     },
     {
@@ -660,7 +588,7 @@
       "animations": {
         "davant_robes_06": {}
       },
-      "zIndex": 34,
+      "zIndex": 22,
       "baseline": 258
     },
     {
@@ -672,7 +600,7 @@
       "animations": {
         "davant_robes_05": {}
       },
-      "zIndex": 36,
+      "zIndex": 24,
       "baseline": 261
     },
     {
@@ -684,7 +612,7 @@
       "animations": {
         "davant_robes_04": {}
       },
-      "zIndex": 38,
+      "zIndex": 26,
       "baseline": 265
     },
     {
@@ -696,7 +624,7 @@
       "animations": {
         "davant_robes_03": {}
       },
-      "zIndex": 40,
+      "zIndex": 28,
       "baseline": 269
     },
     {
@@ -739,6 +667,17 @@
         "tisores_foc": {}
       },
       "zIndex": 5,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "tina_marro",
+      "tag": "tina_marro",
+      "animations": {
+        "tina_marro": {}
+      },
+      "zIndex": 4,
       "visible": false,
       "alpha": 1,
       "clickable": false

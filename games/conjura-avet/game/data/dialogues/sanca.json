@@ -191,6 +191,18 @@
             {
               "setFlag": "canem_donat"
             }
+          ],
+          "stage": [
+            {
+              "who": "player",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
           ]
         }
       ],

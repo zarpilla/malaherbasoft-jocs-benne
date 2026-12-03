@@ -166,7 +166,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.scriptorium.10"
+              "text": "sala.scriptorium.10",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -255,7 +271,23 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.scriptorium.15"
+              "text": "sala.scriptorium.15",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "gombau",
