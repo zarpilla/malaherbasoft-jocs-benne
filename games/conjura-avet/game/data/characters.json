@@ -334,6 +334,79 @@
               "value": 1
             },
             {
+              "flag": "corranda_entesa"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "vet",
+            "text": "pj.vet.parla.1e"
+          }
+        ]
+      },
+      {
+        "verb": "talkTo",
+        "if": {
+          "all": [
+            {
+              "protagonist": "iri"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "flag": "segell_emma_vist"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "vet",
+            "text": "pj.vet.parla.1d"
+          }
+        ]
+      },
+      {
+        "verb": "talkTo",
+        "if": {
+          "all": [
+            {
+              "protagonist": "iri"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "hasItem": "cera",
+              "who": "vet"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "vet",
+            "text": "pj.vet.parla.1c"
+          }
+        ]
+      },
+      {
+        "verb": "talkTo",
+        "if": {
+          "all": [
+            {
+              "protagonist": "iri"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 1
+            },
+            {
               "any": [
                 {
                   "flag": "signe_copiat"

@@ -84,7 +84,33 @@
       "lines": [
         {
           "who": "sanca",
-          "text": "dlg.sanca.3"
+          "text": "dlg.sanca.3",
+          "if": {
+            "flag": "canem_donat",
+            "is": false
+          }
+        },
+        {
+          "who": "sanca",
+          "text": "dlg.sanca.3b",
+          "if": {
+            "all": [
+              {
+                "flag": "canem_donat"
+              },
+              {
+                "flag": "sanca_sap",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "who": "sanca",
+          "text": "dlg.sanca.3c",
+          "if": {
+            "flag": "sanca_sap"
+          }
         }
       ],
       "goto": "mv"
