@@ -118,7 +118,21 @@
     "en": {
       "validat": true,
       "language": "en",
-      "voices": {},
+      "voices": {
+        "tomas": "OqK97prGmoQN3ndC5HTL",
+        "marcel": "ITgIhoVw0HBSaZ4MrLJy",
+        "soler": "q1VEL0i2kQKmiSYY3Tp7",
+        "empleat": "93E2t8WflMO0AsF8DMOM",
+        "rius": "7IkgspxMLfdfouylKUgZ",
+        "pons": "j9xorEULAK6Q75SJ3FJe",
+        "bonfill": "cKaMOcZaIpNIPFW9ZXRc",
+        "recepcionista": "5jlgs5wy0MBufHRzFMCd",
+        "ballester": "lijqsXgsxQEPFWuhG5MT",
+        "neta": "jmaVVZreEy8hLeJi7U98",
+        "iri": "eBygDjNxdOV32HX399jn",
+        "vet": "aAyFJ0ZkiciM4nPAGIgE",
+        "narrator": "buOphJ2UevzkPEON5x7z"
+      },
       "text": {
         "dlg.ballester.cantar1": "[sings] Money, money, why won't you let me sleep...",
         "dlg.soler.opt.plorar": "[crying] WAAAAAAH! MY BABY!",

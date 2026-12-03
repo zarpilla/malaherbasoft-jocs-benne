@@ -148,5 +148,199 @@
   "labels": {},
   "settings": null,
   "esborrada": "2026-11-23: esborrada d'ElevenLabs per fer lloc (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+ },
+ "en": {
+  "tomas": {
+   "voice_id": "OqK97prGmoQN3ndC5HTL",
+   "name": "Suma Zero EN · Tomàs",
+   "description": "A 60-year-old man, the grumpy owner of a run-down neighbourhood bar, gravelly, weary voice, grumbling and sarcastic but soft underneath, with a working-class London accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "An account that doesn't exist? Like my wife. And one day she phoned. I know. But the divorce was real. Where's my tap handle? Drinks are on the house today. Drink. Singular. It's done. We're free. Both of us. ...Who put this show on? Ah, whatever. I don't have the strength today. ...My tap handle? Where was it? ...Thanks? Nobody's ever given me anything back before. My recipe! How did it get out of the drawer? I only accept cash. And tips, which are also cash. Goodnight, Vet. And thanks for the tap handle.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "marcel": {
+   "voice_id": "ITgIhoVw0HBSaZ4MrLJy",
+   "name": "Suma Zero EN · Marcel",
+   "description": "A 65-year-old man, a retired bank engineer, bitter, laconic and sardonic, low husky voice, unhurried, with a neutral English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "I heard some auditor told the Director that banking is essential. They say some auditor lectured him about shoelaces. Yes, yes, I've seen them. Put them away and start asking, my coffee's getting cold. The tap handle off Tomàs's keyring! He didn't even notice, did he? One out of three. Two to go. Two out of three. Only one to go. Three out of three. Now your credit's good. I don't want them, mind. I wanted to see if you'd do it. The remote! Let's see... Ah! The violin episode!",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "soler": {
+   "voice_id": "q1VEL0i2kQKmiSYY3Tp7",
+   "name": "Suma Zero EN · Soler",
+   "description": "A 50-year-old man, a kind, soft-hearted airport security guard, warm, gentle and a little slow, reassuring, with a West Country accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Madam... this boy belongs to another family. Good morning. If you're looking for the queue, it's over there. You again, madam? What is it this time? A lost child? Don't you worry, madam. We'll find him. Again, madam? ...That boy does wander. What's his name? What was his name? I'll write it down again. What's he wearing? Red T-shirt, seven years old. I'm on it. Don't move. Nothing yet, madam. But we'll find him. What was that? Something beeped back there... There, there, madam, don't cry! We'll find him!",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "empleat": {
+   "voice_id": "93E2t8WflMO0AsF8DMOM",
+   "name": "Suma Zero EN · Empleat",
+   "description": "A 45-year-old man, an apathetic lost property clerk, flat, sleepy, monotone voice, sighing and unimpressed, with a neutral English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Lost property. Have you lost something? Everybody loses something. Is that so? What's inside? ...A diary and a lemon. Correct. It's yours. Sign here. Papers. Everyone says papers. Papers don't smell of citrus like this. A diary. And what else? Because this briefcase smells so strongly of citrus it's making my eyes water. If you can't remember, it isn't yours. That's the rules. Rule one. If you lose anything, you know where I am.",
+    "triada": "proposta 2 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "rius": {
+   "voice_id": "7IkgspxMLfdfouylKUgZ",
+   "name": "Suma Zero EN · Rius",
+   "description": "A 45-year-old woman, the brusque crew boss of a cleaning subcontractor, sarcastic, fast and impatient, stressed by a work app, with a Scottish Glasgow accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "We clocked in on time today. The whole crew. New, are you? I'm Rius, the crew boss. Welcome to subcontracting. Nobody here gets paid for travel time. Rius. Crew boss. I'm repeating it because you weren't listening on the plane. And don't call me madam. Everyone down to the basement, to the vaults. Where's your colleague? Then I won't dock her for the toilet break. What? Can't you see I'm fighting an app? Go on. Quick, the app's counting the seconds. Have you seen my card? I could swear it was on my belt.",
+    "triada": "proposta 2 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "pons": {
+   "voice_id": "j9xorEULAK6Q75SJ3FJe",
+   "name": "Suma Zero EN · Pons",
+   "description": "A 60-year-old woman, a bank Director's secretary for twenty years, polite, precise and very dry, quietly ironic, mid-low voice, with a crisp Received Pronunciation accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "I asked for a pay rise. They said yes. I still don't believe it. Sir, a code has arrived for you: four, one, nine, seven. I'm saying it out loud, in case anybody needs to write it down. Sir, a code has arrived for you: four, one, nine, seven. I'm saying it out loud, in case anybody needs to write it down. Sir, a code has arrived for you: four, one, nine, seven. I'm saying it out loud, in case anybody needs to write it down. Pons. The Director's secretary. The Director is not receiving visitors. Today, even less so.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "bonfill": {
+   "voice_id": "cKaMOcZaIpNIPFW9ZXRc",
+   "name": "Suma Zero EN · Bonfill",
+   "description": "A 55-year-old man, a bank Director, cynical, smug and condescending, smooth and self-satisfied voice, with a posh upper-class English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Ballester, look after this lady. She's an auditor. I have a meeting about sustainability, up in my office. We're terribly excited about sustainability. At the BCMU, we build everyone's future. Fourteen euros thirty-two. Fourteen thirty-two. Twelve from the share-out. And two euros thirty-two in interest. The bank always pays its Director. This... this is a crime. Good morning. And you are? A surprise! I adore surprises. Bonfill. Director. And a friend to all audits.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "recepcionista": {
+   "voice_id": "5jlgs5wy0MBufHRzFMCd",
+   "name": "Suma Zero EN · Recepcionista",
+   "description": "A 30-year-old woman, a bank receptionist with bored corporate cheerfulness, polite, deadpan and quick, with a neutral English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "One moment. You're... Good morning. Have a sustainable day. You're the auditor who made the Director sweat. I saw it on the lobby footage. The fountain? It's closed to cut costs. ...About time somebody complained. Go on through. The girl in the hoodie? They're looking for her upstairs. You're in a suit. I never mix people up. It's my job, and they don't pay me enough to do it twice. Take care. And do push them on the fountain.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "ballester": {
+   "voice_id": "lijqsXgsxQEPFWuhG5MT",
+   "name": "Suma Zero EN · Ballester",
+   "description": "A 55-year-old man, a huge, tired Head of Security at a bank, deep, slow, heavy voice, laconic and deadpan, gentle underneath, with a Yorkshire accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "A coffee, please. And this one's on me. I'll stay here, madam. If the Director calls security, security's already here. All at zero. Even my salary. ...Well, that wasn't much of a drop. The Director's on the executive floor. The lift's right here. And I'm coming: I want to see his face too. The lift's right here, madam. Executive floor. I should call someone, but I don't know who. Another glass. That's three this month. Thirty years here, and it's the first time I've gone up without being called.",
+    "triada": "proposta 2 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "neta": {
+   "voice_id": "jmaVVZreEy8hLeJi7U98",
+   "name": "Suma Zero EN · NETA-3",
+   "description": "A cleaning robot that has worked fourteen hours without a break: exhausted, flat, precise, slightly synthetic robotic voice, mid-pitched, monotone delivery with tiny weary sighs. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Table three, served. Tomàs pays my overtime. First time anyone has. Corridor being cleaned. Please do not step on what I have just cleaned. Crumbs. So many crumbs. Work detected for... four hours. Order restored. ...Sunday? What is a Sunday? Go. I finish at six. For the first time. NETA-3, cleaning unit. Corridor being cleaned. Move along. Fourteen hours and twenty-two minutes. Night shift, day shift, and the day shift of the night shift. Thank you. I had been going for fourteen hours. They do not pay my overtime.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-03"
+   },
+   "esborrada": "2026-12-03"
+  },
+  "iri": {
+   "voice_id": "eBygDjNxdOV32HX399jn",
+   "name": "Suma Zero EN · Iri",
+   "description": "A 24-year-old young woman, a nervous, witty and fast-talking hacker, bright mid-pitched voice, quick excited delivery, with a modern London accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "We didn't change the world. The system has held, apparently. So is this a happy ending? Diu, I will end you. Are you with him? I'm already at the Ledger. Say when and I'll start typing. I'm going in through the loading dock, with the technicians. You're taking the front door. Rockefeller. Noted. What a name for a dog. Here, yours. With your face on it, which is not an easy face to print. And that suit? An hour ago you were in your bomber jacket. It was somebody else's fate.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   }
+  },
+  "vet": {
+   "voice_id": "aAyFJ0ZkiciM4nPAGIgE",
+   "name": "Suma Zero EN · Vet",
+   "description": "A 26-year-old young woman, a warm waitress with a dry, deadpan sense of humour, relaxed and confident, warm slightly low voice, with a soft Northern English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "That was Iri, Tomàs. Well, the Director takes the tram now. He says it's more sustainable. We did a bit. The Director spent a whole hour with twelve euros. He says he still has nightmares. It's an ending. And Tomàs has reopened the bar. And Marcel's been to the dentist. And us... we've got pizza. For a lot of people, yes. Tomàs has reopened the bar, Marcel's been to the dentist, and come payday everyone gets paid. And us... we've got pizza. She was a very convincing auditor. Leave him. He's an exploited worker too.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   }
+  },
+  "narrator": {
+   "voice_id": "buOphJ2UevzkPEON5x7z",
+   "name": "Suma Zero EN · Narrator",
+   "description": "A 50-year-old man, the narrator of a comedy video game: dry, deadpan, ironic storyteller, warm mid-low voice, brisk and fast-paced delivery, quick rhythm with short pauses, never slow or dragging. Standard Southern English accent, consistent in every sentence. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "One week later. Bar La Propina. ...and, for the first time in history, everyone has the same. Economists say it can't last. Economists, too, now have exactly the same. As for account zero, the bank says it doesn't exist. Inside sources say they've tried to open it forty-three times. At the back of the bar, someone has pushed all the tables together. One long table, with room for everyone. Diu, who came in a basket, escapes from it and bites through the TV cable. An adventure game grown from weeds - malaherbasoft.cat",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-03"
+   }
+  }
  }
 }

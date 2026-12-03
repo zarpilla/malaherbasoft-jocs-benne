@@ -1,0 +1,6417 @@
+{
+ "ballester1074641972": {
+  "hash": "4ee6f5d6a3f48e4a",
+  "key": "dlg.ballester.veritat3",
+  "who": "ballester"
+ },
+ "ballester1075067821": {
+  "hash": "47857f1102a9de8a",
+  "key": "dlg.ballester.mentida1",
+  "who": "ballester"
+ },
+ "ballester1088325240": {
+  "hash": "660839b748cab238",
+  "key": "dlg.despatx.ballester_codi3",
+  "who": "ballester"
+ },
+ "ballester1105102859": {
+  "hash": "b8a71b70e0e4b5b4",
+  "key": "dlg.despatx.ballester_codi2",
+  "who": "ballester"
+ },
+ "ballester1121880478": {
+  "hash": "fceada2cdea895bb",
+  "key": "dlg.despatx.ballester_codi1",
+  "who": "ballester"
+ },
+ "ballester1122463600": {
+  "hash": "71aba6349789b805",
+  "key": "sala.bcmu_seguretat.arribada2",
+  "who": "ballester"
+ },
+ "ballester1393994245": {
+  "hash": "6473baaa9ad91a73",
+  "key": "dlg.ballester.canvi2",
+  "who": "ballester"
+ },
+ "ballester1455573867": {
+  "hash": "5537d2726f5276bd",
+  "key": "dlg.ballester.banquers2",
+  "who": "ballester"
+ },
+ "ballester1499788863": {
+  "hash": "31ee334678cfa4be",
+  "key": "sala.bcmu_escombraries.ballester_llegeix1",
+  "who": "ballester"
+ },
+ "ballester1516566482": {
+  "hash": "e17e206fbc39f4ff",
+  "key": "sala.bcmu_escombraries.ballester_llegeix2",
+  "who": "ballester"
+ },
+ "ballester1533344101": {
+  "hash": "aa7d21f83ff5472a",
+  "key": "sala.bcmu_escombraries.ballester_llegeix3",
+  "who": "ballester"
+ },
+ "ballester1535576120": {
+  "hash": "e32c1cddcb8bce2e",
+  "key": "dlg.ballester.violi3",
+  "who": "ballester"
+ },
+ "ballester1552353739": {
+  "hash": "4e308ac4e798799f",
+  "key": "dlg.ballester.violi2",
+  "who": "ballester"
+ },
+ "ballester1569131358": {
+  "hash": "b85cd50ab6886fc2",
+  "key": "dlg.ballester.violi1",
+  "who": "ballester"
+ },
+ "ballester1582881061": {
+  "hash": "5d2c40249d198332",
+  "key": "dlg.ballester.orgullos",
+  "who": "ballester"
+ },
+ "ballester1601624766": {
+  "hash": "c31163b7c374381e",
+  "key": "dlg.ballester.or1",
+  "who": "ballester"
+ },
+ "ballester1666799080": {
+  "hash": "650250ddeee2c6a8",
+  "key": "dlg.despatx.ballester1",
+  "who": "ballester"
+ },
+ "ballester1684519455": {
+  "hash": "1d81bdb039fe4fde",
+  "key": "sala.bcmu_escombraries.llibre.sent",
+  "who": "ballester"
+ },
+ "ballester1750687175": {
+  "hash": "31c34bd9c29dba9d",
+  "key": "dlg.despatx.ballester4",
+  "who": "ballester"
+ },
+ "ballester1795597588": {
+  "hash": "0edeca02d3cf313c",
+  "key": "dlg.ballester.auditor4",
+  "who": "ballester"
+ },
+ "ballester185091045": {
+  "hash": "b36d2832a0ae1df2",
+  "key": "sala.bcmu_despatx.ballester.parla",
+  "who": "ballester"
+ },
+ "ballester2383173905": {
+  "hash": "f1a51b1bb3c7ec02",
+  "key": "final.ballester",
+  "who": "ballester"
+ },
+ "ballester2470330988": {
+  "hash": "afeb5327433f264d",
+  "key": "sala.bcmu_escombraries.llibre.canonada",
+  "who": "ballester"
+ },
+ "ballester2893960267": {
+  "hash": "ac9f8aa6b455bbd4",
+  "key": "sala.bcmu_seguretat.got.trenca2",
+  "who": "ballester"
+ },
+ "ballester2934639656": {
+  "hash": "45e007e996db211b",
+  "key": "sala.bcmu_seguretat.virus3",
+  "who": "ballester"
+ },
+ "ballester2951417275": {
+  "hash": "cc08b0e0c7fc5603",
+  "key": "sala.bcmu_seguretat.virus2",
+  "who": "ballester"
+ },
+ "ballester2968249232": {
+  "hash": "5999a4f82c28b0e7",
+  "key": "sala.bcmu_despatx.intro5",
+  "who": "ballester"
+ },
+ "ballester2984395149": {
+  "hash": "95da58a2b12879d0",
+  "key": "sala.bcmu_seguretat.entrepa.agafa2",
+  "who": "ballester"
+ },
+ "ballester3052082989": {
+  "hash": "ab71046d0c1e4bae",
+  "key": "sala.bcmu_seguretat.virus4",
+  "who": "ballester"
+ },
+ "ballester3100387611": {
+  "hash": "ad165c0529d870bc",
+  "key": "dlg.ballester.cantar2",
+  "who": "ballester"
+ },
+ "ballester3360426411": {
+  "hash": "ea12e0f5506a3c6a",
+  "key": "dlg.ballester.hola1",
+  "who": "ballester"
+ },
+ "ballester3377204030": {
+  "hash": "463c0f00b7ae3142",
+  "key": "dlg.ballester.hola2",
+  "who": "ballester"
+ },
+ "ballester3706254664": {
+  "hash": "8c5a8cb64ae8a4a7",
+  "key": "dlg.ballester.collaret2",
+  "who": "ballester"
+ },
+ "ballester3753945582": {
+  "hash": "02aaa5a239b97ca9",
+  "key": "dlg.ballester.vidua1",
+  "who": "ballester"
+ },
+ "ballester3756587521": {
+  "hash": "20921da05a41ec8f",
+  "key": "dlg.ballester.collaret1",
+  "who": "ballester"
+ },
+ "ballester3775453562": {
+  "hash": "21cf2b128cdad7b5",
+  "key": "dlg.ballester.euros2",
+  "who": "ballester"
+ },
+ "ballester396174332": {
+  "hash": "99b49137676deb82",
+  "key": "dlg.ballester.hipoteca3",
+  "who": "ballester"
+ },
+ "ballester3996055045": {
+  "hash": "8502fc578798d6b2",
+  "key": "dlg.ballester.sync",
+  "who": "ballester"
+ },
+ "ballester3998116927": {
+  "hash": "5f0eaabe1f8e1db0",
+  "key": "dlg.ballester.seguretat1",
+  "who": "ballester"
+ },
+ "ballester4014894546": {
+  "hash": "2fb39a9889ab1d29",
+  "key": "dlg.ballester.seguretat2",
+  "who": "ballester"
+ },
+ "ballester4142664449": {
+  "hash": "1ceb66a5afed8c6d",
+  "key": "sala.bcmu_avantdespatx.ballester.parla",
+  "who": "ballester"
+ },
+ "ballester4177220220": {
+  "hash": "d6ad758523ce64bc",
+  "key": "dlg.ballester.serie_sync",
+  "who": "ballester"
+ },
+ "ballester429729570": {
+  "hash": "9c7e0ebf6ffffdad",
+  "key": "dlg.ballester.hipoteca1",
+  "who": "ballester"
+ },
+ "ballester456202690": {
+  "hash": "0d6ebb2281453201",
+  "key": "dlg.ballester.tens",
+  "who": "ballester"
+ },
+ "ballester456325550": {
+  "hash": "3f6d4e3a5b6cc417",
+  "key": "dlg.ballester.virus1",
+  "who": "ballester"
+ },
+ "ballester688028154": {
+  "hash": "3ab2959ede6574b1",
+  "key": "sala.bcmu_escombraries.llibre.canonada2",
+  "who": "ballester"
+ },
+ "ballester7323232": {
+  "hash": "7a170dcf053d6185",
+  "key": "dlg.ballester.servei",
+  "who": "ballester"
+ },
+ "ballester750937410": {
+  "hash": "846336c79b838024",
+  "key": "sala.bcmu_seguretat.ascensor.ballester",
+  "who": "ballester"
+ },
+ "ballester77459264": {
+  "hash": "d7e968a36127ef6a",
+  "key": "dlg.ballester.amic",
+  "who": "ballester"
+ },
+ "ballester860555813": {
+  "hash": "6ca700ba100555e4",
+  "key": "dlg.ballester.serie1",
+  "who": "ballester"
+ },
+ "bonfill1139241219": {
+  "hash": "4eee6f93a3eaddc0",
+  "key": "sala.bcmu_seguretat.arribada3",
+  "who": "bonfill"
+ },
+ "bonfill1172796457": {
+  "hash": "a1c3662c65cd8dc6",
+  "key": "sala.bcmu_seguretat.arribada1",
+  "who": "bonfill"
+ },
+ "bonfill1218964119": {
+  "hash": "07a3fcc2cbe0b1f8",
+  "key": "dlg.bonfill.r_avio1",
+  "who": "bonfill"
+ },
+ "bonfill1250789265": {
+  "hash": "06ade173ec8a1b31",
+  "key": "dlg.despatx.despres2_repartit",
+  "who": "bonfill"
+ },
+ "bonfill1336745983": {
+  "hash": "0f0895b800e11004",
+  "key": "sync.mobil.reinici1",
+  "who": "bonfill"
+ },
+ "bonfill1667005529": {
+  "hash": "86ecb178bc9d86ae",
+  "key": "dlg.despatx.hola",
+  "who": "bonfill"
+ },
+ "bonfill1678533309": {
+  "hash": "98b6af915dea4fc6",
+  "key": "dlg.bonfill.r_gats1",
+  "who": "bonfill"
+ },
+ "bonfill1700354318": {
+  "hash": "63835193e698fc3e",
+  "key": "dlg.despatx.ballester3",
+  "who": "bonfill"
+ },
+ "bonfill1752265214": {
+  "hash": "681474abaf4f081e",
+  "key": "sala.bcmu_despatx.intro_d4",
+  "who": "bonfill"
+ },
+ "bonfill1785820452": {
+  "hash": "3780403996e1cad2",
+  "key": "sala.bcmu_despatx.intro_d2",
+  "who": "bonfill"
+ },
+ "bonfill1802598071": {
+  "hash": "2f8beac847af5dbd",
+  "key": "sala.bcmu_despatx.intro_d3",
+  "who": "bonfill"
+ },
+ "bonfill1824019509": {
+  "hash": "6679234059f4581c",
+  "key": "dlg.despatx.gos_fora",
+  "who": "bonfill"
+ },
+ "bonfill1836153309": {
+  "hash": "055ac4888c25424e",
+  "key": "sala.bcmu_despatx.intro_d1",
+  "who": "bonfill"
+ },
+ "bonfill1868929026": {
+  "hash": "db0e8b498867dace",
+  "key": "dlg.despatx.reunio3",
+  "who": "bonfill"
+ },
+ "bonfill1885706645": {
+  "hash": "ea36f714ef5d6134",
+  "key": "dlg.despatx.reunio2",
+  "who": "bonfill"
+ },
+ "bonfill2083069499": {
+  "hash": "e21a7f60047b0e8e",
+  "key": "dlg.bonfill.prep_tot",
+  "who": "bonfill"
+ },
+ "bonfill2110271939": {
+  "hash": "8ddb369038bf76b2",
+  "key": "dlg.bonfill.trucada3",
+  "who": "bonfill"
+ },
+ "bonfill2143827177": {
+  "hash": "3d1d2333dfcc678c",
+  "key": "dlg.bonfill.trucada1",
+  "who": "bonfill"
+ },
+ "bonfill2147703812": {
+  "hash": "8b8394e17270c1ad",
+  "key": "dlg.bonfill.prep_ulleres",
+  "who": "bonfill"
+ },
+ "bonfill2200154859": {
+  "hash": "88fdd8f4b7d13ab4",
+  "key": "dlg.bonfill.q_gos",
+  "who": "bonfill"
+ },
+ "bonfill2240417245": {
+  "hash": "d12fd3c35cd794c8",
+  "key": "dlg.despatx.reunio2_1",
+  "who": "bonfill"
+ },
+ "bonfill231136436": {
+  "hash": "2c1c55f53953eef2",
+  "key": "dlg.despatx.sync",
+  "who": "bonfill"
+ },
+ "bonfill2417067214": {
+  "hash": "9205adb44e5929b0",
+  "key": "proleg.4",
+  "who": "bonfill"
+ },
+ "bonfill2467400071": {
+  "hash": "55fd9566d3f112da",
+  "key": "proleg.3",
+  "who": "bonfill"
+ },
+ "bonfill2530638475": {
+  "hash": "8b66d40a2717d690",
+  "key": "dlg.bonfill.r_comptes1",
+  "who": "bonfill"
+ },
+ "bonfill2744241843": {
+  "hash": "8b26e61353d0fb34",
+  "key": "dlg.bonfill.r_secrets1",
+  "who": "bonfill"
+ },
+ "bonfill2754161143": {
+  "hash": "bba79fdba7d21de1",
+  "key": "dlg.bonfill.acceptada1",
+  "who": "bonfill"
+ },
+ "bonfill2770938762": {
+  "hash": "f85c4c76e89942f8",
+  "key": "dlg.bonfill.acceptada2",
+  "who": "bonfill"
+ },
+ "bonfill2893014155": {
+  "hash": "58bd296f718f0aaa",
+  "key": "dlg.despatx.despres2",
+  "who": "bonfill"
+ },
+ "bonfill2909791774": {
+  "hash": "15bedfeea1aa286f",
+  "key": "dlg.despatx.despres1",
+  "who": "bonfill"
+ },
+ "bonfill3112719458": {
+  "hash": "5ab66f9110de4066",
+  "key": "dlg.bonfill.marmota1",
+  "who": "bonfill"
+ },
+ "bonfill3266133638": {
+  "hash": "97011de2dc83ff9b",
+  "key": "dlg.bonfill.r_rockefeller1",
+  "who": "bonfill"
+ },
+ "bonfill3275433322": {
+  "hash": "9379b5e4418da5c6",
+  "key": "dlg.bonfill.prep_maleti",
+  "who": "bonfill"
+ },
+ "bonfill3412849387": {
+  "hash": "59b98888a166f692",
+  "key": "dlg.bonfill.r_dacord1",
+  "who": "bonfill"
+ },
+ "bonfill3461172626": {
+  "hash": "3973f42b7f1cae28",
+  "key": "dlg.bonfill.r_crema1",
+  "who": "bonfill"
+ },
+ "bonfill3530044553": {
+  "hash": "fbcf90b5a2e8b312",
+  "key": "dlg.bonfill.r_caixes1",
+  "who": "bonfill"
+ },
+ "bonfill3577189700": {
+  "hash": "55fa3a828b8dd6c0",
+  "key": "dlg.despatx.gos2",
+  "who": "bonfill"
+ },
+ "bonfill3627522557": {
+  "hash": "8f22025247ad4601",
+  "key": "dlg.despatx.gos1",
+  "who": "bonfill"
+ },
+ "bonfill3664936945": {
+  "hash": "b8d0ffb13e98c892",
+  "key": "dlg.bonfill.q_banca",
+  "who": "bonfill"
+ },
+ "bonfill3783348206": {
+  "hash": "14aac5c72964e84f",
+  "key": "sync.mobil.mira2",
+  "who": "bonfill"
+ },
+ "bonfill3816903444": {
+  "hash": "8e47170e78febe55",
+  "key": "sync.mobil.mira4",
+  "who": "bonfill"
+ },
+ "bonfill3849966676": {
+  "hash": "a9519ce014e8e0be",
+  "key": "dlg.bonfill.r_acreditacio3",
+  "who": "bonfill"
+ },
+ "bonfill3883521914": {
+  "hash": "cf43741d939538b8",
+  "key": "dlg.bonfill.r_acreditacio1",
+  "who": "bonfill"
+ },
+ "bonfill3964153602": {
+  "hash": "bd85ef99db31e288",
+  "key": "dlg.bonfill.q_maleti",
+  "who": "bonfill"
+ },
+ "bonfill4058574197": {
+  "hash": "8bf510230ab74e7a",
+  "key": "dlg.despatx.pons2",
+  "who": "bonfill"
+ },
+ "bonfill4074342717": {
+  "hash": "5d4d722efab27b2e",
+  "key": "dlg.bonfill.r_cor2",
+  "who": "bonfill"
+ },
+ "bonfill508777839": {
+  "hash": "ac2119e18c235a70",
+  "key": "dlg.bonfill.hola3",
+  "who": "bonfill"
+ },
+ "bonfill523437106": {
+  "hash": "773db8a4a79e3731",
+  "key": "dlg.bonfill.q_jove",
+  "who": "bonfill"
+ },
+ "bonfill542333077": {
+  "hash": "233c60452147caf7",
+  "key": "dlg.bonfill.hola1",
+  "who": "bonfill"
+ },
+ "bonfill739414179": {
+  "hash": "de74f687aff878e2",
+  "key": "dlg.bonfill.r_nuvols1",
+  "who": "bonfill"
+ },
+ "bonfill777258826": {
+  "hash": "94a50aef4b437322",
+  "key": "dlg.bonfill.r_cordons1",
+  "who": "bonfill"
+ },
+ "bonfill806749549": {
+  "hash": "cee85c5734159c9d",
+  "key": "dlg.bonfill.q_veure",
+  "who": "bonfill"
+ },
+ "bonfill900674232": {
+  "hash": "fd923ad05f774b13",
+  "key": "dlg.bonfill.r_directives1",
+  "who": "bonfill"
+ },
+ "empleat124105356": {
+  "hash": "86bf772f0b08071c",
+  "key": "dlg.empleat.hola",
+  "who": "empleat"
+ },
+ "empleat1809896554": {
+  "hash": "9afe19f3190dff95",
+  "key": "dlg.empleat.agenda",
+  "who": "empleat"
+ },
+ "empleat190556052": {
+  "hash": "9aae785dbd4104b2",
+  "key": "dlg.empleat.oblit",
+  "who": "empleat"
+ },
+ "empleat2588725581": {
+  "hash": "328c1ac6c50125b0",
+  "key": "dlg.empleat.papers",
+  "who": "empleat"
+ },
+ "empleat294232904": {
+  "hash": "e6e4972ea2fd2834",
+  "key": "dlg.empleat.maleti",
+  "who": "empleat"
+ },
+ "empleat310258295": {
+  "hash": "b2d1553c304cea04",
+  "key": "dlg.empleat.llimona1",
+  "who": "empleat"
+ },
+ "empleat3861565233": {
+  "hash": "e2af267c9fb061d0",
+  "key": "dlg.empleat.adeu",
+  "who": "empleat"
+ },
+ "iri1003666276": {
+  "hash": "949246f3c1563532",
+  "key": "dlg.llibre.ok2",
+  "who": "iri"
+ },
+ "iri1003720844": {
+  "hash": "d35dcf3fe4fa86e5",
+  "key": "sala.bcmu_moll.tecnics.look",
+  "who": "iri"
+ },
+ "iri1005451953": {
+  "hash": "4b2b4841a82afe1f",
+  "key": "sala.aeroport_personal.teclat.oberta",
+  "who": "iri"
+ },
+ "iri1010322007": {
+  "hash": "a19050467145f298",
+  "key": "dlg.neta.opt.descansa",
+  "who": "iri"
+ },
+ "iri10176245": {
+  "hash": "20483b0851924cfd",
+  "key": "dlg.auricular.43",
+  "who": "iri"
+ },
+ "iri1025189476": {
+  "hash": "86d3d914c0866642",
+  "key": "dlg.aturada.ballester",
+  "who": "iri"
+ },
+ "iri1030645193": {
+  "hash": "5e4afc65375032dc",
+  "key": "sala.bcmu_escombraries.conducte.usa",
+  "who": "iri"
+ },
+ "iri1042121663": {
+  "hash": "00c8930ae99dc13f",
+  "key": "sala.pis_estudi.router.ja",
+  "who": "iri"
+ },
+ "iri1045219999": {
+  "hash": "5dfa6e3d8febe182",
+  "key": "sala.bcmu_moll.rius.look_aliada",
+  "who": "iri"
+ },
+ "iri1053205579": {
+  "hash": "100f17bd1c82a377",
+  "key": "sala.pis_estudi.router.falta.xa",
+  "who": "iri"
+ },
+ "iri1054937707": {
+  "hash": "eb7d51e690e1db19",
+  "key": "obj.cable_xarxa.look",
+  "who": "iri"
+ },
+ "iri1065640436": {
+  "hash": "de69d37811d4cd0b",
+  "key": "sala.pis_estudi.caixa.cable",
+  "who": "iri"
+ },
+ "iri1092390743": {
+  "hash": "ba9360b9bdf51ba3",
+  "key": "sala.bcmu_escombraries.llibre.demana_clau",
+  "who": "iri"
+ },
+ "iri1097217888": {
+  "hash": "5b6ca2f5d89664b3",
+  "key": "sala.pis_estudi.caixa.look_buida",
+  "who": "iri"
+ },
+ "iri11113503": {
+  "hash": "5048149057b147d6",
+  "key": "sala.bcmu_passadis.camera1.look2",
+  "who": "iri"
+ },
+ "iri1124320514": {
+  "hash": "f5f3e327bb27425d",
+  "key": "sala.pis_cuina.passaplats.cable2",
+  "who": "iri"
+ },
+ "iri1161158684": {
+  "hash": "17f9031d5f322adb",
+  "key": "sala.pis_estudi.pany3",
+  "who": "iri"
+ },
+ "iri1170476719": {
+  "hash": "09d61c04b42b3df7",
+  "key": "sala.pis_estudi.passaplats.res",
+  "who": "iri"
+ },
+ "iri1171775365": {
+  "hash": "5a1b4c0ec8473e2c",
+  "key": "sala.pis_estudi.ordinadors.look",
+  "who": "iri"
+ },
+ "iri1177217538": {
+  "hash": "872b0771db6a0806",
+  "key": "sala.pis_estudi.router.on.alimentacio_tinc",
+  "who": "iri"
+ },
+ "iri1177936303": {
+  "hash": "179de9f961cfc5a2",
+  "key": "sala.pis_estudi.pany2",
+  "who": "iri"
+ },
+ "iri1178452633": {
+  "hash": "f56d56dff1228ced",
+  "key": "sala.pis_estudi.router.repas",
+  "who": "iri"
+ },
+ "iri1194713922": {
+  "hash": "1169479a155d9ac8",
+  "key": "sala.pis_estudi.pany1",
+  "who": "iri"
+ },
+ "iri1195424147": {
+  "hash": "71df8d79785bf377",
+  "key": "sala.pis_estudi.finestra.obre",
+  "who": "iri"
+ },
+ "iri1198050669": {
+  "hash": "238113c51d320280",
+  "key": "sala.aeroport_personal.teclat.codi",
+  "who": "iri"
+ },
+ "iri1198348668": {
+  "hash": "fcc2d8699f89aa08",
+  "key": "ui.defecte.give.iri",
+  "who": "iri"
+ },
+ "iri121086048": {
+  "hash": "0921e9821bf9b559",
+  "key": "sala.bcmu_despatx.intro6_sense",
+  "who": "iri"
+ },
+ "iri1212565753": {
+  "hash": "fb7a34525683b2c8",
+  "key": "sala.aeroport_oficina.terminal.soler",
+  "who": "iri"
+ },
+ "iri1215420230": {
+  "hash": "b45aa410bcc8352d",
+  "key": "dlg.passaplats.opt.adeu",
+  "who": "iri"
+ },
+ "iri1216677656": {
+  "hash": "9734f55b7fbbfdd1",
+  "key": "sala.pis_estudi.router.altre",
+  "who": "iri"
+ },
+ "iri122699427": {
+  "hash": "53ffe94cac3b43f9",
+  "key": "sala.bcmu_passadis.camera1.look_tapada",
+  "who": "iri"
+ },
+ "iri123470776": {
+  "hash": "c868e1d301151517",
+  "key": "sala.bcmu_passadis.camera2.look",
+  "who": "iri"
+ },
+ "iri1234802174": {
+  "hash": "aa3094efdbce0de8",
+  "key": "sala.pis_estudi.router.falta.fx",
+  "who": "iri"
+ },
+ "iri1236577611": {
+  "hash": "b9e677a300e07d3c",
+  "key": "sala.pis_estudi.alimentacio.rev1",
+  "who": "iri"
+ },
+ "iri1244117101": {
+  "hash": "7d945c7d35e9ea0b",
+  "key": "obj.targeta.look.iri",
+  "who": "iri"
+ },
+ "iri1248560644": {
+  "hash": "b51d53836bdfcfc9",
+  "key": "dlg.rius.opt.targeta",
+  "who": "iri"
+ },
+ "iri1253694272": {
+  "hash": "a18b75895a6af97a",
+  "key": "sala.bcmu_escombraries.conducte.sense",
+  "who": "iri"
+ },
+ "iri1257506272": {
+  "hash": "360790dbf0a454f2",
+  "key": "sala.bcmu_passadis.neta.look_molles",
+  "who": "iri"
+ },
+ "iri1272752016": {
+  "hash": "3a56d58cd7c36cbe",
+  "key": "sala.bcmu_moll.intro6",
+  "who": "iri"
+ },
+ "iri1276341752": {
+  "hash": "04d3565e8009c415",
+  "key": "sala.aeroport_personal.teclat.sort",
+  "who": "iri"
+ },
+ "iri1278554629": {
+  "hash": "1eef6d352764b5ca",
+  "key": "sala.aeroport_personal.intro1_buscant",
+  "who": "iri"
+ },
+ "iri1281418455": {
+  "hash": "b9e677a300e07d3c",
+  "key": "sala.pis_estudi.fibra.rev1",
+  "who": "iri"
+ },
+ "iri1284625230": {
+  "hash": "4a0e5feee7e0f638",
+  "key": "sala.bcmu_escombraries.demana1",
+  "who": "iri"
+ },
+ "iri1290307006": {
+  "hash": "f4cbf5acc31e73ed",
+  "key": "sala.bcmu_escombraries.llibre.clau_abans",
+  "who": "iri"
+ },
+ "iri1300119980": {
+  "hash": "c854f370b9f6de2e",
+  "key": "sala.pis_estudi.diu.auricular1",
+  "who": "iri"
+ },
+ "iri1306307254": {
+  "hash": "3e241f137fa11f77",
+  "key": "sala.bcmu_moll.intro4",
+  "who": "iri"
+ },
+ "iri1307364671": {
+  "hash": "22776014aa4ac5e6",
+  "key": "sala.pis_estudi.diu.look_pizza",
+  "who": "iri"
+ },
+ "iri1312147969": {
+  "hash": "6a6b7791fbda4df0",
+  "key": "sala.bcmu_escombraries.panell.molles",
+  "who": "iri"
+ },
+ "iri1317703242": {
+  "hash": "f83b0fe7e276e001",
+  "key": "sala.bcmu_passadis.neta.ja_molles",
+  "who": "iri"
+ },
+ "iri1323154648": {
+  "hash": "be2e45aab0d5a8be",
+  "key": "sala.pis_estudi.router.estat.xarxa_ok",
+  "who": "iri"
+ },
+ "iri1323290699": {
+  "hash": "8b9c59bdf8dafa02",
+  "key": "sala.aeroport_terminal.intro2_mossegat",
+  "who": "iri"
+ },
+ "iri133122040": {
+  "hash": "cd9100b5e5cb26ba",
+  "key": "sala.bcmu_escombraries.tecleja3",
+  "who": "iri"
+ },
+ "iri1334373534": {
+  "hash": "32066a1374b921f1",
+  "key": "sala.bcmu_escombraries.panell.look_fet",
+  "who": "iri"
+ },
+ "iri1341073665": {
+  "hash": "c258529531140cae",
+  "key": "ui.defecte.open.iri",
+  "who": "iri"
+ },
+ "iri1348813471": {
+  "hash": "ce8e0149f1c743ff",
+  "key": "obj.cable_alimentacio.look.iri",
+  "who": "iri"
+ },
+ "iri1355048186": {
+  "hash": "fdbad18006391f6b",
+  "key": "sala.bcmu_passadis.camera1.desfa3",
+  "who": "iri"
+ },
+ "iri135740716": {
+  "hash": "67e63855a7d3276d",
+  "key": "sala.pis_estudi.caixa.look",
+  "who": "iri"
+ },
+ "iri1366988700": {
+  "hash": "f91cc67a2b240384",
+  "key": "sala.bcmu_escombraries.llibre.look_sync",
+  "who": "iri"
+ },
+ "iri1367379775": {
+  "hash": "7b5524c29d62f8df",
+  "key": "sala.pis_estudi.caixa.agafa",
+  "who": "iri"
+ },
+ "iri1368788279": {
+  "hash": "212aebda8385a07a",
+  "key": "sala.pis_cuina.porta.surt2",
+  "who": "iri"
+ },
+ "iri1383484829": {
+  "hash": "637fd7cabad8eea8",
+  "key": "sala.pis_estudi.router.on.diu_mossega2",
+  "who": "iri"
+ },
+ "iri1385800745": {
+  "hash": "0dfc14918248a840",
+  "key": "sala.pis_estudi.router.falta.fa",
+  "who": "iri"
+ },
+ "iri1393095021": {
+  "hash": "6155bba2a7928651",
+  "key": "sala.aeroport_oficina.porta.no",
+  "who": "iri"
+ },
+ "iri1402814675": {
+  "hash": "b38d357b71db0a70",
+  "key": "sala.pis_estudi.router.falta.a",
+  "who": "iri"
+ },
+ "iri1402903599": {
+  "hash": "3c32f968ac297c07",
+  "key": "sala.bcmu_passadis.ascensor.no",
+  "who": "iri"
+ },
+ "iri1416881752": {
+  "hash": "1d02c2002f0920fd",
+  "key": "sala.bcmu_escombraries.panell.fet",
+  "who": "iri"
+ },
+ "iri1427033260": {
+  "hash": "e153426df6b2d37e",
+  "key": "ui.defecte.give.iri.2",
+  "who": "iri"
+ },
+ "iri1427627671": {
+  "hash": "a9d8769740dd93ae",
+  "key": "sala.pis_estudi.diu.ocupat",
+  "who": "iri"
+ },
+ "iri1443810879": {
+  "hash": "690c7bda8c31dcb6",
+  "key": "ui.defecte.give.iri.3",
+  "who": "iri"
+ },
+ "iri1451512989": {
+  "hash": "b431fe3a8290d17e",
+  "key": "ui.defecte.push.iri",
+  "who": "iri"
+ },
+ "iri1470007598": {
+  "hash": "5aa6ba79a185c069",
+  "key": "ui.defecte.pull.iri.2",
+  "who": "iri"
+ },
+ "iri1472040196": {
+  "hash": "8f450ded1edfc82e",
+  "key": "ui.defecte.use",
+  "who": "iri"
+ },
+ "iri1476851307": {
+  "hash": "fbc5a8951f030b65",
+  "key": "tub.entrepa_suis.rep",
+  "who": "iri"
+ },
+ "iri1486702770": {
+  "hash": "3757e31bb99d2ee8",
+  "key": "sala.pis_estudi.router.falta.f",
+  "who": "iri"
+ },
+ "iri1486785217": {
+  "hash": "779845a81faf24a1",
+  "key": "ui.defecte.pull.iri.3",
+  "who": "iri"
+ },
+ "iri149899659": {
+  "hash": "8ca1d0b0a7f73fa0",
+  "key": "sala.bcmu_escombraries.tecleja2",
+  "who": "iri"
+ },
+ "iri1510692792": {
+  "hash": "dfe55eb938507631",
+  "key": "sala.bcmu_passadis.galleda.agafa",
+  "who": "iri"
+ },
+ "iri1517971109": {
+  "hash": "de8d8b6445b0095f",
+  "key": "sala.aeroport_personal.carro.look",
+  "who": "iri"
+ },
+ "iri1547530267": {
+  "hash": "53f9ac13f0c3bab3",
+  "key": "dlg.aturada.sense_compte",
+  "who": "iri"
+ },
+ "iri1556267806": {
+  "hash": "1b8f9b384fac2f2d",
+  "key": "sala.pis_estudi.diu.caixa1",
+  "who": "iri"
+ },
+ "iri1556359233": {
+  "hash": "f5c264386b28e74b",
+  "key": "sala.bcmu_moll.maquina.ja",
+  "who": "iri"
+ },
+ "iri1562592576": {
+  "hash": "e771765fa9adb115",
+  "key": "sala.pis_estudi.router.look_ok",
+  "who": "iri"
+ },
+ "iri1595150977": {
+  "hash": "868236d2d9da2639",
+  "key": "sala.pis_estudi.passaplats.vet_fora",
+  "who": "iri"
+ },
+ "iri1621026150": {
+  "hash": "f2b26e880cfb5c67",
+  "key": "sala.aeroport_personal.teclat.fora",
+  "who": "iri"
+ },
+ "iri1625445851": {
+  "hash": "a6c0916bd75bf812",
+  "key": "sala.bcmu_passadis.porta_vip.look",
+  "who": "iri"
+ },
+ "iri1657451878": {
+  "hash": "81eb491c4dd2257d",
+  "key": "ui.defecte.look.iri.2",
+  "who": "iri"
+ },
+ "iri1658512096": {
+  "hash": "0c899cb10fc30401",
+  "key": "dlg.llibre.opt.diners",
+  "who": "iri"
+ },
+ "iri166677278": {
+  "hash": "92248f921ae59a51",
+  "key": "sala.bcmu_escombraries.tecleja1",
+  "who": "iri"
+ },
+ "iri1670036350": {
+  "hash": "d1a099b9198fa0f2",
+  "key": "sala.bcmu_passadis.cartell.look",
+  "who": "iri"
+ },
+ "iri1674229497": {
+  "hash": "05df8a0273ab14e8",
+  "key": "ui.defecte.look.iri.3",
+  "who": "iri"
+ },
+ "iri1699531416": {
+  "hash": "bb7e403a13314fa0",
+  "key": "sala.pis_estudi.router.estat.alimentacio_ok",
+  "who": "iri"
+ },
+ "iri1699815636": {
+  "hash": "48931f172bc4e6e3",
+  "key": "sala.pis_estudi.router.sense",
+  "who": "iri"
+ },
+ "iri17045802": {
+  "hash": "114f8954b54d1c97",
+  "key": "dlg.aturada.pes2",
+  "who": "iri"
+ },
+ "iri1708723827": {
+  "hash": "9ab0e1e0a9ee481b",
+  "key": "sala.bcmu_escombraries.bosses.look",
+  "who": "iri"
+ },
+ "iri1715830462": {
+  "hash": "0e7c08fce2f069bb",
+  "key": "sala.bcmu_passadis.porta_escala.tancada",
+  "who": "iri"
+ },
+ "iri1728136289": {
+  "hash": "0b69bc7c4b44f1f8",
+  "key": "sala.bcmu_escombraries.conducte.look",
+  "who": "iri"
+ },
+ "iri1731468816": {
+  "hash": "f596fe371b5dc69c",
+  "key": "dlg.llibre.opt.rockefeller_any",
+  "who": "iri"
+ },
+ "iri1771099106": {
+  "hash": "ea1155f3e4505fa6",
+  "key": "dlg.trucada.resum6",
+  "who": "iri"
+ },
+ "iri1787876725": {
+  "hash": "1d03bbcdd51d8751",
+  "key": "dlg.trucada.resum7",
+  "who": "iri"
+ },
+ "iri1788699912": {
+  "hash": "5ce343905480db12",
+  "key": "sala.pis_estudi.router.falta.x",
+  "who": "iri"
+ },
+ "iri1794046492": {
+  "hash": "e3ec532c29c36dee",
+  "key": "sala.bcmu_escombraries.conducte.extintor3",
+  "who": "iri"
+ },
+ "iri1794111239": {
+  "hash": "3f71296b4da74f7d",
+  "key": "sala.aeroport_personal.teclat.look",
+  "who": "iri"
+ },
+ "iri1797369308": {
+  "hash": "41b4a5eee0b2aba5",
+  "key": "sala.bcmu_escombraries.llibre.look_virus",
+  "who": "iri"
+ },
+ "iri1817239735": {
+  "hash": "85be4d10a58aa992",
+  "key": "obj.auriculars.look.compartit",
+  "who": "iri"
+ },
+ "iri1822704096": {
+  "hash": "102942b3b97bd0a1",
+  "key": "sala.aeroport_oficina.terminal.reimprimir",
+  "who": "iri"
+ },
+ "iri1827601730": {
+  "hash": "b041e829ce418644",
+  "key": "sala.bcmu_escombraries.conducte.extintor1",
+  "who": "iri"
+ },
+ "iri1846325882": {
+  "hash": "801758d2a2ddcafc",
+  "key": "sala.pis_estudi.diu.look_dorm_pizza",
+  "who": "iri"
+ },
+ "iri1858539415": {
+  "hash": "3278217b047382ac",
+  "key": "dlg.diu.opt.gracies",
+  "who": "iri"
+ },
+ "iri1885198861": {
+  "hash": "fdbad18006391f6b",
+  "key": "sala.bcmu_passadis.camera2.desfa3",
+  "who": "iri"
+ },
+ "iri1892037029": {
+  "hash": "d93e1e804a485287",
+  "key": "obj.auriculars.look.mossegat",
+  "who": "iri"
+ },
+ "iri1892973534": {
+  "hash": "c6b8195d8569b444",
+  "key": "sala.bcmu_passadis.camera2.extintor",
+  "who": "iri"
+ },
+ "iri1931681399": {
+  "hash": "f418937368e663b4",
+  "key": "sala.pis_estudi.ordinadors.ja",
+  "who": "iri"
+ },
+ "iri1959224566": {
+  "hash": "bc95b0b01a37e6e8",
+  "key": "dlg.neta.opt.hores",
+  "who": "iri"
+ },
+ "iri1960222416": {
+  "hash": "9e4db2c038c84912",
+  "key": "sala.bcmu_passadis.escala.obre3",
+  "who": "iri"
+ },
+ "iri1962600003": {
+  "hash": "e31d62f328867e39",
+  "key": "obj.auriculars_boto.look.queda",
+  "who": "iri"
+ },
+ "iri1977900205": {
+  "hash": "5bb8927a42ac0487",
+  "key": "obj.clau_llibre.look.iri",
+  "who": "iri"
+ },
+ "iri1990510303": {
+  "hash": "7338f40c93a71780",
+  "key": "obj.auriculars_boto.look",
+  "who": "iri"
+ },
+ "iri1993777654": {
+  "hash": "9c890913d6f3dc4b",
+  "key": "sala.bcmu_passadis.escala.obre1",
+  "who": "iri"
+ },
+ "iri2007119752": {
+  "hash": "11c4a0e2ba3106fc",
+  "key": "sala.bcmu_escombraries.intro3",
+  "who": "iri"
+ },
+ "iri2011979307": {
+  "hash": "c63b32c7f6facd54",
+  "key": "dlg.llibre.mal_any2",
+  "who": "iri"
+ },
+ "iri20188921": {
+  "hash": "4bab41c8647b52d4",
+  "key": "ui.defecte",
+  "who": "iri"
+ },
+ "iri2019612901": {
+  "hash": "d717e9b87380b1d9",
+  "key": "tub.rep",
+  "who": "iri"
+ },
+ "iri2020911298": {
+  "hash": "f9d573a66701ad43",
+  "key": "final.iri1_repartit",
+  "who": "iri"
+ },
+ "iri2023897371": {
+  "hash": "71dacf5f0cb536e7",
+  "key": "sala.bcmu_escombraries.intro2",
+  "who": "iri"
+ },
+ "iri2024469691": {
+  "hash": "cff0de25e3868558",
+  "key": "sala.bcmu_escombraries.virus1",
+  "who": "iri"
+ },
+ "iri2025941173": {
+  "hash": "2cd758a4d0f864b0",
+  "key": "ui.defecte.pickUp.iri",
+  "who": "iri"
+ },
+ "iri2027306526": {
+  "hash": "8875a44cf4a60c3e",
+  "key": "tub.no_cal",
+  "who": "iri"
+ },
+ "iri2028061920": {
+  "hash": "d574c3c247fac0a0",
+  "key": "sala.pis_estudi.pizzes.obre",
+  "who": "iri"
+ },
+ "iri2033454392": {
+  "hash": "dbcbde49941084ac",
+  "key": "sala.pis_estudi.rev3c",
+  "who": "iri"
+ },
+ "iri2035097240": {
+  "hash": "085367ddf2b7233b",
+  "key": "dlg.trucada.hola2",
+  "who": "iri"
+ },
+ "iri2043789416": {
+  "hash": "d0a65fe386a3d0cd",
+  "key": "sala.pis_estudi.mossega.alimentacio",
+  "who": "iri"
+ },
+ "iri2048086261": {
+  "hash": "d557cd1862d9b3fe",
+  "key": "obj.factura.look",
+  "who": "iri"
+ },
+ "iri2057736403": {
+  "hash": "911f51f3ae265003",
+  "key": "ui.defecte.close",
+  "who": "iri"
+ },
+ "iri2058024929": {
+  "hash": "050e14e23aec73e4",
+  "key": "sala.bcmu_escombraries.virus3",
+  "who": "iri"
+ },
+ "iri2060888130": {
+  "hash": "4e36e4eda9786685",
+  "key": "sala.bcmu_passadis.escala.obre5",
+  "who": "iri"
+ },
+ "iri2074802548": {
+  "hash": "25b2a9d8e16e2753",
+  "key": "sala.bcmu_escombraries.virus4",
+  "who": "iri"
+ },
+ "iri2076608845": {
+  "hash": "de5dfdf90179397b",
+  "key": "sala.pis_estudi.router.falta.fxa",
+  "who": "iri"
+ },
+ "iri207847614": {
+  "hash": "08d5c40cc6a230ed",
+  "key": "sala.bcmu_passadis.extintor.look",
+  "who": "iri"
+ },
+ "iri2084395984": {
+  "hash": "212767cea915ee07",
+  "key": "sala.bcmu_passadis.camera2.cartell",
+  "who": "iri"
+ },
+ "iri2092810451": {
+  "hash": "19aa377140086ab0",
+  "key": "sala.bcmu_passadis.neta.look",
+  "who": "iri"
+ },
+ "iri210094187": {
+  "hash": "630da3d19e6fc599",
+  "key": "sala.pis_estudi.diu.look_auricular",
+  "who": "iri"
+ },
+ "iri2101529012": {
+  "hash": "518ae43a992a37ff",
+  "key": "dlg.diu.cables2",
+  "who": "iri"
+ },
+ "iri2107158122": {
+  "hash": "e034c2ff277af419",
+  "key": "sala.pis_estudi.ordinadors.sense2",
+  "who": "iri"
+ },
+ "iri2108357786": {
+  "hash": "fedbeb071637702b",
+  "key": "sala.bcmu_escombraries.virus6",
+  "who": "iri"
+ },
+ "iri2112859022": {
+  "hash": "b6ff45e227ab4c2c",
+  "key": "sala.pis_estudi.fibra.ja",
+  "who": "iri"
+ },
+ "iri2131969495": {
+  "hash": "2e24a5580e5205b4",
+  "key": "obj.auriculars.look.compartit_mossegat",
+  "who": "iri"
+ },
+ "iri2140124377": {
+  "hash": "ee77e18beacdeb93",
+  "key": "ui.defecte.open",
+  "who": "iri"
+ },
+ "iri2151225165": {
+  "hash": "8b0bc38e802d7545",
+  "key": "sala.bcmu_passadis.galleda.look",
+  "who": "iri"
+ },
+ "iri2153392467": {
+  "hash": "0ed93788fa510c29",
+  "key": "sala.bcmu_passadis.ascensor.look",
+  "who": "iri"
+ },
+ "iri2160092092": {
+  "hash": "09fa338bca44bc66",
+  "key": "sala.pis_estudi.router.look_2",
+  "who": "iri"
+ },
+ "iri2190722262": {
+  "hash": "74d06b2b5c76940e",
+  "key": "dlg.auricular.19",
+  "who": "iri"
+ },
+ "iri2199403976": {
+  "hash": "d815ea7e10e49724",
+  "key": "sala.bcmu_escombraries.llibre.soroll",
+  "who": "iri"
+ },
+ "iri2207499881": {
+  "hash": "a7519ed1b84a988c",
+  "key": "dlg.auricular.18",
+  "who": "iri"
+ },
+ "iri2210424949": {
+  "hash": "c4c1708e40a800e8",
+  "key": "sala.pis_estudi.router.look_1",
+  "who": "iri"
+ },
+ "iri2216254796": {
+  "hash": "2057b0f343637f6e",
+  "key": "sala.bcmu_escombraries.tecleja_ok2",
+  "who": "iri"
+ },
+ "iri222692947": {
+  "hash": "d01dc9b042a9b435",
+  "key": "sala.pis_estudi.router.on.diu_lliure",
+  "who": "iri"
+ },
+ "iri2228257102": {
+  "hash": "220e7afaab1eed89",
+  "key": "sala.aeroport_oficina.impressora.look",
+  "who": "iri"
+ },
+ "iri2244301918": {
+  "hash": "261245d68ef553b0",
+  "key": "sala.bcmu_escombraries.llibre.clau6",
+  "who": "iri"
+ },
+ "iri2267608960": {
+  "hash": "e2fbb3861cf39940",
+  "key": "dlg.auricular.8",
+  "who": "iri"
+ },
+ "iri2269580784": {
+  "hash": "210a6377d37c56b4",
+  "key": "sala.pis_estudi.fibra.look_distret",
+  "who": "iri"
+ },
+ "iri2272570977": {
+  "hash": "1238cdf3793395aa",
+  "key": "dlg.neta.hores2",
+  "who": "iri"
+ },
+ "iri2284386579": {
+  "hash": "8e81055cddc1fd85",
+  "key": "dlg.auricular.9",
+  "who": "iri"
+ },
+ "iri2291387976": {
+  "hash": "bf8a89a059500bc0",
+  "key": "dlg.auricular.13",
+  "who": "iri"
+ },
+ "iri2294634775": {
+  "hash": "4090edee9f5eed5d",
+  "key": "sala.bcmu_escombraries.llibre.clau1",
+  "who": "iri"
+ },
+ "iri2297933878": {
+  "hash": "0f8b66e4fa563aa1",
+  "key": "sala.aeroport_personal.con.look",
+  "who": "iri"
+ },
+ "iri2308165595": {
+  "hash": "d875aa4f72d7df4b",
+  "key": "dlg.auricular.12",
+  "who": "iri"
+ },
+ "iri2311705589": {
+  "hash": "dfcd1f5dbc5607ef",
+  "key": "sala.pis_estudi.router.on.fibra",
+  "who": "iri"
+ },
+ "iri2324943214": {
+  "hash": "ac6aaf4444bea8e2",
+  "key": "dlg.auricular.11",
+  "who": "iri"
+ },
+ "iri2328190013": {
+  "hash": "8bec2182eaa29625",
+  "key": "sala.bcmu_escombraries.llibre.clau3",
+  "who": "iri"
+ },
+ "iri2329121787": {
+  "hash": "005a2be2dd743032",
+  "key": "sala.aeroport_oficina.impressora.look_imp",
+  "who": "iri"
+ },
+ "iri2330484546": {
+  "hash": "825a1bf6aeee13bd",
+  "key": "sala.bcmu_escombraries.panell.no",
+  "who": "iri"
+ },
+ "iri2341720833": {
+  "hash": "87e9c9444ea9791a",
+  "key": "dlg.auricular.10",
+  "who": "iri"
+ },
+ "iri2345012293": {
+  "hash": "83dd0aab4356c1a9",
+  "key": "obj.entrepa_suis.look.iri",
+  "who": "iri"
+ },
+ "iri2356305943": {
+  "hash": "df212ef2f26cdeb9",
+  "key": "sala.bcmu_moll.ascensor.look",
+  "who": "iri"
+ },
+ "iri2358498452": {
+  "hash": "2255f43296c05969",
+  "key": "dlg.auricular.17",
+  "who": "iri"
+ },
+ "iri2365130393": {
+  "hash": "9dbac5ada47f2610",
+  "key": "sala.pis_cuina.porta.auricular2",
+  "who": "iri"
+ },
+ "iri2370666468": {
+  "hash": "04e60d26a0bacfe9",
+  "key": "ui.defecte.use.iri",
+  "who": "iri"
+ },
+ "iri2375276071": {
+  "hash": "2101d4e987c12144",
+  "key": "dlg.auricular.16",
+  "who": "iri"
+ },
+ "iri2375423166": {
+  "hash": "3d4e105e1b2e6166",
+  "key": "dlg.auricular.24",
+  "who": "iri"
+ },
+ "iri2382681415": {
+  "hash": "5d963b63220f2bd7",
+  "key": "sala.bcmu_escombraries.tub.look",
+  "who": "iri"
+ },
+ "iri2392053690": {
+  "hash": "12a2ccba784bb43f",
+  "key": "dlg.auricular.15",
+  "who": "iri"
+ },
+ "iri2392462526": {
+  "hash": "e9b3f3dcddf37b04",
+  "key": "sala.pis_estudi.router.falta.diu",
+  "who": "iri"
+ },
+ "iri2408831309": {
+  "hash": "a6cc55430e2e2718",
+  "key": "dlg.auricular.14",
+  "who": "iri"
+ },
+ "iri2408978404": {
+  "hash": "e874e0737cf6bcfe",
+  "key": "dlg.auricular.22",
+  "who": "iri"
+ },
+ "iri2418607531": {
+  "hash": "c9c816c1506a4459",
+  "key": "dlg.auricular.1",
+  "who": "iri"
+ },
+ "iri242202051": {
+  "hash": "6d5af198a07012fd",
+  "key": "sala.pis_estudi.router.on.diu_distret",
+  "who": "iri"
+ },
+ "iri2425756023": {
+  "hash": "3332b5c2df5e4faa",
+  "key": "dlg.auricular.23",
+  "who": "iri"
+ },
+ "iri2426372636": {
+  "hash": "bf3bc1c1f131ee05",
+  "key": "sala.aeroport_personal.teclat.plora",
+  "who": "iri"
+ },
+ "iri2427869255": {
+  "hash": "942d854e301f007d",
+  "key": "sala.bcmu_moll.furgonetes.look",
+  "who": "iri"
+ },
+ "iri2429773056": {
+  "hash": "a0912ce11bec2e72",
+  "key": "sala.bcmu_escombraries.panell.horari4",
+  "who": "iri"
+ },
+ "iri2432227299": {
+  "hash": "f4b67a6f72593854",
+  "key": "obj.compte_nomines.look.iri",
+  "who": "iri"
+ },
+ "iri2435385150": {
+  "hash": "9dfeb945cf8eb5a4",
+  "key": "dlg.auricular.2",
+  "who": "iri"
+ },
+ "iri2441274564": {
+  "hash": "c96bcfefc2d2fc00",
+  "key": "sala.bcmu_escombraries.porta.look",
+  "who": "iri"
+ },
+ "iri2442533642": {
+  "hash": "af832dffa92c9001",
+  "key": "dlg.auricular.20",
+  "who": "iri"
+ },
+ "iri2447179020": {
+  "hash": "d5126a49daf703d8",
+  "key": "sala.pis_estudi.diu.pizza1",
+  "who": "iri"
+ },
+ "iri2449131055": {
+  "hash": "fa6dfc806b4c87c9",
+  "key": "dlg.rius.opt.mobil",
+  "who": "iri"
+ },
+ "iri2452162769": {
+  "hash": "535badc966f72ef5",
+  "key": "dlg.auricular.3",
+  "who": "iri"
+ },
+ "iri2453483247": {
+  "hash": "a0c9b2bc99727213",
+  "key": "sala.pis_estudi.rev7b",
+  "who": "iri"
+ },
+ "iri2459311261": {
+  "hash": "6ceb6c5d9cf127d7",
+  "key": "dlg.auricular.21",
+  "who": "iri"
+ },
+ "iri2468940388": {
+  "hash": "86035a99ebf4cb72",
+  "key": "dlg.auricular.4",
+  "who": "iri"
+ },
+ "iri2485718007": {
+  "hash": "a9890e272ee30437",
+  "key": "dlg.auricular.5",
+  "who": "iri"
+ },
+ "iri249627109": {
+  "hash": "c6b8195d8569b444",
+  "key": "sala.bcmu_passadis.camera1.extintor",
+  "who": "iri"
+ },
+ "iri2502495626": {
+  "hash": "7175886abdf5d520",
+  "key": "dlg.auricular.6",
+  "who": "iri"
+ },
+ "iri2513661151": {
+  "hash": "5251668aa9dcc50e",
+  "key": "sala.bcmu_escombraries.panell.horari1",
+  "who": "iri"
+ },
+ "iri2519273245": {
+  "hash": "e3e2aee5099a6b97",
+  "key": "dlg.auricular.7",
+  "who": "iri"
+ },
+ "iri2549137746": {
+  "hash": "1e6980b65e5331d0",
+  "key": "sala.pis_estudi.fibra.connecta",
+  "who": "iri"
+ },
+ "iri2558208774": {
+  "hash": "146140b583686578",
+  "key": "sala.bcmu_passadis.porta_neteja.robot",
+  "who": "iri"
+ },
+ "iri2578513200": {
+  "hash": "a7c8e65f7ff87ee8",
+  "key": "sala.aeroport_oficina.impressora.va",
+  "who": "iri"
+ },
+ "iri2598319501": {
+  "hash": "6163c0b114120ce3",
+  "key": "sala.bcmu_escombraries.llibre.sense_vet",
+  "who": "iri"
+ },
+ "iri2603965380": {
+  "hash": "0c9a088739f7a3cd",
+  "key": "sala.bcmu_vestibul.intro2",
+  "who": "iri"
+ },
+ "iri2635471212": {
+  "hash": "071f957946f7e417",
+  "key": "obj.auriculars.look.iri",
+  "who": "iri"
+ },
+ "iri2649901697": {
+  "hash": "959266a5ed51a1e2",
+  "key": "sala.bcmu_escombraries.conducte.look_llesta",
+  "who": "iri"
+ },
+ "iri2679339798": {
+  "hash": "323491cdffe28667",
+  "key": "sala.bcmu_escombraries.llibre.look_clau",
+  "who": "iri"
+ },
+ "iri2734002614": {
+  "hash": "c2598e79b1edb81c",
+  "key": "dlg.passaplats.opt.cable",
+  "who": "iri"
+ },
+ "iri2777129037": {
+  "hash": "737ced8b9b05681b",
+  "key": "sala.bcmu_passadis.camera2.galleda2",
+  "who": "iri"
+ },
+ "iri2783374963": {
+  "hash": "de1dcbdf9f6d8034",
+  "key": "ui.defecte.close.iri",
+  "who": "iri"
+ },
+ "iri27891122": {
+  "hash": "fa8257127757cdf7",
+  "key": "sala.bcmu_passadis.camera1.look1",
+  "who": "iri"
+ },
+ "iri2801002197": {
+  "hash": "6494ce0e6edd7927",
+  "key": "obj.caixa_cartro.look",
+  "who": "iri"
+ },
+ "iri2808588890": {
+  "hash": "45394b7d1141cde3",
+  "key": "dlg.aturada.opt.repartir",
+  "who": "iri"
+ },
+ "iri2822213206": {
+  "hash": "c42d4d742b83a3fe",
+  "key": "ui.defecte.pull.iri",
+  "who": "iri"
+ },
+ "iri2824790021": {
+  "hash": "ac52612d0e83791b",
+  "key": "sala.bcmu_contenidor.cau3",
+  "who": "iri"
+ },
+ "iri2831710482": {
+  "hash": "9752f97891948ac4",
+  "key": "sala.pis_estudi.diu.dorm_parla",
+  "who": "iri"
+ },
+ "iri2833830324": {
+  "hash": "72a01926d76deffa",
+  "key": "sala.pis_estudi.passaplats.look",
+  "who": "iri"
+ },
+ "iri2848264907": {
+  "hash": "b9e677a300e07d3c",
+  "key": "sala.pis_estudi.xarxa.rev1",
+  "who": "iri"
+ },
+ "iri2851443650": {
+  "hash": "a7acf207862395e8",
+  "key": "sala.bcmu_passadis.porta_neteja.entra",
+  "who": "iri"
+ },
+ "iri2852804708": {
+  "hash": "40e0372cc19dc931",
+  "key": "sala.bcmu_passadis.tub.look",
+  "who": "iri"
+ },
+ "iri2854815793": {
+  "hash": "7e3bcb41b8f463a7",
+  "key": "sala.bcmu_passadis.extintor.agafa",
+  "who": "iri"
+ },
+ "iri2855451199": {
+  "hash": "45baaffb85ea5e7d",
+  "key": "dlg.rius.cafe5",
+  "who": "iri"
+ },
+ "iri2861695196": {
+  "hash": "4072ea9b47e00594",
+  "key": "sala.pis_estudi.ordinadors.espera",
+  "who": "iri"
+ },
+ "iri2868883491": {
+  "hash": "dd89d741259871a4",
+  "key": "sala.aeroport_terminal.intro2",
+  "who": "iri"
+ },
+ "iri2894737879": {
+  "hash": "35d6bfbd189a4356",
+  "key": "sala.pis_estudi.router.look0",
+  "who": "iri"
+ },
+ "iri2895798529": {
+  "hash": "1c76d1b27806cebf",
+  "key": "sala.pis_cuina.tonyina.2",
+  "who": "iri"
+ },
+ "iri2902207878": {
+  "hash": "b45aa410bcc8352d",
+  "key": "dlg.diu.opt.adeu",
+  "who": "iri"
+ },
+ "iri2906873636": {
+  "hash": "8cc8e1ef646176fb",
+  "key": "ui.defecte.use.iri.2",
+  "who": "iri"
+ },
+ "iri2923651255": {
+  "hash": "3677fb4e63ea3a6b",
+  "key": "ui.defecte.use.iri.3",
+  "who": "iri"
+ },
+ "iri2925637450": {
+  "hash": "b7c25ee5907aa104",
+  "key": "sala.pis_estudi.diu.look_dorm_auricular",
+  "who": "iri"
+ },
+ "iri2932111773": {
+  "hash": "e57a80b5ae06d1e4",
+  "key": "sala.bcmu_escombraries.conducte.escala",
+  "who": "iri"
+ },
+ "iri2940376026": {
+  "hash": "c6dc4c410dac7e02",
+  "key": "dlg.rius.opt.arreglar",
+  "who": "iri"
+ },
+ "iri2947026425": {
+  "hash": "ccb1b9e3f341b71e",
+  "key": "sala.pis_estudi.router.on.alimentacio_cafetera",
+  "who": "iri"
+ },
+ "iri2969549205": {
+  "hash": "260731e2139a1e0b",
+  "key": "sala.aeroport_terminal.intro4",
+  "who": "iri"
+ },
+ "iri2970220604": {
+  "hash": "c24bd6b9088824bb",
+  "key": "ui.defecte.close.iri.3",
+  "who": "iri"
+ },
+ "iri2986961483": {
+  "hash": "3b30f99638828c47",
+  "key": "tub.entrepa_ballester.rep",
+  "who": "iri"
+ },
+ "iri2986998223": {
+  "hash": "cf5f6f1ac53af305",
+  "key": "ui.defecte.close.iri.2",
+  "who": "iri"
+ },
+ "iri3005469279": {
+  "hash": "2818b431f851b83d",
+  "key": "dlg.diu.opt.cables",
+  "who": "iri"
+ },
+ "iri3018582089": {
+  "hash": "a4c035116ac255ef",
+  "key": "sala.bcmu_despatx.intro6",
+  "who": "iri"
+ },
+ "iri3026695937": {
+  "hash": "884531ea06bf21ec",
+  "key": "sala.aeroport_personal.vigilant.parla",
+  "who": "iri"
+ },
+ "iri303425651": {
+  "hash": "9ccc29fa5cdd8385",
+  "key": "sala.pis_cuina.passaplats.pizza2",
+  "who": "iri"
+ },
+ "iri3061788099": {
+  "hash": "5512d5ab74352a7f",
+  "key": "dlg.rius.targeta2",
+  "who": "iri"
+ },
+ "iri3069381939": {
+  "hash": "3889fbc14608f429",
+  "key": "sala.avio.vestit1",
+  "who": "iri"
+ },
+ "iri3076788918": {
+  "hash": "2818b26396878535",
+  "key": "ui.defecte.pickUp.iri.3",
+  "who": "iri"
+ },
+ "iri3093566537": {
+  "hash": "337a1e54101a1fc6",
+  "key": "ui.defecte.pickUp.iri.2",
+  "who": "iri"
+ },
+ "iri3102937177": {
+  "hash": "74ce187bfd58ab47",
+  "key": "sala.avio.vestit3",
+  "who": "iri"
+ },
+ "iri3118259685": {
+  "hash": "32630cdaef92a31f",
+  "key": "sala.bcmu_passadis.neta.look_codi",
+  "who": "iri"
+ },
+ "iri3137513370": {
+  "hash": "08d5c40cc6a230ed",
+  "key": "obj.extintor.look",
+  "who": "iri"
+ },
+ "iri3139342721": {
+  "hash": "6b4b8e841ae14016",
+  "key": "dlg.rius.arreglar4",
+  "who": "iri"
+ },
+ "iri3149658423": {
+  "hash": "141ddfc2dc3190e6",
+  "key": "sala.pis_estudi.fibra.look_ok",
+  "who": "iri"
+ },
+ "iri3155530843": {
+  "hash": "55c2efe07df6105a",
+  "key": "dlg.rius.opt.adeu",
+  "who": "iri"
+ },
+ "iri3156711908": {
+  "hash": "6bb9ab1dfc73b7c8",
+  "key": "sala.pis_estudi.mossega.xarxa",
+  "who": "iri"
+ },
+ "iri3161297579": {
+  "hash": "78225bcb68fd2cc8",
+  "key": "dlg.llibre.pista_tot",
+  "who": "iri"
+ },
+ "iri316151946": {
+  "hash": "3a6191429dd2ef78",
+  "key": "sala.bcmu_escombraries.llibre.codi1_altra",
+  "who": "iri"
+ },
+ "iri3166228870": {
+  "hash": "578ca083637f11b0",
+  "key": "dlg.aturada.zero8",
+  "who": "iri"
+ },
+ "iri3169462944": {
+  "hash": "802f219507dc2081",
+  "key": "sala.pis_estudi.fibra.look",
+  "who": "iri"
+ },
+ "iri3172897959": {
+  "hash": "52704758171ebd63",
+  "key": "dlg.rius.arreglar2",
+  "who": "iri"
+ },
+ "iri3174990304": {
+  "hash": "d37acf9c806d8f09",
+  "key": "sala.bcmu_escombraries.panell.mobil",
+  "who": "iri"
+ },
+ "iri3175821338": {
+  "hash": "d6a5aee41de85615",
+  "key": "sala.aeroport_personal.intro1",
+  "who": "iri"
+ },
+ "iri3185019463": {
+  "hash": "904944a3794d3fdc",
+  "key": "sala.bcmu_passadis.escala.plena",
+  "who": "iri"
+ },
+ "iri3189636846": {
+  "hash": "a492d4d59abe8585",
+  "key": "sala.pis_estudi.paperera.look",
+  "who": "iri"
+ },
+ "iri3211498369": {
+  "hash": "a7317354661f1b6b",
+  "key": "sala.bcmu_passadis.porta_neteja.look",
+  "who": "iri"
+ },
+ "iri3257876242": {
+  "hash": "10d1acad61259c6b",
+  "key": "sala.pis_estudi.router.on.xarxa_tinc",
+  "who": "iri"
+ },
+ "iri3266894584": {
+  "hash": "240a0cd913a21d19",
+  "key": "dlg.aturada.zero2",
+  "who": "iri"
+ },
+ "iri3267523689": {
+  "hash": "e4d2e700cfc775ea",
+  "key": "sala.bcmu_escombraries.conducte.llesta",
+  "who": "iri"
+ },
+ "iri3303138340": {
+  "hash": "89f3c2de57e528f4",
+  "key": "sala.aeroport_personal.vigilant.look",
+  "who": "iri"
+ },
+ "iri3315250810": {
+  "hash": "6c0bfb7b04a7e4f0",
+  "key": "ui.defecte.talkTo.iri.2",
+  "who": "iri"
+ },
+ "iri3317013680": {
+  "hash": "3146b45f2d31837e",
+  "key": "sala.pis_estudi.trucada.rebost",
+  "who": "iri"
+ },
+ "iri3318057796": {
+  "hash": "92f943f7e79ffc70",
+  "key": "dlg.passaplats.pizza2",
+  "who": "iri"
+ },
+ "iri3322780708": {
+  "hash": "0143a884a7c1f231",
+  "key": "final.iri3",
+  "who": "iri"
+ },
+ "iri3332028429": {
+  "hash": "e36ca7ef486031ee",
+  "key": "ui.defecte.talkTo.iri.3",
+  "who": "iri"
+ },
+ "iri3334005060": {
+  "hash": "338434fab1562706",
+  "key": "dlg.aturada.zero6",
+  "who": "iri"
+ },
+ "iri3339558327": {
+  "hash": "91655919e2cd7bd4",
+  "key": "final.iri2",
+  "who": "iri"
+ },
+ "iri3344199480": {
+  "hash": "38e4f095fe6ba5fe",
+  "key": "sala.aeroport_oficina.porta.surt",
+  "who": "iri"
+ },
+ "iri3356335946": {
+  "hash": "a866c9f9207c00dd",
+  "key": "final.iri1",
+  "who": "iri"
+ },
+ "iri3367560298": {
+  "hash": "1d97d6c95c857858",
+  "key": "dlg.aturada.zero4",
+  "who": "iri"
+ },
+ "iri3370981769": {
+  "hash": "a000c70622dd804e",
+  "key": "dlg.aturada.rius",
+  "who": "iri"
+ },
+ "iri3404589473": {
+  "hash": "068a82d6acfe2365",
+  "key": "sala.aeroport_oficina.impressora.agafa",
+  "who": "iri"
+ },
+ "iri3407799161": {
+  "hash": "8fed4b1e0ef261c8",
+  "key": "sala.bcmu_passadis.ascensor.buscada",
+  "who": "iri"
+ },
+ "iri3410843281": {
+  "hash": "435320445e5d934b",
+  "key": "obj.galleda.look",
+  "who": "iri"
+ },
+ "iri3416578563": {
+  "hash": "edf44fb7816f2df0",
+  "key": "sala.pis_estudi.intro8",
+  "who": "iri"
+ },
+ "iri3435060810": {
+  "hash": "552f7b1e37b0790b",
+  "key": "sala.pis_estudi.router.alimentacio",
+  "who": "iri"
+ },
+ "iri3459835334": {
+  "hash": "a1409de3ea82e2d6",
+  "key": "sala.bcmu_vestibul.retrat.iri",
+  "who": "iri"
+ },
+ "iri3534021896": {
+  "hash": "05461199b532c34d",
+  "key": "sala.pis_estudi.intro1",
+  "who": "iri"
+ },
+ "iri3541454035": {
+  "hash": "567d27375ab79c9f",
+  "key": "sala.bcmu_moll.maquina.usa",
+  "who": "iri"
+ },
+ "iri3550548951": {
+  "hash": "33e5711db919e6d4",
+  "key": "obj.pizza.look.iri",
+  "who": "iri"
+ },
+ "iri355677971": {
+  "hash": "26789bb626d84e2f",
+  "key": "sala.bcmu_escombraries.llibre.codi1",
+  "who": "iri"
+ },
+ "iri3556887885": {
+  "hash": "3e0a07e6ec5b846d",
+  "key": "sala.bcmu_escombraries.conducte.neta3",
+  "who": "iri"
+ },
+ "iri3562914332": {
+  "hash": "35f33cdcb6083340",
+  "key": "sala.pis_estudi.ordinadors.sense",
+  "who": "iri"
+ },
+ "iri3569143131": {
+  "hash": "defddf76f8074850",
+  "key": "sala.pis_estudi.passaplats.obre",
+  "who": "iri"
+ },
+ "iri3583310251": {
+  "hash": "e7c55b58aa862728",
+  "key": "sala.aeroport_personal.tauler.look",
+  "who": "iri"
+ },
+ "iri3584354753": {
+  "hash": "5b535000c9083087",
+  "key": "sala.pis_estudi.intro2",
+  "who": "iri"
+ },
+ "iri3592869657": {
+  "hash": "e04bd628906a1819",
+  "key": "sala.pis_estudi.rev9",
+  "who": "iri"
+ },
+ "iri3602305646": {
+  "hash": "7c488a225ec33e77",
+  "key": "ui.defecte.pull",
+  "who": "iri"
+ },
+ "iri360549782": {
+  "hash": "3a9a1e2e1d3b4c01",
+  "key": "tub.no_hi_cap",
+  "who": "iri"
+ },
+ "iri3610787745": {
+  "hash": "259bcf8d868f969a",
+  "key": "dlg.passaplats.opt.marcel",
+  "who": "iri"
+ },
+ "iri3616952482": {
+  "hash": "68f4c6c0feef2b3b",
+  "key": "sala.pis_estudi.router.on.xarxa_caixa",
+  "who": "iri"
+ },
+ "iri3617909991": {
+  "hash": "f729bc2088cd7c56",
+  "key": "sala.pis_estudi.intro4",
+  "who": "iri"
+ },
+ "iri3632525829": {
+  "hash": "a8a70394189f46da",
+  "key": "dlg.llibre.opt.rockefeller",
+  "who": "iri"
+ },
+ "iri3634687610": {
+  "hash": "d1e9810cd96f90d7",
+  "key": "sala.pis_estudi.intro7",
+  "who": "iri"
+ },
+ "iri3651465229": {
+  "hash": "f78f12ce39eb9a8d",
+  "key": "sala.pis_estudi.intro6",
+  "who": "iri"
+ },
+ "iri3668539390": {
+  "hash": "bb9c6a4b2b28bfa2",
+  "key": "sala.bcmu_escombraries.panell.look",
+  "who": "iri"
+ },
+ "iri3676757752": {
+  "hash": "2f0d250c6d5b0f51",
+  "key": "sala.pis_estudi.rev2",
+  "who": "iri"
+ },
+ "iri3693535371": {
+  "hash": "7dfdc9017f9c2791",
+  "key": "sala.pis_estudi.rev3",
+  "who": "iri"
+ },
+ "iri3695332181": {
+  "hash": "38f39e3496995306",
+  "key": "dlg.passaplats.opt.pizza",
+  "who": "iri"
+ },
+ "iri3702235885": {
+  "hash": "7c488a225ec33e77",
+  "key": "ui.defecte.push",
+  "who": "iri"
+ },
+ "iri3704494276": {
+  "hash": "ce395d85590e2518",
+  "key": "sala.bcmu_escombraries.tub.obre",
+  "who": "iri"
+ },
+ "iri372455590": {
+  "hash": "0671af4133f7efd0",
+  "key": "sala.bcmu_escombraries.llibre.codi2",
+  "who": "iri"
+ },
+ "iri3727423352": {
+  "hash": "cdc1ac34e76d60e6",
+  "key": "tub.entrepa.rep",
+  "who": "iri"
+ },
+ "iri3729135148": {
+  "hash": "0e3d1f798622b72c",
+  "key": "sala.bcmu_passadis.neta.ja_descansa",
+  "who": "iri"
+ },
+ "iri3743868228": {
+  "hash": "52e5e2b696d2ce74",
+  "key": "sala.pis_estudi.rev6",
+  "who": "iri"
+ },
+ "iri3749649420": {
+  "hash": "66b9264acaf0b1e8",
+  "key": "sala.pis_estudi.router.estat.fibra_ok",
+  "who": "iri"
+ },
+ "iri3749682116": {
+  "hash": "691b5740638374a1",
+  "key": "sala.bcmu_moll.furgonetes.obre",
+  "who": "iri"
+ },
+ "iri3754130595": {
+  "hash": "baa761b4b1504489",
+  "key": "sala.bcmu_passadis.intro3",
+  "who": "iri"
+ },
+ "iri3755572609": {
+  "hash": "20f343ad6c15bad6",
+  "key": "dlg.aturada.fi2",
+  "who": "iri"
+ },
+ "iri3759538250": {
+  "hash": "825e850aafda17bf",
+  "key": "ui.defecte.open.iri.3",
+  "who": "iri"
+ },
+ "iri3761888742": {
+  "hash": "13543381c16e5f0f",
+  "key": "dlg.neta.opt.adeu",
+  "who": "iri"
+ },
+ "iri3763437308": {
+  "hash": "8cbfe2add948d9b5",
+  "key": "sala.pis_estudi.finestra.look",
+  "who": "iri"
+ },
+ "iri3772350228": {
+  "hash": "b931198311ee7020",
+  "key": "dlg.aturada.fi5",
+  "who": "iri"
+ },
+ "iri3776315869": {
+  "hash": "4f6cabe275d69a8f",
+  "key": "ui.defecte.open.iri.2",
+  "who": "iri"
+ },
+ "iri3777423466": {
+  "hash": "6bd3b683de9921b2",
+  "key": "sala.pis_estudi.rev4",
+  "who": "iri"
+ },
+ "iri3794201085": {
+  "hash": "91151d0b1e3e513f",
+  "key": "sala.pis_estudi.rev5",
+  "who": "iri"
+ },
+ "iri3795866167": {
+  "hash": "959f4f244681f08a",
+  "key": "dlg.trucada.contrasenya",
+  "who": "iri"
+ },
+ "iri3800690103": {
+  "hash": "3c30fc07a7b3d632",
+  "key": "sala.aeroport_oficina.terminal.look",
+  "who": "iri"
+ },
+ "iri3802218668": {
+  "hash": "3c5b156e2d709427",
+  "key": "ui.defecte.give",
+  "who": "iri"
+ },
+ "iri3807948746": {
+  "hash": "768fb8ca4c8a7570",
+  "key": "ui.defecte.talkTo.iri",
+  "who": "iri"
+ },
+ "iri3812526329": {
+  "hash": "5ef3b2f8401bbdb1",
+  "key": "sala.pis_estudi.matalas.look",
+  "who": "iri"
+ },
+ "iri3813501079": {
+  "hash": "691fc0eb29a3a29c",
+  "key": "obj.acreditacio.look",
+  "who": "iri"
+ },
+ "iri3821525171": {
+  "hash": "841b0502b39b7668",
+  "key": "sala.pis_estudi.diu.boto",
+  "who": "iri"
+ },
+ "iri3823130534": {
+  "hash": "f8fbf5f386b27ab1",
+  "key": "sala.pis_estudi.router.estat.xarxa_falta",
+  "who": "iri"
+ },
+ "iri3842085852": {
+  "hash": "6d2ad3f12351200a",
+  "key": "sala.pis_estudi.diu.look_dorm_caixa",
+  "who": "iri"
+ },
+ "iri385380838": {
+  "hash": "607ba141ce7f2993",
+  "key": "sala.bcmu_contenidor.intro3",
+  "who": "iri"
+ },
+ "iri3862864072": {
+  "hash": "68ee26a5ad27eb8e",
+  "key": "sala.bcmu_passadis.camera1.galleda",
+  "who": "iri"
+ },
+ "iri386790763": {
+  "hash": "2a5842075be6ba5d",
+  "key": "sala.aeroport_oficina.terminal.llista2",
+  "who": "iri"
+ },
+ "iri3884905501": {
+  "hash": "1937d952c3d49acd",
+  "key": "dlg.llibre.opt.sostenibilitat",
+  "who": "iri"
+ },
+ "iri389233209": {
+  "hash": "91da9df6aa594f04",
+  "key": "sala.bcmu_escombraries.llibre.codi3",
+  "who": "iri"
+ },
+ "iri3894560336": {
+  "hash": "04d7f84205354435",
+  "key": "obj.entrepa.look.iri",
+  "who": "iri"
+ },
+ "iri3897252181": {
+  "hash": "86c3b24558067c4b",
+  "key": "sala.aeroport_oficina.porta.look",
+  "who": "iri"
+ },
+ "iri3911399513": {
+  "hash": "2b048bc55d0adc1c",
+  "key": "sala.aeroport_oficina.terminal.ja",
+  "who": "iri"
+ },
+ "iri3919829350": {
+  "hash": "74f1bb9168d6355e",
+  "key": "sala.pis_estudi.router.estat.alimentacio_falta",
+  "who": "iri"
+ },
+ "iri393429604": {
+  "hash": "c60ab603cc7b9434",
+  "key": "dlg.trucada.robot",
+  "who": "iri"
+ },
+ "iri3937017321": {
+  "hash": "8da9af40b3f6d6d1",
+  "key": "sala.pis_estudi.prestatgeria.look",
+  "who": "iri"
+ },
+ "iri3949972022": {
+  "hash": "b12687d9da3c43ff",
+  "key": "sala.bcmu_escombraries.llibre.look",
+  "who": "iri"
+ },
+ "iri3963094715": {
+  "hash": "e5e5a4e666256275",
+  "key": "sala.bcmu_escombraries.llibre.espera",
+  "who": "iri"
+ },
+ "iri3975237045": {
+  "hash": "c2727d386c064346",
+  "key": "ui.defecte.pickUp",
+  "who": "iri"
+ },
+ "iri3986079621": {
+  "hash": "da343dae57b48a21",
+  "key": "obj.entrepa_ballester.look.iri",
+  "who": "iri"
+ },
+ "iri4019405036": {
+  "hash": "7f160b53809e1d7b",
+  "key": "tub.auriculars_boto",
+  "who": "iri"
+ },
+ "iri403568382": {
+  "hash": "5f953398bcd875ef",
+  "key": "sala.aeroport_oficina.terminal.llista1",
+  "who": "iri"
+ },
+ "iri4088660132": {
+  "hash": "7502a2bcde257564",
+  "key": "sala.pis_estudi.mossega.fibra",
+  "who": "iri"
+ },
+ "iri4108133195": {
+  "hash": "cdfe7278e2bd5c73",
+  "key": "sala.pis_estudi.despertador.look",
+  "who": "iri"
+ },
+ "iri411064790": {
+  "hash": "bf943fff67a996df",
+  "key": "sala.bcmu_escombraries.bosses.coixi",
+  "who": "iri"
+ },
+ "iri4116012207": {
+  "hash": "71992d9f636bbd96",
+  "key": "obj.clauer.look",
+  "who": "iri"
+ },
+ "iri4173455699": {
+  "hash": "96d3777e271d2fe4",
+  "key": "dlg.llibre.pista_no",
+  "who": "iri"
+ },
+ "iri4178204814": {
+  "hash": "b5ee779d887e8036",
+  "key": "ui.defecte.push.iri.3",
+  "who": "iri"
+ },
+ "iri4184694689": {
+  "hash": "90b6c69b44df7469",
+  "key": "sala.aeroport_oficina.impressora.res",
+  "who": "iri"
+ },
+ "iri4190136783": {
+  "hash": "15ffa5a01a7415ac",
+  "key": "sala.bcmu_moll.maquina.look",
+  "who": "iri"
+ },
+ "iri4194982433": {
+  "hash": "fa24572c2c998a7a",
+  "key": "ui.defecte.push.iri.2",
+  "who": "iri"
+ },
+ "iri4202249909": {
+  "hash": "0cdae9775e4ebaf1",
+  "key": "sala.pis_estudi.poster.look",
+  "who": "iri"
+ },
+ "iri4203906628": {
+  "hash": "c674b26ecd37abf2",
+  "key": "dlg.llibre.pista_si",
+  "who": "iri"
+ },
+ "iri4204477827": {
+  "hash": "0f0917243a5aa332",
+  "key": "dlg.auricular.45",
+  "who": "iri"
+ },
+ "iri4205849723": {
+  "hash": "01c24c5d09b54dde",
+  "key": "sala.bcmu_moll.ascensor.no",
+  "who": "iri"
+ },
+ "iri4206910347": {
+  "hash": "b9b8f8d5581bd537",
+  "key": "sala.aeroport_personal.extintor.look",
+  "who": "iri"
+ },
+ "iri4231502543": {
+  "hash": "de32aef19d7e97c4",
+  "key": "sala.avio.2",
+  "who": "iri"
+ },
+ "iri4251435161": {
+  "hash": "406bc0ca8d6e78d4",
+  "key": "sala.aeroport_personal.porta.tancada",
+  "who": "iri"
+ },
+ "iri4268734817": {
+  "hash": "b873401811ccaf6a",
+  "key": "dlg.rius.opt.cafe",
+  "who": "iri"
+ },
+ "iri4274947866": {
+  "hash": "48fe443644cc1730",
+  "key": "obj.cartell.look",
+  "who": "iri"
+ },
+ "iri4275051622": {
+  "hash": "2c244ca28f90965b",
+  "key": "sala.pis_estudi.diu.look",
+  "who": "iri"
+ },
+ "iri4277846185": {
+  "hash": "e43fb6fe02e4a905",
+  "key": "sala.aeroport_personal.teclat.soler",
+  "who": "iri"
+ },
+ "iri4282523124": {
+  "hash": "3bb5b8db4e2c3cc9",
+  "key": "sala.bcmu_escombraries.llibre.look_aturat",
+  "who": "iri"
+ },
+ "iri4289303180": {
+  "hash": "bb2c1062f01297d1",
+  "key": "sala.bcmu_passadis.camera1.look3",
+  "who": "iri"
+ },
+ "iri430821731": {
+  "hash": "9ed1ed19b95dd739",
+  "key": "tub.clau_llibre.rep",
+  "who": "iri"
+ },
+ "iri435713695": {
+  "hash": "98edbbb380036ff8",
+  "key": "sala.bcmu_contenidor.intro4",
+  "who": "iri"
+ },
+ "iri443606257": {
+  "hash": "a083bce3f6552b62",
+  "key": "sala.bcmu_passadis.cartell.agafa",
+  "who": "iri"
+ },
+ "iri445275621": {
+  "hash": "9c03968e33eb01d4",
+  "key": "sala.bcmu_passadis.porta_escala.look",
+  "who": "iri"
+ },
+ "iri45153298": {
+  "hash": "009c59016a5933a0",
+  "key": "obj.acreditacions.look.iri",
+  "who": "iri"
+ },
+ "iri456785619": {
+  "hash": "010743900d453122",
+  "key": "dlg.trucada.adeu",
+  "who": "iri"
+ },
+ "iri464745670": {
+  "hash": "eb6656db58be9e83",
+  "key": "sala.pis_estudi.router.xarxa",
+  "who": "iri"
+ },
+ "iri486171999": {
+  "hash": "611e398766317561",
+  "key": "sala.pis_estudi.trucada8",
+  "who": "iri"
+ },
+ "iri500440437": {
+  "hash": "f1156ee1e236ac97",
+  "key": "sala.bcmu_passadis.escala.encara",
+  "who": "iri"
+ },
+ "iri523312007": {
+  "hash": "2a118b96f90dab34",
+  "key": "sala.bcmu_escombraries.conducte.extintor_no",
+  "who": "iri"
+ },
+ "iri525853149": {
+  "hash": "6bc48dd6c1531adc",
+  "key": "dlg.llibre.opt.bonfill",
+  "who": "iri"
+ },
+ "iri528031217": {
+  "hash": "417cc54cc23bdaad",
+  "key": "dlg.neta.descansa5",
+  "who": "iri"
+ },
+ "iri528245146": {
+  "hash": "79410c220fa133d6",
+  "key": "sala.bcmu_passadis.porta_neteja.cameres",
+  "who": "iri"
+ },
+ "iri528544353": {
+  "hash": "d498bcfe17c64d6c",
+  "key": "sala.pis_estudi.diu.look_caixa",
+  "who": "iri"
+ },
+ "iri545882562": {
+  "hash": "c2e477acbcf28279",
+  "key": "sala.bcmu_escombraries.panell.sync",
+  "who": "iri"
+ },
+ "iri546043493": {
+  "hash": "481414e9796510da",
+  "key": "sala.avio.aliats2",
+  "who": "iri"
+ },
+ "iri546129938": {
+  "hash": "434b73e36a72a175",
+  "key": "sala.bcmu_passadis.camera2.look_tapada",
+  "who": "iri"
+ },
+ "iri548657378": {
+  "hash": "f3c48245dd81dd3d",
+  "key": "sala.bcmu_passadis.camera1.cartell3",
+  "who": "iri"
+ },
+ "iri553282475": {
+  "hash": "3b5ab9156efc40e1",
+  "key": "sala.pis_estudi.trucada4",
+  "who": "iri"
+ },
+ "iri565434997": {
+  "hash": "fb018c9723959e1c",
+  "key": "sala.bcmu_passadis.camera1.cartell2",
+  "who": "iri"
+ },
+ "iri586837713": {
+  "hash": "9660b6b4f65838a3",
+  "key": "sala.pis_estudi.trucada6",
+  "who": "iri"
+ },
+ "iri603615332": {
+  "hash": "fcb2d94e396c1412",
+  "key": "sala.pis_estudi.trucada1",
+  "who": "iri"
+ },
+ "iri617879120": {
+  "hash": "3fd5a0e01fba1c75",
+  "key": "dlg.aturada.repartir3",
+  "who": "iri"
+ },
+ "iri640605766": {
+  "hash": "dac23ee1dc1a7c4f",
+  "key": "sala.bcmu_escombraries.bosses.agafa",
+  "who": "iri"
+ },
+ "iri646575718": {
+  "hash": "1ec23750fc315e20",
+  "key": "obj.auricular_boto.look",
+  "who": "iri"
+ },
+ "iri652915261": {
+  "hash": "1775ca25724f5f95",
+  "key": "sala.pis_estudi.router.on.diu_mossega",
+  "who": "iri"
+ },
+ "iri656123730": {
+  "hash": "6fec0c649ea6c405",
+  "key": "sala.aeroport_personal.teclat.encara",
+  "who": "iri"
+ },
+ "iri669283433": {
+  "hash": "43134f329cb4fa92",
+  "key": "tub.auriculars",
+  "who": "iri"
+ },
+ "iri678414098": {
+  "hash": "c6c5ca2379bc3f41",
+  "key": "sala.bcmu_moll.rius.look",
+  "who": "iri"
+ },
+ "iri679453020": {
+  "hash": "29c98d1429f81f14",
+  "key": "dlg.trucada.trucada2",
+  "who": "iri"
+ },
+ "iri700955371": {
+  "hash": "ce395d85590e2518",
+  "key": "sala.bcmu_passadis.tub.obre",
+  "who": "iri"
+ },
+ "iri729785877": {
+  "hash": "2074a61b9101d957",
+  "key": "dlg.trucada.trucada1",
+  "who": "iri"
+ },
+ "iri744994184": {
+  "hash": "21e2d49a4f98ed34",
+  "key": "sala.avio.familia2",
+  "who": "iri"
+ },
+ "iri758210940": {
+  "hash": "0f6ead46b4bbdddf",
+  "key": "sala.bcmu_passadis.neta.menjar1",
+  "who": "iri"
+ },
+ "iri758229065": {
+  "hash": "7d9e0b32b1a874f2",
+  "key": "sala.bcmu_moll.tecnics.parla",
+  "who": "iri"
+ },
+ "iri767926798": {
+  "hash": "eb166e1f685e7989",
+  "key": "sala.aeroport_personal.taquilles.look",
+  "who": "iri"
+ },
+ "iri770060257": {
+  "hash": "10db806da3ae9a8e",
+  "key": "sala.bcmu_escombraries.llibre.esperant",
+  "who": "iri"
+ },
+ "iri779187650": {
+  "hash": "ef53c7fce937f1ce",
+  "key": "sala.pis_estudi.router.estat.fibra_falta",
+  "who": "iri"
+ },
+ "iri786003962": {
+  "hash": "c07b2795beedd306",
+  "key": "sala.bcmu_escombraries.llibre.aturat",
+  "who": "iri"
+ },
+ "iri797472024": {
+  "hash": "1fb78570d62eaa80",
+  "key": "sala.aeroport_personal.porta.look",
+  "who": "iri"
+ },
+ "iri798700941": {
+  "hash": "6c8ee3ff0f9b6eea",
+  "key": "sala.pis_estudi.diu.auricular_no",
+  "who": "iri"
+ },
+ "iri799356286": {
+  "hash": "39af3aa276f20266",
+  "key": "ui.defecte.look.iri",
+  "who": "iri"
+ },
+ "iri815012870": {
+  "hash": "3086aced81f73278",
+  "key": "ui.defecte.look",
+  "who": "iri"
+ },
+ "iri827253464": {
+  "hash": "da5bca413be20ac6",
+  "key": "sala.bcmu_escombraries.llibre.clau_ja",
+  "who": "iri"
+ },
+ "iri868435529": {
+  "hash": "6ccf94a070e1cf7d",
+  "key": "dlg.rius.sense_xarxa1",
+  "who": "iri"
+ },
+ "iri872224571": {
+  "hash": "bf59c33954edf95b",
+  "key": "sala.aeroport_oficina.porta.soler",
+  "who": "iri"
+ },
+ "iri877983155": {
+  "hash": "89a8022a5c150707",
+  "key": "sala.bcmu_seguretat.arribada_iri",
+  "who": "iri"
+ },
+ "iri882805044": {
+  "hash": "f6857279402bd865",
+  "key": "dlg.trucada.pany2",
+  "who": "iri"
+ },
+ "iri898341146": {
+  "hash": "959e987e65368428",
+  "key": "ui.defecte.talkTo",
+  "who": "iri"
+ },
+ "iri904442651": {
+  "hash": "afb7736d78c524c8",
+  "key": "sala.pis_estudi.pizzes.look",
+  "who": "iri"
+ },
+ "iri910425993": {
+  "hash": "ca16d997e5ad2615",
+  "key": "sala.pis_estudi.diu.res",
+  "who": "iri"
+ },
+ "iri910548831": {
+  "hash": "7032188d79d6ee10",
+  "key": "dlg.aturada.opt.tornar",
+  "who": "iri"
+ },
+ "iri933137901": {
+  "hash": "f3d912ae4213c141",
+  "key": "dlg.trucada.pany1",
+  "who": "iri"
+ },
+ "iri970979511": {
+  "hash": "1d250439b61f24b1",
+  "key": "sala.pis_estudi.passaplats.tancat_objecte",
+  "who": "iri"
+ },
+ "marcel1594946895": {
+  "hash": "0725cc85e6091406",
+  "key": "sala.bar_sala.recepta",
+  "who": "marcel"
+ },
+ "marcel182179616": {
+  "hash": "6bc2d17f3f8c9cea",
+  "key": "sala.bar_sala.fet4",
+  "who": "marcel"
+ },
+ "marcel1893551559": {
+  "hash": "4f49569bd6230d1a",
+  "key": "dlg.marcel.hola_falta",
+  "who": "marcel"
+ },
+ "marcel197521729": {
+  "hash": "a6cf3485cc9cb134",
+  "key": "sala.bar_sala.altre",
+  "who": "marcel"
+ },
+ "marcel2019625868": {
+  "hash": "27a30ecba241b1b4",
+  "key": "dlg.marcel.gracies2",
+  "who": "marcel"
+ },
+ "marcel2069958725": {
+  "hash": "b1d346b1c63d5a3e",
+  "key": "dlg.marcel.gracies1",
+  "who": "marcel"
+ },
+ "marcel2264094455": {
+  "hash": "55ea9809b9d5c8b0",
+  "key": "dlg.marcel.neta1",
+  "who": "marcel"
+ },
+ "marcel2280872074": {
+  "hash": "8c27470bdde43c83",
+  "key": "dlg.marcel.neta2",
+  "who": "marcel"
+ },
+ "marcel2293722935": {
+  "hash": "9b3e6b267081c8b8",
+  "key": "final.marcel2",
+  "who": "marcel"
+ },
+ "marcel2310500554": {
+  "hash": "7f022fa2f605e355",
+  "key": "final.marcel1",
+  "who": "marcel"
+ },
+ "marcel2479348646": {
+  "hash": "effa43eb23ea7845",
+  "key": "sala.bar_sala.tap",
+  "who": "marcel"
+ },
+ "marcel266067711": {
+  "hash": "377aa476f04f178a",
+  "key": "sala.bar_sala.fet1",
+  "who": "marcel"
+ },
+ "marcel282845330": {
+  "hash": "a011720943451039",
+  "key": "sala.bar_sala.fet2",
+  "who": "marcel"
+ },
+ "marcel2893527969": {
+  "hash": "74ee6101112f7cff",
+  "key": "dlg.marcel.falta_recepta",
+  "who": "marcel"
+ },
+ "marcel306133503": {
+  "hash": "fc3125a4a9539562",
+  "key": "sala.bar_sala.falten2",
+  "who": "marcel"
+ },
+ "marcel322911122": {
+  "hash": "48389cb747074cab",
+  "key": "sala.bar_sala.falten1",
+  "who": "marcel"
+ },
+ "marcel3284185510": {
+  "hash": "c121a08938039970",
+  "key": "dlg.marcel.clau1",
+  "who": "marcel"
+ },
+ "marcel3383462055": {
+  "hash": "2981d95a75c188aa",
+  "key": "dlg.marcel.vol2",
+  "who": "marcel"
+ },
+ "marcel3400239674": {
+  "hash": "2194a2f4758977f0",
+  "key": "dlg.marcel.vol1",
+  "who": "marcel"
+ },
+ "marcel340311072": {
+  "hash": "fee1e328008b7be9",
+  "key": "dlg.marcel.falta_tap",
+  "who": "marcel"
+ },
+ "marcel3565442924": {
+  "hash": "3703f627b2e7625e",
+  "key": "dlg.marcel.ballester2",
+  "who": "marcel"
+ },
+ "marcel3615775781": {
+  "hash": "071a204784181283",
+  "key": "dlg.marcel.ballester1",
+  "who": "marcel"
+ },
+ "marcel3695142672": {
+  "hash": "c6c62df4064b66d9",
+  "key": "dlg.marcel.falta_comandament",
+  "who": "marcel"
+ },
+ "marcel395881852": {
+  "hash": "ebf78237319a4d97",
+  "key": "dlg.marcel.tub1",
+  "who": "marcel"
+ },
+ "marcel4091177484": {
+  "hash": "7a55e255a9487e0b",
+  "key": "dlg.marcel.falta_portes",
+  "who": "marcel"
+ },
+ "marcel446214709": {
+  "hash": "e58dd4242ee7ce1e",
+  "key": "dlg.marcel.tub2",
+  "who": "marcel"
+ },
+ "marcel480457767": {
+  "hash": "6bc2d17f3f8c9cea",
+  "key": "dlg.marcel.hola_pregunta",
+  "who": "marcel"
+ },
+ "marcel531601954": {
+  "hash": "4956ac9fcfbeb2ce",
+  "key": "sala.bar_sala.ja_les_he_vist",
+  "who": "marcel"
+ },
+ "marcel541858924": {
+  "hash": "a468f9e5c53e4ccb",
+  "key": "dlg.marcel.intro8",
+  "who": "marcel"
+ },
+ "marcel558636543": {
+  "hash": "d4dce1fc78ab7a6e",
+  "key": "dlg.marcel.intro9",
+  "who": "marcel"
+ },
+ "marcel625747019": {
+  "hash": "f9d0fc553aa74173",
+  "key": "dlg.marcel.intro5",
+  "who": "marcel"
+ },
+ "marcel642524638": {
+  "hash": "a128f377f72c57fc",
+  "key": "dlg.marcel.intro6",
+  "who": "marcel"
+ },
+ "marcel692857495": {
+  "hash": "fdfa3af378773a9e",
+  "key": "dlg.marcel.intro1",
+  "who": "marcel"
+ },
+ "marcel720690878": {
+  "hash": "817552d5898c8e79",
+  "key": "sala.bar_sala.comandament",
+  "who": "marcel"
+ },
+ "marcel726412733": {
+  "hash": "d7a76bbb65f5c2ae",
+  "key": "dlg.marcel.intro3",
+  "who": "marcel"
+ },
+ "marcel728696217": {
+  "hash": "91bd47e6ff377c69",
+  "key": "dlg.marcel.adeu",
+  "who": "marcel"
+ },
+ "marcel881280604": {
+  "hash": "90188753979d0516",
+  "key": "dlg.marcel.servidor2",
+  "who": "marcel"
+ },
+ "marcel931613461": {
+  "hash": "01590969148de4c6",
+  "key": "dlg.marcel.servidor1",
+  "who": "marcel"
+ },
+ "narrator1004973498": {
+  "hash": "08cfabfc364d81c2",
+  "key": "dlg.bonfill.gest50",
+  "who": "narrator"
+ },
+ "narrator1031207327": {
+  "hash": "e7bf8e01b84e383f",
+  "key": "sync.mobil.ultima",
+  "who": "narrator"
+ },
+ "narrator103487743": {
+  "hash": "2b1e5dbe5e3b7162",
+  "key": "final.bar1",
+  "who": "narrator"
+ },
+ "narrator1053999133": {
+  "hash": "a1d980c3d66c3ecf",
+  "key": "dlg.llibre.ok1",
+  "who": "narrator"
+ },
+ "narrator1063081467": {
+  "hash": "f69b9de9b07a51ad",
+  "key": "dlg.despatx.gos_bateria",
+  "who": "narrator"
+ },
+ "narrator1085547038": {
+  "hash": "47c8ff0b4091050a",
+  "key": "sala.bcmu_moll.ascensor.puja",
+  "who": "narrator"
+ },
+ "narrator1091419591": {
+  "hash": "feea2d3d04361597",
+  "key": "dlg.ballester.veritat2",
+  "who": "narrator"
+ },
+ "narrator1108197210": {
+  "hash": "33b45accc87eaeb7",
+  "key": "dlg.ballester.veritat1",
+  "who": "narrator"
+ },
+ "narrator1223129314": {
+  "hash": "a8165fa6c8c9acd3",
+  "key": "sala.bcmu_seguretat.arribada4",
+  "who": "narrator"
+ },
+ "narrator1267847611": {
+  "hash": "88343ec9daaff0ab",
+  "key": "sala.bcmu_escombraries.demana2",
+  "who": "narrator"
+ },
+ "narrator1286865259": {
+  "hash": "1e04631ab123b68e",
+  "key": "sala.bcmu_passadis.camera1.posa_cartell",
+  "who": "narrator"
+ },
+ "narrator1316203830": {
+  "hash": "019b4ceb6a91c5ab",
+  "key": "sala.bcmu_escombraries.tecleja_ok",
+  "who": "narrator"
+ },
+ "narrator1321492948": {
+  "hash": "d9c40a842c6f329c",
+  "key": "sala.bcmu_passadis.camera1.desfa1",
+  "who": "narrator"
+ },
+ "narrator1343661388": {
+  "hash": "604a72efc2d6e316",
+  "key": "dlg.ballester.canvi1",
+  "who": "narrator"
+ },
+ "narrator1350452837": {
+  "hash": "ec6c1c3eaf322017",
+  "key": "sala.pis_estudi.diu.auricular2",
+  "who": "narrator"
+ },
+ "narrator1390195349": {
+  "hash": "7edd6498286983fe",
+  "key": "sala.bcmu_moll.intro1",
+  "who": "narrator"
+ },
+ "narrator1406083180": {
+  "hash": "e896a96380c994a6",
+  "key": "final.text",
+  "who": "narrator"
+ },
+ "narrator144355582": {
+  "hash": "7ea1a3850c8f1294",
+  "key": "final.diu1",
+  "who": "narrator"
+ },
+ "narrator1536261062": {
+  "hash": "22e073b4574f0e60",
+  "key": "sala.bcmu_avantdespatx.ascensor.baixa",
+  "who": "narrator"
+ },
+ "narrator1539490187": {
+  "hash": "0c2ce5818ab61063",
+  "key": "sala.pis_estudi.diu.caixa2",
+  "who": "narrator"
+ },
+ "narrator1717131937": {
+  "hash": "2b7f6c214bdae858",
+  "key": "dlg.despatx.ballester2",
+  "who": "narrator"
+ },
+ "narrator1717861764": {
+  "hash": "e2ed210da4c05bb6",
+  "key": "sala.bcmu_contenidor.cau_bosses",
+  "who": "narrator"
+ },
+ "narrator1740995289": {
+  "hash": "f6d50d18e4287d05",
+  "key": "dlg.soler.busca2",
+  "who": "narrator"
+ },
+ "narrator1778819969": {
+  "hash": "102bd33b70ed22c3",
+  "key": "dlg.ballester.auditor3",
+  "who": "narrator"
+ },
+ "narrator1810824111": {
+  "hash": "feb95fd7918fe4a8",
+  "key": "sala.bcmu_escombraries.conducte.extintor2",
+  "who": "narrator"
+ },
+ "narrator1835373788": {
+  "hash": "15513d14cabe916a",
+  "key": "dlg.despatx.reunio1",
+  "who": "narrator"
+ },
+ "narrator1851643623": {
+  "hash": "d9c40a842c6f329c",
+  "key": "sala.bcmu_passadis.camera2.desfa1",
+  "who": "narrator"
+ },
+ "narrator1950138896": {
+  "hash": "da34b066ac35cae7",
+  "key": "sala.muntatge_repartiment.5",
+  "who": "narrator"
+ },
+ "narrator1966916515": {
+  "hash": "528486834ccab862",
+  "key": "sala.muntatge_repartiment.4",
+  "who": "narrator"
+ },
+ "narrator1968633224": {
+  "hash": "43fbef77a6db0ff1",
+  "key": "sync.collaret.reinici3",
+  "who": "narrator"
+ },
+ "narrator1977000035": {
+  "hash": "99fa90797d847328",
+  "key": "sala.bcmu_passadis.escala.obre2",
+  "who": "narrator"
+ },
+ "narrator1983694134": {
+  "hash": "ff139790531669a1",
+  "key": "sala.muntatge_repartiment.7",
+  "who": "narrator"
+ },
+ "narrator1985410843": {
+  "hash": "55ccd85feb73fd6f",
+  "key": "sync.collaret.reinici2",
+  "who": "narrator"
+ },
+ "narrator2000471753": {
+  "hash": "ec8f6ee37eb4a4f3",
+  "key": "sala.muntatge_repartiment.6",
+  "who": "narrator"
+ },
+ "narrator2002188462": {
+  "hash": "967984c998f79032",
+  "key": "sync.collaret.reinici1",
+  "who": "narrator"
+ },
+ "narrator201625368": {
+  "hash": "0dda80b50d887957",
+  "key": "sync.aeroport.reinici1",
+  "who": "narrator"
+ },
+ "narrator2017249372": {
+  "hash": "36bef118c9c55537",
+  "key": "sala.muntatge_repartiment.1",
+  "who": "narrator"
+ },
+ "narrator2028312628": {
+  "hash": "bbf667e5ab68f1f7",
+  "key": "final.post_plats",
+  "who": "narrator"
+ },
+ "narrator2040674990": {
+  "hash": "4e46e7b1a3450c56",
+  "key": "sala.bcmu_escombraries.intro1",
+  "who": "narrator"
+ },
+ "narrator2050804610": {
+  "hash": "7040730094561b08",
+  "key": "sala.muntatge_repartiment.3",
+  "who": "narrator"
+ },
+ "narrator2067582229": {
+  "hash": "a62376a980d7fecc",
+  "key": "sala.muntatge_repartiment.2",
+  "who": "narrator"
+ },
+ "narrator2077665749": {
+  "hash": "0ac801e23ff6a75a",
+  "key": "sala.bcmu_passadis.escala.obre4",
+  "who": "narrator"
+ },
+ "narrator2091580167": {
+  "hash": "efe184c291109ff1",
+  "key": "sala.bcmu_escombraries.virus5",
+  "who": "narrator"
+ },
+ "narrator2093494320": {
+  "hash": "d760b51867f5f36a",
+  "key": "dlg.bonfill.trucada2",
+  "who": "narrator"
+ },
+ "narrator2105294158": {
+  "hash": "143196351ce3e94d",
+  "key": "aliat.pons",
+  "who": "narrator"
+ },
+ "narrator213208381": {
+  "hash": "77f3d0fb93dbc41d",
+  "key": "sala.bcmu_escombraries.llibre.demana",
+  "who": "narrator"
+ },
+ "narrator2159756682": {
+  "hash": "3cb948e578f35fdb",
+  "key": "dlg.ballester.tapat_cantar",
+  "who": "narrator"
+ },
+ "narrator2168247943": {
+  "hash": "04ca6d965859a908",
+  "key": "sala.muntatge_repartiment.8",
+  "who": "narrator"
+ },
+ "narrator2195340196": {
+  "hash": "d94cc0b6f6c474e6",
+  "key": "sync.aeroport.xiulet_reinici1",
+  "who": "narrator"
+ },
+ "narrator2210746680": {
+  "hash": "b2e899d6b9c53421",
+  "key": "sala.bcmu_escombraries.llibre.clau4",
+  "who": "narrator"
+ },
+ "narrator2210937653": {
+  "hash": "cbefb183275f65ad",
+  "key": "dlg.bonfill.trucada5",
+  "who": "narrator"
+ },
+ "narrator2261079537": {
+  "hash": "094ff9162fe8fe39",
+  "key": "sala.bcmu_escombraries.llibre.clau7",
+  "who": "narrator"
+ },
+ "narrator2301243238": {
+  "hash": "418ce9c6db5bdcad",
+  "key": "dlg.llibre.mal",
+  "who": "narrator"
+ },
+ "narrator2311412394": {
+  "hash": "dd4a6242a82f1e6d",
+  "key": "sala.bcmu_escombraries.llibre.clau2",
+  "who": "narrator"
+ },
+ "narrator2314797536": {
+  "hash": "4a5ffb56a9aec8bc",
+  "key": "sala.pis_cuina.porta.auricular1",
+  "who": "narrator"
+ },
+ "narrator2318109300": {
+  "hash": "413bb01e83a5e610",
+  "key": "final.post1",
+  "who": "narrator"
+ },
+ "narrator2318816695": {
+  "hash": "b0c15a2a500f1d6f",
+  "key": "sala.bcmu_passadis.porta_vip.no",
+  "who": "narrator"
+ },
+ "narrator2328568087": {
+  "hash": "7f45d99b098d19e1",
+  "key": "sala.bcmu_escombraries.llibre.tapat",
+  "who": "narrator"
+ },
+ "narrator2351664538": {
+  "hash": "61e9c7c2f440c164",
+  "key": "final.post3",
+  "who": "narrator"
+ },
+ "narrator235180606": {
+  "hash": "d3d474e8f629b2a1",
+  "key": "sync.aeroport.reinici3",
+  "who": "narrator"
+ },
+ "narrator2368442157": {
+  "hash": "04d1d1270e9eace0",
+  "key": "final.post2",
+  "who": "narrator"
+ },
+ "narrator2389169656": {
+  "hash": "feb8691a72b0a65b",
+  "key": "sync.aeroport.queden",
+  "who": "narrator"
+ },
+ "narrator2424621109": {
+  "hash": "1ce9baefdcb75ce1",
+  "key": "sala.bcmu_passadis.camera2.posa_galleda",
+  "who": "narrator"
+ },
+ "narrator2433844833": {
+  "hash": "0546b75ebbd2cc49",
+  "key": "proleg.5",
+  "who": "narrator"
+ },
+ "narrator2434347256": {
+  "hash": "9a08be48469ca25e",
+  "key": "sync.aeroport.ultima",
+  "who": "narrator"
+ },
+ "narrator2450622452": {
+  "hash": "9d45c4b31f19c882",
+  "key": "proleg.2",
+  "who": "narrator"
+ },
+ "narrator246679810": {
+  "hash": "8e28b184a5d8d942",
+  "key": "sala.bcmu_seguretat.ascensor.noble",
+  "who": "narrator"
+ },
+ "narrator2497511877": {
+  "hash": "c5c8d86d0bf6cfe2",
+  "key": "sala.pis_estudi.diu.pizza2",
+  "who": "narrator"
+ },
+ "narrator2500955309": {
+  "hash": "40c80f20c5b819d7",
+  "key": "proleg.1",
+  "who": "narrator"
+ },
+ "narrator250561411": {
+  "hash": "7c0b7a87784d18f5",
+  "key": "sala.bcmu_contenidor.cau_escuma",
+  "who": "narrator"
+ },
+ "narrator251958225": {
+  "hash": "efe040c9ce00d98e",
+  "key": "sync.aeroport.reinici2",
+  "who": "narrator"
+ },
+ "narrator2530438770": {
+  "hash": "8b39449c81efc052",
+  "key": "sala.bcmu_escombraries.panell.horari2",
+  "who": "narrator"
+ },
+ "narrator2601758939": {
+  "hash": "c0d0e2e706c7700a",
+  "key": "sync.mobil.queden",
+  "who": "narrator"
+ },
+ "narrator261203094": {
+  "hash": "5934de8412a00fc0",
+  "key": "dlg.ballester.canvi_casa",
+  "who": "narrator"
+ },
+ "narrator2654298237": {
+  "hash": "e250957ae338aa1c",
+  "key": "sala.bcmu_vestibul.intro1",
+  "who": "narrator"
+ },
+ "narrator2674124444": {
+  "hash": "dcff35ee98e2d9bc",
+  "key": "sync.mobil.caducat",
+  "who": "narrator"
+ },
+ "narrator2701668738": {
+  "hash": "6128073f85283c22",
+  "key": "sala.bar_sala.porta.propines1",
+  "who": "narrator"
+ },
+ "narrator2726796180": {
+  "hash": "4b2f890b0aa9ee29",
+  "key": "sala.bcmu_passadis.camera2.galleda1",
+  "who": "narrator"
+ },
+ "narrator2755521211": {
+  "hash": "360b15da1da66cad",
+  "key": "sala.aeroport_terminal.nen.trobat5",
+  "who": "narrator"
+ },
+ "narrator2765489620": {
+  "hash": "d8da68c538d1d012",
+  "key": "sala.bcmu_vestibul.sortida.fora",
+  "who": "narrator"
+ },
+ "narrator2791234783": {
+  "hash": "ebad3446938f6b65",
+  "key": "sala.bcmu_contenidor.cau1",
+  "who": "narrator"
+ },
+ "narrator2805118342": {
+  "hash": "66d27ca57f3ab503",
+  "key": "dlg.rius.cafe2",
+  "who": "narrator"
+ },
+ "narrator2821895961": {
+  "hash": "d61e36ede808378c",
+  "key": "dlg.rius.cafe3",
+  "who": "narrator"
+ },
+ "narrator2834175254": {
+  "hash": "e31429e0067917c6",
+  "key": "dlg.bonfill.gest25",
+  "who": "narrator"
+ },
+ "narrator2838673580": {
+  "hash": "e37bc2a0333c6045",
+  "key": "dlg.rius.cafe4",
+  "who": "narrator"
+ },
+ "narrator2897049132": {
+  "hash": "1d5bf79f2a2af6b5",
+  "key": "sala.bar_sala.intro1",
+  "who": "narrator"
+ },
+ "narrator2924769339": {
+  "hash": "36e8d1266871c304",
+  "key": "dlg.llibre.mal_any",
+  "who": "narrator"
+ },
+ "narrator293055667": {
+  "hash": "ee70f5db1bcca19b",
+  "key": "final.credits2",
+  "who": "narrator"
+ },
+ "narrator2968194894": {
+  "hash": "294e7262dfae57d3",
+  "key": "sala.bcmu_seguretat.virus1",
+  "who": "narrator"
+ },
+ "narrator2980666855": {
+  "hash": "456b19415a0af25a",
+  "key": "sync.aeroport.reinici_oficina",
+  "who": "narrator"
+ },
+ "narrator299622949": {
+  "hash": "710665ee8de40d6f",
+  "key": "sala.bar_sala.fet3",
+  "who": "narrator"
+ },
+ "narrator3001912071": {
+  "hash": "79dcd78fe2ee04bd",
+  "key": "dlg.aturada.silenci",
+  "who": "narrator"
+ },
+ "narrator3032857729": {
+  "hash": "121fc836bea4f6f4",
+  "key": "sala.bcmu_vestibul.fugida1",
+  "who": "narrator"
+ },
+ "narrator3033997521": {
+  "hash": "21168a96e2bbc25c",
+  "key": "sala.bar_sala.tomas_rebost",
+  "who": "narrator"
+ },
+ "narrator3035359708": {
+  "hash": "b0c4f57c5dadab83",
+  "key": "sala.bcmu_despatx.intro1",
+  "who": "narrator"
+ },
+ "narrator3041796019": {
+  "hash": "44abde94a9da0547",
+  "key": "sala.bcmu_vestibul.maquina.cau",
+  "who": "narrator"
+ },
+ "narrator309833286": {
+  "hash": "39dd3e26ac113b2f",
+  "key": "final.credits1",
+  "who": "narrator"
+ },
+ "narrator3144127013": {
+  "hash": "f6ce38305669399f",
+  "key": "sala.aeroport_personal.teclat.xiula",
+  "who": "narrator"
+ },
+ "narrator3156120340": {
+  "hash": "8fb206228e46472a",
+  "key": "dlg.rius.arreglar3",
+  "who": "narrator"
+ },
+ "narrator3161034565": {
+  "hash": "0b0e93c36b6efd82",
+  "key": "dlg.pons.escoltar2",
+  "who": "narrator"
+ },
+ "narrator327035914": {
+  "hash": "4592d0289cd9fc56",
+  "key": "dlg.empleat.llimona2",
+  "who": "narrator"
+ },
+ "narrator3317227441": {
+  "hash": "6fb453fd465c6b61",
+  "key": "dlg.aturada.zero1",
+  "who": "narrator"
+ },
+ "narrator3384337917": {
+  "hash": "724cff740b935778",
+  "key": "dlg.aturada.zero5",
+  "who": "narrator"
+ },
+ "narrator351825600": {
+  "hash": "e3786bd4f31c116d",
+  "key": "sala.bcmu_contenidor.intro1",
+  "who": "narrator"
+ },
+ "narrator3523332647": {
+  "hash": "42650e6070131aa1",
+  "key": "sala.bcmu_escombraries.conducte.neta1",
+  "who": "narrator"
+ },
+ "narrator3529381384": {
+  "hash": "cf068f247ef4aea4",
+  "key": "dlg.aturada.tornar2",
+  "who": "narrator"
+ },
+ "narrator3579714241": {
+  "hash": "4fc9ae44b233ef5a",
+  "key": "dlg.aturada.tornar1",
+  "who": "narrator"
+ },
+ "narrator3652829708": {
+  "hash": "e2b517394e4ffca1",
+  "key": "aliat.ballester",
+  "who": "narrator"
+ },
+ "narrator3680712708": {
+  "hash": "ffcb633d7edd8f84",
+  "key": "final.taula",
+  "who": "narrator"
+ },
+ "narrator3737167963": {
+  "hash": "8a2f755c9c98d094",
+  "key": "dlg.ballester.vidua2",
+  "who": "narrator"
+ },
+ "narrator3738794990": {
+  "hash": "8e41f02bd64fd17f",
+  "key": "dlg.aturada.fi3",
+  "who": "narrator"
+ },
+ "narrator3766570587": {
+  "hash": "a91c13e99a7effae",
+  "key": "sync.mobil.mira1",
+  "who": "narrator"
+ },
+ "narrator3768327847": {
+  "hash": "f88730bc4b916bbe",
+  "key": "sala.aeroport_personal.teclat.clic",
+  "who": "narrator"
+ },
+ "narrator3781984859": {
+  "hash": "079416ccba8beb98",
+  "key": "sala.aeroport_oficina.impressora.surt",
+  "who": "narrator"
+ },
+ "narrator3787685833": {
+  "hash": "e05ee176e9320fd2",
+  "key": "sala.bcmu_passadis.intro1",
+  "who": "narrator"
+ },
+ "narrator3789127847": {
+  "hash": "ff946b37ecf2dcc5",
+  "key": "dlg.aturada.fi4",
+  "who": "narrator"
+ },
+ "narrator3813766208": {
+  "hash": "4163de15cfe54192",
+  "key": "dlg.tomas.cafe3",
+  "who": "narrator"
+ },
+ "narrator386938932": {
+  "hash": "10a2e517bd3d5faa",
+  "key": "dlg.ballester.canvi_clauer",
+  "who": "narrator"
+ },
+ "narrator3872496142": {
+  "hash": "a86af1daa6c95adc",
+  "key": "aliat.neta",
+  "who": "narrator"
+ },
+ "narrator4024009860": {
+  "hash": "c1f4096b9301f34f",
+  "key": "dlg.bonfill.r_cor1",
+  "who": "narrator"
+ },
+ "narrator4041796578": {
+  "hash": "de84b9e36deb6f53",
+  "key": "dlg.despatx.pons3",
+  "who": "narrator"
+ },
+ "narrator4181169686": {
+  "hash": "74f151a0c64228d4",
+  "key": "sala.avio.5",
+  "who": "narrator"
+ },
+ "narrator4220223338": {
+  "hash": "afa98e3a6730d7e3",
+  "key": "dlg.ballester.tapat",
+  "who": "narrator"
+ },
+ "narrator4248280162": {
+  "hash": "1b1097313eff4ef5",
+  "key": "sala.avio.1",
+  "who": "narrator"
+ },
+ "narrator474664794": {
+  "hash": "a308bcfe5b8cc4a2",
+  "key": "sala.bcmu_escombraries.llibre.caduca",
+  "who": "narrator"
+ },
+ "narrator475748547": {
+  "hash": "e425214318cda18c",
+  "key": "dlg.soler.plorat0",
+  "who": "narrator"
+ },
+ "narrator509021859": {
+  "hash": "75743b4d79500ea7",
+  "key": "dlg.llibre.pista",
+  "who": "narrator"
+ },
+ "narrator515102140": {
+  "hash": "00fa52cd6f5b7275",
+  "key": "sala.bcmu_passadis.camera1.cartell1",
+  "who": "narrator"
+ },
+ "narrator544808836": {
+  "hash": "bdbb1ac962450942",
+  "key": "dlg.neta.descansa2",
+  "who": "narrator"
+ },
+ "narrator564786669": {
+  "hash": "61aa803ee8388b4e",
+  "key": "sala.pis_estudi.mossega.narr",
+  "who": "narrator"
+ },
+ "narrator631494150": {
+  "hash": "34023b89f098c502",
+  "key": "sala.bcmu_vestibul.ascensor.puja",
+  "who": "narrator"
+ },
+ "narrator651434358": {
+  "hash": "46cbcb6f58175555",
+  "key": "dlg.aturada.repartir1",
+  "who": "narrator"
+ },
+ "narrator653948189": {
+  "hash": "f3c51dddeebd60b0",
+  "key": "sala.pis_estudi.trucada2",
+  "who": "narrator"
+ },
+ "narrator705065585": {
+  "hash": "3c61c9f2522eeb5c",
+  "key": "aliat.rius",
+  "who": "narrator"
+ },
+ "narrator707878083": {
+  "hash": "46de6fa66bd48935",
+  "key": "sala.bcmu_passadis.neta.menjar4",
+  "who": "narrator"
+ },
+ "narrator716650504": {
+  "hash": "de017a6a5a692cf4",
+  "key": "final.tele3",
+  "who": "narrator"
+ },
+ "narrator729437796": {
+  "hash": "607f7dff135768ae",
+  "key": "sala.bar_sala.comandament2",
+  "who": "narrator"
+ },
+ "narrator733428123": {
+  "hash": "3b12ce6902872028",
+  "key": "final.tele2",
+  "who": "narrator"
+ },
+ "narrator750205742": {
+  "hash": "526eb50d422f261b",
+  "key": "final.tele1",
+  "who": "narrator"
+ },
+ "narrator757156122": {
+  "hash": "c0732ccac5964838",
+  "key": "dlg.aturada.pregunta",
+  "who": "narrator"
+ },
+ "narrator766444064": {
+  "hash": "9c639d0b187633cb",
+  "key": "sala.muntatge.5",
+  "who": "narrator"
+ },
+ "narrator783221683": {
+  "hash": "a9333224a91b816c",
+  "key": "sala.muntatge.4",
+  "who": "narrator"
+ },
+ "narrator799999302": {
+  "hash": "7338f7a4ce7421c4",
+  "key": "sala.muntatge.7",
+  "who": "narrator"
+ },
+ "narrator804440285": {
+  "hash": "159f5c56aebbff68",
+  "key": "sala.bcmu_seguretat.ascensor.baixa",
+  "who": "narrator"
+ },
+ "narrator808543797": {
+  "hash": "57ed0aa5256831fb",
+  "key": "sala.bcmu_passadis.neta.menjar2",
+  "who": "narrator"
+ },
+ "narrator810222956": {
+  "hash": "7a14f920ceb25a74",
+  "key": "dlg.ballester.serie2",
+  "who": "narrator"
+ },
+ "narrator816776921": {
+  "hash": "4e6dfff3b095191c",
+  "key": "sala.muntatge.6",
+  "who": "narrator"
+ },
+ "narrator829071360": {
+  "hash": "ecdc516f30f748e2",
+  "key": "sala.bcmu_avantdespatx.intro1",
+  "who": "narrator"
+ },
+ "narrator833554540": {
+  "hash": "cde26339f6e15bee",
+  "key": "sala.muntatge.1",
+  "who": "narrator"
+ },
+ "narrator867109778": {
+  "hash": "5a6a6e035757157b",
+  "key": "sala.muntatge.3",
+  "who": "narrator"
+ },
+ "narrator883887397": {
+  "hash": "25a6b786521ff60e",
+  "key": "sala.muntatge.2",
+  "who": "narrator"
+ },
+ "narrator887235975": {
+  "hash": "f55427184e085245",
+  "key": "dlg.bonfill.gest75",
+  "who": "narrator"
+ },
+ "narrator967775492": {
+  "hash": "f5073340c254d033",
+  "key": "sala.muntatge.9",
+  "who": "narrator"
+ },
+ "narrator984553111": {
+  "hash": "e5e09588ea9fb7d9",
+  "key": "sala.muntatge.8",
+  "who": "narrator"
+ },
+ "neta1371825805": {
+  "hash": "938883999f344ae5",
+  "key": "sala.bcmu_passadis.camera1.desfa2",
+  "who": "neta"
+ },
+ "neta1868421242": {
+  "hash": "938883999f344ae5",
+  "key": "sala.bcmu_passadis.camera2.desfa2",
+  "who": "neta"
+ },
+ "neta2222238120": {
+  "hash": "26a481cfba3f8b4c",
+  "key": "dlg.neta.hores1",
+  "who": "neta"
+ },
+ "neta2373509735": {
+  "hash": "d7d715920a9b1f57",
+  "key": "dlg.neta.descansant1",
+  "who": "neta"
+ },
+ "neta2390287354": {
+  "hash": "e6c3723afd125669",
+  "key": "dlg.neta.descansant2",
+  "who": "neta"
+ },
+ "neta2547216389": {
+  "hash": "8d7f1a735e5d711d",
+  "key": "sala.bcmu_escombraries.panell.horari3",
+  "who": "neta"
+ },
+ "neta258175902": {
+  "hash": "7f6de18a22e536d2",
+  "key": "dlg.neta.amic",
+  "who": "neta"
+ },
+ "neta2808109092": {
+  "hash": "8ead4bf54d801547",
+  "key": "dlg.neta.molles",
+  "who": "neta"
+ },
+ "neta3540110266": {
+  "hash": "547e795771db6e2c",
+  "key": "sala.bcmu_escombraries.conducte.neta2",
+  "who": "neta"
+ },
+ "neta3660625869": {
+  "hash": "742c7102a609f981",
+  "key": "final.neta",
+  "who": "neta"
+ },
+ "neta3737352976": {
+  "hash": "b6d625c3e66be708",
+  "key": "sala.bcmu_passadis.intro2",
+  "who": "neta"
+ },
+ "neta511253598": {
+  "hash": "8687d19f6dc797b2",
+  "key": "dlg.neta.descansa4",
+  "who": "neta"
+ },
+ "neta561586455": {
+  "hash": "346e1ffaf6cdbe7b",
+  "key": "dlg.neta.descansa3",
+  "who": "neta"
+ },
+ "neta595141693": {
+  "hash": "4c9128f3febdb7e7",
+  "key": "dlg.neta.descansa1",
+  "who": "neta"
+ },
+ "neta769943982": {
+  "hash": "5eaa1f18add269a4",
+  "key": "dlg.neta.hola",
+  "who": "neta"
+ },
+ "neta791766178": {
+  "hash": "bf44987c7ef2ef1d",
+  "key": "sala.bcmu_passadis.neta.menjar3",
+  "who": "neta"
+ },
+ "pons1003826974": {
+  "hash": "9a3a2bca35e98556",
+  "key": "dlg.pons.altra",
+  "who": "pons"
+ },
+ "pons1414375736": {
+  "hash": "ecb38b633bfd5c8b",
+  "key": "dlg.pons.aliada",
+  "who": "pons"
+ },
+ "pons2071023358": {
+  "hash": "0521afb64d04276f",
+  "key": "dlg.pons.mobil1",
+  "who": "pons"
+ },
+ "pons2632837405": {
+  "hash": "dbc4fd2981943c54",
+  "key": "final.pons",
+  "who": "pons"
+ },
+ "pons2853690278": {
+  "hash": "511d201a90b7600c",
+  "key": "dlg.pons.despres",
+  "who": "pons"
+ },
+ "pons3144256946": {
+  "hash": "f8901ce773812e2b",
+  "key": "dlg.pons.escoltar3",
+  "who": "pons"
+ },
+ "pons3470195876": {
+  "hash": "26433d00c1b6133e",
+  "key": "dlg.pons.per_que1",
+  "who": "pons"
+ },
+ "pons3520528733": {
+  "hash": "5afc1496a7011073",
+  "key": "dlg.pons.per_que2",
+  "who": "pons"
+ },
+ "pons3871220979": {
+  "hash": "cc19cef4b4ef776a",
+  "key": "sala.bcmu_escombraries.pons_llegeix1",
+  "who": "pons"
+ },
+ "pons3887998598": {
+  "hash": "ce3b7197b77d7d71",
+  "key": "sala.bcmu_escombraries.pons_llegeix2",
+  "who": "pons"
+ },
+ "pons3904776217": {
+  "hash": "a8eb32cde2c5d8ce",
+  "key": "sala.bcmu_escombraries.pons_llegeix3",
+  "who": "pons"
+ },
+ "pons3991835604": {
+  "hash": "6207aa41216ff504",
+  "key": "dlg.pons.hola2",
+  "who": "pons"
+ },
+ "pons4042168461": {
+  "hash": "65a8320d99388b51",
+  "key": "dlg.pons.hola1",
+  "who": "pons"
+ },
+ "pons415816140": {
+  "hash": "2e0b389ecb8903c9",
+  "key": "dlg.despatx.pons_codi3",
+  "who": "pons"
+ },
+ "pons432593759": {
+  "hash": "ebc0fbeda6ff7868",
+  "key": "dlg.despatx.pons_codi2",
+  "who": "pons"
+ },
+ "pons449371378": {
+  "hash": "337fcc2916b4fe98",
+  "key": "dlg.despatx.pons_codi1",
+  "who": "pons"
+ },
+ "pons632401860": {
+  "hash": "ee301252e3c73c3b",
+  "key": "dlg.pons.ue2",
+  "who": "pons"
+ },
+ "pons682734717": {
+  "hash": "2b59a01917a8f2da",
+  "key": "dlg.pons.ue1",
+  "who": "pons"
+ },
+ "recepcionista1021005561": {
+  "hash": "797a5525d8235e14",
+  "key": "dlg.recepcionista.altra",
+  "who": "recepcionista"
+ },
+ "recepcionista2349405380": {
+  "hash": "7a179ae321ebc22c",
+  "key": "dlg.recepcionista.adeu2",
+  "who": "recepcionista"
+ },
+ "recepcionista2547773963": {
+  "hash": "9e58f9cfcfd80ba0",
+  "key": "dlg.recepcionista.font1",
+  "who": "recepcionista"
+ },
+ "recepcionista2581329201": {
+  "hash": "c3a064f6e7f66d8c",
+  "key": "dlg.recepcionista.font3",
+  "who": "recepcionista"
+ },
+ "recepcionista2982524872": {
+  "hash": "e552bb950a54569a",
+  "key": "sala.bcmu_vestibul.fugida2",
+  "who": "recepcionista"
+ },
+ "recepcionista3235752250": {
+  "hash": "be941ab92d898e92",
+  "key": "dlg.recepcionista.reconeix",
+  "who": "recepcionista"
+ },
+ "recepcionista3809692847": {
+  "hash": "41ba084171104bfa",
+  "key": "dlg.recepcionista.hola",
+  "who": "recepcionista"
+ },
+ "recepcionista917717610": {
+  "hash": "29429313ea9e9117",
+  "key": "dlg.recepcionista.dessuadora",
+  "who": "recepcionista"
+ },
+ "rius1169210351": {
+  "hash": "f7bcf3fe96522079",
+  "key": "dlg.rius.hola",
+  "who": "rius"
+ },
+ "rius1323084873": {
+  "hash": "799f4600f0e6f7bd",
+  "key": "sala.bcmu_moll.intro5",
+  "who": "rius"
+ },
+ "rius1339862492": {
+  "hash": "6da0456385ecd262",
+  "key": "sala.bcmu_moll.intro2",
+  "who": "rius"
+ },
+ "rius1356640111": {
+  "hash": "8a2d7a04c6d5c4e2",
+  "key": "sala.bcmu_moll.intro3",
+  "who": "rius"
+ },
+ "rius1768563001": {
+  "hash": "020a92d06eaaaaf4",
+  "key": "dlg.rius.altra",
+  "who": "rius"
+ },
+ "rius1952441907": {
+  "hash": "f3d2a91b1270f49e",
+  "key": "dlg.rius.targeta_no2",
+  "who": "rius"
+ },
+ "rius1969219526": {
+  "hash": "4521162522c52730",
+  "key": "dlg.rius.targeta_no1",
+  "who": "rius"
+ },
+ "rius2788340723": {
+  "hash": "8d3d1d261828d699",
+  "key": "dlg.rius.cafe1",
+  "who": "rius"
+ },
+ "rius3045010480": {
+  "hash": "94a94dd34ce3310b",
+  "key": "dlg.rius.targeta3",
+  "who": "rius"
+ },
+ "rius3055454626": {
+  "hash": "53a0d4f5dd942fbb",
+  "key": "dlg.rius.arreglar9",
+  "who": "rius"
+ },
+ "rius3072232245": {
+  "hash": "93ce2606dd86d02e",
+  "key": "dlg.rius.arreglar8",
+  "who": "rius"
+ },
+ "rius3078565718": {
+  "hash": "5f0d5d9f24d2b39f",
+  "key": "dlg.rius.targeta1",
+  "who": "rius"
+ },
+ "rius3089009864": {
+  "hash": "ce6c8ed9b80e7c0d",
+  "key": "dlg.rius.arreglar7",
+  "who": "rius"
+ },
+ "rius3105787483": {
+  "hash": "c20b154da6847845",
+  "key": "dlg.rius.arreglar6",
+  "who": "rius"
+ },
+ "rius3122565102": {
+  "hash": "8ce0208291e43b80",
+  "key": "dlg.rius.arreglar5",
+  "who": "rius"
+ },
+ "rius3189675578": {
+  "hash": "b4ac9fe9c4758f50",
+  "key": "dlg.rius.arreglar1",
+  "who": "rius"
+ },
+ "rius3994016549": {
+  "hash": "a3923ff9c0e8842e",
+  "key": "dlg.rius.aliada",
+  "who": "rius"
+ },
+ "rius4029355843": {
+  "hash": "58cd1564e348b3c3",
+  "key": "dlg.rius.mobil1",
+  "who": "rius"
+ },
+ "rius4046133462": {
+  "hash": "4689edf2cc8abc99",
+  "key": "dlg.rius.mobil2",
+  "who": "rius"
+ },
+ "rius4214724924": {
+  "hash": "a66bf1288d564b96",
+  "key": "sala.avio.3",
+  "who": "rius"
+ },
+ "rius4282194254": {
+  "hash": "a81e95b94d0db1d1",
+  "key": "final.rius",
+  "who": "rius"
+ },
+ "rius818102672": {
+  "hash": "79f9866c3efe5736",
+  "key": "dlg.rius.sense_xarxa2",
+  "who": "rius"
+ },
+ "soler1077598466": {
+  "hash": "1ffd43a56b61a892",
+  "key": "dlg.soler.adeu",
+  "who": "soler"
+ },
+ "soler1100471435": {
+  "hash": "7f54f9686067d913",
+  "key": "dlg.soler.hola",
+  "who": "soler"
+ },
+ "soler1186166623": {
+  "hash": "98de8e0f98ea91a8",
+  "key": "dlg.soler.fill1",
+  "who": "soler"
+ },
+ "soler1201384589": {
+  "hash": "13edafa592872449",
+  "key": "dlg.soler.res",
+  "who": "soler"
+ },
+ "soler1202944242": {
+  "hash": "0639fcaf7540acad",
+  "key": "dlg.soler.fill2",
+  "who": "soler"
+ },
+ "soler143094299": {
+  "hash": "f955358c35d4a76e",
+  "key": "dlg.soler.buscant",
+  "who": "soler"
+ },
+ "soler1690662432": {
+  "hash": "6fdb0b5d3246c947",
+  "key": "dlg.soler.busca1",
+  "who": "soler"
+ },
+ "soler2665553686": {
+  "hash": "b3950d1fecc1e053",
+  "key": "dlg.soler.xiulet",
+  "who": "soler"
+ },
+ "soler2839409306": {
+  "hash": "f0df83785c98478d",
+  "key": "sala.aeroport_terminal.nen.trobat2",
+  "who": "soler"
+ },
+ "soler3080067198": {
+  "hash": "cd21995e3e737b90",
+  "key": "dlg.soler.fill1_altra",
+  "who": "soler"
+ },
+ "soler3837168161": {
+  "hash": "e2524a75134cff1e",
+  "key": "dlg.soler.plorat",
+  "who": "soler"
+ },
+ "soler4245355525": {
+  "hash": "0429889da2bc5ef7",
+  "key": "dlg.soler.edat",
+  "who": "soler"
+ },
+ "soler4255317115": {
+  "hash": "65e0a107e477ea3c",
+  "key": "dlg.soler.roba",
+  "who": "soler"
+ },
+ "soler72351202": {
+  "hash": "e40609b37c05bbcb",
+  "key": "dlg.soler.hola_altra",
+  "who": "soler"
+ },
+ "soler911026043": {
+  "hash": "ad8fc5bef13a329d",
+  "key": "dlg.soler.fill2_altra",
+  "who": "soler"
+ },
+ "tomas1534995897": {
+  "hash": "3407188b209bce0e",
+  "key": "dlg.tomas.comandament4",
+  "who": "tomas"
+ },
+ "tomas1551749283": {
+  "hash": "81c31b7d8757b80e",
+  "key": "dlg.tomas.wifi",
+  "who": "tomas"
+ },
+ "tomas1568551135": {
+  "hash": "9389d2ac2d3e53c0",
+  "key": "dlg.tomas.comandament2",
+  "who": "tomas"
+ },
+ "tomas1585328754": {
+  "hash": "ccc9a7efc7cda4b2",
+  "key": "dlg.tomas.comandament1",
+  "who": "tomas"
+ },
+ "tomas1691050309": {
+  "hash": "f4d2c3f69f25bcab",
+  "key": "dlg.tomas.adeu",
+  "who": "tomas"
+ },
+ "tomas2162765422": {
+  "hash": "f2b6cc6253983feb",
+  "key": "sala.bar_sala.porta.adeu",
+  "who": "tomas"
+ },
+ "tomas2395986856": {
+  "hash": "dbf518912a517ea1",
+  "key": "final.tomas1",
+  "who": "tomas"
+ },
+ "tomas2446319713": {
+  "hash": "824036c19acb1c41",
+  "key": "final.tomas2",
+  "who": "tomas"
+ },
+ "tomas2974069190": {
+  "hash": "0d0eb7d645353358",
+  "key": "sala.bar_sala.recepta_tornada1",
+  "who": "tomas"
+ },
+ "tomas3830543827": {
+  "hash": "d0b72da7dd924f75",
+  "key": "dlg.tomas.cafe2",
+  "who": "tomas"
+ },
+ "tomas3847321446": {
+  "hash": "038250dc129f0a18",
+  "key": "dlg.tomas.cafe1",
+  "who": "tomas"
+ },
+ "tomas4191116516": {
+  "hash": "9e9443f4b0adcc49",
+  "key": "final.tomas_dona2",
+  "who": "tomas"
+ },
+ "tomas4241449373": {
+  "hash": "e93a755708eb944b",
+  "key": "final.tomas_dona1",
+  "who": "tomas"
+ },
+ "tomas4292171146": {
+  "hash": "dbf518912a517ea1",
+  "key": "sala.bar_sala.porta.tap",
+  "who": "tomas"
+ },
+ "tomas461756111": {
+  "hash": "62942ef1eb5f5151",
+  "key": "dlg.tomas.cafe2_1",
+  "who": "tomas"
+ },
+ "tomas536504856": {
+  "hash": "26805ca77d0f6f5b",
+  "key": "sala.pis_estudi.trucada5",
+  "who": "tomas"
+ },
+ "tomas570060094": {
+  "hash": "e6b628bebfc082c1",
+  "key": "sala.pis_estudi.trucada7",
+  "who": "tomas"
+ },
+ "tomas632821384": {
+  "hash": "a52283ec57572521",
+  "key": "dlg.tomas.hola",
+  "who": "tomas"
+ },
+ "tomas637170570": {
+  "hash": "32aec1b73eb8b702",
+  "key": "sala.pis_estudi.trucada3",
+  "who": "tomas"
+ },
+ "tomas695882558": {
+  "hash": "0ee653c05a3a075f",
+  "key": "sala.bar_sala.comandament4",
+  "who": "tomas"
+ },
+ "tomas746215415": {
+  "hash": "9e412175b1ee8ecd",
+  "key": "sala.bar_sala.comandament3",
+  "who": "tomas"
+ },
+ "tomas788593289": {
+  "hash": "4237e35bbf867219",
+  "key": "sala.bar_sala.dona",
+  "who": "tomas"
+ },
+ "tomas949922703": {
+  "hash": "cb086bfacfd991a2",
+  "key": "sala.bar_sala.tap3",
+  "who": "tomas"
+ },
+ "tomas983477941": {
+  "hash": "0c533dced1bd79f9",
+  "key": "sala.bar_sala.tap1",
+  "who": "tomas"
+ },
+ "vet1006207832": {
+  "hash": "ce78a0c346585c83",
+  "key": "dlg.ballester.opt.violi",
+  "who": "vet"
+ },
+ "vet1020443895": {
+  "hash": "e12f457e5b57624c",
+  "key": "dlg.llibre.ok3",
+  "who": "vet"
+ },
+ "vet1027313543": {
+  "hash": "fc54ba9d6fb880f3",
+  "key": "sala.pis_cuina.passaplats.res",
+  "who": "vet"
+ },
+ "vet1045153660": {
+  "hash": "f53a354e7f72d9f2",
+  "key": "sala.bcmu_vestibul.font.look2",
+  "who": "vet"
+ },
+ "vet1052475222": {
+  "hash": "0b6dd6741f3d5aa8",
+  "key": "dlg.bonfill.opt.avio",
+  "who": "vet"
+ },
+ "vet1054937707": {
+  "hash": "dd39d50f792f5868",
+  "key": "obj.cable_xarxa.look",
+  "who": "vet"
+ },
+ "vet1081029676": {
+  "hash": "d93dc1a20e1e3c2a",
+  "key": "sala.aeroport_terminal.vidriera.sync",
+  "who": "vet"
+ },
+ "vet1095195268": {
+  "hash": "0b6cfd8fef3311bd",
+  "key": "dlg.tomas.opt.adeu",
+  "who": "vet"
+ },
+ "vet1099260812": {
+  "hash": "27b9e417f86e7d1e",
+  "key": "dlg.ballester.opt.vidua",
+  "who": "vet"
+ },
+ "vet1102069652": {
+  "hash": "4c7c5089c7af7a0a",
+  "key": "sala.bcmu_avantdespatx.pons.look",
+  "who": "vet"
+ },
+ "vet1105791022": {
+  "hash": "44d5576e7125950e",
+  "key": "tub.moll",
+  "who": "vet"
+ },
+ "vet1143206290": {
+  "hash": "7e2f794572de8562",
+  "key": "sala.bar_sala.rebost.tomas",
+  "who": "vet"
+ },
+ "vet1143466037": {
+  "hash": "ea141fa53f4c10f6",
+  "key": "sala.bcmu_despatx.mobil.aturat",
+  "who": "vet"
+ },
+ "vet1198861470": {
+  "hash": "14e08e2b9802e4d4",
+  "key": "dlg.pons.opt.per_que",
+  "who": "vet"
+ },
+ "vet1201553231": {
+  "hash": "e60186ed1ac4bb94",
+  "key": "dlg.recepcionista.opt.dessuadora",
+  "who": "vet"
+ },
+ "vet1220861882": {
+  "hash": "a90eeb69a5a584f2",
+  "key": "sala.bcmu_seguretat.collaret.agafa",
+  "who": "vet"
+ },
+ "vet1237232930": {
+  "hash": "812b7606d02f3ca0",
+  "key": "sala.bcmu_vestibul.recepcionista.look",
+  "who": "vet"
+ },
+ "vet1239906933": {
+  "hash": "23295a8b70487405",
+  "key": "sala.bcmu_seguretat.arribada5",
+  "who": "vet"
+ },
+ "vet1251069992": {
+  "hash": "10f4e48643708e81",
+  "key": "sala.bcmu_escombraries.demana3",
+  "who": "vet"
+ },
+ "vet1266082217": {
+  "hash": "34e17856f3475176",
+  "key": "dlg.soler.opt.roba_llarg",
+  "who": "vet"
+ },
+ "vet1289529635": {
+  "hash": "189a9430090c07bc",
+  "key": "sala.bcmu_moll.intro7",
+  "who": "vet"
+ },
+ "vet12947450": {
+  "hash": "726010611577c839",
+  "key": "sala.bar_sala.tele.comandament",
+  "who": "vet"
+ },
+ "vet1304132612": {
+  "hash": "97d4df62f5fea53b",
+  "key": "sala.pis_estudi.passaplats.res_parla",
+  "who": "vet"
+ },
+ "vet1304800713": {
+  "hash": "88ae1abf936b9e17",
+  "key": "sala.bcmu_avantdespatx.tub.look",
+  "who": "vet"
+ },
+ "vet1308524444": {
+  "hash": "6b1dd12f4324052c",
+  "key": "obj.entrepa_suis.look.vet",
+  "who": "vet"
+ },
+ "vet1352010660": {
+  "hash": "40cb79c09be800ad",
+  "key": "sala.pis_cuina.porta.surt3",
+  "who": "vet"
+ },
+ "vet1377216626": {
+  "hash": "291bc3a432137579",
+  "key": "dlg.ballester.canvi3",
+  "who": "vet"
+ },
+ "vet1385565898": {
+  "hash": "176678b23345f5b8",
+  "key": "sala.pis_cuina.porta.surt1",
+  "who": "vet"
+ },
+ "vet1408698622": {
+  "hash": "2ce7615cdf02888d",
+  "key": "dlg.bonfill.opt.dacord",
+  "who": "vet"
+ },
+ "vet1419437318": {
+  "hash": "4231304fafc47f1b",
+  "key": "sala.bcmu_vestibul.recepcio.parla",
+  "who": "vet"
+ },
+ "vet1426255140": {
+  "hash": "772286e47f77b778",
+  "key": "dlg.tomas.opt.cafe2",
+  "who": "vet"
+ },
+ "vet1438908452": {
+  "hash": "42651ecc919a187a",
+  "key": "obj.ulleres.look.vet",
+  "who": "vet"
+ },
+ "vet1438958778": {
+  "hash": "5f172898d34ee453",
+  "key": "sala.bcmu_contenidor.no",
+  "who": "vet"
+ },
+ "vet1440437419": {
+  "hash": "aea48ad43175cce6",
+  "key": "tub.auricular_boto",
+  "who": "vet"
+ },
+ "vet1456468712": {
+  "hash": "67a58026a90d7af2",
+  "key": "sala.aeroport_terminal.soler.look_busca",
+  "who": "vet"
+ },
+ "vet1470939471": {
+  "hash": "4933b526e17e7319",
+  "key": "sala.bar_sala.bufanda.look",
+  "who": "vet"
+ },
+ "vet1472040196": {
+  "hash": "95f0641026f2d5d3",
+  "key": "ui.defecte.use",
+  "who": "vet"
+ },
+ "vet1472351486": {
+  "hash": "3f62fa0a8b94cbf0",
+  "key": "dlg.ballester.banquers1",
+  "who": "vet"
+ },
+ "vet1498242489": {
+  "hash": "27111e39d54ffc58",
+  "key": "sala.pis_cuina.passaplats.parla",
+  "who": "vet"
+ },
+ "vet1507638682": {
+  "hash": "9357a5aae43fdfca",
+  "key": "sala.bcmu_moll.intro8",
+  "who": "vet"
+ },
+ "vet1513451296": {
+  "hash": "cd3570fe2e665675",
+  "key": "sala.aeroport_terminal.nen.encara",
+  "who": "vet"
+ },
+ "vet1524416301": {
+  "hash": "9c910ed4586156c5",
+  "key": "sala.bcmu_moll.intro9",
+  "who": "vet"
+ },
+ "vet153054673": {
+  "hash": "72f8c22e6bc689bc",
+  "key": "sala.pis_cuina.cafetera.cable",
+  "who": "vet"
+ },
+ "vet1546865429": {
+  "hash": "2478fe907efd3e0e",
+  "key": "sala.aeroport_terminal.soler.look",
+  "who": "vet"
+ },
+ "vet1551773516": {
+  "hash": "48ec5d75107d7883",
+  "key": "dlg.tomas.comandament3",
+  "who": "vet"
+ },
+ "vet1554693829": {
+  "hash": "e6924c67027f9edc",
+  "key": "sala.aeroport_terminal.nen.no",
+  "who": "vet"
+ },
+ "vet1566063421": {
+  "hash": "d96d99fa5642c9d6",
+  "key": "dlg.bonfill.opt.acreditacio",
+  "who": "vet"
+ },
+ "vet1568409622": {
+  "hash": "fa1ae7ffbd6855ae",
+  "key": "final.vet4",
+  "who": "vet"
+ },
+ "vet1571424441": {
+  "hash": "5b075d385173d7fa",
+  "key": "dlg.despatx.opt.gos",
+  "who": "vet"
+ },
+ "vet1601964860": {
+  "hash": "7a204b246712c16f",
+  "key": "final.vet2",
+  "who": "vet"
+ },
+ "vet1603600724": {
+  "hash": "9b91f988be098728",
+  "key": "dlg.ballester.opt.adeu",
+  "who": "vet"
+ },
+ "vet1618742479": {
+  "hash": "eeb931b2aaca7af5",
+  "key": "final.vet3",
+  "who": "vet"
+ },
+ "vet1621921740": {
+  "hash": "c294afd8baa8cb70",
+  "key": "tub.clau_casa",
+  "who": "vet"
+ },
+ "vet1626947509": {
+  "hash": "27f2ad892842bb6c",
+  "key": "sala.bcmu_vestibul.sortida.no",
+  "who": "vet"
+ },
+ "vet1632682020": {
+  "hash": "cf291bfdd60b67c9",
+  "key": "sala.bcmu_avantdespatx.ballester.look",
+  "who": "vet"
+ },
+ "vet1633064208": {
+  "hash": "ca03f6469bdfae89",
+  "key": "sala.pis_cuina.intro1",
+  "who": "vet"
+ },
+ "vet1635070099": {
+  "hash": "cd2b7045fcbbe49e",
+  "key": "dlg.trucada.opt.robot",
+  "who": "vet"
+ },
+ "vet1642218207": {
+  "hash": "7e13123ddccea740",
+  "key": "sala.bcmu_vestibul.tub.obre",
+  "who": "vet"
+ },
+ "vet1652297717": {
+  "hash": "0493b847d0b5a383",
+  "key": "final.vet1",
+  "who": "vet"
+ },
+ "vet1687211011": {
+  "hash": "af7874894b84cb2b",
+  "key": "dlg.trucada.resum1",
+  "who": "vet"
+ },
+ "vet1700249897": {
+  "hash": "c41c3e3ef1d9f79e",
+  "key": "dlg.despatx.opt.gos_sync",
+  "who": "vet"
+ },
+ "vet1703988630": {
+  "hash": "e5536d96f62d2322",
+  "key": "dlg.trucada.resum2",
+  "who": "vet"
+ },
+ "vet1720766249": {
+  "hash": "84f6c37f5a0d65d4",
+  "key": "dlg.trucada.resum3",
+  "who": "vet"
+ },
+ "vet1733085952": {
+  "hash": "9d5c77e0d06506ca",
+  "key": "ui.defecte.talkTo.vet.3",
+  "who": "vet"
+ },
+ "vet1737543868": {
+  "hash": "c192dfa3de7fbaf5",
+  "key": "dlg.trucada.resum4",
+  "who": "vet"
+ },
+ "vet1738611076": {
+  "hash": "72f83291af7f397a",
+  "key": "obj.targeta.look.vet",
+  "who": "vet"
+ },
+ "vet1745264731": {
+  "hash": "08fdfc35af517851",
+  "key": "dlg.ballester.auditor1",
+  "who": "vet"
+ },
+ "vet1749863571": {
+  "hash": "8c0fad80960c1e1d",
+  "key": "ui.defecte.talkTo.vet.2",
+  "who": "vet"
+ },
+ "vet175236666": {
+  "hash": "b512a106cf8b305f",
+  "key": "dlg.trucada.hola",
+  "who": "vet"
+ },
+ "vet1754321487": {
+  "hash": "a3e2efd8f6892f2f",
+  "key": "dlg.trucada.resum5",
+  "who": "vet"
+ },
+ "vet1762042350": {
+  "hash": "613c63ab921cc7ab",
+  "key": "dlg.ballester.auditor2",
+  "who": "vet"
+ },
+ "vet1798522958": {
+  "hash": "b17ec8303e0dbe2a",
+  "key": "sala.aeroport_terminal.maleti.look",
+  "who": "vet"
+ },
+ "vet1799349949": {
+  "hash": "ea7f4e8bddbc704a",
+  "key": "sala.bcmu_seguretat.clauer.look",
+  "who": "vet"
+ },
+ "vet1808490492": {
+  "hash": "1e7d557274e7d40c",
+  "key": "dlg.trucada.opt.contrasenya",
+  "who": "vet"
+ },
+ "vet1810045478": {
+  "hash": "21da2272956b77a6",
+  "key": "dlg.pons.opt.adeu",
+  "who": "vet"
+ },
+ "vet1813492619": {
+  "hash": "40cebba587426f6a",
+  "key": "sala.pis_cuina.cafetera.look",
+  "who": "vet"
+ },
+ "vet181719044": {
+  "hash": "168614b2513c12d7",
+  "key": "sala.pis_cuina.passaplats.cable",
+  "who": "vet"
+ },
+ "vet1817239735": {
+  "hash": "d06b977fe54a7eeb",
+  "key": "obj.auriculars.look.compartit",
+  "who": "vet"
+ },
+ "vet1830660714": {
+  "hash": "b119be5b00b3ebd6",
+  "key": "ui.defecte.give.vet.3",
+  "who": "vet"
+ },
+ "vet183654679": {
+  "hash": "3fee76467a818769",
+  "key": "dlg.marcel.opt.servidor",
+  "who": "vet"
+ },
+ "vet1844362641": {
+  "hash": "cc79896949bf16a5",
+  "key": "sala.bar_rebost.calaix.buit",
+  "who": "vet"
+ },
+ "vet1847438333": {
+  "hash": "21bf531450e508aa",
+  "key": "ui.defecte.give.vet.2",
+  "who": "vet"
+ },
+ "vet1848863195": {
+  "hash": "d3bc7557d963982b",
+  "key": "final.vet_dona",
+  "who": "vet"
+ },
+ "vet1863392011": {
+  "hash": "94054eb0945ecaaf",
+  "key": "sala.bcmu_contenidor.contenidor.look",
+  "who": "vet"
+ },
+ "vet186677135": {
+  "hash": "92ce262f8726d20c",
+  "key": "dlg.empleat.opt.agenda",
+  "who": "vet"
+ },
+ "vet1879528738": {
+  "hash": "20510da905e848cf",
+  "key": "dlg.trucada.opt.adeu",
+  "who": "vet"
+ },
+ "vet1885096771": {
+  "hash": "9047696cf31a1139",
+  "key": "dlg.ballester.opt.collaret",
+  "who": "vet"
+ },
+ "vet1889576123": {
+  "hash": "06e49eae0e5b9400",
+  "key": "obj.comandament.look.vet",
+  "who": "vet"
+ },
+ "vet1892037029": {
+  "hash": "8e78c240ebb87683",
+  "key": "obj.auriculars.look.mossegat",
+  "who": "vet"
+ },
+ "vet1914458394": {
+  "hash": "93ae6a3fa41af657",
+  "key": "sala.pis_cuina.nevera.look_tancada",
+  "who": "vet"
+ },
+ "vet1920858365": {
+  "hash": "013e521320c7076e",
+  "key": "sala.bcmu_seguretat.got.trencat",
+  "who": "vet"
+ },
+ "vet1940487823": {
+  "hash": "c83e654f79758104",
+  "key": "sala.bcmu_vestibul.bonfill.look",
+  "who": "vet"
+ },
+ "vet1962600003": {
+  "hash": "545b04578bfc7c97",
+  "key": "obj.auriculars_boto.look.queda",
+  "who": "vet"
+ },
+ "vet1995369944": {
+  "hash": "4a3946f9004ff20c",
+  "key": "sala.bar_rebost.porta.look",
+  "who": "vet"
+ },
+ "vet20188921": {
+  "hash": "4a4909d57f41fde0",
+  "key": "ui.defecte",
+  "who": "vet"
+ },
+ "vet2027306526": {
+  "hash": "3f22764f057dadab",
+  "key": "tub.no_cal",
+  "who": "vet"
+ },
+ "vet2027569007": {
+  "hash": "c79a47f9f52f03de",
+  "key": "sala.bcmu_despatx.mobil.look_codi",
+  "who": "vet"
+ },
+ "vet2040111108": {
+  "hash": "eedb78d0d69cba7f",
+  "key": "sala.bcmu_seguretat.got.encara",
+  "who": "vet"
+ },
+ "vet2041247310": {
+  "hash": "e06ea7a9487f724a",
+  "key": "sala.bcmu_escombraries.virus2",
+  "who": "vet"
+ },
+ "vet2048086261": {
+  "hash": "4875a32aed7aeb57",
+  "key": "obj.factura.look",
+  "who": "vet"
+ },
+ "vet2050232011": {
+  "hash": "4795233df907cf9d",
+  "key": "sala.pis_estudi.rev3b",
+  "who": "vet"
+ },
+ "vet2057736403": {
+  "hash": "21ae3a33e7343b3b",
+  "key": "ui.defecte.close",
+  "who": "vet"
+ },
+ "vet2060458314": {
+  "hash": "6af3d708821df81e",
+  "key": "sala.bcmu_seguretat.entrepa.look",
+  "who": "vet"
+ },
+ "vet2062006275": {
+  "hash": "54f8b773094ecee9",
+  "key": "dlg.empleat.opt.oblit",
+  "who": "vet"
+ },
+ "vet2068467798": {
+  "hash": "679c94ac90196e78",
+  "key": "sala.pis_cuina.plats.no",
+  "who": "vet"
+ },
+ "vet2086456884": {
+  "hash": "c0e4dae9ef3d0d0a",
+  "key": "sala.bar_sala.tomas.look",
+  "who": "vet"
+ },
+ "vet2114987698": {
+  "hash": "ca55aceca7487822",
+  "key": "sala.bcmu_seguretat.monitors.carta",
+  "who": "vet"
+ },
+ "vet2124563085": {
+  "hash": "6f98e2fdd76b34eb",
+  "key": "sala.bcmu_escombraries.intro4",
+  "who": "vet"
+ },
+ "vet2125135405": {
+  "hash": "0ee655dd88adaf0a",
+  "key": "sala.bcmu_escombraries.virus7",
+  "who": "vet"
+ },
+ "vet2131969495": {
+  "hash": "9d02dc0e5a582ec8",
+  "key": "obj.auriculars.look.compartit_mossegat",
+  "who": "vet"
+ },
+ "vet2137626453": {
+  "hash": "98670f7229e5ec6b",
+  "key": "sala.bcmu_seguretat.got.look_trencat",
+  "who": "vet"
+ },
+ "vet2140124377": {
+  "hash": "7164e2431babe844",
+  "key": "ui.defecte.open",
+  "who": "vet"
+ },
+ "vet214018890": {
+  "hash": "296e8d7f552fde40",
+  "key": "sala.pis_cuina.pizza.look",
+  "who": "vet"
+ },
+ "vet2147174887": {
+  "hash": "ff137e402c108b81",
+  "key": "dlg.soler.opt.adeu",
+  "who": "vet"
+ },
+ "vet2160604796": {
+  "hash": "045f18f5c49fb02e",
+  "key": "dlg.bonfill.trucada6",
+  "who": "vet"
+ },
+ "vet2162007489": {
+  "hash": "4a177cbbac1f0a23",
+  "key": "dlg.soler.opt.roba_curt",
+  "who": "vet"
+ },
+ "vet2171906629": {
+  "hash": "1444547a4c98ed6d",
+  "key": "sala.pis_cuina.cafetera.ja",
+  "who": "vet"
+ },
+ "vet2172263026": {
+  "hash": "4ed68b300f5e04d9",
+  "key": "sala.bcmu_vestibul.maquina.sense",
+  "who": "vet"
+ },
+ "vet2187791321": {
+  "hash": "9d1f069227291557",
+  "key": "sala.bar_sala.rebost.look",
+  "who": "vet"
+ },
+ "vet2200616630": {
+  "hash": "d3ade967636870eb",
+  "key": "sala.aeroport_terminal.empleat.sync",
+  "who": "vet"
+ },
+ "vet2207640549": {
+  "hash": "e3f9b272729cd0a5",
+  "key": "sala.aeroport_terminal.taulell.look",
+  "who": "vet"
+ },
+ "vet2208951049": {
+  "hash": "1ce5d958a959bfe5",
+  "key": "sala.pis_cuina.nevera.tanca",
+  "who": "vet"
+ },
+ "vet2225987450": {
+  "hash": "c9e73b3029061129",
+  "key": "dlg.despatx.opt.reunio2",
+  "who": "vet"
+ },
+ "vet2227524299": {
+  "hash": "778f80ce3025b8aa",
+  "key": "sala.bcmu_escombraries.llibre.clau5",
+  "who": "vet"
+ },
+ "vet2241269216": {
+  "hash": "b4af037c7ab4763d",
+  "key": "sala.bcmu_despatx.ballester.look",
+  "who": "vet"
+ },
+ "vet2242880102": {
+  "hash": "696a7bd2cdbb0732",
+  "key": "dlg.tomas.opt.wifi",
+  "who": "vet"
+ },
+ "vet2260193949": {
+  "hash": "9cceccc441006db9",
+  "key": "sala.bcmu_vestibul.sortida.look",
+  "who": "vet"
+ },
+ "vet2299213874": {
+  "hash": "c252da9b622cece7",
+  "key": "sala.pis_cuina.tonyina.look",
+  "who": "vet"
+ },
+ "vet2306759442": {
+  "hash": "280f9c6fefc2c1e7",
+  "key": "dlg.ballester.opt.or",
+  "who": "vet"
+ },
+ "vet2308312690": {
+  "hash": "5f9b42a64907194b",
+  "key": "dlg.auricular.28",
+  "who": "vet"
+ },
+ "vet231896969": {
+  "hash": "b1ed345a0b3c7144",
+  "key": "dlg.despatx.opt.adeu",
+  "who": "vet"
+ },
+ "vet2320880321": {
+  "hash": "3c62f759838ff8e9",
+  "key": "dlg.marcel.opt.neta",
+  "who": "vet"
+ },
+ "vet2324536043": {
+  "hash": "b80db86b2fb0908d",
+  "key": "dlg.passaplats.marcel1",
+  "who": "vet"
+ },
+ "vet2325090309": {
+  "hash": "97b888ac143698b1",
+  "key": "dlg.auricular.29",
+  "who": "vet"
+ },
+ "vet2334567554": {
+  "hash": "0f6942746c18572d",
+  "key": "sala.pis_cuina.cafetera.look_sense",
+  "who": "vet"
+ },
+ "vet2341313662": {
+  "hash": "1050d480b4dd0a2a",
+  "key": "dlg.passaplats.marcel2",
+  "who": "vet"
+ },
+ "vet2341867928": {
+  "hash": "dd272a2bb9bab93e",
+  "key": "dlg.auricular.26",
+  "who": "vet"
+ },
+ "vet2358259100": {
+  "hash": "fdbe04b842a67fec",
+  "key": "sala.pis_cuina.passaplats.look",
+  "who": "vet"
+ },
+ "vet2358645547": {
+  "hash": "3573799f4c19ea91",
+  "key": "dlg.auricular.27",
+  "who": "vet"
+ },
+ "vet2376532918": {
+  "hash": "d31be75408409b22",
+  "key": "sala.pis_cuina.pizza.no",
+  "who": "vet"
+ },
+ "vet2389495679": {
+  "hash": "1c12675e13f9479f",
+  "key": "dlg.trucada.opt.resum",
+  "who": "vet"
+ },
+ "vet2392200785": {
+  "hash": "b9e3c09d62d77fe3",
+  "key": "dlg.auricular.25",
+  "who": "vet"
+ },
+ "vet2406747398": {
+  "hash": "297b3481dc30e82d",
+  "key": "sala.bar_sala.comandament.agafa",
+  "who": "vet"
+ },
+ "vet2424337261": {
+  "hash": "e020fc062d07e434",
+  "key": "sala.aeroport_terminal.nen.look",
+  "who": "vet"
+ },
+ "vet2425490289": {
+  "hash": "548f042df4540dba",
+  "key": "dlg.bonfill.opt.rockefeller",
+  "who": "vet"
+ },
+ "vet2457776078": {
+  "hash": "a60058198ed0362d",
+  "key": "dlg.bonfill.opt.secrets",
+  "who": "vet"
+ },
+ "vet2498775399": {
+  "hash": "afe42f831157b213",
+  "key": "sala.bcmu_seguretat.ballester.look",
+  "who": "vet"
+ },
+ "vet2509427783": {
+  "hash": "27e76d29439a1485",
+  "key": "sala.bcmu_despatx.mobil.llegeix1",
+  "who": "vet"
+ },
+ "vet2513970884": {
+  "hash": "044db9ebca5c418e",
+  "key": "obj.clau_llibre.look.vet",
+  "who": "vet"
+ },
+ "vet2523804224": {
+  "hash": "578c664f7d98c02c",
+  "key": "ui.defecte.open.vet",
+  "who": "vet"
+ },
+ "vet2524202536": {
+  "hash": "e6885967f442a22e",
+  "key": "dlg.passaplats.cable1",
+  "who": "vet"
+ },
+ "vet2526205402": {
+  "hash": "0675c20fd66ee219",
+  "key": "sala.bcmu_despatx.mobil.llegeix2",
+  "who": "vet"
+ },
+ "vet2540022062": {
+  "hash": "c6a24d2ba9bff2f0",
+  "key": "sala.bar_sala.porta.look",
+  "who": "vet"
+ },
+ "vet2541136980": {
+  "hash": "d24175f959d870b0",
+  "key": "sala.bcmu_despatx.foto.look",
+  "who": "vet"
+ },
+ "vet2542983021": {
+  "hash": "a18f645d053af042",
+  "key": "sala.bcmu_despatx.mobil.llegeix3",
+  "who": "vet"
+ },
+ "vet2543381646": {
+  "hash": "c63356d9e1e48346",
+  "key": "sala.bcmu_escombraries.llibre.regla",
+  "who": "vet"
+ },
+ "vet256280115": {
+  "hash": "c397fd83e09da19f",
+  "key": "sala.pis_cuina.passaplats.obre",
+  "who": "vet"
+ },
+ "vet2564551582": {
+  "hash": "2970410b96d86da9",
+  "key": "dlg.recepcionista.font2",
+  "who": "vet"
+ },
+ "vet2564575848": {
+  "hash": "31c8a7ef20c410ba",
+  "key": "sala.bcmu_vestibul.cartell.look2",
+  "who": "vet"
+ },
+ "vet2570410142": {
+  "hash": "23944587b536320e",
+  "key": "sala.bcmu_vestibul.intro4",
+  "who": "vet"
+ },
+ "vet2571700030": {
+  "hash": "69c4b65808c4f820",
+  "key": "obj.pizza.look.vet",
+  "who": "vet"
+ },
+ "vet2574535393": {
+  "hash": "5cb39c1138356046",
+  "key": "dlg.passaplats.cable2",
+  "who": "vet"
+ },
+ "vet2578349503": {
+  "hash": "16d2acdac2d097bc",
+  "key": "sala.bcmu_despatx.finestra.obre",
+  "who": "vet"
+ },
+ "vet2587187761": {
+  "hash": "5b03129bd0ee9a4f",
+  "key": "sala.bcmu_vestibul.intro5",
+  "who": "vet"
+ },
+ "vet2590621026": {
+  "hash": "d36d172133e72e26",
+  "key": "dlg.bonfill.opt.comptes",
+  "who": "vet"
+ },
+ "vet2590623663": {
+  "hash": "259a1a7c0e53e819",
+  "key": "sala.bcmu_vestibul.retrat.placa",
+  "who": "vet"
+ },
+ "vet259405465": {
+  "hash": "ac123760247b957e",
+  "key": "sala.bar_sala.telefon.look",
+  "who": "vet"
+ },
+ "vet2601962996": {
+  "hash": "ba47597398cdcece",
+  "key": "sala.bcmu_despatx.retrat.look",
+  "who": "vet"
+ },
+ "vet2606154975": {
+  "hash": "0cd2ecb7e21bbf7a",
+  "key": "dlg.passaplats.adeu",
+  "who": "vet"
+ },
+ "vet2610766009": {
+  "hash": "74d1b29102c4f4cb",
+  "key": "dlg.soler.opt.fill",
+  "who": "vet"
+ },
+ "vet2614908705": {
+  "hash": "b5d0c693cff39afb",
+  "key": "sala.bcmu_vestibul.cartell.look1",
+  "who": "vet"
+ },
+ "vet2618538918": {
+  "hash": "e6c56963d7aee900",
+  "key": "sala.bcmu_vestibul.maquina.propines",
+  "who": "vet"
+ },
+ "vet2619700804": {
+  "hash": "ff4d463aa9049e62",
+  "key": "ui.defecte.look.vet.3",
+  "who": "vet"
+ },
+ "vet2620742999": {
+  "hash": "4b7a2d9864a70548",
+  "key": "sala.bcmu_vestibul.intro3",
+  "who": "vet"
+ },
+ "vet2636478423": {
+  "hash": "959fd6a33a5c145c",
+  "key": "ui.defecte.look.vet.2",
+  "who": "vet"
+ },
+ "vet2638837971": {
+  "hash": "566e384ede433708",
+  "key": "sala.bcmu_vestibul.ascensor.no",
+  "who": "vet"
+ },
+ "vet2647230341": {
+  "hash": "1fd0a0c0884c5c8f",
+  "key": "sala.bcmu_avantdespatx.nomina.agafa",
+  "who": "vet"
+ },
+ "vet2652168425": {
+  "hash": "b996d45023dffb63",
+  "key": "sala.bar_sala.porta.marcel",
+  "who": "vet"
+ },
+ "vet2674158973": {
+  "hash": "222a550ec72ea8c5",
+  "key": "sala.bcmu_vestibul.plantes.retallada",
+  "who": "vet"
+ },
+ "vet268183": {
+  "hash": "162c39ad9d324334",
+  "key": "dlg.aturada.pes1",
+  "who": "vet"
+ },
+ "vet2684891119": {
+  "hash": "e3d95d2f1d7d4ba6",
+  "key": "sala.bar_sala.porta.propines2",
+  "who": "vet"
+ },
+ "vet2685559476": {
+  "hash": "5f18456f882b3525",
+  "key": "ui.defecte.push.vet.2",
+  "who": "vet"
+ },
+ "vet2687947449": {
+  "hash": "d1db59197d27ebf9",
+  "key": "sala.bcmu_avantdespatx.pons.look_aliada",
+  "who": "vet"
+ },
+ "vet2702337095": {
+  "hash": "8f3d6a02867f6554",
+  "key": "ui.defecte.push.vet.3",
+  "who": "vet"
+ },
+ "vet2715071074": {
+  "hash": "d069d5a24ec6e4fa",
+  "key": "sala.bcmu_vestibul.maquina.look_forat",
+  "who": "vet"
+ },
+ "vet2722621379": {
+  "hash": "9fe479e515d3d2c3",
+  "key": "sala.bcmu_contenidor.carrer.no",
+  "who": "vet"
+ },
+ "vet2737097909": {
+  "hash": "1b54399f419e6104",
+  "key": "dlg.bonfill.opt.seguretat",
+  "who": "vet"
+ },
+ "vet2742934055": {
+  "hash": "054bba945f6bd5f9",
+  "key": "sala.pis_cuina.cafetera.no",
+  "who": "vet"
+ },
+ "vet2746629912": {
+  "hash": "cabf3b2c6ed90c42",
+  "key": "sala.bcmu_despatx.mobil.res",
+  "who": "vet"
+ },
+ "vet275821798": {
+  "hash": "085c23051dcf4f05",
+  "key": "sala.bar_sala.tele.bassols",
+  "who": "vet"
+ },
+ "vet2761053901": {
+  "hash": "423ffc8b912155c3",
+  "key": "dlg.marcel.opt.falten",
+  "who": "vet"
+ },
+ "vet276467233": {
+  "hash": "fd54c18b916d3e55",
+  "key": "sala.bar_rebost.calendari.look",
+  "who": "vet"
+ },
+ "vet2768962455": {
+  "hash": "ed237a979b48488a",
+  "key": "sala.bcmu_despatx.retrat.agafa",
+  "who": "vet"
+ },
+ "vet2771903658": {
+  "hash": "cd53a18faa08c683",
+  "key": "dlg.recepcionista.opt.altra",
+  "who": "vet"
+ },
+ "vet2791170040": {
+  "hash": "7052dabf64a744c7",
+  "key": "dlg.ballester.opt.adeu_clau",
+  "who": "vet"
+ },
+ "vet2801002197": {
+  "hash": "0b4974e3b80c6e0a",
+  "key": "obj.caixa_cartro.look",
+  "who": "vet"
+ },
+ "vet2808012402": {
+  "hash": "e35ec28c57ce221a",
+  "key": "sala.bcmu_contenidor.cau2",
+  "who": "vet"
+ },
+ "vet2815453271": {
+  "hash": "d409adecaf448d83",
+  "key": "sala.pis_cuina.jaqueta.look",
+  "who": "vet"
+ },
+ "vet2822631687": {
+  "hash": "a5504a19f61eaad0",
+  "key": "sala.aeroport_terminal.nen.trobat1",
+  "who": "vet"
+ },
+ "vet2845465672": {
+  "hash": "4de9c00904a04163",
+  "key": "sala.pis_cuina.tonyina.1",
+  "who": "vet"
+ },
+ "vet2852105872": {
+  "hash": "cb578a73e53d5386",
+  "key": "sala.aeroport_terminal.intro3",
+  "who": "vet"
+ },
+ "vet2856186925": {
+  "hash": "cfa457dcdc6def3a",
+  "key": "sala.aeroport_terminal.nen.trobat3",
+  "who": "vet"
+ },
+ "vet2858427282": {
+  "hash": "dc1ffaa8b8b91cea",
+  "key": "sala.bcmu_vestibul.plantes.look",
+  "who": "vet"
+ },
+ "vet2876236536": {
+  "hash": "36dc7ed4a7ec885a",
+  "key": "dlg.despatx.despres3",
+  "who": "vet"
+ },
+ "vet2879020910": {
+  "hash": "1d1bd730fdf596df",
+  "key": "sala.pis_cuina.tonyina.3",
+  "who": "vet"
+ },
+ "vet2885504574": {
+  "hash": "7ef7da823217415d",
+  "key": "sala.bar_sala.tap.agafa",
+  "who": "vet"
+ },
+ "vet289621174": {
+  "hash": "11e8edf55826de12",
+  "key": "obj.clau_casa.look.vet",
+  "who": "vet"
+ },
+ "vet2900744097": {
+  "hash": "974b3d256835a334",
+  "key": "ui.defecte.give.vet",
+  "who": "vet"
+ },
+ "vet2904008577": {
+  "hash": "9c4149f02c165906",
+  "key": "sala.bcmu_despatx.bonfill.dona",
+  "who": "vet"
+ },
+ "vet2906841500": {
+  "hash": "745f33ea40e02c29",
+  "key": "sala.bar_sala.telefon.res",
+  "who": "vet"
+ },
+ "vet2910737886": {
+  "hash": "1c7982a12e5b9003",
+  "key": "sala.bcmu_seguretat.got.trenca1",
+  "who": "vet"
+ },
+ "vet2920856553": {
+  "hash": "8d918fdc8373b142",
+  "key": "dlg.trucada.opt.trucada",
+  "who": "vet"
+ },
+ "vet2934062292": {
+  "hash": "ef9243e7c8c383b7",
+  "key": "sala.bcmu_seguretat.entrepa.agafa1",
+  "who": "vet"
+ },
+ "vet2946234989": {
+  "hash": "5e037cc14d718d44",
+  "key": "sala.pis_cuina.pizza.agafa",
+  "who": "vet"
+ },
+ "vet2947381989": {
+  "hash": "258297770a954d90",
+  "key": "sala.bar_sala.intro2",
+  "who": "vet"
+ },
+ "vet2952771586": {
+  "hash": "39ead44449ff6a85",
+  "key": "sala.aeroport_terminal.intro5",
+  "who": "vet"
+ },
+ "vet2957291571": {
+  "hash": "4e66e2584c6bbc47",
+  "key": "sala.bar_sala.recepta_tornada2",
+  "who": "vet"
+ },
+ "vet2967617530": {
+  "hash": "9314207d5b3894ae",
+  "key": "sala.bcmu_seguretat.entrepa.agafa3",
+  "who": "vet"
+ },
+ "vet2985026851": {
+  "hash": "3ddb3e5dc54d570c",
+  "key": "sala.bcmu_despatx.intro4",
+  "who": "vet"
+ },
+ "vet2988607886": {
+  "hash": "2b7a9c8b6c1914bd",
+  "key": "dlg.passaplats.hola",
+  "who": "vet"
+ },
+ "vet2991168476": {
+  "hash": "d9fb6c509fc7d7af",
+  "key": "obj.entrepa_ballester.look.vet",
+  "who": "vet"
+ },
+ "vet3000296033": {
+  "hash": "e6f9e57cc02ef186",
+  "key": "dlg.ballester.opt.mentida",
+  "who": "vet"
+ },
+ "vet3006495903": {
+  "hash": "dd0d83fc7ce16968",
+  "key": "dlg.pons.opt.ue",
+  "who": "vet"
+ },
+ "vet3035305370": {
+  "hash": "26c8e8086239dc24",
+  "key": "sala.bcmu_seguretat.virus5",
+  "who": "vet"
+ },
+ "vet3041886848": {
+  "hash": "4261ee84f135c4ad",
+  "key": "sala.bar_sala.tomas.tap_aviat",
+  "who": "vet"
+ },
+ "vet3060531046": {
+  "hash": "492bc4d3822cc263",
+  "key": "sala.bcmu_seguretat.ballester.look_canvi_clauer",
+  "who": "vet"
+ },
+ "vet3067196951": {
+  "hash": "3cc3d176cc996b19",
+  "key": "sala.bcmu_seguretat.ballester.look_canvi",
+  "who": "vet"
+ },
+ "vet3068914946": {
+  "hash": "6dde8acba6a83727",
+  "key": "sala.bcmu_despatx.intro3",
+  "who": "vet"
+ },
+ "vet3085692565": {
+  "hash": "b5cee9d5435622cd",
+  "key": "sala.bcmu_despatx.intro2",
+  "who": "vet"
+ },
+ "vet3086159558": {
+  "hash": "743dcca0f7bfe441",
+  "key": "sala.avio.vestit2",
+  "who": "vet"
+ },
+ "vet3095941839": {
+  "hash": "082df796d5c4f639",
+  "key": "dlg.bonfill.marmota2",
+  "who": "vet"
+ },
+ "vet3099509740": {
+  "hash": "b77d37f95835a295",
+  "key": "ui.defecte.pickUp.vet",
+  "who": "vet"
+ },
+ "vet3110701708": {
+  "hash": "98cc2d03b7fe1226",
+  "key": "dlg.pons.escoltar1",
+  "who": "vet"
+ },
+ "vet3117165230": {
+  "hash": "2526e9b3ef7f5d47",
+  "key": "dlg.ballester.cantar1",
+  "who": "vet"
+ },
+ "vet3128502933": {
+  "hash": "c84ae4a0e90fcf9d",
+  "key": "sala.aeroport_terminal.ulleres.agafa",
+  "who": "vet"
+ },
+ "vet3137513370": {
+  "hash": "95e0efa7d5161295",
+  "key": "obj.extintor.look",
+  "who": "vet"
+ },
+ "vet3143342359": {
+  "hash": "26c7bf2e85f529f3",
+  "key": "sala.bcmu_seguretat.monitors.look_iri",
+  "who": "vet"
+ },
+ "vet3150596638": {
+  "hash": "0e5af16864888f2d",
+  "key": "sala.bcmu_despatx.porta.look",
+  "who": "vet"
+ },
+ "vet3157522295": {
+  "hash": "f4b301fee00d08ff",
+  "key": "sala.bcmu_despatx.foto.agafa",
+  "who": "vet"
+ },
+ "vet3159347985": {
+  "hash": "d3358451035c729d",
+  "key": "dlg.soler.opt.nom_llarg",
+  "who": "vet"
+ },
+ "vet3163362907": {
+  "hash": "e3a00b7f13ec601e",
+  "key": "sala.pis_cuina.porta.encara",
+  "who": "vet"
+ },
+ "vet3166334461": {
+  "hash": "7b9250e01f1fe95d",
+  "key": "obj.entrepa.look.vet",
+  "who": "vet"
+ },
+ "vet3184696443": {
+  "hash": "4cd6ae9c7c8c5101",
+  "key": "tub.entrepa_ballester.rep2",
+  "who": "vet"
+ },
+ "vet3188462286": {
+  "hash": "6a6902380e3fa8de",
+  "key": "obj.maleti.look.vet",
+  "who": "vet"
+ },
+ "vet3205638468": {
+  "hash": "d0aebb5475e0e2f1",
+  "key": "sala.bar_sala.telefon.ocupat",
+  "who": "vet"
+ },
+ "vet3227632092": {
+  "hash": "826042bf8c85f707",
+  "key": "sala.pis_cuina.nevera.look_pizza",
+  "who": "vet"
+ },
+ "vet323148263": {
+  "hash": "58b2d8a075206446",
+  "key": "sala.bcmu_vestibul.retrat.gos",
+  "who": "vet"
+ },
+ "vet3236542184": {
+  "hash": "ee689c6e27dc8481",
+  "key": "sala.bcmu_vestibul.bonfill.dona",
+  "who": "vet"
+ },
+ "vet324257389": {
+  "hash": "7e640c997c10e371",
+  "key": "sala.bcmu_seguretat.ascensor.sync",
+  "who": "vet"
+ },
+ "vet3266782168": {
+  "hash": "c7611db4e9d31b61",
+  "key": "sala.bar_rebost.calaix.tancat",
+  "who": "vet"
+ },
+ "vet3267407891": {
+  "hash": "876be08c44d4a3c0",
+  "key": "dlg.marcel.clau2",
+  "who": "vet"
+ },
+ "vet3283672203": {
+  "hash": "13c314064ec435fd",
+  "key": "dlg.aturada.zero3",
+  "who": "vet"
+ },
+ "vet3332335749": {
+  "hash": "0ab9a75d28a291ad",
+  "key": "sala.bcmu_seguretat.ascensor.look",
+  "who": "vet"
+ },
+ "vet3332818687": {
+  "hash": "4d974af92592f67a",
+  "key": "sala.bcmu_despatx.mobil.ja",
+  "who": "vet"
+ },
+ "vet3334835415": {
+  "hash": "2767634fe88437f0",
+  "key": "dlg.passaplats.pizza3",
+  "who": "vet"
+ },
+ "vet3337112516": {
+  "hash": "de709ef4ba284dec",
+  "key": "sala.bar_sala.retol.look",
+  "who": "vet"
+ },
+ "vet3337521936": {
+  "hash": "f482af89438af974",
+  "key": "sala.bcmu_avantdespatx.factura.look",
+  "who": "vet"
+ },
+ "vet3350782679": {
+  "hash": "e3038e10e46621d0",
+  "key": "dlg.aturada.zero7",
+  "who": "vet"
+ },
+ "vet3351982063": {
+  "hash": "f0adde866eaa408a",
+  "key": "sala.bcmu_despatx.bol.look",
+  "who": "vet"
+ },
+ "vet3368390653": {
+  "hash": "0290e40b4eba5205",
+  "key": "dlg.passaplats.pizza1",
+  "who": "vet"
+ },
+ "vet337791384": {
+  "hash": "68a08631b65785b9",
+  "key": "final.vet_postal",
+  "who": "vet"
+ },
+ "vet3391054571": {
+  "hash": "bacfa96316cffabe",
+  "key": "sala.bar_rebost.calaix.pany2",
+  "who": "vet"
+ },
+ "vet3400882766": {
+  "hash": "b16fc0067dbfe933",
+  "key": "sala.bcmu_seguretat.monitors.look",
+  "who": "vet"
+ },
+ "vet3406537595": {
+  "hash": "244c5e0e62fc427b",
+  "key": "sala.bar_sala.tap.look",
+  "who": "vet"
+ },
+ "vet3407832190": {
+  "hash": "7fcccc59ee331ac0",
+  "key": "sala.bar_rebost.calaix.pany1",
+  "who": "vet"
+ },
+ "vet3410641708": {
+  "hash": "f0505370c3543632",
+  "key": "sala.bcmu_avantdespatx.ascensor.look",
+  "who": "vet"
+ },
+ "vet3410843281": {
+  "hash": "5e84dd7e6a286f6e",
+  "key": "obj.galleda.look",
+  "who": "vet"
+ },
+ "vet3419304131": {
+  "hash": "f8148c9799296504",
+  "key": "sala.bcmu_vestibul.sortida.recepcionista",
+  "who": "vet"
+ },
+ "vet3422788017": {
+  "hash": "2f7223b418653a82",
+  "key": "sala.bar_rebost.garrafes.look",
+  "who": "vet"
+ },
+ "vet342800422": {
+  "hash": "da14f915bb182787",
+  "key": "sala.bcmu_vestibul.font.look",
+  "who": "vet"
+ },
+ "vet3445894866": {
+  "hash": "4d7b4f7bad9c4868",
+  "key": "ui.defecte.close.vet.2",
+  "who": "vet"
+ },
+ "vet3456959123": {
+  "hash": "1768893b544605b0",
+  "key": "sala.pis_cuina.microones.look",
+  "who": "vet"
+ },
+ "vet3462401448": {
+  "hash": "ff137e402c108b81",
+  "key": "dlg.empleat.opt.adeu",
+  "who": "vet"
+ },
+ "vet3462672485": {
+  "hash": "3bfb29f7afa71019",
+  "key": "ui.defecte.close.vet.3",
+  "who": "vet"
+ },
+ "vet3484850517": {
+  "hash": "18e9e831209edfe1",
+  "key": "dlg.ballester.opt.serie_sync",
+  "who": "vet"
+ },
+ "vet348897837": {
+  "hash": "50a282dfe9757c37",
+  "key": "dlg.bonfill.opt.crema",
+  "who": "vet"
+ },
+ "vet3497385085": {
+  "hash": "7e13123ddccea740",
+  "key": "sala.bcmu_seguretat.tub.obre",
+  "who": "vet"
+ },
+ "vet3512701183": {
+  "hash": "2f80c5871061fb28",
+  "key": "sala.bar_rebost.caixes.look",
+  "who": "vet"
+ },
+ "vet3513075491": {
+  "hash": "e454cc0f6c5cb1de",
+  "key": "dlg.bonfill.opt.directives",
+  "who": "vet"
+ },
+ "vet3516452537": {
+  "hash": "51ae0665b12d382a",
+  "key": "dlg.despatx.opt.adeu_sync",
+  "who": "vet"
+ },
+ "vet3535198025": {
+  "hash": "0f36c9fa840b0f67",
+  "key": "sala.bcmu_vestibul.maquina.ja",
+  "who": "vet"
+ },
+ "vet3567577134": {
+  "hash": "c9c9e160396a4c41",
+  "key": "sala.pis_estudi.intro3",
+  "who": "vet"
+ },
+ "vet3576092038": {
+  "hash": "4eaa23d1edd680f4",
+  "key": "sala.pis_estudi.rev8",
+  "who": "vet"
+ },
+ "vet3582220543": {
+  "hash": "7bca57bdfcb58367",
+  "key": "dlg.marcel.ballester3",
+  "who": "vet"
+ },
+ "vet3597151246": {
+  "hash": "580f056e31e8ab04",
+  "key": "sala.bcmu_seguretat.tub.look",
+  "who": "vet"
+ },
+ "vet3599378218": {
+  "hash": "1b484e859d371660",
+  "key": "sala.bcmu_despatx.bonfill.look",
+  "who": "vet"
+ },
+ "vet3601132372": {
+  "hash": "83e1f75b46ff98e4",
+  "key": "sala.pis_estudi.intro5",
+  "who": "vet"
+ },
+ "vet3602305646": {
+  "hash": "4266dbcefab698b1",
+  "key": "ui.defecte.pull",
+  "who": "vet"
+ },
+ "vet360549782": {
+  "hash": "d0135d88458b35e5",
+  "key": "tub.no_hi_cap",
+  "who": "vet"
+ },
+ "vet3617052898": {
+  "hash": "e0d09295b0b3f7b9",
+  "key": "dlg.bonfill.opt.nuvols",
+  "who": "vet"
+ },
+ "vet3617268895": {
+  "hash": "9f2a50a0026934aa",
+  "key": "sala.pis_cuina.passaplats.tancat_objecte",
+  "who": "vet"
+ },
+ "vet3648365875": {
+  "hash": "7655bfb1b89675ef",
+  "key": "sala.bar_sala.comandament.look",
+  "who": "vet"
+ },
+ "vet3659278151": {
+  "hash": "3e6e8712ad4351e6",
+  "key": "sala.bcmu_avantdespatx.porta.entra",
+  "who": "vet"
+ },
+ "vet3676619596": {
+  "hash": "1da5503f24f70a5e",
+  "key": "dlg.tomas.opt.comandament",
+  "who": "vet"
+ },
+ "vet3702235885": {
+  "hash": "4266dbcefab698b1",
+  "key": "ui.defecte.push",
+  "who": "vet"
+ },
+ "vet3704183000": {
+  "hash": "c7a1c2690df156e5",
+  "key": "dlg.empleat.opt.papers",
+  "who": "vet"
+ },
+ "vet3705239752": {
+  "hash": "6b10a0c2a5ddd227",
+  "key": "dlg.aturada.fi1",
+  "who": "vet"
+ },
+ "vet3726048968": {
+  "hash": "9c3cdd3fef0120ea",
+  "key": "ui.defecte.open.vet.2",
+  "who": "vet"
+ },
+ "vet3730579849": {
+  "hash": "308db5b4e34b3a04",
+  "key": "sala.bcmu_vestibul.recepcio.look",
+  "who": "vet"
+ },
+ "vet3737925156": {
+  "hash": "4f5f7d640a7d05db",
+  "key": "sala.bar_sala.porta.trucar",
+  "who": "vet"
+ },
+ "vet3742395528": {
+  "hash": "64eb847887632a69",
+  "key": "sala.aeroport_terminal.vidriera.look",
+  "who": "vet"
+ },
+ "vet3742826587": {
+  "hash": "9c88d242ae06779f",
+  "key": "ui.defecte.open.vet.3",
+  "who": "vet"
+ },
+ "vet3751006214": {
+  "hash": "809cdac563b34cfb",
+  "key": "sala.bcmu_vestibul.bonfill.look_nom",
+  "who": "vet"
+ },
+ "vet3757037956": {
+  "hash": "b4a58d7e0ede7d3c",
+  "key": "sala.bar_sala.foto.look",
+  "who": "vet"
+ },
+ "vet3758675943": {
+  "hash": "f688c77a22131630",
+  "key": "dlg.ballester.euros1",
+  "who": "vet"
+ },
+ "vet3760645847": {
+  "hash": "e12a2f54ade18288",
+  "key": "sala.pis_estudi.rev7",
+  "who": "vet"
+ },
+ "vet376149647": {
+  "hash": "06d03b01ce2e9be6",
+  "key": "sala.bcmu_despatx.mobil.abans",
+  "who": "vet"
+ },
+ "vet3778633858": {
+  "hash": "e0bb92f358dc8842",
+  "key": "final.vet1_tornat",
+  "who": "vet"
+ },
+ "vet3800125825": {
+  "hash": "6fddbb6dae64080c",
+  "key": "sync.mobil.mira3",
+  "who": "vet"
+ },
+ "vet3802218668": {
+  "hash": "c12ad81e02d33b4c",
+  "key": "ui.defecte.give",
+  "who": "vet"
+ },
+ "vet381302169": {
+  "hash": "1bd53442da1338bd",
+  "key": "dlg.empleat.opt.maleti",
+  "who": "vet"
+ },
+ "vet3813501079": {
+  "hash": "d84558ccd9fc688f",
+  "key": "obj.acreditacio.look",
+  "who": "vet"
+ },
+ "vet381446595": {
+  "hash": "f073c6a57b06825f",
+  "key": "sala.bcmu_avantdespatx.factura.agafa",
+  "who": "vet"
+ },
+ "vet3822683085": {
+  "hash": "aabcb6febf4a90e8",
+  "key": "dlg.aturada.fi6",
+  "who": "vet"
+ },
+ "vet3838018690": {
+  "hash": "dc6b3fba6112124f",
+  "key": "sala.bcmu_passadis.intro4",
+  "who": "vet"
+ },
+ "vet3841637521": {
+  "hash": "f737b2d84b16b1cf",
+  "key": "dlg.recepcionista.opt.font",
+  "who": "vet"
+ },
+ "vet3866744295": {
+  "hash": "8ac55c94eb18cb1b",
+  "key": "dlg.bonfill.r_acreditacio2",
+  "who": "vet"
+ },
+ "vet3902260306": {
+  "hash": "f439e3a7be7cbf53",
+  "key": "sala.bar_sala.marcel.look",
+  "who": "vet"
+ },
+ "vet3935166503": {
+  "hash": "b10f5218bb9da276",
+  "key": "sala.pis_cuina.taula.look",
+  "who": "vet"
+ },
+ "vet3957122191": {
+  "hash": "e0a7b4b087899b68",
+  "key": "sala.bcmu_vestibul.ascensor.look",
+  "who": "vet"
+ },
+ "vet3967006463": {
+  "hash": "6883c9420ffbfd85",
+  "key": "sala.aeroport_terminal.taulell.codi2",
+  "who": "vet"
+ },
+ "vet3975237045": {
+  "hash": "f596e53b15d82db0",
+  "key": "ui.defecte.pickUp",
+  "who": "vet"
+ },
+ "vet3978498845": {
+  "hash": "170cd20626417325",
+  "key": "dlg.marcel.opt.gracies",
+  "who": "vet"
+ },
+ "vet3983784082": {
+  "hash": "17da49f867ab5154",
+  "key": "sala.aeroport_terminal.taulell.codi1",
+  "who": "vet"
+ },
+ "vet402158457": {
+  "hash": "0d3bb73ba19824c1",
+  "key": "sala.bcmu_contenidor.intro2",
+  "who": "vet"
+ },
+ "vet4024523242": {
+  "hash": "0a44da13d3bbf19c",
+  "key": "sala.pis_cuina.plats.look",
+  "who": "vet"
+ },
+ "vet4026349229": {
+  "hash": "fb2ed34569514e32",
+  "key": "sala.bar_sala.tele.futbol",
+  "who": "vet"
+ },
+ "vet4032656716": {
+  "hash": "2975136fa6552c70",
+  "key": "sala.bar_sala.retol.contrasenya2",
+  "who": "vet"
+ },
+ "vet4042462108": {
+  "hash": "ec8c45ffba435808",
+  "key": "sala.bcmu_seguretat.radio.usa",
+  "who": "vet"
+ },
+ "vet4044137020": {
+  "hash": "9b59a0745c302eae",
+  "key": "ui.defecte.pickUp.vet.2",
+  "who": "vet"
+ },
+ "vet4050618296": {
+  "hash": "72db0330c952aa9d",
+  "key": "obj.recepta.look.vet",
+  "who": "vet"
+ },
+ "vet4051031495": {
+  "hash": "467548ba13a57fee",
+  "key": "sala.bcmu_seguretat.collaret.look",
+  "who": "vet"
+ },
+ "vet4055843546": {
+  "hash": "82857f9fc8b33985",
+  "key": "sala.bcmu_avantdespatx.porta.look",
+  "who": "vet"
+ },
+ "vet4056051429": {
+  "hash": "3c5356c36774bdc6",
+  "key": "sala.bcmu_seguretat.ballester.look_alerta",
+  "who": "vet"
+ },
+ "vet4060914639": {
+  "hash": "3bd11e1434b2c935",
+  "key": "ui.defecte.pickUp.vet.3",
+  "who": "vet"
+ },
+ "vet4079758818": {
+  "hash": "7d00b9b87e4b9e40",
+  "key": "sala.aeroport_terminal.ulleres.look",
+  "who": "vet"
+ },
+ "vet4082989573": {
+  "hash": "1d762fe04d0a32ce",
+  "key": "sala.bar_sala.retol.contrasenya1",
+  "who": "vet"
+ },
+ "vet4098026893": {
+  "hash": "18e9e831209edfe1",
+  "key": "dlg.ballester.opt.serie",
+  "who": "vet"
+ },
+ "vet4109516782": {
+  "hash": "6a838f7dd28e0251",
+  "key": "sala.bcmu_despatx.mobil.veu",
+  "who": "vet"
+ },
+ "vet4110071532": {
+  "hash": "51967c73313bbd67",
+  "key": "dlg.despatx.opt.reunio",
+  "who": "vet"
+ },
+ "vet4112902685": {
+  "hash": "2635c2f612e235e4",
+  "key": "sala.bcmu_vestibul.retrat.ja",
+  "who": "vet"
+ },
+ "vet4114074992": {
+  "hash": "9ce0222fa6e6d324",
+  "key": "sala.bcmu_vestibul.tub.look",
+  "who": "vet"
+ },
+ "vet4114409026": {
+  "hash": "411eb2ba0ba6ead8",
+  "key": "ui.defecte.use.vet.3",
+  "who": "vet"
+ },
+ "vet4116012207": {
+  "hash": "d7747716c9d9f300",
+  "key": "obj.clauer.look",
+  "who": "vet"
+ },
+ "vet4123182635": {
+  "hash": "c841743c9c16d674",
+  "key": "sala.bcmu_escombraries.llibre.ara_clau",
+  "who": "vet"
+ },
+ "vet412951951": {
+  "hash": "d9b8f938f222d1b7",
+  "key": "dlg.ballester.hipoteca2",
+  "who": "vet"
+ },
+ "vet4130478235": {
+  "hash": "7202ffd60ea8e576",
+  "key": "sala.bar_rebost.cendrer.look",
+  "who": "vet"
+ },
+ "vet4131186645": {
+  "hash": "83518547a61dda6d",
+  "key": "ui.defecte.use.vet.2",
+  "who": "vet"
+ },
+ "vet4137220256": {
+  "hash": "727c1b619b365d4e",
+  "key": "dlg.auricular.31",
+  "who": "vet"
+ },
+ "vet4146005750": {
+  "hash": "bc2b04acca81f4a5",
+  "key": "sala.pis_cuina.nevera.obre",
+  "who": "vet"
+ },
+ "vet4153838975": {
+  "hash": "dc10f80892d030bf",
+  "key": "sala.bcmu_contenidor.carrer.look",
+  "who": "vet"
+ },
+ "vet4153997875": {
+  "hash": "f4cb7d0f2db2729e",
+  "key": "dlg.auricular.30",
+  "who": "vet"
+ },
+ "vet4164681295": {
+  "hash": "2b7689e6980dee1f",
+  "key": "dlg.soler.opt.edat_curt",
+  "who": "vet"
+ },
+ "vet416892419": {
+  "hash": "cdd4c827f91bcc96",
+  "key": "ui.defecte.pull.vet",
+  "who": "vet"
+ },
+ "vet4170775494": {
+  "hash": "5a748ad4128ef9f5",
+  "key": "dlg.auricular.33",
+  "who": "vet"
+ },
+ "vet4182940308": {
+  "hash": "b879af6ec9e8ed0b",
+  "key": "ui.defecte.push.vet",
+  "who": "vet"
+ },
+ "vet4187553113": {
+  "hash": "47c8d4813eec240d",
+  "key": "dlg.auricular.32",
+  "who": "vet"
+ },
+ "vet4187700208": {
+  "hash": "ce66c6df2b8aa38d",
+  "key": "dlg.auricular.44",
+  "who": "vet"
+ },
+ "vet4189269043": {
+  "hash": "bef39ddd6e9be065",
+  "key": "obj.tap.look.vet",
+  "who": "vet"
+ },
+ "vet4197947305": {
+  "hash": "d7ef8badb73fedba",
+  "key": "sala.avio.4",
+  "who": "vet"
+ },
+ "vet4204330732": {
+  "hash": "d3946deadeccaff9",
+  "key": "dlg.auricular.35",
+  "who": "vet"
+ },
+ "vet4204477827": {
+  "hash": "b5ec66e847b255ac",
+  "key": "dlg.auricular.45",
+  "who": "vet"
+ },
+ "vet4221108351": {
+  "hash": "fad62d76ee94834f",
+  "key": "dlg.auricular.34",
+  "who": "vet"
+ },
+ "vet4221143618": {
+  "hash": "55521894e06b7d15",
+  "key": "sala.bcmu_vestibul.ascensor.fugida",
+  "who": "vet"
+ },
+ "vet4221933024": {
+  "hash": "f1bae5c6a386da5f",
+  "key": "dlg.bonfill.opt.tecnics",
+  "who": "vet"
+ },
+ "vet4231406029": {
+  "hash": "041b068c4c91d242",
+  "key": "dlg.marcel.opt.ballester",
+  "who": "vet"
+ },
+ "vet4237885970": {
+  "hash": "1bf9cd179d102977",
+  "key": "dlg.auricular.37",
+  "who": "vet"
+ },
+ "vet4238698956": {
+  "hash": "37cedb9a342c590d",
+  "key": "sala.bcmu_vestibul.recepcionista.look_mira",
+  "who": "vet"
+ },
+ "vet4240267058": {
+  "hash": "26ed2e6ac87e6b93",
+  "key": "ui.defecte.close.vet",
+  "who": "vet"
+ },
+ "vet4254663589": {
+  "hash": "f522d82b7f3bbec3",
+  "key": "dlg.auricular.36",
+  "who": "vet"
+ },
+ "vet4254810684": {
+  "hash": "a5e9e285892b2705",
+  "key": "dlg.auricular.40",
+  "who": "vet"
+ },
+ "vet4271441208": {
+  "hash": "d3e8fa6322c23261",
+  "key": "dlg.auricular.39",
+  "who": "vet"
+ },
+ "vet4271588303": {
+  "hash": "3fd13e105f90b442",
+  "key": "dlg.auricular.41",
+  "who": "vet"
+ },
+ "vet4274947866": {
+  "hash": "bf3ae09cbd91575c",
+  "key": "obj.cartell.look",
+  "who": "vet"
+ },
+ "vet4288218827": {
+  "hash": "1ee4005af952993f",
+  "key": "dlg.auricular.38",
+  "who": "vet"
+ },
+ "vet4288365922": {
+  "hash": "cdc174bff9edf909",
+  "key": "dlg.auricular.42",
+  "who": "vet"
+ },
+ "vet434656573": {
+  "hash": "8f456d6316cffe2d",
+  "key": "sala.pis_cuina.nevera.look_pa",
+  "who": "vet"
+ },
+ "vet441520477": {
+  "hash": "2c3e21955bb3472b",
+  "key": "sala.bcmu_despatx.mobil.look",
+  "who": "vet"
+ },
+ "vet452397282": {
+  "hash": "cf8cee2a32b03015",
+  "key": "sala.bcmu_despatx.porta.sync",
+  "who": "vet"
+ },
+ "vet459530924": {
+  "hash": "879e195c4754b010",
+  "key": "sala.bcmu_avantdespatx.ascensor.no",
+  "who": "vet"
+ },
+ "vet460298073": {
+  "hash": "81e51617b30749a4",
+  "key": "dlg.soler.opt.nom_curt",
+  "who": "vet"
+ },
+ "vet478814896": {
+  "hash": "c6369d99c6ca11ea",
+  "key": "dlg.marcel.opt.adeu",
+  "who": "vet"
+ },
+ "vet492000220": {
+  "hash": "4bacb50468342789",
+  "key": "dlg.bonfill.hola2",
+  "who": "vet"
+ },
+ "vet495710636": {
+  "hash": "0fb0b4c48ab876cd",
+  "key": "sala.avio.aliats1",
+  "who": "vet"
+ },
+ "vet504532568": {
+  "hash": "d497e38b633f5f10",
+  "key": "sala.bcmu_vestibul.font.usa",
+  "who": "vet"
+ },
+ "vet51894251": {
+  "hash": "0aa7c468a8189489",
+  "key": "ui.defecte.look.vet",
+  "who": "vet"
+ },
+ "vet521550779": {
+  "hash": "8d19f41892031c6c",
+  "key": "dlg.trucada.opt.pany",
+  "who": "vet"
+ },
+ "vet527468132": {
+  "hash": "fbe59c127eb729fc",
+  "key": "dlg.bonfill.opt.caixes",
+  "who": "vet"
+ },
+ "vet537918727": {
+  "hash": "46c6edd2efeb1e73",
+  "key": "dlg.bonfill.opt.cor",
+  "who": "vet"
+ },
+ "vet552432914": {
+  "hash": "1d3677d371989731",
+  "key": "sala.bar_rebost.calaix.look",
+  "who": "vet"
+ },
+ "vet554516834": {
+  "hash": "d28883bd4fcf55d3",
+  "key": "sala.bcmu_seguretat.radio.look",
+  "who": "vet"
+ },
+ "vet558678955": {
+  "hash": "d8d7db5c67ae2886",
+  "key": "dlg.empleat.opt.llimona",
+  "who": "vet"
+ },
+ "vet583311684": {
+  "hash": "9c6c0fcbb814b51c",
+  "key": "dlg.ballester.opt.veritat",
+  "who": "vet"
+ },
+ "vet589780731": {
+  "hash": "e449927e87d9de7f",
+  "key": "dlg.ballester.opt.seguretat",
+  "who": "vet"
+ },
+ "vet602673621": {
+  "hash": "9075cf0944fb4b00",
+  "key": "dlg.bonfill.opt.cordons",
+  "who": "vet"
+ },
+ "vet608969400": {
+  "hash": "8bbe48ffe7512af8",
+  "key": "dlg.marcel.intro4",
+  "who": "vet"
+ },
+ "vet614131250": {
+  "hash": "9c646b8afce0c528",
+  "key": "sala.bcmu_avantdespatx.nomina.look",
+  "who": "vet"
+ },
+ "vet62442864": {
+  "hash": "7167de2dcbe9189d",
+  "key": "sala.pis_cuina.nevera.look_iogurt",
+  "who": "vet"
+ },
+ "vet624911177": {
+  "hash": "300246009a2e1c1c",
+  "key": "sala.bcmu_seguretat.got.look",
+  "who": "vet"
+ },
+ "vet640373287": {
+  "hash": "4e93648371dfb27c",
+  "key": "sala.bar_sala.escurabutxaques.look",
+  "who": "vet"
+ },
+ "vet646575718": {
+  "hash": "d66b85312406178a",
+  "key": "obj.auricular_boto.look",
+  "who": "vet"
+ },
+ "vet653854870": {
+  "hash": "85852e10e36a7c74",
+  "key": "sala.bar_rebost.quadre_electric.look",
+  "who": "vet"
+ },
+ "vet654069638": {
+  "hash": "e7b11f0f9b9c9b04",
+  "key": "sala.bcmu_seguretat.monitors.look_tapats",
+  "who": "vet"
+ },
+ "vet65621740": {
+  "hash": "e22ce1127df914d9",
+  "key": "ui.defecte.pull.vet.3",
+  "who": "vet"
+ },
+ "vet661227741": {
+  "hash": "5e93d4b6aefd47ca",
+  "key": "sala.bcmu_despatx.mobil.resolt",
+  "who": "vet"
+ },
+ "vet661764264": {
+  "hash": "408fae30fc4ea112",
+  "key": "dlg.bonfill.opt.gats",
+  "who": "vet"
+ },
+ "vet666991986": {
+  "hash": "8c2b3f66fa44e1db",
+  "key": "sala.bcmu_despatx.bol.agafa",
+  "who": "vet"
+ },
+ "vet676079876": {
+  "hash": "487162c54d775d21",
+  "key": "dlg.marcel.intro0",
+  "who": "vet"
+ },
+ "vet677502838": {
+  "hash": "d3ade967636870eb",
+  "key": "sala.aeroport_terminal.ulleres.sync",
+  "who": "vet"
+ },
+ "vet705866495": {
+  "hash": "87eb0612455d94e9",
+  "key": "sala.bcmu_seguretat.radio.look_bips",
+  "who": "vet"
+ },
+ "vet709635114": {
+  "hash": "3babc6a6c7ad977c",
+  "key": "dlg.marcel.intro2",
+  "who": "vet"
+ },
+ "vet715741122": {
+  "hash": "3d85fdd19aeb5ed8",
+  "key": "obj.compte_nomines.look.vet",
+  "who": "vet"
+ },
+ "vet727170119": {
+  "hash": "1b3285bb02588990",
+  "key": "sala.bar_sala.cafetera.look",
+  "who": "vet"
+ },
+ "vet755238992": {
+  "hash": "736f7df2a3948f07",
+  "key": "sala.bcmu_despatx.finestra.look",
+  "who": "vet"
+ },
+ "vet759058097": {
+  "hash": "729d31e50d7256b0",
+  "key": "sala.bar_rebost.suro.look",
+  "who": "vet"
+ },
+ "vet762071983": {
+  "hash": "593f9abce49889d1",
+  "key": "sala.bar_rebost.calaix.recepta",
+  "who": "vet"
+ },
+ "vet775137938": {
+  "hash": "29786ff4e66468cb",
+  "key": "sala.aeroport_terminal.maleti.no",
+  "who": "vet"
+ },
+ "vet778496835": {
+  "hash": "7ee6a902cbc89100",
+  "key": "dlg.soler.opt.edat_llarg",
+  "who": "vet"
+ },
+ "vet779772391": {
+  "hash": "b489197f926c4e9d",
+  "key": "sala.bcmu_avantdespatx.porta.pons",
+  "who": "vet"
+ },
+ "vet795327041": {
+  "hash": "a7fd01e54fec685a",
+  "key": "sala.avio.familia1",
+  "who": "vet"
+ },
+ "vet803310088": {
+  "hash": "8f808a7481ac76b4",
+  "key": "sala.bcmu_seguretat.clauer.agafa",
+  "who": "vet"
+ },
+ "vet803385511": {
+  "hash": "8c438cdeadd8ac86",
+  "key": "sala.bcmu_vestibul.maquina.look",
+  "who": "vet"
+ },
+ "vet805153617": {
+  "hash": "043ba5f8287395d4",
+  "key": "sala.bcmu_seguretat.ballester.look_aliat",
+  "who": "vet"
+ },
+ "vet809375558": {
+  "hash": "62607981178cd1c6",
+  "key": "dlg.soler.opt.plorar",
+  "who": "vet"
+ },
+ "vet814638470": {
+  "hash": "02ca607d47d25055",
+  "key": "dlg.soler.opt.res",
+  "who": "vet"
+ },
+ "vet815012870": {
+  "hash": "bcb77b5023727f5d",
+  "key": "ui.defecte.look",
+  "who": "vet"
+ },
+ "vet82399359": {
+  "hash": "8105a1b4d7d5ee52",
+  "key": "ui.defecte.pull.vet.2",
+  "who": "vet"
+ },
+ "vet838067762": {
+  "hash": "d253a4096e552a3f",
+  "key": "dlg.marcel.opt.clau",
+  "who": "vet"
+ },
+ "vet840582487": {
+  "hash": "090643a75c283a4f",
+  "key": "tub.envia",
+  "who": "vet"
+ },
+ "vet848701857": {
+  "hash": "7e13123ddccea740",
+  "key": "tub.buida",
+  "who": "vet"
+ },
+ "vet870854010": {
+  "hash": "a349efacc96494bf",
+  "key": "sala.pis_cuina.rentadora.look",
+  "who": "vet"
+ },
+ "vet879404217": {
+  "hash": "7469576c26f2e81b",
+  "key": "sala.bcmu_avantdespatx.intro2",
+  "who": "vet"
+ },
+ "vet883447842": {
+  "hash": "5d6ad7e788be4db1",
+  "key": "sala.aeroport_terminal.empleat.look",
+  "who": "vet"
+ },
+ "vet883578327": {
+  "hash": "547695f666213ff2",
+  "key": "sala.aeroport_terminal.taulell.ja",
+  "who": "vet"
+ },
+ "vet888563682": {
+  "hash": "c31a173c950d4efa",
+  "key": "dlg.marcel.opt.tub",
+  "who": "vet"
+ },
+ "vet898341146": {
+  "hash": "7dab4b269328d7b3",
+  "key": "ui.defecte.talkTo",
+  "who": "vet"
+ },
+ "vet899069545": {
+  "hash": "cb1856ca17d7117b",
+  "key": "ui.defecte.use.vet",
+  "who": "vet"
+ },
+ "vet900932862": {
+  "hash": "1f946836333d1582",
+  "key": "dlg.tomas.opt.cafe",
+  "who": "vet"
+ },
+ "vet912582150": {
+  "hash": "89cb317d50e50f73",
+  "key": "obj.cable_alimentacio.look.vet",
+  "who": "vet"
+ },
+ "vet933145084": {
+  "hash": "67c0b42482feed73",
+  "key": "sala.bar_sala.tap2",
+  "who": "vet"
+ },
+ "vet935378383": {
+  "hash": "4864c8a2730b47a0",
+  "key": "ui.defecte.talkTo.vet",
+  "who": "vet"
+ },
+ "vet942679477": {
+  "hash": "c599c013c77118dd",
+  "key": "sala.avio.vestit2_maleti",
+  "who": "vet"
+ },
+ "vet953911086": {
+  "hash": "51ae0665b12d382a",
+  "key": "dlg.ballester.opt.adeu_sync",
+  "who": "vet"
+ },
+ "vet954856260": {
+  "hash": "5b075d385173d7fa",
+  "key": "dlg.despatx.opt.gos_nom",
+  "who": "vet"
+ },
+ "vet972226346": {
+  "hash": "4c2fa9a9b5c7c1d4",
+  "key": "sala.pis_cuina.porta.look",
+  "who": "vet"
+ },
+ "vet974539155": {
+  "hash": "9d7e066ceaa13dd5",
+  "key": "sala.pis_cuina.passaplats.pizza",
+  "who": "vet"
+ },
+ "vet986761196": {
+  "hash": "c6acbe5b4a2c5d93",
+  "key": "final.vet2_repartit",
+  "who": "vet"
+ },
+ "vet993240088": {
+  "hash": "d26ac434c2e551f6",
+  "key": "dlg.marcel.opt.vol",
+  "who": "vet"
+ }
+}
