@@ -786,7 +786,7 @@ const OFFSTAGE_Y = 0.24;
  * personatge → punt de la sala, la part de baix del text): qui parla des de darrere una porta, per exemple. Amb
  * `"nom": false`, sense el nom al davant (si el lloc ja diu qui és).
  */
-const offstagePoints = (mapping as { offstage?: Record<string, Record<string, Point & { nom?: boolean }>> }).offstage ?? {};
+const offstagePoints = (mapping as unknown as { offstage?: Record<string, Record<string, Point & { nom?: boolean }>> }).offstage ?? {};
 
 /** Les capes de l'art lligades a la cosa `id` d'una sala (props `<id>__<capa>`): es mostren i s'amaguen amb ella. */
 function linkedLayers(room: string, id: string): PropHandle[] {
