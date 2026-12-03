@@ -10382,6 +10382,76 @@
                     "text": "sala.placa_sant_pol.33"
                   }
                 ]
+              },
+              {
+                "verb": "use",
+                "item": "canem",
+                "if": {
+                  "protagonist": "iri"
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.placa_sant_pol.21",
+                    "stage": [
+                      {
+                        "prop": "corda_campana",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 366,
+                          "y": 214
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      }
+                    ]
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.placa_sant_pol.22",
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "visible": false,
+                        "hold": 1.4
+                      },
+                      {
+                        "prop": "corda_campana",
+                        "visible": true,
+                        "fade": 0.4,
+                        "hold": 0.8
+                      },
+                      {
+                        "who": "player",
+                        "visible": true,
+                        "face": "D"
+                      }
+                    ]
+                  }
+                ],
+                "effects": [
+                  {
+                    "takeItem": "canem"
+                  },
+                  {
+                    "setFlag": "corda_posada"
+                  }
+                ]
+              },
+              {
+                "verb": "use",
+                "item": "canem",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.placa_sant_pol.23"
+                  }
+                ]
               }
             ]
           },
