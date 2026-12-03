@@ -88,6 +88,28 @@
                 "y": 217
               }
             ]
+          },
+          {
+            "id": "forat-2",
+            "active": true,
+            "points": [
+              {
+                "x": 187,
+                "y": 221
+              },
+              {
+                "x": 259,
+                "y": 221
+              },
+              {
+                "x": 264,
+                "y": 212
+              },
+              {
+                "x": 200,
+                "y": 212
+              }
+            ]
           }
         ]
       }
@@ -197,29 +219,29 @@
       "zIndex": 3,
       "points": [
         {
-          "x": 245,
-          "y": 144
+          "x": 0,
+          "y": 147
         },
         {
-          "x": 340,
-          "y": 144
+          "x": 121,
+          "y": 147
         },
         {
-          "x": 340,
-          "y": 214
+          "x": 121,
+          "y": 230
         },
         {
-          "x": 245,
-          "y": 214
+          "x": 0,
+          "y": 230
         }
       ],
       "walkToPoint": {
-        "x": 312,
-        "y": 215
+        "x": 112,
+        "y": 236
       },
       "lookAtPoint": {
-        "x": 292,
-        "y": 214
+        "x": 60,
+        "y": 230
       }
     },
     {
@@ -229,29 +251,29 @@
       "zIndex": 4,
       "points": [
         {
-          "x": 183,
-          "y": 195
+          "x": 184,
+          "y": 204
         },
         {
-          "x": 251,
-          "y": 195
+          "x": 267,
+          "y": 204
         },
         {
-          "x": 251,
-          "y": 212
+          "x": 267,
+          "y": 224
         },
         {
-          "x": 183,
-          "y": 212
+          "x": 184,
+          "y": 224
         }
       ],
       "walkToPoint": {
-        "x": 178,
-        "y": 216
+        "x": 181,
+        "y": 226
       },
       "lookAtPoint": {
-        "x": 217,
-        "y": 212
+        "x": 225,
+        "y": 224
       }
     }
   ],
@@ -308,30 +330,30 @@
       "collider": {
         "points": [
           {
-            "x": 227,
-            "y": 177
+            "x": 251,
+            "y": 183
           },
           {
-            "x": 257,
-            "y": 177
+            "x": 285,
+            "y": 183
           },
           {
-            "x": 257,
-            "y": 209
+            "x": 285,
+            "y": 219
           },
           {
-            "x": 227,
-            "y": 209
+            "x": 251,
+            "y": 219
           }
         ]
       },
       "walkToPoint": {
-        "x": 268,
-        "y": 216
+        "x": 296,
+        "y": 224
       },
       "lookAtPoint": {
-        "x": 242,
-        "y": 209
+        "x": 268,
+        "y": 219
       },
       "description": "el tros de fusta"
     },
@@ -431,14 +453,25 @@
           "frameDuration": 90
         }
       }
+    },
+    {
+      "id": "cofre_forat",
+      "tag": "cofre_forat",
+      "animations": {
+        "cofre_forat": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 376,
-      "y": 236,
+      "x": 340,
+      "y": 242,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -447,8 +480,8 @@
     {
       "instanceId": "vet-1",
       "definition": "vet/vet.character.json",
-      "x": 127,
-      "y": 234,
+      "x": 150,
+      "y": 242,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -457,8 +490,8 @@
     {
       "instanceId": "ponc-1",
       "definition": "ponc/ponc.character.json",
-      "x": 320,
-      "y": 229,
+      "x": 440,
+      "y": 228,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -467,8 +500,8 @@
     {
       "instanceId": "sunifred-1",
       "definition": "sunifred/sunifred.character.json",
-      "x": 293,
-      "y": 220,
+      "x": 474,
+      "y": 222,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -497,8 +530,8 @@
     {
       "instanceId": "ramon-1",
       "definition": "ramon/ramon.character.json",
-      "x": 438,
-      "y": 218,
+      "x": 520,
+      "y": 240,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -507,8 +540,8 @@
     {
       "instanceId": "sanca-1",
       "definition": "sanca/sanca.character.json",
-      "x": 66,
-      "y": 225,
+      "x": 606,
+      "y": 238,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

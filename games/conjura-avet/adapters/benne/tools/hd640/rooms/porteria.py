@@ -8,7 +8,7 @@ Un passadís estret de pedra de gres que fuig cap a la dreta, vist una mica des 
     i el **forrellat** (una barra de ferro) passat;
   - les dues **torxes** als seus braços de ferro, a banda i banda de la porta (la flama és una animació, `flames`):
     tota la llum de la sala, i els racons foscos;
-  - el **banc** de fusta contra la paret, on seu en Bonfill (amb la llança);
+  - el **banc** de fusta contra la paret, on seu en Bonfill;
   - la **columna** exempta, a la dreta, per amagar-s'hi (capa del davant amb la seva línia base);
   - el **faristol** amb el **llibre de les entrades**, obert, girat cap a la sala (també s'hi passa per darrere);
   - primer pla: el pilar i l'arrencada de l'arc de l'entrada, a l'esquerra, a contrallum.
@@ -225,9 +225,6 @@ def banc(e):
     e.caixa('banc', x0, x1, h - 5, h, z0, z1, FUSTA, 3.0,
             cares={'dalt': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=33, base=3.6)},
                    'davant': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=34, base=2.8)}})
-    # la llança d'en Bonfill, recolzada a la paret al costat del banc
-    e.cable('llanca', [(x1 + 12, 0, ZB - 12), (x1 + 4, 112, ZB - 3)], FUSTA, 4.4, gruix=3.0)
-    e.cable('llanca', [(x1 + 4, 112, ZB - 3), (x1 + 3.4, 128, ZB - 2.5)], FERRO, 5.6, gruix=4.0)
 
 
 def columna(e, cv):
@@ -504,8 +501,8 @@ def _v(x, z):
 
 _FX, _FZ, _FA = FARISTOL
 FRONT = [
-    # el banc i la llança (contra la paret: hi passa per darrere qui hi és molt a prop)
-    {'id': 'davant_banc', 'mask': _amo({'banc', 'llanca'}), 'baseline': _v(BANC[0], ZB - 2 - BANC[2]), 'zIndex': 20},
+    # el banc (contra la paret: hi passa per darrere qui hi és molt a prop)
+    {'id': 'davant_banc', 'mask': _amo({'banc'}), 'baseline': _v(BANC[0], ZB - 2 - BANC[2]), 'zIndex': 20},
     {'id': 'davant_faristol', 'mask': _amo({'faristol', 'llibre', 'llibre_tapa'}),
      'baseline': _v(_FX + 11 * math.sin(_FA), _FZ - 11 * math.cos(_FA)), 'zIndex': 20, 'variants': ('ninots',)},
     {'id': 'davant_columna', 'mask': _amo({'columna'}), 'baseline': _v(COLUMNA[0], COLUMNA[1] - COLUMNA[2]),

@@ -18,20 +18,20 @@
         "active": true,
         "points": [
           {
-            "x": 200,
-            "y": 253
+            "x": 0,
+            "y": 270
           },
           {
-            "x": 267,
-            "y": 253
+            "x": 639,
+            "y": 270
           },
           {
-            "x": 267,
-            "y": 261
+            "x": 639,
+            "y": 340
           },
           {
-            "x": 200,
-            "y": 261
+            "x": 0,
+            "y": 340
           }
         ],
         "holes": []
@@ -40,7 +40,34 @@
   },
   "hotspots": [],
   "points": [],
-  "regions": [],
+  "regions": [
+    {
+      "id": "perspectiva",
+      "active": true,
+      "scaleEnabled": true,
+      "scaleWalkSpeed": true,
+      "scaleTop": 0.783,
+      "scaleBottom": 1.391,
+      "points": [
+        {
+          "x": 0,
+          "y": 270
+        },
+        {
+          "x": 639,
+          "y": 270
+        },
+        {
+          "x": 639,
+          "y": 340
+        },
+        {
+          "x": 0,
+          "y": 340
+        }
+      ]
+    }
+  ],
   "props": [
     {
       "id": "BG",
@@ -81,6 +108,114 @@
       }
     }
   ],
-  "characters": [],
-  "viewAnchorY": 0.5
+  "characters": [
+    {
+      "instanceId": "ponc-1",
+      "definition": "ponc/ponc.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "sunifred-1",
+      "definition": "sunifred/sunifred.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "bonfill-1",
+      "definition": "bonfill/bonfill.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "sanca-1",
+      "definition": "sanca/sanca.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "joanet-1",
+      "definition": "joanet/joanet.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "ramon-1",
+      "definition": "ramon/ramon.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "iri-1",
+      "definition": "iri/iri.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    },
+    {
+      "instanceId": "vet-1",
+      "definition": "vet/vet.character.json",
+      "x": 330,
+      "y": 296,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    }
+  ],
+  "viewAnchorY": 0.5,
+  "characterLights": {
+    "ambient": "#7c86b0",
+    "lights": [
+      {
+        "x": 118,
+        "y": 58,
+        "radius": 700,
+        "color": "#b8c8f0",
+        "intensity": 0.5
+      },
+      {
+        "x": 490,
+        "y": 190,
+        "radius": 260,
+        "color": "#ffc070",
+        "intensity": 0.35
+      }
+    ]
+  },
+  "characterShadow": {
+    "enabled": true,
+    "color": "#04060c",
+    "alpha": 0.5,
+    "squash": 0.26,
+    "core": 0.7
+  },
+  "floorSquash": 0.23
 }

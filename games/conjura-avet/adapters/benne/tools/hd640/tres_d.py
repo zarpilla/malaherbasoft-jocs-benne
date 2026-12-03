@@ -219,6 +219,8 @@ class Escena:
         P = cv.P
         px = getattr(cv, 'px', None) or cv.put             # (Canvas a 1×: un píxel real és un de sala)
         llum_cache = {}
+        # (cel·les de 10 unitats com a molt: en una paret llarga, 24 trossos es veien tallats, tasca 598)
+        gs, gt = max(24, int(L1 / 10)), max(24, int(L3 / 10))
         if tex is not None:
             img, (tx0, ty0, tx1, ty1) = tex[:2]
             TS = tex[2] if len(tex) > 2 else S           # píxels de la textura per píxel de sala (pot ser > S)
@@ -239,7 +241,7 @@ class Escena:
             t = 0.0 if t < 0 else 1.0 if t > 1 else t
             if forma is not None and not forma(s * L1, t * L3):
                 continue
-            key = (int(s * 24), int(t * 24))             # la llum varia a poc a poc: es calcula en una graella
+            key = (int(s * gs), int(t * gt))             # la llum varia a poc a poc: es calcula en una graella
             lv = llum_cache.get(key)
             if lv is None:
                 Pw = (P0[0] + e1[0] * s + e3[0] * t, P0[1] + e1[1] * s + e3[1] * t, P0[2] + e1[2] * s + e3[2] * t)

@@ -18,20 +18,36 @@
         "active": true,
         "points": [
           {
-            "x": 0,
-            "y": 250
+            "x": 45,
+            "y": 282
           },
           {
-            "x": 639,
-            "y": 250
+            "x": 310,
+            "y": 236
           },
           {
-            "x": 639,
-            "y": 258
+            "x": 315,
+            "y": 241
           },
           {
-            "x": 0,
-            "y": 258
+            "x": 408,
+            "y": 224
+          },
+          {
+            "x": 402,
+            "y": 220
+          },
+          {
+            "x": 499,
+            "y": 204
+          },
+          {
+            "x": 600,
+            "y": 296
+          },
+          {
+            "x": 36,
+            "y": 296
           }
         ],
         "holes": []
@@ -40,7 +56,34 @@
   },
   "hotspots": [],
   "points": [],
-  "regions": [],
+  "regions": [
+    {
+      "id": "perspectiva",
+      "active": true,
+      "scaleEnabled": true,
+      "scaleWalkSpeed": true,
+      "scaleTop": 0.678,
+      "scaleBottom": 1.211,
+      "points": [
+        {
+          "x": 0,
+          "y": 202
+        },
+        {
+          "x": 639,
+          "y": 202
+        },
+        {
+          "x": 639,
+          "y": 298
+        },
+        {
+          "x": 0,
+          "y": 298
+        }
+      ]
+    }
+  ],
   "props": [
     {
       "id": "BG",
@@ -53,33 +96,70 @@
       "alpha": 1
     },
     {
-      "id": "torxes",
-      "tag": "torxes",
+      "id": "flames",
+      "tag": "flames",
       "zIndex": 1,
       "visible": true,
       "alpha": 1,
       "clickable": false,
       "animations": {
-        "torxes": {
+        "flames": {
           "loop": true,
-          "frameDuration": 110
-        }
-      }
-    },
-    {
-      "id": "bonfill",
-      "tag": "bonfill",
-      "zIndex": 1,
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "bonfill": {
-          "loop": true,
-          "frameDuration": 600
+          "frameDuration": 90
         }
       }
     }
   ],
-  "characters": []
+  "characters": [
+    {
+      "instanceId": "bonfill-1",
+      "definition": "bonfill/bonfill.character.json",
+      "x": 363,
+      "y": 238,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 9
+    }
+  ],
+  "characterLights": {
+    "ambient": "#5e4c4c",
+    "lights": [
+      {
+        "x": 128,
+        "y": 206,
+        "radius": 345,
+        "color": "#ffb060",
+        "intensity": 0.75
+      },
+      {
+        "x": 282,
+        "y": 188,
+        "radius": 296,
+        "color": "#ffb060",
+        "intensity": 0.75
+      },
+      {
+        "x": 595,
+        "y": 153,
+        "radius": 200,
+        "color": "#ffb060",
+        "intensity": 0.75
+      }
+    ]
+  },
+  "characterShadow": {
+    "enabled": true,
+    "color": "#0a0506",
+    "alpha": 0.5,
+    "squash": 0.4,
+    "core": 0.6,
+    "light": {
+      "x": 282,
+      "y": 242,
+      "stretch": 0.8,
+      "reach": 200
+    }
+  },
+  "floorSquash": 0.42
 }

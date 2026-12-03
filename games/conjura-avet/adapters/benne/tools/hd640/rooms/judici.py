@@ -106,7 +106,7 @@ GEOMETRIA = {
     # Tot el repartiment: el jutge al faristol i l'escrivà al costat; en Bonfill i en Ramon (lligat), a la dreta;
     # l'abadessa i la Gueraula, davant de les monges; la Sança, en Joanet i l'Ermessenda, a l'esquerra, amb el poble.
     'spawns': {
-        'ponc': _P(0, 500), 'sunifred': _P(-76, 530),
+        'ponc': (282, 229), 'sunifred': (246, 223),
         'bonfill': _P(150, 596), 'ramon': _P(196, 612),
         'ingilberga': _P(392, 636), 'gueraula': _P(352, 612),
         'sanca': _P(-262, 486), 'joanet': _P(-212, 452), 'ermessenda': _P(-150, 524),

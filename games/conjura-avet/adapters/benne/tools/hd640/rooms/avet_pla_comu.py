@@ -30,10 +30,8 @@ DY = 52                                     # (tot és 52 px més avall que a `m
 NIT = Estat(llum='nit', cam=CAM_CINE, h=H, extres=('cofre', 'primer_pla'))
 NIT_LLAMP = Estat(llum='llamp', cam=CAM_CINE, h=H, extres=('cofre', 'primer_pla'))
 # El pròleg: el carrer abans que caigui l'avet
-NIT_ABANS = Estat(llum='nit', arbre='cap', forat='cap', mur='sencer', branques='cap', cam=CAM_CINE, h=H,
-                  extres=('primer_pla',))
-NIT_ABANS_LLAMP = Estat(llum='llamp', arbre='cap', forat='cap', mur='sencer', branques='cap', cam=CAM_CINE, h=H,
-                        extres=('primer_pla',))
+NIT_ABANS = Estat(llum='nit', arbre='cap', forat='cap', mur='sencer', branques='net', cam=CAM_CINE, h=H)
+NIT_ABANS_LLAMP = Estat(llum='llamp', arbre='cap', forat='cap', mur='sencer', branques='net', cam=CAM_CINE, h=H)
 ARBRE = {'avet', 'avet_tronc', 'arrels', 'arrels_tall', 'branques', 'branques_fons', 'cofre', 'primer_pla', 'runa'}
 
 

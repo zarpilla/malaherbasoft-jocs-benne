@@ -186,6 +186,10 @@
               "text": "sala.judici.18",
               "stage": [
                 {
+                  "who": "ponc",
+                  "face": "R"
+                },
+                {
                   "who": "iri",
                   "walk": {
                     "x": 404,
@@ -197,7 +201,20 @@
             },
             {
               "who": "iri",
-              "text": "sala.judici.19"
+              "text": "sala.judici.19",
+              "stage": [
+                {
+                  "who": "iri",
+                  "walk": {
+                    "x": 404,
+                    "y": 243
+                  }
+                },
+                {
+                  "who": "iri",
+                  "face": "L"
+                }
+              ]
             },
             {
               "who": "sunifred",
@@ -233,7 +250,44 @@
             },
             {
               "who": "narrator",
-              "text": "sala.judici.23"
+              "text": "sala.judici.23",
+              "stage": [
+                {
+                  "who": "ponc",
+                  "face": "L"
+                },
+                {
+                  "who": "vet",
+                  "face": "L"
+                },
+                {
+                  "who": "iri",
+                  "face": "L"
+                },
+                {
+                  "who": "sunifred",
+                  "face": "L"
+                },
+                {
+                  "who": "sanca",
+                  "face": "D"
+                },
+                {
+                  "who": "sanca",
+                  "gest": "Creu",
+                  "hold": 1.4
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "sanca",
+                  "gest": null
+                },
+                {
+                  "who": "ponc",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "vet",
@@ -313,7 +367,64 @@
             },
             {
               "who": "narrator",
-              "text": "sala.judici.33"
+              "text": "sala.judici.33",
+              "stage": [
+                {
+                  "who": "ponc",
+                  "face": "L"
+                },
+                {
+                  "who": "vet",
+                  "face": "L"
+                },
+                {
+                  "who": "iri",
+                  "face": "L"
+                },
+                {
+                  "who": "bonfill",
+                  "face": "L"
+                },
+                {
+                  "who": "ramon",
+                  "face": "L"
+                },
+                {
+                  "who": "gueraula",
+                  "face": "L"
+                },
+                {
+                  "who": "ingilberga",
+                  "face": "L"
+                },
+                {
+                  "who": "sanca",
+                  "face": "R"
+                },
+                {
+                  "who": "joanet",
+                  "face": "R"
+                },
+                {
+                  "who": "ermessenda",
+                  "face": "R"
+                },
+                {
+                  "who": "sunifred",
+                  "face": "D"
+                },
+                {
+                  "who": "sunifred",
+                  "gest": "Amaga",
+                  "hold": 0.6
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "ponc",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "vet",
@@ -325,7 +436,13 @@
             },
             {
               "who": "ponc",
-              "text": "sala.judici.36"
+              "text": "sala.judici.36",
+              "stage": [
+                {
+                  "who": "sunifred",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "bonfill",

@@ -107,7 +107,17 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.bonfill.5"
+          "text": "dlg.bonfill.5",
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "face": "U"
+            }
+          ]
         }
       ],
       "goto": "ss"
@@ -223,6 +233,29 @@
             {
               "setFlag": "salconduit_ensenyat"
             }
+          ],
+          "stage": [
+            {
+              "who": "iri",
+              "lookAt": "bonfill"
+            },
+            {
+              "who": "iri",
+              "gest": "Fa",
+              "hold": 0.5
+            },
+            {
+              "who": "iri",
+              "gest": null
+            },
+            {
+              "who": "bonfill",
+              "face": "D"
+            },
+            {
+              "who": "bonfill",
+              "gest": "Llegeix"
+            }
           ]
         },
         {
@@ -231,7 +264,13 @@
         },
         {
           "who": "bonfill",
-          "text": "dlg.bonfill.13"
+          "text": "dlg.bonfill.13",
+          "stage": [
+            {
+              "who": "bonfill",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -247,7 +286,23 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.bonfill.17"
+          "text": "dlg.bonfill.17",
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "bonfill"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "bonfill",
@@ -318,7 +373,17 @@
       "lines": [
         {
           "who": "iri",
-          "text": "dlg.bonfill.24"
+          "text": "dlg.bonfill.24",
+          "stage": [
+            {
+              "prop": "ninots",
+              "visible": false
+            },
+            {
+              "prop": "porta_oberta",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "bonfill",
@@ -331,15 +396,92 @@
             {
               "setFlag": "porteria_passada"
             }
+          ],
+          "stage": [
+            {
+              "who": "bonfill",
+              "walk": {
+                "x": 146,
+                "y": 236
+              }
+            },
+            {
+              "who": "bonfill",
+              "face": "L"
+            },
+            {
+              "prop": "ninots",
+              "visible": true,
+              "hold": 0.6
+            }
           ]
         },
         {
           "who": "bonfill",
-          "text": "dlg.bonfill.27"
+          "text": "dlg.bonfill.27",
+          "stage": [
+            {
+              "who": "bonfill",
+              "walk": {
+                "x": 262,
+                "y": 200
+              }
+            },
+            {
+              "who": "bonfill",
+              "face": "L"
+            },
+            {
+              "prop": "porta_oberta",
+              "visible": true,
+              "hold": 0.4
+            },
+            {
+              "who": "bonfill",
+              "face": "D"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "bonfill",
+              "walk": {
+                "x": 363,
+                "y": 190
+              }
+            },
+            {
+              "who": "bonfill",
+              "face": "D"
+            }
+          ]
         },
         {
           "who": "iri",
-          "text": "dlg.bonfill.28"
+          "text": "dlg.bonfill.28",
+          "stage": [
+            {
+              "who": "vet",
+              "walk": {
+                "x": 180,
+                "y": 214
+              }
+            },
+            {
+              "who": "iri",
+              "walk": {
+                "x": 222,
+                "y": 210
+              }
+            },
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            }
+          ]
         },
         {
           "who": "vet",

@@ -59,6 +59,7 @@ PROPS = {
     'forat_gran': _prop(GRAN, BASE),
     'planco_plantat': _prop(PLANTAT, GRAN),
     'segell_planco': _prop(_e('forat_gran', 'planco', 'segell_planco', treu=('forat_nou',)), PLANTAT),
+    'cofre_forat': _prop(_e('forat_gran', 'cofre_forat', treu=('forat_nou',)), GRAN),
     'rotul_clavat': _prop(_e('forat_gran', 'planco', 'rotul', treu=('forat_nou',)), PLANTAT),
     'rotul': _buit,
     # la civera buida (l'Iri ja ha agafat el plançó, o l'ha plantat)
@@ -95,8 +96,8 @@ def _cava_frames():
             lim = int(fet[pas]) + 1
             im.paste(tot.crop((0, 0, lim, tot.size[1])), (0, 0))
             d = ImageDraw.Draw(im)
-            px, py = ((208, 205), (207, 198), (212, 188))[pas]              # la fulla de la pala
-            mx, my = ((190, 180), (188, 178), (190, 176))[pas]              # les mans
+            px, py = ((211, 216), (210, 209), (215, 199))[pas]              # la fulla de la pala
+            mx, my = ((193, 190), (191, 188), (193, 186))[pas]              # les mans
             d.line([(mx, my), (px, py)], fill=(150, 112, 62, 255), width=2)
             d.polygon([(px - 3, py - 1), (px + 3, py - 3), (px + 6, py + 4), (px, py + 5)], fill=(96, 100, 108, 255), outline=(52, 54, 60, 255))
             if pas:                                                        # la terra
@@ -146,18 +147,18 @@ GEOMETRIA = {
         'arrels': {'rect': _rect([A.SOCA_C + (-90, 0, -40), A.SOCA_C + (90, 0, 40), A.SOCA_C + (0, 52, -30)], 2),
                    'walk': (124, 222)},
         'rodanxes': {'rect': _rect([_R + (-100, 0, 0), _R + (100, 150, 0)], 2), 'walk': p(60, 628)},
-        'carretilla': {'rect': _rect([_C + (-64, 0, -20), _C + (64, 90, 20)], 1), 'walk': p(-10, 580)},
-        'forat_nou': {'rect': _rect([_F + (-40, 0, -24), _F + (40, 8, 24)], 3), 'walk': (178, 216)},
-        'rotul': {'rect': _rect([A.ROTUL + (-20, 0, 0), A.ROTUL + (20, 44, 0)], 1), 'walk': (268, 216)},
+        'carretilla': {'rect': _rect([_C + (-64, 0, -20), _C + (64, 90, 20)], 1), 'walk': (112, 236)},
+        'forat_nou': {'rect': _rect([_F + (-44, 0, -28), _F + (44, 8, 28)], 3), 'walk': (181, 226)},
+        'rotul': {'rect': _rect([A.ROTUL + (-20, 0, 0), A.ROTUL + (20, 44, 0)], 1), 'walk': (296, 224)},
     },
-    # en Ponç al faristol, en Sunifred amb la galleda (a la dreta del rètol, que no el tapi: 355), el pare, l'abadessa, la Gueraula, la Sança; l'Iri i la Vet
+    # en Ponç i en Sunifred a la dreta del faristol (ni ells ni el faristol no tapen la civera ni el forat: 645), el pare, l'abadessa, la Gueraula, la Sança; l'Iri i la Vet
     'spawns': {
-        'iri': p(60, 470), 'vet': p(-210, 478),
-        'ponc': p(0, 500), 'sunifred': p(-34, 548), 'ramon': p(150, 560),
-        'ingilberga': p(330, 612), 'gueraula': p(372, 640), 'sanca': p(-300, 520),
+        'iri': (340, 242), 'vet': (150, 242),
+        'ponc': (440, 228), 'sunifred': (474, 222), 'ramon': (520, 240),
+        'ingilberga': p(330, 612), 'gueraula': p(372, 640), 'sanca': (606, 238),
     },
     'walkable': MA.WALK,
-    'forats': MA.GEOMETRIA['forats'],
+    'forats': MA.GEOMETRIA['forats'] + [[p(_F[0] + dx, _F[2] + dz) for dx, dz in ((-44, -26), (44, -26), (44, 30), (-44, 30))]],
     'floorSquash': 0.23,
     # el sol tebi del matí, a la dreta: ombres cap a l'esquerra, més suaus que al judici
     'characterShadow': {'enabled': True, 'color': '#1a1a14', 'alpha': 0.36, 'squash': 0.26, 'core': 0.65,

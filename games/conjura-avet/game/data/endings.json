@@ -10,34 +10,350 @@
       },
       {
         "who": "narrator",
-        "text": "final.avet.1"
+        "text": "final.avet.1",
+        "room": "credits",
+        "stage": [
+          {
+            "who": "ponc",
+            "visible": true
+          },
+          {
+            "who": "sunifred",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "ponc",
+            "face": "D"
+          }
+        ]
       },
       {
         "who": "narrator",
-        "text": "final.avet.2"
+        "text": "final.avet.2",
+        "room": "credits",
+        "stage": [
+          {
+            "who": "ponc",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "visible": true
+          },
+          {
+            "who": "bonfill",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "face": "D"
+          }
+        ]
       },
       {
         "who": "narrator",
-        "text": "final.avet.3"
+        "text": "final.avet.3",
+        "room": "credits",
+        "stage": [
+          {
+            "who": "ponc",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "visible": true
+          },
+          {
+            "who": "sanca",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "face": "D"
+          }
+        ]
       },
       {
         "who": "narrator",
-        "text": "final.avet.4"
+        "text": "final.avet.4",
+        "room": "credits",
+        "stage": [
+          {
+            "who": "ponc",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "visible": true
+          },
+          {
+            "who": "joanet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "face": "D"
+          },
+          {
+            "who": "sanca",
+            "gest": "Creu"
+          }
+        ],
+        "stageAfter": [
+          {
+            "who": "sanca",
+            "gest": null
+          }
+        ]
       },
       {
         "who": "narrator",
-        "text": "final.avet.5"
+        "text": "final.avet.5",
+        "room": "credits",
+        "stage": [
+          {
+            "who": "ponc",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "visible": true
+          },
+          {
+            "who": "ramon",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "face": "D"
+          }
+        ]
       },
       {
         "who": "narrator",
-        "text": "final.avet.6"
+        "text": "final.avet.6",
+        "room": "credits",
+        "stage": [
+          {
+            "who": "ponc",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "visible": true
+          },
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "face": "D"
+          }
+        ],
+        "stageAfter": [
+          {
+            "who": "ponc",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "visible": true
+          },
+          {
+            "who": "vet",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "face": "D"
+          }
+        ]
       }
     ],
     "credits": [
       {
         "who": "narrator",
         "text": "final.credits.1",
-        "room": "credits"
+        "room": "credits",
+        "stage": [
+          {
+            "who": "ponc",
+            "visible": false
+          },
+          {
+            "who": "sunifred",
+            "visible": false
+          },
+          {
+            "who": "bonfill",
+            "visible": false
+          },
+          {
+            "who": "sanca",
+            "visible": false
+          },
+          {
+            "who": "joanet",
+            "visible": false
+          },
+          {
+            "who": "ramon",
+            "visible": false
+          },
+          {
+            "who": "iri",
+            "visible": false
+          },
+          {
+            "who": "vet",
+            "visible": false
+          }
+        ]
       },
       {
         "who": "narrator",
@@ -52,7 +368,17 @@
       {
         "who": "narrator",
         "text": "final.post.1",
-        "room": "postcredits"
+        "room": "postcredits",
+        "stage": [
+          {
+            "who": "bonfill",
+            "face": "D"
+          },
+          {
+            "who": "bonfill",
+            "gest": "Llegeix"
+          }
+        ]
       },
       {
         "who": "bonfill",
@@ -69,6 +395,7 @@
     "when": {
       "flag": "final_avet"
     },
-    "priority": 1
+    "priority": 1,
+    "textRoom": "credits"
   }
 }

@@ -373,6 +373,7 @@ def cel(v, e):
         d = np.hypot(X - mx, Y - my)
         rgb = rgb + (np.clip(1 - d / 90, 0, 1) ** 2)[..., None] * np.array((40, 46, 60.0))
         lluna = d < mr
+        rgb = rgb + (hnp(X, Y, 97)[..., None] - 0.5) * 5            # (una mica de gra: el degradat, tan fosc, feia bandes)
         fase = np.hypot(X - mx - 4, Y - my + 2) < mr * 0.92
         lv = 1 - 0.15 * fbm(X / 3, Y / 3, 95, 2)
         rgb = np.where((lluna & ~fase)[..., None], np.array((238, 232, 206.0)) * lv[..., None], rgb)
@@ -1333,6 +1334,8 @@ BRANCA_TRENCADA = (np.array((-62.0, 92.0, 730.0)), np.array((-104.0, 60.0, 652.0
 
 
 def branques(v, e):
+    if e.branques == 'net':                               # abans que caigui l'avet: cap branca a terra
+        return
     for (a, b, w) in BRANQUES_FONS:
         branca(v, e, np.array((a[0], 3.0, a[1])), np.array((b[0], 5.0, b[1])), w, 'branques_fons', seed=int(a[0]) & 255, lv=-0.3)
     if e.branques == 'pas':
@@ -1601,10 +1604,10 @@ def brillantor(img_base, u, vv, k, col=(255, 40, 30), r=26.0, h=360):
 
 # ─── L'epíleg: la primavera ─────────────────────────────────────────────────
 
-FORAT_NOU = np.array((-150.0, 0.0, 646.0))
-CARRETILLA = (np.array((-36.0, 0.0, 612.0)), -0.35)
+FORAT_NOU = np.array((-120.0, 0.0, 570.0))
+CARRETILLA = (np.array((-310.0, 0.0, 520.0)), -0.2)
 RODANXES = np.array((170.0, 0.0, 900.0))
-ROTUL = np.array((-112.0, 0.0, 630.0))
+ROTUL = np.array((-66.0, 0.0, 560.0))
 FLORIT = np.array((-110.0, 0.0, 1420.0))          # l'arbre florit de l'hort, on hi havia l'avet
 PLANCO = FORAT_NOU + np.array((0, 0, 0.0))
 
@@ -1687,8 +1690,8 @@ def soca_vella(v, e, sid='arrels'):
 def rodanxes(v, e, sid='rodanxes'):
     """El tronc de l'avet tallat a rodanxes, apilades en piràmide amb el tall de cara (fusta clara i anells)."""
     n = np.array((0, 0, -1.0))
-    pila = [(-46, 0), (0, 0), (46, 0), (-23, 1), (23, 1), (0, 2)]
-    r = 22.0
+    pila = [(-58, 0), (0, 0), (58, 0), (-29, 1), (29, 1), (0, 2)]
+    r = 28.0                                              # el mateix gruix que la soca, una mica amunt del tronc
     for (dx, fila) in pila:
         c = RODANXES + np.array((dx, r + fila * (2 * r - 6), -fila * 4.0))
         # la closca (l'escorça del costat, una mica més enrere)
@@ -1698,19 +1701,29 @@ def rodanxes(v, e, sid='rodanxes'):
 
 def forat_nou(v, e, gran=False, sid='forat_nou'):
     """El forat nou per al plançó, al costat de les arrels velles: petit (marcat amb la pala) o eixamplat."""
-    rx, rz = (34.0, 20.0) if gran else (18.0, 11.0)
+    rx, rz = (44.0, 28.0) if gran else (26.0, 17.0)
     t = x_pla_y(v, 0.3)
     P = v.punt(np.where(np.isinf(t), 0, t))
     d = P - FORAT_NOU
     r = np.sqrt((d[..., 0] / rx) ** 2 + (d[..., 2] / rz) ** 2)
-    m = np.isfinite(t) & (r < 1.5)
-    lv = np.where(r < 1, 1.0 + (d[..., 2] > 0) * 1.4 - (1 - r) * 0.6, 3.8 + (fbm(d[..., 0] / 5, d[..., 2] / 4, 141) - 0.5) * 1.8)
+    m = np.isfinite(t) & (r < 1.4)
+    # (a dins, fosc, amb la paret del fons a la llum: s'ha de veure que és un forat i no una ombra, tasca 645)
+    lv = np.where(r < 1, 0.1 + (d[..., 2] > rz * 0.45) * (1.6 + (fbm(d[..., 0] / 4, d[..., 2] / 2, 140) - 0.5) * 1.6), 4.4 + (fbm(d[..., 0] / 5, d[..., 2] / 4, 141) - 0.5) * 1.8)
     lv = lv + _llum(e, np.array((0, 1.0, 0))) * 0.6
     v.pinta(m & (t <= v.z + 1), t - 0.5, v.to(TERRA, lv), sid, prof=False)
     if gran:
         # el munt de terra tret, al costat
-        roc(v, e, FORAT_NOU + np.array((44.0, 0, 6)), 16, TERRA, sid, seed=143, lvl0=3.6, aplana=0.5)
-        roc(v, e, FORAT_NOU + np.array((52.0, 0, -6)), 11, TERRA, sid, seed=145, lvl0=3.8, aplana=0.5)
+        roc(v, e, FORAT_NOU + np.array((-34.0, 0, 62)), 22, TERRA, sid, seed=143, lvl0=3.8, aplana=0.5)
+        roc(v, e, FORAT_NOU + np.array((-6.0, 0, 64)), 16, TERRA, sid, seed=145, lvl0=4.0, aplana=0.5)
+    if 'cofre_forat' in e.extres:
+        # el cofre de l'Emma, al fons: se'n veu la tapa amb els cèrcols i un pam de la cara de davant
+        c = FORAT_NOU + np.array((0, -4.0, -4))
+        COFRE_F = _r((40, 14, 10), (84, 34, 20), (134, 58, 32), (178, 86, 48), (210, 118, 70), (232, 150, 96))
+        _caixa(v, e, c + np.array((0, 6, 0)), 19, 6, 9, COFRE_F, 2.0, sid)
+        _caixa(v, e, c + np.array((0, 14, 0)), 20, 2, 10, COFRE_F, 3.2, sid)
+        for dx in (-12, 12):
+            _barra(v, e, c + np.array((dx, 2, -11.0)), c + np.array((dx, 16, -11.0)), 1.4, IRON8, 1.0, sid)
+        _barra(v, e, c + np.array((0, 9, -11.0)), c + np.array((0, 12, -11.0)), 2.4, CERA, 3.6, sid)
 
 
 def arbret(v, e, base, h, sid, seed=3):
@@ -1773,7 +1786,8 @@ def carretilla(v, e, sid='carretilla'):
 
 
 def planco(v, e, sid='planco_plantat'):
-    """El plançó plantat al forat, amb la cinta blanca lligada al tronc."""
+    """El plançó plantat al forat, amb la cinta blanca lligada al tronc, i la terra que hi han tornat a posar."""
+    roc(v, e, FORAT_NOU + np.array((0, 0, 2)), 40, TERRA, sid, seed=147, lvl0=3.4, aplana=0.16)
     arbret(v, e, PLANCO + np.array((0, 1.0, 0)), 62, sid, seed=5)
     # la cinta (blanca) al tronc
     u, vv, z = v.cam.projecta(tuple(PLANCO + np.array((0, 20, -2))))
@@ -2138,7 +2152,7 @@ def escena(e, extra=None):
         soca_vella(v, e)
     if 'rodanxes' in e.extres:
         rodanxes(v, e)
-    if 'forat_nou' in e.extres or 'forat_gran' in e.extres:
+    if ('forat_nou' in e.extres or 'forat_gran' in e.extres) and 'planco' not in e.extres:
         forat_nou(v, e, gran='forat_gran' in e.extres)
     if 'carretilla' in e.extres:
         carretilla(v, e)

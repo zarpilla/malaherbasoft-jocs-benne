@@ -58,7 +58,7 @@
               {
                 "who": "ponc",
                 "walk": {
-                  "x": 306,
+                  "x": 268,
                   "y": 229
                 }
               },
@@ -78,7 +78,7 @@
               {
                 "who": "ponc",
                 "walk": {
-                  "x": 320,
+                  "x": 282,
                   "y": 229
                 }
               },
@@ -245,6 +245,19 @@
       }
     ],
     "outfit": [
+      {
+        "if": {
+          "all": [
+            {
+              "inRoom": "judici"
+            },
+            {
+              "flag": "judici_guanyat"
+            }
+          ]
+        },
+        "name": "Habit"
+      },
       {
         "if": {
           "flag": "disfressades"
@@ -416,6 +429,19 @@
       }
     ],
     "outfit": [
+      {
+        "if": {
+          "all": [
+            {
+              "inRoom": "judici"
+            },
+            {
+              "flag": "judici_guanyat"
+            }
+          ]
+        },
+        "name": "Habit"
+      },
       {
         "if": {
           "flag": "disfressades"

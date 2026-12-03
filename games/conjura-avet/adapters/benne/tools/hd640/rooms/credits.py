@@ -45,6 +45,8 @@ def _estels(n=12):
     sky = np.zeros((H, W), bool)
     sky[:v.h] = v.own == v.idx('cel')
     lum = a[..., :3].astype(int).sum(-1)
+    Y, X = np.ogrid[0:H, 0:W]
+    sky &= np.hypot(X - A.LLUNA[0], Y - A.LLUNA[1]) > A.LLUNA[2] + 2             # (la lluna no fa pampallugues)
     ys, xs = np.nonzero(sky & (lum > 380))
     rng = np.random.default_rng(3)
     fase = rng.integers(0, n, len(ys))
@@ -88,4 +90,19 @@ ANIMS = {
     'cuques': {'frames': lambda: list(_cuques()), 'frameDuration': 160, 'zIndex': 2},
 }
 
-GEOMETRIA = {'things': {}, 'spawns': {}, 'walkable': [(200, 253), (267, 253), (267, 261), (200, 261)]}
+# Qui surt als finals de personatge (tasca 647): un a un, dret al carrer, amb la mateixa perspectiva que a `mur_avet`
+# (52 px més avall). El contingut mostra qui toca amb `stage`.
+LLOC = (330, 296)
+GEOMETRIA = {
+    'things': {},
+    'spawns': {q: LLOC for q in ('ponc', 'sunifred', 'bonfill', 'sanca', 'joanet', 'ramon', 'iri', 'vet')},
+    'walkable': [(0, 270), (639, 270), (639, 340), (0, 340)],
+    'floorSquash': 0.23,
+    'characterShadow': {'enabled': True, 'color': '#04060c', 'alpha': 0.5, 'squash': 0.26, 'core': 0.7},
+    # la lluna, i una mica de la claror de l'absis
+    'characterLights': {'ambient': '#7c86b0', 'lights': [
+        {'x': 118, 'y': 58, 'radius': 700, 'color': '#b8c8f0', 'intensity': 0.5},
+        {'x': 490, 'y': 190, 'radius': 260, 'color': '#ffc070', 'intensity': 0.35}]},
+    'regions': [{'id': 'perspectiva', 'active': True, 'scaleEnabled': True, 'scaleWalkSpeed': True,
+                 'scaleTop': 0.783, 'scaleBottom': 1.391, 'points': [(0, 270), (639, 270), (639, 340), (0, 340)]}],
+}

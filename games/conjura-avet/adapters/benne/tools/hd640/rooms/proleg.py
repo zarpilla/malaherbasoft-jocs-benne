@@ -43,8 +43,7 @@ BUIT = lambda: [Image.new('RGBA', (W, H), (0, 0, 0, 0))]  # noqa: E731
 
 
 def _arbre(angle):
-    return Estat(llum='nit', arbre=float(angle), forat='cap', mur='sencer', branques='cap', cam=CAM, h=H,
-                 extres=('primer_pla',))
+    return Estat(llum='nit', arbre=float(angle), forat='cap', mur='sencer', branques='net', cam=CAM, h=H)
 
 
 CAIGUT = Estat(llum='nit', cam=CAM, h=H, extres=('primer_pla',))
@@ -60,6 +59,8 @@ def _dret_frames():
 def _cau_frames():
     angles = (0.04, 0.12, 0.27, 0.5, 0.8, 1.12, 1.38)
     out = [diff(PL.render(_arbre(a))[0], _base()[0]) for a in angles]
+    # un llamp tapa el canvi: l'arbre que cau és sencer i dret, i el que queda ensenya les arrels (tasca 648)
+    out += [Image.new('RGBA', (W, H), c) for c in ((206, 216, 255, 255), (150, 166, 224, 255))]
     out.append(diff(PL.render(CAIGUT)[0], _base()[0]))
     return out
 
@@ -236,7 +237,7 @@ ANIMS = {
     'llamp': {'frames': lambda: PL.llamps(PL.NIT_ABANS, PL.NIT_ABANS_LLAMP), 'frameDuration': 110, 'zIndex': 1},
     'avet_dret': {'frames': lambda: list(_dret_frames()), 'frameDuration': 260, 'zIndex': 2},
     'avet_cau': {'frames': BUIT, 'frameDuration': 1000, 'loop': False, 'zIndex': 2},
-    'cau': {'frames': lambda: list(_cau_frames()), 'frameDuration': 200, 'loop': False, 'prop': 'avet_cau'},
+    'cau': {'frames': lambda: list(_cau_frames()), 'frameDuration': 160, 'loop': False, 'prop': 'avet_cau'},
     'fanal': {'frames': BUIT, 'frameDuration': 1000, 'loop': False, 'zIndex': 4},
     'fanal_arriba': {'frames': lambda: list(_fanal_frames()), 'frameDuration': 250, 'loop': False, 'prop': 'fanal'},
     'figura': {'frames': BUIT, 'frameDuration': 1000, 'loop': False, 'zIndex': 4},

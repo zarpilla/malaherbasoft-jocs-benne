@@ -23,7 +23,7 @@
     },
     "porteria 1.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 2433,
         "y": 360,
         "w": 17,
         "h": 10
@@ -65,7 +65,7 @@
     },
     "porteria 3.aseprite": {
       "frame": {
-        "x": 2367,
+        "x": 2450,
         "y": 360,
         "w": 1,
         "h": 1
@@ -86,7 +86,7 @@
     },
     "porteria 4.aseprite": {
       "frame": {
-        "x": 968,
+        "x": 883,
         "y": 0,
         "w": 486,
         "h": 81
@@ -107,7 +107,7 @@
     },
     "porteria 5.aseprite": {
       "frame": {
-        "x": 1454,
+        "x": 1369,
         "y": 0,
         "w": 486,
         "h": 81
@@ -128,7 +128,7 @@
     },
     "porteria 6.aseprite": {
       "frame": {
-        "x": 2914,
+        "x": 2829,
         "y": 0,
         "w": 452,
         "h": 77
@@ -149,7 +149,7 @@
     },
     "porteria 7.aseprite": {
       "frame": {
-        "x": 3366,
+        "x": 3281,
         "y": 0,
         "w": 482,
         "h": 77
@@ -212,7 +212,7 @@
     },
     "porteria 10.aseprite": {
       "frame": {
-        "x": 1940,
+        "x": 1855,
         "y": 0,
         "w": 487,
         "h": 81
@@ -233,7 +233,7 @@
     },
     "porteria 11.aseprite": {
       "frame": {
-        "x": 2427,
+        "x": 2342,
         "y": 0,
         "w": 487,
         "h": 81
@@ -338,18 +338,18 @@
     },
     "porteria 16.aseprite": {
       "frame": {
-        "x": 883,
-        "y": 0,
-        "w": 85,
-        "h": 116
+        "x": 2350,
+        "y": 360,
+        "w": 83,
+        "h": 43
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 310,
-        "y": 68,
-        "w": 85,
-        "h": 116
+        "y": 141,
+        "w": 83,
+        "h": 43
       },
       "sourceSize": {
         "w": 640,
@@ -380,7 +380,7 @@
     },
     "porteria 18.aseprite": {
       "frame": {
-        "x": 2350,
+        "x": 2433,
         "y": 360,
         "w": 17,
         "h": 10
@@ -427,7 +427,7 @@
     "image": "porteria.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3848,
+      "w": 3763,
       "h": 437
     },
     "scale": "1",

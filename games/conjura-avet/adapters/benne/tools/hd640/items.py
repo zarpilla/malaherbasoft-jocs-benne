@@ -669,27 +669,32 @@ def llana(f):
 
 
 def _barba(f, cx, cy, lvl):
-    """Una barba postissa: la forma de U amb el forat de la boca i els rínxols."""
-    pts = []
-    for i in range(21):
-        a = math.radians(180 + i * 9)
-        pts.append((cx + math.cos(a) * 9, cy - 4 - math.sin(a) * 12))
-    S = Ic.P([(cx - 9, cy - 6)] + pts[::-1] + [(cx + 9, cy - 6)])
-    S |= Ic.R(cx - 9, cy - 7, cx + 9, cy - 4)
-    S -= Ic.E(cx, cy - 4, 3.6, 2.0)                                         # la boca
+    """Una barba postissa de llana: el bigoti caigut, la boca oberta a sota i la barba que s'allarga en punta, amb la
+    vora de flocs."""
+    S = set()
+    for i in range(13):                                                     # la barba, de dalt (ample) a baix (punta)
+        t = i / 12
+        w = 9.5 * (1 - t ** 1.7) + 1.4
+        for k in range(-int(w), int(w) + 1, 3):
+            S |= Ic.E(cx + k + (hr(i, k, 5) - 0.5) * 2.4, cy - 4 + t * 17, 2.3, 2.1)
+    for s in (-1, 1):                                                       # les patilles i el bigoti
+        for k in range(5):
+            S |= Ic.E(cx + s * (9.5 + (k % 2)), cy - 5 - k * 1.7, 2.0, 1.8)
+            S |= Ic.E(cx + s * (1.4 + k * 1.7), cy - 8.4 + k * k * 0.22, 2.0, 1.7)
+    S -= Ic.E(cx, cy - 4.2, 3.6, 1.5)                                       # la boca
     f.drop(S, -1.6, 1, 2)
-    f.fill(S, LLANA_N, lambda x, y: lvl + (0.9 if hr(x, y, 6) > 0.72 else 0) - (y - cy) * 0.04, rim=(0.6, -1.4))
+    f.fill(S, LLANA_N, lambda x, y: lvl + (1.2 if hr(x, y, 6) > 0.66 else 0) - (y - cy) * 0.05, rim=(0.6, -1.4))
     for (x, y) in S:                                                        # els rínxols
-        if (x + y * 2) % 7 == 0:
-            f.shade(x, y, -1.0)
-    for x in (cx - 10, cx + 10):                                            # la resina del revers, a les puntes
-        f.ell(x, cy - 6, 1.4, 1.2, RESINA, 4.0, amp=1.4)
+        if (x * 2 + int(3 * math.sin(y * 0.9))) % 7 == 0:
+            f.shade(x, y, -1.4)
+    for k in range(7):                                                      # els fils que s'escapen
+        f.px(cx - 9 + k * 3, cy + 10 - abs(k - 3) * 3.4 + hr(k, 4) * 2, LLANA_N, lvl)
 
 
 def barbes(f):
-    """Dues barbes postisses de llana negra, amb resina al revers."""
-    _barba(f, 44, 21, 3.4)
-    _barba(f, 22, 22, 4.0)
+    """Dues barbes postisses de llana negra, l'una més amunt que l'altra."""
+    _barba(f, 47, 17, 4.2)
+    _barba(f, 19, 20, 4.8)
 
 
 def mel(f):

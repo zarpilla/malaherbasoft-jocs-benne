@@ -213,7 +213,7 @@
                   {
                     "who": "ponc",
                     "walk": {
-                      "x": 306,
+                      "x": 268,
                       "y": 229
                     }
                   },
@@ -233,7 +233,7 @@
                   {
                     "who": "ponc",
                     "walk": {
-                      "x": 320,
+                      "x": 282,
                       "y": 229
                     }
                   },
@@ -400,6 +400,19 @@
           }
         ],
         "outfit": [
+          {
+            "if": {
+              "all": [
+                {
+                  "inRoom": "judici"
+                },
+                {
+                  "flag": "judici_guanyat"
+                }
+              ]
+            },
+            "name": "Habit"
+          },
           {
             "if": {
               "flag": "disfressades"
@@ -571,6 +584,19 @@
           }
         ],
         "outfit": [
+          {
+            "if": {
+              "all": [
+                {
+                  "inRoom": "judici"
+                },
+                {
+                  "flag": "judici_guanyat"
+                }
+              ]
+            },
+            "name": "Habit"
+          },
           {
             "if": {
               "flag": "disfressades"
@@ -4749,7 +4775,48 @@
       "credits": {
         "name": "sala.credits.nom",
         "cutscene": {},
-        "hotspots": {}
+        "hotspots": {
+          "ponc": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "sunifred": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "bonfill": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "sanca": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "joanet": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "ramon": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "iri": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "vet": {
+            "visibleIf": {
+              "any": []
+            }
+          }
+        }
       },
       "cuina": {
         "name": "sala.cuina.nom",
@@ -5496,6 +5563,19 @@
             "visibleIf": {
               "flag": "planco_plantat"
             }
+          },
+          "cofre_forat": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "cofre_posat"
+                },
+                {
+                  "flag": "planco_plantat",
+                  "is": false
+                }
+              ]
+            }
           }
         },
         "hotspots": {
@@ -5588,7 +5668,24 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.epileg.11"
+                    "text": "sala.epileg.11",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Ajup",
+                        "hold": 0.5
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -5676,7 +5773,7 @@
                       },
                       {
                         "who": "player",
-                        "gest": "Fa"
+                        "gest": "Feina"
                       },
                       {
                         "prop": "forat_gran",
@@ -5726,12 +5823,21 @@
                     "text": "sala.epileg.20",
                     "stage": [
                       {
+                        "prop": "cofre_forat",
+                        "visible": false
+                      },
+                      {
                         "who": "player",
                         "face": "R"
                       },
                       {
                         "who": "player",
-                        "gest": "Fa",
+                        "gest": "Ajup",
+                        "hold": 0.6
+                      },
+                      {
+                        "prop": "cofre_forat",
+                        "visible": true,
                         "hold": 0.5
                       },
                       {
@@ -5804,7 +5910,7 @@
                       },
                       {
                         "who": "player",
-                        "gest": "Fa",
+                        "gest": "Ajup",
                         "hold": 0.5
                       },
                       {
@@ -5841,8 +5947,8 @@
                       {
                         "who": "vet",
                         "walk": {
-                          "x": 270,
-                          "y": 216
+                          "x": 298,
+                          "y": 224
                         }
                       },
                       {
@@ -5872,8 +5978,8 @@
                       {
                         "who": "vet",
                         "walk": {
-                          "x": 146,
-                          "y": 236
+                          "x": 150,
+                          "y": 242
                         }
                       },
                       {
@@ -6225,6 +6331,10 @@
                     "text": "sala.judici.18",
                     "stage": [
                       {
+                        "who": "ponc",
+                        "face": "R"
+                      },
+                      {
                         "who": "iri",
                         "walk": {
                           "x": 404,
@@ -6236,7 +6346,20 @@
                   },
                   {
                     "who": "iri",
-                    "text": "sala.judici.19"
+                    "text": "sala.judici.19",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "walk": {
+                          "x": 404,
+                          "y": 243
+                        }
+                      },
+                      {
+                        "who": "iri",
+                        "face": "L"
+                      }
+                    ]
                   },
                   {
                     "who": "sunifred",
@@ -6272,7 +6395,44 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.judici.23"
+                    "text": "sala.judici.23",
+                    "stage": [
+                      {
+                        "who": "ponc",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "iri",
+                        "face": "L"
+                      },
+                      {
+                        "who": "sunifred",
+                        "face": "L"
+                      },
+                      {
+                        "who": "sanca",
+                        "face": "D"
+                      },
+                      {
+                        "who": "sanca",
+                        "gest": "Creu",
+                        "hold": 1.4
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "sanca",
+                        "gest": null
+                      },
+                      {
+                        "who": "ponc",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -6352,7 +6512,64 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.judici.33"
+                    "text": "sala.judici.33",
+                    "stage": [
+                      {
+                        "who": "ponc",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "iri",
+                        "face": "L"
+                      },
+                      {
+                        "who": "bonfill",
+                        "face": "L"
+                      },
+                      {
+                        "who": "ramon",
+                        "face": "L"
+                      },
+                      {
+                        "who": "gueraula",
+                        "face": "L"
+                      },
+                      {
+                        "who": "ingilberga",
+                        "face": "L"
+                      },
+                      {
+                        "who": "sanca",
+                        "face": "R"
+                      },
+                      {
+                        "who": "joanet",
+                        "face": "R"
+                      },
+                      {
+                        "who": "ermessenda",
+                        "face": "R"
+                      },
+                      {
+                        "who": "sunifred",
+                        "face": "D"
+                      },
+                      {
+                        "who": "sunifred",
+                        "gest": "Amaga",
+                        "hold": 0.6
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "ponc",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "vet",
@@ -6364,7 +6581,13 @@
                   },
                   {
                     "who": "ponc",
-                    "text": "sala.judici.36"
+                    "text": "sala.judici.36",
+                    "stage": [
+                      {
+                        "who": "sunifred",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "bonfill",
@@ -10374,7 +10597,11 @@
       "postcredits": {
         "name": "sala.postcredits.nom",
         "cutscene": {},
-        "hotspots": {}
+        "hotspots": {
+          "bonfill": {
+            "interactions": []
+          }
+        }
       },
       "proleg": {
         "name": "sala.proleg.nom",
@@ -14867,34 +15094,350 @@
           },
           {
             "who": "narrator",
-            "text": "final.avet.1"
+            "text": "final.avet.1",
+            "room": "credits",
+            "stage": [
+              {
+                "who": "ponc",
+                "visible": true
+              },
+              {
+                "who": "sunifred",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "visible": false
+              },
+              {
+                "who": "ponc",
+                "face": "D"
+              }
+            ]
           },
           {
             "who": "narrator",
-            "text": "final.avet.2"
+            "text": "final.avet.2",
+            "room": "credits",
+            "stage": [
+              {
+                "who": "ponc",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "visible": true
+              },
+              {
+                "who": "bonfill",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "face": "D"
+              }
+            ]
           },
           {
             "who": "narrator",
-            "text": "final.avet.3"
+            "text": "final.avet.3",
+            "room": "credits",
+            "stage": [
+              {
+                "who": "ponc",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "visible": true
+              },
+              {
+                "who": "sanca",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "face": "D"
+              }
+            ]
           },
           {
             "who": "narrator",
-            "text": "final.avet.4"
+            "text": "final.avet.4",
+            "room": "credits",
+            "stage": [
+              {
+                "who": "ponc",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "visible": true
+              },
+              {
+                "who": "joanet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "face": "D"
+              },
+              {
+                "who": "sanca",
+                "gest": "Creu"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "sanca",
+                "gest": null
+              }
+            ]
           },
           {
             "who": "narrator",
-            "text": "final.avet.5"
+            "text": "final.avet.5",
+            "room": "credits",
+            "stage": [
+              {
+                "who": "ponc",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "visible": true
+              },
+              {
+                "who": "ramon",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "face": "D"
+              }
+            ]
           },
           {
             "who": "narrator",
-            "text": "final.avet.6"
+            "text": "final.avet.6",
+            "room": "credits",
+            "stage": [
+              {
+                "who": "ponc",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "visible": true
+              },
+              {
+                "who": "iri",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "face": "D"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "ponc",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "visible": true
+              },
+              {
+                "who": "vet",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "face": "D"
+              }
+            ]
           }
         ],
         "credits": [
           {
             "who": "narrator",
             "text": "final.credits.1",
-            "room": "credits"
+            "room": "credits",
+            "stage": [
+              {
+                "who": "ponc",
+                "visible": false
+              },
+              {
+                "who": "sunifred",
+                "visible": false
+              },
+              {
+                "who": "bonfill",
+                "visible": false
+              },
+              {
+                "who": "sanca",
+                "visible": false
+              },
+              {
+                "who": "joanet",
+                "visible": false
+              },
+              {
+                "who": "ramon",
+                "visible": false
+              },
+              {
+                "who": "iri",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "visible": false
+              }
+            ]
           },
           {
             "who": "narrator",
@@ -14909,7 +15452,17 @@
           {
             "who": "narrator",
             "text": "final.post.1",
-            "room": "postcredits"
+            "room": "postcredits",
+            "stage": [
+              {
+                "who": "bonfill",
+                "face": "D"
+              },
+              {
+                "who": "bonfill",
+                "gest": "Llegeix"
+              }
+            ]
           },
           {
             "who": "bonfill",
@@ -14926,7 +15479,8 @@
         "when": {
           "flag": "final_avet"
         },
-        "priority": 1
+        "priority": 1,
+        "textRoom": "credits"
       }
     },
     "dialogues": {
@@ -15038,7 +15592,17 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.bonfill.5"
+                "text": "dlg.bonfill.5",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "vet",
+                    "face": "U"
+                  }
+                ]
               }
             ],
             "goto": "ss"
@@ -15154,6 +15718,29 @@
                   {
                     "setFlag": "salconduit_ensenyat"
                   }
+                ],
+                "stage": [
+                  {
+                    "who": "iri",
+                    "lookAt": "bonfill"
+                  },
+                  {
+                    "who": "iri",
+                    "gest": "Fa",
+                    "hold": 0.5
+                  },
+                  {
+                    "who": "iri",
+                    "gest": null
+                  },
+                  {
+                    "who": "bonfill",
+                    "face": "D"
+                  },
+                  {
+                    "who": "bonfill",
+                    "gest": "Llegeix"
+                  }
                 ]
               },
               {
@@ -15162,7 +15749,13 @@
               },
               {
                 "who": "bonfill",
-                "text": "dlg.bonfill.13"
+                "text": "dlg.bonfill.13",
+                "stage": [
+                  {
+                    "who": "bonfill",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -15178,7 +15771,23 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.bonfill.17"
+                "text": "dlg.bonfill.17",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "bonfill"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "bonfill",
@@ -15249,7 +15858,17 @@
             "lines": [
               {
                 "who": "iri",
-                "text": "dlg.bonfill.24"
+                "text": "dlg.bonfill.24",
+                "stage": [
+                  {
+                    "prop": "ninots",
+                    "visible": false
+                  },
+                  {
+                    "prop": "porta_oberta",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "bonfill",
@@ -15262,15 +15881,92 @@
                   {
                     "setFlag": "porteria_passada"
                   }
+                ],
+                "stage": [
+                  {
+                    "who": "bonfill",
+                    "walk": {
+                      "x": 146,
+                      "y": 236
+                    }
+                  },
+                  {
+                    "who": "bonfill",
+                    "face": "L"
+                  },
+                  {
+                    "prop": "ninots",
+                    "visible": true,
+                    "hold": 0.6
+                  }
                 ]
               },
               {
                 "who": "bonfill",
-                "text": "dlg.bonfill.27"
+                "text": "dlg.bonfill.27",
+                "stage": [
+                  {
+                    "who": "bonfill",
+                    "walk": {
+                      "x": 262,
+                      "y": 200
+                    }
+                  },
+                  {
+                    "who": "bonfill",
+                    "face": "L"
+                  },
+                  {
+                    "prop": "porta_oberta",
+                    "visible": true,
+                    "hold": 0.4
+                  },
+                  {
+                    "who": "bonfill",
+                    "face": "D"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "bonfill",
+                    "walk": {
+                      "x": 363,
+                      "y": 190
+                    }
+                  },
+                  {
+                    "who": "bonfill",
+                    "face": "D"
+                  }
+                ]
               },
               {
                 "who": "iri",
-                "text": "dlg.bonfill.28"
+                "text": "dlg.bonfill.28",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 180,
+                      "y": 214
+                    }
+                  },
+                  {
+                    "who": "iri",
+                    "walk": {
+                      "x": 222,
+                      "y": 210
+                    }
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  }
+                ]
               },
               {
                 "who": "vet",
@@ -17820,8 +18516,8 @@
       "dlg.bonfill.25": "Germà... Tos. I germà... Silenci. Passeu.",
       "dlg.bonfill.26": "En Bonfill hi dibuixa dos ninots: no sap escriure.",
       "dlg.bonfill.27": "Aneu a la cuina, que hi ha foc. I digueu a l'escrivà que el vi s'acaba.",
-      "dlg.bonfill.28": "Quina sort, que el sant i senya fos la frase del jutge.",
-      "dlg.bonfill.29": "No és sort. Aquí dins tothom pensa com ell.",
+      "dlg.bonfill.28": "(fluix) Quina sort, que el sant i senya fos la frase del jutge.",
+      "dlg.bonfill.29": "(fluix) No és sort. Aquí dins tothom pensa com ell.",
       "dlg.bonfill.3": "Al celler del batlle. Hi està bé: té vi i ombra.",
       "dlg.bonfill.4": "Alto. Sant i senya.",
       "dlg.bonfill.5": "L'Iri mira la Vet. La Vet mira el sostre.",
@@ -17871,7 +18567,7 @@
       "dlg.gueraula.22": "Tu sembles una cabra.",
       "dlg.gueraula.23": "Sembleu dos canonges. Que és pitjor.",
       "dlg.gueraula.24": "Té el salconduit, Iri. Jo no puc parlar: he fet vot de silenci extrem.",
-      "dlg.gueraula.3": "L'avet que plantà l'Emma / té les arrels de paper; / qui el tombi, que s'ho pensi, / que l'Emma ja ho va saber.",
+      "dlg.gueraula.3": "L'avet que plantà l'Emma\nté les arrels de paper;\nqui el tombi, que s'ho pensi,\nque l'Emma ja ho va saber.",
       "dlg.gueraula.4": "«Té les arrels de paper.» Arrels de paper... és un document.",
       "dlg.gueraula.4b": "«Té les arrels de paper»... Un avet amb arrels de paper. Què deu voler dir?",
       "dlg.gueraula.5": "L'Emma va enterrar un document sota l'avet.",
@@ -18986,7 +19682,7 @@
       "sala.epileg.29": "Avet.",
       "sala.epileg.3": "Jo tinc les mans per a la ploma, senyor jutge.",
       "sala.epileg.30": "La setmana que ve, «destral».",
-      "sala.epileg.31": "L'avet que ha plantat l'Iri / té les arrels de paper; / i ara, qui el vulgui tombar, / ho trobarà escrit també.",
+      "sala.epileg.31": "L'avet que ha plantat l'Iri\nté les arrels de paper;\ni ara, qui el vulgui tombar,\nho trobarà escrit també.",
       "sala.epileg.32": "Planteu, planteu. Jo ho certifico.",
       "sala.epileg.33": "Dona'm la pala.",
       "sala.epileg.34": "Tota vostra. Amb molt de gust.",
@@ -18999,7 +19695,7 @@
       "sala.epileg.5": "Té el cofre. Les dues meitats, juntes. Que no es tornin a separar.",
       "sala.epileg.6": "L'absis, amb el mur arreglat. Pedra nova, més clara, com un pedaç.",
       "sala.epileg.7": "El vell avet, fet rodanxes. Faran bancs per a Sant Pol. Ja era hora que tingués on seure.",
-      "sala.epileg.8": "Les arrels velles, amb molsa. Encara aguanten la terra.",
+      "sala.epileg.8": "Les arrels velles. Quan van serrar el tronc, van tornar a caure al seu clot. Encara aguanten la terra.",
       "sala.epileg.9": "Una civera amb el plançó.",
       "sala.epileg.absis.nom": "l'absis",
       "sala.epileg.arrels.nom": "les arrels",

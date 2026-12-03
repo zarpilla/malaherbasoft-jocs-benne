@@ -2,5 +2,46 @@
   "$schema": "../../schemas/room.schema.json",
   "name": "sala.credits.nom",
   "cutscene": {},
-  "hotspots": {}
+  "hotspots": {
+    "ponc": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "sunifred": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "bonfill": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "sanca": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "joanet": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "ramon": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "iri": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "vet": {
+      "visibleIf": {
+        "any": []
+      }
+    }
+  }
 }

@@ -182,7 +182,7 @@
         }
       ],
       "walkToPoint": {
-        "x": 411,
+        "x": 309,
         "y": 232
       },
       "lookAtPoint": {
@@ -386,7 +386,7 @@
     {
       "instanceId": "ponc-1",
       "definition": "ponc/ponc.character.json",
-      "x": 320,
+      "x": 282,
       "y": 229,
       "initialFacing": "D",
       "initialAnimation": "Idle",
@@ -396,7 +396,7 @@
     {
       "instanceId": "sunifred-1",
       "definition": "sunifred/sunifred.character.json",
-      "x": 257,
+      "x": 246,
       "y": 223,
       "initialFacing": "D",
       "initialAnimation": "Idle",
