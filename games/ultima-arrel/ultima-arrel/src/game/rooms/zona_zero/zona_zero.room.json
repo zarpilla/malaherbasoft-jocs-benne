@@ -341,8 +341,8 @@
       "id": "pantalla_dalt",
       "active": true,
       "scaleEnabled": true,
-      "scaleTop": 0.45,
-      "scaleBottom": 0.45,
+      "scaleTop": 0.75,
+      "scaleBottom": 0.75,
       "points": [
         {
           "x": 500,
@@ -582,7 +582,8 @@
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
-      "zIndex": 9
+      "zIndex": 9,
+      "scale": 0.6
     },
     {
       "instanceId": "avia-1",
@@ -603,7 +604,8 @@
       "initialAnimation": "Idle",
       "visible": false,
       "clickable": false,
-      "zIndex": 9
+      "zIndex": 9,
+      "scale": 0.6
     },
     {
       "instanceId": "card-veu",
@@ -614,7 +616,8 @@
       "initialAnimation": "Idle",
       "visible": false,
       "clickable": false,
-      "zIndex": 9
+      "zIndex": 9,
+      "scale": 0.6
     }
   ],
   "characterShadow": {

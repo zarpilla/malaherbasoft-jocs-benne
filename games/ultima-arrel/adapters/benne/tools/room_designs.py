@@ -7,6 +7,7 @@ Cada disseny:
   era       protagonista de la sala (tria la paleta de draw_placeholders.py)
   things    id → {'rect': (x0, y0, x1, y1), 'walk': (x, y)}  (hotspots, props i sortides)
   spawns    personatge → (x, y)  (peus)
+  escales   personatge → escala pròpia a la sala, sobre la de perspectiva (una fada entre persones; opcional)
   walkable  polígon del terra
   bg(c)     dibuixa el fons
   props     id → funció que dibuixa el prop condicional (fotograma a part)
@@ -415,6 +416,7 @@ def _amb_geometria():
         DESIGNS[f.stem] = {'things': dict(geo.get('things', {})), 'spawns': dict(geo.get('spawns', {})),
                            'walkable': list(geo.get('walkable') or [(0, 250), (639, 250), (639, 258), (0, 258)]),
                            'regions': list(geo.get('regions', [])),
+                           'escales': dict(geo.get('escales', {})),
                            'forats': list(geo.get('forats', [])),
                            'characterShadow': geo.get('characterShadow'),
                            'characterOutline': geo.get('characterOutline'),

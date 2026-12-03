@@ -683,6 +683,8 @@ K_FULLS = 97 / 68
 ESCALA = (round(0.58 * K_FULLS, 3), round(0.77 * K_FULLS, 3))                              # a terra: a y = 198 i a y = 259 (l'Iri, de 56 a 75 px)
 
 GEOMETRIA = {
+    # Les fades, petites al costat de les persones (també a terra): la seva escala sobre la de perspectiva (tasca 420).
+    'escales': {'urtica': 0.6, 'pica': 0.6, 'card': 0.6},
     'things': {
         'soques': {'rect': (224, 192, 316, 222), 'walk': (270, 230)},
         'escenari': {'rect': (290, 172, 520, 212), 'walk': (400, 222)},
@@ -714,7 +716,7 @@ GEOMETRIA = {
         {'id': 'escenari', 'active': True, 'scaleEnabled': True, 'scaleTop': round(0.57 * K_FULLS, 3), 'scaleBottom': round(0.57 * K_FULLS, 3),
          'points': [(300, 176), (490, 170), (518, 189), (322, 198)]},
         # dalt de la pantalla, al costat de la caseta de paper (la Urtica, de lluny)
-        {'id': 'pantalla_dalt', 'active': True, 'scaleEnabled': True, 'scaleTop': 0.45, 'scaleBottom': 0.45,
+        {'id': 'pantalla_dalt', 'active': True, 'scaleEnabled': True, 'scaleTop': 0.75, 'scaleBottom': 0.75,
          'points': [(500, 0), (600, 0), (600, 30), (500, 30)]},
     ],
 }

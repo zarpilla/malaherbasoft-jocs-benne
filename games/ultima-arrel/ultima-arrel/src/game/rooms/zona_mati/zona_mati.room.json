@@ -405,8 +405,8 @@
       "id": "branques",
       "active": true,
       "scaleEnabled": true,
-      "scaleTop": 0.6,
-      "scaleBottom": 0.6,
+      "scaleTop": 1,
+      "scaleBottom": 1,
       "points": [
         {
           "x": 40,
@@ -536,7 +536,8 @@
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
-      "zIndex": 9
+      "zIndex": 9,
+      "scale": 0.6
     },
     {
       "instanceId": "txell-1",
@@ -578,7 +579,8 @@
       "initialAnimation": "Idle",
       "visible": false,
       "clickable": false,
-      "zIndex": 9
+      "zIndex": 9,
+      "scale": 0.6
     },
     {
       "instanceId": "pica-veu",
@@ -589,7 +591,8 @@
       "initialAnimation": "Idle",
       "visible": false,
       "clickable": false,
-      "zIndex": 9
+      "zIndex": 9,
+      "scale": 0.6
     }
   ],
   "characterLights": {

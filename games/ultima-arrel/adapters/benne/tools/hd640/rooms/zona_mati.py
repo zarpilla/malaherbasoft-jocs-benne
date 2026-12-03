@@ -147,8 +147,8 @@ GEOMETRIA = {
     # la Urtica encara és a les branques de dalt, a l'esquerra (a la presentació ja serà dalt de la pantalla)
     'spawns': {'vet': (150, 244), 'avia': (132, 214), 'txell': (520, 240), 'urtica': (96, 52), 'iri': (4, 246)},
     'regions': [r for r in Z.GEOMETRIA['regions'] if r['id'] != 'pantalla_dalt'] + [
-        # a les branques de dalt (les fades, de lluny)
-        {'id': 'branques', 'active': True, 'scaleEnabled': True, 'scaleTop': 0.6, 'scaleBottom': 0.6,
+        # a les branques de dalt (les fades, de lluny): amb la seva escala (0,6), la Urtica hi fa el mateix que a terra
+        {'id': 'branques', 'active': True, 'scaleEnabled': True, 'scaleTop': 1.0, 'scaleBottom': 1.0,
          'points': [(40, 30), (170, 30), (170, 70), (40, 70)]},
     ],
 }

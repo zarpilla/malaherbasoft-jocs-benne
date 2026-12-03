@@ -77,6 +77,8 @@ def _el(cx, cy, rx, ry, n=12):
 _Y0, _Y1 = sala(228), sala(282)
 
 GEOMETRIA = {
+    # Les fades, petites al costat de les persones (també a terra): la seva escala sobre la de perspectiva (tasca 420).
+    'escales': {'urtica': 0.6, 'pica': 0.6, 'card': 0.6},
     'things': {
         'taula': {'rect': _r(316, 230, 386, 270), 'walk': _p(396, 272)},
         'porta_oberta': {'rect': _r(190, 182, 237, 241), 'walk': _p(226, 255)},
@@ -109,7 +111,7 @@ GEOMETRIA = {
          'points': [(0, _Y0), (639, _Y0), (639, _Y1), (0, _Y1)]},
         # la branca de l'Urtica: lluny i amunt, una fada fa ≈20 px
         {'id': 'branca', 'active': True, 'scaleEnabled': True, 'scaleWalkSpeed': False,
-         'scaleTop': 0.55, 'scaleBottom': 0.55,
+         'scaleTop': 0.917, 'scaleBottom': 0.917,
          'points': [(270, sala(40)), (340, sala(40)), (340, sala(90)), (270, sala(90))]},
     ],
 }

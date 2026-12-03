@@ -442,6 +442,12 @@ def draw_designed(dir_: Path, game_dir: Path, design):
         cid = ch['definition'].split('/')[0]
         if cid in design['spawns']:
             ch['x'], ch['y'] = pt(*design['spawns'][cid], k)
+        # L'escala pròpia d'un personatge a la sala (GEOMETRIA['escales']), sobre la de perspectiva: una fada entre
+        # persones (la Urtica, tasca 420).
+        if cid in design.get('escales', {}):
+            ch['scale'] = design['escales'][cid]
+        else:
+            ch.pop('scale', None)
     room['walkable']['polygons'][0]['points'] = [xy(x, y) for x, y in design['walkable']]
     # Forats del terra (GEOMETRIA['forats']): on no es pot trepitjar però sí passar-hi pel voltant (i per darrere).
     room['walkable']['polygons'][0]['holes'] = [{'id': f'forat-{n + 1}', 'active': True, 'points': [xy(x, y) for x, y in f]}
