@@ -108,7 +108,17 @@
           "id": "nit",
           "text": "dlg.sunifred.opt.nit",
           "once": true,
-          "next": "nit"
+          "next": "nit",
+          "if": {
+            "any": [
+              {
+                "flag": "tall_vist"
+              },
+              {
+                "flag": "ordre_mirada"
+              }
+            ]
+          }
         },
         {
           "id": "adeu",
