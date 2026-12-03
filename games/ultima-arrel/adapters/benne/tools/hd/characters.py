@@ -531,7 +531,7 @@ def side_face(fg, p, spec):
     # boca
     my = ey + 5
     lip = spec.get('lip', LIP)
-    mx = int(hx - 5.5)
+    mx = int(hx - 5.5 + spec.get('mouth_dx', 0))
     if p.talk:
         fg.px(mx, my, MOUTH, 0); fg.px(mx + 1, my, MOUTH, 0); fg.px(mx + 1, my + 1, MOUTH, 0)
         fg.erase(mx - 1, my)
@@ -1116,7 +1116,7 @@ def _person_side(fg, p, spec, S):
         _ma_side(fg, p, e, w, S, 2.7)
         if 'arm' in hk:
             hk['arm'](fg, p, spec, 0)
-    head_side(fg, p, S)
+    (hk.get('head_side') or head_side)(fg, p, S)                            # un cap de perfil propi (la Vet: d'infant)
     side_face(fg, p, spec)
     if 'hair' in hk:
         hk['hair'](fg, p, spec)

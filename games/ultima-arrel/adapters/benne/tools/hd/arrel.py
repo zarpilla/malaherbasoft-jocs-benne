@@ -519,18 +519,23 @@ def vet_hair(fg, p, spec):
             fg.ell(hx + sx * 5.6, hy - 8.4, 2.4, 2.2, CAP, 2.8, amp=1.0, cont=(0.2, 0.8))
             fg.ell(hx + sx * 5.6, hy - 8.2, 1.0, 1.0, CAP, 1.4, amp=0.4)
     elif p.f == 'L':
+        # de perfil, el mateix volum que de cara: la gorra cobreix el crani gran fins al clatell, la vora baixa poc a poc
+        # cap enrere (no s'encaixa a la templa), les trenes surten de sota la gorra darrere l'orella
         sw = 0.0 if p.walk is None else 0.7 * math.sin(2 * math.pi * p.walk / 6)
-        for k in range(4):
-            fg.ell(hx + 5.4 + sw * k / 3, hy + 1.4 + k * 2.2, 1.6, 1.3, HAIR_VET, 2.4 - k * 0.2, amp=0.8)
-        fg.px(hx + 5.4 + sw, hy + 9.8, RAIN, 3.2)
-        # la gorra baixa pel clatell fins a les trenes (no queda tallada en recte), i les orelles, com de cara, hi
-        # surten de dins: l'una davant de l'altra, la del fons més enrere
-        for ox, lvl in ((2.6, 2.4), (-0.2, 2.8)):
-            fg.ell(hx + ox, hy - 9.4, 2.4, 2.2, CAP, lvl, amp=1.0, cont=(0.2, 0.8))
+        # els cabells de sota la gorra: de l'orella al clatell, arrissats com de cara (no s'hi veu pell)
+        fg.ell(hx + 5.6, hy + 1.4, 3.6, 4.4, HAIR_VET, 2.4, amp=1.0, cont=(0.2, 0.8),
+               clip=lambda x, y: x >= hx + 3.6 + max(0.0, y - hy - 2.0) * 0.5)
+        for k in range(3):                                                          # els rínxols de la vora
+            fg.ell(hx + 8.4, hy - 0.6 + k * 2.2, 1.3, 1.2, HAIR_VET, 2.2, amp=0.8)
+        for k in range(4):                                                          # la trena
+            fg.ell(hx + 6.6 + sw * k / 3, hy + 3.0 + k * 2.2, 1.7, 1.3, HAIR_VET, 2.4 - k * 0.2, amp=0.8)
+        fg.px(hx + 6.6 + sw, hy + 11.4, RAIN, 3.2)
+        for ox, lvl in ((1.4, 2.4), (-1.4, 2.8)):                                   # les orelles, a dalt del front; la del fons, enrere
+            fg.ell(hx + ox, hy - 9.6, 2.4, 2.2, CAP, lvl, amp=1.0, cont=(0.2, 0.8))
             fg.ell(hx + ox, hy - 9.4, 1.0, 1.0, CAP, 1.4, amp=0.4)
-        fg.ell(hx + 1.0, hy - 2.4, 8.0, 6.0, CAP, 2.8, amp=1.6, cont=(0.2, 0.8),
-               clip=lambda x, y: y <= hy - 2.6 + max(0.0, x - hx + 1.0) * 0.5)
-        fg.ell(hx - 5.6, hy - 2.8, 3.0, 1.0, CAP, 2.2, amp=0.6)                     # la visera
+        fg.ell(hx + 1.4, hy - 2.8, 8.2, 6.2, CAP, 2.8, amp=1.6, cont=(0.2, 0.8),
+               clip=lambda x, y: y <= hy - 3.2 + max(0.0, x - hx + 1.0) * 0.42)
+        fg.ell(hx - 5.8, hy - 3.0, 2.6, 0.9, CAP, 2.2, amp=0.6)                     # la visera, curta
     else:
         for sx in (-1, 1):
             for k in range(4):
@@ -539,6 +544,31 @@ def vet_hair(fg, p, spec):
         fg.ell(hx, hy - 1.6, 7.8, 6.6, CAP, 2.6, amp=1.6, cont=(0.2, 0.8))
         for sx in (-1, 1):
             fg.ell(hx + sx * 5.6, hy - 8.4, 2.4, 2.2, CAP, 2.6, amp=1.0, cont=(0.2, 0.8))
+
+
+def vet_head_side(fg, p, S, lvl=3.1):
+    """El cap de perfil d'una nena: el crani gran i rodó (tan ample com de cara, i ple pel clatell), la cara petita i
+    recollida sota el crani, el nas un botó que gairebé no surt, i la barbeta curta i enretirada."""
+    hx, hy = p.head
+    fg.ell(hx + 1.2, hy - 0.2, 7.4, 7.8, S, lvl, amp=1.5)                           # el crani
+    fg.ell(hx - 1.0, hy + 3.2, 4.9, 4.4, S, lvl, amp=1.4)                           # la galta, rodona
+    fg.ell(hx - 6.0, hy + 2.4, 0.9, 1.0, S, lvl + 0.3, amp=1.0)                     # el nas, un botó
+    fg.ell(hx - 3.4, hy + 6.0, 1.6, 1.3, S, lvl, amp=1.2)                           # la barbeta, enretirada
+
+
+def vet_torso(fg, p, spec):
+    """De perfil, l'impermeable fa volum: més gruix a l'esquena i al pit, i s'eixampla cap a baix."""
+    if p.f != 'L':
+        return
+    b = p.bob
+
+    def e(y):
+        k = y - b - 29
+        if k < 0:
+            return None
+        f = min(1.0, k / 24)
+        return (19.4 - 0.6 * f, 31.6 + 0.8 * f)
+    fg.lathe(29 + b, 53 + b, e, RAIN, 2.8, amp=1.6, cont=(0.0, 0.6))
 
 
 def vet_collar(fg, p, spec):
@@ -563,7 +593,7 @@ def vet_over(fg, p, spec):
             fg.px(x, 54 + b, RAIN, 1.4)
             fg.px(x, 53 + b, RAIN, 2.4)
     elif p.f == 'L':
-        for x in range(19, 31):
+        for x in range(19, 33):
             fg.px(x, 53 + b, RAIN, 2.2)
             fg.px(x, 54 + b, RAIN, 1.2)
         for y in (35, 41, 47):
@@ -624,8 +654,9 @@ def _vet_arm(fg, p, spec, i):
 VET = {
     'skin': SKIN_VET, 'legs': TIGHTS, 'top': RAIN, 'shoes': WELLY, 'lashes': True, 'thin': 0.6,
     'iris': (60, 36, 26), 'brow': (26, 14, 14), 'lip': (150, 40, 52),   # la cara de la Vet, la de sempre
+    'mouth_dx': 1,                                                      # de perfil, la boca sota el nas petit
     'prop': VET_PROP,
-    'hooks': {'hair': vet_hair, 'collar': vet_collar, 'over': vet_over, 'arm': _vet_arm,
+    'hooks': {'hair': vet_hair, 'head_side': vet_head_side, 'torso': vet_torso, 'collar': vet_collar, 'over': vet_over, 'arm': _vet_arm,
               'leg_deco': vet_boot, 'leg_deco_side': vet_boot_side},
 }
 

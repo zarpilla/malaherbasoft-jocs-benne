@@ -329,7 +329,7 @@ def side_face_k(fg, p, spec):
     # boca (1×: 2 px a int(hx − 5,5)): 3 px
     my = ey + round(5 * K)
     lip = spec.get('lip', C.LIP)
-    mx = fg._zone(int(hx - 5.5), yd)[0][0]
+    mx = fg._zone(int(hx - 5.5 + spec.get('mouth_dx', 0)), yd)[0][0]
     if p.talk:
         fg.rpx(mx, my, C.MOUTH, 0); fg.rpx(mx + 1, my, C.MOUTH, 0); fg.rpx(mx + 2, my, lip, 0)
         fg.rpx(mx + 1, my + 1, C.MOUTH, 0); fg.rpx(mx, my + 1, C.MOUTH, 0)
