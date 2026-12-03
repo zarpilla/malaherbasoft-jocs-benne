@@ -23,6 +23,8 @@ const JOC = (mapping as { nom?: string }).nom ?? 'Joc';
 const JOC_ID = (mapping as { id?: string }).id ?? '';
 /** Amplada de la pantalla del joc (game-config.json, via el sync). */
 export const AMPLADA = (mapping as { resolucio?: { width?: number } }).resolucio?.width ?? 480;
+/** L'alçada de la pantalla, en píxels del joc. */
+export const ALCADA = (mapping as { resolucio?: { height?: number } }).resolucio?.height ?? 270;
 
 // ─── Correspondència d'identificadors (nostres ↔ Benne) ─────────────────────
 // Per defecte són iguals. Les excepcions es posen a `adapters/benne/mapping.json`.
@@ -654,8 +656,12 @@ function sideFacing(benneId: string, dx: number): 'L' | 'R' | 'DL' | 'DR' {
   return tresQuarts ? 'DR' : 'R';
 }
 
-/** Cap on s'ha de girar la protagonista (des d'on és ara) per mirar la cosa, o `null`. Un personatge de costat, en 3/4 (`sideFacing`). */
-export function facingToward(kind: 'prop' | 'hotspot' | 'character' | 'item', benneId: string): 'U' | 'D' | 'L' | 'R' | 'DL' | 'DR' | null {
+/**
+ * Cap on s'ha de girar la protagonista (des d'on és ara) per mirar la cosa, o `null`. Un personatge de costat, en 3/4
+ * (`sideFacing`); un de més enllà en diagonal, en 3/4 d'esquena: amb `U` quedava d'esquena a la càmera tota la
+ * conversa, mirant la paret i no qui li parla (tasca 527).
+ */
+export function facingToward(kind: 'prop' | 'hotspot' | 'character' | 'item', benneId: string): 'U' | 'D' | 'L' | 'R' | 'DL' | 'DR' | 'UL' | 'UR' | null {
   if (kind === 'item') return null;
   const to = lookPoint(kind, benneId);
   if (!to) return null;
@@ -664,6 +670,11 @@ export function facingToward(kind: 'prop' | 'hotspot' | 'character' | 'item', be
   const dy = to.y - from.y;
   if (Math.hypot(dx, dy) < 2) return null;
   if (Math.abs(dx) >= Math.abs(dy)) return kind === 'character' ? sideFacing(player.id, dx) : dx < 0 ? 'L' : 'R';
+  if (kind === 'character' && Math.abs(dx) >= Math.abs(dy) * 0.4) {
+    const anims = characterFiles.find((c) => c.id === player.id)?.animations;
+    if (dy > 0) return sideFacing(player.id, dx);
+    if (anims?.IdleUL && anims?.TalkUL) return dx < 0 ? 'UL' : 'UR';
+  }
   return dy < 0 ? 'U' : 'D';
 }
 
@@ -679,7 +690,8 @@ export function npcFacingPlayer(benneId: string): 'L' | 'R' | 'DL' | 'DR' | null
   if (def.walkToPoint.x <= def.feet.x || def.walkToPoint.y !== def.feet.y) return null;
   const handle = benneCharacter(fromBenne('characters', benneId)) as { position?: Point } | undefined;
   const at = handle?.position;
-  if (!at) return null;
+  // Amb una animació posada a propòsit (adormit a la taula) no es gira: es despertaria de cop (tasca 600).
+  if (!at || !plainAnim((handle as unknown as Actor).animation)) return null;
   const dx = player.position.x - at.x;
   return Math.abs(dx) < 2 ? null : sideFacing(benneId, dx);
 }
@@ -753,7 +765,9 @@ export function offstageLine(who: string, text: string): string | null {
   // Al mig de la pantalla; a una sala més ampla que la pantalla, la càmera segueix qui juga: al mig, més o menys, ella.
   // Si el joc diu d'on ve la veu en aquesta sala (`offstage` al mapping), d'allà (l'Espora, darrere la porta del roure).
   const x = width <= AMPLADA ? width / 2 : Math.min(width - AMPLADA / 2, Math.max(AMPLADA / 2, player.position.x));
-  handle.speechPosition = offstagePoints[room]?.[who] ?? { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
+  const punt = offstagePoints[room]?.[who];
+  handle.speechPosition = punt ? { x: punt.x, y: punt.y } : { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
+  if (punt?.nom === false) return text;
   // La marca de veu (`|n| `), si n'hi ha, ha de quedar davant de tot.
   const m = /^(\|\d+\| )?([\s\S]*)$/.exec(text)!;
   return `${m[1] ?? ''}${narrative.characterName(who)}: ${m[2]}`;
@@ -770,9 +784,10 @@ const OFFSTAGE_Y = 0.24;
 
 /**
  * D'on surten, a una sala concreta, les línies de qui parla sense veure's (`offstage` al mapping.json del joc: sala →
- * personatge → punt de la sala, la part de baix del text): qui parla des de darrere una porta, per exemple.
+ * personatge → punt de la sala, la part de baix del text): qui parla des de darrere una porta, per exemple. Amb
+ * `"nom": false`, sense el nom al davant (si el lloc ja diu qui és).
  */
-const offstagePoints = (mapping as { offstage?: Record<string, Record<string, Point>> }).offstage ?? {};
+const offstagePoints = (mapping as { offstage?: Record<string, Record<string, Point & { nom?: boolean }>> }).offstage ?? {};
 
 /** Les capes de l'art lligades a la cosa `id` d'una sala (props `<id>__<capa>`): es mostren i s'amaguen amb ella. */
 function linkedLayers(room: string, id: string): PropHandle[] {
@@ -936,7 +951,11 @@ export function applyStageNow(cue: StageCue) {
       prop.alpha = 0;
       prop.visible = true;
       prop.fade.now(1, cue.fade);
-    } else if (cue.visible !== undefined) prop.visible = cue.visible;
+    } else if (cue.visible === false && cue.fade) prop.fade.now(0, cue.fade); // (l'estat l'amaga del tot quan toca)
+    else if (cue.visible !== undefined) {
+      if (prop.alpha === 0) prop.alpha = 1;
+      prop.visible = cue.visible;
+    }
     if (typeof cue.anim === 'string' && prop.animation !== cue.anim) prop.animation = cue.anim;
     return;
   }
@@ -1116,6 +1135,7 @@ export function applyHotspotVisibility({ keepSpeakers = false } = {}) {
     if ('visible' in handle) {
       if (keepSpeakers && !character && handle.visible && !visible) justHidden.add(id);
       handle.visible = visible;
+      if (visible && handle instanceof PropHandle && handle.alpha === 0) handle.alpha = 1; // (una línia l'havia esvaït)
     } else handle.active = visible;
     // Les capes de l'art que l'acompanyen (`<id>__<capa>`): la versió d'una capa del davant amb aquell decorat (p. ex.
     // el timó de dia, `dia__davant_timo`). La capa del davant és un retall del fons i, si no, el taparia.
