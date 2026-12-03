@@ -454,6 +454,10 @@ def vet_hair(fg, p, spec):
             fg.px(hx + sx * 6.0 + sw, hy + 20.4, H, 2.0)
     elif p.f == 'L':
         cabell(H, fg, p, front=-2.6, side_len=3.0)
+        # el clatell: el cabell baixa per darrere fins al coll i s'hi recull cap a la trena (si no, el crani queda
+        # tallat en diagonal de l'orella al coll)
+        fg.ell(hx + 4.6, hy + 1.8, 4.2, 5.4, H, 2.2, amp=1.4, cont=(0.2, 0.8), lvlfn=_brins,
+               clip=lambda x, y: x >= hx + 2.4)
         _trena(fg, hx + 2.4, hy + 4.4, hx + 0.6 + sw, hy + 17.0, H, 2.4)
         fg.px(hx + 0.6 + sw, hy + 18.4, LLI, 3.0)
     else:
