@@ -7,10 +7,11 @@
   },
   "scrollBounds": {
     "x": 0,
-    "y": 0,
+    "y": -50,
     "width": 960,
-    "height": 288
+    "height": 360
   },
+  "viewAnchorY": 0.5,
   "walkable": {
     "polygons": [
       {
