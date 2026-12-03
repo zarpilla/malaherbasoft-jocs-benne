@@ -116,20 +116,25 @@
   },
   "idiomes": {
     "en": {
-      "validat": false,
+      "validat": true,
       "language": "en",
       "voices": {},
       "text": {
         "dlg.ballester.cantar1": "[sings] Money, money, why won't you let me sleep...",
         "dlg.soler.opt.plorar": "[crying] WAAAAAAH! MY BABY!",
+        "sync.aeroport.queden": "Ortega takes a long drag.",
+        "sync.mobil.queden": "The Director's hand creeps towards his phone.",
         "aliat.rius": "Rius has joined the crew.",
         "aliat.pons": "Mrs Pons has joined the crew.",
         "aliat.ballester": "Ballester has joined the crew.",
-        "aliat.neta": "Neta three has joined the crew.",
-        "sync.aeroport.queden": "Ortega takes a long drag.",
-        "sync.mobil.queden": "The Director's hand creeps towards his phone."
+        "aliat.neta": "Neta three has joined the crew."
       },
       "pronuncia": {
+        "10:07 p.m.": "Seven minutes past ten.",
+        "I. and V.": "I and V",
+        "+38%": "plus thirty-eight per cent",
+        "R. — SINCE 2016": "R, since twenty sixteen",
+        "3%": "three per cent",
         "BCMU-07": "B, C, M, U, oh seven",
         "BCMU": "B, C, M, U",
         "8-4-2-6": "eight, four, two, six",
