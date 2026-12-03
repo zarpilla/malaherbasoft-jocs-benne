@@ -400,6 +400,14 @@ function roomArtScale(room: { artScale?: number }): number {
 /** How long after the dialog choices appear a click on them is ignored (own change). */
 const DIALOG_CHOICE_CLICK_PROTECT_MS = 400;
 
+/** Sprite data key: the character's own scale in this room ({@link RoomCharacterInstance.scale}). (Own change.) */
+const ROOM_CHARACTER_SCALE = 'roomCharacterScale';
+
+function roomCharacterScale(sprite: Phaser.GameObjects.GameObject): number {
+  const s = sprite.getData(ROOM_CHARACTER_SCALE) as number | undefined;
+  return typeof s === 'number' && s > 0 ? s : 1;
+}
+
 export class RoomScene extends Phaser.Scene {
   private roomData!: RoomData;
 
@@ -4211,7 +4219,7 @@ export class RoomScene extends Phaser.Scene {
     applyCharacterSizeVariant(
       sprite as Phaser.GameObjects.Sprite,
       feetLocal,
-      perspective.characterScale,
+      perspective.characterScale * roomCharacterScale(sprite),
       worldFeetX,
       worldFeetY,
     );
@@ -5684,7 +5692,7 @@ export class RoomScene extends Phaser.Scene {
           feetStart.y + legDy * u,
           regions,
           getPerspectiveSettings(),
-        ).walkSpeedMultiplier;
+        ).walkSpeedMultiplier * roomCharacterScale(sprite);
         u += (speed * mult * dt) / legLen;
         if (u >= 1) {
           legCompletedNormally = true;
@@ -5882,7 +5890,7 @@ export class RoomScene extends Phaser.Scene {
           feetStart.y + legDy * u,
           regions,
           getPerspectiveSettings(),
-        ).walkSpeedMultiplier;
+        ).walkSpeedMultiplier * roomCharacterScale(sprite);
         u += (speed * mult * dt) / legLen;
         if (u >= 1) {
           legCompletedNormally = true;
@@ -6714,6 +6722,7 @@ export class RoomScene extends Phaser.Scene {
 
     const sprite = this.add.image(0, 0, spawn.textureKey);
     sprite.setData('character', spawn.data);
+    sprite.setData(ROOM_CHARACTER_SCALE, spawn.scale ?? 1);
     const feet = resolveCharacterFeetLocal(spawn.data, sprite as Phaser.GameObjects.Sprite);
     const manager = resolveGameStateManager(this.game);
     // Saved feet world position (from a prior flush) overrides the room JSON `(x, y)` — same
@@ -6747,6 +6756,7 @@ export class RoomScene extends Phaser.Scene {
 
   private spawnAsepriteCharacter(roomId: string, spawn: RoomCharacterSpawn): void {
     const sprite = this.add.sprite(0, 0, spawn.textureKey);
+    sprite.setData(ROOM_CHARACTER_SCALE, spawn.scale ?? 1);
     const manager = resolveGameStateManager(this.game);
     const jsonVisible = spawn.visible !== false;
     sprite.setVisible(readSavedCharacterVisible(manager, spawn.data.id, jsonVisible));

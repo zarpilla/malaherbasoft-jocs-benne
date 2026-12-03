@@ -60,6 +60,8 @@ export interface RoomCharacterSpawn {
   initialAnimation?: string;
   visible?: boolean;
   zIndex?: number;
+  /** {@link RoomCharacterInstance.scale}. */
+  scale?: number;
 }
 
 export interface RoomPropSpawn {

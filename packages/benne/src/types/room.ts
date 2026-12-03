@@ -263,6 +263,11 @@ export interface RoomCharacterInstance {
   visible?: boolean;
   /** Added to the engine character layer base depth; higher draws in front of lower. */
   zIndex?: number;
+  /**
+   * Own change: multiplies the room's perspective scale (and walk speed) for this character in this room, e.g. a fairy
+   * among people, drawn small next to them wherever she stands. Default 1.
+   */
+  scale?: number;
 }
 
 /** Clickable / hit-test region for a room prop, in room pixel space (same as walkable polygons). */

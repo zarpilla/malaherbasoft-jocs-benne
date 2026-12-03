@@ -146,6 +146,7 @@ export function appendCharacterSpawnForRoom(inst: RoomCharacterInstance, spawns:
       initialAnimation: inst.initialAnimation,
       visible: inst.visible,
       zIndex: inst.zIndex,
+      scale: inst.scale,
     });
     return;
   }
@@ -162,5 +163,6 @@ export function appendCharacterSpawnForRoom(inst: RoomCharacterInstance, spawns:
     initialAnimation: inst.initialAnimation,
     visible: inst.visible,
     zIndex: inst.zIndex,
+    scale: inst.scale,
   });
 }
