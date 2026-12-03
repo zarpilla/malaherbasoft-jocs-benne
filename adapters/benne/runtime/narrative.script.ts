@@ -127,6 +127,9 @@ function sayLines(lines: ResolvedLine[], around: Around) {
   applyPlaces(true)
 }
 
+/** On són els dos textos de la targeta de títol al .gui.json (els d'un acte es posen l'un sobre l'altre). */
+let titolY: { gran: number; text: number } | undefined
+
 /**
  * Targeta de títol (GUI `titol`, la fa benne-content.ts): el text en gran, amb la lletra del joc, sobre negre. Els
  * títols curts (el nom del joc) van més grans. Amb `negre` (la pantalla ja és negra: s'hi ha fos), la targeta apareix
@@ -136,8 +139,15 @@ function sayLines(lines: ResolvedLine[], around: Around) {
 function showTitleCard(text: string, negre: boolean) {
   const card = guis.titol
   const gran = text.length <= 16 && !text.includes('·')
-  card.controls.gran.text = gran ? text : ''
-  card.controls.text.text = gran ? '' : text
+  // «Acte 2 · Algú escolta»: el número en gran i el nom a sota. Sencer, en petit, semblava el subtítol del rètol de
+  // temps que el segueix (tasca 651).
+  const acte = /^(\p{L}+ \d+) [·—] (.+)$/u.exec(text)
+  const c = card.controls as unknown as Record<'gran' | 'text', { text: string; y: number }>
+  titolY ??= { gran: c.gran.y, text: c.text.y }
+  c.gran.y = titolY.gran - (acte ? 18 : 0)
+  c.text.y = titolY.text + (acte ? 14 : 0)
+  c.gran.text = acte ? acte[1]! : gran ? text : ''
+  c.text.text = acte ? acte[2]! : gran ? '' : text
   card.show()
   if (negre) fadeIn(0.6)
   waitForClick({ timeout: Math.max(3, 1.5 + text.length * 0.06) })
