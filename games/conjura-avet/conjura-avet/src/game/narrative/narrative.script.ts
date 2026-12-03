@@ -146,8 +146,8 @@ function showTitleCard(text: string, negre: boolean) {
   card.hide()
 }
 
-/** On és el text del narrador al .gui.json (a dalt al mig), per tornar-l'hi. */
-const caixaNarrador: { text?: number } = {}
+/** On és el text del narrador al .gui.json (a dalt al mig), per tornar-l'hi, i la caixa més ampla que pot fer. */
+const caixaNarrador: { text?: number; amplada: number } = { amplada: 364 }
 
 /**
  * La caixa del narrador, on la vol la sala (`narrador`: a l'esquerra o a la dreta, arran de la vora; si no, a dalt al
@@ -160,7 +160,10 @@ function placeNarrator() {
   if (!bg || !text) return
   caixaNarrador.text ??= text.x
   const on = narrative.content.rooms[narrative.world.currentRoom() ?? '']?.narrador
-  const lloc = AMPLADA / 2 - (bg.width ?? 364) / 2 - 4
+  // Amb l'amplada més gran que pot fer la caixa (un text llarg l'omple fins al `wordWrapWidth`), no amb la d'ara: la
+  // d'ara és la del text d'abans, i si era curt, la caixa d'un text llarg sortia de la pantalla (tasca 422).
+  caixaNarrador.amplada = Math.max(caixaNarrador.amplada, bg.width ?? 0)
+  const lloc = AMPLADA / 2 - caixaNarrador.amplada / 2 - 4
   const dx = on === 'esquerra' ? -lloc : on === 'dreta' ? lloc : 0
   // (el fons segueix el text: el motor el centra a sota)
   if (text.x !== caixaNarrador.text + dx) text.x = caixaNarrador.text + dx

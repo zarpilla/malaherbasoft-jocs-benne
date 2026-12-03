@@ -11,7 +11,7 @@ import type { DialogHandle, FallbackTarget } from '@benne/script';
 import { guis, music } from '@game';
 import type { Effect, InteractionResult, ResolvedChoice, ResolvedLine, StageCue } from '@aventura/narrative-core';
 import {
-  AMPLADA, AUTOSAVE, applyStageNow, holdStagedAppearances, primeStage, toBenne, roomProp, stageActor, stagePoint, adoptLoadedState, prepareSituation, type Situacio, applyAppearances, prepareEndingPreview, applyPlaces, facingToward, npcFacingPlayer, applySwitchButton, applyHotspotVisibility, resetStageAnims, showSpeaker, showDueCharacters, benneCharacter, benneDialog, benneRoom, ensureStarted, fromBenne, narrative, optionName, protagonistRoom, doorPoint,
+  ALCADA, AMPLADA, AUTOSAVE, applyStageNow, holdStagedAppearances, primeStage, toBenne, roomProp, stageActor, stagePoint, adoptLoadedState, prepareSituation, type Situacio, applyAppearances, prepareEndingPreview, applyPlaces, facingToward, npcFacingPlayer, applySwitchButton, applyHotspotVisibility, resetStageAnims, showSpeaker, showDueCharacters, benneCharacter, benneDialog, benneRoom, ensureStarted, fromBenne, narrative, optionName, protagonistRoom, doorPoint,
   musicSync, touchRouter, roomMusic, recordLine, setDoorSound, takeDoorSound, rememberProtagonistRoom, roomProtagonist, isSharedRoom, isClickableCutscene, setClickablePrompt, setEnteringProtagonist, takeEnteringProtagonist, takePendingEnding, takePendingSwitch, takePendingGoTo, flushPendingGives, leavesRoom, targetFromBenne, voiced, preloadLineVoices,
   actionFootprint, wantsActionGesture, GEST_ACCIO, GEST_ACCIO_S, faceIntoRoom, faceEachOther, offstageLine, endOffstageLine, applyLineItems,
 } from './narrative';
@@ -100,7 +100,7 @@ function sayLines(lines: ResolvedLine[], around: Around) {
     } else if (line.who === 'narrator') {
       // El narrador també pot tenir veu: `narrator<número>` (el motor la fa sonar des de `display`).
       const text = voiced('narrator', line.key, line.text)
-      placeNarrator()
+      placeNarrator(line.text)
       if (isClickableCutscene(narrative.world.currentRoom())) narrate(text)
       else display(text)
     } else if (line.who === 'player') {
@@ -146,14 +146,31 @@ function showTitleCard(text: string, negre: boolean) {
 }
 
 /** On és el text del narrador al .gui.json (a dalt al mig), per tornar-l'hi, i la caixa més ampla que pot fer. */
-const caixaNarrador: { text?: number; amplada: number } = { amplada: 364 }
+const caixaNarrador: { text?: number; y?: number; amplada: number } = { amplada: 364 }
+
+/** L'alçada d'una línia de la caixa del narrador i les lletres que hi caben (per calcular-ne les línies, per dalt). */
+const LINIA_NARRADOR = 16
+const LLETRES_LINIA = 44
+
+function liniesDe(text: string): number {
+  let linies = 1
+  let dins = 0
+  for (const mot of text.split(/\s+/)) {
+    if (dins > 0 && dins + 1 + mot.length > LLETRES_LINIA) {
+      linies++
+      dins = 0
+    }
+    dins += (dins > 0 ? 1 : 0) + mot.length
+  }
+  return linies
+}
 
 /**
  * La caixa del narrador, on la vol la sala (`narrador`: a l'esquerra o a la dreta, arran de la vora; si no, a dalt al
  * mig): a la presentació de L'Última Arrel, el text que explica la pantalla gegant no l'ha de tapar (tasca 317).
  */
-function placeNarrator() {
-  const c = guis.displayText.controls as unknown as Record<string, { x: number; width?: number } | undefined>
+function placeNarrator(dit = '') {
+  const c = guis.displayText.controls as unknown as Record<string, { x: number; y: number; width?: number } | undefined>
   const bg = c.displayTextBg
   const text = c.text
   if (!bg || !text) return
@@ -166,6 +183,10 @@ function placeNarrator() {
   const dx = on === 'esquerra' ? -lloc : on === 'dreta' ? lloc : 0
   // (el fons segueix el text: el motor el centra a sota)
   if (text.x !== caixaNarrador.text + dx) text.x = caixaNarrador.text + dx
+  // `baix`: arran de la vora de baix, segons les línies que farà el text (la caixa creix cap avall)
+  caixaNarrador.y ??= text.y
+  const y = on === 'baix' ? ALCADA - 22 - LINIA_NARRADOR * liniesDe(dit) : caixaNarrador.y
+  if (text.y !== y) text.y = y
 }
 
 /**
@@ -273,6 +294,9 @@ export function routeInteraction(verb: string, target: FallbackTarget, item?: st
   performInteraction(verb, target, item)
 }
 
+/** Quanta estona es veu oberta una porta abans de passar-hi. */
+const PORTA_OBERTA_S = 0.35
+
 /** Fa la interacció del JSON: hi va caminant, s'hi gira, i el nucli la resol. */
 export function performInteraction(verb: string, target: FallbackTarget, item?: string) {
   // Un objecte amb ell mateix («Usa el llapis amb el llapis») no és cap combinació: el deixa anar (tasca 326).
@@ -319,6 +343,14 @@ export function performInteraction(verb: string, target: FallbackTarget, item?: 
   }
   // Una porta (o escotilla, o escala) que porta a una altra sala: el seu so sonarà en arribar-hi.
   setDoorSound(result?.goTo && !result.dialogue && target.kind !== 'item' ? narrative.world.currentRoom() : null, fromBenne('hotspots', target.id))
+  // Si la sala té el decorat `<porta>_oberta`, la porta es veu obrir-se abans de passar-hi (tasca 654).
+  if (result?.goTo && !result.lines.length && !result.dialogue) {
+    const oberta = `${request.target.id}_oberta`
+    if (room && narrative.content.rooms[room]?.decor?.[oberta]) {
+      applyStageNow({ prop: oberta, visible: true })
+      wait(PORTA_OBERTA_S)
+    }
+  }
   if (result) playResult(result)
   else playLines([narrative.defaultLine(verb)])
 }
@@ -796,7 +828,7 @@ function sayEndingLine(line: EndingLine, enSala: boolean) {
   }
   if (line.who === 'narrator') {
     // Amb veu, com a la resta del joc (`narrator<número>`, que el motor fa sonar des de `display`).
-    placeNarrator()
+    placeNarrator(line.text)
     display(voiced('narrator', line.key, line.text))
     return
   }

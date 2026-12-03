@@ -22,6 +22,8 @@ const JOC = (mapping as { nom?: string }).nom ?? 'Joc';
 const JOC_ID = (mapping as { id?: string }).id ?? '';
 /** Amplada de la pantalla del joc (game-config.json, via el sync). */
 export const AMPLADA = (mapping as { resolucio?: { width?: number } }).resolucio?.width ?? 480;
+/** L'alçada de la pantalla, en píxels del joc. */
+export const ALCADA = (mapping as { resolucio?: { height?: number } }).resolucio?.height ?? 270;
 
 // ─── Correspondència d'identificadors (nostres ↔ Benne) ─────────────────────
 // Per defecte són iguals. Les excepcions es posen a `adapters/benne/mapping.json`.
@@ -653,8 +655,12 @@ function sideFacing(benneId: string, dx: number): 'L' | 'R' | 'DL' | 'DR' {
   return tresQuarts ? 'DR' : 'R';
 }
 
-/** Cap on s'ha de girar la protagonista (des d'on és ara) per mirar la cosa, o `null`. Un personatge de costat, en 3/4 (`sideFacing`). */
-export function facingToward(kind: 'prop' | 'hotspot' | 'character' | 'item', benneId: string): 'U' | 'D' | 'L' | 'R' | 'DL' | 'DR' | null {
+/**
+ * Cap on s'ha de girar la protagonista (des d'on és ara) per mirar la cosa, o `null`. Un personatge de costat, en 3/4
+ * (`sideFacing`); un de més enllà en diagonal, en 3/4 d'esquena: amb `U` quedava d'esquena a la càmera tota la
+ * conversa, mirant la paret i no qui li parla (tasca 527).
+ */
+export function facingToward(kind: 'prop' | 'hotspot' | 'character' | 'item', benneId: string): 'U' | 'D' | 'L' | 'R' | 'DL' | 'DR' | 'UL' | 'UR' | null {
   if (kind === 'item') return null;
   const to = lookPoint(kind, benneId);
   if (!to) return null;
@@ -663,6 +669,11 @@ export function facingToward(kind: 'prop' | 'hotspot' | 'character' | 'item', be
   const dy = to.y - from.y;
   if (Math.hypot(dx, dy) < 2) return null;
   if (Math.abs(dx) >= Math.abs(dy)) return kind === 'character' ? sideFacing(player.id, dx) : dx < 0 ? 'L' : 'R';
+  if (kind === 'character' && Math.abs(dx) >= Math.abs(dy) * 0.4) {
+    const anims = characterFiles.find((c) => c.id === player.id)?.animations;
+    if (dy > 0) return sideFacing(player.id, dx);
+    if (anims?.IdleUL && anims?.TalkUL) return dx < 0 ? 'UL' : 'UR';
+  }
   return dy < 0 ? 'U' : 'D';
 }
 

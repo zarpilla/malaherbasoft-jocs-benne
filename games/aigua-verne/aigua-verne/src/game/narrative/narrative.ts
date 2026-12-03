@@ -132,7 +132,7 @@ const itemRef = (id: string) => ({ id: toBenne('items', id) });
  */
 /** De qui és una bossa: `bagOf` torna un objecte nou a cada crida, i sense `who` és la de qui juga ara. */
 const ownerOf = (who?: string) => who ?? fromBenne('characters', player.id);
-const pendingGives: { owner: string; item: string; replaces?: string }[] = [];
+const pendingGives: { owner: string; item: string; replaces?: string; held?: boolean }[] = [];
 const isPendingGive = (who: string | undefined, item: string) => {
   const owner = ownerOf(who);
   return pendingGives.findIndex((g) => g.owner === owner && g.item === item);
@@ -195,9 +195,14 @@ function replaceInBag(bag: ReturnType<typeof bagOf>, old: string, item: string) 
   }
 }
 
-/** Posa a l'inventari els objectes donats que esperaven. */
-export function flushPendingGives() {
-  for (const g of pendingGives.splice(0)) {
+/**
+ * Posa a l'inventari els objectes donats que esperaven. Amb `lliures`, només els que no esperen la línia que els dona
+ * (`itemsNow`: `held`), i els que s'han de treure, cap: és el que fa `giveWhenIdle` mentre encara es diuen les línies.
+ */
+export function flushPendingGives(lliures = false) {
+  for (const g of [...pendingGives]) {
+    if (lliures && g.held) continue;
+    pendingGives.splice(pendingGives.indexOf(g), 1);
     if (g.replaces === undefined) {
       bagOf(g.owner).add(itemRef(g.item));
       continue;
@@ -206,6 +211,7 @@ export function flushPendingGives() {
     if (t >= 0) pendingTakes.splice(t, 1);
     replaceInBag(bagOf(g.owner), g.replaces, g.item);
   }
+  if (lliures) return;
   // Els que havia de treure una línia que no s'ha arribat a dir.
   for (const t of pendingTakes.splice(0)) bagOf(t.owner).remove(itemRef(t.item));
 }
@@ -239,10 +245,11 @@ export function applyLineItems(items: readonly LineItem[] | undefined) {
 }
 
 function giveWhenIdle() {
+  // (els que dona una línia amb `itemsNow` l'esperen: si el motor no està ocupat mentre surt un rètol, entrarien abans)
   const tick = () => {
-    if (!pendingGives.length) return;
+    if (!pendingGives.some((g) => !g.held)) return;
     if (game.isBusy) window.setTimeout(tick, 150);
-    else flushPendingGives();
+    else flushPendingGives(true);
   };
   // Una mica més tard que de seguida: les línies de la interacció comencen just després dels efectes.
   window.setTimeout(tick, 200);
@@ -744,8 +751,9 @@ export function offstageLine(who: string, text: string): string | null {
   const width = file?.size?.width ?? AMPLADA;
   const height = file?.size?.height ?? AMPLADA * 9 / 16;
   // Al mig de la pantalla; a una sala més ampla que la pantalla, la càmera segueix qui juga: al mig, més o menys, ella.
+  // Si el joc diu d'on ve la veu en aquesta sala (`offstage` al mapping), d'allà (l'Espora, darrere la porta del roure).
   const x = width <= AMPLADA ? width / 2 : Math.min(width - AMPLADA / 2, Math.max(AMPLADA / 2, player.position.x));
-  handle.speechPosition = { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
+  handle.speechPosition = offstagePoints[room]?.[who] ?? { x: Math.round(x), y: Math.round(height * OFFSTAGE_Y) };
   // La marca de veu (`|n| `), si n'hi ha, ha de quedar davant de tot.
   const m = /^(\|\d+\| )?([\s\S]*)$/.exec(text)!;
   return `${m[1] ?? ''}${narrative.characterName(who)}: ${m[2]}`;
@@ -759,6 +767,12 @@ export function endOffstageLine(who: string) {
 
 /** A quina alçada de la sala surten les línies de qui no es veu (la part de baix del text). */
 const OFFSTAGE_Y = 0.24;
+
+/**
+ * D'on surten, a una sala concreta, les línies de qui parla sense veure's (`offstage` al mapping.json del joc: sala →
+ * personatge → punt de la sala, la part de baix del text): qui parla des de darrere una porta, per exemple.
+ */
+const offstagePoints = (mapping as { offstage?: Record<string, Record<string, Point>> }).offstage ?? {};
 
 /** Les capes de l'art lligades a la cosa `id` d'una sala (props `<id>__<capa>`): es mostren i s'amaguen amb ella. */
 function linkedLayers(room: string, id: string): PropHandle[] {
@@ -834,13 +848,18 @@ export function stagePoint(to: string | Point): Point | null {
  * aquella línia. Tot passa en la mateixa crida, abans de dibuixar: no parpelleja.
  */
 export function primeStage<T extends { lines: readonly { stage?: StageCue[]; stageAfter?: StageCue[]; items?: LineItem[] }[] } | null | undefined>(resolved: T, skip = 0): T {
-  // Els objectes que treu una línia amb `itemsNow` es queden a la bossa fins que es diu (vegeu `applyLineItems`).
+  // Els objectes que treu una línia amb `itemsNow` es queden a la bossa fins que es diu, i els que dona no hi entren
+  // fins aleshores (vegeu `applyLineItems`).
   for (const line of resolved?.lines ?? []) {
     for (const it of line.items ?? []) {
-      if (it.take === undefined) continue;
       const owner = ownerOf(it.who);
-      const t = pendingTakes.find((p) => p.owner === owner && p.item === it.take);
-      if (t) t.held = true;
+      if (it.take !== undefined) {
+        const t = pendingTakes.find((p) => p.owner === owner && p.item === it.take);
+        if (t) t.held = true;
+      } else if (it.give !== undefined) {
+        const g = pendingGives.find((p) => p.owner === owner && p.item === it.give);
+        if (g) g.held = true;
+      }
     }
   }
   for (const cue of resolved?.lines[skip]?.stage ?? []) {
