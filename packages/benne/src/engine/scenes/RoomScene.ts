@@ -1750,6 +1750,10 @@ export class RoomScene extends Phaser.Scene {
     if (!opt) {
       return;
     }
+    // Own change: a click too early to pick the option (see `isDialogChoiceClickTooEarly`) does not mark it used.
+    if (this.isDialogChoiceClickTooEarly()) {
+      return;
+    }
     const manager = resolveGameStateManager(this.game);
     manager.setVariable(
       dialogOptionUsedVariableKey(this.activeDialogChoiceSession.dialogId, opt.id),
