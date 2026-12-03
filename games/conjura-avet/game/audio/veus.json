@@ -1,5 +1,5 @@
 {
-  "$comment": "Veus d'ElevenLabs de cada personatge (npm run veus, vegeu tools/veus.py i docs/guia-veus.md). `actiu`: true (sonen sempre), \"url\" (només amb ?voices=on) o false. D'on surt cada veu, a veus-descripcions.json. `jugadora`: el calc el fa sempre la Vet (guio.md, regla 5).",
+  "$comment": "Veus d'ElevenLabs de cada personatge (npm run veus, vegeu tools/veus.py i docs/guia-veus.md). `actiu`: true (sonen sempre), \"url\" (només amb ?voices=on) o false. D'on surt cada veu, a veus-descripcions.json. `jugadora`: el calc el fa sempre la Vet (guio.md, regla 5). `codi`: qui diu les línies que la lògica tria en jugar (en rebre una prova, `rep_*` d'items.json; la Vet que guarda la disfressa).",
   "actiu": true,
   "model": "eleven_v3",
   "language": "ca",
@@ -22,5 +22,14 @@
   },
   "jugadora": {
     "calc": "vet"
+  },
+  "codi": {
+    "donar.guarda_disfressa": "vet",
+    "obj.pegot.rep_vet": "vet",
+    "obj.cera.rep_vet": "vet",
+    "obj.serra.rep_vet": "vet",
+    "obj.retalls.rep_vet": "vet",
+    "obj.canem.rep_iri": "iri",
+    "obj.caparros.rep_iri": "iri"
   }
 }
