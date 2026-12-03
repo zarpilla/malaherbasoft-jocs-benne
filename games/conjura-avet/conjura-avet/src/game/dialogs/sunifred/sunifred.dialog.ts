@@ -26,6 +26,10 @@ options.mc__vi.onChoose(() => {
   chooseNarrativeOption('sunifred', dialog, 'mc', 'vi')
 })
 
+options.mc__vi_d.onChoose(() => {
+  chooseNarrativeOption('sunifred', dialog, 'mc', 'vi_d')
+})
+
 options.mc__adeu_c.onChoose(() => {
   chooseNarrativeOption('sunifred', dialog, 'mc', 'adeu_c')
 })

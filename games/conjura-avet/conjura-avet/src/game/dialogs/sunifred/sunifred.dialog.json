@@ -39,6 +39,14 @@
       "say": false
     },
     {
+      "id": "mc__vi_d",
+      "scriptName": "mc__vi_d",
+      "text": "(Escriu a la tauleta) «Més vi, germà?»",
+      "enabled": false,
+      "say": false,
+      "last": true
+    },
+    {
       "id": "mc__adeu_c",
       "scriptName": "mc__adeu_c",
       "text": "(Fa una reverència)",
