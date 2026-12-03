@@ -5,9 +5,14 @@ import { gui, continua, comenca, carrega, version } from './portada.ids';
 import { AUTOSAVE } from '../../narrative/narrative';
 import { startFromCover } from '../../narrative/narrative.script';
 
-// «Continua» carrega la partida que es desa sola a cada sala; només surt si n'hi ha una.
-function syncContinua() {
+/** Les posicions del diàleg «Carrega» (load-menu.gui.ts); la desada automàtica no hi surt. */
+const SLOTS = 5
+
+// «Continua» carrega la partida que es desa sola a cada sala; només surt si n'hi ha una. «Carrega», només si hi ha
+// alguna partida a les posicions del diàleg (tasca 669).
+function syncBotons() {
   continua.visible = saves.get(AUTOSAVE) != null
+  carrega.visible = Array.from({ length: SLOTS }, (_, i) => saves.get(i)).some((s) => s != null)
 }
 
 continua.onClick(() => saves.load(AUTOSAVE))
@@ -16,6 +21,6 @@ carrega.onClick(() => guis.loadMenu.show())
 
 gui.onBuilt(() => {
   version.text = `v${game.version}`
-  syncContinua()
+  syncBotons()
 })
-gui.onShow(() => syncContinua())
+gui.onShow(() => syncBotons())

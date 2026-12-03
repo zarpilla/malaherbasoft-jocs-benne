@@ -443,7 +443,7 @@ canviaBtn.onClick(() => switchProtagonist())
 
 /** Els botons de la portada (coordenades de pantalla a 480×270; s'escalen a la resolució del joc). Els dibuixa draw_placeholders.py. */
 const COVER_BUTTONS = [
-  // Només es veu si hi ha una partida desada sola (vegeu portada.gui.ts).
+  // «Continua» i «Carrega» només es veuen si hi ha partides per carregar (vegeu portada.gui.ts).
   { id: 'continua', x: 165, y: 168, width: 150, height: 22 },
   { id: 'comenca', x: 165, y: 196, width: 150, height: 22 },
   { id: 'carrega', x: 165, y: 224, width: 150, height: 22 },
@@ -491,9 +491,14 @@ import { gui, continua, comenca, carrega, version } from './portada.ids';
 import { AUTOSAVE } from '../../narrative/narrative';
 import { startFromCover } from '../../narrative/narrative.script';
 
-// «Continua» carrega la partida que es desa sola a cada sala; només surt si n'hi ha una.
-function syncContinua() {
+/** Les posicions del diàleg «Carrega» (load-menu.gui.ts); la desada automàtica no hi surt. */
+const SLOTS = 5
+
+// «Continua» carrega la partida que es desa sola a cada sala; només surt si n'hi ha una. «Carrega», només si hi ha
+// alguna partida a les posicions del diàleg (tasca 669).
+function syncBotons() {
   continua.visible = saves.get(AUTOSAVE) != null
+  carrega.visible = Array.from({ length: SLOTS }, (_, i) => saves.get(i)).some((s) => s != null)
 }
 
 continua.onClick(() => saves.load(AUTOSAVE))
@@ -502,9 +507,9 @@ carrega.onClick(() => guis.loadMenu.show())
 
 gui.onBuilt(() => {
   version.text = \`v\${game.version}\`
-  syncContinua()
+  syncBotons()
 })
-gui.onShow(() => syncContinua())
+gui.onShow(() => syncBotons())
 `);
   }
   const art = join(gameDir, 'assets/images/guis/portada');
