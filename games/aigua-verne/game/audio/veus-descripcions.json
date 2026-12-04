@@ -54,7 +54,8 @@
    "text": "Hola! Soc en Tomàs, el mecànic nou. Bé, el mecànic. Vull dir que soc nou. Tu ets la pilot! La de la jaqueta! Bona nit! Jo no he fet res. Vull dir: bona nit.",
    "triada": "proposta 3 de 3",
    "data": "2026-11-23"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "quim": {
   "voice_id": "o3FRRxK8bvCjesaHA5O5",
@@ -68,7 +69,8 @@
    "text": "Qui és? Ah! Les meves noies! Ja era hora. Aquí ens donen un got d'aigua al dia, i diuen que és un luxe. El luxe el pago jo. Les llavors són per sembrar, no per guardar. Ho deia la mare.",
    "triada": "proposta 1 de 3",
    "data": "2026-11-23"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "nil": {
   "voice_id": "vTus6M00dv9AlnanNOvo",
@@ -94,7 +96,8 @@
  "capitana": {
   "voice_id": "SxLuhp7Kn2DhGjEHr2DK",
   "name": "Ni un ou · Capitana Roig",
-  "reaprofitada": "veu de «capitana» de Ni un ou (descripció a games/ni-un-ou/game/audio/veus-descripcions.json); triada escoltant-la amb frases d'Aigua Verne el 2026-11-23"
+  "reaprofitada": "veu de «capitana» de Ni un ou (descripció a games/ni-un-ou/game/audio/veus-descripcions.json); triada escoltant-la amb frases d'Aigua Verne el 2026-11-23",
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "bru": {
   "voice_id": "UzjXTybjixmzG5YEx821",
@@ -147,5 +150,177 @@
  },
  "dividend": {
   "sense_veu": "el «Mrrau» i el «Guau» no es graven (sense_veu a veus.json)"
+ },
+ "en": {
+  "verne": {
+   "voice_id": "QXF7WzkcQjnXtvFu2HID",
+   "name": "Aigua Verne EN · Verne",
+   "description": "A 67-year-old man, the richest tycoon of the star system: impeccably polite, soft-spoken, silky and refined, never raises his voice, amused and coldly calculating, quietly villainous, with an upper-class English accent (Received Pronunciation). Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Welcome to the Great Water Auction. Today we're not selling water. We're selling thirst. Which never runs out. Mrs Prune! Verdant Holdings. What an honour. What a... dress. I know everything. It's expensive, but I know everything. I'll make you an offer. Your well, full again, in exchange for the keys. In writing. The well is yours, madam. The water isn't. The Sweet Repose care home drinks Verne Water. As of today, half a glass each. I'm sorry. It's the market. A full pool is water that can no longer be sold.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "capitana": {
+   "voice_id": "s01SlemXbK8fxLqmZYHs",
+   "name": "Aigua Verne EN · Captain Gold",
+   "description": "A 60-year-old woman, a tough old freighter captain with an eye patch: firm, low and slightly husky voice, dry, terse and authoritative, clipped sentences, an iron sense of humour, with a Scottish accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Hands where I can see them, pilot. Nobody takes anything apart on my bridge. I'm listening. But the clock's running. Every pilot says that. Right before an hour of chatter. The Magnate has enough water to fill ten planets. He doesn't sell it. He keeps it. He's a man who confuses having with being. I'm not scared of him. I have... respect for him. A lot of respect. The way you respect a storm. And if need be, I lose my brakes. I'm very good at losing my brakes.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "tomas": {
+   "voice_id": "ipDvH3E6o6VaonJ8mQYW",
+   "name": "Aigua Verne EN · Tomàs",
+   "description": "A 22-year-old man, an eager, clumsy new spaceship mechanic and a very bad spy, son of a miner: nervous, talks a bit too fast and keeps correcting himself, bright youthful voice, endearing and funny, with a Northern English accent from Yorkshire. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Hi! I'm Tomàs, the new mechanic. Well, the mechanic. I mean, I'm new. You're the pilot! The one with the jacket! I saw you land on Ferrum on one engine! Good evening! I haven't done anything. I mean: good evening. The spanner? It's mine. Well, it's the ship's. Well, I carry it. No, please. The Captain would throw me down the ramp. Mid-flight. The Magnate promised me a pilot's licence. All I had to do was tell him where you went and what you did. Reporting for duty, pilot. Well. Double duty.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "quim": {
+   "voice_id": "wgYWbFgnuk0Pz6KbPfgs",
+   "name": "Aigua Verne EN · Dad",
+   "description": "An 82-year-old man, a retired farmer living in a care home, talking on a videophone: warm, slightly hoarse and frail old voice, cheerful, stubborn and affectionate, with a wandering memory, with a working-class London accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Who's that? Ah! My girls! About time. They give us one glass of water a day in here, and call it a luxury. I'm the one paying for the luxury. Grandad bought a tractor. A Taurus forty, red. Said it was the best deal of his life. ...It never started. Seeds are for sowing, not for keeping. Your mum used to say that. Take some. But keep one sack back. Just in case. The storm of thirty-one! Three days of rain. Ramona the cow swam all the way to the village and came back wearing a hat. Bye, girls. Bring me water. Or a beer. Or both.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "nil": {
+   "voice_id": "yB8GOyHIt7i8W6Va4oKn",
+   "name": "Aigua Verne EN · Pep",
+   "description": "A 70-year-old man, a gentle gardener who talks to plastic flowers: slow, soft and kind, slightly dreamy and melancholic, calm mid-low voice, with a soft Irish accent. Native English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "...and you, rose, chin up, we've got company today. Ah. A person. The flowers don't answer, but they listen. These don't need water. They're plastic. That's why they last. The Magnate knows everything. But he prefers plastic flowers. They don't die. And he doesn't want anything to die. He wants everything to last. Everything to be his. I water it with my drinking water. Half a glass a day. It wants two. Thursday I'll take you up to the palace. As helpers. Bring gloves: plastic plants prickle.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "juana": {
+   "voice_id": "8bDJUb5Od9mn4byoctsL",
+   "name": "Aigua Verne EN · Juana",
+   "description": "A 45-year-old woman, a marine biologist who lives alone at the bottom of a dried-up sea: soft-spoken, precise, introverted and a bit anxious, deadpan and slightly awkward, with a Welsh accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "You're the ones from the Canteen. The seed people. Sit down. On the floor: I sold the chairs for water. Since the Aqua Pipeline went in, the sea's been dropping two metres a month. I measure it with the buoys. It doesn't evaporate: they take it. They pump it up into orbit, and up there it freezes. Three weeks of rain on every planet. I've done the sums. Three questions. I'm a scientist: I ask. Ha! Honest. ...Not funny. But it's what the Magnate does. Go to Ferrum. And if you see Ramon, tell him I still owe him a pint. Of water.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "bru": {
+   "voice_id": "n9HMqsvFyO9OvIxp2k4V",
+   "name": "Aigua Verne EN · Ramon",
+   "description": "A 60-year-old man, a foundryman and strike leader with arms like pillars: deep, gravelly, weathered voice, slow, gruff and distrustful, but fatherly underneath, with a Northern English accent from Yorkshire. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "A pilot. Did the Magnate send you? I don't talk to strangers. Least of all strangers off a ship. Juana says you can be trusted. Juana also says stones have a memory. While the kids on the picket are thirsty, nobody talks about keys in here. A pilot making promises. On Ferrum we use pilots' promises to light the bonfire. The moulds, I've got. Casting the keys, I know how. I cast them twenty years ago. But my daughter, Lia, works at the Magnate's palace. Ha! That woman. Won a bet off my wife over the weight of a fish. It was my fish.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "holm": {
+   "voice_id": "GX9cG7Iv3LynOX1JaA0W",
+   "name": "Aigua Verne EN · Holm",
+   "description": "A 55-year-old man, the director of the Bank, acting as auctioneer: formal, crisp and measured, cold and pedantic, a dry bureaucratic delivery, with a precise upper-middle-class English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Thirty-one, Mr Verne. Above thirty. Just. Lots one to four: the Terra Two subsoil, ten years. By county. Mr Verne invites everyone who has money. It's his way of counting it. If it falls below thirty, the Bank takes the palace, the tanks and the dog. But it won't. It never falls. Mrs Prune. Enjoy the champagne. We're not paying for it. Quiet, madam, I'm counting lots. ...The rulebook says nothing about souls. Lot under review. Mr Verne. No reserve, no collateral. Twenty-nine. The Bank forecloses.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "rosa": {
+   "voice_id": "j1Rcs1yvG9UdrGflPrdK",
+   "name": "Aigua Verne EN · Rosa",
+   "description": "A 55-year-old woman, a miner on strike and Tomàs's mother, a former carnival queen: proud, tough and blunt, warm and sharp-tongued underneath, with a Northern English accent from Yorkshire. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "You're from Tomàs's ship? Tell him he doesn't eat enough. And he needn't come down. I know he's up there. The queen's dress? I wore it when I was Foundry Carnival queen. Thirty years ago. They cut off our water to make us go back down the mine. Well, now we're not going back. Not even for water. All right. For water, maybe. But not for theirs. In case of what? Of being queen? He came down. He's grown. Doesn't eat enough, but he came down. No. It's. Not. For sale.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "lia": {
+   "voice_id": "y3xRtwIhRbLYBknazsc7",
+   "name": "Aigua Verne EN · Lia",
+   "description": "A 20-year-old woman, a cleaner at the Magnate's palace and the daughter of a strike leader: guarded, terse and quiet, a little sad, softening when she trusts someone, with a Northern English accent from Yorkshire. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "All in order, sir. Just cleaning. New, are you? We don't talk here. We mop. Still here? Everyone says things here. The Magnate says my dad's a danger to himself. If my dad really sent you, bring me something in his own hand. I clean empty pools. Easiest job in the world, and the saddest. ...It's his writing. He leaves the T out of listen when he's nervous. What do you need? Down there are three locks and a red lever nobody's ever allowed to touch.",
+    "triada": "proposta 2 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "fidel": {
+   "voice_id": "7W6lBQQkKcpyQTW2xJmB",
+   "name": "Aigua Verne EN · Sterling",
+   "description": "A robot butler in a bow tie: a precise, polished, very formal and slightly synthetic male voice, impeccable diction, polite but cold and calculating, like a refined English butler, with a Received Pronunciation accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Welcome to Mr Verne's summer residence. Solvent persons only. Minimum assets: one million credits. I am Sterling. Butler. Programmed to tell solvent people from people. Staff round the back. Drought-resistant seed. An asset of the future. Estimated value... Priceless. Do come in, madam. Land without water. Value: one credit. On record. Come back when you are solvent. Good day. Assets don't run, madam. They appreciate. Do come in.",
+    "triada": "proposta 1 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "kessel": {
+   "pendent": "triada la proposta 3 de 3 el 2026-12-04; es desarà al segon torn (compte ple)",
+   "description": "A 70-year-old woman, a very rich and haughty investor in a synthetic fur coat who wears a gilded oxygen mask, her voice slightly muffled by it: slow, languid, condescending and smug, with an upper-class English accent. Native British English speaker. Natural, close studio recording.",
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "I buy air rights. Air is the future. Water is already the past. When everyone breathes my way, then we'll talk. Darling, I don't bid on puddles. I bid on what everyone needs and nobody owns. Yet."
+   }
+  },
+  "pell": {
+   "pendent": "triada la proposta 3 de 3 el 2026-12-04; es desarà al segon torn (compte ple)",
+   "description": "A 40-year-old woman, the Magnate's efficient personal assistant at the palace: brisk, clear and professional, a little nervous with her boss, with a neutral southern English accent. Native British English speaker. Natural, close studio recording.",
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "Security is at the loading dock, sir. There's a tanker that says it's lost its brakes. On Ferrum they say if it goes up any more, they'll go on strike. Yes, sir. Two credits. Right away, sir."
+   }
+  }
  }
 }

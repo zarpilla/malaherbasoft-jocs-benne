@@ -16,27 +16,32 @@
  "ingilberga": {
   "voice_id": "q3Gw7o2BTwVeJrtwzJ0M",
   "name": "Ferro-9 · Directora",
-  "reaprofitada": "veu de la Directora de Ferro-9 (descripció a games/ferro-9/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24"
+  "reaprofitada": "veu de la Directora de Ferro-9 (descripció a games/ferro-9/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24",
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "gueraula": {
   "voice_id": "APh6LF6Nsv3pbflf9cIt",
   "name": "Ferro-9 · Guàrdia",
-  "reaprofitada": "veu de la Guàrdia de Ferro-9 (descripció a games/ferro-9/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24"
+  "reaprofitada": "veu de la Guàrdia de Ferro-9 (descripció a games/ferro-9/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24",
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "bonfill": {
   "voice_id": "33HWWarzjn9K9WIi3vap",
   "name": "Aigua Verne · Tomàs",
-  "reaprofitada": "veu de en Tomàs d'Aigua Verne (descripció a games/aigua-verne/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24"
+  "reaprofitada": "veu de en Tomàs d'Aigua Verne (descripció a games/aigua-verne/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24",
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "sanca": {
   "voice_id": "SxLuhp7Kn2DhGjEHr2DK",
   "name": "Ni un ou · Capitana Roig",
-  "reaprofitada": "veu de la Capitana Roig de Ni un ou (descripció a games/ni-un-ou/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24"
+  "reaprofitada": "veu de la Capitana Roig de Ni un ou (descripció a games/ni-un-ou/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24",
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "gombau": {
   "voice_id": "o3FRRxK8bvCjesaHA5O5",
   "name": "Aigua Verne · Quim",
-  "reaprofitada": "veu de en Quim d'Aigua Verne (descripció a games/aigua-verne/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24"
+  "reaprofitada": "veu de en Quim d'Aigua Verne (descripció a games/aigua-verne/game/audio/veus-descripcions.json); triada escoltant-la amb frases de La Conjura de l'Avet el 2026-11-24",
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "vet": {
   "voice_id": "nutVKCNjaA4DevtZTsEW",
@@ -78,7 +83,8 @@
    "text": "Una dona i un arbre: dos testimonis sense valor. Tres testimonis i un segell, ja ho sabeu. Saig, a l'acta! Escrivà del comte: presenteu la meitat comtal de la carta de l'any vuit-cents vuitanta-set.",
    "triada": "proposta 1 de 3",
    "data": "2026-11-24"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "sunifred": {
   "voice_id": "rBpRkIMd7su89HAsmZfH",
@@ -92,7 +98,8 @@
    "text": "En què us puc servir? Amb molt de gust, i amb tinta. Jo tinc les mans per a la ploma, senyor jutge. Un document segellat no es crema... s'arxiva... sempre s'arxiva...",
    "triada": "proposta 3 de 3",
    "data": "2026-11-24"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "ramon": {
   "voice_id": "FZOsOD1RdgLtSL8SlssF",
@@ -106,7 +113,8 @@
    "text": "Primer aparta les branques. Després ja xerrarem. Mànec de boix i tres osques. És la meva marca. Aquest és el vi del batlle? Ara entenc per què no convida mai.",
    "triada": "proposta 2 de 3",
    "data": "2026-11-24"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "joanet": {
   "voice_id": "3aPafwym7d1YGcvjyDby",
@@ -120,7 +128,8 @@
    "text": "És una barca filosòfica: pensa en l'aigua, i l'aigua hi entra. Ferro, diu l'Ermessenda. Jo dic que una vaca. Ens hem jugat un ou. Aquella nit vaig veure un fanal a l'avet.",
    "triada": "proposta 2 de 3",
    "data": "2026-11-24"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "ermessenda": {
   "voice_id": "KXALNk55jHXl4O8EShzx",
@@ -134,7 +143,8 @@
    "text": "Ni una gota! Tinc el blat del monestir a mig moldre i el rec sec. L'aigua torna al rec! Té, nous del meu noguer. Les clofolles, per tenyir, que són bones.",
    "triada": "proposta 1 de 3",
    "data": "2026-11-24"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  },
  "arnulf": {
   "voice_id": "6OEqXvHwDQ6P6ICrmFMq",
@@ -148,6 +158,7 @@
    "text": "Cada còpia amb errates diferents. Que es vegi que és feta a mà. Pregunteu-ho al germà Gombau, que sap més lletra que jo. Bé, això diu ell.",
    "triada": "proposta 2 de 3",
    "data": "2026-11-24"
-  }
+  },
+  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
  }
 }
