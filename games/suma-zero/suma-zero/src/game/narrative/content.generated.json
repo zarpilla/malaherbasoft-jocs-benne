@@ -9762,23 +9762,53 @@
               },
               {
                 "who": "narrator",
-                "text": "sala.muntatge_repartiment.4"
+                "text": "sala.muntatge_repartiment.4",
+                "stage": [
+                  {
+                    "prop": "pantalles",
+                    "anim": "pantalles_f1"
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "sala.muntatge_repartiment.5"
+                "text": "sala.muntatge_repartiment.5",
+                "stage": [
+                  {
+                    "prop": "pantalles",
+                    "anim": "pantalles_f2"
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "sala.muntatge_repartiment.6"
+                "text": "sala.muntatge_repartiment.6",
+                "stage": [
+                  {
+                    "prop": "pantalles",
+                    "anim": "pantalles_f3"
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "sala.muntatge_repartiment.7"
+                "text": "sala.muntatge_repartiment.7",
+                "stage": [
+                  {
+                    "prop": "pantalles",
+                    "anim": "pantalles_f4"
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "sala.muntatge_repartiment.8"
+                "text": "sala.muntatge_repartiment.8",
+                "stage": [
+                  {
+                    "prop": "pantalles",
+                    "anim": "pantalles_f5"
+                  }
+                ]
               }
             ],
             "goTo": "bcmu_escombraries"

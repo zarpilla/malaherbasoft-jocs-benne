@@ -27,5 +27,8 @@ M.QUANT = M.QUANT_R
 LIGHT = M.LIGHT
 bg = M.bg
 PROPS = M.PROPS
-ANIMS = M.ANIMS
+# Les pantalles de cada fase (el que el narrador ja ha explicat; tasca 390): el diàleg de la sala hi canvia el prop
+# `pantalles` d'animació, una línia rere l'altra.
+ANIMS = {**M.ANIMS, **{f'pantalles_f{k}': {'frames': (lambda k=k: M._frames(k)), 'frameDuration': 200, 'prop': 'pantalles'}
+                       for k in range(1, M.NFASES)}}
 GEOMETRIA = M.GEOMETRIA

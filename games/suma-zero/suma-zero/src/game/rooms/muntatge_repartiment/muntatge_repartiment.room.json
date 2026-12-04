@@ -63,6 +63,26 @@
         "pantalles": {
           "loop": true,
           "frameDuration": 200
+        },
+        "pantalles_f1": {
+          "loop": true,
+          "frameDuration": 200
+        },
+        "pantalles_f2": {
+          "loop": true,
+          "frameDuration": 200
+        },
+        "pantalles_f3": {
+          "loop": true,
+          "frameDuration": 200
+        },
+        "pantalles_f4": {
+          "loop": true,
+          "frameDuration": 200
+        },
+        "pantalles_f5": {
+          "loop": true,
+          "frameDuration": 200
         }
       }
     }

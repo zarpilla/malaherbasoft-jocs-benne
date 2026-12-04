@@ -55,6 +55,11 @@ _REC = None            # quan és una llista, `text` hi apunta la lletra petita 
 # hi ha al compte pont surt cap a tothom a parts iguals, pel compte de les nòmines (100 bilions d'euros ÷ 8.200 milions
 # de persones). Les mateixes sis pantalles, cadascuna amb el seu «després».
 REPARTIT = False
+# Al repartiment, les pantalles canvien a mesura que el narrador en parla (tasca 390): `FASE` és fins on ha arribat
+# (0: encara res; 1: el mariner deixa la baieta; 2: la gràfica, plana; 3: la secretària se'n va; 4: La Propina obre;
+# 5: l'àvia es mira el saldo i el cambrer cobra). Cada fase és una animació de les pantalles (`pantalles_f<n>`).
+FASE = 5
+NFASES = 6
 QUANT = '12,00 €'                  # el que té cadascú, a les etiquetes (al repartiment, `QUANT_R`)
 QUANT_R = '12.195,12 €'
 
@@ -264,8 +269,12 @@ def monaco(cv, x0, y0, x1, y1):
     sx = hx1 - 22
     sil(cv, sx, hy - 9, 22, col=(30, 44, 86))
     cv.disc(sx, hy - 30, 2.6, 1.2, [(240, 242, 246)], 0, lit=0)                # la gorra
-    cv.line(sx + 4, hy - 19, sx + 10, hy - 9, [(150, 110, 70)], 0, lit=0)      # el pal
-    cv.hline(sx + 8, sx + 13, hy - 9, [(200, 200, 90)], 0, lit=0)
+    if FASE < 1:                                                                # el pal de la baieta, a la mà
+        cv.line(sx + 4, hy - 19, sx + 10, hy - 9, [(150, 110, 70)], 0, lit=0)
+        cv.hline(sx + 8, sx + 13, hy - 9, [(200, 200, 90)], 0, lit=0)
+    else:                                                                       # ... i ara, deixat a coberta
+        cv.hline(sx + 3, sx + 15, hy - 9, [(150, 110, 70)], 0, lit=0)
+        cv.hline(sx + 15, sx + 19, hy - 9, [(200, 200, 90)], 0, lit=0)
     cv.flat(sx - 4, hy - 19, (170, 255, 210))
     cv.glow(sx - 4, hy - 19, 6, (120, 255, 180), 0.5)
     tag(cv, mx - 4, hy - 47, QUANT)
@@ -306,19 +315,22 @@ def nova_york(cv, x0, y0, x1, y1):
     for gy in range(y0 + 12, y1 - 4, 12):
         for gx in range(x0 + 6, x0 + 150, 3):
             cv.tint(gx, gy, gx, gy, (90, 240, 140), 0.25)
-    pts = [(x0 + 8, y0 + 53), (x0 + 40, y0 + 45), (x0 + 67, y0 + 37), (x0 + 93, y0 + 29), (x0 + 120, y0 + 19), (x0 + 128, y0 + 16)]
-    for a, b in zip(pts, pts[1:]):
+    if REPARTIT and FASE >= 2:
+        # al repartiment, quan el narrador ho diu, la gràfica és una ratlla plana: ni puja ni baixa
         for dy in (0, 1):
-            cv.line(a[0], a[1] + dy, b[0], b[1] + dy, [(90, 240, 140)], 0, lit=0)
+            cv.line(x0 + 8, y0 + 44 + dy, x1 - 6, y0 + 44 + dy, [(90, 240, 140)], 0, lit=0)
+        cv.glow(x1 - 30, y0 + 44, 18, (90, 240, 140), 0.25)
+        tag(cv, x0 + 163, y0 + 11, 'COM UN BECARI')
+        return
+    pts = [(x0 + 8, y0 + 53), (x0 + 40, y0 + 45), (x0 + 67, y0 + 37), (x0 + 93, y0 + 29), (x0 + 120, y0 + 19), (x0 + 128, y0 + 16)]
+    if REPARTIT:                                   # abans: encara puja i baixa, nerviosa
+        pts += [(x0 + 140, y0 + 34), (x0 + 152, y0 + 12), (x0 + 166, y0 + 40), (x0 + 178, y0 + 20), (x1 - 6, y0 + 30)]
+    for a, b in zip(pts, pts[1:]):
+        col = (250, 60, 60) if b[1] > a[1] else (90, 240, 140)
+        for dy in (0, 1):
+            cv.line(a[0], a[1] + dy, b[0], b[1] + dy, [col], 0, lit=0)
         cv.flat(a[0], a[1] - 1, (200, 255, 220))
     if REPARTIT:
-        # al repartiment, després de la caiguda, la gràfica és una ratlla plana: ni puja ni baixa
-        for dx in (0, 1, 2):
-            cv.line(x0 + 128 + dx, y0 + 16, x0 + 133 + dx, y0 + 38, [(250, 60, 60) if dx < 2 else (170, 30, 30)], 0, lit=0)
-        for dy in (0, 1):
-            cv.line(x0 + 134, y0 + 38 + dy, x1 - 6, y0 + 38 + dy, [(90, 240, 140)], 0, lit=0)
-        cv.glow(x1 - 30, y0 + 38, 18, (90, 240, 140), 0.25)
-        tag(cv, x0 + 163, y0 + 11, 'COM UN BECARI')
         return
     for dx in (0, 1, 2):
         cv.line(x0 + 128 + dx, y0 + 16, x0 + 141 + dx, y1 - 5, [(250, 60, 60) if dx < 2 else (170, 30, 30)], 0, lit=0)
@@ -377,17 +389,22 @@ def ginebra(cv, x0, y0, x1, y1):
         cv.line(x1 - 5, y1 - 9, x1 - 9 + k * 2, y1 - 20 + abs(k - 3) * 2, [(50, 110, 60)], 0, lit=0)
     # l'home de la corbata i la secretària (amb carpeta), de peu, un al costat de l'altre
     sil(cv, x0 + 61, y1, 45, col=(16, 18, 30), tie=(200, 40, 50))
+    tag(cv, x0 + 61, y0 + 8, QUANT)
+    if REPARTIT and FASE >= 3:                     # la secretària s'ha agafat la tarda lliure: la carpeta, a la taula
+        fill(cv, x0 + 130, y0 + 58, x0 + 140, y0 + 60, (230, 220, 190))
+        return
     sil(cv, x0 + 141, y1, 40, col=(30, 22, 30), bun=True, skirt=True)
     fill(cv, x0 + 147, y1 - 27, x0 + 152, y1 - 19, (230, 220, 190))
     cv.vline(x0 + 147, y1 - 27, y1 - 19, [(200, 180, 140)], 0, lit=0)
-    tag(cv, x0 + 61, y0 + 8, QUANT)
     tag(cv, x0 + 141, y0 + 13, QUANT)
     for yy in (y0 + 11, y0 + 12, y0 + 16, y0 + 17):                            # el signe igual
         cv.hline(x0 + 96, x0 + 107, yy, [GREEN_T], 0, lit=0)
 
 
 def propina(cv, x0, y0, x1, y1):
-    """El bar La Propina: en Tomàs abaixa la persiana metàl·lica amb el ganxo, a mig camí."""
+    """El bar La Propina: en Tomàs abaixa la persiana metàl·lica amb el ganxo, a mig camí (al repartiment, la torna
+    a aixecar quan el narrador ho diu)."""
+    obert = REPARTIT and FASE >= 4
     grad(cv, x0, y0, x1, y0 + 19, (150, 180, 210), (200, 210, 220))           # una mica de cel
     fill(cv, x0, y0 + 13, x1, y1, (150, 120, 96))                              # la façana d'arrebossat
     for k in range(70):
@@ -415,8 +432,8 @@ def propina(cv, x0, y0, x1, y1):
     fill(cv, sx0 + 2, sy0 + 45, sx1 - 2, sy0 + 48, (110, 70, 40))              # la barra
     cv.hline(sx0 + 2, sx1 - 2, sy0 + 45, [(150, 100, 60)], 0, lit=0)
     cv.glow((sx0 + sx1) // 2, sy0 + 40, 35, (255, 190, 110), 0.25)
-    half = sy0 + 29 if not REPARTIT else sy0 + 3           # al repartiment, la persiana torna a ser amunt
-    if REPARTIT:                                           # i hi ha gent a la barra
+    half = sy0 + 29 if not obert else sy0 + 3              # al repartiment, la persiana torna a ser amunt
+    if obert:                                              # i hi ha gent a la barra
         for k, (bx, h, c) in enumerate(((sx0 + 14, 30, (60, 36, 40)), (sx0 + 34, 27, (36, 44, 60)),
                                         (sx0 + 52, 31, (54, 50, 36)), (sx0 + 78, 28, (40, 30, 48)))):
             sil(cv, bx, sy1, h, col=c, bun=k == 1, skirt=k == 1)
@@ -426,7 +443,7 @@ def propina(cv, x0, y0, x1, y1):
             cv.flat(x, y, c)
     fill(cv, sx0, half, sx1, half + 2, (60, 60, 66))
     cv.hline(sx0, sx1, half + 1, [(120, 120, 128)], 0, lit=0)
-    if not REPARTIT:
+    if not obert:
         for gx in (sx0 + 16, sx1 - 19):                                         # els grafits de sempre
             cv.line(gx, sy0 + 8, gx + 11, sy0 + 16, [(220, 60, 120)], 0, lit=0)
             cv.line(gx, sy0 + 9, gx + 11, sy0 + 17, [(160, 40, 90)], 0, lit=0)
@@ -436,7 +453,7 @@ def propina(cv, x0, y0, x1, y1):
     outline(cv, x1 - 45, y0 + 40, x1 - 21, y1, [(50, 30, 20)])
     fill(cv, x1 - 41, y0 + 44, x1 - 25, y0 + 60, (110, 90, 70))
     cv.flat(x1 - 25, y0 + 70, (220, 190, 110))
-    if REPARTIT:
+    if obert:
         # en Tomàs, a la porta oberta, amb el davantal i el drap a l'espatlla
         fill(cv, x1 - 41, y0 + 44, x1 - 25, y1, (230, 180, 110))
         cv.glow(x1 - 33, y0 + 60, 16, (255, 190, 110), 0.3)
@@ -500,6 +517,10 @@ def caixer(cv, x0, y0, x1, y1):
     cv.hline(gx + 5, gx + 7, y1 - 17, [(70, 50, 30)], 0, lit=0)
     fill(cv, gx - 10, y1 - 19, gx - 5, y1 - 13, (90, 30, 40))
     cv.line(gx - 9, y1 - 19, gx - 6, y1 - 23, [(70, 24, 30)], 0, lit=0)
+    if REPARTIT and FASE >= 5:                     # s'ajusta les ulleres: la mà a la cara i la lluentor dels vidres
+        cv.line(gx + 3, y1 - 22, gx + 2, y1 - 31, [(150, 120, 140)], 0, lit=0)
+        cv.flat(gx - 2, y1 - 33, (230, 250, 255))
+        cv.flat(gx + 1, y1 - 33, (230, 250, 255))
     # el cambrer: armilla negra, camisa blanca, safata sota el braç, mirant el rellotge
     wx = x1 - 29
     sil(cv, wx, y1, 43, col=(16, 16, 20))
@@ -509,7 +530,8 @@ def caixer(cv, x0, y0, x1, y1):
     cv.disc(wx + 9, y1 - 24, 7, 1.8, [(180, 184, 190)], 0, lit=0)
     cv.hline(wx + 3, wx + 15, y1 - 25, [(220, 224, 230)], 0, lit=0)
     cv.flat(wx - 7, y1 - 20, (240, 220, 120))
-    tag(cv, wx - 11, y0 + 7, f'SOU: {QUANT}')
+    if not REPARTIT or FASE >= 5:                  # (al repartiment, cobra quan el narrador ho diu)
+        tag(cv, wx - 11, y0 + 7, f'SOU: {QUANT}')
 
 
 def mapa(cv, x0, y0, x1, y1, t=0):
@@ -607,11 +629,12 @@ def screens(cv, blink=0, t=0):
 
 
 @functools.lru_cache(maxsize=None)
-def _pla(t=None):
+def _pla(t=None, fase=0):
     """La paret plana (a 2×, transparent fora de les pantalles) i la lletra petita, gravada. t: fotograma (de 0 a
     NF-1, cada un de 200 ms); None: el fons."""
-    global _REC
+    global _REC, FASE
     _REC = []
+    FASE = fase
     cv = Canvas2x(light=LIGHT, transparent=True)
     tt = 0 if t is None else t
     header(cv, cursor=(tt // 2) % 2 == 0, colon=tt % 8 < 4)
@@ -654,8 +677,8 @@ def _marc(e, rect, tex):
                    'dreta': {'ramp': BEZEL, 'lvl': 1.4}})
 
 
-def escena(cv, t=None):
-    img, _ = _pla(t)
+def escena(cv, t=None, fase=0):
+    img, _ = _pla(t, fase)
     centres = [_w((x0 + x1) / 2, (y0 + y1) / 2, ZF - 30) for x0, y0, x1, y1 in PANELS]
     cols = [2.0, 1.6, 1.6, 1.8, 1.6, 2.2]
     e = Escena(cv, CAM, [Llum(c, 300, k, power=1.3) for c, k in zip(centres, cols)]
@@ -836,10 +859,10 @@ def _fx():
     return light, bloom, tone
 
 
-def _render(t=None):
+def _render(t=None, fase=0):
     cv = Canvas(light=LIGHT)
-    e = escena(cv, t)
-    _textos(cv, e, _pla(t)[1])
+    e = escena(cv, t, fase)
+    _textos(cv, e, _pla(t, fase)[1])
     _leds(cv, t)
     return cv.img, e
 
@@ -877,8 +900,8 @@ def bg(cv):
 PROPS = {}
 
 
-def _frames():
-    return [_diff(_amb_llum(_render(t)[0]), _base_llum()) for t in range(NF)]
+def _frames(fase=0):
+    return [_diff(_amb_llum(_render(t, fase)[0]), _base_llum()) for t in range(NF)]
 
 
 ANIMS = {'pantalles': {'frames': _frames, 'frameDuration': 200}}
