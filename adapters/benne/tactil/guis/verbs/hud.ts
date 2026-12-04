@@ -208,12 +208,13 @@ export function refreshLine() {
     : item
     ? fraseObjecte(item, sobre)
     : sobre || (cartaOberta() ? clickablePrompt() : '');
-  let verb = !item && sobre && text ? verbDelClic() : '';
+  // Amb el ratolí, el que fa cada botó, a la dreta del nom i apagat: «[ratolí esquerre] mira  [ratolí dret] obre».
+  const botons = !item && sobre && text && !openMenu() ? pistaBotons() : null;
+  // Sense la pista, el verb del clic davant del nom: «Obre el passaplats».
+  let verb = !item && sobre && text && !botons ? verbDelClic() : '';
   // «Parla amb la Vet»: amb un verb, el personatge porta l'article (si el joc el té)
   if (verb && hover?.kind === 'character' && hover.id) text = ambArticle(targetFromBenne('character', hover.id).id, text);
   if (verb) [verb, text] = contreuVerb(verb, text);
-  // Amb el ratolí, el que fa cada botó, a la dreta del nom i apagat: «[ratolí esquerre] mira  [ratolí dret] obre».
-  const botons = !item && sobre && text && !openMenu() ? pistaBotons() : null;
   // Amb el dit, després de mirar una cosa: «Toca de nou: Obre el passaplats» (fins al toc següent).
   if (!item && !openMenu() && !botons) {
     const o = oferta();
@@ -299,7 +300,7 @@ function tx(clau: string, def: string): string {
 }
 
 /**
- * Amb el ratolí i els botons per defecte (l'esquerre mira, el dret fa), què fa cada botó sobre la cosa de sota, per
+ * Amb el ratolí, què fa cada botó (per defecte l'esquerre mira i el dret fa; amb `esquerreFa`, a l'inrevés) sobre la cosa de sota, per
  * posar al costat dels ratolinets: a la sala, sobre una cosa amb alguna acció, «mira» i «obre» (o «tria», si n'hi ha
  * més d'una); a l'inventari, sempre (també «mira» sola). I `text`, el mateix amb paraules («esquerre mira · dret
  * obre») per als jocs sense ratolinets. Sense acció a la sala, o a les sortides (el clic hi va i la frase ja ho diu),
@@ -307,30 +308,29 @@ function tx(clau: string, def: string): string {
  */
 function pistaBotons(): { esq: string; dret: string; text: string } | null {
   const hover = pointer.hover;
-  if (esDit() || !esquerreMira() || cartaOberta()) return null;
+  if (esDit() || cartaOberta()) return null;
   if (!hover?.kind || !hover.id) return null;
   const target = targetFromBenne(hover.kind, hover.id);
   const mira = narrative.t('ui.accio.look').toLowerCase();
   const tria = tx('ui.botons.tria', 'tria');
   const verbDe = (v: string) => narrative.t(`ui.accio.${v}`).toLowerCase();
-  let esq: string;
-  let dret: string;
+  // el botó que fa (tactil.script.ts): a l'inventari, pren l'objecte a la mà, o, si es fa servir sol, fa el que diu
+  // `queFaElTocObjecte` (l'acció, el menú o mirar); a la sala, l'acció o el menú
+  let fa: string;
   if (hover.kind === 'item') {
-    // Com a la sala (tactil.script.ts): l'esquerre mira; el dret pren l'objecte a la mà, o, si es fa servir sol, fa
-    // el que diu `queFaElTocObjecte` (l'acció, el menú o mirar).
-    esq = mira;
-    if (!objecteSol(narrative.content, target.id)) dret = tx('ui.botons.usa', 'usa');
+    if (!objecteSol(narrative.content, target.id)) fa = tx('ui.botons.usa', 'usa');
     else {
       const toc = queFaElTocObjecte(narrative, target);
-      dret = toc.fa === 'accio' ? verbDe(toc.verb) : toc.fa === 'menu' ? tria : mira;
+      fa = toc.fa === 'accio' ? verbDe(toc.verb) : toc.fa === 'menu' ? tria : mira;
     }
   } else {
     if (esSortida(narrative, target)) return null;
     const totes = accions(narrative, target);
     if (totes.length === 0) return null;
-    esq = mira;
-    dret = totes.length === 1 ? verbDe(totes[0]!.verb) : tria;
+    fa = totes.length === 1 ? verbDe(totes[0]!.verb) : tria;
   }
+  // per defecte l'esquerre mira i el dret fa; amb `esquerreFa` (preferencies.ts), a l'inrevés
+  const [esq, dret] = esquerreMira() ? [mira, fa] : [fa, mira];
   return { esq, dret, text: `${tx('ui.botons.esquerre', 'esquerre')} ${esq}  ·  ${tx('ui.botons.dret', 'dret')} ${dret}` };
 }
 
