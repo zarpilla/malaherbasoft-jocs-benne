@@ -89,12 +89,17 @@ export function ambElDit(): boolean {
   }
 }
 
+/** Si el joc té aquest text (en l'idioma d'ara o en el de per defecte). */
+function teClau(clau: string): boolean {
+  const i18n = narrative.i18n;
+  return i18n.has(clau) || i18n.has(clau, i18n.defaultLocale);
+}
+
 /** El text de la fila del canvi de protagonista, o '' si el joc no en té (no es canvia mai, o no hi ha el text). */
 export function filaCanvia(): string {
   if (botoPista || narrative.content.manifest.protagonists.length < 2) return '';
   const clau = 'ui.controls.canvia';
-  const i18n = narrative.i18n;
-  return i18n.has(clau) || i18n.has(clau, i18n.defaultLocale) ? narrative.t(clau) : '';
+  return teClau(clau) ? narrative.t(clau) : '';
 }
 
 /**
@@ -109,7 +114,7 @@ export function filesControls(): string[] {
   return [
     narrative.t(mira ? 'ui.controls.ratoli.esquerre.mira' : 'ui.controls.ratoli.esquerre'),
     narrative.t(mira ? 'ui.controls.ratoli.dret.fa' : 'ui.controls.ratoli.dret'),
-    narrative.t('ui.controls.ratoli.inventari'),
+    narrative.t(mira && teClau('ui.controls.ratoli.inventari.dret') ? 'ui.controls.ratoli.inventari.dret' : 'ui.controls.ratoli.inventari'),
     narrative.t('ui.controls.ratoli.punts'),
     pista,
     canvia,

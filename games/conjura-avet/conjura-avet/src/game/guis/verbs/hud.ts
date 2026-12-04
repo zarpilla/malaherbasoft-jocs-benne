@@ -17,13 +17,13 @@
 // A una cinemàtica amb coses per tocar (la carta de navegació d'Aigua Verne), només la frase i els punts: no hi ha
 // protagonista, ni inventari, ni «Canvia».
 import { game, player, pointer } from '@benne/script';
-import { guis, verbs } from '@game';
+import { guis } from '@game';
 import {
-  botoEsPista, botoPistaMixt, clickablePrompt, fromBenne, isClickableCutscene, narrative, switchButtonWanted,
+  botoEsPista, botoPistaMixt, clickablePrompt, fromBenne, isClickableCutscene, narrative, nomLocalitzat, switchButtonWanted,
   targetFromBenne,
 } from '../../narrative/narrative';
-import { esSortida, queFaElToc, verbAmbObjecte } from '../../narrative/accions';
-import { esDit, openMenu } from '../../narrative/tactil';
+import { accions, esSortida, objecteSol, queFaElToc, queFaElTocObjecte, verbAmbObjecte } from '../../narrative/accions';
+import { esDit, ofertaActual, openMenu } from '../../narrative/tactil';
 import { esquerreMira } from '../../narrative/preferencies';
 import {
   bossaBtn, canviaBtn, caraIri, caraVet, downBtn, downBtn2, downBtn3, inventoryPanel, inventoryPanel2, inventoryPanel3,
@@ -129,6 +129,7 @@ export function layoutHud() {
   // La pantalla rodona del botó «Canvia» mostra la cara de l'altra protagonista (la que no juga). El botó el mostra o
   // l'amaga narrative.ts (si es pot canviar).
   // (amb `botoPista`, el botó és la lupa i no hi ha cap cara; amb `'mixt'`, la lupa és `caraPista` quan no es pot canviar)
+  alineaBotons();
   const esPista = botoEsPista();
   const on = canviaBtn.visible && !esPista;
   const lupa = canviaBtn.visible && esPista && botoPistaMixt;
@@ -171,18 +172,24 @@ function ambArticle(id: string, nom: string): string {
   return i18n.has(clau) || i18n.has(clau, i18n.defaultLocale) ? narrative.t(clau) : nom;
 }
 
+/** El nom del que hi ha sota el dit, en l'idioma actiu. */
+const nomSobre = (kind: 'prop' | 'hotspot' | 'character' | 'item' | null | undefined, id: string | null | undefined, nom: string) =>
+  kind && id ? nomLocalitzat(targetFromBenne(kind, id), nom) : nom;
+
 /** Amb un objecte a la mà: «Usa la clau amb la porta», o, sobre un personatge, «Dona la clau a la Vet» (tasca 226). */
 function fraseObjecte(item: { id: string; name: string }, sobre: string): string {
   const hover = pointer.hover;
-  let verb = verbs.use;
+  let verb = 'use';
   if (sobre && hover?.kind && hover.id && hover.kind !== 'item') {
     const target = targetFromBenne(hover.kind, hover.id);
     if (target.kind === 'character') {
       sobre = ambArticle(target.id, sobre);
-      if (verbAmbObjecte(narrative, target, fromBenne('items', item.id)) === 'give') verb = verbs.give;
+      if (verbAmbObjecte(narrative, target, fromBenne('items', item.id)) === 'give') verb = 'give';
     }
   }
-  return contreu(`${verb.label} ${item.name} ${verb.preposition ?? ''} ${sobre}`.trim());
+  // (els noms dels verbs i de l'objecte, en l'idioma actiu: els de Benne són els del sync)
+  const nom = nomLocalitzat({ kind: 'item', id: fromBenne('items', item.id) }, item.name);
+  return contreu(`${narrative.t(`ui.verb.${verb}`)} ${nom} ${narrative.t(`ui.verb.${verb}.prep`)} ${sobre}`.trim());
 }
 
 /**
@@ -196,7 +203,7 @@ function fraseObjecte(item: { id: string; name: string }, sobre: string): string
 export function refreshLine() {
   const item = pointer.item;
   const hover = pointer.hover;
-  const sobre = hover && !(item && hover.kind === 'item' && hover.id === item.id) ? (hover.description ?? '') : '';
+  const sobre = hover && !(item && hover.kind === 'item' && hover.id === item.id) ? nomSobre(hover.kind, hover.id, hover.description ?? '') : '';
   // Amb el menú d'accions obert, el nom ja hi és (el títol del menú, que pot caure just a la línia de la frase).
   let text = openMenu() ? ''
     : item
@@ -206,17 +213,147 @@ export function refreshLine() {
   // «Parla amb la Vet»: amb un verb, el personatge porta l'article (si el joc el té)
   if (verb && hover?.kind === 'character' && hover.id) text = ambArticle(targetFromBenne('character', hover.id).id, text);
   if (verb) [verb, text] = contreuVerb(verb, text);
+  // Amb el ratolí, el que fa cada botó, a la dreta del nom i apagat: «[ratolí esquerre] mira  [ratolí dret] obre».
+  const botons = !item && sobre && text && !openMenu() ? pistaBotons() : null;
+  // Amb el dit, després de mirar una cosa: «Toca de nou: Obre el passaplats» (fins al toc següent).
+  if (!item && !openMenu() && !botons) {
+    const o = oferta();
+    if (o) [verb, text] = o;
+  }
+  const icones = controlsBotons();
+  // sense els ratolinets al HUD (un joc que encara no els té), amb paraules
+  const apagat = botons ? (icones ? botons.esq : botons.text) : verb;
+  const segon = botons && icones ? botons.dret : '';
   if (verbLineText.text !== text) verbLineText.text = text;
-  if (verbLineVerb.text !== verb) verbLineVerb.text = verb;
-  // el verb i el nom, junts al mig
-  const wV = verb ? verbLineVerb.width : 0;
+  if (verbLineVerb.text !== apagat) verbLineVerb.text = apagat;
+  if (icones) {
+    if (icones.pista.text !== segon) icones.pista.text = segon;
+    mostra([icones.esq, icones.dret, icones.pista], !!segon);
+  }
   const wN = verbLineText.width;
-  const esquerra = MIG - (wV + (verb ? ESPAI : 0) + wN) / 2;
-  const xVerb = Math.round(esquerra);
-  const xNom = verb ? Math.round(esquerra + wV + ESPAI + wN / 2) : MIG;
-  if (verbLineVerb.x !== xVerb) verbLineVerb.x = xVerb;
-  if (verbLineText.x !== xNom) verbLineText.x = xNom;
+  if (botons) {
+    // el nom; i, a la dreta, el que fa cada botó (amb els ratolinets, si n'hi ha)
+    const wV = verbLineVerb.width;
+    const peces = icones
+      ? [wN, BUIT, ICONA_W + ICONA_ESPAI, wV, BUIT_BOTONS, ICONA_W + ICONA_ESPAI, icones.pista.width]
+      : [wN, BUIT, wV];
+    let x = Math.round(MIG - peces.reduce((a, b) => a + b, 0) / 2);
+    const xNom = x + wN / 2;
+    x += wN + BUIT;
+    if (icones) {
+      posaX(icones.esq, x);
+      x += ICONA_W + ICONA_ESPAI;
+    }
+    posaX(verbLineVerb, x);
+    if (icones) {
+      x += wV + BUIT_BOTONS;
+      posaX(icones.dret, x);
+      x += ICONA_W + ICONA_ESPAI;
+      posaX(icones.pista, x);
+    }
+    posaX(verbLineText, Math.round(xNom));
+    alineaBotons();
+    return;
+  }
+  // el verb i el nom, junts al mig
+  const wV = apagat ? verbLineVerb.width : 0;
+  const esquerra = MIG - (wV + (apagat ? ESPAI : 0) + wN) / 2;
+  posaX(verbLineVerb, Math.round(esquerra));
+  posaX(verbLineText, apagat ? Math.round(esquerra + wV + ESPAI + wN / 2) : MIG);
 }
+
+/** Entre el nom i els botons, i entre botó i botó; i el ratolinet (9×11) i el seu espai fins al verb. */
+const BUIT = 10;
+const BUIT_BOTONS = 8;
+const ICONA_W = 9;
+const ICONA_ESPAI = 3;
+
+const posaX = (c: { x: number }, x: number) => {
+  if (c.x !== x) c.x = x;
+};
+
+type Peca = Lloc & Visible & { text: string; width: number };
+/** Els ratolinets de la frase i el segon verb (tactil/controls.py, `controls_botons`), si el HUD del joc els té. */
+function controlsBotons(): { esq: Lloc & Visible; dret: Lloc & Visible; pista: Peca } | null {
+  const cs = guis.verbs.controls as unknown as Record<string, unknown>;
+  const esq = cs.botoEsq as (Lloc & Visible) | undefined;
+  const dret = cs.botoDret as (Lloc & Visible) | undefined;
+  const pista = cs.verbLinePista as Peca | undefined;
+  return esq && dret && pista ? { esq, dret, pista } : null;
+}
+
+/** Els ratolinets i el segon verb, a l'altura de la frase (que layoutHud mou segons la pantalla). */
+function alineaBotons() {
+  const icones = controlsBotons();
+  if (!icones) return;
+  // (una GUI que es refà mostra els controls amagats al .gui.json: es diu a cada fotograma)
+  mostra([icones.esq, icones.dret, icones.pista], icones.pista.text !== '');
+  const y = verbLineVerb.y;
+  if (icones.pista.y !== y) icones.pista.y = y;
+  for (const c of [icones.esq, icones.dret]) if (c.y !== y + LLETRA_DALT - 2) c.y = y + LLETRA_DALT - 2;
+}
+
+/** Un text de la interfície, o `def` si el joc encara no el té. */
+function tx(clau: string, def: string): string {
+  const i18n = narrative.i18n;
+  return i18n.has(clau) || i18n.has(clau, i18n.defaultLocale) ? narrative.t(clau) : def;
+}
+
+/**
+ * Amb el ratolí i els botons per defecte (l'esquerre mira, el dret fa), què fa cada botó sobre la cosa de sota, per
+ * posar al costat dels ratolinets: a la sala, sobre una cosa amb alguna acció, «mira» i «obre» (o «tria», si n'hi ha
+ * més d'una); a l'inventari, sempre (també «mira» sola). I `text`, el mateix amb paraules («esquerre mira · dret
+ * obre») per als jocs sense ratolinets. Sense acció a la sala, o a les sortides (el clic hi va i la frase ja ho diu),
+ * `null`.
+ */
+function pistaBotons(): { esq: string; dret: string; text: string } | null {
+  const hover = pointer.hover;
+  if (esDit() || !esquerreMira() || cartaOberta()) return null;
+  if (!hover?.kind || !hover.id) return null;
+  const target = targetFromBenne(hover.kind, hover.id);
+  const mira = narrative.t('ui.accio.look').toLowerCase();
+  const tria = tx('ui.botons.tria', 'tria');
+  const verbDe = (v: string) => narrative.t(`ui.accio.${v}`).toLowerCase();
+  let esq: string;
+  let dret: string;
+  if (hover.kind === 'item') {
+    // Com a la sala (tactil.script.ts): l'esquerre mira; el dret pren l'objecte a la mà, o, si es fa servir sol, fa
+    // el que diu `queFaElTocObjecte` (l'acció, el menú o mirar).
+    esq = mira;
+    if (!objecteSol(narrative.content, target.id)) dret = tx('ui.botons.usa', 'usa');
+    else {
+      const toc = queFaElTocObjecte(narrative, target);
+      dret = toc.fa === 'accio' ? verbDe(toc.verb) : toc.fa === 'menu' ? tria : mira;
+    }
+  } else {
+    if (esSortida(narrative, target)) return null;
+    const totes = accions(narrative, target);
+    if (totes.length === 0) return null;
+    esq = mira;
+    dret = totes.length === 1 ? verbDe(totes[0]!.verb) : tria;
+  }
+  return { esq, dret, text: `${tx('ui.botons.esquerre', 'esquerre')} ${esq}  ·  ${tx('ui.botons.dret', 'dret')} ${dret}` };
+}
+
+/** L'oferta del dit (`ofertaActual`, tactil.ts) com a [apagat, nom], o `null` si no n'hi ha o ja no és a la vista. */
+function oferta(): [string, string] | null {
+  const o = ofertaActual();
+  if (!o || !esDit() || o.room !== (narrative.world.currentRoom() ?? null)) return null;
+  const hover = pointer.hover;
+  if (hover?.kind && hover.id && (hover.kind !== o.kind || hover.id !== o.id)) return null;
+  let nom = nomSobre(o.kind, o.id, o.name);
+  const toca = tx('ui.botons.tocaDeNou', 'Toca de nou:');
+  if (o.verb === null) return [toca, `${tx('ui.botons.triaQue', 'tria què fas amb')} ${nom}`];
+  if (o.kind === 'character') nom = ambArticle(targetFromBenne('character', o.id).id, nom);
+  const [v, n] = contreuVerb(narrative.t(`ui.verb.${o.verb}`), nom);
+  return [toca, `${v} ${n}`];
+}
+
+/** Per redibuixar la frase quan canvia l'oferta (verbs.gui.ts, cada fotograma). */
+export const clauOferta = () => {
+  const o = ofertaActual();
+  return o ? `${o.kind}:${o.id}:${o.verb}:${narrative.world.currentRoom()}` : '';
+};
 
 /**
  * El verb que farà el clic esquerre (o el toc) sobre la cosa de sota (`ui.verb.*`: «Obre», «Parla amb»), o '' si el

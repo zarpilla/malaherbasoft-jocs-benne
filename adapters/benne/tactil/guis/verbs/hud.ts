@@ -316,11 +316,14 @@ function pistaBotons(): { esq: string; dret: string; text: string } | null {
   let esq: string;
   let dret: string;
   if (hover.kind === 'item') {
-    // Els botons, com els fa tactil.script.ts: el dret, `queFaElTocObjecte` (l'acció, el menú o mirar); l'esquerre
-    // mira els objectes que es fan servir sols, i els altres els pren a la mà (el motor, amb el verb `toca`).
-    const toc = queFaElTocObjecte(narrative, target);
-    dret = toc.fa === 'accio' ? verbDe(toc.verb) : toc.fa === 'menu' ? tria : mira;
-    esq = objecteSol(narrative.content, target.id) ? mira : tx('ui.botons.usa', 'usa');
+    // Com a la sala (tactil.script.ts): l'esquerre mira; el dret pren l'objecte a la mà, o, si es fa servir sol, fa
+    // el que diu `queFaElTocObjecte` (l'acció, el menú o mirar).
+    esq = mira;
+    if (!objecteSol(narrative.content, target.id)) dret = tx('ui.botons.usa', 'usa');
+    else {
+      const toc = queFaElTocObjecte(narrative, target);
+      dret = toc.fa === 'accio' ? verbDe(toc.verb) : toc.fa === 'menu' ? tria : mira;
+    }
   } else {
     if (esSortida(narrative, target)) return null;
     const totes = accions(narrative, target);

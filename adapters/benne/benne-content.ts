@@ -15,7 +15,6 @@ import { dirname, join } from 'node:path';
 import type { DialogueLineDef, GameContent, InteractionDef, LocaleTable, RoomDef } from '@aventura/narrative-core';
 import { jocAdapterDir, type JocBenne } from './joc-benne.js';
 import { configuraTactil, dialegTauler, FES, menuDialeg, opcionsTactils, TACTIL_TEXTOS } from './tactil/index.js';
-import { objecteSol } from './tactil/runtime/accions.js';
 import { selectorIdioma } from './idioma.js';
 import { filaVolumVeus } from './volum-veus.js';
 
@@ -220,11 +219,9 @@ export function writeBenneContent(gameDir: string, content: GameContent, text: L
     if (!existsSync(path)) report.created.push(`inventory/${id}`);
     item.name = t(def.name, id);
     item.description = t(def.name, id);
-    // Interfície tàctil: els objectes que es fan servir sols (el plànol) no es prenen a la mà en tocar-los.
-    if (joc.tactil) {
-      if (objecteSol(content, id)) item.defaultVerb = FES;
-      else if (item.defaultVerb === FES) delete item.defaultVerb;
-    }
+    // Interfície tàctil: el clic esquerre (o el toc) sobre un objecte el decideix el runtime (tactil.script.ts), no el
+    // motor: amb el ratolí, el mira; amb el dit, el pren a la mà, o en fa l'acció si es fa servir sol (el plànol).
+    if (joc.tactil) item.defaultVerb = FES;
     writeJson(path, item);
   }
   // Full d'objectes provisional: es redibuixa mentre no hi hagi art de debò.

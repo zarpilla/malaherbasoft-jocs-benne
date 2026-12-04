@@ -8,10 +8,11 @@
  *  - Amb el ratolí, per defecte el clic esquerre mira i el dret fa (l'acció, o el menú si n'hi ha més d'una; sense
  *    mirar primer). Es pot girar a les opcions i a la targeta «Com es juga» (preferencies.ts: `esquerreFa`).
  *  - Mantenir premut (el dit o el botó esquerre): el menú d'accions, amb «Mira» i les accions que té la cosa ara.
- *  - Tocar un objecte de l'inventari: el pren a la mà (ho fa el motor: `toca` és un verb d'objecte). Llavors
- *    tocar una cosa el fa servir amb ella, o li dona si és un personatge. Tocar el mateix objecte o el terra, el deixa.
- *    Si l'objecte es fa servir sol (el contingut no el combina mai amb res: el plànol), el motor fa el seu
- *    `defaultVerb`, `fes` (el posa el sync), i tocar-lo en fa l'acció (`queFaElTocObjecte`).
+ *  - Un objecte de l'inventari: el sync li posa `defaultVerb` `fes`, i el toc (o el clic) arriba aquí en lloc de
+ *    prendre'l a la mà el motor. Amb el dit, el toc el pren a la mà; amb el ratolí, com a la sala: el botó que mira
+ *    el mira, i el que fa el pren a la mà. Llavors tocar una cosa el fa servir amb ella, o li dona si és un
+ *    personatge; tocar el mateix objecte o el terra, el deixa. Si l'objecte es fa servir sol (el contingut no el
+ *    combina mai amb res: el plànol), en lloc de prendre'l se'n fa l'acció (`queFaElTocObjecte`).
  *
  * Els clics arriben al pont compartit (`routeInteraction`, narrative.script.ts) i aquest encaminador (que registra
  * el bloc generat de globalScript.ts) se'ls queda; la interacció del JSON la fa `performInteraction`, com sempre.
@@ -27,7 +28,7 @@ import { routeTouch } from './tactil.script';
 /** Els dos verbs de la interfície (game-config.json, els posa adapters/benne/tactil/index.ts). */
 export const TOCA = 'toca';
 export const MENU = 'accions';
-/** El verb que fa tocar un objecte sol de l'inventari (el seu `defaultVerb`): en fa l'acció en lloc de prendre'l. */
+/** El verb del toc sobre un objecte de l'inventari (el seu `defaultVerb`): el decideix el runtime, no el motor. */
 export const FES = 'fes';
 
 // ─── Dit o ratolí, i el dit que ha obert el menú ─────────────────────────────

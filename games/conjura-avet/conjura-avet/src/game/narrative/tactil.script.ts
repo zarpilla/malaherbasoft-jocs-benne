@@ -7,10 +7,10 @@
 import { guis } from '@game';
 import { pointer } from '@benne/script';
 import type { FallbackTarget } from '@benne/script';
-import { fromBenne, narrative, targetFromBenne } from './narrative';
+import { fromBenne, narrative, nomLocalitzat, targetFromBenne } from './narrative';
 import { performInteraction } from './narrative.script';
-import { accions, esSortida, marcaMirat, potAnarALaMa, queFaElToc, verbAmbObjecte } from './accions';
-import { MENU, esClicDret, esDit, label, openMenu, setMenu, type Opcio } from './tactil';
+import { accions, esSortida, marcaMirat, objecteSol, potAnarALaMa, queFaElToc, verbAmbObjecte } from './accions';
+import { MENU, esClicDret, esDit, label, openMenu, setMenu, setOferta, type Opcio } from './tactil';
 import { esquerreMira } from './preferencies';
 
 /** Fa el que vol dir un clic de la interfície tàctil (vegeu tactil.ts). */
@@ -39,14 +39,31 @@ export function routeTouch(verb: string, target: FallbackTarget, item?: string) 
   else fesElToc(target);
 }
 
-/** El toc (o el clic que fa): mira primer amb el dit; després, l'acció, o el menú si n'hi ha més d'una. */
+/**
+ * El toc (o el clic que fa): mira primer amb el dit; després, l'acció, o el menú si n'hi ha més d'una. Un objecte de
+ * l'inventari que es combina amb altres coses es pren a la mà.
+ */
 function fesElToc(target: FallbackTarget) {
+  if (target.kind === 'item' && !objecteSol(narrative.content, fromBenne('items', target.id))) {
+    pointer.item = { id: target.id };
+    return;
+  }
   const toc = queFaElToc(narrative, targetFromBenne(target.kind, target.id), undefined, { mirarPrimer: esDit() });
   if (toc.fa === 'menu') {
     openActions(target);
     return;
   }
   doVerb(toc.fa === 'mira' ? 'look' : toc.verb, target);
+  // Amb el dit, el primer toc ha mirat: la frase de sota ofereix el que farà el toc següent (hud.ts).
+  if (toc.fa === 'mira' && esDit()) {
+    const despres = queFaElToc(narrative, targetFromBenne(target.kind, target.id), undefined, { mirarPrimer: true });
+    if (despres.fa !== 'mira') {
+      setOferta({
+        kind: target.kind, id: target.id, name: target.name ?? '', room: narrative.world.currentRoom() ?? null,
+        verb: despres.fa === 'accio' ? despres.verb : null,
+      });
+    }
+  }
 }
 
 /** Fa un verb sobre una cosa (si és mirar, apunta que ja s'ha mirat). */
@@ -67,7 +84,7 @@ export function openActions(target: FallbackTarget) {
   const totes = accions(narrative, targetFromBenne(target.kind, target.id));
   for (const a of totes) opcions.push({ text: label(a.verb), verb: a.verb });
   const on = pointer.screen;
-  setMenu({ target, titol: target.name, opcions, x: on.x, y: on.y });
+  setMenu({ target, titol: nomLocalitzat(targetFromBenne(target.kind, target.id), target.name), opcions, x: on.x, y: on.y });
   guis.accions.show();
 }
 

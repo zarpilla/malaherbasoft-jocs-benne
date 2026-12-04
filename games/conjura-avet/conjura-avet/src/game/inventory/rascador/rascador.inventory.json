@@ -7,5 +7,6 @@
     "aseprite": "shared"
   },
   "name": "el rascador",
-  "description": "el rascador"
+  "description": "el rascador",
+  "defaultVerb": "fes"
 }

@@ -9,7 +9,7 @@ import { pointer } from '@benne/script';
 import type { FallbackTarget } from '@benne/script';
 import { fromBenne, narrative, nomLocalitzat, targetFromBenne } from './narrative';
 import { performInteraction } from './narrative.script';
-import { accions, esSortida, marcaMirat, potAnarALaMa, queFaElToc, verbAmbObjecte } from './accions';
+import { accions, esSortida, marcaMirat, objecteSol, potAnarALaMa, queFaElToc, verbAmbObjecte } from './accions';
 import { MENU, esClicDret, esDit, label, openMenu, setMenu, setOferta, type Opcio } from './tactil';
 import { esquerreMira } from './preferencies';
 
@@ -39,8 +39,15 @@ export function routeTouch(verb: string, target: FallbackTarget, item?: string) 
   else fesElToc(target);
 }
 
-/** El toc (o el clic que fa): mira primer amb el dit; després, l'acció, o el menú si n'hi ha més d'una. */
+/**
+ * El toc (o el clic que fa): mira primer amb el dit; després, l'acció, o el menú si n'hi ha més d'una. Un objecte de
+ * l'inventari que es combina amb altres coses es pren a la mà.
+ */
 function fesElToc(target: FallbackTarget) {
+  if (target.kind === 'item' && !objecteSol(narrative.content, fromBenne('items', target.id))) {
+    pointer.item = { id: target.id };
+    return;
+  }
   const toc = queFaElToc(narrative, targetFromBenne(target.kind, target.id), undefined, { mirarPrimer: esDit() });
   if (toc.fa === 'menu') {
     openActions(target);
