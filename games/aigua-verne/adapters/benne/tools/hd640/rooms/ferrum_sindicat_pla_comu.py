@@ -12,8 +12,9 @@ import math
 
 from PIL import Image
 
+from hd.idioma import linies
 from hd.pix import Canvas, Light, W, H, hr, mix, B4
-from hd.rooms.comu import _diff, text, text_width
+from hd.rooms.comu import _diff, centra, text, text_width
 from hd.rooms.exterior import fbm
 from hd640.rooms.ferrum_comu import (
     RH, SMOG, SOOT, MORTAR, COB, COAL, IRONF, RUSTF, TIN, PLANKF, WHITEV, BLACKT, FIREF, GLOWF, CLOTH, REDP, HELM,
@@ -137,7 +138,8 @@ def cartells(cv):
     # VAGA GENERAL, amb el puny
     x0, y0 = 124, 34
     _poster(cv, x0, y0, 44, 62, REDP, 3.2, 21)
-    text(cv, 'VAGA', x0 + 14, y0 + 4, PAPERY, 5.0)
+    vaga, general = linies('VAGA', 'GENERAL')
+    text(cv, vaga, x0 + 14 + centra('VAGA', vaga), y0 + 4, PAPERY, 5.0)
     # el pic i el martell, creuats
     cx, cy = x0 + 22, y0 + 30
     for k in range(-15, 16):
@@ -151,12 +153,13 @@ def cartells(cv):
     for i in range(-4, 5):                                                                  # el cap del martell
         for w in range(-2, 3):
             cv.put(cx + 11 + i * 0.75 + w * 0.75, cy - 11 + i * 0.75 - w * 0.75, BLACKT, 1.0)
-    text(cv, 'GENERAL', x0 + 8, y0 + 50, PAPERY, 5.0)
+    text(cv, general, x0 + 8 + centra('GENERAL', general), y0 + 50, PAPERY, 5.0)
     # PA I AIGUA, groguenc, amb una gota
     x1, y1 = 176, 46
     _poster(cv, x1, y1, 36, 46, PAPERY, 4.0, 22)
-    qtext(cv, 'PA I', x1 + 9, y1 + 5, COAL, 1.0)
-    qtext(cv, 'AIGUA', x1 + 8, y1 + 12, COAL, 1.0)
+    pa, aigua = linies('PA I', 'AIGUA')
+    qtext(cv, pa, x1 + 9 + centra('PA I', pa), y1 + 5, COAL, 1.0)
+    qtext(cv, aigua, x1 + 8 + centra('AIGUA', aigua), y1 + 12, COAL, 1.0)
     cv.disc(x1 + 18, y1 + 32, 7, 8, BLUEV, lambda nx, ny: 2.8 - nx - ny * 0.6)
     cv.flat(x1 + 18, y1 + 22, BLUEV[2])
     cv.flat(x1 + 17, y1 + 23, BLUEV[2])
@@ -172,10 +175,9 @@ def cartells(cv):
     # LA FONERIA ES NOSTRA, estret
     x3, y3 = 186, 98
     _poster(cv, x3, y3, 34, 44, PAPERY, 3.4, 24)
-    text(cv, 'LA', x3 + 13, y3 + 6, REDP, 2.6)
-    text(cv, 'FONERIA', x3 + 3, y3 + 13, REDP, 2.6)
-    text(cv, 'ES', x3 + 13, y3 + 20, REDP, 2.6)
-    text(cv, 'NOSTRA', x3 + 5, y3 + 27, REDP, 2.6)
+    ca = ('LA', 'FONERIA', 'ES', 'NOSTRA')
+    for s, c, dx, dy in zip(linies(*ca), ca, (13, 3, 13, 5), (6, 13, 20, 27)):
+        text(cv, s, x3 + dx + centra(c, s), y3 + dy, REDP, 2.6)
     cv.rect(x3 + 4, y3 + 36, x3 + 29, y3 + 37, COAL, 1.4)
 
 

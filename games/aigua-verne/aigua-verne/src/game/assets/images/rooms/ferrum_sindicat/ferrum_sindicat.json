@@ -23,7 +23,7 @@
     },
     "ferrum_sindicat 1.aseprite": {
       "frame": {
-        "x": 1609,
+        "x": 1952,
         "y": 0,
         "w": 52,
         "h": 41
@@ -44,7 +44,7 @@
     },
     "ferrum_sindicat 2.aseprite": {
       "frame": {
-        "x": 1758,
+        "x": 2101,
         "y": 0,
         "w": 12,
         "h": 9
@@ -65,7 +65,7 @@
     },
     "ferrum_sindicat 3.aseprite": {
       "frame": {
-        "x": 1770,
+        "x": 2113,
         "y": 0,
         "w": 12,
         "h": 9
@@ -86,7 +86,7 @@
     },
     "ferrum_sindicat 4.aseprite": {
       "frame": {
-        "x": 1782,
+        "x": 2125,
         "y": 0,
         "w": 12,
         "h": 9
@@ -107,7 +107,7 @@
     },
     "ferrum_sindicat 5.aseprite": {
       "frame": {
-        "x": 1794,
+        "x": 2137,
         "y": 0,
         "w": 12,
         "h": 9
@@ -128,7 +128,7 @@
     },
     "ferrum_sindicat 6.aseprite": {
       "frame": {
-        "x": 1806,
+        "x": 2149,
         "y": 0,
         "w": 12,
         "h": 9
@@ -149,7 +149,7 @@
     },
     "ferrum_sindicat 7.aseprite": {
       "frame": {
-        "x": 1818,
+        "x": 2161,
         "y": 0,
         "w": 12,
         "h": 9
@@ -170,7 +170,7 @@
     },
     "ferrum_sindicat 8.aseprite": {
       "frame": {
-        "x": 1753,
+        "x": 2096,
         "y": 0,
         "w": 5,
         "h": 14
@@ -191,7 +191,7 @@
     },
     "ferrum_sindicat 9.aseprite": {
       "frame": {
-        "x": 1736,
+        "x": 2079,
         "y": 0,
         "w": 7,
         "h": 19
@@ -212,7 +212,7 @@
     },
     "ferrum_sindicat 10.aseprite": {
       "frame": {
-        "x": 1674,
+        "x": 2017,
         "y": 0,
         "w": 7,
         "h": 21
@@ -233,7 +233,7 @@
     },
     "ferrum_sindicat 11.aseprite": {
       "frame": {
-        "x": 1681,
+        "x": 2024,
         "y": 0,
         "w": 7,
         "h": 21
@@ -254,7 +254,7 @@
     },
     "ferrum_sindicat 12.aseprite": {
       "frame": {
-        "x": 1688,
+        "x": 2031,
         "y": 0,
         "w": 7,
         "h": 21
@@ -275,7 +275,7 @@
     },
     "ferrum_sindicat 13.aseprite": {
       "frame": {
-        "x": 1661,
+        "x": 2004,
         "y": 0,
         "w": 7,
         "h": 23
@@ -296,7 +296,7 @@
     },
     "ferrum_sindicat 14.aseprite": {
       "frame": {
-        "x": 1743,
+        "x": 2086,
         "y": 0,
         "w": 6,
         "h": 19
@@ -317,7 +317,7 @@
     },
     "ferrum_sindicat 15.aseprite": {
       "frame": {
-        "x": 1725,
+        "x": 2068,
         "y": 0,
         "w": 6,
         "h": 20
@@ -338,7 +338,7 @@
     },
     "ferrum_sindicat 16.aseprite": {
       "frame": {
-        "x": 1695,
+        "x": 2038,
         "y": 0,
         "w": 6,
         "h": 21
@@ -359,7 +359,7 @@
     },
     "ferrum_sindicat 17.aseprite": {
       "frame": {
-        "x": 1701,
+        "x": 2044,
         "y": 0,
         "w": 6,
         "h": 21
@@ -380,7 +380,7 @@
     },
     "ferrum_sindicat 18.aseprite": {
       "frame": {
-        "x": 1668,
+        "x": 2011,
         "y": 0,
         "w": 6,
         "h": 23
@@ -401,7 +401,7 @@
     },
     "ferrum_sindicat 19.aseprite": {
       "frame": {
-        "x": 1749,
+        "x": 2092,
         "y": 0,
         "w": 4,
         "h": 18
@@ -422,7 +422,7 @@
     },
     "ferrum_sindicat 20.aseprite": {
       "frame": {
-        "x": 1731,
+        "x": 2074,
         "y": 0,
         "w": 5,
         "h": 20
@@ -443,7 +443,7 @@
     },
     "ferrum_sindicat 21.aseprite": {
       "frame": {
-        "x": 1707,
+        "x": 2050,
         "y": 0,
         "w": 5,
         "h": 21
@@ -464,7 +464,7 @@
     },
     "ferrum_sindicat 22.aseprite": {
       "frame": {
-        "x": 1712,
+        "x": 2055,
         "y": 0,
         "w": 6,
         "h": 21
@@ -485,7 +485,7 @@
     },
     "ferrum_sindicat 23.aseprite": {
       "frame": {
-        "x": 1718,
+        "x": 2061,
         "y": 0,
         "w": 7,
         "h": 21
@@ -506,7 +506,7 @@
     },
     "ferrum_sindicat 24.aseprite": {
       "frame": {
-        "x": 1521,
+        "x": 1776,
         "y": 0,
         "w": 88,
         "h": 73
@@ -587,6 +587,69 @@
         "h": 360
       },
       "duration": 100
+    },
+    "ferrum_sindicat 28.aseprite": {
+      "frame": {
+        "x": 2173,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_sindicat 29.aseprite": {
+      "frame": {
+        "x": 1521,
+        "y": 0,
+        "w": 255,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 175,
+        "y": 20,
+        "w": 255,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "ferrum_sindicat 30.aseprite": {
+      "frame": {
+        "x": 1864,
+        "y": 0,
+        "w": 88,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 376,
+        "y": 97,
+        "w": 88,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -595,7 +658,7 @@
     "image": "ferrum_sindicat.png",
     "format": "RGBA8888",
     "size": {
-      "w": 1830,
+      "w": 2174,
       "h": 360
     },
     "scale": "1",
@@ -653,6 +716,27 @@
         "name": "davant",
         "from": 27,
         "to": 27,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 28,
+        "to": 28,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 29,
+        "to": 29,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_bagul_en",
+        "from": 30,
+        "to": 30,
         "direction": "forward",
         "color": "#000000ff"
       }

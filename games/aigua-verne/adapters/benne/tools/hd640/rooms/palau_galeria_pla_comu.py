@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
+from hd.idioma import t
 from hd.pix import Canvas, Light, mix
 from hd640.rooms.palau_comu import (MARB, ORP, CROM, AIGUA, ESPAI, STAR_W, lletres_c, terra2,
                                     diposit, columna, motllura, marc_or, vidre, aigua_aquari, peixos)
@@ -215,7 +216,8 @@ _GLIF_PLACA = {
 
 
 def _placa_text(cv, s, cx, y, col, k=2):
-    """Lletres de 5×5 ampliades ×k, centrades a `cx` (el rètol de l'aquari)."""
+    """Lletres de 5×5 ampliades ×k, centrades a `cx` (el rètol de l'aquari). `s` es tradueix (hd/idioma.py)."""
+    s = t(s)
     gs = [_GLIF_PLACA[ch].split() for ch in s]
     w = sum(len(g[0]) + 1 for g in gs) - 1
     x = cx - w * k // 2

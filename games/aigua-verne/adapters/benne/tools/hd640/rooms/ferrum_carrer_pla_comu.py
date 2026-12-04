@@ -18,7 +18,8 @@ import math
 from PIL import Image
 
 from hd.pix import Canvas, Light, W, H, hr, mix, B4
-from hd.rooms.comu import _diff, text, text_width
+from hd.idioma import t as tradueix
+from hd.rooms.comu import _diff, centra, text, text_width
 from hd.rooms.exterior import fbm
 from hd640.rooms.ferrum_comu import (
     RH, SMOG, HAZE, SLAGF, SOOT, MORTAR, COB, COAL, IRONF, RUSTF, TIN, PLANKF, WHITEV, BLUEV, REDV, BLACKT, LED,
@@ -183,7 +184,7 @@ def sindicat(cv):
         for y in range(int(py0 + sag), int(py0 + sag + 10)):
             if not (x > px0 + 26 and y > py0 + sag + 6):                                # estripada
                 cv.put(x, y, CLOTH, 3.0 + (fbm(x / 5, y / 4, 8) - 0.5) * 1.2 - (0.6 if (x - px0) % 11 == 0 else 0))
-    text(cv, 'VAGA', px0 + 9, py0 + 3, REDP, 2.4)
+    text(cv, 'VAGA', px0 + 9 + centra('VAGA', tradueix('VAGA', pinta=False)), py0 + 3, REDP, 2.4)
     # el canaló de baixada
     cv.rect(x1 - 4, top + 2, x1 - 2, BASE - 2, IRONF, lambda x, y: 3.0 - (x - x1 + 4) * 0.6 +
             (1.0 if (y - top) % 22 == 0 else 0))

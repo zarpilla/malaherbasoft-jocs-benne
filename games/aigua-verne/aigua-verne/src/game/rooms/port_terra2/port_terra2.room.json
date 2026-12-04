@@ -398,6 +398,10 @@
         "pols": {
           "loop": true,
           "frameDuration": 110
+        },
+        "pols_en": {
+          "loop": true,
+          "frameDuration": 110
         }
       }
     },
@@ -532,7 +536,8 @@
       "alpha": 1,
       "clickable": false,
       "animations": {
-        "davant_pal": {}
+        "davant_pal": {},
+        "davant_pal_en": {}
       },
       "zIndex": 36,
       "baseline": 222
@@ -573,6 +578,15 @@
         "enlaira": {
           "loop": false,
           "frameDuration": 80
+        },
+        "enlairament_en": {},
+        "tus_en": {
+          "loop": true,
+          "frameDuration": 70
+        },
+        "enlaira_en": {
+          "loop": false,
+          "frameDuration": 80
         }
       },
       "zIndex": 41,
@@ -580,6 +594,18 @@
       "alpha": 1,
       "clickable": false,
       "baseline": 999
+    },
+    {
+      "id": "retols",
+      "tag": "retols",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "retols": {},
+        "retols_en": {}
+      }
     }
   ],
   "characters": [

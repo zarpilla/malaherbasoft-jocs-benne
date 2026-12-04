@@ -6,6 +6,7 @@ import functools
 import math
 
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
+from hd.idioma import linies
 from hd.pix import Canvas, Light, hr, mix
 from hd.rooms.arenga import box, bolt, vpipe, hpipe
 from hd640.rooms.palau_comu import (GRIS, CROM, BLANC, BLAU, TURQ, VERMELL, VERD, LED, ORP, NEGRE, MARB, RH, _diff,
@@ -316,8 +317,9 @@ def tub_reserva(cv):
     for y in (CEIL_Y + 6, 140, FLOOR_Y - 12):
         cv.rect(px - 17, y, px + 17, y + 4, CROM, lambda x, yy: 4.6 + (1.0 if yy == y else -0.6))
     gota(cv, px, 112, 14, lit=1)
-    lletres_c(cv, 'RESERVA', px, 122, (30, 50, 110))
-    lletres_c(cv, 'PRIVADA', px, 128, (30, 50, 110))
+    a, b = linies('RESERVA', 'PRIVADA')
+    lletres_c(cv, a, px, 122, (30, 50, 110))
+    lletres_c(cv, b, px, 128, (30, 50, 110))
     # la vàlvula que va de la palanca al tub
     hpipe(cv, 548, px - 15, LEVER[1] + 30, 4, CROM, 4.2)
 

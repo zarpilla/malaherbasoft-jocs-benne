@@ -23,7 +23,7 @@
     },
     "palau_control 1.aseprite": {
       "frame": {
-        "x": 1505,
+        "x": 2061,
         "y": 0,
         "w": 9,
         "h": 43
@@ -44,7 +44,7 @@
     },
     "palau_control 2.aseprite": {
       "frame": {
-        "x": 1493,
+        "x": 2049,
         "y": 0,
         "w": 12,
         "h": 47
@@ -65,7 +65,7 @@
     },
     "palau_control 3.aseprite": {
       "frame": {
-        "x": 1477,
+        "x": 2033,
         "y": 0,
         "w": 16,
         "h": 53
@@ -86,7 +86,7 @@
     },
     "palau_control 4.aseprite": {
       "frame": {
-        "x": 1452,
+        "x": 2008,
         "y": 0,
         "w": 25,
         "h": 73
@@ -107,7 +107,7 @@
     },
     "palau_control 5.aseprite": {
       "frame": {
-        "x": 1514,
+        "x": 2070,
         "y": 0,
         "w": 65,
         "h": 41
@@ -128,7 +128,7 @@
     },
     "palau_control 6.aseprite": {
       "frame": {
-        "x": 1579,
+        "x": 2135,
         "y": 0,
         "w": 9,
         "h": 9
@@ -149,7 +149,7 @@
     },
     "palau_control 7.aseprite": {
       "frame": {
-        "x": 1579,
+        "x": 2135,
         "y": 0,
         "w": 9,
         "h": 9
@@ -170,7 +170,7 @@
     },
     "palau_control 8.aseprite": {
       "frame": {
-        "x": 1579,
+        "x": 2135,
         "y": 0,
         "w": 9,
         "h": 9
@@ -191,7 +191,7 @@
     },
     "palau_control 9.aseprite": {
       "frame": {
-        "x": 1579,
+        "x": 2135,
         "y": 0,
         "w": 9,
         "h": 9
@@ -212,7 +212,7 @@
     },
     "palau_control 10.aseprite": {
       "frame": {
-        "x": 1579,
+        "x": 2135,
         "y": 0,
         "w": 9,
         "h": 9
@@ -233,7 +233,7 @@
     },
     "palau_control 11.aseprite": {
       "frame": {
-        "x": 1579,
+        "x": 2135,
         "y": 0,
         "w": 9,
         "h": 9
@@ -254,7 +254,7 @@
     },
     "palau_control 12.aseprite": {
       "frame": {
-        "x": 1588,
+        "x": 2144,
         "y": 0,
         "w": 6,
         "h": 9
@@ -275,7 +275,7 @@
     },
     "palau_control 13.aseprite": {
       "frame": {
-        "x": 1588,
+        "x": 2144,
         "y": 0,
         "w": 6,
         "h": 9
@@ -296,7 +296,7 @@
     },
     "palau_control 14.aseprite": {
       "frame": {
-        "x": 1588,
+        "x": 2144,
         "y": 0,
         "w": 6,
         "h": 9
@@ -317,7 +317,7 @@
     },
     "palau_control 15.aseprite": {
       "frame": {
-        "x": 1588,
+        "x": 2144,
         "y": 0,
         "w": 6,
         "h": 9
@@ -338,7 +338,7 @@
     },
     "palau_control 16.aseprite": {
       "frame": {
-        "x": 1588,
+        "x": 2144,
         "y": 0,
         "w": 6,
         "h": 9
@@ -359,7 +359,7 @@
     },
     "palau_control 17.aseprite": {
       "frame": {
-        "x": 1588,
+        "x": 2144,
         "y": 0,
         "w": 6,
         "h": 9
@@ -380,7 +380,7 @@
     },
     "palau_control 18.aseprite": {
       "frame": {
-        "x": 1353,
+        "x": 1426,
         "y": 0,
         "w": 99,
         "h": 141
@@ -422,7 +422,7 @@
     },
     "palau_control 20.aseprite": {
       "frame": {
-        "x": 713,
+        "x": 786,
         "y": 0,
         "w": 640,
         "h": 163
@@ -440,6 +440,90 @@
         "h": 360
       },
       "duration": 100
+    },
+    "palau_control 21.aseprite": {
+      "frame": {
+        "x": 2150,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_control 22.aseprite": {
+      "frame": {
+        "x": 1624,
+        "y": 0,
+        "w": 384,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 179,
+        "y": 81,
+        "w": 384,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_control 23.aseprite": {
+      "frame": {
+        "x": 1525,
+        "y": 0,
+        "w": 99,
+        "h": 141
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 474,
+        "y": 73,
+        "w": 99,
+        "h": 141
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_control 24.aseprite": {
+      "frame": {
+        "x": 713,
+        "y": 0,
+        "w": 73,
+        "h": 234
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 415,
+        "y": 0,
+        "w": 73,
+        "h": 234
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -448,7 +532,7 @@
     "image": "palau_control.png",
     "format": "RGBA8888",
     "size": {
-      "w": 1594,
+      "w": 2151,
       "h": 360
     },
     "scale": "1",
@@ -520,6 +604,34 @@
         "name": "davant",
         "from": 20,
         "to": 20,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 21,
+        "to": 21,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 22,
+        "to": 22,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_armari_en",
+        "from": 23,
+        "to": 23,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_tub_en",
+        "from": 24,
+        "to": 24,
         "direction": "forward",
         "color": "#000000ff"
       }

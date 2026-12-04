@@ -133,7 +133,7 @@ def _code_key(name):
     import hashlib
     tools = HERE.parent
     files = [HERE / 'pix.py', tools / 'hd640' / '__init__.py', tools / 'hd640' / 'llum.py',
-             tools / 'hd1280' / 'canvas2x.py', HERE / 'rooms' / 'comu.py'] + sorted(_deps(name))
+             tools / 'hd1280' / 'canvas2x.py', HERE / 'rooms' / 'comu.py', HERE / 'idioma.py'] + sorted(_deps(name))
     h = hashlib.sha256()
     for f in files:
         if f.exists():
@@ -158,17 +158,30 @@ def _deps(name):
     return seen
 
 
+def _cache_prefix(name):
+    """Cada idioma de l'art té la seva memòria cau (hd/idioma.py): `<sala>-<clau>` en català, `<sala>.en-<clau>`..."""
+    from hd.idioma import IDIOMA
+    return name if IDIOMA == 'ca' else f'{name}.{IDIOMA}'
+
+
 def render_anims(name):
-    """→ {id: (fotogrames RGBA, durada de cada fotograma en ms)} (amb memòria cau)."""
-    d = CACHE / f'{name}-{_code_key(name)}'
+    """→ {id: (fotogrames RGBA, durada de cada fotograma en ms)} (amb memòria cau). Les cadenes de text que hi
+    surten queden a hd.idioma.VISTES, també quan vénen de la memòria cau."""
+    from hd import idioma
+    d = CACHE / f'{_cache_prefix(name)}-{_code_key(name)}'
     meta = d / 'anims.json'
     if meta.exists():
         info = json.loads(meta.read_text())
+        idioma.VISTES.update(info.pop('$cadenes', []))
         return {aid: ([Image.open(d / f'{aid}_{i}.png').convert('RGBA') for i in range(a['n'])], a['ms'])
                 for aid, a in info.items()}
+    abans = set(idioma.VISTES)
+    idioma.VISTES.clear()
     anims = _render_anims(name)
+    cadenes = sorted(idioma.VISTES)
+    idioma.VISTES.update(abans)
     if anims:
-        for old in CACHE.glob(f'{name}-*'):
+        for old in CACHE.glob(f'{_cache_prefix(name)}-*'):
             for f in old.iterdir():
                 f.unlink()
             old.rmdir()
@@ -176,7 +189,8 @@ def render_anims(name):
         for aid, (frames, ms) in anims.items():
             for i, f in enumerate(frames):
                 f.save(d / f'{aid}_{i}.png')
-        meta.write_text(json.dumps({aid: {'n': len(fr), 'ms': ms} for aid, (fr, ms) in anims.items()}))
+        info = {aid: {'n': len(fr), 'ms': ms} for aid, (fr, ms) in anims.items()}
+        meta.write_text(json.dumps({**info, '$cadenes': cadenes}))
     return anims
 
 

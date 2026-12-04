@@ -499,7 +499,8 @@
       "id": "barril",
       "tag": "barril",
       "animations": {
-        "barril": {}
+        "barril": {},
+        "barril_en": {}
       },
       "zIndex": 3,
       "visible": true,

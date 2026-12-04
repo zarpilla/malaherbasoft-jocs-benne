@@ -1154,6 +1154,48 @@
         "h": 360
       },
       "duration": 100
+    },
+    "granja_graner 55.aseprite": {
+      "frame": {
+        "x": 2825,
+        "y": 853,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "granja_graner 56.aseprite": {
+      "frame": {
+        "x": 2795,
+        "y": 853,
+        "w": 30,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 122,
+        "y": 23,
+        "w": 30,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -1220,6 +1262,20 @@
         "name": "davant",
         "from": 54,
         "to": 54,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 55,
+        "to": 55,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 56,
+        "to": 56,
         "direction": "forward",
         "color": "#000000ff"
       }

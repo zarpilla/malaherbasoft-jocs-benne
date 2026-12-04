@@ -1,7 +1,7 @@
 """Rètols petits que es llegeixen: escrits a la mida de la pantalla, un cop dibuixada la sala, seguint el pendent de la
 paret (projectar la textura d'una lletra de 5 px la fa malbé)."""
 from hd.pix import Canvas
-from hd.rooms.comu import text, text_width
+from hd.rooms.comu import _width, text, text_width
 
 
 def retol(cv, cam, s, C, d=(1, 0, 0), col=(30, 30, 40), fons=None, marge=3, alt=8, dy=0):
@@ -13,9 +13,12 @@ def retol(cv, cam, s, C, d=(1, 0, 0), col=(30, 30, 40), fons=None, marge=3, alt=
     w = text_width(s)
     x0 = round(u - w / 2)
     if fons:
-        for x in range(-marge, w + marge):
+        # (la placa, com a mínim de l'amplada del text en català: en un altre idioma tapa el mateix)
+        wp = max(w, _width(s))
+        xp = round(u - wp / 2)
+        for x in range(-marge, wp + marge):
             for y in range(alt + 1):
-                cv.flat(x0 + x, round(v - alt / 2 + (x - w / 2) * m) + y + dy, fons)
+                cv.flat(xp + x, round(v - alt / 2 + (x - wp / 2) * m) + y + dy, fons)
     t = Canvas(w + 4, 14, transparent=True)
     text(t, s, 0, 4, None, 0, flat=(255, 255, 255))
     P = t.img.load()

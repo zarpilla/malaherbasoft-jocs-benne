@@ -26,6 +26,7 @@ import math
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
 from PIL import Image
 
+from hd.idioma import linies
 from hd.pix import Canvas, Light, W, H, hr
 from hd.rooms.comu import _diff
 from hd.rooms.exterior import fbm
@@ -344,8 +345,9 @@ def _tub_vertical(e, sid, tx, tz, r):
 def _rotul_tub():
     cv = Canvas(28, 34, transparent=True)
     gota(cv, 14, 8, 14, lit=0)
-    lletres_c(cv, 'RESERVA', 14, 18, (30, 50, 110))
-    lletres_c(cv, 'PRIVADA', 14, 25, (30, 50, 110))
+    a, b = linies('RESERVA', 'PRIVADA')
+    lletres_c(cv, a, 14, 18, (30, 50, 110))
+    lletres_c(cv, b, 14, 25, (30, 50, 110))
     return cv.img
 
 

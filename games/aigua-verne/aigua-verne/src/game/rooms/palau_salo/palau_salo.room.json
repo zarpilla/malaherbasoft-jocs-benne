@@ -368,7 +368,8 @@
       "id": "grafic_112",
       "tag": "grafic_112",
       "animations": {
-        "grafic_112": {}
+        "grafic_112": {},
+        "grafic_112_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -477,7 +478,8 @@
       "id": "grafic_t2",
       "tag": "grafic_t2",
       "animations": {
-        "grafic_t2": {}
+        "grafic_t2": {},
+        "grafic_t2_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -488,7 +490,8 @@
       "id": "grafic_ferrum",
       "tag": "grafic_ferrum",
       "animations": {
-        "grafic_ferrum": {}
+        "grafic_ferrum": {},
+        "grafic_ferrum_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -499,7 +502,8 @@
       "id": "grafic_aqua",
       "tag": "grafic_aqua",
       "animations": {
-        "grafic_aqua": {}
+        "grafic_aqua": {},
+        "grafic_aqua_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -510,7 +514,8 @@
       "id": "grafic_t2_ferrum",
       "tag": "grafic_t2_ferrum",
       "animations": {
-        "grafic_t2_ferrum": {}
+        "grafic_t2_ferrum": {},
+        "grafic_t2_ferrum_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -521,7 +526,8 @@
       "id": "grafic_t2_aqua",
       "tag": "grafic_t2_aqua",
       "animations": {
-        "grafic_t2_aqua": {}
+        "grafic_t2_aqua": {},
+        "grafic_t2_aqua_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -532,7 +538,8 @@
       "id": "grafic_ferrum_t2",
       "tag": "grafic_ferrum_t2",
       "animations": {
-        "grafic_ferrum_t2": {}
+        "grafic_ferrum_t2": {},
+        "grafic_ferrum_t2_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -543,7 +550,8 @@
       "id": "grafic_ferrum_aqua",
       "tag": "grafic_ferrum_aqua",
       "animations": {
-        "grafic_ferrum_aqua": {}
+        "grafic_ferrum_aqua": {},
+        "grafic_ferrum_aqua_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -554,7 +562,8 @@
       "id": "grafic_aqua_t2",
       "tag": "grafic_aqua_t2",
       "animations": {
-        "grafic_aqua_t2": {}
+        "grafic_aqua_t2": {},
+        "grafic_aqua_t2_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -565,7 +574,8 @@
       "id": "grafic_aqua_ferrum",
       "tag": "grafic_aqua_ferrum",
       "animations": {
-        "grafic_aqua_ferrum": {}
+        "grafic_aqua_ferrum": {},
+        "grafic_aqua_ferrum_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -576,7 +586,8 @@
       "id": "grafic_t2_ferrum_aqua",
       "tag": "grafic_t2_ferrum_aqua",
       "animations": {
-        "grafic_t2_ferrum_aqua": {}
+        "grafic_t2_ferrum_aqua": {},
+        "grafic_t2_ferrum_aqua_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -587,7 +598,8 @@
       "id": "grafic_t2_ferrum_aqua_reserva",
       "tag": "grafic_t2_ferrum_aqua_reserva",
       "animations": {
-        "grafic_t2_ferrum_aqua_reserva": {}
+        "grafic_t2_ferrum_aqua_reserva": {},
+        "grafic_t2_ferrum_aqua_reserva_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -598,7 +610,8 @@
       "id": "grafic_t2_aqua_ferrum",
       "tag": "grafic_t2_aqua_ferrum",
       "animations": {
-        "grafic_t2_aqua_ferrum": {}
+        "grafic_t2_aqua_ferrum": {},
+        "grafic_t2_aqua_ferrum_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -609,7 +622,8 @@
       "id": "grafic_t2_aqua_ferrum_reserva",
       "tag": "grafic_t2_aqua_ferrum_reserva",
       "animations": {
-        "grafic_t2_aqua_ferrum_reserva": {}
+        "grafic_t2_aqua_ferrum_reserva": {},
+        "grafic_t2_aqua_ferrum_reserva_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -620,7 +634,8 @@
       "id": "grafic_ferrum_t2_aqua",
       "tag": "grafic_ferrum_t2_aqua",
       "animations": {
-        "grafic_ferrum_t2_aqua": {}
+        "grafic_ferrum_t2_aqua": {},
+        "grafic_ferrum_t2_aqua_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -631,7 +646,8 @@
       "id": "grafic_ferrum_t2_aqua_reserva",
       "tag": "grafic_ferrum_t2_aqua_reserva",
       "animations": {
-        "grafic_ferrum_t2_aqua_reserva": {}
+        "grafic_ferrum_t2_aqua_reserva": {},
+        "grafic_ferrum_t2_aqua_reserva_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -642,7 +658,8 @@
       "id": "grafic_ferrum_aqua_t2",
       "tag": "grafic_ferrum_aqua_t2",
       "animations": {
-        "grafic_ferrum_aqua_t2": {}
+        "grafic_ferrum_aqua_t2": {},
+        "grafic_ferrum_aqua_t2_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -653,7 +670,8 @@
       "id": "grafic_ferrum_aqua_t2_reserva",
       "tag": "grafic_ferrum_aqua_t2_reserva",
       "animations": {
-        "grafic_ferrum_aqua_t2_reserva": {}
+        "grafic_ferrum_aqua_t2_reserva": {},
+        "grafic_ferrum_aqua_t2_reserva_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -664,7 +682,8 @@
       "id": "grafic_aqua_t2_ferrum",
       "tag": "grafic_aqua_t2_ferrum",
       "animations": {
-        "grafic_aqua_t2_ferrum": {}
+        "grafic_aqua_t2_ferrum": {},
+        "grafic_aqua_t2_ferrum_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -675,7 +694,8 @@
       "id": "grafic_aqua_t2_ferrum_reserva",
       "tag": "grafic_aqua_t2_ferrum_reserva",
       "animations": {
-        "grafic_aqua_t2_ferrum_reserva": {}
+        "grafic_aqua_t2_ferrum_reserva": {},
+        "grafic_aqua_t2_ferrum_reserva_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -686,7 +706,8 @@
       "id": "grafic_aqua_ferrum_t2",
       "tag": "grafic_aqua_ferrum_t2",
       "animations": {
-        "grafic_aqua_ferrum_t2": {}
+        "grafic_aqua_ferrum_t2": {},
+        "grafic_aqua_ferrum_t2_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -697,12 +718,25 @@
       "id": "grafic_aqua_ferrum_t2_reserva",
       "tag": "grafic_aqua_ferrum_t2_reserva",
       "animations": {
-        "grafic_aqua_ferrum_t2_reserva": {}
+        "grafic_aqua_ferrum_t2_reserva": {},
+        "grafic_aqua_ferrum_t2_reserva_en": {}
       },
       "zIndex": 4,
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "retols",
+      "tag": "retols",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "retols": {},
+        "retols_en": {}
+      }
     }
   ],
   "characters": [

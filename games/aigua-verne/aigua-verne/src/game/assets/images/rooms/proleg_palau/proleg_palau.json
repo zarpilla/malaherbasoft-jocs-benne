@@ -23,7 +23,7 @@
     },
     "proleg_palau 1.aseprite": {
       "frame": {
-        "x": 312,
+        "x": 609,
         "y": 360,
         "w": 55,
         "h": 23
@@ -44,7 +44,7 @@
     },
     "proleg_palau 2.aseprite": {
       "frame": {
-        "x": 367,
+        "x": 664,
         "y": 360,
         "w": 55,
         "h": 23
@@ -86,7 +86,7 @@
     },
     "proleg_palau 4.aseprite": {
       "frame": {
-        "x": 631,
+        "x": 969,
         "y": 360,
         "w": 1,
         "h": 1
@@ -107,8 +107,8 @@
     },
     "proleg_palau 5.aseprite": {
       "frame": {
-        "x": 3782,
-        "y": 0,
+        "x": 151,
+        "y": 360,
         "w": 50,
         "h": 71
       },
@@ -128,8 +128,8 @@
     },
     "proleg_palau 6.aseprite": {
       "frame": {
-        "x": 3732,
-        "y": 0,
+        "x": 101,
+        "y": 360,
         "w": 50,
         "h": 72
       },
@@ -149,8 +149,8 @@
     },
     "proleg_palau 7.aseprite": {
       "frame": {
-        "x": 3631,
-        "y": 0,
+        "x": 0,
+        "y": 360,
         "w": 51,
         "h": 73
       },
@@ -170,8 +170,8 @@
     },
     "proleg_palau 8.aseprite": {
       "frame": {
-        "x": 3682,
-        "y": 0,
+        "x": 51,
+        "y": 360,
         "w": 50,
         "h": 73
       },
@@ -191,7 +191,7 @@
     },
     "proleg_palau 9.aseprite": {
       "frame": {
-        "x": 3328,
+        "x": 3760,
         "y": 0,
         "w": 50,
         "h": 74
@@ -212,7 +212,7 @@
     },
     "proleg_palau 10.aseprite": {
       "frame": {
-        "x": 2824,
+        "x": 3256,
         "y": 0,
         "w": 50,
         "h": 75
@@ -233,7 +233,7 @@
     },
     "proleg_palau 11.aseprite": {
       "frame": {
-        "x": 2874,
+        "x": 3306,
         "y": 0,
         "w": 50,
         "h": 75
@@ -254,7 +254,7 @@
     },
     "proleg_palau 12.aseprite": {
       "frame": {
-        "x": 2924,
+        "x": 3356,
         "y": 0,
         "w": 50,
         "h": 75
@@ -275,7 +275,7 @@
     },
     "proleg_palau 13.aseprite": {
       "frame": {
-        "x": 2974,
+        "x": 3406,
         "y": 0,
         "w": 50,
         "h": 75
@@ -296,7 +296,7 @@
     },
     "proleg_palau 14.aseprite": {
       "frame": {
-        "x": 3024,
+        "x": 3456,
         "y": 0,
         "w": 50,
         "h": 75
@@ -317,7 +317,7 @@
     },
     "proleg_palau 15.aseprite": {
       "frame": {
-        "x": 3074,
+        "x": 3506,
         "y": 0,
         "w": 51,
         "h": 75
@@ -338,7 +338,7 @@
     },
     "proleg_palau 16.aseprite": {
       "frame": {
-        "x": 3125,
+        "x": 3557,
         "y": 0,
         "w": 51,
         "h": 75
@@ -359,7 +359,7 @@
     },
     "proleg_palau 17.aseprite": {
       "frame": {
-        "x": 2605,
+        "x": 2870,
         "y": 0,
         "w": 52,
         "h": 78
@@ -380,7 +380,7 @@
     },
     "proleg_palau 18.aseprite": {
       "frame": {
-        "x": 2321,
+        "x": 2586,
         "y": 0,
         "w": 50,
         "h": 81
@@ -401,7 +401,7 @@
     },
     "proleg_palau 19.aseprite": {
       "frame": {
-        "x": 3176,
+        "x": 3608,
         "y": 0,
         "w": 51,
         "h": 75
@@ -422,7 +422,7 @@
     },
     "proleg_palau 20.aseprite": {
       "frame": {
-        "x": 3227,
+        "x": 3659,
         "y": 0,
         "w": 51,
         "h": 75
@@ -443,7 +443,7 @@
     },
     "proleg_palau 21.aseprite": {
       "frame": {
-        "x": 3278,
+        "x": 3710,
         "y": 0,
         "w": 50,
         "h": 75
@@ -464,7 +464,7 @@
     },
     "proleg_palau 22.aseprite": {
       "frame": {
-        "x": 3378,
+        "x": 3810,
         "y": 0,
         "w": 50,
         "h": 74
@@ -485,7 +485,7 @@
     },
     "proleg_palau 23.aseprite": {
       "frame": {
-        "x": 3428,
+        "x": 3860,
         "y": 0,
         "w": 50,
         "h": 74
@@ -506,7 +506,7 @@
     },
     "proleg_palau 24.aseprite": {
       "frame": {
-        "x": 3478,
+        "x": 3910,
         "y": 0,
         "w": 50,
         "h": 74
@@ -527,7 +527,7 @@
     },
     "proleg_palau 25.aseprite": {
       "frame": {
-        "x": 3528,
+        "x": 3960,
         "y": 0,
         "w": 51,
         "h": 74
@@ -548,7 +548,7 @@
     },
     "proleg_palau 26.aseprite": {
       "frame": {
-        "x": 3579,
+        "x": 4011,
         "y": 0,
         "w": 52,
         "h": 74
@@ -569,8 +569,8 @@
     },
     "proleg_palau 27.aseprite": {
       "frame": {
-        "x": 3832,
-        "y": 0,
+        "x": 201,
+        "y": 360,
         "w": 50,
         "h": 70
       },
@@ -590,7 +590,7 @@
     },
     "proleg_palau 28.aseprite": {
       "frame": {
-        "x": 1243,
+        "x": 1508,
         "y": 0,
         "w": 147,
         "h": 131
@@ -611,7 +611,7 @@
     },
     "proleg_palau 29.aseprite": {
       "frame": {
-        "x": 982,
+        "x": 1247,
         "y": 0,
         "w": 261,
         "h": 135
@@ -632,7 +632,7 @@
     },
     "proleg_palau 30.aseprite": {
       "frame": {
-        "x": 1751,
+        "x": 2016,
         "y": 0,
         "w": 290,
         "h": 100
@@ -653,7 +653,7 @@
     },
     "proleg_palau 31.aseprite": {
       "frame": {
-        "x": 2371,
+        "x": 2636,
         "y": 0,
         "w": 234,
         "h": 79
@@ -674,7 +674,7 @@
     },
     "proleg_palau 32.aseprite": {
       "frame": {
-        "x": 1390,
+        "x": 1655,
         "y": 0,
         "w": 361,
         "h": 112
@@ -695,7 +695,7 @@
     },
     "proleg_palau 33.aseprite": {
       "frame": {
-        "x": 2041,
+        "x": 2306,
         "y": 0,
         "w": 280,
         "h": 95
@@ -716,7 +716,7 @@
     },
     "proleg_palau 34.aseprite": {
       "frame": {
-        "x": 0,
+        "x": 297,
         "y": 360,
         "w": 312,
         "h": 38
@@ -737,8 +737,8 @@
     },
     "proleg_palau 35.aseprite": {
       "frame": {
-        "x": 3882,
-        "y": 0,
+        "x": 251,
+        "y": 360,
         "w": 46,
         "h": 50
       },
@@ -758,7 +758,7 @@
     },
     "proleg_palau 36.aseprite": {
       "frame": {
-        "x": 422,
+        "x": 719,
         "y": 360,
         "w": 200,
         "h": 22
@@ -779,7 +779,7 @@
     },
     "proleg_palau 37.aseprite": {
       "frame": {
-        "x": 622,
+        "x": 919,
         "y": 360,
         "w": 9,
         "h": 9
@@ -800,7 +800,7 @@
     },
     "proleg_palau 38.aseprite": {
       "frame": {
-        "x": 2657,
+        "x": 2922,
         "y": 0,
         "w": 167,
         "h": 76
@@ -839,6 +839,90 @@
         "h": 360
       },
       "duration": 100
+    },
+    "proleg_palau 40.aseprite": {
+      "frame": {
+        "x": 969,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "proleg_palau 41.aseprite": {
+      "frame": {
+        "x": 928,
+        "y": 360,
+        "w": 41,
+        "h": 5
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 317,
+        "y": 210,
+        "w": 41,
+        "h": 5
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "proleg_palau 42.aseprite": {
+      "frame": {
+        "x": 982,
+        "y": 0,
+        "w": 265,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 152,
+        "y": 64,
+        "w": 265,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "proleg_palau 43.aseprite": {
+      "frame": {
+        "x": 3089,
+        "y": 0,
+        "w": 167,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 251,
+        "y": 151,
+        "w": 167,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -847,8 +931,8 @@
     "image": "proleg_palau.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3928,
-      "h": 398
+      "w": 4063,
+      "h": 433
     },
     "scale": "1",
     "frameTags": [
@@ -905,6 +989,34 @@
         "name": "davant_camera",
         "from": 39,
         "to": 39,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 40,
+        "to": 40,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 41,
+        "to": 41,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "focus_apagat_en",
+        "from": 42,
+        "to": 42,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_en",
+        "from": 43,
+        "to": 43,
         "direction": "forward",
         "color": "#000000ff"
       }

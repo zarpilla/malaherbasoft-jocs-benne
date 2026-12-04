@@ -310,8 +310,11 @@ export function routeInteraction(verb: string, target: FallbackTarget, item?: st
 /** Quanta estona es veu oberta una porta abans de passar-hi. */
 const PORTA_OBERTA_S = 0.35
 
-/** Fa la interacció del JSON: hi va caminant, s'hi gira, i el nucli la resol. */
-export function performInteraction(verb: string, target: FallbackTarget, item?: string) {
+/**
+ * Fa la interacció del JSON: hi va caminant, s'hi gira, i el nucli la resol. Amb `senseCaminar` no hi va: el doble
+ * clic a una sortida canvia de sala de seguida (tasca 299, vegeu tactil.script.ts).
+ */
+export function performInteraction(verb: string, target: FallbackTarget, item?: string, senseCaminar = false) {
   // Un objecte amb ell mateix («Usa el llapis amb el llapis») no és cap combinació: el deixa anar (tasca 326).
   if (item !== undefined && target.kind === 'item' && target.id === item) {
     pointer.item = null
@@ -325,7 +328,7 @@ export function performInteraction(verb: string, target: FallbackTarget, item?: 
   // aventures clàssiques. Ha de ser el primer pas: així, si el jugador clica una altra cosa pel camí,
   // el motor atura aquesta acció i fa la nova. (`walkToClicked` no serveix: als fallbacks no hi ha clic.)
   // A una cinemàtica amb coses per tocar (la carta de navegació) no hi ha ningú que hi vagi.
-  if (target.kind !== 'item' && !isClickableCutscene(narrative.world.currentRoom())) {
+  if (target.kind !== 'item' && !senseCaminar && !isClickableCutscene(narrative.world.currentRoom())) {
     // Qui fa ronda s'atura mentre la protagonista hi va (vegeu `patrol`).
     approaching = target.kind === 'character' ? { id: fromBenne('characters', target.id), until: Date.now() + APROPANT_MAX_MS } : null
     player.walkTo(target.id)

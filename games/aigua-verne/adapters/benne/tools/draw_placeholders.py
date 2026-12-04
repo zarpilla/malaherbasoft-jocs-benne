@@ -294,6 +294,8 @@ def draw_designed(dir_: Path, game_dir: Path, design):
     hd = hd and (w == HD_W or w == room_w(name))
     s = 1                                         # píxels de l'art per píxel de sala (ART_SCALE: art a 2×)
     if hd:
+        from hd import idioma
+        idioma.VISTES.clear()                     # (el text que pinta aquesta sala: vegeu `localitza`)
         bg, hd_props = render_hd(name)
         hd_anims = render_hd_anims(name)
         s = bg.width // w
@@ -310,7 +312,7 @@ def draw_designed(dir_: Path, game_dir: Path, design):
                 LABELS['font'].draw_centered(bg, (x0 + x1) / 2, max(1, y0 - 9), names[tid], (255, 240, 200), x1 - x0 + 40)
     frames, tags = [bg], ['BG']
     for prop in room['props']:
-        if prop['id'] == 'BG' or (hd and (prop['id'] in hd_anims or prop['id'] == 'davant' or prop['id'].startswith('davant_') or '__davant' in prop['id'])):
+        if prop['id'] == 'BG' or (hd and (prop['id'] in hd_anims or prop['id'] == 'retols' or prop['id'] == 'davant' or prop['id'].startswith('davant_') or '__davant' in prop['id'])):
             continue
         frame = Image.new('RGBA', (w * s, h * s), (0, 0, 0, 0))
         if hd:
@@ -404,6 +406,15 @@ def draw_designed(dir_: Path, game_dir: Path, design):
             vp['animations'] = {vid: {}}
             vp['zIndex'], vp['baseline'] = z + 1, f['baseline']
 
+    if hd:
+        localitza(name, room, bg, hd_props, hd_anims, fronts, frames, tags, spans)
+        # El que una passada anterior havia fet en anglès i ara ja no hi és (un rètol que s'ha deixat en català).
+        if 'retols' not in tags:
+            room['props'] = [p for p in room['props'] if p['id'] != 'retols']
+        for p in room['props']:
+            for k in [k for k in (p.get('animations') or {}) if k.endswith('_en') and k not in tags]:
+                del p['animations'][k]
+
     sheets, meta = packed_sheet(name, frames, tags, w * s, h * s, spans)
     if s != 1:
         room['artScale'] = s                      # el motor mostra el full a 1/s
@@ -482,6 +493,118 @@ def draw_designed(dir_: Path, game_dir: Path, design):
         room.pop('floorSquash', None)
     room_path.write_text(json.dumps(room, indent=2, ensure_ascii=False) + '\n')
     print(f'✔ escena provisional: rooms/{name}')
+
+
+def _canvis(ca, en):
+    """Els píxels de `en` que no són iguals a `ca` (RGBA, transparent a la resta), o None si no n'hi ha cap."""
+    from PIL import ImageChops
+    ca, en = ca.convert('RGBA'), en.convert('RGBA')
+    bbox = ImageChops.difference(ca, en).getbbox(alpha_only=False)   # (per defecte, en RGBA només mira l'alfa)
+    if bbox is None:
+        return None
+    out = Image.new('RGBA', en.size, (0, 0, 0, 0))
+    a, b, o = ca.load(), en.load(), out.load()
+    x0, y0, x1, y1 = bbox
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if a[x, y] != b[x, y]:
+                o[x, y] = b[x, y] if b[x, y][3] else (0, 0, 0, 0)
+    return out
+
+
+def localitza(name, room, bg, hd_props, hd_anims, fronts, frames, tags, spans):
+    """
+    El text pintat a l'art en anglès (hd/idioma.py): si la sala en pinta algun que té traducció, es torna a dibuixar en
+    anglès (art_en.py) i el que canvia va a variants `<etiqueta>_en`, que el runtime posa en anglès
+    (applyLocalizedArt, adapters/benne/runtime/narrative.ts):
+      - el fons: el prop `retols` (zIndex 1, per sota dels personatges), buit en català i amb els píxels que canvien en
+        anglès;
+      - un prop, una capa del davant o una animació que canvia: tota la imatge, `<etiqueta>_en` (també les animacions
+        que són una de les etiquetes d'un prop, que posen les indicacions d'escena).
+    """
+    from hd import idioma
+    if not any(idioma.te_traduccio(s) for s in idioma.VISTES):
+        return
+    import tempfile
+    from art_en import dibuixa_en
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        index = dibuixa_en(name, tmp)
+
+        def prop_de(pid):
+            return next((p for p in room['props'] if p['id'] == pid), None)
+
+        def variant(prop, base, extra=None):
+            anims = prop.get('animations') or {base: {}}
+            anims[f'{base}_en'] = extra if extra is not None else dict(anims.get(base, {}))
+            prop['animations'] = anims
+
+        # El fons.
+        diff = _canvis(bg, Image.open(tmp / 'fons.png'))
+        prop = prop_de('retols')
+        if diff is None:
+            if prop is not None:
+                room['props'].remove(prop)
+        else:
+            frames.extend([Image.new('RGBA', bg.size, (0, 0, 0, 0)), diff])
+            tags.extend(['retols', 'retols_en'])
+            if prop is None:
+                prop = {'id': 'retols', 'tag': 'retols', 'zIndex': 1, 'visible': True, 'alpha': 1, 'clickable': False}
+                room['props'].append(prop)
+            prop['animations'] = {'retols': {}, 'retols_en': {}}
+            print(f'  {name}: rètols del fons en anglès')
+
+        # Els props.
+        for pid in index['props']:
+            ca = hd_props.get(pid)
+            prop = prop_de(pid)
+            if ca is None or prop is None:
+                continue
+            en = Image.open(tmp / f'prop-{pid}.png').convert('RGBA')
+            if _canvis(ca, en) is None:
+                continue
+            base = prop.get('tag', pid)
+            frames.append(en)
+            tags.append(f'{base}_en')
+            variant(prop, base)
+            print(f'  {name}: prop «{pid}» en anglès')
+
+        # Les capes del davant.
+        for img, _f, fid in fronts:
+            if fid not in index['fronts']:
+                continue
+            en = Image.open(tmp / f'davant-{fid}.png').convert('RGBA')
+            if _canvis(img, en) is None:
+                continue
+            frames.append(en)
+            tags.append(f'{fid}_en')
+            variant(prop_de(fid), fid)
+            print(f'  {name}: capa «{fid}» en anglès')
+
+        # Les animacions.
+        defs = getattr(load_hd(name), 'ANIMS', {})
+        for aid, (ca_frames, ms) in hd_anims.items():
+            n = index['anims'].get(aid)
+            if n is None:
+                continue
+            en_frames = [Image.open(tmp / f'anim-{aid}-{i}.png').convert('RGBA') for i in range(n)]
+            if n == len(ca_frames) and all(_canvis(a, b) is None for a, b in zip(ca_frames, en_frames)):
+                continue
+            owner = defs.get(aid, {}).get('prop')
+            prop = prop_de(owner or aid)
+            if prop is None:
+                print(f'  ⚠ {name}: l\'animació «{aid}» té text i no té prop on posar-ne la variant en anglès')
+                continue
+            frames.extend(en_frames)
+            tags.append(f'{aid}_en')
+            spans[f'{aid}_en'] = n
+            if aid in (prop.get('animations') or {}):
+                # Una de les etiquetes d'un prop (la posa una indicació d'escena, `anim`): el runtime hi fa servir
+                # `<etiqueta>_en` en anglès (localizedTag, adapters/benne/runtime/narrative.ts).
+                variant(prop, aid)
+            else:
+                variant(prop, aid, {'loop': defs.get(aid, {}).get('loop', True), 'frameDuration': ms})
+            print(f'  {name}: animació «{aid}» en anglès')
 
 
 def draw_inventory(dir_: Path, req, small):

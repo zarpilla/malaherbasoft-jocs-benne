@@ -23,7 +23,7 @@
     },
     "verdant_jardi 1.aseprite": {
       "frame": {
-        "x": 3384,
+        "x": 3432,
         "y": 360,
         "w": 16,
         "h": 9
@@ -44,7 +44,7 @@
     },
     "verdant_jardi 2.aseprite": {
       "frame": {
-        "x": 3400,
+        "x": 3448,
         "y": 360,
         "w": 16,
         "h": 9
@@ -65,7 +65,7 @@
     },
     "verdant_jardi 3.aseprite": {
       "frame": {
-        "x": 3252,
+        "x": 3307,
         "y": 0,
         "w": 357,
         "h": 36
@@ -86,7 +86,7 @@
     },
     "verdant_jardi 4.aseprite": {
       "frame": {
-        "x": 3609,
+        "x": 3664,
         "y": 0,
         "w": 357,
         "h": 36
@@ -191,7 +191,7 @@
     },
     "verdant_jardi 9.aseprite": {
       "frame": {
-        "x": 2532,
+        "x": 2587,
         "y": 0,
         "w": 363,
         "h": 37
@@ -212,7 +212,7 @@
     },
     "verdant_jardi 10.aseprite": {
       "frame": {
-        "x": 1461,
+        "x": 1516,
         "y": 0,
         "w": 359,
         "h": 38
@@ -233,7 +233,7 @@
     },
     "verdant_jardi 11.aseprite": {
       "frame": {
-        "x": 1820,
+        "x": 1875,
         "y": 0,
         "w": 357,
         "h": 38
@@ -254,7 +254,7 @@
     },
     "verdant_jardi 12.aseprite": {
       "frame": {
-        "x": 2177,
+        "x": 2232,
         "y": 0,
         "w": 355,
         "h": 38
@@ -275,7 +275,7 @@
     },
     "verdant_jardi 13.aseprite": {
       "frame": {
-        "x": 2895,
+        "x": 2950,
         "y": 0,
         "w": 357,
         "h": 37
@@ -401,7 +401,7 @@
     },
     "verdant_jardi 19.aseprite": {
       "frame": {
-        "x": 3423,
+        "x": 3471,
         "y": 360,
         "w": 1,
         "h": 1
@@ -422,7 +422,7 @@
     },
     "verdant_jardi 20.aseprite": {
       "frame": {
-        "x": 3424,
+        "x": 3472,
         "y": 360,
         "w": 1,
         "h": 1
@@ -443,7 +443,7 @@
     },
     "verdant_jardi 21.aseprite": {
       "frame": {
-        "x": 3424,
+        "x": 3472,
         "y": 360,
         "w": 1,
         "h": 1
@@ -464,7 +464,7 @@
     },
     "verdant_jardi 22.aseprite": {
       "frame": {
-        "x": 3416,
+        "x": 3464,
         "y": 360,
         "w": 1,
         "h": 2
@@ -485,7 +485,7 @@
     },
     "verdant_jardi 23.aseprite": {
       "frame": {
-        "x": 3416,
+        "x": 3464,
         "y": 360,
         "w": 1,
         "h": 2
@@ -506,7 +506,7 @@
     },
     "verdant_jardi 24.aseprite": {
       "frame": {
-        "x": 3417,
+        "x": 3465,
         "y": 360,
         "w": 1,
         "h": 2
@@ -527,7 +527,7 @@
     },
     "verdant_jardi 25.aseprite": {
       "frame": {
-        "x": 3423,
+        "x": 3471,
         "y": 360,
         "w": 1,
         "h": 1
@@ -548,7 +548,7 @@
     },
     "verdant_jardi 26.aseprite": {
       "frame": {
-        "x": 3423,
+        "x": 3471,
         "y": 360,
         "w": 1,
         "h": 1
@@ -569,7 +569,7 @@
     },
     "verdant_jardi 27.aseprite": {
       "frame": {
-        "x": 3423,
+        "x": 3471,
         "y": 360,
         "w": 1,
         "h": 1
@@ -590,7 +590,7 @@
     },
     "verdant_jardi 28.aseprite": {
       "frame": {
-        "x": 3418,
+        "x": 3466,
         "y": 360,
         "w": 5,
         "h": 2
@@ -611,7 +611,7 @@
     },
     "verdant_jardi 29.aseprite": {
       "frame": {
-        "x": 3423,
+        "x": 3471,
         "y": 360,
         "w": 1,
         "h": 1
@@ -632,7 +632,7 @@
     },
     "verdant_jardi 30.aseprite": {
       "frame": {
-        "x": 3423,
+        "x": 3471,
         "y": 360,
         "w": 1,
         "h": 1
@@ -758,7 +758,7 @@
     },
     "verdant_jardi 36.aseprite": {
       "frame": {
-        "x": 1335,
+        "x": 1390,
         "y": 0,
         "w": 126,
         "h": 60
@@ -818,6 +818,69 @@
         "h": 360
       },
       "duration": 100
+    },
+    "verdant_jardi 39.aseprite": {
+      "frame": {
+        "x": 3471,
+        "y": 360,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_jardi 40.aseprite": {
+      "frame": {
+        "x": 3384,
+        "y": 360,
+        "w": 48,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 231,
+        "y": 135,
+        "w": 48,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "verdant_jardi 41.aseprite": {
+      "frame": {
+        "x": 1335,
+        "y": 0,
+        "w": 55,
+        "h": 67
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 228,
+        "y": 127,
+        "w": 55,
+        "h": 67
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -826,7 +889,7 @@
     "image": "verdant_jardi.png",
     "format": "RGBA8888",
     "size": {
-      "w": 3966,
+      "w": 4021,
       "h": 396
     },
     "scale": "1",
@@ -919,6 +982,27 @@
         "name": "davant",
         "from": 38,
         "to": 38,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 39,
+        "to": 39,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 40,
+        "to": 40,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_pal_en",
+        "from": 41,
+        "to": 41,
         "direction": "forward",
         "color": "#000000ff"
       }

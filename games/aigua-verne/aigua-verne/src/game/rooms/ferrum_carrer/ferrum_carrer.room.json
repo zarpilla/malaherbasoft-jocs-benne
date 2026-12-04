@@ -779,7 +779,8 @@
       "alpha": 1,
       "clickable": false,
       "animations": {
-        "davant_pancarta": {}
+        "davant_pancarta": {},
+        "davant_pancarta_en": {}
       },
       "zIndex": 24,
       "baseline": 197
@@ -791,7 +792,8 @@
       "alpha": 1,
       "clickable": false,
       "animations": {
-        "davant_font": {}
+        "davant_font": {},
+        "davant_font_en": {}
       },
       "zIndex": 26,
       "baseline": 198
@@ -872,7 +874,8 @@
       "id": "pantalla_mosca",
       "tag": "pantalla_mosca",
       "animations": {
-        "pantalla_mosca": {}
+        "pantalla_mosca": {},
+        "pantalla_mosca_en": {}
       },
       "zIndex": 27,
       "visible": false,
@@ -965,6 +968,18 @@
         }
       },
       "baseline": 216
+    },
+    {
+      "id": "retols",
+      "tag": "retols",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "retols": {},
+        "retols_en": {}
+      }
     }
   ],
   "characters": [

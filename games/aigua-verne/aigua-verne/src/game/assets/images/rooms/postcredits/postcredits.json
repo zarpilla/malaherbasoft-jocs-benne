@@ -191,7 +191,7 @@
     },
     "postcredits 9.aseprite": {
       "frame": {
-        "x": 751,
+        "x": 832,
         "y": 1286,
         "w": 396,
         "h": 32
@@ -212,7 +212,7 @@
     },
     "postcredits 10.aseprite": {
       "frame": {
-        "x": 1147,
+        "x": 1228,
         "y": 1286,
         "w": 396,
         "h": 32
@@ -233,7 +233,7 @@
     },
     "postcredits 11.aseprite": {
       "frame": {
-        "x": 1543,
+        "x": 1624,
         "y": 1286,
         "w": 391,
         "h": 32
@@ -254,7 +254,7 @@
     },
     "postcredits 12.aseprite": {
       "frame": {
-        "x": 1934,
+        "x": 2015,
         "y": 1286,
         "w": 391,
         "h": 32
@@ -275,7 +275,7 @@
     },
     "postcredits 13.aseprite": {
       "frame": {
-        "x": 2325,
+        "x": 2406,
         "y": 1286,
         "w": 391,
         "h": 32
@@ -296,7 +296,7 @@
     },
     "postcredits 14.aseprite": {
       "frame": {
-        "x": 2716,
+        "x": 2797,
         "y": 1286,
         "w": 392,
         "h": 32
@@ -317,7 +317,7 @@
     },
     "postcredits 15.aseprite": {
       "frame": {
-        "x": 3108,
+        "x": 3189,
         "y": 1286,
         "w": 392,
         "h": 32
@@ -338,7 +338,7 @@
     },
     "postcredits 16.aseprite": {
       "frame": {
-        "x": 3500,
+        "x": 3581,
         "y": 1286,
         "w": 392,
         "h": 32
@@ -422,7 +422,7 @@
     },
     "postcredits 20.aseprite": {
       "frame": {
-        "x": 358,
+        "x": 439,
         "y": 1286,
         "w": 393,
         "h": 34
@@ -1826,6 +1826,48 @@
         "h": 360
       },
       "duration": 100
+    },
+    "postcredits 87.aseprite": {
+      "frame": {
+        "x": 1260,
+        "y": 1461,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "postcredits 88.aseprite": {
+      "frame": {
+        "x": 358,
+        "y": 1286,
+        "w": 81,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 556,
+        "y": 69,
+        "w": 81,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -1878,6 +1920,20 @@
         "name": "davant",
         "from": 86,
         "to": 86,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 87,
+        "to": 87,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 88,
+        "to": 88,
         "direction": "forward",
         "color": "#000000ff"
       }

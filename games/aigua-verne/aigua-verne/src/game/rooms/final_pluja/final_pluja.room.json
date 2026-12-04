@@ -280,6 +280,10 @@
         "pluja": {
           "loop": true,
           "frameDuration": 70
+        },
+        "pluja_en": {
+          "loop": true,
+          "frameDuration": 70
         }
       }
     },
@@ -290,7 +294,8 @@
       "alpha": 1,
       "clickable": false,
       "animations": {
-        "davant_bomba": {}
+        "davant_bomba": {},
+        "davant_bomba_en": {}
       },
       "zIndex": 20,
       "baseline": 206
@@ -400,6 +405,18 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "retols",
+      "tag": "retols",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "retols": {},
+        "retols_en": {}
+      }
     }
   ],
   "characters": [

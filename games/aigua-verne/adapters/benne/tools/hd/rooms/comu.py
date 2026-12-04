@@ -4,6 +4,7 @@ cables, el pòster del gat i el 404, i el càlcul dels fotogrames d'animació.
 """
 import math
 
+from hd.idioma import t
 from hd.pix import W, H, hr
 
 PLASTIC = [(8, 8, 14), (16, 16, 24), (26, 26, 36), (40, 40, 52), (58, 58, 72), (82, 82, 98)]
@@ -124,13 +125,24 @@ def _glyph(ch):
     return GLYPHS.get(ch, GLYPHS[' ']), 0
 
 
-def text_width(s):
+def _width(s):
     return sum(len(_glyph(ch)[0][0]) + 1 for ch in s) - 1
 
 
+def text_width(s):
+    return _width(t(s, pinta=False))
+
+
+def centra(ca, s):
+    """Quant cal moure una línia `s` (ja traduïda) perquè quedi centrada on anava la catalana `ca` (0 en català)."""
+    return (_width(ca) - _width(s)) // 2
+
+
 def text(cv, s, x, y, ramp, lvl, lit=1.0, mirror=False, flat=None):
-    """Escriu `s` amb la font petita a (x, y) (cantó de dalt a l'esquerra). `mirror`: de darrere un vidre."""
-    w = text_width(s)
+    """Escriu `s` amb la font petita a (x, y) (cantó de dalt a l'esquerra). `mirror`: de darrere un vidre.
+    `s` es tradueix a l'idioma de l'art (hd/idioma.py)."""
+    s = t(s)
+    w = _width(s)
     cx = x
     for ch in s:
         g, top = _glyph(ch)

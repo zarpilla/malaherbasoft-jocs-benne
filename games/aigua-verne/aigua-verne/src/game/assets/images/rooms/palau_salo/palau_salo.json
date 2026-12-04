@@ -485,8 +485,8 @@
     },
     "palau_salo 23.aseprite": {
       "frame": {
-        "x": 2756,
-        "y": 360,
+        "x": 2959,
+        "y": 441,
         "w": 2,
         "h": 1
       },
@@ -506,8 +506,8 @@
     },
     "palau_salo 24.aseprite": {
       "frame": {
-        "x": 2758,
-        "y": 360,
+        "x": 2961,
+        "y": 441,
         "w": 2,
         "h": 1
       },
@@ -527,8 +527,8 @@
     },
     "palau_salo 25.aseprite": {
       "frame": {
-        "x": 2754,
-        "y": 360,
+        "x": 2957,
+        "y": 441,
         "w": 1,
         "h": 2
       },
@@ -548,8 +548,8 @@
     },
     "palau_salo 26.aseprite": {
       "frame": {
-        "x": 2402,
-        "y": 360,
+        "x": 2605,
+        "y": 441,
         "w": 352,
         "h": 7
       },
@@ -569,8 +569,8 @@
     },
     "palau_salo 27.aseprite": {
       "frame": {
-        "x": 2058,
-        "y": 360,
+        "x": 2261,
+        "y": 441,
         "w": 344,
         "h": 10
       },
@@ -590,8 +590,8 @@
     },
     "palau_salo 28.aseprite": {
       "frame": {
-        "x": 2760,
-        "y": 360,
+        "x": 2963,
+        "y": 441,
         "w": 1,
         "h": 1
       },
@@ -611,8 +611,8 @@
     },
     "palau_salo 29.aseprite": {
       "frame": {
-        "x": 2761,
-        "y": 360,
+        "x": 2964,
+        "y": 441,
         "w": 1,
         "h": 1
       },
@@ -632,8 +632,8 @@
     },
     "palau_salo 30.aseprite": {
       "frame": {
-        "x": 2755,
-        "y": 360,
+        "x": 2958,
+        "y": 441,
         "w": 1,
         "h": 2
       },
@@ -653,8 +653,8 @@
     },
     "palau_salo 31.aseprite": {
       "frame": {
-        "x": 2044,
-        "y": 360,
+        "x": 2247,
+        "y": 441,
         "w": 14,
         "h": 33
       },
@@ -674,8 +674,8 @@
     },
     "palau_salo 32.aseprite": {
       "frame": {
-        "x": 2762,
-        "y": 360,
+        "x": 2965,
+        "y": 441,
         "w": 1,
         "h": 1
       },
@@ -695,8 +695,8 @@
     },
     "palau_salo 33.aseprite": {
       "frame": {
-        "x": 2016,
-        "y": 360,
+        "x": 2219,
+        "y": 441,
         "w": 28,
         "h": 38
       },
@@ -716,8 +716,8 @@
     },
     "palau_salo 34.aseprite": {
       "frame": {
-        "x": 1710,
-        "y": 360,
+        "x": 1539,
+        "y": 441,
         "w": 306,
         "h": 75
       },
@@ -839,6 +839,510 @@
         "h": 360
       },
       "duration": 100
+    },
+    "palau_salo 40.aseprite": {
+      "frame": {
+        "x": 2964,
+        "y": 441,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 41.aseprite": {
+      "frame": {
+        "x": 1845,
+        "y": 441,
+        "w": 374,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 50,
+        "y": 55,
+        "w": 374,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 42.aseprite": {
+      "frame": {
+        "x": 1710,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 43.aseprite": {
+      "frame": {
+        "x": 1881,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 44.aseprite": {
+      "frame": {
+        "x": 2052,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 45.aseprite": {
+      "frame": {
+        "x": 2223,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 46.aseprite": {
+      "frame": {
+        "x": 2394,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 47.aseprite": {
+      "frame": {
+        "x": 2565,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 48.aseprite": {
+      "frame": {
+        "x": 2736,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 49.aseprite": {
+      "frame": {
+        "x": 2907,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 50.aseprite": {
+      "frame": {
+        "x": 3078,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 51.aseprite": {
+      "frame": {
+        "x": 3249,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 52.aseprite": {
+      "frame": {
+        "x": 3420,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 53.aseprite": {
+      "frame": {
+        "x": 3591,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 54.aseprite": {
+      "frame": {
+        "x": 3762,
+        "y": 360,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 55.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 56.aseprite": {
+      "frame": {
+        "x": 171,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 57.aseprite": {
+      "frame": {
+        "x": 342,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 58.aseprite": {
+      "frame": {
+        "x": 513,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 59.aseprite": {
+      "frame": {
+        "x": 684,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 60.aseprite": {
+      "frame": {
+        "x": 855,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 61.aseprite": {
+      "frame": {
+        "x": 1026,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 62.aseprite": {
+      "frame": {
+        "x": 1197,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "palau_salo 63.aseprite": {
+      "frame": {
+        "x": 1368,
+        "y": 441,
+        "w": 171,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 260,
+        "y": 26,
+        "w": 171,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -848,7 +1352,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 3976,
-      "h": 441
+      "h": 522
     },
     "scale": "1",
     "frameTags": [
@@ -1066,6 +1570,174 @@
         "name": "davant",
         "from": 39,
         "to": 39,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 40,
+        "to": 40,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 41,
+        "to": 41,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_112_en",
+        "from": 42,
+        "to": 42,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_t2_en",
+        "from": 43,
+        "to": 43,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_ferrum_en",
+        "from": 44,
+        "to": 44,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_aqua_en",
+        "from": 45,
+        "to": 45,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_t2_ferrum_en",
+        "from": 46,
+        "to": 46,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_t2_aqua_en",
+        "from": 47,
+        "to": 47,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_ferrum_t2_en",
+        "from": 48,
+        "to": 48,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_ferrum_aqua_en",
+        "from": 49,
+        "to": 49,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_aqua_t2_en",
+        "from": 50,
+        "to": 50,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_aqua_ferrum_en",
+        "from": 51,
+        "to": 51,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_t2_ferrum_aqua_en",
+        "from": 52,
+        "to": 52,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_t2_ferrum_aqua_reserva_en",
+        "from": 53,
+        "to": 53,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_t2_aqua_ferrum_en",
+        "from": 54,
+        "to": 54,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_t2_aqua_ferrum_reserva_en",
+        "from": 55,
+        "to": 55,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_ferrum_t2_aqua_en",
+        "from": 56,
+        "to": 56,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_ferrum_t2_aqua_reserva_en",
+        "from": 57,
+        "to": 57,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_ferrum_aqua_t2_en",
+        "from": 58,
+        "to": 58,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_ferrum_aqua_t2_reserva_en",
+        "from": 59,
+        "to": 59,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_aqua_t2_ferrum_en",
+        "from": 60,
+        "to": 60,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_aqua_t2_ferrum_reserva_en",
+        "from": 61,
+        "to": 61,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_aqua_ferrum_t2_en",
+        "from": 62,
+        "to": 62,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grafic_aqua_ferrum_t2_reserva_en",
+        "from": 63,
+        "to": 63,
         "direction": "forward",
         "color": "#000000ff"
       }

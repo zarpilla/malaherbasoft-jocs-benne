@@ -11,6 +11,7 @@ import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360
 from hd.rooms.exterior import fbm
 from hd.pix import Canvas, Light, hr, mix
 from hd.rooms.comu import text_width
+from hd.idioma import linies
 from hd640.rooms.palau_comu import (MARB, ORP, CROM, NEGRE, GRANAT, PLATA, lletres, lletres_c, lletres_grans,
                                     triangle, terra2, diposit, gota, motllura, marc_or, vidre)
 from hd640.rooms.palau_galeria_pla_comu import espai, soroll
@@ -319,8 +320,9 @@ def grafic(cv, ordre=(), reserva=False):
     triangle(cv, x1 - 40, y0 + 44, 7, numc if not baixa else (240, 70, 56), amunt=not baixa)
     lletres_grans(cv, 'PER LITRE', x1 - 70, y0 + 54, (140, 160, 200))
     if n == 29:
-        lletres_grans(cv, 'EXECUCIÓ', x1 - 70, y0 + 67, (240, 70, 56))
-        lletres_grans(cv, 'DEL BANC', x1 - 70, y0 + 79, (240, 70, 56))
+        execucio, banc = linies('EXECUCIÓ', 'DEL BANC')
+        lletres_grans(cv, execucio, x1 - 70, y0 + 67, (240, 70, 56))
+        lletres_grans(cv, banc, x1 - 70, y0 + 79, (240, 70, 56))
     elif n == 31:
         lletres_grans(cv, 'PER POC', x1 - 70, y0 + 68, (200, 180, 120))
     _scan(cv)

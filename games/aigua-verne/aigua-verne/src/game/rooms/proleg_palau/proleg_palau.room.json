@@ -106,7 +106,8 @@
       "id": "focus_apagat",
       "tag": "focus_apagat",
       "animations": {
-        "focus_apagat": {}
+        "focus_apagat": {},
+        "focus_apagat_en": {}
       },
       "zIndex": 4,
       "visible": false,
@@ -148,7 +149,8 @@
       "alpha": 1,
       "clickable": false,
       "animations": {
-        "davant": {}
+        "davant": {},
+        "davant_en": {}
       },
       "zIndex": 20,
       "baseline": 231
@@ -164,6 +166,18 @@
       },
       "zIndex": 22,
       "baseline": 999
+    },
+    {
+      "id": "retols",
+      "tag": "retols",
+      "zIndex": 1,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "retols": {},
+        "retols_en": {}
+      }
     }
   ],
   "characters": [

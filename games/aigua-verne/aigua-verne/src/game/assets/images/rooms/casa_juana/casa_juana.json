@@ -23,7 +23,7 @@
     },
     "casa_juana 1.aseprite": {
       "frame": {
-        "x": 2560,
+        "x": 2660,
         "y": 0,
         "w": 40,
         "h": 42
@@ -44,7 +44,7 @@
     },
     "casa_juana 2.aseprite": {
       "frame": {
-        "x": 2600,
+        "x": 2700,
         "y": 0,
         "w": 43,
         "h": 41
@@ -65,7 +65,7 @@
     },
     "casa_juana 3.aseprite": {
       "frame": {
-        "x": 2738,
+        "x": 2838,
         "y": 0,
         "w": 33,
         "h": 34
@@ -86,7 +86,7 @@
     },
     "casa_juana 4.aseprite": {
       "frame": {
-        "x": 2698,
+        "x": 2798,
         "y": 0,
         "w": 40,
         "h": 37
@@ -107,7 +107,7 @@
     },
     "casa_juana 5.aseprite": {
       "frame": {
-        "x": 2433,
+        "x": 2533,
         "y": 0,
         "w": 48,
         "h": 47
@@ -128,7 +128,7 @@
     },
     "casa_juana 6.aseprite": {
       "frame": {
-        "x": 2513,
+        "x": 2613,
         "y": 0,
         "w": 47,
         "h": 43
@@ -149,7 +149,7 @@
     },
     "casa_juana 7.aseprite": {
       "frame": {
-        "x": 2643,
+        "x": 2743,
         "y": 0,
         "w": 43,
         "h": 40
@@ -170,7 +170,7 @@
     },
     "casa_juana 8.aseprite": {
       "frame": {
-        "x": 2481,
+        "x": 2581,
         "y": 0,
         "w": 32,
         "h": 45
@@ -590,7 +590,7 @@
     },
     "casa_juana 28.aseprite": {
       "frame": {
-        "x": 2298,
+        "x": 2398,
         "y": 0,
         "w": 135,
         "h": 101
@@ -611,7 +611,7 @@
     },
     "casa_juana 29.aseprite": {
       "frame": {
-        "x": 2686,
+        "x": 2786,
         "y": 0,
         "w": 12,
         "h": 39
@@ -650,6 +650,69 @@
         "h": 360
       },
       "duration": 100
+    },
+    "casa_juana 31.aseprite": {
+      "frame": {
+        "x": 2944,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "casa_juana 32.aseprite": {
+      "frame": {
+        "x": 2871,
+        "y": 0,
+        "w": 73,
+        "h": 19
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 510,
+        "y": 84,
+        "w": 73,
+        "h": 19
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "casa_juana 33.aseprite": {
+      "frame": {
+        "x": 2298,
+        "y": 0,
+        "w": 100,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 489,
+        "y": 66,
+        "w": 100,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
     }
   },
   "meta": {
@@ -658,7 +721,7 @@
     "image": "casa_juana.png",
     "format": "RGBA8888",
     "size": {
-      "w": 2771,
+      "w": 2945,
       "h": 360
     },
     "scale": "1",
@@ -723,6 +786,27 @@
         "name": "davant",
         "from": 30,
         "to": 30,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols",
+        "from": 31,
+        "to": 31,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "retols_en",
+        "from": 32,
+        "to": 32,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_aquari_en",
+        "from": 33,
+        "to": 33,
         "direction": "forward",
         "color": "#000000ff"
       }

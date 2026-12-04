@@ -13,6 +13,7 @@ import math
 from PIL import Image
 
 from hd.pix import Canvas, W, H, hr, mix, B4
+from hd.idioma import t as tradueix
 from hd.rooms.comu import text, text_width
 from hd.rooms.exterior import fbm, vnoise, smooth
 
@@ -83,6 +84,7 @@ QGLYPH = ('010', '101', '101', '101', '011')
 
 def qtext(cv, s, x, y, ramp, lvl, lit=1.0, flat=None):
     """Com `text`, però amb una Q que es llegeix (la de la font petita sembla una E a mida de pancarta)."""
+    s = tradueix(s)                                # (l'idioma de l'art: hd/idioma.py)
     cx = x
     for ch in s:
         if ch == 'Q':
