@@ -75,6 +75,7 @@ def _render(espatlla=False, caseta=False):
     Z.cel(cv)
     Z.bosc_fons(cv)
     Z.terra(cv)
+    Z.talus(cv)
     Z.formigonera(cv)
     Z.arbres_vora(cv)
     Z.branques(cv)

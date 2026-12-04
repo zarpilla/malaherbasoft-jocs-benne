@@ -1578,7 +1578,13 @@
                 "lines": [
                   {
                     "who": "narrator",
-                    "text": "sala.bosc_obert.taula.seu"
+                    "text": "sala.bosc_obert.taula.seu",
+                    "stage": [
+                      {
+                        "prop": "missatger",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "avia",
@@ -1626,7 +1632,18 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.bosc_obert.taula.1"
+                    "text": "sala.bosc_obert.taula.1",
+                    "stage": [
+                      {
+                        "prop": "missatger",
+                        "visible": true,
+                        "anim": "missatger_arriba"
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -1634,7 +1651,13 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.bosc_obert.taula.3"
+                    "text": "sala.bosc_obert.taula.3",
+                    "stage": [
+                      {
+                        "prop": "missatger",
+                        "anim": "missatger_marxa"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -1696,11 +1719,28 @@
                 "lines": [
                   {
                     "who": "narrator",
-                    "text": "sala.bosc_obert.taula.seu"
+                    "text": "sala.bosc_obert.taula.seu",
+                    "stage": [
+                      {
+                        "prop": "missatger",
+                        "visible": false
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.bosc_obert.taula.1"
+                    "text": "sala.bosc_obert.taula.1",
+                    "stage": [
+                      {
+                        "prop": "missatger",
+                        "visible": true,
+                        "anim": "missatger_arriba"
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -1708,7 +1748,13 @@
                   },
                   {
                     "who": "narrator",
-                    "text": "sala.bosc_obert.taula.3"
+                    "text": "sala.bosc_obert.taula.3",
+                    "stage": [
+                      {
+                        "prop": "missatger",
+                        "anim": "missatger_marxa"
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -1847,6 +1893,13 @@
                 ]
               }
             ]
+          }
+        },
+        "decor": {
+          "missatger": {
+            "visibleIf": {
+              "flag": "final_taula"
+            }
           }
         }
       },
@@ -4269,7 +4322,13 @@
                   {
                     "who": "narrator",
                     "text": "sala.centraleta.escolta.1",
-                    "sound": "crit"
+                    "sound": "crit",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "espora",
@@ -4387,7 +4446,13 @@
                   {
                     "who": "narrator",
                     "text": "sala.centraleta.escolta.1",
-                    "sound": "crit"
+                    "sound": "crit",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "R"
+                      }
+                    ]
                   },
                   {
                     "who": "espora",
@@ -7278,6 +7343,10 @@
                       {
                         "prop": "pantalla_crit",
                         "visible": false
+                      },
+                      {
+                        "prop": "formigonera_fora",
+                        "visible": false
                       }
                     ]
                   },
@@ -7315,6 +7384,14 @@
                       {
                         "prop": "pantalla_crit",
                         "visible": true
+                      },
+                      {
+                        "prop": "public_fons",
+                        "anim": "public_fons_gira"
+                      },
+                      {
+                        "prop": "public_davant",
+                        "anim": "public_davant_gira"
                       },
                       {
                         "who": "txell",
@@ -7360,6 +7437,11 @@
                     "who": "narrator",
                     "text": "sala.zona_zero.crit.9",
                     "stage": [
+                      {
+                        "prop": "formigonera_fora",
+                        "visible": true,
+                        "anim": "formigonera_enrere"
+                      },
                       {
                         "who": "pla",
                         "walk": {
@@ -7507,7 +7589,17 @@
                   {
                     "who": "narrator",
                     "text": "sala.zona_zero.bufo.3",
-                    "sound": "passos_gripau"
+                    "sound": "passos_gripau",
+                    "stage": [
+                      {
+                        "who": "bufo",
+                        "walk": {
+                          "x": 352,
+                          "y": 226
+                        },
+                        "wait": false
+                      }
+                    ]
                   },
                   {
                     "who": "bufo",
@@ -7884,6 +7976,11 @@
             }
           },
           "pantalla_crit": {
+            "visibleIf": {
+              "flag": "presentacio_feta"
+            }
+          },
+          "formigonera_fora": {
             "visibleIf": {
               "flag": "presentacio_feta"
             }
@@ -9667,6 +9764,20 @@
                   {
                     "prop": "camera_espatlla",
                     "visible": false
+                  },
+                  {
+                    "who": "player",
+                    "lookAt": "txell"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Agafa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
                   }
                 ]
               },
@@ -9680,7 +9791,19 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.txell.canal7.4"
+                "text": "dlg.txell.canal7.4",
+                "stage": [
+                  {
+                    "who": "txell",
+                    "face": "U"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "txell",
+                    "lookAt": "player"
+                  }
+                ]
               },
               {
                 "who": "txell",

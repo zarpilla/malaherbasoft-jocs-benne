@@ -466,6 +466,25 @@ def gripau_draw(qui):
     return lambda f, talk=False, closed=False, k=0: A.gripau(qui, f, talk=talk, closed=closed, k=k)
 
 
+# El Registrador camina (tasca 424: va a l'escenari «amb una lentitud solemne»): no salta, com el vaguista. A cada passa
+# el cos es gronxa d'un costat a l'altre (de la cintura amunt, `GRONXA` píxels) i baixa un píxel quan carrega el pes.
+GRONXA = (0, 1, 1, 0, -1, -1)
+CARREGA = (0, 1, 0, 0, 1, 0)
+
+
+def gripau_solemne(qui):
+    def dr(f, talk=False, closed=False, k=0, walk=None):
+        img = A.gripau(qui, f, talk=talk, closed=closed, k=k if walk is None else 0)
+        if walk is None:
+            return img
+        dalt = img.crop((0, 0, img.width, EMPENY_CINTURA))
+        img = img.copy()
+        img.paste(CLEAR, (0, 0, img.width, EMPENY_CINTURA))
+        img.paste(dalt, (GRONXA[walk], CARREGA[walk]), dalt)
+        return img
+    return dr
+
+
 # El gest `Empeny` del vaguista (tasca 844: gira la roda del tub amb l'Iri): els braços endavant, i el cos s'hi
 # inclina i torna, fent força, amb la gola inflada. (quants píxels s'inclina el cos endavant, k de la gola)
 EMPENY = ((0, 1), (1, 2), (2, 2), (1, 1))
@@ -516,8 +535,8 @@ def repartiment():
                                  [(True, 0), (False, 1), (True, 2), (False, 3)], 120, 110, 'look', 22),
         'card': lambda: criatura('card', fada_draw('card'), A.FADA_FEET, (2, 3, 0, 1),
                                  [(True, 0), (False, 1), (True, 2), (False, 3)], 115, 110, 'look', 22),
-        'bufo': lambda: criatura('bufo', gripau_draw('bufo'), A.GRIPAU_FEET, (0, 1, 2, 1), [(False, 0), (True, 0)],
-                                 420, 180, 'talkTo', 26),
+        'bufo': lambda: criatura('bufo', gripau_solemne('bufo'), A.GRIPAU_FEET, (0, 1, 2, 1), [(False, 0), (True, 0)],
+                                 420, 180, 'talkTo', 26, walk_speed=16, camina=True, walk_ms=(230, 250)),
         'gripau': lambda: criatura('gripau', gripau_salta('gripau'), (A.GRIPAU_FEET[0], A.GRIPAU_FEET[1] + SALT_MARGE),
                                    (0, 1, 2, 1), [(False, 0), (True, 0)], 380, 170, 'talkTo', 26, walk_speed=40,
                                    camina=True, walk_ms=(90, 100), roba={'Lliure': gripau_salta('gripau_lliure')},

@@ -490,6 +490,10 @@
         "public_fons": {
           "loop": true,
           "frameDuration": 190
+        },
+        "public_fons_gira": {
+          "loop": true,
+          "frameDuration": 190
         }
       }
     },
@@ -518,9 +522,28 @@
         "public_davant": {
           "loop": true,
           "frameDuration": 190
+        },
+        "public_davant_gira": {
+          "loop": true,
+          "frameDuration": 190
         }
       },
       "baseline": 222
+    },
+    {
+      "id": "formigonera_fora",
+      "tag": "formigonera_fora",
+      "animations": {
+        "formigonera_fora": {},
+        "formigonera_enrere": {
+          "loop": false,
+          "frameDuration": 120
+        }
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

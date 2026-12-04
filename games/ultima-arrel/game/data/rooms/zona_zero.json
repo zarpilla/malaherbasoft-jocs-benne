@@ -245,6 +245,10 @@
                 {
                   "prop": "pantalla_crit",
                   "visible": false
+                },
+                {
+                  "prop": "formigonera_fora",
+                  "visible": false
                 }
               ]
             },
@@ -282,6 +286,14 @@
                 {
                   "prop": "pantalla_crit",
                   "visible": true
+                },
+                {
+                  "prop": "public_fons",
+                  "anim": "public_fons_gira"
+                },
+                {
+                  "prop": "public_davant",
+                  "anim": "public_davant_gira"
                 },
                 {
                   "who": "txell",
@@ -327,6 +339,11 @@
               "who": "narrator",
               "text": "sala.zona_zero.crit.9",
               "stage": [
+                {
+                  "prop": "formigonera_fora",
+                  "visible": true,
+                  "anim": "formigonera_enrere"
+                },
                 {
                   "who": "pla",
                   "walk": {
@@ -474,7 +491,17 @@
             {
               "who": "narrator",
               "text": "sala.zona_zero.bufo.3",
-              "sound": "passos_gripau"
+              "sound": "passos_gripau",
+              "stage": [
+                {
+                  "who": "bufo",
+                  "walk": {
+                    "x": 352,
+                    "y": 226
+                  },
+                  "wait": false
+                }
+              ]
             },
             {
               "who": "bufo",
@@ -851,6 +878,11 @@
       }
     },
     "pantalla_crit": {
+      "visibleIf": {
+        "flag": "presentacio_feta"
+      }
+    },
+    "formigonera_fora": {
       "visibleIf": {
         "flag": "presentacio_feta"
       }

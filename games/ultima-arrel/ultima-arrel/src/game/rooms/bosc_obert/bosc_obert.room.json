@@ -380,6 +380,25 @@
       },
       "zIndex": 22,
       "baseline": 999
+    },
+    {
+      "id": "missatger",
+      "tag": "missatger",
+      "animations": {
+        "missatger": {},
+        "missatger_arriba": {
+          "loop": false,
+          "frameDuration": 110
+        },
+        "missatger_marxa": {
+          "loop": false,
+          "frameDuration": 100
+        }
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
     }
   ],
   "characters": [

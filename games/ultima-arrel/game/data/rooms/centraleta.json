@@ -738,7 +738,13 @@
             {
               "who": "narrator",
               "text": "sala.centraleta.escolta.1",
-              "sound": "crit"
+              "sound": "crit",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "espora",
@@ -856,7 +862,13 @@
             {
               "who": "narrator",
               "text": "sala.centraleta.escolta.1",
-              "sound": "crit"
+              "sound": "crit",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "espora",

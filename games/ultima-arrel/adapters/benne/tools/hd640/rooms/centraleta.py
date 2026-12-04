@@ -44,6 +44,7 @@ CAM = Camera(pos=(0, EYE_H, 0), yaw=0.0, pitch=0.0, f=F, centre=(320, CY))
 
 LADDER = ((-112, 520), (-84, 520))                 # les potes de l'escala, a terra (x, z)
 LADDER_TOP = (-26, 340, 92)                        # cap on s'inclina (dx, y de dalt, dz)
+CORN = (596, 170)                                  # la boca del corn (a l'alçada del cap de l'Iri, al costat)
 DESK = (255, 478, 120, 36, 52, -0.68)               # el taulell: cx, cz, ample, fons, alt, angle
 PANEL_H = 92                                       # el plafó, damunt del taulell
 HOLE = (232, -6, 62, 32)                           # el forat de dalt, en pantalla: cx, cy, rx, ry
@@ -375,14 +376,18 @@ def tauler(cv, estat):
     bolet(cv, lu, lv, 4, 10, glow=0.0, cap=LAMPW, stem=CREAM, lit=0)
     cv.disc(lu, lv - 4, 9, 3, LAMPW, 5.2, lit=0)
     cv.glow(lu, lv, 60, (255, 210, 140), 0.4)
-    # el corn per escoltar, de fusta, que surt de l'arrel gran
-    for i in range(36):
-        t = i / 35
-        x, y = 626 - t * 40, 92 + t * 14
-        r = 2.5 + t * 8
-        cv.disc(x, y, r * 0.5, r, PLANK, lambda nx, ny: 4.4 - ny * 1.4 - nx * 0.4, lit=0.6)
-    cv.disc(584, 106, 4, 10, IRONK, lambda nx, ny: 0.6 + nx * 0.6, lit=0)
-    cv.ring(584, 106, 4.5, PLANK, 5.2, lit=0, step=10)
+    # el corn per escoltar, de fusta, que surt de l'arrel gran i baixa fins a l'alçada del cap de l'Iri (424: hi
+    # posa l'orella, i abans quedava tan amunt que no s'hi arribava)
+    mx, my = CORN
+    (x0, y0), (cx, cy) = (626, 92), (622, my + 2)                 # surt de l'arrel, baixa per la paret i es gira
+    for i in range(60):
+        t = i / 59
+        x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * mx
+        y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * my
+        r = 1.6 + 6 * t ** 1.8
+        cv.disc(x, y, r * (0.7 + 0.2 * t), r, PLANK, lambda nx, ny: 4.4 - ny * 1.0 - nx * 0.6, lit=0.6)
+    cv.disc(mx, my, 4, 10, IRONK, lambda nx, ny: 0.6 + nx * 0.6, lit=0)
+    cv.ring(mx, my, 4.5, PLANK, 5.2, lit=0, step=10)
     return e
 
 
@@ -649,7 +654,7 @@ def _geometria():
         'tauler': {'rect': taulell, 'walk': (round(dpt(-w / 2, 0, -d / 2)[0]) - 6, round(dpt(-w / 2, 0, -d / 2)[1]) + 16)},
         # a l'esquerra del taulell, de perfil cap al radar: davant, li tapava la base d'esquena (415)
         'radar': {'rect': radar, 'walk': (round(dpt(-w / 2, 0, -d / 2)[0]) - 22, round(dpt(-w / 2, 0, -d / 2)[1]) + 20)},
-        'corn': {'rect': (566, 80, 630, 124), 'walk': (560, 226)},
+        'corn': {'rect': (CORN[0] - 6, 80, 630, CORN[1] + 12), 'walk': (CORN[0] - 18, 228)},
         'fils_paret': {'rect': (0, 18, 196, 150), 'walk': (150, 190)},
         'fil_saba': {'rect': (fx - 24, fy - 4, fx + 6, fy + 46), 'walk': (fx - 26, fy + 52)},
     }

@@ -106,14 +106,19 @@ def arbres_vora(cv):
     capcada(cv, 470, W, -4, 90, 32, ramp=LEAVES, ramp2=GREENL, base=3.0, edge=0.38, lit=0.6, sx=15, sy=10, forma=fd)
 
 
-def formigonera(cv):
-    """La formigonera al fons, entre els arbres: la cabina blanca de NaturaPlus i el bombo a ratlles."""
-    x0, base = 182, HOR + 6
-    # el talús de terra remoguda i la cinta d'obra davant
+def talus(cv):
+    """El talús de terra remoguda on hi ha la formigonera (s'hi queda quan la formigonera se'n va)."""
+    base = HOR + 6
     for x in range(150, 290):
         top = base - 2 - 9 * math.sin(math.pi * (x - 150) / 140) ** 0.7 - 3 * fbm(x / 10, 0.2, 3)
         for y in range(int(top), base + 3):
             cv.put(x, y, EARTH, 4.6 + (fbm(x / 4, y / 3, 4) - 0.5) * 1.4, lit=0.4)
+
+
+def formigonera(cv, dx=0, fase=0):
+    """La formigonera al fons, entre els arbres: la cabina blanca de NaturaPlus i el bombo a ratlles. `dx`: on és, si
+    ha fet marxa enrere (tasca 424); `fase`: com ha girat el bombo."""
+    x0, base = 182 + dx, HOR + 6
     # el xassís i les rodes
     cv.rect(x0, base - 8, x0 + 62, base - 4, IRONK, 2.6, lit=0.2)
     for wx in (x0 + 8, x0 + 40, x0 + 54):
@@ -123,14 +128,15 @@ def formigonera(cv):
     cv.rect(x0 + 46, base - 26, x0 + 64, base - 8, PLASTIC, lambda x, y: 4.6 - (x - x0 - 46) * 0.06, lit=0.4)
     cv.rect(x0 + 50, base - 23, x0 + 62, base - 16, [(30, 50, 60), (60, 90, 110), (130, 170, 190)], 1.4, lit=0)
     cv.rect(x0 + 46, base - 12, x0 + 64, base - 11, NEON, 3.4, lit=0)
-    _bombo(cv, 0)
+    _bombo(cv, fase, dx)
 
 
 BOMBO = (206, 102, 15, 8, -0.32)                    # centre, radis, inclinació
 
 
-def _bombo(cv, fase):
+def _bombo(cv, fase, desp=0):
     cx, cy, rx, ry, a = BOMBO
+    cx += desp
     c, s = math.cos(a), math.sin(a)
     for y in range(int(cy - 13), int(cy + 13)):
         for x in range(int(cx - 19), int(cx + 19)):
@@ -141,7 +147,8 @@ def _bombo(cv, fase):
                 continue
             if abs(nu) > 1.15:
                 continue
-            ratlla = int(nu * 2.4 + nv * 1.0 + fase) % 2
+            ratlla = math.floor(nu * 2.4 + nv * 1.0 + fase) % 2         # (floor: amb int, a la meitat negativa
+            #  la ratlla del zero sortia doble i feia un tall que no girava)
             lvl = 4.4 - nv * 1.6 + (0.0 if ratlla else -0.4)
             cv.put(x, y, CONE if ratlla else PLASTIC, lvl if ratlla else lvl + 0.6, lit=0.3)
     cv.disc(cx + rx * c * 1.1, cy + rx * s * 1.1, 3, 5, IRONK, 2.4, lit=0)            # la boca
@@ -433,15 +440,28 @@ def ombres_public(cv):
             ombra(cv, x + 6, y + 1, 8, 1.6, k=0.6)
 
 
-def _frames_fila(fila):
+# Els que, quan es giren, queden de perfil: gent.py no sap fer el perfil de tothom (amb uns quants cabells i mòbils peta,
+# i les motxilles hi surten al davant). La resta es gira de 3/4.
+DE_PERFIL = {'home_boina', 'nen_groc', 'nen_gorra', 'dona_vermella', 'nena_verda'}
+
+
+def _frames_fila(fila, gira=False):
+    """`gira`: quan sona el crit (tasca 424), tothom es gira cap a l'altaveu, a la dreta, i s'hi està."""
     out = []
     for i in range(GENT_N):
         img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         for x, y, alt, qui, mira, girs in fila:
             n = sum(map(ord, qui))                                           # cadascú, al seu temps
-            com = next((c for a, b, c in girs if a <= i < b), mira)
-            fig, peus = figura(qui, alt, f=com[0] if com == 'U' else 'UL', mirall=com == 'UR', k=_PES[(i + n * 7) % GENT_N],
-                               pit=_PIT[(i + n * 5) % len(_PIT)], llum=LLUM_GENT)
+            k, pit = _PES[(i + n * 7) % GENT_N], _PIT[(i + n * 5) % len(_PIT)]
+            if gira and qui in DE_PERFIL:            # (el perfil dret és el mirall de l'esquerre, amb el sol a l'altra banda)
+                fig, peus = figura(qui, alt, f='L', k=-k, pit=pit, llum=(LLUM_GENT[0], -LLUM_GENT[1]))
+                fig, peus = fig.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (fig.width - 1 - peus[0], peus[1])
+            elif gira:                                                       # els altres, de 3/4 cap a la dreta
+                fig, peus = figura(qui, alt, f='UL', mirall=True, k=k, pit=pit, llum=LLUM_GENT)
+            else:
+                com = next((c for a, b, c in girs if a <= i < b), mira)
+                fig, peus = figura(qui, alt, f=com[0] if com == 'U' else 'UL', mirall=com == 'UR', k=k, pit=pit,
+                                   llum=LLUM_GENT)
             img.alpha_composite(fig, *_on(fig, x, y, peus))
         out.append(img)
     return out
@@ -567,11 +587,18 @@ def perxa(cv):
 
 @functools.lru_cache(maxsize=None)
 def _base():
+    return _pinta(0)
+
+
+def _pinta(dx=0, fase=0):
+    """→ (el fons, les capes del davant). `dx`: on és la formigonera (vegeu `formigonera`); `None`: ja no hi és."""
     cv = Canvas(W, H, light=LIGHT)
     cel(cv)
     bosc_fons(cv)
     terra(cv)
-    formigonera(cv)
+    talus(cv)
+    if dx is not None:
+        formigonera(cv, dx, fase)
     arbres_vora(cv)
     branques(cv)
     pantalla(cv)
@@ -671,7 +698,14 @@ def pantalla_crit(cv):
     cv.glow((x0 + x1) // 2, mid, 80, (150, 255, 120), 0.2)
 
 
-PROPS = {'sensors_vermells': sensors_vermells, 'fades_sensors': fades_sensors, 'pantalla_crit': pantalla_crit}
+def formigonera_fora(cv):
+    """El clar sense la formigonera, quan ja ha fet marxa enrere (tasca 424): tapa la del fons."""
+    cv.img.alpha_composite(diferencia(_pinta(None)[0], _base()[0]))
+    cv.P = cv.img.load()
+
+
+PROPS = {'sensors_vermells': sensors_vermells, 'fades_sensors': fades_sensors, 'pantalla_crit': pantalla_crit,
+         'formigonera_fora': formigonera_fora}
 
 
 # ─── Animacions ──────────────────────────────────────────────────────────────
@@ -693,10 +727,40 @@ def _frames_formigonera():
     return out
 
 
+ENRERE_N, ENRERE_D = 18, -250                    # fotogrames de la marxa enrere, i fins on va (fora de la sala)
+
+
+def _frames_formigonera_enrere():
+    """La formigonera fa marxa enrere (tasca 424, quan la Senyora Pla ho diu al conductor): arrenca a poc a poc i se'n
+    va cap a l'esquerra, darrere els arbres, fent fum. L'últim fotograma, ja sense formigonera (`formigonera_fora`)."""
+    base = _base()[0]
+    out = []
+    for i in range(ENRERE_N):
+        t = i / (ENRERE_N - 1)
+        dx = round(ENRERE_D * t * t)                                         # arrenca a poc a poc i accelera
+        img = _pinta(dx, fase=i / 3)[0] if i < ENRERE_N - 1 else _pinta(None)[0]
+        cv = Canvas(W, H, light=LIGHT, img=img)
+        rnd = random.Random(i)
+        for k in range(3):                                                   # el fum del tub, que es queda enrere
+            tt = ((i + k * 2) % 6) / 6
+            fx, fy = 246 + dx + tt * 10, 84 - tt * 14
+            if fx < 260 and i < ENRERE_N - 3:
+                cv.disc(fx + rnd.uniform(-1, 1), fy, 2 + tt * 3, 2 + tt * 2.4, STONE, 5.6 - tt * 1.4, lit=0)
+        out.append(diferencia(cv.img, base))
+    return out
+
+
 ANIMS = {'formigonera': {'frames': _frames_formigonera, 'frameDuration': 110},
+         'formigonera_enrere': {'frames': _frames_formigonera_enrere, 'frameDuration': 120, 'loop': False,
+                                'prop': 'formigonera_fora'},
          'public_fons': {'frames': lambda: _frames_fila(FILA_FONS), 'frameDuration': GENT_MS, 'zIndex': 1},
          'camera_tv': {'frames': _frames_camera, 'frameDuration': GENT_MS * 2, 'zIndex': 1},
          'public_davant': {'frames': lambda: _frames_fila(FILA_DAVANT), 'frameDuration': GENT_MS},
+         # quan sona el crit (tasca 424), tothom es gira cap a l'altaveu: unes altres etiquetes de les dues files
+         'public_fons_gira': {'frames': lambda: _frames_fila(FILA_FONS, gira=True), 'frameDuration': GENT_MS,
+                              'prop': 'public_fons'},
+         'public_davant_gira': {'frames': lambda: _frames_fila(FILA_DAVANT, gira=True), 'frameDuration': GENT_MS,
+                                'prop': 'public_davant'},
          # el vol de les fades: una altra etiqueta del decorat `fades_sensors`, que una indicació d'escena hi posa
          'fades_vol': {'frames': _frames_fades_vol, 'frameDuration': 110, 'loop': False, 'prop': 'fades_sensors'}}
 

@@ -229,6 +229,8 @@ GENT = {
                         shoes=GRAY_SHOE),
     'noi_motxilla': _p(_CREUATS, SKIN_FOSCA, BLAU, A.JEANS, curt(A.HAIR_DARK), over=(motxilla(GRIS),)),
     'nena_verda': _p(D_, SKIN_FOSCA, VERD, TROUSER, gorro(GROC, A.HAIR_DARK), NEN, collar=penjada(VERD)),
+    # el missatger en patinet del bosc obert (tasca 424): la caixa de repartiment, a l'esquena, la dibuixa la sala
+    'missatger': _p(J_, SKIN_RUDDY, VERMELL, A.JEANS, gorra(GROC, A.HAIR_DARK), visera=GROC),
     # el càmera de la TV Comarca
     'camera': _p(_CAMERA, SKIN_RUDDY, GRIS, GRIS, boina(MARRO, HAIR_BROWN), ALTA, thin=-1.0, arm=camera_tv),
     'camera_lliure': _p(_BUTXACA, SKIN_RUDDY, GRIS, GRIS, boina(MARRO, HAIR_BROWN), ALTA, thin=-1.0, arm=None),

@@ -83,6 +83,20 @@
             {
               "prop": "camera_espatlla",
               "visible": false
+            },
+            {
+              "who": "player",
+              "lookAt": "txell"
+            },
+            {
+              "who": "player",
+              "gest": "Agafa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
             }
           ]
         },
@@ -96,7 +110,19 @@
         },
         {
           "who": "narrator",
-          "text": "dlg.txell.canal7.4"
+          "text": "dlg.txell.canal7.4",
+          "stage": [
+            {
+              "who": "txell",
+              "face": "U"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "txell",
+              "lookAt": "player"
+            }
+          ]
         },
         {
           "who": "txell",

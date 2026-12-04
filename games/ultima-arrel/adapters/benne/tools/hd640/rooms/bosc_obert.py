@@ -29,7 +29,89 @@ def bg(cv):
     fons_sala(escena('dia')[0], cv)
 
 
-PROPS = {}
+# ─── El missatger (tasca 424): arriba en patinet elèctric amb el paquet de la Senyora Pla, i se'n torna ─────────
+
+MISS_ATURA = 548                          # on s'atura (al món): a la dreta de la taula, passat el bassal
+MISS_Y = 262                              # els peus (al món), a terra
+MISS_N = 16                               # fotogrames d'arribar (i de marxar)
+
+
+def _missatger(img, x, cap_a, paquet):
+    """El missatger dalt del patinet, amb les rodes a `x` (al mig) i mirant `cap_a` ('L' o 'R')."""
+    from PIL import Image
+    from hd.pix import Canvas
+    from hd640.rooms.gent import figura
+    from hd640.rooms._comu_dia import IRONK, STEEL, PLANK, NEON
+    y = sala(MISS_Y)
+    alt = round(_alt(y) * 1.08)
+    s = 1 if cap_a == 'L' else -1                                 # cap on és el davant
+    cv = Canvas(img.width, img.height, light=LIGHT, transparent=True)
+    # el patinet: la plataforma, les dues rodetes i la barra del manillar, al davant
+    cv.rect(x - 10, y - 4, x + 10, y - 3, IRONK, 2.6, lit=0.3)
+    for wx in (x - 9, x + 9):
+        cv.disc(wx, y - 2, 2, 2, IRONK, 1.4, lit=0)
+    hx = x - 11 * s
+    for k in range(round(alt * 0.5)):
+        cv.flat(hx + round(k * 0.12) * s, y - 3 - k, (70, 72, 78))
+    top = y - 3 - round(alt * 0.5)
+    cv.rect(hx + round(alt * 0.06) * s - 2, top - 1, hx + round(alt * 0.06) * s + 2, top, IRONK, 2.0, lit=0)
+    cv.flat(hx, y - 4, (90, 230, 200))                              # el llumet del davant
+    # la persona, de perfil (el perfil dret, el mirall de l'esquerre), dreta damunt la plataforma
+    fig, peus = figura('missatger', alt, f='L', llum=((1.0, 0.92, 0.8), 0.7 if cap_a == 'L' else -0.7))
+    if cap_a == 'R':
+        fig, peus = fig.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (fig.width - 1 - peus[0], peus[1])
+    cv.img.alpha_composite(fig, (x - peus[0], y - 5 - peus[1]))
+    cv.P = cv.img.load()
+    # la caixa de repartiment, a l'esquena
+    bx = x + round(alt * 0.05) * s
+    cv.rect(min(bx, bx + 11 * s), y - 5 - round(alt * 0.78), max(bx, bx + 11 * s), y - 5 - round(alt * 0.55),
+            PLANK, 4.0, lit=0.5)
+    cv.rect(min(bx, bx + 11 * s), y - 5 - round(alt * 0.7), max(bx, bx + 11 * s), y - 5 - round(alt * 0.68),
+            NEON, 3.2, lit=0)
+    if paquet:                                                    # el paquet, a la mà, al davant
+        px, py = x - round(alt * 0.12) * s, y - 5 - round(alt * 0.5)
+        cv.rect(min(px, px - 7 * s), py, max(px, px - 7 * s), py + 5, PLANK, 4.8, lit=0.6)
+        cv.rect(min(px, px - 7 * s), py + 2, max(px, px - 7 * s), py + 2, STEEL, 4.0, lit=0)
+    img.alpha_composite(cv.img)
+
+
+def _img():
+    from PIL import Image
+    return Image.new('RGBA', (640, 360), (0, 0, 0, 0))
+
+
+def missatger(cv):
+    """El missatger ja aturat, amb el paquet (el decorat; les animacions en són altres etiquetes)."""
+    _missatger(cv.img, MISS_ATURA, 'L', True)
+    cv.P = cv.img.load()
+
+
+def _frames_arriba():
+    """Entra per la dreta i frena fins a aturar-se."""
+    out = []
+    for i in range(MISS_N):
+        t = i / (MISS_N - 1)
+        x = round(MISS_ATURA + 200 * (1 - t) ** 2)
+        img = _img()
+        _missatger(img, x, 'L', True)
+        out.append(img)
+    return out
+
+
+def _frames_marxa():
+    """Es gira (ja sense el paquet) i se'n va per la dreta, accelerant. L'últim, buit."""
+    out = []
+    for i in range(MISS_N):
+        t = i / (MISS_N - 1)
+        x = round(MISS_ATURA + 220 * t * t)
+        img = _img()
+        if i < MISS_N - 1:
+            _missatger(img, x, 'R', False)
+        out.append(img)
+    return out
+
+
+PROPS = {'missatger': missatger}
 
 
 def _espores():
@@ -43,6 +125,8 @@ def _fulles():
 ANIMS = {
     'espores': {'frames': _espores, 'frameDuration': 140},
     'fulles': {'frames': _fulles, 'frameDuration': 120},
+    'missatger_arriba': {'frames': _frames_arriba, 'frameDuration': 110, 'loop': False, 'prop': 'missatger'},
+    'missatger_marxa': {'frames': _frames_marxa, 'frameDuration': 100, 'loop': False, 'prop': 'missatger'},
 }
 
 

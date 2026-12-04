@@ -48,7 +48,13 @@
           "lines": [
             {
               "who": "narrator",
-              "text": "sala.bosc_obert.taula.seu"
+              "text": "sala.bosc_obert.taula.seu",
+              "stage": [
+                {
+                  "prop": "missatger",
+                  "visible": false
+                }
+              ]
             },
             {
               "who": "avia",
@@ -96,7 +102,18 @@
             },
             {
               "who": "narrator",
-              "text": "sala.bosc_obert.taula.1"
+              "text": "sala.bosc_obert.taula.1",
+              "stage": [
+                {
+                  "prop": "missatger",
+                  "visible": true,
+                  "anim": "missatger_arriba"
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "player",
@@ -104,7 +121,13 @@
             },
             {
               "who": "narrator",
-              "text": "sala.bosc_obert.taula.3"
+              "text": "sala.bosc_obert.taula.3",
+              "stage": [
+                {
+                  "prop": "missatger",
+                  "anim": "missatger_marxa"
+                }
+              ]
             },
             {
               "who": "player",
@@ -166,11 +189,28 @@
           "lines": [
             {
               "who": "narrator",
-              "text": "sala.bosc_obert.taula.seu"
+              "text": "sala.bosc_obert.taula.seu",
+              "stage": [
+                {
+                  "prop": "missatger",
+                  "visible": false
+                }
+              ]
             },
             {
               "who": "narrator",
-              "text": "sala.bosc_obert.taula.1"
+              "text": "sala.bosc_obert.taula.1",
+              "stage": [
+                {
+                  "prop": "missatger",
+                  "visible": true,
+                  "anim": "missatger_arriba"
+                },
+                {
+                  "who": "player",
+                  "face": "R"
+                }
+              ]
             },
             {
               "who": "player",
@@ -178,7 +218,13 @@
             },
             {
               "who": "narrator",
-              "text": "sala.bosc_obert.taula.3"
+              "text": "sala.bosc_obert.taula.3",
+              "stage": [
+                {
+                  "prop": "missatger",
+                  "anim": "missatger_marxa"
+                }
+              ]
             },
             {
               "who": "player",
@@ -317,6 +363,13 @@
           ]
         }
       ]
+    }
+  },
+  "decor": {
+    "missatger": {
+      "visibleIf": {
+        "flag": "final_taula"
+      }
     }
   }
 }

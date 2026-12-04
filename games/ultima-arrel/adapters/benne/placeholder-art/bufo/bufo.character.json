@@ -6,43 +6,43 @@
   "display": {
     "aseprite": true
   },
-  "walkSpeed": 60,
+  "walkSpeed": 16,
   "walkToPoint": {
-    "x": 44,
+    "x": 45,
     "y": 38
   },
   "talkPoint": {
-    "x": 18,
+    "x": 19,
     "y": -2
   },
   "feet": {
-    "x": 18,
+    "x": 19,
     "y": 38
   },
   "collider": {
     "points": [
       {
-        "x": 10,
+        "x": 11,
         "y": 2
       },
       {
-        "x": 27,
+        "x": 28,
         "y": 2
       },
       {
-        "x": 30,
+        "x": 31,
         "y": 20
       },
       {
-        "x": 27,
+        "x": 28,
         "y": 38
       },
       {
-        "x": 10,
+        "x": 11,
         "y": 38
       },
       {
-        "x": 7,
+        "x": 8,
         "y": 20
       }
     ]
@@ -60,6 +60,18 @@
     "IdleU": {
       "loop": true,
       "frameDuration": 420
+    },
+    "WalkL": {
+      "loop": true,
+      "frameDuration": 230
+    },
+    "WalkD": {
+      "loop": true,
+      "frameDuration": 250
+    },
+    "WalkU": {
+      "loop": true,
+      "frameDuration": 250
     },
     "TalkL": {
       "loop": true,
