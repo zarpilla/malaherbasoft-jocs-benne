@@ -190,5 +190,11 @@
         "nom": false
       }
     }
+  },
+  "subtitols": {
+    "$comment": "Quant es mouen les línies de qui parla a la vista, a cada sala (píxels de pantalla; y negativa, més amunt): al pati, perquè no caiguin sobre el rètol del preu (tasca 849).",
+    "granja_pati": {
+      "y": -24
+    }
   }
 }

@@ -13,7 +13,7 @@ import type { Effect, InteractionResult, ResolvedChoice, ResolvedLine, StageCue 
 import {
   ALCADA, AMPLADA, AUTOSAVE, applyStageNow, holdStagedAppearances, primeStage, toBenne, roomProp, stageActor, stagePoint, adoptLoadedState, prepareSituation, type Situacio, applyAppearances, prepareEndingPreview, applyPlaces, facingToward, npcFacingPlayer, applySwitchButton, applyHotspotVisibility, resetStageAnims, showSpeaker, showDueCharacters, benneCharacter, benneDialog, benneRoom, ensureStarted, fromBenne, narrative, optionName, protagonistRoom, doorPoint,
   musicSync, touchRouter, roomMusic, recordLine, setDoorSound, takeDoorSound, rememberProtagonistRoom, roomProtagonist, isSharedRoom, isClickableCutscene, setClickablePrompt, setEnteringProtagonist, takeEnteringProtagonist, takePendingEnding, takePendingSwitch, takePendingGoTo, flushPendingGives, leavesRoom, targetFromBenne, voiced, preloadLineVoices, applyLocalizedArt,
-  actionFootprint, wantsActionGesture, GEST_ACCIO, GEST_ACCIO_S, itemTalkGesture, GEST_OBJECTE_S, faceIntoRoom, faceEachOther, offstageLine, endOffstageLine, applyLineItems,
+  actionFootprint, wantsActionGesture, GEST_ACCIO, GEST_ACCIO_S, itemTalkGesture, GEST_OBJECTE_S, faceIntoRoom, faceEachOther, offstageLine, endOffstageLine, applyRoomSpeechOffset, applyLineItems,
 } from './narrative';
 import { statsEnding, statsLoadedGame, statsNewGame } from './estadistiques';
 
@@ -426,6 +426,7 @@ export function onRoomEntered() {
   } else guis.portada.hide()
   applyLocalizedArt()
   applySwitchButton()
+  applyRoomSpeechOffset(room)
   // A una sala compartida hi entra qui juga, o l'altra si s'hi va per canviar de protagonista.
   const entering = takeEnteringProtagonist()
   const who = isSharedRoom(room) ? (entering ?? narrative.world.activeProtagonist()) : roomProtagonist(room)
