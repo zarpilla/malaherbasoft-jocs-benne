@@ -910,6 +910,9 @@ export function primeStage<T extends { lines: readonly { stage?: StageCue[]; sta
     }
   }
   justDressed.clear();
+  // L'aspecte: qui hi fa un paper i els efectes acaben de canviar (en Diu dins la caixa) torna ja al d'abans, no només
+  // a `playLines`: entremig hi pot haver el gest d'acció (`GEST_ACCIO_S`), i s'hi veia mig segon l'aspecte nou.
+  if (resolved) holdStagedAppearances(resolved.lines);
   // La foscor: si una línia la porta (`fosc`), l'estat no la toca fins que es diu.
   if (resolved?.lines.some((l) => l.stage?.some((c) => c.fosc))) shadeHeld = true;
   else if (shadeDirty) applyRoomShade();
@@ -1218,11 +1221,18 @@ function applyCharacterVisibility(room: string, keepSpeakers = false) {
  * sortiria abans de la cinemàtica que hi porta (el salt). Vegeu `holdStagedAppearances`.
  */
 const appearanceBefore = new Map<string, string>();
+/**
+ * Qui `holdStagedAppearances` ha tornat a l'aspecte d'abans: fins que acabin les línies, un altre canvi d'estat (p. ex.
+ * quan es resol l'objecte que s'ha donat, mentre la protagonista fa el gest) no li torna a posar el nou.
+ */
+const heldAppearances = new Set<string>();
 
 export function applyAppearances(track = false) {
+  if (!track) heldAppearances.clear();
   for (const [id, def] of Object.entries(content.characters)) {
     // La roba (`outfit`): el motor (pegat) busca `<roba><Idle|Walk|Talk><dir>` abans que les normals.
     if (def.outfit?.length) dress(id);
+    if (track && heldAppearances.has(id)) continue;
     if (!def.appearance?.length) continue;
     // Les animacions del JSON són text; Benne les tipa amb les etiquetes del sprite.
     const handle = benneCharacter(id) as { animation: string; stopAnimation(): void } | undefined;
@@ -1253,6 +1263,7 @@ export function holdStagedAppearances(lines: readonly { stage?: readonly StageCu
     if (!handle) continue;
     if (plainAnim(before)) handle.stopAnimation();
     else handle.animation = before;
+    heldAppearances.add(id);
   }
   appearanceBefore.clear();
 }
