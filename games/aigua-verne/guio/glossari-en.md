@@ -334,3 +334,6 @@ AQUA, FERRUM; numbers 48, 64, 97, 112, 30, 31, 29, 60, 33 fish, 23 pools.
 - Second independent review on 2026-12-04 (4 reviewers, all files): ~40 small fixes applied (spoken lock names in
   normal case, the Fly is always "she", hint wording, a few calques), plus the missing HUD keys `ui.botons.*`.
   Text definitive for recording EN voices.
+- Third independent review on 2026-12-04 (3 reviewers, all files): nothing blocking. Fixed `pista.agulla.3` (only Iri
+  hears it, but only Vet can open her drawer: now "As Vet, ...", Catalan too), Vet's hints `mosca_targeta_vet.3` and
+  `precinte_vet.3` (also in Catalan, which still used «L'Iri: ...»), and 6 small English wordings. **Text final.**

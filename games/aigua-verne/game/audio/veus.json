@@ -666,5 +666,38 @@
     "pj.diu.4",
     "pj.dividend.3",
     "sala.granja_pati.entra.10"
-  ]
+  ],
+  "idiomes": {
+    "en": {
+      "$comment": "Veus en anglès (Verne Water). Textos revisats i congelats el 2026-12-04 (guio/glossari-en.md). Iri, Vet i narrador: les veus EN de Suma Zero (són les mateixes germanes). La resta de personatges encara no tenen veu EN: mentre no en tinguin, farien servir la catalana, per això `validat` és false fins que es dissenyin.",
+      "validat": false,
+      "language": "en",
+      "fora_del_joc": [
+        "pista.",
+        "ui.pista."
+      ],
+      "voices": {
+        "iri": "eBygDjNxdOV32HX399jn",
+        "vet": "RiRRpRDxi9e09xsTA3qM",
+        "narrator": "buOphJ2UevzkPEON5x7z"
+      },
+      "text": {},
+      "pronuncia": {
+        "contract 7788": "contract seventy-seven eighty-eight",
+        "Contract 7788": "Contract seventy-seven eighty-eight",
+        "7788": "seventy-seven eighty-eight",
+        "Terra-2": "Terra Two",
+        "T2, AQUA, FERRUM": "T two, Aqua, Ferrum",
+        "T2": "T two",
+        "AQUA": "Aqua",
+        "FERRUM": "Ferrum",
+        "Verne Corp.": "Verne Corp",
+        "VERNE CORP.": "Verne Corp",
+        "TITUS": "Titus",
+        "Taurus 40": "Taurus forty",
+        "1998": "nineteen ninety-eight",
+        " · ": ", "
+      }
+    }
+  }
 }
