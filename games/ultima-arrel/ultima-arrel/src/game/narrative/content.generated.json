@@ -2020,12 +2020,84 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.campament_fades.melmelada.1"
+                    "text": "sala.campament_fades.melmelada.1",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 326,
+                          "y": 207
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Posa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
                     "text": "sala.campament_fades.melmelada.2",
-                    "sound": "fades_mengen"
+                    "sound": "fades_mengen",
+                    "stage": [
+                      {
+                        "who": "urtica",
+                        "walk": {
+                          "x": 350,
+                          "y": 193
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "pica",
+                        "walk": {
+                          "x": 370,
+                          "y": 190
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "card",
+                        "walk": {
+                          "x": 390,
+                          "y": 194
+                        }
+                      },
+                      {
+                        "who": "urtica",
+                        "face": "L"
+                      },
+                      {
+                        "who": "urtica",
+                        "gest": "Menja"
+                      },
+                      {
+                        "who": "pica",
+                        "face": "L"
+                      },
+                      {
+                        "who": "pica",
+                        "gest": "Menja"
+                      },
+                      {
+                        "who": "card",
+                        "face": "L"
+                      },
+                      {
+                        "who": "card",
+                        "gest": "Menja"
+                      }
+                    ]
                   },
                   {
                     "who": "urtica",
@@ -2037,7 +2109,44 @@
                   },
                   {
                     "who": "card",
-                    "text": "sala.campament_fades.melmelada.5"
+                    "text": "sala.campament_fades.melmelada.5",
+                    "stageAfter": [
+                      {
+                        "who": "urtica",
+                        "gest": null
+                      },
+                      {
+                        "who": "pica",
+                        "gest": null
+                      },
+                      {
+                        "who": "card",
+                        "gest": null
+                      },
+                      {
+                        "who": "pica",
+                        "walk": {
+                          "x": 239,
+                          "y": 144
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "card",
+                        "walk": {
+                          "x": 354,
+                          "y": 71
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "urtica",
+                        "walk": {
+                          "x": 412,
+                          "y": 183
+                        }
+                      }
+                    ]
                   },
                   {
                     "who": "urtica",
@@ -2081,12 +2190,84 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.campament_fades.melmelada.1"
+                    "text": "sala.campament_fades.melmelada.1",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 326,
+                          "y": 207
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Posa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
                     "text": "sala.campament_fades.melmelada.2",
-                    "sound": "fades_mengen"
+                    "sound": "fades_mengen",
+                    "stage": [
+                      {
+                        "who": "urtica",
+                        "walk": {
+                          "x": 350,
+                          "y": 193
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "pica",
+                        "walk": {
+                          "x": 370,
+                          "y": 190
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "card",
+                        "walk": {
+                          "x": 390,
+                          "y": 194
+                        }
+                      },
+                      {
+                        "who": "urtica",
+                        "face": "L"
+                      },
+                      {
+                        "who": "urtica",
+                        "gest": "Menja"
+                      },
+                      {
+                        "who": "pica",
+                        "face": "L"
+                      },
+                      {
+                        "who": "pica",
+                        "gest": "Menja"
+                      },
+                      {
+                        "who": "card",
+                        "face": "L"
+                      },
+                      {
+                        "who": "card",
+                        "gest": "Menja"
+                      }
+                    ]
                   },
                   {
                     "who": "urtica",
@@ -2098,7 +2279,44 @@
                   },
                   {
                     "who": "card",
-                    "text": "sala.campament_fades.melmelada.5"
+                    "text": "sala.campament_fades.melmelada.5",
+                    "stageAfter": [
+                      {
+                        "who": "urtica",
+                        "gest": null
+                      },
+                      {
+                        "who": "pica",
+                        "gest": null
+                      },
+                      {
+                        "who": "card",
+                        "gest": null
+                      },
+                      {
+                        "who": "pica",
+                        "walk": {
+                          "x": 239,
+                          "y": 144
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "card",
+                        "walk": {
+                          "x": 354,
+                          "y": 71
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "urtica",
+                        "walk": {
+                          "x": 412,
+                          "y": 183
+                        }
+                      }
+                    ]
                   },
                   {
                     "who": "urtica",
@@ -2164,12 +2382,84 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.campament_fades.melmelada.1"
+                    "text": "sala.campament_fades.melmelada.1",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 326,
+                          "y": 207
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Posa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
                     "text": "sala.campament_fades.melmelada.2",
-                    "sound": "fades_mengen"
+                    "sound": "fades_mengen",
+                    "stage": [
+                      {
+                        "who": "urtica",
+                        "walk": {
+                          "x": 350,
+                          "y": 193
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "pica",
+                        "walk": {
+                          "x": 370,
+                          "y": 190
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "card",
+                        "walk": {
+                          "x": 390,
+                          "y": 194
+                        }
+                      },
+                      {
+                        "who": "urtica",
+                        "face": "L"
+                      },
+                      {
+                        "who": "urtica",
+                        "gest": "Menja"
+                      },
+                      {
+                        "who": "pica",
+                        "face": "L"
+                      },
+                      {
+                        "who": "pica",
+                        "gest": "Menja"
+                      },
+                      {
+                        "who": "card",
+                        "face": "L"
+                      },
+                      {
+                        "who": "card",
+                        "gest": "Menja"
+                      }
+                    ]
                   },
                   {
                     "who": "urtica",
@@ -2181,7 +2471,44 @@
                   },
                   {
                     "who": "card",
-                    "text": "sala.campament_fades.melmelada.5"
+                    "text": "sala.campament_fades.melmelada.5",
+                    "stageAfter": [
+                      {
+                        "who": "urtica",
+                        "gest": null
+                      },
+                      {
+                        "who": "pica",
+                        "gest": null
+                      },
+                      {
+                        "who": "card",
+                        "gest": null
+                      },
+                      {
+                        "who": "pica",
+                        "walk": {
+                          "x": 239,
+                          "y": 144
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "card",
+                        "walk": {
+                          "x": 354,
+                          "y": 71
+                        },
+                        "wait": false
+                      },
+                      {
+                        "who": "urtica",
+                        "walk": {
+                          "x": 412,
+                          "y": 183
+                        }
+                      }
+                    ]
                   },
                   {
                     "who": "urtica",

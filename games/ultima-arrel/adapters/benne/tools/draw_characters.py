@@ -19,8 +19,8 @@ Animacions (L, D, U; Benne fa el mirall per a R):
     mirall), perquè les sales tenen la càmera arran de terra i una mica de biaix.
   - **l'Espora**: IdleL/D/U (4: respira), WalkL/D/U (6: passes curtes; al pròleg torna a casa), TalkL/D/U (2: la
     barba i la mà amunt), BlinkD/L (darrere les ulleres).
-  - **les fades** (urtica, pica, card): IdleL/D/U (4: les ales baten i el cos sura), TalkL/D/U (4), BlinkD/L; la
-    Urtica, que es desplaça, també WalkL/D/U (6: vola, `fada_vola`).
+  - **les fades** (urtica, pica, card): IdleL/D/U (4: les ales baten i el cos sura), TalkL/D/U (4), BlinkD/L,
+    WalkL/D/U (6: volen, `fada_vola`) i el gest MenjaL/D (6: es mengen la melmelada).
   - **els gripaus** (bufo, gripau): IdleL/D/U (4: la gola s'infla), TalkL/D/U (2), BlinkD/L; el vaguista, també
     WalkL/D/U (6: a salts) i el gest EmpenyL (4: empeny la roda del tub, de perfil; R és el mirall).
 Els fotogrames es retallen al que ocupa el personatge (tots els d'un full, la mateixa capsa), i els peus, el punt
@@ -184,6 +184,8 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
             a = {'loop': False, 'frameDuration': AGAFA_MS}
         elif 'Empeny' in t:                             # empeny mentre dura (el diàleg el treu amb `gest: null`)
             a['frameDuration'] = EMPENY_MS
+        elif 'Menja' in t:                              # menja mentre dura (el diàleg el treu amb `gest: null`)
+            a['frameDuration'] = MENJA_MS
         elif 'Walk' in t:
             a['frameDuration'] = walk[0] if t.endswith('L') else walk[1]
         elif 'Talk' in t:
@@ -417,11 +419,11 @@ def persona(cid, spec, walk_speed, verb, walk=(90, 100)):
 # ─── Criatures ──────────────────────────────────────────────────────────────
 
 def criatura(cid, draw, feet, idle, talk, idle_ms, talk_ms, verb, davant, walk_speed=60, camina=False,
-             walk_ms=(110, 120), roba=None, empeny=False):
+             walk_ms=(110, 120), roba=None, empeny=False, menja=False):
     """`draw(facing, talk=, closed=, k=)` → imatge. `idle`: els k de l'Idle; `talk`: [(talk, k)] de la Talk.
     `camina`: també WalkL/D/U, de sis fotogrames (`draw(facing, walk=0..5)`). `roba`: {nom: draw} → les mateixes
     etiquetes amb el prefix `nom` (la roba que es tria a game/data/characters.json, `outfit`). `empeny`: també el gest
-    EmpenyL (`draw('L', k=, empeny=inclinat)`; vegeu EMPENY)."""
+    EmpenyL (`draw('L', k=, empeny=inclinat)`; vegeu EMPENY). `menja`: també el gest MenjaL/D (vegeu MENJA)."""
     tags = []
     for prefix, dr in [('', draw)] + list((roba or {}).items()):
         for f in 'LDU':
@@ -435,6 +437,9 @@ def criatura(cid, draw, feet, idle, talk, idle_ms, talk_ms, verb, davant, walk_s
             tags.append((f'{prefix}Blink{f}', [dr(f, closed=True, k=idle[0])] * 2))
         if empeny:
             tags.append((f'{prefix}EmpenyL', [dr('L', k=k, empeny=e) for e, k in EMPENY]))
+        if menja:
+            for f in 'LD':
+                tags.append((f'{prefix}Menja{f}', [_ajup(dr(f, talk=t, k=k), b) for b, t, k in MENJA]))
     return write(cid, tags, feet, {
         'walkSpeed': walk_speed, 'davant': davant, 'defaultVerb': verb,
         'animations': durations(tags, walk=walk_ms, talk=talk_ms, idle=idle_ms),
@@ -455,6 +460,21 @@ def espora_draw(f, talk=False, closed=False, k=0, walk=None):
 
 def fada_draw(qui):
     return lambda f, talk=False, closed=False, k=0: A.fada(qui, f, talk=talk, closed=closed, k=k)
+
+
+# El gest `Menja` de les fades (tasca 411: es mengen la melmelada amb les mans): el cap avall cap al pot amb la boca
+# oberta, i amunt mastegant. (quants píxels s'ajup, la boca oberta, k de les ales)
+MENJA = ((3, True, 0), (2, False, 1), (0, False, 2), (1, True, 3), (3, True, 0), (1, False, 2))
+MENJA_MS = 130
+
+
+def _ajup(img, b):
+    """La mateixa figura, `b` píxels més avall (el dibuix no creix: el que surt per baix es perd, i són els peus)."""
+    if not b:
+        return img
+    out = Image.new('RGBA', img.size, CLEAR)
+    out.paste(img.crop((0, 0, img.width, img.height - b)), (0, b))
+    return out
 
 
 VOL = (0, 1, 2, 2, 1, 0)                            # quant puja la fada a cada fotograma del vol (la Walk)
@@ -541,11 +561,14 @@ def repartiment():
                                    IDLE_MS, 150, 'talkTo', 20, walk_speed=48, camina=True),
         'urtica': lambda: criatura('urtica', fada_vola('urtica'), A.FADA_FEET, (0, 1, 2, 3),
                                    [(True, 0), (False, 1), (True, 2), (False, 3)], 110, 110, 'talkTo', 22,
-                                   camina=True, walk_ms=(70, 80)),
-        'pica': lambda: criatura('pica', fada_draw('pica'), A.FADA_FEET, (1, 2, 3, 0),
-                                 [(True, 0), (False, 1), (True, 2), (False, 3)], 120, 110, 'look', 22),
-        'card': lambda: criatura('card', fada_draw('card'), A.FADA_FEET, (2, 3, 0, 1),
-                                 [(True, 0), (False, 1), (True, 2), (False, 3)], 115, 110, 'look', 22),
+                                   camina=True, walk_ms=(70, 80), menja=True),
+        # (la Pica i la Card també volen: a la melmelada, totes tres van al pot; tasca 411)
+        'pica': lambda: criatura('pica', fada_vola('pica'), A.FADA_FEET, (1, 2, 3, 0),
+                                 [(True, 0), (False, 1), (True, 2), (False, 3)], 120, 110, 'look', 22,
+                                 camina=True, walk_ms=(70, 80), menja=True),
+        'card': lambda: criatura('card', fada_vola('card'), A.FADA_FEET, (2, 3, 0, 1),
+                                 [(True, 0), (False, 1), (True, 2), (False, 3)], 115, 110, 'look', 22,
+                                 camina=True, walk_ms=(70, 80), menja=True),
         'bufo': lambda: criatura('bufo', gripau_solemne('bufo'), A.GRIPAU_FEET, (0, 1, 2, 1), [(False, 0), (True, 0)],
                                  420, 180, 'talkTo', 26, walk_speed=16, camina=True, walk_ms=(230, 250)),
         'gripau': lambda: criatura('gripau', gripau_salta('gripau'), (A.GRIPAU_FEET[0], A.GRIPAU_FEET[1] + SALT_MARGE),

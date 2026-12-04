@@ -92,6 +92,14 @@
     "BlinkL": {
       "loop": false,
       "frameDuration": 90
+    },
+    "MenjaL": {
+      "loop": true,
+      "frameDuration": 130
+    },
+    "MenjaD": {
+      "loop": true,
+      "frameDuration": 130
     }
   },
   "idleActions": [

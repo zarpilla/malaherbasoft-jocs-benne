@@ -61,6 +61,18 @@
       "loop": true,
       "frameDuration": 115
     },
+    "WalkL": {
+      "loop": true,
+      "frameDuration": 70
+    },
+    "WalkD": {
+      "loop": true,
+      "frameDuration": 80
+    },
+    "WalkU": {
+      "loop": true,
+      "frameDuration": 80
+    },
     "TalkL": {
       "loop": true,
       "frameDuration": 110
@@ -80,6 +92,14 @@
     "BlinkL": {
       "loop": false,
       "frameDuration": 90
+    },
+    "MenjaL": {
+      "loop": true,
+      "frameDuration": 130
+    },
+    "MenjaD": {
+      "loop": true,
+      "frameDuration": 130
     }
   },
   "idleActions": [
