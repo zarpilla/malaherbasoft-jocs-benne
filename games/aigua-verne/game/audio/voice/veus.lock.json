@@ -884,6 +884,11 @@
   "key": "sala.cantimplora_bodega.motor.oli",
   "who": "iri"
  },
+ "iri1143524944": {
+  "hash": "13ba95550aa27331",
+  "key": "dlg.rosa.vestit.2",
+  "who": "iri"
+ },
  "iri1147452506": {
   "hash": "db34519f9fa57106",
   "key": "obj.agulla.2",
@@ -3167,6 +3172,11 @@
  "iri3212607179": {
   "hash": "da63e0367c80e02e",
   "key": "obj.contracte_7788.desc",
+  "who": "iri"
+ },
+ "iri3213155791": {
+  "hash": "c29376a76687c0a1",
+  "key": "dlg.trucada.no.12.festa",
   "who": "iri"
  },
  "iri3222204622": {
@@ -7207,6 +7217,11 @@
  "vet1133447389": {
   "hash": "4d8554a8dfcba6cd",
   "key": "dlg.comunicador.fem.23",
+  "who": "vet"
+ },
+ "vet1143524944": {
+  "hash": "4519bfeef48688d5",
+  "key": "dlg.rosa.vestit.2",
   "who": "vet"
  },
  "vet1147452506": {

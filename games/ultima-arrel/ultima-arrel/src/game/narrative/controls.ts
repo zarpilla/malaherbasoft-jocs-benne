@@ -3,9 +3,8 @@
  * La targeta «Com es juga» (GUI `controls`; l'art i el .gui.json els fa tactil/controls.py des del hud.py de cada joc,
  * i el script és tactil/guis/controls/controls.gui.ts): com es juga amb el dit o amb el ratolí.
  *
- *  - Surt sola un cop a cada partida nova («Comença»), quan ja es pot jugar: després del pròleg, de les cinemàtiques i
- *    de les converses i línies de l'entrada (`vigilaControls`, cada fotograma). En tancar-la, es juga.
- *  - També s'obre des de les opcions («Controls»), i aleshores en tancar-la es torna a les opcions.
+ *  - Només s'obre des de les opcions («Controls»), i en tancar-la es torna a les opcions. Ja no surt sola en començar
+ *    una partida: els miniratolins de la barra ja diuen què fa cada botó.
  *  - Amb el ratolí, s'hi pot triar què fa cada botó (per defecte, l'esquerre mira i el dret fa), i els textos ho diuen a l'acte.
  *  - La cinquena fila diu on es demana una pista (`ui.controls.pista`, de cada joc: al menú o al botó de la pista).
  *  - Als jocs on es canvia de protagonista, una sisena fila diu que el retrat rodó canvia de protagonista
@@ -16,31 +15,12 @@
  * Compartida (adapters/benne/tactil/runtime/): `npm run benne:sync` la copia a `src/game/narrative/`. No l'editis allà.
  */
 import { guis } from '@game';
-import { game } from '@benne/script';
 import { botoPista, narrative } from './narrative';
-import { onNewGame } from './narrative.script';
 import { esDit, haPremut } from './tactil';
 import { esquerreMira } from './preferencies';
 
 /** Si s'ha obert des de les opcions (en tancar-la, s'hi torna). */
 let desDeLesOpcions = false
-
-/** S'ha clicat «Comença» i la targeta encara no ha sortit. */
-let pendent = false
-
-/** Des de quan (ms) es pot jugar sense interrupció: entre línia i línia d'una escena hi ha un instant lliure. */
-let lliureDes: number | null = null
-
-/** Quanta estona (ms) s'ha de poder jugar seguit abans que surti. */
-const CALMA = 700
-
-/** Les GUI que, obertes, volen dir que encara no és el moment (menús, la portada, el menú d'accions...). */
-const OCUPADES = ['portada', 'gameMenu', 'settingsMenu', 'loadMenu', 'saveMenu', 'historial', 'accions', 'mapa']
-
-onNewGame(() => {
-  pendent = true
-  lliureDes = null
-})
 
 /** Mostra la targeta (des de les opcions: en tancar-la s'hi torna). */
 export function mostraControls() {
@@ -53,31 +33,6 @@ export function tancaControls() {
   guis.controls.hide();
   if (desDeLesOpcions) guis.settingsMenu.show();
   desDeLesOpcions = false
-}
-
-/** Ja es pot jugar: una sala jugable, amb la barra a la vista, sense res que parli, ni cinemàtica, ni cap menú obert. */
-function esPotJugar(): boolean {
-  const sala = narrative.world.currentRoom()
-  if (!sala || sala === narrative.content.manifest.cover || narrative.content.rooms[sala]?.cutscene) return false
-  if (game.isBusy || game.isCutsceneActive || !guis.verbs.visible || guis.controls.visible) return false
-  const totes = guis as unknown as Record<string, { visible: boolean } | undefined>
-  return !OCUPADES.some((id) => totes[id]?.visible)
-}
-
-/** Cada fotograma: després de «Comença», la targeta surt sola quan ja fa una estona que es pot jugar. */
-export function vigilaControls() {
-  if (!pendent) return
-  if (!esPotJugar()) {
-    lliureDes = null
-    return
-  }
-  const ara = Date.now()
-  lliureDes ??= ara
-  if (ara - lliureDes < CALMA) return
-  pendent = false
-  lliureDes = null
-  desDeLesOpcions = false
-  guis.controls.show();
 }
 
 /** Amb el dit o amb el ratolí (què ensenya la targeta). */
