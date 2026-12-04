@@ -1029,14 +1029,31 @@ export function actionFootprint(): string {
 export function wantsActionGesture(verb: string, kind: string, before: string, result: InteractionResult | null): boolean {
   if (!result || result.dialogue || kind === 'item' || !VERBS_AMB_GEST.has(verb)) return false;
   if (result.lines[0]?.stage?.some((c) => c.who === 'player' && (c.gest !== undefined || c.anim !== undefined || c.walk !== undefined))) return false;
+  if (!playerHasGesture(GEST_ACCIO)) return false;
+  return actionFootprint() !== before;
+}
+
+/** Si el full de la protagonista té el gest `gest` per a la roba que porta i cap on mira. */
+function playerHasGesture(gest: string): boolean {
   const id = world.activeProtagonist();
   const anims = characterFiles.find((c) => c.id === player.id)?.animations;
   if (!id || !anims) return false;
   const facing = (player as unknown as { facing: string }).facing;
   const dir = ({ R: 'L', UR: 'UL', DR: 'DL' } as Record<string, string>)[facing] ?? facing;
-  if (!anims[`${narrative.outfitOf(id)}${GEST_ACCIO}${dir}`]) return false;
-  return actionFootprint() !== before;
+  return !!anims[`${wornOutfits.get(id) ?? narrative.outfitOf(id)}${gest}${dir}`];
 }
+
+/**
+ * El gest de parlar per un objecte de l'inventari (el walkie de Ni un ou, tasca 523): si fer-lo servir o parlar-hi obre
+ * una conversa i el full de la protagonista té l'animació amb el nom de l'objecte (`<roba>Walkie<direcció>`), el
+ * gest, que se'l posa a la boca; si no, `null`. Es fa mentre dura la conversa.
+ */
+export function itemTalkGesture(item: string): string | null {
+  const gest = item.charAt(0).toUpperCase() + item.slice(1);
+  return playerHasGesture(gest) ? gest : null;
+}
+/** Quant dura el gest de posar-se l'objecte a la boca (3 fotogrames de 110 ms), abans de la primera línia. */
+export const GEST_OBJECTE_S = 0.35;
 
 /**
  * Les capes del decorat que les indicacions d'escena d'una sala fan anar (`{"prop": ..., "anim": ...}`) tornen a la seva

@@ -8,6 +8,7 @@ El dibuix és a hd/characters.py; aquí només es munten els fulls.
 Surt a adapters/benne/placeholder-art/<id>/. Ús: python3 draw_characters.py
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -253,6 +254,8 @@ def durations(tags, walk=(90, 100), talk=140, extra=None):
         a = {'loop': True}
         if any(g in t for g in AL_FULL):                    # el temps de cada fotograma és al full (GESTOS)
             a = {'loop': False}
+        elif any(g in t for g in ACCIONS):                  # els gestos de les accions (tasca 523)
+            a = dict(ACCIONS[next(g for g in ACCIONS if g in t)])
         elif 'Blink' in t or 'Look' in t:                    # micro-accions: un sol cop i torna a l'Idle
             a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
         elif 'Walk' in t:
@@ -353,6 +356,111 @@ def amb_pesos(cid):
     return {'gest': sobre_els_peus(gest, mig), 'a': a, 'b': b}
 
 
+# ─── Els gestos de les accions (tasca 523, com el `Agafa` de Suma Zero) ──────
+# `Agafa`: allarga el braç cap a la cosa i el torna a recollir. El fa sol el runtime comú (adapters/benne/runtime)
+# quan la protagonista agafa, fa servir o dona alguna cosa de la sala. `Walkie`: es treu el walkie del pit i se'l posa
+# a la boca (el runtime el posa mentre dura una conversa pel walkie, i la mà hi tapa la boca: no cal `Talk`).
+# `Copeja`: pica amb la maceta (l'indicació d'escena de la porta de màquines, al passadís de baix).
+AGAFA = (0.45, 0.85, 1.0, 1.0, 0.5)
+WALKIE = (0.4, 0.8, 1.0)
+COPEJA = (0.6, 1.0, 1.0, -0.15, -0.3, 0.6)       # 1: enlaire del tot; negatiu: el cop, endavant
+ACCIONS = {'Agafa': {'loop': False, 'frameDuration': 100}, 'Walkie': {'loop': False, 'frameDuration': 110},
+           'Copeja': {'loop': True, 'frameDuration': 95}}
+
+
+def _cap(a, b, t):
+    return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+
+def _brac_side(p, a, bend):
+    """El braç del davant de perfil: `a`, l'angle del braç des de penjar (endavant, positiu); `bend`, el del colze."""
+    sx, sy = p.shoulder
+    ra, rb = math.radians(a), math.radians(a + bend)
+    el = (sx - math.sin(ra) * 10.5, sy + math.cos(ra) * 10.5)
+    wr = (el[0] - math.sin(rb) * 9.5, el[1] + math.cos(rb) * 9.5)
+    p.arms[0] = ((sx, sy), el, wr)
+
+
+def agafa(t):
+    """La postura del gest `Agafa`, estirat `t`: de perfil, el braç del davant endavant, gairebé horitzontal, amb la mà
+    a l'alçada de la cintura; de cara, la mà de la dreta (de la imatge) ve endavant, davant del cos; d'esquena, el braç
+    puja endavant cap a la cosa."""
+    def pose(p):
+        if p.f == 'L':
+            _brac_side(p, 3 + (62 - 3) * t, 8 + (14 - 8) * t)
+            return
+        sx, sy = p.sh[1]
+        if p.f == 'U':
+            p.elbow[1] = _cap(p.elbow[1], (sx + 3.0, sy + 4), t)
+            p.wrist[1] = _cap(p.wrist[1], (sx + 1.5, sy - 6), t)
+        else:
+            p.elbow[1] = _cap(p.elbow[1], (sx + 2.2, sy + 8.5), t)
+            p.wrist[1] = _cap(p.wrist[1], (sx - 3.5, sy + 12.5), t)
+    return pose
+
+
+def walkie(t):
+    """La postura del gest `Walkie`, amb el braç pujat `t`: el canell sota la barbeta i el walkie a tocar de la boca."""
+    def pose(p):
+        hx, hy = p.head
+        if p.f == 'L':
+            _brac_side(p, 3 + (24 - 3) * t, 8 + (140 - 8) * t)
+            if t >= 1:                                  # la mà, just sota la boca
+                (sx, sy), el, wr = p.arms[0]
+                p.arms[0] = ((sx, sy), el, (hx - 6.0, hy + 10.5))
+            return
+        sx, sy = p.sh[1]
+        if p.f == 'U':
+            p.elbow[1] = _cap(p.elbow[1], (sx + 1.5, sy + 8), t)
+            p.wrist[1] = _cap(p.wrist[1], (hx + 5.5, hy + 8), t)
+        else:
+            p.elbow[1] = _cap(p.elbow[1], (sx + 1.0, sy + 9), t)
+            p.wrist[1] = _cap(p.wrist[1], (hx + 2.5, hy + 12.5), t)
+    return pose
+
+
+def copeja(t):
+    """La postura del gest `Copeja`: la maceta enlaire (`t` = 1) o, amb `t` negatiu, el braç endavant, picant."""
+    def pose(p):
+        if p.f == 'L':
+            if t >= 0:
+                _brac_side(p, 40 + 80 * t, 20 + 20 * t)
+            else:                                                  # el cop: el colze doblegat, la mà a l'alçada del pit
+                _brac_side(p, 45, 35)
+            return
+        sx, sy = p.sh[1]
+        if t >= 0:
+            el, wr = (sx + 3.5, sy - 3), (sx + 1.0, sy - 11)       # el colze a l'espatlla, la mà a l'alçada del cap
+            p.elbow[1] = _cap(p.elbow[1], el, t)
+            p.wrist[1] = _cap(p.wrist[1], wr, t)
+        else:                                                      # el cop: el braç endavant, a l'alçada del pit
+            k = -t / 0.3
+            p.elbow[1] = _cap((sx + 3.5, sy - 3), (sx + 1.5, sy + 4), k)
+            p.wrist[1] = _cap((sx + 1.0, sy - 11), (sx - 3.0, sy + 3 if p.f == 'U' else sy + 8), k)
+    return pose
+
+
+def copeja_dir(t):
+    """Cap on apunta el mànec de la maceta (de la mà a la punta), segons com és vista: enlaire, cap amunt (de perfil,
+    tirat enrere); picant, endavant (de perfil) o, vista de cara o d'esquena, curt (va cap a la porta o cap a la càmera)."""
+    if t >= 0:
+        return {'L': (-0.6 + 0.95 * t, -0.8 - 0.14 * t), 'D': (0.15, -1.0), 'U': (0.15, -1.0)}
+    return {'L': (-0.5, -0.85), 'D': (-0.15, -0.55), 'U': (-0.1, -0.5)}
+
+
+def accio_tags(d, pre='', dirs=DIRS):
+    """Els gestos `Agafa`, `Walkie` i `Copeja` en totes les direccions del full, per a `d(f, walk=None, talk=False)`."""
+    from hd import personatges as P
+    _person_amb_extra()
+    out = []
+    for nom, ts, extra in (('Agafa', AGAFA, lambda t: {'pose': agafa(t)}),
+                           ('Walkie', WALKIE, lambda t: {'pose': walkie(t), **({'walkie_ma': True, 'ma': P.walkie_a_la_ma} if t >= 0.8 else {})}),
+                           ('Copeja', COPEJA, lambda t: {'pose': copeja(t), 'ma': P.maceta_a_la_ma, 'maceta_dir': copeja_dir(t)})):
+        for f in dirs:
+            out.append((f'{pre}{nom}{f}', [_amb(extra(t), lambda f=f: d(f)) for t in ts]))
+    return out
+
+
 def protagonist(cid, draw, feet=(25, 83), outfits=('',)):
     """Protagonista (hd/personatges.py): 49×87, peus a (25, 83), com a Ferro-9.
     `outfits`: les robes (prefix de les etiquetes: `BarIdleD`...); `draw(f, walk, talk, roba)` les dibuixa."""
@@ -362,6 +470,7 @@ def protagonist(cid, draw, feet=(25, 83), outfits=('',)):
         d = (lambda f, walk=None, talk=False: draw(f, walk=walk, talk=talk)) if not o else \
             (lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o))
         tags += quiet_tags(d, o, gestos=gestos, emmiralla=cid not in personatges.SENSE_MIRALL)
+        tags += accio_tags(d, o)
     anims = durations(tags, walk=(90, 100))
     w, h = tags[0][1][0].size
     fx, fy = feet

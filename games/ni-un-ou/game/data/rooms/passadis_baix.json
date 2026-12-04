@@ -71,7 +71,17 @@
                   "face": "U"
                 },
                 {
+                  "who": "player",
+                  "gest": "Copeja"
+                },
+                {
                   "shake": 0.5
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
                 }
               ]
             },

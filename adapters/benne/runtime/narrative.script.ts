@@ -13,7 +13,7 @@ import type { Effect, InteractionResult, ResolvedChoice, ResolvedLine, StageCue 
 import {
   ALCADA, AMPLADA, AUTOSAVE, applyStageNow, holdStagedAppearances, primeStage, toBenne, roomProp, stageActor, stagePoint, adoptLoadedState, prepareSituation, type Situacio, applyAppearances, prepareEndingPreview, applyPlaces, facingToward, npcFacingPlayer, applySwitchButton, applyHotspotVisibility, resetStageAnims, showSpeaker, showDueCharacters, benneCharacter, benneDialog, benneRoom, ensureStarted, fromBenne, narrative, optionName, protagonistRoom, doorPoint,
   musicSync, touchRouter, roomMusic, recordLine, setDoorSound, takeDoorSound, rememberProtagonistRoom, roomProtagonist, isSharedRoom, isClickableCutscene, setClickablePrompt, setEnteringProtagonist, takeEnteringProtagonist, takePendingEnding, takePendingSwitch, takePendingGoTo, flushPendingGives, leavesRoom, targetFromBenne, voiced, preloadLineVoices, applyLocalizedArt,
-  actionFootprint, wantsActionGesture, GEST_ACCIO, GEST_ACCIO_S, faceIntoRoom, faceEachOther, offstageLine, endOffstageLine, applyLineItems,
+  actionFootprint, wantsActionGesture, GEST_ACCIO, GEST_ACCIO_S, itemTalkGesture, GEST_OBJECTE_S, faceIntoRoom, faceEachOther, offstageLine, endOffstageLine, applyLineItems,
 } from './narrative';
 import { statsEnding, statsLoadedGame, statsNewGame } from './estadistiques';
 
@@ -220,6 +220,7 @@ export function playResult(result: InteractionResult) {
     const step = primeStage(narrative.startDialogue(result.dialogue))
     playLines(step.lines, { after: step.ended && leavesRoom() ? 'negre' : undefined })
     if (step.ended) {
+      releaseTalkGesture()
       followUp(result.goTo)
       return
     }
@@ -233,6 +234,7 @@ export function playResult(result: InteractionResult) {
       return
     }
   }
+  releaseTalkGesture()
   followUp(result.goTo)
 }
 
@@ -361,8 +363,24 @@ export function performInteraction(verb: string, target: FallbackTarget, item?: 
       wait(PORTA_OBERTA_S)
     }
   }
+  // Parla per un objecte de l'inventari (el walkie): se'l posa a la boca mentre dura la conversa.
+  const gestObjecte = result?.dialogue && request.target.kind === 'item' ? itemTalkGesture(request.target.id) : null
+  if (gestObjecte) {
+    applyStageNow({ who: 'player', gest: gestObjecte })
+    talkGesture = true
+    wait(GEST_OBJECTE_S)
+  }
   if (result) playResult(result)
   else playLines([narrative.defaultLine(verb)])
+}
+
+/** Si la protagonista fa el gest de parlar per un objecte (`itemTalkGesture`): el deixa en acabar la conversa. */
+let talkGesture = false
+
+function releaseTalkGesture() {
+  if (!talkGesture) return
+  talkGesture = false
+  applyStageNow({ who: 'player', gest: null })
 }
 
 /**
@@ -726,6 +744,7 @@ function endDialog(dialog: DialogHandle) {
     // Les maneres d'acabar de Benne són símbols; un error de debò, no.
     if (typeof e !== 'symbol') throw e
   }
+  releaseTalkGesture()
   followUp()
 }
 

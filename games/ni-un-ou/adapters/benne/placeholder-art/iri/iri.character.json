@@ -199,6 +199,66 @@
     },
     "GiraBDL": {
       "loop": false
+    },
+    "AgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "WalkieL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieD": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieDL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieUL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "CopejaL": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaD": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaU": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaDL": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaUL": {
+      "loop": true,
+      "frameDuration": 95
     }
   },
   "defaultVerb": "look",

@@ -121,6 +121,13 @@ def iri_hair(fg, p, spec):
 def iri_over(fg, p, spec):
     """Granota: cremallera, el walkie a la butxaca del pit i la cintura."""
     b = p.bob
+    if spec.get('walkie_ma'):                                                       # el walkie, a la mà (gest `Walkie`)
+        for x in range(20 if p.f == 'L' else 16, 31 if p.f == 'L' else 33):
+            fg.shade(x, 47 + b, -0.8, BOILER)
+        if p.f == 'D':
+            for y in range(29 + b, 50 + b):
+                fg.shade(24.5, y, -0.9, BOILER)
+        return
     if p.f == 'L':
         for y in range(33 + b, 39 + b):
             for x in range(21, 24):                                                 # (dins del pit, que fa pendent)
@@ -849,3 +856,48 @@ def fitxa(out):
             sheet.alpha_composite(f, (5 + c * cw, 3 + r * ch))
     nearest(sheet, (sheet.width * 3, sheet.height * 3)).save(out)
     print('✔', out)
+
+
+# ─── El que porten a la mà (gestos `Walkie` i `Copeja`, tasca 523) ───────────
+# Els dibuixa el ganxo `ma` de l'especificació (draw_characters.py l'hi posa), després dels braços i del cap (d'esquena,
+# abans del cap: el que és davant de la cara no es veu).
+
+MALLET_WOOD = M((22, 12, 16), (44, 24, 22), (70, 40, 30), (100, 60, 38), (132, 84, 50), (168, 112, 66))
+MALLET_HEAD = M((6, 6, 8), (14, 14, 18), (24, 24, 30), (38, 38, 46), (56, 56, 66))
+MALLET_TAPE = M((80, 54, 8), (150, 108, 16), (214, 166, 30), (244, 208, 70))
+
+
+def _ma(p):
+    """El colze i el canell del braç que porta la cosa: de perfil, el del davant; de cara i d'esquena, el de la dreta
+    de la imatge."""
+    if p.f == 'L':
+        return p.arms[0][1], p.arms[0][2]
+    return p.elbow[1], p.wrist[1]
+
+
+def walkie_a_la_ma(fg, p, spec):
+    """El walkie a tocar de la boca, dret, amb l'antena enlaire i els dits al voltant."""
+    (ex, ey), (wx, wy) = _ma(p)
+    if p.f == 'U':                                       # d'esquena: només en surt l'antena, a tocar del cap
+        fg.line(wx + 0.5, wy - 3, wx + 0.5, wy - 7, WALKIE, 1.0)
+        return
+    w = 1.5 if p.f == 'L' else 1.8
+    fg.poly([(wx - w, wy - 7.5), (wx + w, wy - 7.5), (wx + w, wy + 0.5), (wx - w, wy + 0.5)], WALKIE, 1.8)
+    fg.line(wx + w - 0.5, wy - 8, wx + w - 0.5, wy - 11.5, WALKIE, 1.0)      # l'antena
+    fg.px(wx - w + 1, wy - 6, (240, 120, 40), 0)                             # el llum
+    fg.ell(wx, wy + 0.8, 2.1, 2.0, spec['skin'], 2.8, amp=1.3)               # els dits
+
+
+def maceta_a_la_ma(fg, p, spec):
+    """La maceta de goma: el mànec surt del puny seguint l'avantbraç i el cap de goma, de través, a la punta."""
+    import math as _m
+    (ex, ey), (wx, wy) = _ma(p)
+    dx, dy = (spec.get('maceta_dir') or {}).get(p.f) or (wx - ex, wy - ey)   # (si no, seguint l'avantbraç)
+    llarg = _m.hypot(dx, dy) or 1
+    dx, dy = dx / llarg, dy / llarg
+    tip = (wx + dx * 8.5 * min(1, llarg), wy + dy * 8.5 * min(1, llarg))
+    fg.limb((wx - dx * 0.5, wy - dy * 0.5), tip, 1.1, 1.2, MALLET_WOOD, 3.2, amp=1.2)
+    fg.limb((tip[0] - dy * 3.2, tip[1] + dx * 3.2), (tip[0] + dy * 3.2, tip[1] - dx * 3.2), 2.2, 2.2, MALLET_HEAD, 2.6,
+            amp=1.4)
+    fg.ell(wx, wy, 2.1, 2.0, spec['skin'], 2.8, amp=1.3)                     # el puny
+    fg.px(wx + dx * 1.5, wy + dy * 1.5, MALLET_TAPE, 2.4)

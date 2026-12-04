@@ -206,6 +206,66 @@
     "GiraBDL": {
       "loop": false
     },
+    "AgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "WalkieL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieD": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieDL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieUL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "CopejaL": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaD": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaU": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaDL": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "CopejaUL": {
+      "loop": true,
+      "frameDuration": 95
+    },
     "SenseBataIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -363,6 +423,66 @@
     },
     "SenseBataGiraBDL": {
       "loop": false
+    },
+    "SenseBataAgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "SenseBataAgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "SenseBataAgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "SenseBataAgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "SenseBataAgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "SenseBataWalkieL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "SenseBataWalkieD": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "SenseBataWalkieU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "SenseBataWalkieDL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "SenseBataWalkieUL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "SenseBataCopejaL": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "SenseBataCopejaD": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "SenseBataCopejaU": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "SenseBataCopejaDL": {
+      "loop": true,
+      "frameDuration": 95
+    },
+    "SenseBataCopejaUL": {
+      "loop": true,
+      "frameDuration": 95
     }
   },
   "defaultVerb": "look",
