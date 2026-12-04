@@ -6979,6 +6979,11 @@
             "visibleIf": {
               "any": []
             }
+          },
+          "telefon_nadia": {
+            "visibleIf": {
+              "any": []
+            }
           }
         }
       },
@@ -23934,7 +23939,31 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.reunio.inici.1"
+                "text": "dlg.reunio.inici.1",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "at": {
+                      "x": 148,
+                      "y": 214
+                    }
+                  },
+                  {
+                    "who": "iri",
+                    "face": "R"
+                  },
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 205,
+                      "y": 208
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "R"
+                  }
+                ]
               },
               {
                 "who": "vet",
@@ -23942,27 +23971,27 @@
                 "stage": [
                   {
                     "who": "capitana",
-                    "face": "L"
+                    "lookAt": "vet"
                   },
                   {
                     "who": "bastida",
-                    "face": "L"
+                    "lookAt": "vet"
                   },
                   {
                     "who": "marcel",
-                    "face": "L"
+                    "lookAt": "vet"
                   },
                   {
                     "who": "tomas",
-                    "face": "L"
+                    "lookAt": "vet"
                   },
                   {
                     "who": "juana",
-                    "face": "L"
+                    "lookAt": "vet"
                   },
                   {
                     "who": "nadia",
-                    "face": "L"
+                    "lookAt": "vet"
                   }
                 ]
               },
@@ -23983,7 +24012,55 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.reunio.torna.1"
+                "text": "dlg.reunio.torna.1",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "at": {
+                      "x": 148,
+                      "y": 214
+                    }
+                  },
+                  {
+                    "who": "iri",
+                    "face": "R"
+                  },
+                  {
+                    "who": "vet",
+                    "walk": {
+                      "x": 205,
+                      "y": 208
+                    }
+                  },
+                  {
+                    "who": "vet",
+                    "face": "R"
+                  },
+                  {
+                    "who": "capitana",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "bastida",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "marcel",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "tomas",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "juana",
+                    "lookAt": "vet"
+                  },
+                  {
+                    "who": "nadia",
+                    "lookAt": "vet"
+                  }
+                ]
               }
             ],
             "goto": "qui"
@@ -24040,7 +24117,7 @@
                 "stage": [
                   {
                     "who": "marcel",
-                    "face": "L"
+                    "lookAt": "vet"
                   }
                 ]
               },
@@ -24053,7 +24130,7 @@
                 "stage": [
                   {
                     "who": "marcel",
-                    "face": "R"
+                    "lookAt": "iri"
                   }
                 ]
               },
@@ -24078,7 +24155,7 @@
                 "stage": [
                   {
                     "who": "nadia",
-                    "face": "L"
+                    "lookAt": "vet"
                   }
                 ]
               },
@@ -24088,7 +24165,7 @@
                 "stage": [
                   {
                     "who": "nadia",
-                    "face": "D"
+                    "face": "L"
                   }
                 ]
               }
@@ -24103,7 +24180,7 @@
                 "stage": [
                   {
                     "who": "tomas",
-                    "face": "L"
+                    "lookAt": "vet"
                   }
                 ]
               },
@@ -24138,7 +24215,7 @@
                 "stage": [
                   {
                     "who": "capitana",
-                    "face": "L"
+                    "lookAt": "vet"
                   }
                 ]
               },
@@ -24163,7 +24240,7 @@
                 "stage": [
                   {
                     "who": "bastida",
-                    "face": "L"
+                    "lookAt": "vet"
                   }
                 ]
               },
@@ -24489,27 +24566,27 @@
                 "stage": [
                   {
                     "who": "capitana",
-                    "face": "R"
+                    "lookAt": "iri"
                   },
                   {
                     "who": "bastida",
-                    "face": "R"
+                    "lookAt": "iri"
                   },
                   {
                     "who": "marcel",
-                    "face": "R"
+                    "lookAt": "iri"
                   },
                   {
                     "who": "tomas",
-                    "face": "R"
+                    "lookAt": "iri"
                   },
                   {
                     "who": "juana",
-                    "face": "R"
+                    "lookAt": "iri"
                   },
                   {
                     "who": "nadia",
-                    "face": "R"
+                    "lookAt": "iri"
                   }
                 ]
               }
@@ -24533,7 +24610,17 @@
             "lines": [
               {
                 "who": "iri",
-                "text": "dlg.reunio.iri.1"
+                "text": "dlg.reunio.iri.1",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "lookAt": "bastida"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -24549,7 +24636,13 @@
               },
               {
                 "who": "vet",
-                "text": "dlg.reunio.iri.5"
+                "text": "dlg.reunio.iri.5",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  }
+                ]
               }
             ],
             "goto": "confessio"
@@ -24558,7 +24651,13 @@
             "lines": [
               {
                 "who": "bastida",
-                "text": "dlg.reunio.confessio.1"
+                "text": "dlg.reunio.confessio.1",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "bastida"
+                  }
+                ]
               },
               {
                 "who": "vet",
@@ -24594,7 +24693,13 @@
               },
               {
                 "who": "iri",
-                "text": "dlg.reunio.confessio.11"
+                "text": "dlg.reunio.confessio.11",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "lookAt": "bastida"
+                  }
+                ]
               },
               {
                 "who": "bastida",
@@ -24610,7 +24715,13 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.reunio.confessio.15"
+                "text": "dlg.reunio.confessio.15",
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "lookAt": "iri"
+                  }
+                ]
               },
               {
                 "who": "bastida",
@@ -24643,23 +24754,23 @@
                 "stage": [
                   {
                     "who": "capitana",
-                    "face": "L"
+                    "face": "D"
                   },
                   {
                     "who": "bastida",
-                    "face": "L"
+                    "face": "D"
                   },
                   {
                     "who": "marcel",
-                    "face": "L"
+                    "face": "D"
                   },
                   {
                     "who": "tomas",
-                    "face": "L"
+                    "face": "D"
                   },
                   {
                     "who": "juana",
-                    "face": "L"
+                    "face": "D"
                   },
                   {
                     "who": "nadia",
@@ -24672,7 +24783,33 @@
                 "text": "dlg.reunio.confessio.24",
                 "if": {
                   "flag": "aliada_nadia"
-                }
+                },
+                "stage": [
+                  {
+                    "who": "capitana",
+                    "lookAt": "nadia"
+                  },
+                  {
+                    "who": "bastida",
+                    "lookAt": "nadia"
+                  },
+                  {
+                    "who": "marcel",
+                    "lookAt": "nadia"
+                  },
+                  {
+                    "who": "tomas",
+                    "lookAt": "nadia"
+                  },
+                  {
+                    "who": "juana",
+                    "lookAt": "nadia"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "nadia"
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -24680,6 +24817,56 @@
                 "if": {
                   "flag": "aliada_nadia",
                   "is": false
+                },
+                "stage": [
+                  {
+                    "who": "bastida",
+                    "lookAt": "capitana"
+                  },
+                  {
+                    "who": "marcel",
+                    "lookAt": "capitana"
+                  },
+                  {
+                    "who": "tomas",
+                    "lookAt": "capitana"
+                  },
+                  {
+                    "who": "juana",
+                    "lookAt": "capitana"
+                  },
+                  {
+                    "who": "nadia",
+                    "lookAt": "capitana"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "capitana"
+                  }
+                ]
+              },
+              {
+                "who": "narrator",
+                "text": "dlg.reunio.confessio.26",
+                "stage": [
+                  {
+                    "prop": "telefon_nadia",
+                    "visible": true
+                  },
+                  {
+                    "who": "lind",
+                    "at": {
+                      "x": 354,
+                      "y": 134
+                    }
+                  },
+                  {
+                    "who": "nadia",
+                    "face": "L"
+                  }
+                ],
+                "if": {
+                  "flag": "aliada_nadia"
                 }
               },
               {
@@ -24691,10 +24878,21 @@
                     "visible": true
                   },
                   {
+                    "who": "lind",
+                    "at": {
+                      "x": 229,
+                      "y": 134
+                    }
+                  },
+                  {
                     "who": "capitana",
                     "face": "D"
                   }
-                ]
+                ],
+                "if": {
+                  "flag": "aliada_nadia",
+                  "is": false
+                }
               },
               {
                 "who": "lind",
@@ -24729,6 +24927,10 @@
                     "visible": false
                   },
                   {
+                    "prop": "telefon_nadia",
+                    "visible": false
+                  },
+                  {
                     "who": "capitana",
                     "face": "D"
                   },
@@ -24750,7 +24952,7 @@
                   },
                   {
                     "who": "nadia",
-                    "face": "D"
+                    "face": "L"
                   }
                 ]
               },
@@ -24784,6 +24986,34 @@
                 "who": "narrator",
                 "text": "dlg.reunio.confessio.37",
                 "stage": [
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 222,
+                      "y": 146
+                    }
+                  },
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 186,
+                      "y": 166
+                    }
+                  },
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 300,
+                      "y": 193
+                    }
+                  },
+                  {
+                    "who": "bastida",
+                    "walk": {
+                      "x": 430,
+                      "y": 190
+                    }
+                  },
                   {
                     "who": "bastida",
                     "walk": "porta_passadis"

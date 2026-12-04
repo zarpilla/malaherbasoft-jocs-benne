@@ -599,6 +599,18 @@
       "alpha": 1,
       "clickable": false,
       "baseline": 172
+    },
+    {
+      "id": "telefon_nadia",
+      "tag": "telefon_nadia",
+      "animations": {
+        "telefon_nadia": {}
+      },
+      "zIndex": 21,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 172
     }
   ],
   "characters": [

@@ -442,15 +442,16 @@ def ulls_dia(cv):
 
 
 TELEFON = (229, 122)                               # a la pantalla: el peu del telèfon, damunt la taula (≈ (108, 50, 203))
+TELEFON_NADIA = (354, 136)                         # el mateix, a la punta de la taula, davant de la Nadia
 
 
-def telefon(cv):
-    """Acte 3, la reunió: el telèfon de satèl·lit de la Nadia, dret contra la tetera davant la Capitana, en
-    videotrucada: la pantalla encesa i, a dins, la Hedda Lind que somriu (cabell ros curt, jaqueta fosca).
-    Només es mostra amb indicacions d'escena (`{"prop": "telefon"}` al diàleg `reunio`)."""
+def telefon(cv, pos=TELEFON):
+    """Acte 3, la reunió: el telèfon de satèl·lit de la Nadia, dret contra la tetera davant la Capitana (que l'hi
+    ha requisat), en videotrucada: la pantalla encesa i, a dins, la Hedda Lind que somriu (cabell ros curt, jaqueta
+    fosca). Només es mostra amb indicacions d'escena (`{"prop": "telefon"}` al diàleg `reunio`)."""
     from PIL import ImageDraw
     d = ImageDraw.Draw(cv.img)
-    cx, y1 = TELEFON
+    cx, y1 = pos
     x0, x1, y0 = cx - 11, cx + 11, y1 - 19
     d.ellipse((x0 - 1, y1 - 1, x1 + 2, y1 + 2), fill=(20, 12, 8, 110))           # l'ombra a la taula
     d.rectangle((x1 - 3, y0 - 6, x1 - 2, y0), fill=(30, 30, 32, 255))             # l'antena, curta i gruixuda
@@ -473,7 +474,12 @@ def telefon(cv):
     cv.P = cv.img.load()
 
 
-PROPS = {'ulls_dia': ulls_dia, 'telefon': telefon}
+def telefon_nadia(cv):
+    """El telèfon, si la Nadia és aliada i el té ella: davant seu, a la punta de la taula (tasca 507)."""
+    telefon(cv, TELEFON_NADIA)
+
+
+PROPS = {'ulls_dia': ulls_dia, 'telefon': telefon, 'telefon_nadia': telefon_nadia}
 
 
 # ─── Animacions ─────────────────────────────────────────────────────────────
@@ -557,7 +563,7 @@ def _p(x, z, y=0.0):
 # primer pla (sempre davant).
 FRONT = [
     {'id': 'davant', 'mask': _amo({'taula', 'coses'}), 'baseline': _p((TAULA[0] + TAULA[1]) / 2, TAULA[2])[1],
-     'zIndex': 20, 'variants': ('ulls_dia',), 'props': ('telefon',)},   # el telèfon, damunt la taula i davant dels qui seuen
+     'zIndex': 20, 'variants': ('ulls_dia',), 'props': ('telefon', 'telefon_nadia')},   # el telèfon, damunt la taula i davant dels qui seuen
     {'id': 'davant_tamboret', 'mask': _amo({'tamboret'}), 'baseline': _p(TAMB[0][0], TAMB[0][1])[1], 'zIndex': 20, 'variants': ('ulls_dia',)},
     {'id': 'davant_primer_pla', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20, 'variants': ('ulls_dia',)},
 ]
