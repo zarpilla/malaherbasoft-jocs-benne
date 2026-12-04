@@ -32,7 +32,7 @@ from hd.pix import Canvas, Light, W, hr
 from hd640.tres_d import Camera, Escena, Llum
 from hd640.rooms.placa_pont_comu import (BOTTOM, GRES, TOSCA, TEULA, FUSTA, FERRO, GESPA, HORT, LLUNY, AIGUA,
                                          ESCUMA, FULLA, SALZE, ESCORÇA, CANEM, _diff, fbm, fbm_np, tramat,
-                                         enganxa, nivells_carreus, lvl_paredat, cel_trencat, silueta_muntanyes,
+                                         enganxa, nivells_carreus, lvl_paredat, cel_trencat, cel_tapat, silueta_muntanyes,
                                          capcada)
 
 TER = [(10, 22, 20), (14, 32, 28), (20, 44, 36), (28, 58, 46), (38, 74, 56), (50, 90, 66), (66, 108, 76),
@@ -425,7 +425,10 @@ def _plantes(cv, e, mati):
 
 def _fons(cv, e, mati):
     """El cel, la muntanya, i l'altra riba (cases de teula, arbres): es veu per sobre i a través del pont."""
-    cel_trencat(cv, 0, W - 1, 0, 120, 70, seed=12 if not mati else 13, mati=mati, sol=(560, -40) if not mati else None)
+    if mati:
+        cel_trencat(cv, 0, W - 1, 0, 120, 70, seed=13, mati=True)
+    else:                                          # l'acte 1: el cel tapat de la plaça de l'avet (tasca 275)
+        cel_tapat(cv, 0, W - 1, 0, 120, 70, seed=12)
     silueta_muntanyes(cv, 0, W - 1, 58, 46, LLUNY, 2.8 if not mati else 3.4, seed=14, rug=0.008, y1=130)
     # la muntanya de prop, amb bosc (verd fosc i blau)
     for x in range(W):
@@ -842,8 +845,8 @@ def _base(mati=False, frame=0, baixa=False, calafatada=False, serra=True, ple=Fa
     else:                                          # la tarda grisa i verda
         a = np.asarray(cv.img).astype(np.float32)
         g = a[..., :3].mean(axis=2, keepdims=True)      # l'acte 1, el dia de la pluja: sense sol, el verd apagat
-        a[..., :3] = a[..., :3] * 0.62 + g * 0.38       # (de la paleta terrosa de la plaça i el monestir)
-        a[..., :3] = a[..., :3] * 0.9 + np.array([6, 8, 8], np.float32)
+        a[..., :3] = a[..., :3] * 0.5 + g * 0.5         # (de la paleta terrosa de la plaça i el monestir; el cel
+        a[..., :3] = a[..., :3] * 0.84 + np.array([6, 8, 10], np.float32)   # tapat de l'avet: tasca 275)
         cv.img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').copy()
         cv.P = cv.img.load()
     cv.rect(0, BOTTOM + 1, W - 1, cv.h - 1, [(0, 0, 0)], 0, lit=0)    # la barra de verbs: negre

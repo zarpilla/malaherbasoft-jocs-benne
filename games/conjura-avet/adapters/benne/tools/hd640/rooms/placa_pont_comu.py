@@ -213,6 +213,19 @@ def lvl_paredat(base, mida=9, seed=4):
 
 # ─── Cel ─────────────────────────────────────────────────────────────────────
 
+def cel_tapat(cv, x0, x1, y0, y1, hor, seed=5):
+    """El cel de l'acte 1, el dia de la pluja (el mateix de la plaça de l'avet): blanc i pla, tapat del tot, amb núvols
+    grisos una mica més foscos que no deixen veure gens de blau ni de sol (tasca 275)."""
+    for y in range(y0, y1 + 1):
+        t = (y - y0) / max(1, hor - y0)
+        for x in range(x0, x1 + 1):
+            k = 1.0 + t * 2.2
+            n = fbm(x * 0.008 * k, y * 0.03 * k, seed, 4)
+            v = 6.1 + t * 0.6 - max(0.0, n - 0.45) * 3.4 * (1 - t * 0.5)
+            v += (fbm(x * 0.03 * k, y * 0.06 * k, seed + 9, 3) - 0.5) * 0.5
+            cv.put(x, y, NUVOL, v, lit=0)
+
+
 def cel_trencat(cv, x0, x1, y0, y1, hor, seed=5, mati=False, sol=None):
     """El cel de després de la pluja: blau net entre núvols trencats que s'empetiteixen cap a l'horitzó (o, amb `mati`,
     el cel net del matí, quatre núvols prims). `sol`: (x, y) on el sol il·lumina la vora dels núvols."""

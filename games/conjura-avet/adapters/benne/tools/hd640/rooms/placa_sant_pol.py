@@ -40,7 +40,7 @@ from hd640.rooms import gent
 from hd640.tres_d import Camera, Escena, Llum
 from hd640.rooms.placa_pont_comu import (BOTTOM, PEDRA, TOSCA, TEULA, FUSTA, FERRO, GESPA, TERRA, NUVOL, LLUNY,
                                          PAPER, CERA, FULLA, BRONZE, CANEM, LLANA, ESCORÇA, CEL, CEL_MATI, _diff, fbm, fbm_np, tramat, enganxa,
-                                         nivells_carreus, nivells_paredat, lvl_carreus, lvl_paredat, cel_trencat,
+                                         nivells_carreus, nivells_paredat, lvl_carreus, lvl_paredat, cel_trencat, cel_tapat,
                                          silueta_muntanyes, capcada)
 
 ROOM_W = 960
@@ -471,8 +471,10 @@ def _gespa_lvl(s, t, P):
 # ─── L'escena ────────────────────────────────────────────────────────────────
 
 def _cel(cv, mati):
-    cel_trencat(cv, 0, ROOM_W - 1, 0, 100, 92, seed=5 if not mati else 6, mati=mati,
-                sol=(60, -30) if not mati else None)
+    if mati:
+        cel_trencat(cv, 0, ROOM_W - 1, 0, 100, 92, seed=6, mati=True)
+    else:                                          # l'acte 1: el cel tapat de la plaça de l'avet (tasca 275)
+        cel_tapat(cv, 0, ROOM_W - 1, 0, 100, 92, seed=5)
     # la serralada, blava, i els turons de més a prop
     silueta_muntanyes(cv, 0, ROOM_W - 1, 84, 30, LLUNY, 3.4 if not mati else 3.9, seed=9, rug=0.006, y1=100)
     silueta_muntanyes(cv, 0, ROOM_W - 1, 92, 16, LLUNY, 2.2 if not mati else 2.8, seed=10, rug=0.014, y1=110)
@@ -604,7 +606,7 @@ def _passatge(e, mati):
 def _ombres(e, mati):
     """Les ombres al terra (del campanar, la façana, la casa i la creu), en diagonal segons el sol."""
     sd = _sol_dir(mati)
-    k = 0.42 if not mati else 0.5
+    k = 0.16 if not mati else 0.5                  # (l'acte 1, amb el cel tapat: només una ombra suau)
 
     def ombra_poligon(sid, base, alt):
         """L'ombra d'un prisma vertical (la base, un polígon convex a terra) d'alçada `alt`."""
@@ -706,9 +708,7 @@ def escena(cv, mati=False, corda=False, campana=0.0):
     # ── la nau: la plataforma de pedra amb la gespa, els murs esbotzats, l'absis esmotxat al fons
     e.quad('gespa', _y(NAU_D, NH), _y(NAU_C, NH), _y(NAU_B, NH), _y(NAU_A, NH), ramp=GESPA, lvl=_gespa_lvl,
            dues_cares=True)
-    if not mati:                                   # el raig de sol que entra per la nau oberta
-        e.claror(_y(NAU_D, NH + 0.3), _y(NAU_C, NH + 0.3), _y(NAU_B, NH + 0.3), _y(NAU_A, NH + 0.3),
-                 (236, 232, 160), lambda s, t: 0.22 * max(0.0, math.sin((s + t * 0.6) / NL * math.pi * 1.1 + 0.2)))
+    # (el raig de sol que entrava per la nau, a l'acte 1, ja no hi és: el cel està tapat; tasca 275)
     for i in range(10):                            # l'absis esmotxat: una corba de pedra baixa al fons
         a0_, a1_ = math.pi * i / 10, math.pi * (i + 1) / 10
         cen = _add(NAU_B, EN, -NW / 2)
@@ -848,6 +848,13 @@ def _base(mati=False, corda=False, campana=0.0, queixa=False):
     if mati:                                       # el matí: tot una mica més daurat
         a = np.asarray(cv.img).astype(np.float32)
         a[..., :3] *= np.array([1.07, 1.01, 0.88], np.float32)
+        cv.img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').copy()
+        cv.P = cv.img.load()
+    else:                                          # l'acte 1, el dia de la pluja: sense sol, el verd apagat (com el pont)
+        a = np.asarray(cv.img).astype(np.float32)
+        g = a[..., :3].mean(axis=2, keepdims=True)
+        a[..., :3] = a[..., :3] * 0.7 + g * 0.3
+        a[..., :3] = a[..., :3] * 0.92 + np.array([4, 6, 8], np.float32)
         cv.img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').copy()
         cv.P = cv.img.load()
     cv.rect(0, BOTTOM + 1, ROOM_W - 1, cv.h - 1, [(0, 0, 0)], 0, lit=0)    # la barra de verbs: negre
