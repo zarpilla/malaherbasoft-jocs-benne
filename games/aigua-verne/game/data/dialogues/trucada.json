@@ -341,8 +341,31 @@
           "who": "iri",
           "text": "dlg.trucada.no.12",
           "if": {
-            "flag": "vestit_agafat",
-            "is": false
+            "all": [
+              {
+                "flag": "vestit_agafat",
+                "is": false
+              },
+              {
+                "flag": "bagul_mirat"
+              }
+            ]
+          }
+        },
+        {
+          "who": "iri",
+          "text": "dlg.trucada.no.12.festa",
+          "if": {
+            "all": [
+              {
+                "flag": "vestit_agafat",
+                "is": false
+              },
+              {
+                "flag": "bagul_mirat",
+                "is": false
+              }
+            ]
           }
         },
         {

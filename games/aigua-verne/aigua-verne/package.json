@@ -13,6 +13,12 @@
       "nom2": "#4a86c8",
       "barra": "#4a9ae0",
       "vora": "#2a4470"
+    },
+    "idiomes": {
+      "en": {
+        "displayName": "Verne Water",
+        "carregant": "Loading"
+      }
     }
   },
   "scripts": {

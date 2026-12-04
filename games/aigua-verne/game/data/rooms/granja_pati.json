@@ -109,7 +109,20 @@
             },
             {
               "who": "player",
-              "text": "sala.granja_pati.porta_graner.precinte.5"
+              "text": "sala.granja_pati.porta_graner.precinte.5",
+              "if": {
+                "any": [
+                  {
+                    "flag": "oferta_vista"
+                  },
+                  {
+                    "seen": {
+                      "dialogue": "fidel",
+                      "node": "escriptura"
+                    }
+                  }
+                ]
+              }
             },
             {
               "who": "narrator",

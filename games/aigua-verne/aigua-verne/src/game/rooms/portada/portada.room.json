@@ -91,6 +91,10 @@
         "titol": {
           "loop": true,
           "frameDuration": 180
+        },
+        "titol_en": {
+          "loop": true,
+          "frameDuration": 180
         }
       }
     }

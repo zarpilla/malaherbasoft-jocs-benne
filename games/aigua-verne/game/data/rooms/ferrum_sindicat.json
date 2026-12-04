@@ -45,6 +45,11 @@
               "who": "iri",
               "text": "sala.ferrum_sindicat.bagul.3"
             }
+          ],
+          "effects": [
+            {
+              "setFlag": "bagul_mirat"
+            }
           ]
         },
         {
@@ -154,6 +159,9 @@
           "effects": [
             {
               "setFlag": "vestit_refusat"
+            },
+            {
+              "setFlag": "bagul_mirat"
             }
           ]
         },

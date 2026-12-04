@@ -24,7 +24,7 @@ function latestSlot(): number {
 /** Repaints the rows. `autoSelect` picks the most recent save (or 0 if none). */
 function refresh(autoSelect: boolean) {
   for (let i = 0; i < SLOTS; i++) {
-    loadList.setRowText(i, saves.get(i)?.name ?? `(Posició ${i + 1}: buida)`)
+    loadList.setRowText(i, saves.get(i)?.name ?? narrative.t('ui.carregar.buida', { n: i + 1 }))
   }
   if (autoSelect) selected = latestSlot()
   loadList.selectedIndex = selected

@@ -424,7 +424,8 @@ En arribar al final, es tria el de més `priority` el `when` del qual es complei
    `npm run benne:sync` posa el botó de canviar-lo a la portada i a Opcions (`adapters/benne/idioma.ts`).
 5. Al `package.json` del projecte Benne, `benne.idiomes.<codi>`: el nom del joc i «Carregant» de la pantalla de càrrega.
 6. Si el títol de la portada és dibuixat, afegeix a l'art del prop `titol` l'animació `titol_<codi>`.
-7. El joc comença en l'idioma de `?lang=<codi>`; si no, en el que s'hi va triar, el del navegador o el de
-   `defaultLocale`, per aquest ordre (`adapters/benne/runtime/idioma.ts`).
+7. El joc comença en l'idioma de `?lang=<codi>`; si no, en el que s'hi va triar o el del navegador; si el joc no té
+   el del navegador, en català si el navegador és en castellà i en anglès si és en qualsevol altre (si el joc el té);
+   i si no, el de `defaultLocale` (`adapters/benne/runtime/idioma.ts`). La web enllaça els jocs amb `?lang=ca`.
 8. El text pintat als fons no és a `locales/`: s'ha de redibuixar a `adapters/benne/tools/hd640/rooms/*.py` (les
    crides `text`/`text2`/`sign`/`sign2`). Per això se'n pinta tan poc com es pot (vegeu la guia d'art).

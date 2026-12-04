@@ -73,6 +73,15 @@ LETTERS = {
     'E': ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
     'R': ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
     'N': ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+    'W': ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],      # (el títol en anglès)
+    'T': ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+}
+
+# Els textos de l'etiqueta per idioma: les dues paraules grosses (de 5 lletres, pels nivells de LEVELS), el lema de
+# la franja de baix i el text de la de dalt. L'anglès és la capa `titol_en` (la posa el runtime: applyLocalizedArt).
+TITOL = {
+    'ca': (('AIGUA', 'VERNE'), 'PERQUÈ LA SET NO ESPERA', 'AIGUA DE DIPÒSIT ORBITAL  ·  1 L'),
+    'en': (('VERNE', 'WATER'), "BECAUSE THIRST WON'T WAIT", 'ORBITAL TANK WATER  ·  1 L'),
 }
 
 
@@ -396,8 +405,9 @@ def _wordw(word):
 LEVELS = {0: (0.58, 0.40, 0.66, 0.52, 0.30), 1: (0.46, 0.62, 0.36, 0.70, 0.55)}   # fins on és plena cada lletra
 
 
-def title(cv, phase=0.0):
+def title(cv, phase=0.0, idioma='ca'):
     x0, y0, x1, y1 = LABEL
+    lines, s1, s2 = TITOL[idioma]
     # l'etiqueta: paper blanc (una mica groguenc), corbada com una ampolla (fosca als cantons)
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
@@ -420,10 +430,8 @@ def title(cv, phase=0.0):
                 if abs(y - (yb - 3 if band == 0 else ya + 3) - wave * 0.6) < 0.8:
                     cv.flat(x, y, mix(cv.get(x, y), (220, 236, 255), 0.7))
     # el text petit de les franges: el lema de Verne i el preu
-    s1 = 'PERQUÈ LA SET NO ESPERA'
     text(cv, s1, (x0 + x1 - text_width(s1)) // 2, y1 - 7, None, 0, flat=(230, 240, 255))
     # les lletres grosses, de vidre, mig plenes d'aigua
-    lines = ('AIGUA', 'VERNE')
     ly = (y0 + 22, y0 + 22 + 7 * S + 10)
     for li, word in enumerate(lines):
         wx = (x0 + x1 - _wordw(word)) // 2 + (10 if li == 0 else 10)
@@ -435,8 +443,6 @@ def title(cv, phase=0.0):
         for cx_, cy_, _ in cells:
             cv.rect(cx_ - 2, cy_ - 2, cx_ + S + 1, cy_ + S + 1, [NAVY[0]], 0, lit=0)
         for cx_, cy_, ch in cells:
-            k = 'AIGUA'.index(ch) if li == 0 else 'VERNE'.index(ch) if ch != 'E' else (1 if cx_ < wx + 3 * 6 * S
-                                                                                       else 4)
             col_idx = (cx_ - wx) // (6 * S)
             level = LEVELS[li][col_idx]
             top_l, bot_l = ly[li], ly[li] + 7 * S
@@ -469,7 +475,7 @@ def title(cv, phase=0.0):
                 if (cx_ + nx_, cy_) not in filled and (cx_, cy_ + ny_) not in filled:
                     px, py = cx_ + dx, cy_ + dy
                     cv.flat(px, py, cv.get(px + (1 if dx < 0 else -1) * 3, py) if False else CREAM[4])
-    # la gota de Verne, grossa, al costat de «AIGUA»
+    # la gota de Verne, grossa, al costat de la primera paraula
     drop(cv, x0 + 30, ly[0] + 40, 13, WBLUE, 3.6)
     cv.disc(x0 + 26, ly[0] + 36, 2.5, 3.5, WBLUE, 6.4, lit=0)
     # rovell: les vores esquerdades, taques i un regalim del cantó de dalt a la dreta
@@ -497,7 +503,6 @@ def title(cv, phase=0.0):
             cv.flat(px + j, py + int(math.sin(j + k) * 1.2), mix(cv.get(px + j, py), (120, 100, 80), 0.5))
     # el text de la franja de dalt, després del rovell (perquè cap taca no se'l mengi), i dos píxels més avall
     # perquè l'accent de la Ò quedi dins l'etiqueta
-    s2 = 'AIGUA DE DIPÒSIT ORBITAL  ·  1 L'
     text(cv, s2, (x0 + x1 - text_width(s2)) // 2, y0 + 4, None, 0, flat=(230, 240, 255))
     # el cantó de baix a l'esquerra, esquinçat i doblegat
     for j in range(12):
@@ -642,11 +647,11 @@ def _sense_pols_davant(img):
                 P[X, Y] = base[X, Y]
 
 
-def _title_frames(n=8):
+def _title_frames(n=8, idioma='ca'):
     out = []
     for f in range(n):
         cv = Canvas(light=LIGHT, img=base_img().copy())
-        title(cv, f * math.pi / 4)
+        title(cv, f * math.pi / 4, idioma)
         out.append(diff(cv.img))
     return out
 
@@ -660,6 +665,8 @@ ANIMS = {
     'pols': POLS,
     'llums': LLUMS,
     'titol': {'frames': _title_frames, 'frameDuration': 180, 'zIndex': 3},
+    # el títol en anglès: el posa el runtime (applyLocalizedArt, `titol_<idioma>`)
+    'titol_en': {'frames': lambda: _title_frames(idioma='en'), 'frameDuration': 180, 'prop': 'titol'},
 }
 
 GEOMETRIA = {'things': {}, 'spawns': {}}

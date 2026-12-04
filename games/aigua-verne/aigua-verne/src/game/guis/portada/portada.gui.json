@@ -109,6 +109,37 @@
         "color": "#132243",
         "sides": "bottomRight"
       }
+    },
+    {
+      "type": "button",
+      "id": "idioma",
+      "x": 6,
+      "y": 262,
+      "width": 80,
+      "height": 20,
+      "backgroundAnchor": "top-left",
+      "text": "",
+      "font": "aiguaverne-negreta",
+      "fontSize": 8,
+      "textColor": "#e6dcb6",
+      "textAlign": "center",
+      "textOffsetX": 0,
+      "textOffsetY": 0,
+      "textColorStates": {
+        "hover": "#ff9a32"
+      },
+      "textOutline": {
+        "enabled": true,
+        "color": "#132243",
+        "sides": "bottomRight"
+      },
+      "backgroundTag": "",
+      "backgroundColor": "#0b1020",
+      "backgroundColorStates": {
+        "hover": "#132243",
+        "pressed": "#132243",
+        "disabled": "#0b1020"
+      }
     }
   ],
   "anchorY": "bottom"

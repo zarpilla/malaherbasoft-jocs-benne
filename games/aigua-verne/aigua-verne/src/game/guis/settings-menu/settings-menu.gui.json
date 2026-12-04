@@ -258,7 +258,7 @@
     {
       "type": "button",
       "id": "back",
-      "x": 328,
+      "x": 394,
       "y": 234,
       "width": 91,
       "height": 27,
@@ -386,12 +386,45 @@
     {
       "type": "button",
       "id": "controls",
-      "x": 223,
+      "x": 297,
       "y": 234,
       "width": 91,
       "height": 27,
       "backgroundAnchor": "top-left",
       "text": "Controls",
+      "font": "aiguaverne-regular",
+      "fontSize": 8,
+      "textColor": "#e6dcb6",
+      "textAlign": "center",
+      "textOffsetX": 0,
+      "textOffsetY": -2,
+      "backgroundTag": "key-91x27",
+      "zIndex": 103,
+      "states": {
+        "hover": "key-91x27-hover",
+        "pressed": "key-91x27-pressed",
+        "disabled": "key-91x27-disabled"
+      },
+      "textColorStates": {
+        "hover": "#ff9a32",
+        "pressed": "#ff9a32",
+        "disabled": "#5f644a"
+      },
+      "textOutline": {
+        "enabled": true,
+        "color": "#070804",
+        "sides": "bottomRight"
+      }
+    },
+    {
+      "type": "button",
+      "id": "idioma",
+      "x": 200,
+      "y": 234,
+      "width": 91,
+      "height": 27,
+      "backgroundAnchor": "top-left",
+      "text": "",
       "font": "aiguaverne-regular",
       "fontSize": 8,
       "textColor": "#e6dcb6",
