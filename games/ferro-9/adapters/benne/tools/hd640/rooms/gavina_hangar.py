@@ -15,8 +15,8 @@ de biaix la cantonada del fons a l'esquerra:
 
 El detall de les parets ve del dibuix pla de sempre (gavina_hangar_pla_comu.py) sense el pilar, projectat. El pilar
 és un cos de revolució amb el perfil i la pintura del dibuix pla de cara; la llançadora, la mateixa nau de facetes de
-final_llancadora (FL.Nau), girada (flanc, morro i llom), amb les calcomanies del dibuix pla de perfil, el bressol, les
-aletes i la fulla de la porta. Decorats: la diferència amb la sala de sempre.
+final_llancadora (FL.Nau), la mateixa del moll de la fàbrica (hd640/llancadora_3d.py), vella i més grossa que
+l'obertura (tasca 565): la llinda i la paret en tapen el que sobra. Decorats: la diferència amb la sala de sempre.
 
 El món: x a la dreta (0 = la paret de la porta), y amunt (0 = el terra), z cap al fons (300 = la paret del fons);
 1 unitat = 1 píxel de sala a la distància on un personatge fa ≈110 px (escala 1).
@@ -31,14 +31,13 @@ import hd640  # noqa: F401  (posa la llibreria de dibuix a 640×360)
 from hd.pix import Canvas, Light, W, H, STEEL, PANEL, ORANGE, CYAN, WARN, RUST, IRON, PAPER, MANILA, WALNUT, SIL, SPACE  # noqa: F401
 from hd.rooms.gavina_hangar import WATER, DUST
 from hd640.rooms import gavina_hangar_pla_comu as PL
-from hd640.rooms.fabrica_moll_pla_comu import pillar, carved_mark, shuttle, text, hr
+from hd640.rooms.fabrica_moll_pla_comu import pillar, carved_mark, text, hr
 from hd640.rooms.gavina_passadis_pla_comu import diff
 from hd640.retol import porta_oberta, retol
 from hd640.tres_d import Camera, Escena, Llum
-import hd640.rooms.final_llancadora as FL
+import hd640.llancadora_3d as LL
 from hd640 import escena_viva as V
-from hd.rooms.fabrica_moll import OLDHULL
-from hd.pix import COPPER, B4, RED
+from hd.pix import COPPER, RED
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
 ZW = 300                                           # la paret del fons
@@ -47,11 +46,10 @@ HW = FLOOR_Y                                       # l'alçada de les parets
 XC = 100                                           # al dibuix pla, la cantonada (a l'esquerra, la paret de la porta)
 XR = 900                                           # on s'acaba la paret del fons (fora de la pantalla)
 CX0, CX1, CTOP = 290, 630, 40                      # la fulla de la comporta, al dibuix pla
-BAY_Z = 540                                        # el fons de la badia
+BAY_Z = 800                                        # el fons de la badia
 PILAR = (160, 200)                                  # el pilar 7 (x, z)
 CAIXA = (440, 150, 56, 34, 30, -0.34)              # la caixa de recanvis: x, z, ample, fons, alt, gir
 GRATES = [(26, 104, 104, 144), (110, 188, 140, 180), (270, 348, 196, 236), (330, 408, 70, 110)]   # x0, x1, z0, z1
-SHUTTLE_Z = 410
 
 
 def _w(fx):
@@ -212,230 +210,74 @@ def _pilar_3d(e, img, sid='pilar', M=28):
            forma=lambda s, t, R=hw * math.sqrt(2): math.hypot(s - R / 2, t - R / 2) <= hw, dues_cares=True)
 
 
-@functools.lru_cache(maxsize=None)
-def _llancadora(porta=False):
-    """La llançadora vella, de perfil, sobre transparent (amb la porta oberta, si cal) i l'etiqueta dels forats:
-    d'aquí surten les calcomanies del flanc de la nau en 3D."""
-    cv = Canvas(light=_llum_pla(), transparent=True)
-    shuttle(cv, 333, 133, aged=True)
-    cv.rect(469, 157, 480, 164, PAPER, 3.6, 0.6)
-    cv.hline(471, 478, 159, RUST, 1.4, 0.5)
-    cv.hline(471, 476, 161, RUST, 1.4, 0.5)
-    if porta:
-        PL.p_porta_llancadora(cv)
-    return cv.img
+# ─── La llançadora en 3D: la mateixa del moll de la fàbrica (hd640/llancadora_3d.py), vella ───
 
-
-# ─── La llançadora en 3D (la mateixa nau de final_llancadora i final_estacio: FL.Nau) ───
-
-NAU_L, NAU_R = 180.0, 27.0                         # (el perfil de FL.radi, una mica més grossa: la del dibuix pla)
-NAU_ANG = 0.45                                     # el morro, girat cap a la càmera (a l'esquerra)
-NAU_Y = 31 + NAU_R                                 # l'eix: el ventre, a 31 del terra (damunt el bressol)
-_FX0, _FCY, _FL, _FR = 333, 133, 173, 32           # la llançadora al dibuix pla: morro, eix, llarg i radi
-# les calcomanies del flanc (u0, u1, v0, v1 al dibuix pla, des del morro i l'eix): la finestreta, la porta amb el
-# pany, els tres forats, el rètol «L-1» i l'etiqueta dels forats
-_DECALS = ((19, 39, -19, 1), (50, 94, -24, 26), (95, 150, 11, 24), (118, 135, -18, -9), (135, 148, 23, 32))
-_NTW = int(2 * math.pi * NAU_R) + 2
-_UD0, _UD1 = 53 * NAU_L / _FL, 77 * NAU_L / _FL   # la porta (u), la frontissa al cantell del morro
-_PD0, _PD1 = math.asin(-23 / _FR), math.asin(25 / _FR)
-_UPANY, _UB = (77 + 8) * NAU_L / _FL, (40 * NAU_L / _FL, 126 * NAU_L / _FL)   # el pany; el bressol
+NAU_ANG = 0.15                                     # el morro, girat cap a la càmera (a l'esquerra)
+SHUTTLE_X, SHUTTLE_Z = 400.0, 440.0                # el mig de la nau: la porta, al mig de l'obertura
+REPOS = (SHUTTLE_X, LL.EIX_Y, SHUTTLE_Z, NAU_ANG)
 
 
 def _nau(pose=None):
     """La nau al seu bressol; amb `pose` = (x, alçada de l'eix, z, gir), on la deixa l'animació de sortir."""
-    cx, cy, cz, ang = pose or (SHUTTLE_X, NAU_Y, SHUTTLE_Z, NAU_ANG)
-    d = (-math.cos(ang), 0.0, -math.sin(ang))                      # de la cua cap al morro
-    nose = (cx + d[0] * NAU_L / 2, cy, cz + d[2] * NAU_L / 2)
-    return FL.Nau(nose, d, 0.0, L=NAU_L, R=NAU_R, espill=True)
-
-
-@functools.lru_cache(maxsize=None)
-def _nau_tex(porta=False):
-    """El casc desplegat (x = (φ + π)·R, y = u): el procedural de FL._casc, amb les calcomanies del dibuix pla."""
-    flat = np.asarray(_llancadora(False)).copy()
-    if porta:
-        dx0 = _FX0 + 53
-        flat[:, dx0:] = np.asarray(_llancadora(True))[:, dx0:]
-    caixes = np.zeros(flat.shape[:2], bool)
-    for u0, u1, v0, v1 in _DECALS:
-        caixes[_FCY + v0:_FCY + v1 + 1, _FX0 + u0:_FX0 + u1 + 1] = True
-    # dins les caixes, només el que no és casc nu (el casc, el de FL._casc): el que té color, el que és fosc i el
-    # marc de la porta
-    rgb = flat[..., :3].astype(np.int32)
-    sat = rgb.max(-1) - rgb.min(-1)
-    lum = rgb.mean(-1)
-    marc = np.zeros_like(caixes)
-    dx0, dx1, dy0, dy1 = _FX0 + 53, _FX0 + 77, _FCY - 23, _FCY + 25
-    marc[dy0:dy1 + 2, dx0 - 1:dx0 + 2] = marc[dy0:dy1 + 2, dx1 - 1:dx1 + 2] = True
-    marc[dy0 - 1:dy0 + 2, dx0:dx1 + 1] = marc[dy1:dy1 + 2, dx0:dx1 + 1] = True
-    yy, xx = np.mgrid[0:flat.shape[0], 0:flat.shape[1]]
-    marc |= np.hypot(xx - (_FX0 + 29), yy - (_FCY - 9)) < 9.5           # la finestreta sencera
-    keep = caixes & ((sat > 26) | (lum < 48) | marc | (porta & (np.arange(flat.shape[1])[None, :] > dx0 + 1)
-                                                         & (np.arange(flat.shape[0])[:, None] > dy0 + 1)
-                                                         & (np.arange(flat.shape[1])[None, :] < dx1)
-                                                         & (np.arange(flat.shape[0])[:, None] < dy1)))
-    img = Image.new('RGBA', (_NTW, int(NAU_L) + 2), (0, 0, 0, 0))
-    P = img.load()
-    for u in range(int(NAU_L) + 2):
-        uu = min(u + 0.5, NAU_L)
-        r = FL.radi(uu, NAU_L, NAU_R)
-        for x in range(_NTW):
-            phi = x / NAU_R - math.pi
-            rmp, lvl = FL._casc(uu * FL.LEN / NAU_L, phi, r)
-            lvl += 1.0                                                # (a la badia, sota el llum: més clara)
-            col = rmp[max(0, min(len(rmp) - 1, math.floor(lvl + B4[u & 3][x & 3] - 0.5)))]
-            if abs(phi) < math.pi / 2:
-                X = int(_FX0 + uu * _FL / NAU_L)
-                Y = int(round(_FCY + r * math.sin(phi) * _FR / NAU_R))
-                if keep[Y, X] and flat[Y, X, 3] > 128:
-                    col = tuple(int(q) for q in flat[Y, X, :3])
-            P[x, u] = tuple(col) + (255,)
-    return img
-
-
-def _cap_a_camera(P, v):
-    """Si el vector `v` (des de P) mira cap a la càmera."""
-    ull = CAM.ull()
-    return sum(v[i] * (ull[i] - P[i]) for i in range(3)) > 0
+    return LL.nau(pose or REPOS)
 
 
 def _bressol_3d(e, sid='llancadora'):
-    """El bressol: dues potes de ferro amb el seient i el peu (on seu la nau, quieta)."""
-    nv0 = _nau()
-    L, R = nv0.L, nv0.R
-    for ub in _UB:
-        q = nv0.p(ub, math.pi / 2, FL.radi(ub, L, R))
-        fx, fz, fy = q[0], q[2], q[1]
-        e.caixa_girada(sid, fx, fz, 22, 22, 4, NAU_ANG, IRON, 2.6,
-                       cares={'dalt': {'ramp': IRON, 'lvl': 3.4}, 'davant': {'ramp': IRON, 'lvl': 2.4}})
-        e.tub(sid, (fx, 4, fz), (fx, fy - 3, fz), 4.0, IRON, 2.4)
-        e.caixa_girada(sid, fx, fz, 9, R * 1.5, 6, NAU_ANG, IRON, 2.6, y0=fy - 4,
-                       cares={'dalt': {'ramp': IRON, 'lvl': 3.6}, 'davant': {'ramp': IRON, 'lvl': 2.8}})
-    return nv0
+    return LL.bressol(e, REPOS, sid)
 
 
-def _llancadora_3d(e, porta=False, sid='llancadora', M=28, pose=None, fulla=150.0, flama=None):
-    """La llançadora vella a la badia, girada (es veu el flanc, el morro i el llom): el casc de facetes amb la
-    textura desplegada, el bressol de dues potes, la tobera, les tres aletes i, oberta, la fulla de la porta. Amb
-    `pose`, la nau és on la deixa l'animació de sortir (el bressol es queda al seu lloc). `fulla`: els graus que té
-    oberta la porta; `flama`: el que crema la tobera (0..1), amb la nau al bressol."""
-    nv = _nau(pose)
-    L, R = nv.L, nv.R
-    d = nv.d
-    c = nv.eix(L / 2)
-    sx, sz = nv.side[0], nv.side[2]
-    # l'ombra de sota, allargada al llarg de l'eix
-    a, b = L / 2 + 26, R + 26
-    e.foscor('badia', (c[0] + d[0] * a - sx * b, 0.6, c[2] + d[2] * a - sz * b),
-             (c[0] - d[0] * a - sx * b, 0.6, c[2] - d[2] * a - sz * b),
-             (c[0] - d[0] * a + sx * b, 0.6, c[2] - d[2] * a + sz * b),
-             (c[0] + d[0] * a + sx * b, 0.6, c[2] + d[2] * a + sz * b),
-             lambda s, t: 0.55 * max(0.0, 1 - ((s - a) / a) ** 2 - ((t - b) / b) ** 2) * 1.4)
+def _llancadora_3d(e, porta=False, sid='llancadora', pose=None, fulla=150.0, flama=None):
+    return LL.llancadora(e, REPOS, pose, nova=False, porta=porta, fulla=fulla, flama=flama, sid=sid)
 
-    def aleta(phi):
-        r0 = FL.radi(L - 43, L, R) - 1
-        P0, P1 = nv.p(L - 45, phi, r0), nv.p(L + 3, phi, r0)
-        P3, P2 = nv.p(L - 45, phi, r0 + 23), nv.p(L + 3, phi, r0 + 23)
 
-        def lvl_a(s, t, Pw):
-            v = 3.0 + (hr(int(s) // 4, int(t) // 3, 8) - 0.5) * 0.5
-            if t > 21:
-                v = 2.4                                           # la vora de coure
-            if abs(s - t * 1.6) < 1.2:
-                v += 1.4                                          # el cantell d'atac
-            return v
-        e.quad(sid, P0, P1, P2, P3, ramp=OLDHULL, lvl=lvl_a, dues_cares=True,
-               forma=lambda s, t: t * 1.6 <= s <= 48 - t * 0.25)
-    aletes = [(-math.pi / 2), math.pi / 6, 5 * math.pi / 6]       # la de dalt i les dues de sota, a 120°
-    lluny = [ph for ph in aletes if not _cap_a_camera(c, tuple(nv.p(L / 2, ph, 1.0)[i] - c[i] for i in range(3)))]
-    for ph in lluny:
-        aleta(ph)
-    # la tobera i la tapa de popa (d'esquena: abans que el casc)
-    e.tub(sid, nv.eix(L - 2), nv.eix(L + 13), 8.0 * R / FL.RAD, OLDHULL, 1.6, llum_dir=(-0.6, 1.0))
-    rc = FL.radi(L, L, R)
-    dphi = 2 * math.pi / M
-    for j in range(M):
-        pa = -math.pi + j * dphi
-        e.quad(sid, nv.eix(L), nv.eix(L), nv.p(L, pa + dphi, rc), nv.p(L, pa, rc), ramp=OLDHULL, lvl=1.4,
-               dues_cares=True)
-    _bressol_3d(e, sid)
-    # la tobera encesa (sortint): un con de flama blava darrere la cua
-    cua = 18.0 if pose is not None else 18.0 * (flama or 0)
-    if cua > 2:
-        for k_, (rr, lv) in enumerate(((7.0, 5.4), (4.5, 6.0))):
-            e.tub(sid, nv.eix(L + 12), nv.eix(L + 12 + cua * (1 - k_ * 0.45)), rr * R / FL.RAD, CYAN, lv, llum_dir=(0.0, 1.0))
-    # el casc
-    tex = _nau_tex(porta)
-    us = [0.02, 0.6, 1.5, 3, 5, 8, 11.5, 15.5, 20, 25, 30, 36, 42] + \
-        [42 + k * (L * 0.86 - 42) / 14 for k in range(1, 15)] + [L * 0.9, L * 0.95, L]
-    for i in range(len(us) - 1):
-        ua, ub = us[i], us[i + 1]
-        for j in range(M):
-            pa = -math.pi + j * dphi
-            pb = pa + dphi
-            k = max(0.0, min(0.6, 0.12 + 0.3 * math.sin(pa + dphi / 2)))       # el volum del cilindre: el ventre, fosc
-            e.quad(sid, nv.p(ua, pb), nv.p(ua, pa), nv.p(ub, pa), nv.p(ub, pb),
-                   tex=(tex, ((pb + math.pi) * R, ua, (pa + math.pi) * R, ub)), ombra=lambda s, t, k=k: k)
-    for ph in aletes:
-        if ph not in lluny:
-            aleta(ph)
-    # la porta oberta: la fulla, girada sobre la frontissa del cantell del morro
-    if porta:
-        Ht, Hb = nv.p(_UD0, _PD0), nv.p(_UD0, _PD1)
-        w = (_UD1 - _UD0) * 1.05
-        be = math.radians(fulla)
-        dr = tuple(-d[i] * math.cos(be) + nv.side[i] * math.sin(be) for i in range(3))
-        e.quad(sid, Ht, tuple(Ht[i] + dr[i] * w for i in range(3)), tuple(Hb[i] + dr[i] * w for i in range(3)), Hb,
-               ramp=OLDHULL, lvl=lambda s, t, P_: 1.8 - t * 0.01 + (2.4 if s > w - 1.6 or t < 1.2 else 0)
-               - (0.8 if s < 1.2 else 0) + (0.5 if 4 < s < w - 4 and int(t) % 12 == 0 else 0), dues_cares=True)
-        for hy in (8, 38):                                        # les frontisses
-            Q = nv.p(_UD0, math.asin((hy - 23) / _FR), R + 1)
-            e.caixa(sid, Q[0] - 1.5, Q[0] + 1.5, Q[1] - 2, Q[1] + 2, Q[2] - 1.5, Q[2] + 1.5, COPPER, 3.2)
-    return nv
+# La badia, per dins (tasca 565): més ampla, més alta i més fonda que l'obertura, perquè hi càpiga la nau; la llinda i
+# la paret del fons en tapen el que sobra.
+BAY0, BAY1 = 20, 730                                   # les parets de la badia (x)
+BAY_H = 270                                            # el sostre de la badia
+BW = BAY1 - BAY0
+DOOR_DX = (220, 480, 40)                               # la porta exterior, al dibuix del fons: x0, x1, y de dalt
 
 
 @functools.lru_cache(maxsize=None)
 def _badia_fons(obre=0.0):
-    """El fons de la badia (x del pla = x del món − 100): la porta exterior amb la finestreta a l'espai. `obre`
-    (0..1): les dues fulles s'amaguen dins la paret i deixen veure l'espai."""
-    w = CX1 - CX0
-    cv = Canvas(w, H, light=Light(ambient=0.3, vignette=None, floor_fade=None))
-    for y in range(CTOP, FLOOR_Y):
-        for x in range(w):
+    """El fons de la badia (x del dibuix = x del món − BAY0; y = BAY_H − alçada): la porta exterior amb la finestreta
+    a l'espai. `obre` (0..1): les dues fulles s'amaguen dins la paret i deixen veure l'espai."""
+    cv = Canvas(BW, BAY_H, light=Light(ambient=0.3, vignette=None, floor_fade=None))
+    for y in range(BAY_H):
+        for x in range(BW):
             cv.put(x, y, STEEL, 0.9 + (0.4 if x % 53 == 0 else 0) + (hr(x // 53, y // 44) - 0.5) * 0.3
-                   + (0.3 if (y - CTOP) % 44 == 1 else 0), 0)
-    dx0, dx1, dy0 = 150, 300, 70
-    cv.rect(dx0, dy0, dx1, FLOOR_Y - 1, STEEL, lambda x, y: 1.6 + (0.8 if x == dx0 or y == dy0 else 0), 0)
+                   + (0.3 if y % 44 == 1 else 0), 0)
+    dx0, dx1, dy0 = DOOR_DX
+    cv.rect(dx0 - 6, dy0 - 6, dx1 + 6, BAY_H - 1, STEEL, lambda x, y: 2.4 + (0.8 if x == dx0 - 6 or y == dy0 - 6 else 0), 0)
+    cv.rect(dx0, dy0, dx1, BAY_H - 1, STEEL, lambda x, y: 1.6 + (0.8 if x == dx0 or y == dy0 else 0)
+            + (0.3 if (y - dy0) % 38 == 0 else 0), 0)
     mid = (dx0 + dx1) // 2
-    cv.vline(mid, dy0 + 2, FLOOR_Y - 1, STEEL, 0.4, 0)
-    cv.vline(mid + 1, dy0 + 2, FLOOR_Y - 1, STEEL, 2.0, 0)
-    wx0, wx1, wy0, wy1 = mid - 26, mid + 26, 86, 120
-    cv.rect(wx0 - 2, wy0 - 2, wx1 + 2, wy1 + 2, SIL, 0.5, 0)
+    cv.vline(mid, dy0 + 2, BAY_H - 1, STEEL, 0.4, 0)
+    cv.vline(mid + 1, dy0 + 2, BAY_H - 1, STEEL, 2.0, 0)
+    wx0, wx1, wy0, wy1 = mid - 40, mid + 40, dy0 + 30, dy0 + 80
+    cv.rect(wx0 - 3, wy0 - 3, wx1 + 3, wy1 + 3, SIL, 0.5, 0)
     for y in range(wy0, wy1 + 1):
         for x in range(wx0, wx1 + 1):
-            cv.put(x, y, SPACE, 1.2 + (y - wy0) * 0.05, 0)
-    for k in range(14):
+            cv.put(x, y, SPACE, 1.2 + (y - wy0) * 0.04, 0)
+    for k in range(22):
         cv.flat(wx0 + 2 + int(hr(k, 1) * (wx1 - wx0 - 4)), wy0 + 2 + int(hr(k, 2) * (wy1 - wy0 - 4)),
                 (220, 226, 255) if k % 3 else (160, 170, 220))
-    for y in range(FLOOR_Y - 24, FLOOR_Y):
+    for y in range(BAY_H - 30, BAY_H):
         for x in range(dx0 + 2, dx1 - 1):
-            yel = ((x + y) // 7) % 2 == 0
+            yel = ((x + y) // 9) % 2 == 0
             cv.put(x, y, WARN if yel else STEEL, (1.8 if yel else 0.4), 0)
     if obre > 0:
         g0, g1 = PORTA_FORAT(obre)
-        for y in range(dy0 + 2, FLOOR_Y):
+        for y in range(dy0 + 2, BAY_H):
             for x in range(int(g0), int(g1) + 1):
-                cv.put(x, y, SPACE, 1.0 + (y - dy0) * 0.012, 0)
-        for k in range(40):                                        # les estrelles
-            x, y = dx0 + 2 + int(hr(k, 5) * (dx1 - dx0 - 4)), dy0 + 4 + int(hr(k, 6) * (FLOOR_Y - dy0 - 8))
+                cv.put(x, y, SPACE, 1.0 + (y - dy0) * 0.01, 0)
+        for k in range(70):                                        # les estrelles
+            x, y = dx0 + 2 + int(hr(k, 5) * (dx1 - dx0 - 4)), dy0 + 4 + int(hr(k, 6) * (BAY_H - dy0 - 8))
             if g0 + 1 < x < g1 - 1:
                 cv.flat(x, y, (230, 236, 255) if k % 3 else (150, 164, 220))
-        cv.vline(int(g0), dy0 + 2, FLOOR_Y - 1, STEEL, 3.0, 0)                  # els cantells de les fulles
-        cv.vline(int(g1), dy0 + 2, FLOOR_Y - 1, STEEL, 1.2, 0)
+        cv.vline(int(g0), dy0 + 2, BAY_H - 1, STEEL, 3.0, 0)                  # els cantells de les fulles
+        cv.vline(int(g1), dy0 + 2, BAY_H - 1, STEEL, 1.2, 0)
     return cv.img
-
-
-DOOR_DX = (150, 300, 70)                               # la porta exterior, al dibuix del fons: x0, x1, y de dalt
 
 
 def PORTA_FORAT(obre):
@@ -541,44 +383,44 @@ def escena(cv, tex, estat=frozenset()):
     # ── la badia (darrere la comporta oberta) ──
     if 'oberta' in estat:
         fons = _badia_fons(obre) if obre else tex['badia']
-        e.quad('badia', (bx0, by, BAY_Z), (bx1, by, BAY_Z), (bx1, 0, BAY_Z), (bx0, 0, BAY_Z),
-               tex=(fons, (0, CTOP, CX1 - CX0, FLOOR_Y)))
+        e.quad('badia', (BAY0, BAY_H, BAY_Z), (BAY1, BAY_H, BAY_Z), (BAY1, 0, BAY_Z), (BAY0, 0, BAY_Z),
+               tex=(fons, (0, 0, BW, BAY_H)))
         panells = lambda s, t, P: 0.9 + (0.5 if int(P[2]) % 53 < 2 else 0) + (hr(int(P[2]) // 53, int(t) // 44) - 0.5) * 0.3  # noqa: E731
-        e.quad('badia', (bx0, by, ZW), (bx0, by, BAY_Z), (bx0, 0, BAY_Z), (bx0, 0, ZW), ramp=STEEL, lvl=panells)
-        e.quad('badia', (bx1, by, BAY_Z), (bx1, by, ZW), (bx1, 0, ZW), (bx1, 0, BAY_Z), ramp=STEEL, lvl=panells)
-        e.quad('badia', (bx0, by, BAY_Z), (bx1, by, BAY_Z), (bx1, by, ZW), (bx0, by, ZW), ramp=STEEL, lvl=0.6,
-               dues_cares=True)
-        e.quad('badia', (bx0, 0, BAY_Z), (bx1, 0, BAY_Z), (bx1, 0, ZW), (bx0, 0, ZW), ramp=STEEL,
+        e.quad('badia', (BAY0, BAY_H, ZW), (BAY0, BAY_H, BAY_Z), (BAY0, 0, BAY_Z), (BAY0, 0, ZW), ramp=STEEL, lvl=panells)
+        e.quad('badia', (BAY1, BAY_H, BAY_Z), (BAY1, BAY_H, ZW), (BAY1, 0, ZW), (BAY1, 0, BAY_Z), ramp=STEEL, lvl=panells)
+        e.quad('badia', (BAY0, BAY_H, BAY_Z), (BAY1, BAY_H, BAY_Z), (BAY1, BAY_H, ZW), (BAY0, BAY_H, ZW), ramp=STEEL,
+               lvl=0.6, dues_cares=True)
+        e.quad('badia', (BAY0, 0, BAY_Z), (BAY1, 0, BAY_Z), (BAY1, 0, ZW), (BAY0, 0, ZW), ramp=STEEL,
                lvl=lambda s, t, P: _terra(s, t, P) - 0.5)
         e.claror((bx0, 0.4, BAY_Z), (bx1, 0.4, BAY_Z), (bx1, 0.4, ZW), (bx0, 0.4, ZW), (200, 230, 255),
-                 lambda s, t: 0.14 * max(0.0, 1 - math.hypot((s - 170) / 160, (t - 120) / 140)))
+                 lambda s, t: 0.14 * max(0.0, 1 - math.hypot((s - 170) / 160, (t - 200) / 220)))
         # el pòrtic de manteniment, la llançadora i la mànega del conducte
-        for gx in (bx0 + 26, bx1 - 26):
-            e.caixa('badia', gx - 3, gx + 3, 0, by - 8, BAY_Z - 70, BAY_Z - 64, STEEL, 2.4)
-        e.caixa('badia', bx0 + 20, bx1 - 20, by - 14, by - 8, BAY_Z - 70, BAY_Z - 64, STEEL, 2.8)
+        for gx in (BAY0 + 40, BAY1 - 40):
+            e.caixa('badia', gx - 4, gx + 4, 0, BAY_H - 20, BAY_Z - 40, BAY_Z - 32, STEEL, 2.4)
+        e.caixa('badia', BAY0 + 30, BAY1 - 30, BAY_H - 28, BAY_H - 20, BAY_Z - 40, BAY_Z - 32, STEEL, 2.8)
         if pose != 'fora':
             # 'fulla:<graus>' (amb 'porta'): la porta, a mig tancar; 'motor:<k>': la tobera, encesa
             val = {x.split(':')[0]: float(x.split(':')[1]) for x in estat if ':' in x}
             nv = _llancadora_3d(e, 'porta' in estat, pose=pose, fulla=val.get('fulla', 150.0), flama=val.get('motor'))
         else:                                                     # (se n'ha anat: el bressol, buit)
             nv = _bressol_3d(e)
-        q = _nau().p(150 * NAU_L / _FL, 0.75)                     # (la mànega entra al flanc, a popa)
+        q = _nau().p(150 * LL.L / LL._FL, 0.75)                     # (la mànega entra al flanc, a popa)
         if pose is None:
             e.cable('badia', [(bx0 + 4, 6, ZW - 6), (bx0 + 40, 1, ZW + 30), (q[0] - 50, 1, q[2] - 30),
                               (q[0] - 4, q[1] - 14, q[2] - 4), q], RUST, 2.6, gruix=3.0)
         else:                                                     # (deslligada: cau a terra)
             e.cable('badia', [(bx0 + 4, 6, ZW - 6), (bx0 + 40, 1, ZW + 30), (q[0] - 50, 1, q[2] - 30),
                               (q[0] - 10, 1, q[2] - 6)], RUST, 2.6, gruix=3.0)
-        if pose not in (None, 'fora') and pose[2] > BAY_Z - NAU_L / 2:
+        if pose not in (None, 'fora') and pose[2] > BAY_Z - LL.L / 2:
             # la nau passa la porta exterior: el que en queda més enllà de la paret del fons, el torna a tapar la
             # paret (al voltant del forat)
             g0, g1 = PORTA_FORAT(obre)
-            dy0 = DOOR_DX[2] - CTOP
-            e.quad('badia', (bx0, by, BAY_Z), (bx1, by, BAY_Z), (bx1, 0, BAY_Z), (bx0, 0, BAY_Z),
-                   tex=(fons, (0, CTOP, CX1 - CX0, FLOOR_Y)),
+            dy0 = DOOR_DX[2]
+            e.quad('badia', (BAY0, BAY_H, BAY_Z), (BAY1, BAY_H, BAY_Z), (BAY1, 0, BAY_Z), (BAY0, 0, BAY_Z),
+                   tex=(fons, (0, 0, BW, BAY_H)),
                    forma=lambda s_, t_: not (g0 < s_ < g1 and t_ > dy0))
         for k in range(40):                                       # pols a l'aire, a la llum
-            P = (bx0 + 20 + hr(k, 1) * (bx1 - bx0 - 40), 20 + hr(k, 2) * 120, ZW + 20 + hr(k, 3) * 200)
+            P = (bx0 + 20 + hr(k, 1) * (bx1 - bx0 - 40), 20 + hr(k, 2) * 140, ZW + 20 + hr(k, 3) * 300)
             u, v, _ = CAM.projecta(P)
             if 0 <= u < W and 0 <= v < BOTTOM and e.ids[e.amo[int(v) * W + int(u)]] == 'badia':
                 cv.put(int(u), int(v), DUST, 3.0, 0)
@@ -723,7 +565,6 @@ def escena(cv, tex, estat=frozenset()):
     return e
 
 
-SHUTTLE_X = (_w(CX0) + _w(CX1)) / 2 + 10
 
 
 @functools.lru_cache(maxsize=None)
@@ -843,25 +684,10 @@ def _surt_pose(k):
     """L'animació de sortir, al moment k (0..1) → (obertura de la porta exterior, pose de la nau): la porta s'obre,
     la nau s'enlaira del bressol, gira el morro cap a la porta i hi entra."""
     obre = _ease(k / 0.3)
-    alca = _ease(k / 0.35) * 22
-    gir = _ease((k - 0.2) / 0.4)
-    va = _ease((k - 0.5) / 0.5) ** 1.6
-    dx0, dx1, _ = DOOR_DX
-    porta_x = _w(CX0) + (dx0 + dx1) / 2                             # (el dibuix del fons comença a la x de la comporta)
-    ang = NAU_ANG + (-math.pi / 2 - NAU_ANG) * gir
-    if k >= 1:
-        return obre, 'fora'
-    # primer s'enlaira i gira al seu lloc; després se'n va pel raig de la càmera que passa pel mig de la porta (així,
-    # a l'espai, es veu sempre dins el forat, cada cop més petita)
-    S0 = (SHUTTLE_X, NAU_Y + alca, SHUTTLE_Z)
-    by = _y(CTOP)
-    D = (porta_x, (by - (DOOR_DX[2] - CTOP)) * 0.45, BAY_Z)
-    C = CAM.pos
-    lam = 1 + 9 * va ** 1.5
-    T = tuple(C[i] + (D[i] - C[i]) * lam for i in range(3))
-    b = _ease(va / 0.25)
-    P = tuple(S0[i] + (T[i] - S0[i]) * b for i in range(3))
-    return obre, (P[0], P[1], P[2], ang)
+    dx0, dx1, dy0 = DOOR_DX
+    D = (BAY0 + (dx0 + dx1) / 2, (BAY_H - dy0) * 0.42, BAY_Z)        # el mig del forat de la porta exterior
+    pose = LL.surt_pose(k, CAM, REPOS, D, z_cua=ZW + 30)
+    return obre, ('fora' if pose is None else pose)
 
 
 # La comporta puja (la Vet hi encaixa la biga de ferro-9 i empeny): una altra etiqueta del prop `llancadora` (la badia
@@ -886,15 +712,20 @@ def _frames_surt():
 
 # El motor en marxa (Acte 2): `engega` és quan tus, s'ofega i arrenca; `motor_ences`, com es queda (la flama que tremola
 # i el fum). Només la cua: la porta oberta és un altre prop.
-TOBERA = CAM.projecta(_nau().eix(NAU_L + 12))[:2]
-_FUM_VORA = (330, 72, 598, 190)
+# (tasca 565) la cua és darrere la paret de la dreta: el fum i la claror blava de la tobera surten per la vora de
+# l'obertura, a l'alçada de l'eix
+TOBERA = CAM.projecta((_w(CX1) - 6, LL.EIX_Y, ZW + 60))[:2]
+_FUM_VORA = (330, 52, 598, 190)
 
 
 def _motor(flama, t=None, color=(150, 156, 168), mida=1.0, n=9, forca=1.0):
     base = _estat('oberta')[0]
     img = (_estat('oberta', f'motor:{flama:.2f}')[0] if flama else base).copy()
+    if flama:
+        Canvas(img=img).glow(round(TOBERA[0]) + 10, round(TOBERA[1]), round(40 + 30 * min(flama, 1.5)), (120, 190, 255),
+                             0.25 + 0.3 * min(flama, 1.5))
     if t is not None:
-        V.fum(img, (TOBERA[0] + 4, TOBERA[1]), t, color, n=n, mida=mida, vora=_FUM_VORA, forca=forca)
+        V.fum(img, (TOBERA[0] - 18, TOBERA[1]), t, color, n=n, mida=mida, cap=(-0.9, -0.5), vora=_FUM_VORA, forca=forca)
     return diff(img, base)
 
 
@@ -916,29 +747,24 @@ def _frames_engega():
 
 # La Vet hi puja (la fugida): una altra etiqueta del prop `porta_llancadora`. Fa els passos de la franja fins a la porta,
 # s'ajup, hi entra i la porta es tanca. L'últim fotograma és la nau tancada.
-_PORTA_POL = [CAM.projecta(_nau().p(u, ph))[:2] for u, ph in ((_UD0, _PD0), (_UD1, _PD0), (_UD1, _PD1), (_UD0, _PD1))]
+_PORTA_POL = LL.porta_pol(CAM, REPOS)
+
+
+ENTRA0 = (LL.peu_escaleta(REPOS)[0] - 50, 270)            # on s'espera per pujar-hi (el punt de la llançadora)
 
 
 def _frames_entra():
     base, obert = _estat('oberta')[0], _estat('oberta', 'porta')[0]
     out = []
-
-    def vet(P, tag, i, **kw):
+    fresc, dins = (0.72, 0.78, 0.86), (0.45, 0.5, 0.58)
+    for P, tag, i, aj, a_dins in LL.cami_entra(REPOS, *ENTRA0):
         img = obert.copy()
         u, v, _ = CAM.projecta(P)
         if P[1] < 1:
             V.ombra(img, (u, v), CAM.escala(P))
-        V.posa(img, 'vet', tag, i, (u, v), CAM.escala(P), **kw)
+        V.posa(img, 'vet', tag, i, (u, v), CAM.escala(P), llum=dins if a_dins else fresc, ajup=aj,
+               retall=_PORTA_POL if a_dins else None)
         out.append(diff(img, base))
-    fresc = (0.72, 0.78, 0.86)
-    x0, z0, x1, z1 = SHUTTLE_X - 62, 270, 360, 350
-    for i in range(10):
-        k = i / 9
-        vet((x0 + (x1 - x0) * k, 0, z0 + (z1 - z0) * k), 'WalkU', i, llum=fresc)
-    for i, (y, aj) in enumerate(((8, 0.94), (18, 0.82), (28, 0.68))):
-        vet((x1 + 1, y, z1 + 8), 'WalkU', i * 2, llum=fresc, ajup=aj)
-    for i, (y, aj) in enumerate(((34, 0.58), (36, 0.5))):
-        vet((x1 + 2, y, z1 + 22), 'IdleU', 0, llum=(0.45, 0.5, 0.58), ajup=aj, retall=_PORTA_POL)
     out.append(diff(obert, base))
     for g in (120, 85, 50, 22):
         out.append(diff(_estat('oberta', 'porta', f'fulla:{g}')[0], base))
@@ -1055,21 +881,20 @@ def _rect_pts(pts, m=0):
             min(W - 1, round(max(p[0] for p in pp)) + m), min(BOTTOM, round(max(p[1] for p in pp)) + m))
 
 
+def _rect_obertura(r):
+    """El rectangle `r`, retallat a l'obertura de la comporta (la resta de la nau, la tapa la paret)."""
+    o = _rect_mon((_w(CX0), _y(CTOP), ZW), (_w(CX1), 0, ZW))
+    return (max(r[0], o[0]), max(r[1], o[1]), min(r[2], o[2]), min(r[3], o[3]))
+
+
 def _rect_nau():
-    """El rectangle de pantalla de la llançadora sencera: el casc, les aletes i el bressol."""
-    nv = _nau()
-    pts = [nv.p(u, ph) for u in range(0, int(NAU_L) + 1, 10) for ph in (k * math.pi / 8 for k in range(16))]
-    pts += [nv.p(NAU_L + 3, ph, NAU_R + 22) for ph in (-math.pi / 2, math.pi / 6, 5 * math.pi / 6)]
-    pts += [(q[0] + dx, 0, q[2] + dz) for q in (nv.p(ub, math.pi / 2) for ub in _UB) for dx in (-11, 11) for dz in (-11, 11)]
-    return _rect_pts(pts)
+    """El rectangle de pantalla de la llançadora (el que se'n veu per l'obertura)."""
+    return _rect_obertura(_rect_pts(LL.punts(REPOS)))
 
 
 def _rect_pany():
-    nv = _nau()
     # (tasca 335) més gran que el disc: era tan petit que, amb la Vet al costat, no hi havia manera d'apuntar-lo
-    return _rect_pts([nv.p(_UPANY + du, math.asin(dv / _FR)) for du in (-14, 14) for dv in (-14, 12)], 1)
-
-
+    return _rect_pts(LL.punts_pany(REPOS), 1)
 
 
 def _grate_rect(k):
@@ -1087,8 +912,8 @@ GEOMETRIA = {
                   'walk': _p(PILAR[0] + 40, PILAR[1] - 40)},
         'placa_terra': {'rect': _grate_rect(1), 'walk': _p((GRATES[1][0] + GRATES[1][1]) / 2, GRATES[1][2] - 16)},
         # (335) a l'esquerra del pany, no davant: el tapava amb el cos
-        'llancadora': {'rect': _rect_nau(), 'walk': _p(SHUTTLE_X - 62, 270)},
-        'pany': {'rect': _rect_pany(), 'walk': _p(SHUTTLE_X - 52, 270)},
+        'llancadora': {'rect': _rect_nau(), 'walk': _p(*ENTRA0)},
+        'pany': {'rect': _rect_pany(), 'walk': _p(ENTRA0[0] + 10, ENTRA0[1])},
         'conducte': {'rect': _rect_mon((_w(PL.PIPE_X) - 2, _y(30), ZW), (_w(PL.PIPE_X + PL.PIPE_W) + 4, 0, ZW)),
                      'walk': _p(40, 262)},
         'escala': {'rect': _rect_mon((_w(101), _y(134), ZW), (_w(183), 0, ZW)), 'walk': _p(_w(142), 266)},

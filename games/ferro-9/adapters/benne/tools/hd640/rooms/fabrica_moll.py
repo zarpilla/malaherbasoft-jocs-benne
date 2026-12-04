@@ -14,6 +14,9 @@ Una càmera alta que mira de biaix la cantonada del fons a l'esquerra:
   - primer pla: caixes de fusta en silueta a baix a l'esquerra, un pilar de ferro fosc a la dreta i la cadena d'un
     polispast que penja.
 
+La llançadora és la mateixa nau en 3D de l'hangar de La Gavina (hd640/llancadora_3d.py), nova de trinca i més grossa
+que la boca de la badia (tasca 565): la llinda i la paret en tapen el que sobra.
+
 Tot el detall de les parets ve del dibuix pla de sempre (fabrica_moll_pla_comu.py), projectat; els decorats de la
 paret (la biga de ferro-9, la serra, la llima) es projecten per la mateixa paret, i la biga d'acer és en 3D.
 
@@ -25,7 +28,7 @@ import math
 import random
 
 import hd640  # noqa: F401  (abans de cap hd.rooms: posa la llibreria a 640×360)
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops
 
 from hd.pix import (Canvas, Light, W, H, hr, mix, B4, WALNUT, FLOOR, GOLD, COPPER, BRICK, IRON, GREEN, PAPER, GRAY,
                     MANILA)
@@ -35,6 +38,7 @@ from hd640.rooms.fabrica_moll_pla_comu import ClipCanvas, F9, ACER, MORTAR, FLOO
 from hd640.retol import retol
 from hd640.tres_d import Camera, Escena, Llum
 from hd640 import escena_viva as V
+import hd640.llancadora_3d as LL
 
 BOTTOM = 259                                       # la sala acaba aquí (a sota, la barra de verbs)
 ZW = 300                                           # la paret del fons
@@ -42,8 +46,8 @@ HW = 204                                           # l'alçada de les parets (el
 XL = 96                                            # al dibuix pla, la cantonada: a l'esquerra, la paret de les calderes
 XR = 760                                           # on s'acaba la paret del fons (fora de la pantalla)
 FB0, FB1 = 445, 635                                # al dibuix pla, la boca de la badia
-ZB = 410                                           # el fons de la badia (la comporta)
-ZS = 352                                           # el pla de la llançadora, dins la badia
+ZB = 800                                           # el fons de la badia (la comporta)
+BAY0, BAY1, BAY_H = 150, 800, 280                  # la badia per dins (tasca 565): la boca, la llinda i la paret la tapen
 PILAR = (280, 190)                                 # el pilar 7 (x, z)
 CAV = (150, 170, 0.48)                             # els cavallets: x, z del centre, gir
 CAV_H, CAV_L = 40, 112                             # l'alçada dels cavallets; la distància entre tots dos
@@ -75,6 +79,9 @@ def _y(fy):
 
 
 BX0, BX1 = _w(FB0), _w(FB1)                         # la badia, al món
+NAU_ANG = 0.15                                      # el morro, girat cap a la càmera (a l'esquerra), com a l'hangar
+REPOS = (500.0, LL.EIX_Y, 440.0, NAU_ANG)           # la llançadora al bressol: la porta, a la boca de la badia
+ZS = REPOS[2]
 DOOR = (_wz(17), _wz(69), _y(FLOOR_Y), _y(93))      # el forat de la porta: z0, z1, y0, y1
 
 CAM = Camera(pos=(400, 190, -300), yaw=-0.32, pitch=0.16, f=480, centre=(320, 80))
@@ -133,21 +140,13 @@ def _paret():
 
 
 def _paret_t(t):
-    """El fons pla al moment t (0..1) de l'animació: només el foc de la porta i l'escletxa de la comporta."""
+    """El fons pla al moment t (0..1) de l'animació: només el foc de la porta."""
     img = _paret().copy()
-    for b in ((14, 90, 72, FLOOR_Y - 1), (469, 180, 617, 188)):
+    for b in ((14, 90, 72, FLOOR_Y - 1),):
         _pla(ClipCanvas(img, [b], light=TEX_LIGHT), t)
     return img
 
 
-@functools.lru_cache(maxsize=None)
-def _llancadora():
-    cv = Canvas(light=TEX_LIGHT, transparent=True)
-    PL.shuttle(cv, 451, 144)
-    return cv.img
-
-
-SHUT_BOX = (447, 88, 633, 208)                     # la llançadora, al dibuix pla (amb les aletes i el bressol)
 PILLAR_BOX = (326, 28, 361, 204)                   # el pilar 7, al dibuix pla
 LAMP_BOX = (183, 26, 218, 51)
 
@@ -181,7 +180,7 @@ def _lamp_img():
 
 @functools.lru_cache(maxsize=None)
 def _textures():
-    return {'paret': _paret(), 'llancadora': _llancadora().crop(SHUT_BOX), 'pilar': _pilar_base(), 'lamp': _lamp_img()}
+    return {'paret': _paret(), 'pilar': _pilar_base(), 'lamp': _lamp_img()}
 
 
 # ─── Les superfícies ────────────────────────────────────────────────────────
@@ -292,73 +291,63 @@ def _cavallets(e, biga=False):
                               'esquerra': {'ramp': ACER, 'lvl': 4.4}, 'dreta': {'ramp': ACER, 'lvl': 1.4}})
 
 
+def _via(e, z0, z1):
+    """El carril de la vagoneta, de z0 a z1: les travesses i els dos rails."""
+    k = z0 + 6 + (-(z0 + 6) % 22)
+    while k < z1:
+        e.quad('via', (VIA[0] - 9, 0.4, k + 5), (VIA[1] + 9, 0.4, k + 5), (VIA[1] + 9, 0.4, k), (VIA[0] - 9, 0.4, k),
+               ramp=WALNUT, lvl=lambda s, t, P: 2.0 + (hr(int(P[2]), 3) - 0.5) * 0.6 - (0.6 if t > 4 else 0))
+        k += 22
+    for rx in VIA:
+        e.quad('via', (rx - 1.5, 1.6, z1), (rx + 1.5, 1.6, z1), (rx + 1.5, 1.6, z0), (rx - 1.5, 1.6, z0), ramp=IRON,
+               lvl=lambda s, t, P: 4.2 - s * 0.6)
+        e.quad('via', (rx - 1.5, 1.6, z0), (rx - 1.5, 0, z0), (rx - 1.5, 0, z1), (rx - 1.5, 1.6, z1), ramp=IRON, lvl=1.8,
+               dues_cares=True)
+
+
 def escena(cv, tex, estat=frozenset()):
     """Tota la sala, de lluny a prop. `estat`: els decorats en 3D que hi són ('biga_acer'). → l'Escena."""
     e = Escena(cv, CAM, LLUMS, ambient=-0.5)
     zn = CAM.pos[2] + 60
     paret = tex['paret']
     gx0, gx1 = BX0 + 7, BX1 - 7
-    # 'surt:<k>': la llançadora se'n va (la fugida de l'Iri), k de 0 (al bressol) a 1 (fora)
-    surt = next((float(x.split(':')[1]) for x in estat if x.startswith('surt:')), None)
-    obre, nau = _surt_moll(surt) if surt is not None else (0.0, (0.0, ZS))
-    hc = _y(12)                                                         # l'alçada de la comporta
-    sx0, sy0, sx1, sy1 = SHUT_BOX
-
-    def llancadora():
-        dy, zs = nau[0], nau[1]
-        dx = nau[2] if len(nau) > 2 else 0.0
-        if dy is None:
-            return
-        if surt is None:
-            e.quad('llancadora', (_w(sx0) + dx, 207 - sy0 + dy, zs), (_w(sx1) + dx, 207 - sy0 + dy, zs),
-                   (_w(sx1) + dx, 207 - sy1 + dy, zs), (_w(sx0) + dx, 207 - sy1 + dy, zs),
-                   tex=(tex['llancadora'], (0, 0, sx1 - sx0, sy1 - sy0)))
-            return
-        _nau_surt(e, tex['llancadora'], surt, (_w(sx0) + dx, 207 - sy0 + dy, zs), sx1 - sx0)
-
-    def bressol():
-        """Els dos suports, que es queden al moll (tasca 631)."""
-        e.quad('badia', (_w(sx0), 207 - sy0, ZS), (_w(sx1), 207 - sy0, ZS), (_w(sx1), 207 - sy1, ZS),
-               (_w(sx0), 207 - sy1, ZS), tex=(_trossos(tex['llancadora'])[1], (0, 0, sx1 - sx0, sy1 - sy0)))
-    # ── la badia: la comporta al fons (pujant, i la nit a fora), les parets, el sostre i el terra ──
-    if obre > 0:
-        e.quad('comporta', (BX0 - 60, hc + 60, ZB + 60), (BX1 + 60, hc + 60, ZB + 60), (BX1 + 60, -30, ZB + 60),
-               (BX0 - 60, -30, ZB + 60), tex=(_nit(), (0, 0, 400, 300)))
-        if nau[1] > ZB:
-            llancadora()
-        r0 = 12 + (189 - 12) * obre                                     # la fulla puja: se'n veu el tros de baix
-        if r0 < 188:
-            e.quad('comporta', (BX0, hc, ZB), (BX1, hc, ZB), (BX1, hc * obre, ZB), (BX0, hc * obre, ZB),
-                   tex=(paret, (469, r0, 617, 189)))
-    else:
-        e.quad('comporta', (BX0, _y(12), ZB), (BX1, _y(12), ZB), (BX1, 0, ZB), (BX0, 0, ZB),
-               tex=(paret, (469, 12, 617, 189)))
-    e.quad('badia', (BX0, _y(12), ZW), (BX0, _y(12), ZB), (BX0, 0, ZB), (BX0, 0, ZW), ramp=BRICK,
-           lvl=_mao(1.2, seed=8, beam=False))
-    e.quad('badia', (BX1, _y(12), ZB), (BX1, _y(12), ZW), (BX1, 0, ZW), (BX1, 0, ZB), ramp=BRICK,
-           lvl=_mao(1.0, seed=9, beam=False))
-    e.quad('badia', (BX0, _y(12), ZW), (BX1, _y(12), ZW), (BX1, _y(12), ZB), (BX0, _y(12), ZB), ramp=IRON,
+    # 'surt:<k>': la llançadora se'n va (la fugida de l'Iri), k de 0 (al bressol) a 1 (fora); 'porta' (i 'fulla:<graus>'):
+    # la porta de la nau oberta
+    val = {x.split(':')[0]: float(x.split(':')[1]) for x in estat if ':' in x}
+    surt = val.get('surt')
+    obre, pose = _surt_moll(surt) if surt is not None else (0.0, None)
+    # ── la badia (tasca 565): per dins, més ampla, més alta i més fonda que la boca, perquè hi càpiga la llançadora;
+    # la llinda i la paret del fons en tapen el que sobra ──
+    hc = BAY_H
+    if obre > 0:                                                        # la comporta, pujant: la nit, a fora
+        e.quad('comporta', (BAY0 - 200, hc + 200, ZB + 80), (BAY1 + 200, hc + 200, ZB + 80),
+               (BAY1 + 200, -60, ZB + 80), (BAY0 - 200, -60, ZB + 80), tex=(_nit(), (0, 0, 400, 300)))
+    if obre < 1:
+        r0 = hc * obre                                                  # la fulla puja: se'n veu el tros de baix
+        e.quad('comporta', (BAY0, hc, ZB), (BAY1, hc, ZB), (BAY1, r0, ZB), (BAY0, r0, ZB), ramp=IRON,
+               lvl=lambda s, t, P: _comporta(P[0], P[1] - r0))
+    panells = _mao(1.0, seed=9, beam=False)
+    e.quad('badia', (BAY0, hc, ZW), (BAY0, hc, ZB), (BAY0, 0, ZB), (BAY0, 0, ZW), ramp=BRICK, lvl=_mao(1.2, seed=8, beam=False))
+    e.quad('badia', (BAY1, hc, ZB), (BAY1, hc, ZW), (BAY1, 0, ZW), (BAY1, 0, ZB), ramp=BRICK, lvl=panells)
+    e.quad('badia', (BAY0, hc, ZW), (BAY1, hc, ZW), (BAY1, hc, ZB), (BAY0, hc, ZB), ramp=IRON,
            lvl=lambda s, t, P: 0.6 + (1.2 if int(s) % 40 < 3 else 0), dues_cares=True)
-    e.quad('badia', (BX0, 0, ZB), (BX1, 0, ZB), (BX1, 0, ZW), (BX0, 0, ZW), ramp=FLOOR, lvl=_terra)
-    for rz in (ZS - 18, ZS + 18):                                       # els carrils de la llançadora
-        e.quad('badia', (BX0, 0.4, rz + 1.5), (BX1, 0.4, rz + 1.5), (BX1, 0.4, rz - 1.5), (BX0, 0.4, rz - 1.5),
-               ramp=IRON, lvl=lambda s, t, P: 4.0 - t * 0.8)
+    e.quad('badia', (BAY0, 0, ZB), (BAY1, 0, ZB), (BAY1, 0, ZW), (BAY0, 0, ZW), ramp=FLOOR, lvl=_terra)
     # la lluna que s'escola per sota la comporta: una llengua freda pel terra de la badia i del moll
-    e.claror((gx0 - 10, 0.5, ZB), (gx1 + 10, 0.5, ZB), (gx1 + 60, 0.5, ZW - 170), (gx0 - 40, 0.5, ZW - 170),
-             (130, 152, 215), lambda s, t: 0.42 * max(0.0, 1 - t / 300) ** 1.1 * min(1.0, s / 30, (gx1 - gx0 + 60 - s) / 40))
-    e.foscor('badia_racons', (BX0, 0.6, ZB), (BX1, 0.6, ZB), (BX1, 0.6, ZW), (BX0, 0.6, ZW),
-             lambda s, t: max(0.5 * max(0.0, 1 - s / 22), 0.5 * max(0.0, 1 - (BX1 - BX0 - s) / 22)))
-    # la llançadora, nova de trinca, damunt el bressol (el dibuix pla, al seu pla)
-    if nau[0] is not None and nau[1] <= ZS + 1:
-        k_om = max(0.0, 1 - nau[0] / 30)
-        e.foscor('badia_ombra', (_w(sx0) + 10, 0.7, ZS + 22), (_w(sx1) - 10, 0.7, ZS + 22), (_w(sx1) - 10, 0.7, ZS - 26),
-                 (_w(sx0) + 10, 0.7, ZS - 26), lambda s, t: 0.55 * k_om * max(0.0, 1 - abs(t - 24) / 24))
-    if surt is not None and nau[1] > ZS + 1:
-        bressol()
-    if nau[1] <= ZB:
-        llancadora()
-    if surt is not None and nau[1] <= ZS + 1:
-        bressol()
+    if obre == 0:
+        e.claror((gx0 - 60, 0.5, ZB), (gx1 + 60, 0.5, ZB), (gx1 + 60, 0.5, ZW - 170), (gx0 - 40, 0.5, ZW - 170),
+                 (130, 152, 215), lambda s, t: 0.42 * max(0.0, 1 - t / (ZB - ZW + 170)) ** 1.1
+                 * min(1.0, s / 30, (gx1 - gx0 + 100 - s) / 40))
+    else:
+        e.claror((BAY0, 0.5, ZB), (BAY1, 0.5, ZB), (BAY1, 0.5, ZW - 170), (BAY0, 0.5, ZW - 170), (130, 152, 215),
+                 lambda s, t: 0.08 * obre * max(0.0, 1 - t / (ZB - ZW + 170)) ** 1.5)
+    _via(e, ZW, ZB)
+    e.foscor('badia_racons', (BAY0, 0.6, ZB), (BAY1, 0.6, ZB), (BAY1, 0.6, ZW), (BAY0, 0.6, ZW),
+             lambda s, t: max(0.5 * max(0.0, 1 - s / 30), 0.5 * max(0.0, 1 - (BAY1 - BAY0 - s) / 30)))
+    # la llançadora, nova de trinca, damunt el bressol (la mateixa de l'hangar: hd640/llancadora_3d.py)
+    if pose != 'fora':
+        LL.llancadora(e, REPOS, pose, nova=True, porta='porta' in estat, fulla=val.get('fulla', 150.0))
+    else:
+        LL.bressol(e, REPOS)
     # ── la paret del fons (z = 300): el dibuix pla fins a la badia, la llinda, el muntant i més maó ──
     e.quad('paret_fons', (0, HW, ZW), (_w(FB0), HW, ZW), (_w(FB0), 0, ZW), (0, 0, ZW), tex=(paret, (XL, 0, FB0, HW)))
     e.quad('paret_fons', (BX0, HW, ZW), (BX1, HW, ZW), (BX1, _y(12), ZW), (BX0, _y(12), ZW),
@@ -380,15 +369,8 @@ def escena(cv, tex, estat=frozenset()):
     for x0, x1, z0, z1 in GRATES:                                       # les reixes de desguàs (la del pilar, la trapa)
         e.quad('trapa' if (x0, x1, z0, z1) == TRAPA else 'reixes', (x0, 0.3, z1), (x1, 0.3, z1), (x1, 0.3, z0),
                (x0, 0.3, z0), ramp=IRON, lvl=_reixa(x1 - x0, z1 - z0))
-    # el carril de la vagoneta: surt de la badia i fuig cap al davant
-    for k in range(int(zn) + 6, ZB, 22):
-        e.quad('via', (VIA[0] - 9, 0.4, k + 5), (VIA[1] + 9, 0.4, k + 5), (VIA[1] + 9, 0.4, k), (VIA[0] - 9, 0.4, k),
-               ramp=WALNUT, lvl=lambda s, t, P: 2.0 + (hr(int(P[2]), 3) - 0.5) * 0.6 - (0.6 if t > 4 else 0))
-    for rx in VIA:
-        e.quad('via', (rx - 1.5, 1.6, ZB), (rx + 1.5, 1.6, ZB), (rx + 1.5, 1.6, zn), (rx - 1.5, 1.6, zn), ramp=IRON,
-               lvl=lambda s, t, P: 4.2 - s * 0.6)
-        e.quad('via', (rx - 1.5, 1.6, zn), (rx - 1.5, 0, zn), (rx - 1.5, 0, ZB), (rx - 1.5, 1.6, ZB), ramp=IRON, lvl=1.8,
-               dues_cares=True)
+    # el carril de la vagoneta: surt de la badia i fuig cap al davant (el tros de la badia, abans que la nau)
+    _via(e, zn, ZW)
     # la llum: el bassal de la làmpada, el foc de la porta (en diagonal) i la lluna
     e.claror((LAMP[0] - 130, 0.5, LAMP[2] + 130), (LAMP[0] + 130, 0.5, LAMP[2] + 130),
              (LAMP[0] + 130, 0.5, LAMP[2] - 130), (LAMP[0] - 130, 0.5, LAMP[2] - 130), (255, 214, 140),
@@ -478,9 +460,6 @@ def _post(img):
     return img
 
 
-NIT = [(4, 8, 22), (10, 18, 44), (22, 36, 80), (44, 66, 120), (90, 120, 180), (160, 200, 240), (220, 240, 255),
-       (255, 255, 255), (255, 255, 255), (255, 255, 255), (255, 255, 255)]   # la nit; i, de dalt, la flama blanca
-
 
 @functools.lru_cache(maxsize=None)
 def _nit():
@@ -515,66 +494,27 @@ def _ease(x):
     return x * x * (3 - 2 * x)
 
 
-def _trossos(img):
-    """La llançadora del dibuix pla: (el casc, els suports)."""
-    casc, peus = img.copy(), Image.new('RGBA', img.size, (0, 0, 0, 0))
-    P, Q = casc.load(), peus.load()
-    for y in range(82, img.height):
-        for x in range(img.width):
-            if x < 60 or (124 <= x < 150 and (x < 143 or y > 112)):
-                if y >= 88:
-                    Q[x, y], P[x, y] = P[x, y], (0, 0, 0, 0)
-    return casc, peus
-
-
-def _nau_surt(e, img, k, P0, ample):
-    """La nau que se'n va (tasca 631): el motor encès, i el morro que gira cap a la comporta: en lloc d'allunyar-se de
-    costat, se'n veu la popa amb la flama. `P0`: el cantó de dalt a l'esquerra del dibuix pla, sense girar."""
-    gir = _ease((k - 0.26) / 0.3) * 1.2
-    c, s = math.cos(gir), math.sin(gir)
-    cx, dalt, cz = P0[0] + ample / 2, P0[1], P0[2]
-    eix = dalt - 56                                                      # l'alçada de l'eix del casc
-
-    def P(lx, y):                                                         # lx: des del mig, cap a la popa
-        return (cx + lx * c, y, cz - lx * s)
-    if gir > 0.1:                                                         # el volum del casc, que de costat no es veu
-        e.tub('llancadora', P(-74, eix), P(78, eix), 30.0, ACER, 2.6, llum_dir=(-0.5, 0.8))
-    h = img.height
-    e.quad('llancadora', P(-ample / 2, dalt), P(ample / 2, dalt), P(ample / 2, dalt - h), P(-ample / 2, dalt - h),
-           tex=(_trossos(img)[0], (0, 0, img.width, h)), dues_cares=True)
-    f = _ease(k / 0.14) * (0.9 + 0.1 * math.sin(k * 60))
-    if f <= 0.02:
-        return
-    q = P(84, eix)
-    if gir > 0.1:                                                         # la popa, rodona, amb la tobera
-        r = 30.0
-        for rr, ramp, lv in ((r, ACER, 1.4), (15, NIT, 9.0), (8, NIT, 10.0)):
-            e.quad('llancadora', (q[0] - rr * s, q[1] + rr, q[2] - rr * c), (q[0] + rr * s, q[1] + rr, q[2] + rr * c),
-                   (q[0] + rr * s, q[1] - rr, q[2] + rr * c), (q[0] - rr * s, q[1] - rr, q[2] - rr * c), ramp=ramp, lvl=lv,
-                   dues_cares=True, forma=lambda a, b, rr=rr: (a - rr) ** 2 + (b - rr) ** 2 < rr * rr)
-    for rr, ll in ((8.0, 30 * f), (4.5, 18 * f)):
-        e.tub('llancadora', q, P(84 + ll, eix), rr, NIT, 9.0 + (rr < 5), llum_dir=(0.0, 1.0))
-    u, v, _ = e.cam.projecta(q)
-    e.cv.glow(round(u), round(v), max(4, round(70 * f * e.cam.escala(q))), (150, 200, 255), 0.7 * f)
+def _comporta(x, y):
+    """La comporta del fons de la badia (de lamel·les d'acer, amb la franja de perill a baix i l'escletxa de lluna)."""
+    if y < 1.5:
+        return 6.0                                                       # l'escletxa: la lluna, per sota
+    if y < 16:
+        return 3.0 if int(x - y) // 9 % 2 == 0 else 0.6
+    v = 1.5 + (hr(int(x) // 40, int(y) // 12, 21) - 0.5) * 0.3
+    if int(y) % 12 < 2:
+        v += 1.1 if int(y) % 12 == 0 else -0.7                         # les lamel·les
+    if int(x) % 160 < 3:
+        v -= 0.8                                                       # els muntants
+    return v
 
 
 def _surt_moll(k):
-    """L'animació de sortir del moll, al moment k → (obertura de la comporta, (alçada de la nau, z de la nau)): la
-    comporta puja, la nau s'enlaira del bressol i se'n va per la comporta, cap a la nit, fent-se petita."""
+    """L'animació de sortir del moll, al moment k → (obertura de la comporta, pose de la nau o 'fora'): la comporta
+    puja, la nau s'enlaira del bressol, gira el morro cap a la comporta i se'n va cap a la nit, fent-se petita."""
     obre = _ease(k / 0.35)
-    if k >= 1:
-        return obre, (None, ZS)
-    dy = _ease((k - 0.12) / 0.26) * 26
-    va = _ease((k - 0.4) / 0.6)
-    sx0, sy0, sx1, sy1 = SHUT_BOX
-    c0 = ((_w(sx0) + _w(sx1)) / 2, 207 - (sy0 + sy1) / 2 + dy, ZS)
-    D = ((BX0 + BX1) / 2, _y(12) * 0.5, ZB)                             # el mig del forat de la comporta
-    C = CAM.pos
-    lam = 1 + 9 * va ** 1.5
-    T = tuple(C[i] + (D[i] - C[i]) * lam for i in range(3))
-    b = _ease(va / 0.3)
-    P = tuple(c0[i] + (T[i] - c0[i]) * b for i in range(3))
-    return obre, (P[1] - (207 - (sy0 + sy1) / 2), P[2], P[0] - (_w(sx0) + _w(sx1)) / 2)
+    D = ((BX0 + BX1) / 2, 90.0, ZB)                                    # cap al mig de la boca, i a fora
+    pose = LL.surt_pose(k, CAM, REPOS, D, z_cua=ZW + 30)
+    return obre, ('fora' if pose is None else pose)
 
 
 def _render(estat=frozenset(), tex=None):
@@ -714,7 +654,7 @@ def _ambient_frames():
     for i in range(N_AMBIENT):
         t = i / N_AMBIENT
         # (només el que hi canvia: la paret sencera taparia els rètols)
-        capa = e.capa(_diff(_paret_t(t), _paret_t(0)), {'paret_esq', 'comporta'}) if i else None
+        capa = e.capa(_diff(_paret_t(t), _paret_t(0)), {'paret_esq'}) if i else None
         img = _base()[0].copy()
         if capa is not None:
             img.alpha_composite(capa)
@@ -741,53 +681,37 @@ def _nau_fora(cv):
 
 PROPS['nau_fora'] = _nau_fora
 
-# L'Iri hi puja: una altra etiqueta del mateix prop. La porta de la nau s'obre, hi camina, s'ajup, entra i es tanca.
-_PORTA = (503, 120, 522, 171)                        # la porta de la nau, al dibuix pla (x0, y0, x1, y1)
+# L'Iri hi puja: una altra etiqueta del mateix prop. La porta de la nau s'obre, l'Iri hi camina, puja l'escaleta, hi
+# entra (dreta: la porta és tan alta com ella) i la porta es tanca.
+ENTRA0 = (LL.peu_escaleta(REPOS)[0] - 40, 288)        # on s'espera per pujar-hi (el punt de la llançadora)
 
 
 def _frames_entra():
     base = _base_llum()
-    pol = [CAM.projecta((_w(x), 207 - y, ZS))[:2] for x, y in ((_PORTA[0], _PORTA[1]), (_PORTA[2], _PORTA[1]),
-                                                               (_PORTA[2], _PORTA[3]), (_PORTA[0], _PORTA[3]))]
+    pol = LL.porta_pol(CAM, REPOS)
     out = []
 
-    def nau(k):
-        """La nau amb la porta oberta `k` (0..1): la fulla, plegada cap al morro, i l'interior."""
-        img = base.copy()
-        if k > 0:
-            d = ImageDraw.Draw(img)
-            (ax, ay), (bx, by), (cx, cy), (dx, dy) = pol
-            d.polygon([pol[0], pol[1], pol[2], pol[3]], fill=(16, 14, 22, 255))
-            d.line([pol[1], pol[2]], fill=(150, 120, 60, 255))
-            d.rectangle([bx - 8, by + 9, bx - 5, by + 11], fill=(120, 190, 200, 255))       # el quadre de comandaments
-            d.rectangle([bx - 8, by + 14, bx - 6, by + 15], fill=(220, 120, 60, 255))
-            w = (bx - ax) * (1 - 2 * k)                                                     # la fulla gira sobre el morro
-            fulla = [(ax, ay), (ax + w, ay - 1), (dx + w, dy + 2), (dx, dy)]
-            d.polygon(fulla, fill=(104, 108, 118, 255), outline=(60, 62, 72, 255))
-        return img
+    @functools.lru_cache(maxsize=None)
+    def nau(g):
+        """La nau amb la porta oberta `g` graus (0: tancada), amb la llum."""
+        if g <= 0:
+            return base
+        return _post(_render(frozenset({'porta', f'fulla:{g}'}))[0])
 
-    def iri(P, tag, i, llum, **kw):
-        img = nau(1.0)
+    def iri(img, P, tag, i, llum, **kw):
+        img = img.copy()
         u, v, _ = CAM.projecta(P)
         if P[1] < 1:
             V.ombra(img, (u, v), CAM.escala(P))
         V.posa(img, 'iri', tag, i, (u, v), CAM.escala(P), llum=llum, **kw)
         out.append(_diff(img, base))
-    for k in (0.25, 0.6, 1.0):
-        img = nau(k)
-        V.posa(img, 'iri', 'IdleU', 0, CAM.projecta((_SHUT[0] + 40, 0, 288))[:2], CAM.escala((_SHUT[0] + 40, 0, 288)), llum=(0.8, 0.74, 0.72))
-        out.append(_diff(img, base))
-    x0, z0 = _SHUT[0] + 40, 288
-    x1, z1 = _w((_PORTA[0] + _PORTA[2]) / 2), ZS - 14
-    for i in range(8):
-        k = i / 7
-        iri((x0 + (x1 - x0) * k, 0, z0 + (z1 - z0) * k), 'WalkU', i, (0.8 - 0.1 * k, 0.74 - 0.06 * k, 0.72))
-    for i, (y, aj) in enumerate(((10, 0.94), (22, 0.82), (30, 0.7))):
-        iri((x1, y, z1 + 6), 'WalkU', i * 2, (0.7, 0.68, 0.72), ajup=aj)
-    for y, aj in ((36, 0.6), (38, 0.52)):
-        iri((x1, y, ZS), 'IdleU', 0, (0.45, 0.44, 0.5), ajup=aj, retall=pol)
-    for k in (1.0, 0.75, 0.45, 0.2, 0.0):
-        out.append(_diff(nau(k), base))
+    x0, z0 = ENTRA0
+    for g in (30, 70, 110, 150):                                         # la porta s'obre; l'Iri s'espera
+        iri(nau(g), (x0, 0, z0), 'IdleU', 0, (0.8, 0.74, 0.72))
+    for P, tag, i, aj, dins in LL.cami_entra(REPOS, x0, z0):
+        iri(nau(150), P, tag, i, (0.45, 0.44, 0.5) if dins else (0.8, 0.74, 0.72), ajup=aj, retall=pol if dins else None)
+    for g in (150, 110, 70, 30, 0):
+        out.append(_diff(nau(g), base))
     return out
 
 
@@ -885,7 +809,23 @@ def _caixa_mon(x0, x1, y0, y1, z0, z1):
     return _rect_mon(*[(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)])
 
 
-_SHUT = (_w(SHUT_BOX[0]), _w(SHUT_BOX[2]))
+
+
+def _rect_pts(pts):
+    pp = [CAM.projecta(P) for P in pts]
+    return (max(0, round(min(p[0] for p in pp))), max(0, round(min(p[1] for p in pp))),
+            min(W - 1, round(max(p[0] for p in pp))), min(BOTTOM, round(max(p[1] for p in pp))))
+
+
+def _rect_boca(r, y0=0):
+    """El rectangle `r`, retallat a la boca de la badia (la resta de la nau, la tapa la paret)."""
+    o = _rect_mon((BX0, _y(12), ZW), (BX1, 0, ZW))
+    return (max(r[0], o[0]), max(r[1], o[1], y0), min(r[2], o[2]), min(r[3], o[3]))
+
+
+# la comporta: el tros que es veu per damunt de la nau, a la boca
+_COMPORTA = _rect_boca((0, 0, W - 1, round(min(CAM.projecta(LL.nau(REPOS).p(u, -math.pi / 2))[1]
+                                                 for u in range(0, int(LL.L), 10))) - 1))
 _LAMP_P = _p(LAMP[0], LAMP[2])
 _FOC_P = _p(40, (DOOR[0] + DOOR[1]) / 2)
 _LLUNA_P = _p((BX0 + BX1) / 2, ZW - 40)
@@ -910,8 +850,9 @@ def _things():
         'trapa': {'rect': _caixa_mon(TRAPA[0] - 2, TRAPA[1] + 2, 0, 1, TRAPA[2] - 2, TRAPA[3] + 2),
                   'walk': _p((TRAPA[0] + TRAPA[1]) / 2, TRAPA[2] - 18)},
         'conducte': {'rect': _caixa_mon(_w(296), _w(332), _y(160), _y(34), ZW, ZW), 'walk': _p(_w(306), 272)},
-        'comporta': {'rect': _caixa_mon(BX0, BX1, _y(14), _y(86), ZB, ZB), 'walk': _p((BX0 + BX1) / 2 - 10, 288)},
-        'llancadora': {'rect': _caixa_mon(_SHUT[0] + 2, _SHUT[1] - 2, 0, 120, ZS, ZS), 'walk': _p(_SHUT[0] + 40, 288)},
+        'comporta': {'rect': _COMPORTA, 'walk': _p((BX0 + BX1) / 2 - 10, 288)},
+        # (la comporta, al fons, només es veu per damunt de la nau)
+        'llancadora': {'rect': _rect_boca(_rect_pts(LL.punts(REPOS)), y0=_COMPORTA[3] + 1), 'walk': _p(*ENTRA0)},
         'pilar': {'rect': _caixa_mon(PILAR[0] - 12, PILAR[0] + 12, 0, 178, PILAR[1], PILAR[1]),
                   'walk': _p(PILAR[0] - 30, PILAR[1] - 24)},
     }

@@ -23,8 +23,8 @@
     },
     "fabrica_moll 1.aseprite": {
       "frame": {
-        "x": 1468,
-        "y": 791,
+        "x": 2085,
+        "y": 527,
         "w": 142,
         "h": 16
       },
@@ -44,8 +44,8 @@
     },
     "fabrica_moll 2.aseprite": {
       "frame": {
-        "x": 1355,
-        "y": 791,
+        "x": 1972,
+        "y": 527,
         "w": 113,
         "h": 20
       },
@@ -65,8 +65,8 @@
     },
     "fabrica_moll 3.aseprite": {
       "frame": {
-        "x": 1610,
-        "y": 791,
+        "x": 2227,
+        "y": 527,
         "w": 41,
         "h": 16
       },
@@ -86,8 +86,8 @@
     },
     "fabrica_moll 4.aseprite": {
       "frame": {
-        "x": 1350,
-        "y": 791,
+        "x": 1967,
+        "y": 527,
         "w": 5,
         "h": 34
       },
@@ -107,8 +107,8 @@
     },
     "fabrica_moll 5.aseprite": {
       "frame": {
-        "x": 1269,
-        "y": 0,
+        "x": 954,
+        "y": 360,
         "w": 28,
         "h": 160
       },
@@ -128,18 +128,18 @@
     },
     "fabrica_moll 6.aseprite": {
       "frame": {
-        "x": 1297,
+        "x": 1269,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -149,18 +149,18 @@
     },
     "fabrica_moll 7.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 791,
-        "w": 419,
-        "h": 89
+        "x": 1735,
+        "y": 527,
+        "w": 59,
+        "h": 68
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 216,
         "y": 92,
-        "w": 419,
-        "h": 89
+        "w": 59,
+        "h": 68
       },
       "sourceSize": {
         "w": 640,
@@ -170,18 +170,18 @@
     },
     "fabrica_moll 8.aseprite": {
       "frame": {
-        "x": 913,
-        "y": 656,
-        "w": 482,
-        "h": 121
+        "x": 782,
+        "y": 527,
+        "w": 110,
+        "h": 100
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 482,
-        "h": 121
+        "w": 110,
+        "h": 100
       },
       "sourceSize": {
         "w": 640,
@@ -191,18 +191,18 @@
     },
     "fabrica_moll 9.aseprite": {
       "frame": {
-        "x": 1395,
-        "y": 656,
-        "w": 479,
-        "h": 121
+        "x": 892,
+        "y": 527,
+        "w": 105,
+        "h": 100
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 161,
         "y": 60,
-        "w": 479,
-        "h": 121
+        "w": 105,
+        "h": 100
       },
       "sourceSize": {
         "w": 640,
@@ -212,18 +212,18 @@
     },
     "fabrica_moll 10.aseprite": {
       "frame": {
-        "x": 1874,
-        "y": 656,
-        "w": 483,
-        "h": 121
+        "x": 997,
+        "y": 527,
+        "w": 109,
+        "h": 100
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
         "y": 60,
-        "w": 483,
-        "h": 121
+        "w": 109,
+        "h": 100
       },
       "sourceSize": {
         "w": 640,
@@ -233,18 +233,18 @@
     },
     "fabrica_moll 11.aseprite": {
       "frame": {
-        "x": 432,
-        "y": 656,
-        "w": 481,
-        "h": 134
+        "x": 559,
+        "y": 527,
+        "w": 111,
+        "h": 101
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
         "y": 60,
-        "w": 481,
-        "h": 134
+        "w": 111,
+        "h": 101
       },
       "sourceSize": {
         "w": 640,
@@ -254,18 +254,18 @@
     },
     "fabrica_moll 12.aseprite": {
       "frame": {
-        "x": 1886,
-        "y": 518,
-        "w": 434,
-        "h": 135
+        "x": 670,
+        "y": 527,
+        "w": 112,
+        "h": 101
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
         "y": 60,
-        "w": 434,
-        "h": 135
+        "w": 112,
+        "h": 101
       },
       "sourceSize": {
         "w": 640,
@@ -275,18 +275,18 @@
     },
     "fabrica_moll 13.aseprite": {
       "frame": {
-        "x": 2320,
-        "y": 518,
-        "w": 430,
-        "h": 135
+        "x": 330,
+        "y": 527,
+        "w": 114,
+        "h": 102
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 430,
-        "h": 135
+        "w": 114,
+        "h": 102
       },
       "sourceSize": {
         "w": 640,
@@ -296,18 +296,18 @@
     },
     "fabrica_moll 14.aseprite": {
       "frame": {
-        "x": 2750,
-        "y": 518,
-        "w": 431,
-        "h": 135
+        "x": 444,
+        "y": 527,
+        "w": 115,
+        "h": 102
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 431,
-        "h": 135
+        "w": 115,
+        "h": 102
       },
       "sourceSize": {
         "w": 640,
@@ -317,18 +317,18 @@
     },
     "fabrica_moll 15.aseprite": {
       "frame": {
-        "x": 3181,
-        "y": 518,
-        "w": 432,
-        "h": 135
+        "x": 3388,
+        "y": 360,
+        "w": 115,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 432,
-        "h": 135
+        "w": 115,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -338,18 +338,18 @@
     },
     "fabrica_moll 16.aseprite": {
       "frame": {
-        "x": 3613,
-        "y": 518,
-        "w": 425,
-        "h": 135
+        "x": 3503,
+        "y": 360,
+        "w": 108,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 162,
         "y": 60,
-        "w": 425,
-        "h": 135
+        "w": 108,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -359,18 +359,18 @@
     },
     "fabrica_moll 17.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 656,
-        "w": 432,
-        "h": 135
+        "x": 2819,
+        "y": 360,
+        "w": 113,
+        "h": 104
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 432,
-        "h": 135
+        "w": 113,
+        "h": 104
       },
       "sourceSize": {
         "w": 640,
@@ -380,18 +380,18 @@
     },
     "fabrica_moll 18.aseprite": {
       "frame": {
-        "x": 948,
-        "y": 518,
-        "w": 467,
-        "h": 136
+        "x": 2932,
+        "y": 360,
+        "w": 112,
+        "h": 104
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 159,
         "y": 60,
-        "w": 467,
-        "h": 136
+        "w": 112,
+        "h": 104
       },
       "sourceSize": {
         "w": 640,
@@ -401,18 +401,18 @@
     },
     "fabrica_moll 19.aseprite": {
       "frame": {
-        "x": 1415,
-        "y": 518,
-        "w": 471,
-        "h": 136
+        "x": 3044,
+        "y": 360,
+        "w": 114,
+        "h": 104
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 471,
-        "h": 136
+        "w": 114,
+        "h": 104
       },
       "sourceSize": {
         "w": 640,
@@ -422,18 +422,18 @@
     },
     "fabrica_moll 20.aseprite": {
       "frame": {
-        "x": 477,
-        "y": 518,
-        "w": 471,
-        "h": 137
+        "x": 3158,
+        "y": 360,
+        "w": 114,
+        "h": 104
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 471,
-        "h": 137
+        "w": 114,
+        "h": 104
       },
       "sourceSize": {
         "w": 640,
@@ -443,18 +443,18 @@
     },
     "fabrica_moll 21.aseprite": {
       "frame": {
-        "x": 3161,
+        "x": 3272,
         "y": 360,
-        "w": 478,
-        "h": 138
+        "w": 116,
+        "h": 104
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 478,
-        "h": 138
+        "w": 116,
+        "h": 104
       },
       "sourceSize": {
         "w": 640,
@@ -464,18 +464,18 @@
     },
     "fabrica_moll 22.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 518,
-        "w": 477,
-        "h": 138
+        "x": 2466,
+        "y": 360,
+        "w": 117,
+        "h": 105
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
         "y": 60,
-        "w": 477,
-        "h": 138
+        "w": 117,
+        "h": 105
       },
       "sourceSize": {
         "w": 640,
@@ -485,18 +485,18 @@
     },
     "fabrica_moll 23.aseprite": {
       "frame": {
-        "x": 2682,
+        "x": 2583,
         "y": 360,
-        "w": 479,
-        "h": 139
+        "w": 118,
+        "h": 105
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
         "y": 60,
-        "w": 479,
-        "h": 139
+        "w": 118,
+        "h": 105
       },
       "sourceSize": {
         "w": 640,
@@ -506,18 +506,18 @@
     },
     "fabrica_moll 24.aseprite": {
       "frame": {
-        "x": 760,
+        "x": 2701,
         "y": 360,
-        "w": 481,
-        "h": 140
+        "w": 118,
+        "h": 105
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
         "y": 60,
-        "w": 481,
-        "h": 140
+        "w": 118,
+        "h": 105
       },
       "sourceSize": {
         "w": 640,
@@ -527,18 +527,18 @@
     },
     "fabrica_moll 25.aseprite": {
       "frame": {
-        "x": 1241,
+        "x": 2350,
         "y": 360,
-        "w": 483,
-        "h": 140
+        "w": 116,
+        "h": 106
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 157,
         "y": 60,
-        "w": 483,
-        "h": 140
+        "w": 116,
+        "h": 106
       },
       "sourceSize": {
         "w": 640,
@@ -548,18 +548,18 @@
     },
     "fabrica_moll 26.aseprite": {
       "frame": {
-        "x": 1724,
-        "y": 360,
-        "w": 484,
-        "h": 140
+        "x": 1454,
+        "y": 527,
+        "w": 115,
+        "h": 98
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 484,
-        "h": 140
+        "w": 115,
+        "h": 98
       },
       "sourceSize": {
         "w": 640,
@@ -569,18 +569,18 @@
     },
     "fabrica_moll 27.aseprite": {
       "frame": {
-        "x": 2208,
-        "y": 360,
-        "w": 474,
-        "h": 140
+        "x": 1569,
+        "y": 527,
+        "w": 106,
+        "h": 98
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 164,
         "y": 60,
-        "w": 474,
-        "h": 140
+        "w": 106,
+        "h": 98
       },
       "sourceSize": {
         "w": 640,
@@ -590,18 +590,18 @@
     },
     "fabrica_moll 28.aseprite": {
       "frame": {
-        "x": 2835,
-        "y": 656,
-        "w": 480,
-        "h": 120
+        "x": 1340,
+        "y": 527,
+        "w": 114,
+        "h": 99
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 480,
-        "h": 120
+        "w": 114,
+        "h": 99
       },
       "sourceSize": {
         "w": 640,
@@ -611,18 +611,18 @@
     },
     "fabrica_moll 29.aseprite": {
       "frame": {
-        "x": 3315,
-        "y": 656,
-        "w": 478,
-        "h": 120
+        "x": 1106,
+        "y": 527,
+        "w": 116,
+        "h": 100
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 478,
-        "h": 120
+        "w": 116,
+        "h": 100
       },
       "sourceSize": {
         "w": 640,
@@ -632,18 +632,18 @@
     },
     "fabrica_moll 30.aseprite": {
       "frame": {
-        "x": 2357,
-        "y": 656,
-        "w": 478,
-        "h": 121
+        "x": 1222,
+        "y": 527,
+        "w": 118,
+        "h": 100
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 156,
         "y": 60,
-        "w": 478,
-        "h": 121
+        "w": 118,
+        "h": 100
       },
       "sourceSize": {
         "w": 640,
@@ -653,18 +653,18 @@
     },
     "fabrica_moll 31.aseprite": {
       "frame": {
-        "x": 516,
-        "y": 791,
-        "w": 51,
-        "h": 86
+        "x": 1010,
+        "y": 360,
+        "w": 80,
+        "h": 122
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 448,
-        "y": 76,
-        "w": 51,
-        "h": 86
+        "x": 470,
+        "y": 46,
+        "w": 80,
+        "h": 122
       },
       "sourceSize": {
         "w": 640,
@@ -674,18 +674,18 @@
     },
     "fabrica_moll 32.aseprite": {
       "frame": {
-        "x": 567,
-        "y": 791,
-        "w": 51,
-        "h": 86
+        "x": 1090,
+        "y": 360,
+        "w": 80,
+        "h": 122
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 448,
-        "y": 76,
-        "w": 51,
-        "h": 86
+        "x": 470,
+        "y": 46,
+        "w": 80,
+        "h": 122
       },
       "sourceSize": {
         "w": 640,
@@ -695,18 +695,18 @@
     },
     "fabrica_moll 33.aseprite": {
       "frame": {
-        "x": 618,
-        "y": 791,
-        "w": 51,
-        "h": 86
+        "x": 1170,
+        "y": 360,
+        "w": 80,
+        "h": 122
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 448,
-        "y": 76,
-        "w": 51,
-        "h": 86
+        "x": 470,
+        "y": 46,
+        "w": 80,
+        "h": 122
       },
       "sourceSize": {
         "w": 640,
@@ -716,18 +716,18 @@
     },
     "fabrica_moll 34.aseprite": {
       "frame": {
-        "x": 419,
-        "y": 791,
-        "w": 51,
-        "h": 89
+        "x": 1250,
+        "y": 360,
+        "w": 100,
+        "h": 122
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 448,
-        "y": 76,
-        "w": 51,
-        "h": 89
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 122
       },
       "sourceSize": {
         "w": 640,
@@ -737,18 +737,18 @@
     },
     "fabrica_moll 35.aseprite": {
       "frame": {
-        "x": 470,
-        "y": 791,
-        "w": 46,
-        "h": 87
+        "x": 1350,
+        "y": 360,
+        "w": 100,
+        "h": 122
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 453,
-        "y": 77,
-        "w": 46,
-        "h": 87
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 122
       },
       "sourceSize": {
         "w": 640,
@@ -758,18 +758,18 @@
     },
     "fabrica_moll 36.aseprite": {
       "frame": {
-        "x": 710,
-        "y": 791,
-        "w": 43,
-        "h": 84
+        "x": 1450,
+        "y": 360,
+        "w": 100,
+        "h": 120
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 456,
-        "y": 78,
-        "w": 43,
-        "h": 84
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 120
       },
       "sourceSize": {
         "w": 640,
@@ -779,18 +779,18 @@
     },
     "fabrica_moll 37.aseprite": {
       "frame": {
-        "x": 669,
-        "y": 791,
-        "w": 41,
-        "h": 86
+        "x": 1550,
+        "y": 360,
+        "w": 100,
+        "h": 118
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 458,
-        "y": 75,
-        "w": 41,
-        "h": 86
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 118
       },
       "sourceSize": {
         "w": 640,
@@ -800,18 +800,18 @@
     },
     "fabrica_moll 38.aseprite": {
       "frame": {
-        "x": 753,
-        "y": 791,
-        "w": 36,
-        "h": 84
+        "x": 1650,
+        "y": 360,
+        "w": 100,
+        "h": 117
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 463,
-        "y": 75,
-        "w": 36,
-        "h": 84
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 117
       },
       "sourceSize": {
         "w": 640,
@@ -821,18 +821,18 @@
     },
     "fabrica_moll 39.aseprite": {
       "frame": {
-        "x": 824,
-        "y": 791,
-        "w": 35,
-        "h": 83
+        "x": 1750,
+        "y": 360,
+        "w": 100,
+        "h": 115
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 75,
-        "w": 35,
-        "h": 83
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 115
       },
       "sourceSize": {
         "w": 640,
@@ -842,18 +842,18 @@
     },
     "fabrica_moll 40.aseprite": {
       "frame": {
-        "x": 789,
-        "y": 791,
-        "w": 35,
-        "h": 84
+        "x": 1850,
+        "y": 360,
+        "w": 100,
+        "h": 114
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 73,
-        "w": 35,
-        "h": 84
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 114
       },
       "sourceSize": {
         "w": 640,
@@ -863,18 +863,18 @@
     },
     "fabrica_moll 41.aseprite": {
       "frame": {
-        "x": 859,
-        "y": 791,
-        "w": 36,
-        "h": 82
+        "x": 1950,
+        "y": 360,
+        "w": 100,
+        "h": 112
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 73,
-        "w": 36,
-        "h": 82
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 112
       },
       "sourceSize": {
         "w": 640,
@@ -884,18 +884,18 @@
     },
     "fabrica_moll 42.aseprite": {
       "frame": {
-        "x": 895,
-        "y": 791,
-        "w": 37,
-        "h": 76
+        "x": 2050,
+        "y": 360,
+        "w": 100,
+        "h": 111
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 68,
-        "w": 37,
-        "h": 76
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 111
       },
       "sourceSize": {
         "w": 640,
@@ -905,18 +905,18 @@
     },
     "fabrica_moll 43.aseprite": {
       "frame": {
-        "x": 932,
-        "y": 791,
-        "w": 37,
-        "h": 65
+        "x": 2150,
+        "y": 360,
+        "w": 100,
+        "h": 109
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 71,
-        "w": 37,
-        "h": 65
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 109
       },
       "sourceSize": {
         "w": 640,
@@ -926,18 +926,18 @@
     },
     "fabrica_moll 44.aseprite": {
       "frame": {
-        "x": 969,
-        "y": 791,
-        "w": 38,
-        "h": 57
+        "x": 2250,
+        "y": 360,
+        "w": 100,
+        "h": 108
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 72,
-        "w": 38,
-        "h": 57
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 108
       },
       "sourceSize": {
         "w": 640,
@@ -947,18 +947,18 @@
     },
     "fabrica_moll 45.aseprite": {
       "frame": {
-        "x": 1180,
-        "y": 791,
-        "w": 35,
-        "h": 42
+        "x": 3611,
+        "y": 360,
+        "w": 100,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 81,
-        "w": 35,
-        "h": 42
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -968,18 +968,18 @@
     },
     "fabrica_moll 46.aseprite": {
       "frame": {
-        "x": 1215,
-        "y": 791,
-        "w": 35,
-        "h": 42
+        "x": 3711,
+        "y": 360,
+        "w": 100,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 81,
-        "w": 35,
-        "h": 42
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -989,18 +989,18 @@
     },
     "fabrica_moll 47.aseprite": {
       "frame": {
-        "x": 1250,
-        "y": 791,
-        "w": 35,
-        "h": 42
+        "x": 3811,
+        "y": 360,
+        "w": 100,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 464,
-        "y": 81,
-        "w": 35,
-        "h": 42
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -1010,18 +1010,18 @@
     },
     "fabrica_moll 48.aseprite": {
       "frame": {
-        "x": 1285,
-        "y": 791,
-        "w": 27,
-        "h": 42
+        "x": 3911,
+        "y": 360,
+        "w": 100,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 472,
-        "y": 81,
-        "w": 27,
-        "h": 42
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -1031,18 +1031,18 @@
     },
     "fabrica_moll 49.aseprite": {
       "frame": {
-        "x": 1312,
-        "y": 791,
-        "w": 19,
-        "h": 42
+        "x": 0,
+        "y": 527,
+        "w": 100,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 480,
-        "y": 81,
-        "w": 19,
-        "h": 42
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -1052,18 +1052,18 @@
     },
     "fabrica_moll 50.aseprite": {
       "frame": {
-        "x": 1331,
-        "y": 791,
-        "w": 19,
-        "h": 42
+        "x": 100,
+        "y": 527,
+        "w": 100,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 480,
-        "y": 81,
-        "w": 19,
-        "h": 42
+        "x": 450,
+        "y": 46,
+        "w": 100,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -1073,18 +1073,18 @@
     },
     "fabrica_moll 51.aseprite": {
       "frame": {
-        "x": 1651,
-        "y": 791,
-        "w": 1,
-        "h": 1
+        "x": 200,
+        "y": 527,
+        "w": 70,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 480,
+        "y": 46,
+        "w": 70,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -1094,18 +1094,18 @@
     },
     "fabrica_moll 52.aseprite": {
       "frame": {
-        "x": 1651,
-        "y": 791,
-        "w": 1,
-        "h": 1
+        "x": 270,
+        "y": 527,
+        "w": 60,
+        "h": 103
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 1,
-        "h": 1
+        "x": 490,
+        "y": 46,
+        "w": 60,
+        "h": 103
       },
       "sourceSize": {
         "w": 640,
@@ -1115,18 +1115,18 @@
     },
     "fabrica_moll 53.aseprite": {
       "frame": {
-        "x": 456,
-        "y": 360,
-        "w": 152,
-        "h": 142
+        "x": 1675,
+        "y": 527,
+        "w": 60,
+        "h": 81
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
-        "y": 1,
-        "w": 152,
-        "h": 142
+        "x": 490,
+        "y": 46,
+        "w": 60,
+        "h": 81
       },
       "sourceSize": {
         "w": 640,
@@ -1136,18 +1136,18 @@
     },
     "fabrica_moll 54.aseprite": {
       "frame": {
-        "x": 608,
-        "y": 360,
-        "w": 152,
-        "h": 142
+        "x": 2268,
+        "y": 527,
+        "w": 1,
+        "h": 1
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
-        "y": 1,
-        "w": 152,
-        "h": 142
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -1157,18 +1157,18 @@
     },
     "fabrica_moll 55.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
-        "w": 152,
-        "h": 158
+        "x": 2268,
+        "y": 527,
+        "w": 1,
+        "h": 1
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
-        "y": 1,
-        "w": 152,
-        "h": 158
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
       },
       "sourceSize": {
         "w": 640,
@@ -1178,18 +1178,18 @@
     },
     "fabrica_moll 56.aseprite": {
       "frame": {
-        "x": 152,
-        "y": 360,
-        "w": 152,
-        "h": 158
+        "x": 1428,
+        "y": 0,
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 158
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1199,18 +1199,18 @@
     },
     "fabrica_moll 57.aseprite": {
       "frame": {
-        "x": 304,
-        "y": 360,
-        "w": 152,
-        "h": 158
+        "x": 1587,
+        "y": 0,
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 158
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1220,18 +1220,18 @@
     },
     "fabrica_moll 58.aseprite": {
       "frame": {
-        "x": 1449,
+        "x": 1746,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1241,18 +1241,18 @@
     },
     "fabrica_moll 59.aseprite": {
       "frame": {
-        "x": 1601,
+        "x": 1905,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1262,18 +1262,18 @@
     },
     "fabrica_moll 60.aseprite": {
       "frame": {
-        "x": 1753,
+        "x": 2064,
         "y": 0,
-        "w": 156,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 434,
+        "x": 431,
         "y": 1,
-        "w": 156,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1283,18 +1283,18 @@
     },
     "fabrica_moll 61.aseprite": {
       "frame": {
-        "x": 1909,
+        "x": 2223,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1304,18 +1304,18 @@
     },
     "fabrica_moll 62.aseprite": {
       "frame": {
-        "x": 2061,
+        "x": 2382,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1325,18 +1325,18 @@
     },
     "fabrica_moll 63.aseprite": {
       "frame": {
-        "x": 2213,
+        "x": 2541,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1346,18 +1346,18 @@
     },
     "fabrica_moll 64.aseprite": {
       "frame": {
-        "x": 2365,
+        "x": 2700,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1367,18 +1367,18 @@
     },
     "fabrica_moll 65.aseprite": {
       "frame": {
-        "x": 2517,
+        "x": 2859,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1388,18 +1388,18 @@
     },
     "fabrica_moll 66.aseprite": {
       "frame": {
-        "x": 2669,
+        "x": 3018,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1409,18 +1409,18 @@
     },
     "fabrica_moll 67.aseprite": {
       "frame": {
-        "x": 2821,
+        "x": 3177,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1430,18 +1430,18 @@
     },
     "fabrica_moll 68.aseprite": {
       "frame": {
-        "x": 2973,
+        "x": 3336,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1451,18 +1451,18 @@
     },
     "fabrica_moll 69.aseprite": {
       "frame": {
-        "x": 3125,
+        "x": 3495,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1472,18 +1472,18 @@
     },
     "fabrica_moll 70.aseprite": {
       "frame": {
-        "x": 3277,
+        "x": 3654,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1493,18 +1493,18 @@
     },
     "fabrica_moll 71.aseprite": {
       "frame": {
-        "x": 3429,
+        "x": 3813,
         "y": 0,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1514,18 +1514,18 @@
     },
     "fabrica_moll 72.aseprite": {
       "frame": {
-        "x": 3581,
-        "y": 0,
-        "w": 152,
-        "h": 160
+        "x": 0,
+        "y": 360,
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1535,18 +1535,18 @@
     },
     "fabrica_moll 73.aseprite": {
       "frame": {
-        "x": 3733,
-        "y": 0,
-        "w": 152,
-        "h": 160
+        "x": 159,
+        "y": 360,
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1556,18 +1556,18 @@
     },
     "fabrica_moll 74.aseprite": {
       "frame": {
-        "x": 3885,
-        "y": 0,
-        "w": 152,
-        "h": 160
+        "x": 318,
+        "y": 360,
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1577,18 +1577,18 @@
     },
     "fabrica_moll 75.aseprite": {
       "frame": {
-        "x": 1297,
-        "y": 0,
-        "w": 152,
-        "h": 160
+        "x": 477,
+        "y": 360,
+        "w": 159,
+        "h": 167
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 438,
+        "x": 431,
         "y": 1,
-        "w": 152,
-        "h": 160
+        "w": 159,
+        "h": 167
       },
       "sourceSize": {
         "w": 640,
@@ -1598,8 +1598,71 @@
     },
     "fabrica_moll 76.aseprite": {
       "frame": {
-        "x": 1007,
-        "y": 791,
+        "x": 636,
+        "y": 360,
+        "w": 159,
+        "h": 167
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 431,
+        "y": 1,
+        "w": 159,
+        "h": 167
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_moll 77.aseprite": {
+      "frame": {
+        "x": 795,
+        "y": 360,
+        "w": 159,
+        "h": 167
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 431,
+        "y": 1,
+        "w": 159,
+        "h": 167
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_moll 78.aseprite": {
+      "frame": {
+        "x": 1269,
+        "y": 0,
+        "w": 159,
+        "h": 167
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 431,
+        "y": 1,
+        "w": 159,
+        "h": 167
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "fabrica_moll 79.aseprite": {
+      "frame": {
+        "x": 1794,
+        "y": 527,
         "w": 38,
         "h": 47
       },
@@ -1617,10 +1680,10 @@
       },
       "duration": 100
     },
-    "fabrica_moll 77.aseprite": {
+    "fabrica_moll 80.aseprite": {
       "frame": {
-        "x": 1045,
-        "y": 791,
+        "x": 1832,
+        "y": 527,
         "w": 135,
         "h": 46
       },
@@ -1638,10 +1701,10 @@
       },
       "duration": 100
     },
-    "fabrica_moll 78.aseprite": {
+    "fabrica_moll 81.aseprite": {
       "frame": {
-        "x": 4037,
-        "y": 0,
+        "x": 982,
+        "y": 360,
         "w": 28,
         "h": 160
       },
@@ -1659,7 +1722,7 @@
       },
       "duration": 100
     },
-    "fabrica_moll 79.aseprite": {
+    "fabrica_moll 82.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -1687,8 +1750,8 @@
     "image": "fabrica_moll.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4065,
-      "h": 880
+      "w": 4011,
+      "h": 630
     },
     "scale": "1",
     "frameTags": [
@@ -1751,42 +1814,42 @@
       {
         "name": "entra",
         "from": 31,
-        "to": 51,
+        "to": 54,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "surt",
-        "from": 52,
-        "to": 75,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_caixes",
-        "from": 76,
-        "to": 76,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_cavallets",
-        "from": 77,
-        "to": 77,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "davant_pilar",
-        "from": 78,
+        "from": 55,
         "to": 78,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "davant",
+        "name": "davant_caixes",
         "from": 79,
         "to": 79,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_cavallets",
+        "from": 80,
+        "to": 80,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant_pilar",
+        "from": 81,
+        "to": 81,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "davant",
+        "from": 82,
+        "to": 82,
         "direction": "forward",
         "color": "#000000ff"
       }
