@@ -315,17 +315,30 @@
    }
   },
   "vet": {
-   "voice_id": "aAyFJ0ZkiciM4nPAGIgE",
+   "voice_id": "RiRRpRDxi9e09xsTA3qM",
    "name": "Suma Zero EN · Vet",
-   "description": "A 26-year-old young woman, a warm waitress with a dry, deadpan sense of humour, relaxed and confident, warm slightly low voice, with a soft Northern English accent. Native British English speaker. Natural, close studio recording.",
+   "description": "A 26-year-old young woman, a warm waitress with a dry, deadpan sense of humour, determined and brave, confident and resolute, warm slightly low voice, with a modern London accent like her younger sister Iri. Native British English speaker. Natural, close studio recording.",
    "labels": {
     "language": "en"
    },
    "voice_design": {
     "model": "eleven_ttv_v3",
-    "text": "That was Iri, Tomàs. Well, the Director takes the tram now. He says it's more sustainable. We did a bit. The Director spent a whole hour with twelve euros. He says he still has nightmares. It's an ending. And Tomàs has reopened the bar. And Marcel's been to the dentist. And us... we've got pizza. For a lot of people, yes. Tomàs has reopened the bar, Marcel's been to the dentist, and come payday everyone gets paid. And us... we've got pizza. She was a very convincing auditor. Leave him. He's an exploited worker too.",
-    "triada": "proposta 1 de 3",
-    "data": "2026-12-03"
+    "text": "Up you go, then. I'll take care of the Director. Now the key. It's round his neck. Leave it with me. Iri. There's no undo for this. Whatever you choose now is how it ends. Then get out of there. Meet me in the street, behind the bank. Opening the bin. Jump. Keeping a director busy. It's what I do best, after lying.",
+    "triada": "remix 3 de 3",
+    "data": "2026-12-04",
+    "remix_de": {
+     "voice_id": "aAyFJ0ZkiciM4nPAGIgE",
+     "name": "Suma Zero EN · Vet",
+     "triada": "proposta 1 de 3"
+    },
+    "remix": "Make her more determined and brave: firmer, more resolute and self-assured, a confident, steady voice with grit and backbone, like someone who takes charge in a crisis. Change the accent to a modern London accent, like her younger sister who grew up in the same London home. Keep the same warmth, the slightly low voice and the dry, deadpan humour."
+   },
+   "substitueix": {
+    "voice_id": "aAyFJ0ZkiciM4nPAGIgE",
+    "name": "Suma Zero EN · Vet",
+    "description": "A 26-year-old young woman, a warm waitress with a dry, deadpan sense of humour, relaxed and confident, warm slightly low voice, with a soft Northern English accent. Native British English speaker. Natural, close studio recording.",
+    "esborrada": "2026-12-04",
+    "motiu": "Li faltava determinació i tenia accent del nord; l'Iri, la germana, té accent de Londres."
    }
   },
   "narrator": {
