@@ -25349,11 +25349,40 @@
               },
               {
                 "who": "narrator",
-                "text": "dlg.tomas.entrepa7.3"
+                "text": "dlg.tomas.entrepa7.3",
+                "stage": [
+                  {
+                    "who": "tomas",
+                    "gest": "Eixuga"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "tomas",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "tomas",
-                "text": "dlg.tomas.entrepa7.4"
+                "text": "dlg.tomas.entrepa7.4",
+                "stage": [
+                  {
+                    "who": "tomas",
+                    "gest": "Dona",
+                    "hold": 0.4
+                  },
+                  {
+                    "who": "tomas",
+                    "gest": "DonaParla"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "tomas",
+                    "gest": null
+                  }
+                ]
               }
             ],
             "effects": [

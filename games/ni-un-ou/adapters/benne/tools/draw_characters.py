@@ -365,7 +365,9 @@ AGAFA = (0.45, 0.85, 1.0, 1.0, 0.5)
 WALKIE = (0.4, 0.8, 1.0)
 COPEJA = (0.6, 1.0, 1.0, -0.15, -0.3, 0.6)       # 1: enlaire del tot; negatiu: el cop, endavant
 ACCIONS = {'Agafa': {'loop': False, 'frameDuration': 100}, 'Walkie': {'loop': False, 'frameDuration': 110},
-           'Copeja': {'loop': True, 'frameDuration': 95}}
+           'Copeja': {'loop': True, 'frameDuration': 95},
+           'DonaParla': {'loop': True, 'frameDuration': 140}, 'Dona': {'loop': False, 'frameDuration': 110},
+           'Eixuga': {'loop': True, 'frameDuration': 180}}
 
 
 def _cap(a, b, t):
@@ -461,6 +463,49 @@ def accio_tags(d, pre='', dirs=DIRS):
     return out
 
 
+# Els gestos d'en Tomàs a la cuina (tasca 847), amb indicacions d'escena al diàleg (`dlg.tomas.entrepa7.*`): `Eixuga`,
+# s'eixuga els ulls amb la punta del davantal (puja, frega i torna a fregar); `Dona`, allarga la clau del dipòsit, i
+# `DonaParla`, la té allargada mentre parla.
+EIXUGA = ((0.5, 0), (1.0, 0), (1.0, 1), (1.0, 0), (1.0, -1), (1.0, 0))
+DONA = (0.45, 0.85, 1.0)
+
+
+def eixuga(t, frega):
+    """La mà, amb el davantal, als ulls (`t` = 1); `frega`, una mica a un costat o a l'altre."""
+    def pose(p):
+        hx, hy = p.head
+        if p.f == 'L':
+            (sx, sy), el, wr = p.arms[0]
+            p.arms[0] = ((sx, sy), _cap(el, (sx - 3.5, sy + 9.0), t), _cap(wr, (hx - 4.5 + frega * 0.8, hy + 1.5), t))
+            return
+        if p.f == 'U':
+            p.elbow[1] = _cap(p.elbow[1], (p.sh[1][0] + 1.5, p.sh[1][1] + 8), t)
+            p.wrist[1] = _cap(p.wrist[1], (hx + 4.5, hy + 5), t)
+            return
+        p.elbow[1] = _cap(p.elbow[1], (p.sh[1][0] + 1.5, p.sh[1][1] + 9), t)
+        p.wrist[1] = _cap(p.wrist[1], (hx + 2.0 + frega * 0.9, hy + 1.5), t)
+    return pose
+
+
+def secundari_tags(cid, d, pre=''):
+    """Els gestos propis d'un secundari (de moment, els d'en Tomàs)."""
+    if cid != 'tomas':
+        return []
+    from hd import personatges as P
+    _person_amb_extra()
+    out = []
+    for f in DIRS:
+        out.append((f'{pre}Eixuga{f}', [_amb({'pose': eixuga(t, fr), **({'davantal_amunt': True, 'ma': P.davantal_als_ulls} if t >= 1 else {})},
+                                             lambda f=f: d(f)) for t, fr in EIXUGA]))
+    for f in DIRS:
+        out.append((f'{pre}Dona{f}', [_amb({'pose': agafa(t), **({'ma': P.clau_a_la_ma} if t >= 0.85 else {})}, lambda f=f: d(f))
+                                      for t in DONA]))
+    for f in DIRS:                                  # amb la clau allargada, parlant (amb un gest, el motor no fa el `Talk`)
+        out.append((f'{pre}DonaParla{f}', [_amb({'pose': agafa(1.0), 'ma': P.clau_a_la_ma}, lambda f=f, tk=tk: d(f, talk=tk))
+                                           for tk in (False, True)]))
+    return out
+
+
 def protagonist(cid, draw, feet=(25, 83), outfits=('',)):
     """Protagonista (hd/personatges.py): 49×87, peus a (25, 83), com a Ferro-9.
     `outfits`: les robes (prefix de les etiquetes: `BarIdleD`...); `draw(f, walk, talk, roba)` les dibuixa."""
@@ -488,6 +533,7 @@ def secundari(cid, draw=None, outfits=('',)):
     gestos = amb_pesos(cid)
     for o in outfits:
         tags += quiet_tags(lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o), o, gestos=gestos, emmiralla=cid not in personatges.SENSE_MIRALL)
+        tags += secundari_tags(cid, lambda f, walk=None, talk=False, o=o: draw(f, walk=walk, talk=talk, roba=o), o)
     if cid in SEUEN:
         # Assegut (de perfil, amb la boca que es mou): `appearance` a characters.json.
         spec = personatges.NPCS.get(cid) or personatges.BASTIDA_ROBA['']

@@ -576,15 +576,27 @@ def bib_over(fg, p, spec):
 
 
 def tomas_over(fg, p, spec):
-    """Jaqueta de cuiner, de doble botonadura, i el davantal blau."""
+    """Jaqueta de cuiner, de doble botonadura, i el davantal blau. Amb `davantal_amunt` (el gest `Eixuga`), la punta
+    del davantal puja fins a la mà que el porta."""
     b = p.bob
+    amunt = spec.get('davantal_amunt')
     if p.f == 'D':
         for y in (33, 38, 43):
             for x in (21, 28):
                 fg.px(x, y + b, WHITE, 0.6)
-        fg.poly([(17, 46 + b), (32, 46 + b), (33, 66 + b), (16, 66 + b)], APRON_B, 2.4, cont=(0.2, 0.8))
+        if amunt:                                    # la punta de la dreta, plegada fins a la mà
+            wx, wy = p.wrist[1]
+            fg.poly([(17, 46 + b), (32, 46 + b), (32.5, 56 + b), (25, 66 + b), (16, 66 + b)], APRON_B, 2.4, cont=(0.2, 0.8))
+            fg.poly([(25, 66 + b), (32.5, 56 + b), (wx + 1.8, wy + 2), (wx - 1.2, wy + 3)], APRON_B, 1.6, cont=(0.2, 0.8))
+        else:
+            fg.poly([(17, 46 + b), (32, 46 + b), (33, 66 + b), (16, 66 + b)], APRON_B, 2.4, cont=(0.2, 0.8))
     elif p.f == 'L':
-        fg.poly([(18, 46 + b), (27, 46 + b), (27, 66 + b), (17, 66 + b)], APRON_B, 2.4, cont=(0.2, 0.8))
+        if amunt:                                    # la punta del davant, plegada fins a la mà
+            wx, wy = p.arms[0][2]
+            fg.poly([(18, 46 + b), (27, 46 + b), (27, 66 + b), (22, 66 + b), (17.5, 57 + b)], APRON_B, 2.4, cont=(0.2, 0.8))
+            fg.poly([(17.5, 57 + b), (22, 66 + b), (wx + 1.5, wy + 3), (wx - 0.5, wy + 1.5)], APRON_B, 1.8, cont=(0.2, 0.8))
+        else:
+            fg.poly([(18, 46 + b), (27, 46 + b), (27, 66 + b), (17, 66 + b)], APRON_B, 2.4, cont=(0.2, 0.8))
 
 
 
@@ -901,3 +913,32 @@ def maceta_a_la_ma(fg, p, spec):
             amp=1.4)
     fg.ell(wx, wy, 2.1, 2.0, spec['skin'], 2.8, amp=1.3)                     # el puny
     fg.px(wx + dx * 1.5, wy + dy * 1.5, MALLET_TAPE, 2.4)
+
+
+# ─── Els gestos d'en Tomàs (tasca 847) ───────────────────────────────────────
+
+KEY_GOLD = M((40, 28, 8), (90, 66, 20), (150, 116, 40), (204, 170, 70), (240, 220, 140))
+
+
+def clau_a_la_ma(fg, p, spec):
+    """La clau del dipòsit, al puny: de perfil, endavant (la tija i el paletó); de cara, enlaire (l'ull i la tija)."""
+    (ex, ey), (wx, wy) = _ma(p)
+    if p.f == 'U':
+        return
+    if p.f == 'L':
+        fg.line(wx - 1.5, wy + 0.5, wx - 6.5, wy + 0.5, KEY_GOLD, 3.0)
+        fg.line(wx - 6.5, wy + 0.5, wx - 6.5, wy + 2.5, KEY_GOLD, 2.6)
+        fg.line(wx - 5.0, wy + 0.5, wx - 5.0, wy + 2.0, KEY_GOLD, 2.6)
+    else:
+        fg.line(wx, wy - 1.5, wx, wy - 5.5, KEY_GOLD, 3.0)
+        fg.ell(wx, wy - 7.0, 1.6, 1.6, KEY_GOLD, 3.2, amp=1.2)
+    fg.ell(wx, wy, 2.1, 2.0, spec['skin'], 2.8, amp=1.3)                     # el puny
+
+
+def davantal_als_ulls(fg, p, spec):
+    """La punta del davantal, arrugada a la mà, damunt dels ulls."""
+    (ex, ey), (wx, wy) = _ma(p)
+    if p.f == 'U':
+        return
+    fg.ell(wx - (1.0 if p.f == 'L' else 0.5), wy - 0.5, 3.0, 2.2, APRON_B, 2.6, amp=1.4, cont=(0.2, 0.8))
+    fg.ell(wx + 0.5, wy + 1.4, 1.8, 1.6, spec['skin'], 2.8, amp=1.3)        # els dits

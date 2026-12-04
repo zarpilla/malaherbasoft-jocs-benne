@@ -205,6 +205,66 @@
     },
     "GiraBDL": {
       "loop": false
+    },
+    "EixugaL": {
+      "loop": true,
+      "frameDuration": 180
+    },
+    "EixugaD": {
+      "loop": true,
+      "frameDuration": 180
+    },
+    "EixugaU": {
+      "loop": true,
+      "frameDuration": 180
+    },
+    "EixugaDL": {
+      "loop": true,
+      "frameDuration": 180
+    },
+    "EixugaUL": {
+      "loop": true,
+      "frameDuration": 180
+    },
+    "DonaL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "DonaD": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "DonaU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "DonaDL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "DonaUL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "DonaParlaL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "DonaParlaD": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "DonaParlaU": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "DonaParlaDL": {
+      "loop": true,
+      "frameDuration": 140
+    },
+    "DonaParlaUL": {
+      "loop": true,
+      "frameDuration": 140
     }
   },
   "defaultVerb": "talkTo",
