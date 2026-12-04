@@ -129,9 +129,9 @@ def _s_hi_esta(qui, cicles=1):
 
 GESTOS = {
     'Posa': _va('gest', ms=85) + _s_hi_esta('gest', 2) + _torna('gest', ms=85),
-    'PesA': _va('a', ms=160) + _s_hi_esta('a', 3) + _torna('a', ms=160),
-    'PesB': _va('b', ms=160) + _s_hi_esta('b', 2) + _torna('b', ms=160),
-    'PesC': _va('b', ms=160) + _s_hi_esta('b') + _torna('b', ms=160) + _va('a', ms=160) + _s_hi_esta('a', 2) + _torna('a', ms=160),
+    'PesA': _va('a', ms=120) + _s_hi_esta('a', 3) + _torna('a', ms=120),
+    'PesB': _va('b', ms=120) + _s_hi_esta('b', 2) + _torna('b', ms=120),
+    'PesC': _va('b', ms=120) + _s_hi_esta('b') + _torna('b', ms=120) + _va('a', ms=120) + _s_hi_esta('a', 2) + _torna('a', ms=120),
 }
 IDLE_ACTIONS = [{'animation': 'Blink', 'every': [3, 7], 'anytime': True}, {'animation': 'Look', 'every': [9, 18], 'after': 6},
                 {'animation': 'Posa', 'every': [18, 40], 'after': 5}, {'animation': 'PesA', 'every': [14, 36], 'after': 1},

@@ -655,13 +655,15 @@ def _barreja(a, b, k):
     return o
 
 
-def pesos(o, minim=0.9):
+def pesos(o, minim=0.9, amplada=0.65):
     """La postura `o` amb el pes (al mig, a la cama de la dreta de la pantalla, a l'altra). Els peus no es mouen mai, i els
-    braços són els d'`o`: canvien el maluc, els genolls, les espatlles (al revés del maluc) i el cap."""
+    braços són els d'`o`: canvien el maluc, els genolls, les espatlles (al revés del maluc) i el cap. `amplada`: quant
+    (a 1, el cap es movia 1,5–2 px i semblava massa; a 0,65, 0,5 px, com a Aigua Verne, L'Última Arrel i La Conjura)."""
     def amb(q, costat):
         def v(c):
             return q.get(c, o[c])
         n = dict(q)
+        costat = costat * amplada
         (k0, l0), (k1, l1) = v('kn')
         (a0, b0), (a1, b1) = v('an')
         ka, aa = (k1 - k0) / 2, (a1 - a0) / 2            # les cames, simètriques respecte del mig (24.5)
