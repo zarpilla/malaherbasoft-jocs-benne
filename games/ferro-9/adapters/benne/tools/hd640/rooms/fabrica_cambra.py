@@ -547,8 +547,19 @@ def _frames(n=24):
     return out
 
 
+# L'Iri es fica al conducte (tasca 653): treu la reixa, s'ajup i el forat se l'empassa. La capa `conducte` és buida; la
+# indicació d'escena hi posa l'animació `entra_conducte` i amaga l'Iri, que és on comença el dibuix (el punt de la reixa:
+# el `walk` de la geometria).
+def _frames_entra_conducte():
+    from hd640 import escena_viva as V
+    return V.entra_forat('iri', CAM, _escala_a, ((_GRILLE[0] + _GRILLE[1]) / 2, 0, ZW - 24), _GRILLE, ZW, llum=(0.72, 0.64, 0.68), forat_fosc=DARK[0],
+                         mida=(W, H))
+
+
 ANIMS = {
     'ambient': {'frames': _frames, 'frameDuration': 120},
+    'conducte': {'frames': _buit, 'frameDuration': 1000, 'loop': False, 'zIndex': 5},
+    'entra_conducte': {'frames': _frames_entra_conducte, 'frameDuration': 150, 'loop': False, 'prop': 'conducte'},
     # la finestra de fase (vegeu `_vidre`): un prop buit, i l'animació que s'hi posa a la línia de l'accident
     'fase_cambra': {'frames': _buit, 'frameDuration': 1000, 'loop': False, 'zIndex': 4},
     'vidre_baixa': {'frames': _frames_vidre_baixa, 'frameDuration': 70, 'loop': False, 'prop': 'fase_cambra'},

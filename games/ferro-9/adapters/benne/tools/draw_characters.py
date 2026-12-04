@@ -18,6 +18,7 @@ els fulls. Els punts del .character.json continuen en coordenades de disseny (es
 Surt a adapters/benne/placeholder-art/<id>/. Ús: python3 draw_characters.py
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -266,6 +267,10 @@ def durations(tags, walk=(90, 100), talk=140, extra=None):
             a = {'loop': False}
         elif t.startswith('Fa'):                           # el gest: un sol cop i s'hi queda (l'últim fotograma)
             a = {'loop': False, 'frameDuration': 90}
+        elif t.startswith('Agafa'):                        # el gest: un sol cop (el runtime el treu en acabar)
+            a = {'loop': False, 'frameDuration': 100}
+        elif t.startswith('Treballa'):                     # fa feina fins que la indicació d'escena el treu
+            a['frameDuration'] = TREBALLA_MS
         elif 'Walk' in t:
             a['frameDuration'] = walk[0] if t.endswith(('L', 'R')) else walk[1]
         elif 'Talk' in t:
@@ -324,6 +329,76 @@ def write(cid, tags, size, extra):
 GEST_FA = (0.35, 0.7, 1.0, 1.0)
 
 
+def _cap(a, b, t):
+    return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+
+def _brac_perfil(p, i, a, bend):
+    """De perfil, el braç `i` (0: el del davant; 1: el del fons) a `a` graus de la vertical, amb el colze doblegat `bend`."""
+    sx, sy = p.arms[i][0]
+    ra, rb = math.radians(a), math.radians(a + bend)
+    el = (sx - math.sin(ra) * 10.5, sy + math.cos(ra) * 10.5)
+    p.arms[i] = ((sx, sy), el, (el[0] - math.sin(rb) * 9.5, el[1] + math.cos(rb) * 9.5))
+
+
+# El gest `Agafa` (tasca 653, com a Suma Zero): allarga el braç cap a la cosa i el torna a recollir. El fa sol el runtime
+# comú quan la protagonista agafa, fa servir o dona alguna cosa i les línies no ja la fan moure. Quant s'estira el braç a
+# cada fotograma (0: penjant, 1: estirat del tot).
+AGAFA = (0.45, 0.85, 1.0, 1.0, 0.5)
+
+
+def agafa(t):
+    """La postura de donar o agafar, estirat `t`: de perfil, el braç del davant endavant, a l'alçada de la cintura; de
+    cara i en 3/4, la mà de la dreta (de la imatge) ve endavant, davant del cos; d'esquena, el braç puja endavant."""
+    def pose(p):
+        if p.f == 'L':
+            _brac_perfil(p, 0, 3 + (62 - 3) * t, 8 + (14 - 8) * t)
+            return
+        sx, sy = p.sh[1]
+        if p.f == 'U':
+            p.elbow[1] = _cap(p.elbow[1], (sx + 3.0, sy + 4), t)
+            p.wrist[1] = _cap(p.wrist[1], (sx + 1.5, sy - 6), t)
+        else:
+            p.elbow[1] = _cap(p.elbow[1], (sx + 2.2, sy + 8.5), t)
+            p.wrist[1] = _cap(p.wrist[1], (sx - 3.5, sy + 12.5), t)
+    return pose
+
+
+# El gest `Treballa` (tasca 653): les dues mans fan feina davant del cos (serrar, llimar, gravar, segellar), en bucle,
+# fins que la indicació d'escena el treu. Cada fotograma: (cap on va la mà del davant, cap on va la de darrere), de -1 a 1.
+TREBALLA = ((1.0, -1.0), (0.3, -0.3), (-1.0, 1.0), (-0.3, 0.3))
+TREBALLA_MS = 120
+
+
+def treballa(a, b):
+    """La postura de fer feina amb les mans, a la fase (`a`, `b`) del moviment: de perfil, els dos braços endavant i
+    una mica avall, i les mans van i vénen; de cara, les dues mans davant la panxa, una amunt i l'altra avall; d'esquena,
+    els colzes oberts i les mans davant del pit (no es veuen)."""
+    def pose(p):
+        if p.f == 'L':
+            _brac_perfil(p, 0, 52 + 9 * a, 34 - 6 * a)
+            _brac_perfil(p, 1, 40 + 9 * b, 40 - 6 * b)
+            return
+        for i, side, d in ((1, 1, a), (0, -1, b)):
+            sx, sy = p.sh[i]
+            if p.f == 'U':
+                p.elbow[i] = (sx + side * (3.4 + d * 0.8), sy + 7.5 + d * 1.4)
+                p.wrist[i] = (sx - side * 4.5, sy + 4.0 - d * 1.6)
+            else:
+                p.elbow[i] = (sx + side * 1.8, sy + 9.5 - d * 0.6)
+                p.wrist[i] = (sx - side * 4.8 + d * 0.8, sy + 13.5 - d * 1.6)
+    return pose
+
+
+def gestos_ma(d):
+    """`Agafa` (totes les direccions), `Fa` de cara i en 3/4 (de perfil i d'esquena el fa `estira`), i `Treballa`."""
+    tags = [(f'Agafa{f}', [_amb({'pose': agafa(t)}, lambda f=f: d(f)) for t in AGAFA]) for f in DIRS]
+    tags += [(f'Fa{f}', [_amb({'pose': agafa(k)}, lambda f=f: d(f)) for k in GEST_FA]) for f in ('D', 'DL', 'UL')]
+    tags += [(f'Treballa{f}', [_amb({'pose': treballa(a, b), 'amaga': (0, 1)}, lambda f=f: d(f)) for a, b in TREBALLA])
+             for f in DIRS]
+    return tags
+
+
 def amb_pesos(p):
     """L'especificació amb la base amb el pes al mig, i les postures dels GESTOS."""
     mig, a, b = pesos(p['posa'])
@@ -345,6 +420,7 @@ def walker(cid, p):
         tags += [(t[:-1] + 'R', [mirall(img) for img in imgs]) for t, imgs in dreta]
     for f in ('L', 'U'):
         tags.append((f'Fa{f}', [_amb({'estira': k}, lambda f=f: person(p, f)) for k in GEST_FA]))
+    tags += gestos_ma(lambda f: person(p, f))
     write(cid, tags, (36, 64), {
         'walkSpeed': 84, 'walkToPoint': {'x': 40, 'y': 61}, 'talkPoint': {'x': 18, 'y': -2}, 'feet': {'x': 18, 'y': 61},
         'collider': {'points': [{'x': 11, 'y': 2}, {'x': 25, 'y': 2}, {'x': 27, 'y': 40}, {'x': 24, 'y': 63}, {'x': 11, 'y': 63}, {'x': 8, 'y': 40}]},

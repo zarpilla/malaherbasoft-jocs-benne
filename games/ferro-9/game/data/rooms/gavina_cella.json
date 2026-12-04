@@ -1425,7 +1425,19 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.gavina_cella.porta.imant1"
+              "text": "sala.gavina_cella.porta.imant1",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -1745,7 +1757,27 @@
               "stage": [
                 {
                   "who": "player",
+                  "walk": {
+                    "x": 221,
+                    "y": 150
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "conducte",
+                  "anim": "entra_conducte"
+                },
+                {
+                  "who": "player",
                   "visible": false
+                },
+                {
+                  "prop": "conducte",
+                  "visible": true,
+                  "hold": 1.9
                 },
                 {
                   "who": "directora",
@@ -1844,7 +1876,27 @@
               "stage": [
                 {
                   "who": "player",
+                  "walk": {
+                    "x": 221,
+                    "y": 150
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "conducte",
+                  "anim": "entra_conducte"
+                },
+                {
+                  "who": "player",
                   "visible": false
+                },
+                {
+                  "prop": "conducte",
+                  "visible": true,
+                  "hold": 1.9
                 },
                 {
                   "who": "directora",
@@ -1870,7 +1922,27 @@
               "stage": [
                 {
                   "who": "player",
+                  "walk": {
+                    "x": 221,
+                    "y": 150
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "conducte",
+                  "anim": "entra_conducte"
+                },
+                {
+                  "who": "player",
                   "visible": false
+                },
+                {
+                  "prop": "conducte",
+                  "visible": true,
+                  "hold": 1.9
                 },
                 {
                   "who": "directora",
@@ -1910,7 +1982,33 @@
               "sound": "conducte",
               "if": {
                 "flag": "ruta_marcada"
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 221,
+                    "y": 150
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "conducte",
+                  "anim": "entra_conducte"
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "conducte",
+                  "visible": true,
+                  "hold": 1.9
+                }
+              ]
             },
             {
               "who": "player",
@@ -1919,7 +2017,33 @@
               "if": {
                 "flag": "ruta_marcada",
                 "is": false
-              }
+              },
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 221,
+                    "y": 150
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "conducte",
+                  "anim": "entra_conducte"
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "conducte",
+                  "visible": true,
+                  "hold": 1.9
+                }
+              ]
             }
           ],
           "goTo": "gavina_hangar"

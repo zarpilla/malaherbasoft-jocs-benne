@@ -797,6 +797,24 @@
       "visible": false,
       "alpha": 1,
       "clickable": false
+    },
+    {
+      "id": "conducte",
+      "tag": "conducte",
+      "zIndex": 5,
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "conducte": {
+          "loop": false,
+          "frameDuration": 1000
+        },
+        "entra_conducte": {
+          "loop": false,
+          "frameDuration": 150
+        }
+      }
     }
   ],
   "characters": [

@@ -31,7 +31,19 @@
             {
               "who": "player",
               "text": "sala.fabrica_magatzem.cargol.segell1",
-              "sound": "segell"
+              "sound": "segell",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Treballa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "cargol",
@@ -79,7 +91,19 @@
             {
               "who": "player",
               "text": "sala.fabrica_magatzem.cargol.llima1",
-              "sound": "llima"
+              "sound": "llima",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Treballa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "cargol",
@@ -368,7 +392,19 @@
           "lines": [
             {
               "who": "player",
-              "text": "dlg.mira.planols1"
+              "text": "dlg.mira.planols1",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "mira",

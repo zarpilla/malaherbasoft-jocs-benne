@@ -659,7 +659,19 @@
             {
               "who": "player",
               "text": "sala.gavina_hangar.llancadora.tub1",
-              "sound": "paper"
+              "sound": "paper",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Treballa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",

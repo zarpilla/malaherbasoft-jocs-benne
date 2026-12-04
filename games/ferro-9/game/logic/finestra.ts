@@ -72,15 +72,18 @@ const line = (text: string, params?: Record<string, string | number>, sound?: st
 
 /** La capa de cada cambra on es veuen els enviaments (`envia` i `rep` són animacions d'un cop de l'art; tasca 570). */
 const FASE: Record<string, string> = { iri: 'fase_cambra', vet: 'fase_panell' };
-/** Com `line`, amb el gest de posar-hi la cosa i l'espetec que se l'endú (`envia`) o que la porta (`rep`). */
+/**
+ * Com `line`, amb l'espetec que se l'endú (`envia`) o que la porta (`rep`), i el gest de posar-hi la cosa (`Fa`) o
+ * d'allargar el braç per agafar-la (`Agafa`, tasca 653).
+ */
 const lineFase = (costat: string, anim: 'envia' | 'rep', text: string) => ({
   ...line(text, undefined, SONS_FINESTRA.fase),
   stage: [
     { who: 'player' as const, face: 'U' as const },
-    ...(anim === 'envia' ? [{ who: 'player' as const, gest: 'Fa' }] : []),
+    { who: 'player' as const, gest: anim === 'envia' ? 'Fa' : 'Agafa' },
     { prop: FASE[costat]!, anim },
   ],
-  ...(anim === 'envia' ? { stageAfter: [{ who: 'player' as const, gest: null }] } : {}),
+  stageAfter: [{ who: 'player' as const, gest: null }],
 });
 
 /** Sons de la cambra (`game/audio/sfx/`). */

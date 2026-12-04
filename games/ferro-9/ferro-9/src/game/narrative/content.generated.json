@@ -317,7 +317,19 @@
             "lines": [
               {
                 "who": "player",
-                "text": "obj.formulari_27b.llapis"
+                "text": "obj.formulari_27b.llapis",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Treballa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               }
             ]
           }
@@ -358,7 +370,19 @@
               {
                 "who": "player",
                 "text": "obj.segell.formulari",
-                "sound": "segell"
+                "sound": "segell",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Treballa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               }
             ],
             "effects": [
@@ -377,7 +401,19 @@
               {
                 "who": "player",
                 "text": "obj.segell.triplicat",
-                "sound": "segell"
+                "sound": "segell",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Treballa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               }
             ],
             "effects": [
@@ -421,7 +457,19 @@
             "lines": [
               {
                 "who": "player",
-                "text": "obj.formulari_27b.llapis"
+                "text": "obj.formulari_27b.llapis",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Treballa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               }
             ]
           },
@@ -1879,7 +1927,19 @@
               {
                 "who": "player",
                 "text": "obj.llima.passat1",
-                "sound": "llima"
+                "sound": "llima",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Treballa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -1911,7 +1971,19 @@
               {
                 "who": "player",
                 "text": "obj.llima.llimar",
-                "sound": "llima"
+                "sound": "llima",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Treballa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               }
             ],
             "effects": [
@@ -2937,7 +3009,19 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.fabrica_calderes.capatas.proves1"
+                    "text": "sala.fabrica_calderes.capatas.proves1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -4097,7 +4181,26 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_cambra.reixa.fugir1",
-                    "sound": "reixa"
+                    "sound": "reixa",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "conducte",
+                        "anim": "entra_conducte"
+                      },
+                      {
+                        "who": "player",
+                        "visible": false
+                      },
+                      {
+                        "prop": "conducte",
+                        "visible": true,
+                        "hold": 1.9
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -4131,7 +4234,26 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_cambra.reixa.entrar1",
-                    "sound": "reixa"
+                    "sound": "reixa",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "conducte",
+                        "anim": "entra_conducte"
+                      },
+                      {
+                        "who": "player",
+                        "visible": false
+                      },
+                      {
+                        "prop": "conducte",
+                        "visible": true,
+                        "hold": 1.9
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -4173,7 +4295,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_cambra.reixa.llimar1",
-                    "sound": "llima"
+                    "sound": "llima",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -5266,7 +5400,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_despatx.calaix.obrir1",
-                    "sound": "clac"
+                    "sound": "clac",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -5371,7 +5517,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_despatx.expedient.confessar1",
-                    "sound": "escriure"
+                    "sound": "escriure",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -5542,7 +5700,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_despatx.llibre.falsificar1",
-                    "sound": "escriure"
+                    "sound": "escriure",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -5646,7 +5816,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_magatzem.cargol.segell1",
-                    "sound": "segell"
+                    "sound": "segell",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "cargol",
@@ -5694,7 +5876,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_magatzem.cargol.llima1",
-                    "sound": "llima"
+                    "sound": "llima",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "cargol",
@@ -5983,7 +6177,19 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "dlg.mira.planols1"
+                    "text": "dlg.mira.planols1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "mira",
@@ -6380,7 +6586,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_moll.serrar1",
-                    "sound": "serra"
+                    "sound": "serra",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -7276,7 +7494,19 @@
                   {
                     "who": "player",
                     "text": "sala.fabrica_moll.pilar.gravar1",
-                    "sound": "llima"
+                    "sound": "llima",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -9126,7 +9356,19 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.gavina_cella.porta.imant1"
+                    "text": "sala.gavina_cella.porta.imant1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Fa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -9446,7 +9688,27 @@
                     "stage": [
                       {
                         "who": "player",
+                        "walk": {
+                          "x": 221,
+                          "y": 150
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "conducte",
+                        "anim": "entra_conducte"
+                      },
+                      {
+                        "who": "player",
                         "visible": false
+                      },
+                      {
+                        "prop": "conducte",
+                        "visible": true,
+                        "hold": 1.9
                       },
                       {
                         "who": "directora",
@@ -9545,7 +9807,27 @@
                     "stage": [
                       {
                         "who": "player",
+                        "walk": {
+                          "x": 221,
+                          "y": 150
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "conducte",
+                        "anim": "entra_conducte"
+                      },
+                      {
+                        "who": "player",
                         "visible": false
+                      },
+                      {
+                        "prop": "conducte",
+                        "visible": true,
+                        "hold": 1.9
                       },
                       {
                         "who": "directora",
@@ -9571,7 +9853,27 @@
                     "stage": [
                       {
                         "who": "player",
+                        "walk": {
+                          "x": 221,
+                          "y": 150
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "conducte",
+                        "anim": "entra_conducte"
+                      },
+                      {
+                        "who": "player",
                         "visible": false
+                      },
+                      {
+                        "prop": "conducte",
+                        "visible": true,
+                        "hold": 1.9
                       },
                       {
                         "who": "directora",
@@ -9611,7 +9913,33 @@
                     "sound": "conducte",
                     "if": {
                       "flag": "ruta_marcada"
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 221,
+                          "y": 150
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "conducte",
+                        "anim": "entra_conducte"
+                      },
+                      {
+                        "who": "player",
+                        "visible": false
+                      },
+                      {
+                        "prop": "conducte",
+                        "visible": true,
+                        "hold": 1.9
+                      }
+                    ]
                   },
                   {
                     "who": "player",
@@ -9620,7 +9948,33 @@
                     "if": {
                       "flag": "ruta_marcada",
                       "is": false
-                    }
+                    },
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 221,
+                          "y": 150
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "U"
+                      },
+                      {
+                        "prop": "conducte",
+                        "anim": "entra_conducte"
+                      },
+                      {
+                        "who": "player",
+                        "visible": false
+                      },
+                      {
+                        "prop": "conducte",
+                        "visible": true,
+                        "hold": 1.9
+                      }
+                    ]
                   }
                 ],
                 "goTo": "gavina_hangar"
@@ -10791,7 +11145,19 @@
                   {
                     "who": "player",
                     "text": "sala.gavina_hangar.llancadora.tub1",
-                    "sound": "paper"
+                    "sound": "paper",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Treballa"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "player",

@@ -43,7 +43,19 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.formulari_27b.llapis"
+            "text": "obj.formulari_27b.llapis",
+            "stage": [
+              {
+                "who": "player",
+                "gest": "Treballa"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ]
       }
@@ -84,7 +96,19 @@
           {
             "who": "player",
             "text": "obj.segell.formulari",
-            "sound": "segell"
+            "sound": "segell",
+            "stage": [
+              {
+                "who": "player",
+                "gest": "Treballa"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -103,7 +127,19 @@
           {
             "who": "player",
             "text": "obj.segell.triplicat",
-            "sound": "segell"
+            "sound": "segell",
+            "stage": [
+              {
+                "who": "player",
+                "gest": "Treballa"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [
@@ -147,7 +183,19 @@
         "lines": [
           {
             "who": "player",
-            "text": "obj.formulari_27b.llapis"
+            "text": "obj.formulari_27b.llapis",
+            "stage": [
+              {
+                "who": "player",
+                "gest": "Treballa"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ]
       },
@@ -1605,7 +1653,19 @@
           {
             "who": "player",
             "text": "obj.llima.passat1",
-            "sound": "llima"
+            "sound": "llima",
+            "stage": [
+              {
+                "who": "player",
+                "gest": "Treballa"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           },
           {
             "who": "player",
@@ -1637,7 +1697,19 @@
           {
             "who": "player",
             "text": "obj.llima.llimar",
-            "sound": "llima"
+            "sound": "llima",
+            "stage": [
+              {
+                "who": "player",
+                "gest": "Treballa"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
           }
         ],
         "effects": [

@@ -102,7 +102,19 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.fabrica_calderes.capatas.proves1"
+              "text": "sala.fabrica_calderes.capatas.proves1",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",

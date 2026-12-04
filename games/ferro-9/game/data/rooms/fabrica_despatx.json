@@ -76,7 +76,19 @@
             {
               "who": "player",
               "text": "sala.fabrica_despatx.calaix.obrir1",
-              "sound": "clac"
+              "sound": "clac",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Fa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -181,7 +193,19 @@
             {
               "who": "player",
               "text": "sala.fabrica_despatx.expedient.confessar1",
-              "sound": "escriure"
+              "sound": "escriure",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Treballa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
@@ -352,7 +376,19 @@
             {
               "who": "player",
               "text": "sala.fabrica_despatx.llibre.falsificar1",
-              "sound": "escriure"
+              "sound": "escriure",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Treballa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",

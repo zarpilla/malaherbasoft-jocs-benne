@@ -525,8 +525,22 @@ def _frames_espetec():
 
 _PANELL = CAM.projecta((_w(349), _y(136), ZW - 1))[:2]
 
+# La Vet es fica al conducte (tasca 653): s'ajup davant la reixa oberta i el forat se l'empassa. La capa `conducte`
+# és buida; la indicació d'escena hi posa l'animació `entra_conducte` i amaga la Vet (a `_REIXA_P0`, davant la reixa).
+_REIXA = (_w(112), _w(184), _y(201), _y(152))
+_REIXA_P0 = (48, 0, ZW - 24)
+
+
+def _frames_entra_conducte():
+    from hd640 import escena_viva as V
+    return V.entra_forat('vet', CAM, _escala_a, _REIXA_P0, _REIXA, ZW, llum=(0.8, 0.85, 0.92), mida=(W, H), dreta=2)
+
+
 ANIMS = {
     'ambient': {'frames': _ambient_frames, 'frameDuration': 125},
+    'conducte': {'frames': lambda: [Image.new('RGBA', (W, H), (0, 0, 0, 0))], 'frameDuration': 1000, 'loop': False,
+                 'zIndex': 5},
+    'entra_conducte': {'frames': _frames_entra_conducte, 'frameDuration': 150, 'loop': False, 'prop': 'conducte'},
     'fase_panell': {'frames': lambda: [Image.new('RGBA', (W, H), (0, 0, 0, 0))], 'frameDuration': 1000, 'loop': False,
                     'zIndex': 4},
     'espetec': {'frames': _frames_espetec, 'frameDuration': 90, 'loop': False, 'prop': 'fase_panell'},

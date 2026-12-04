@@ -859,6 +859,8 @@ def person(spec, facing, walk=None, talk=False):
         _estira(p, spec['estira'])
     elif spec.get('estira') and p.f == 'U' and not p.q:
         _amunt(p, spec['estira'])
+    if 'pose' in spec:
+        spec['pose'](p)          # una postura pròpia (els gestos `Agafa`, `Fa` i `Treballa`): canvia les articulacions
     if p.f == 'L':
         _person_side(fg, p, spec, S)
     elif p.q:
@@ -1009,6 +1011,8 @@ def _person_front(fg, p, spec, S, cara=True):
     amaga = []                                           # els braços que, d'esquena, queden davant del cos
     if quiet and back and not spec.get('estira') and 'pose' not in spec:   # (amb un gest, els braços són on diu el gest)
         amaga = [0, 1] if o.get('junts') else [0] if o.get('agafa') else []
+    elif quiet and back and 'pose' in spec:              # un gest amb les mans davant (`Treballa`): les diu el gest
+        amaga = list(spec.get('amaga', ()))
     for i in amaga:
         _brac_front(fg, p, spec, S, i, hk, ma=False)
     # cames
@@ -1036,7 +1040,7 @@ def _person_front(fg, p, spec, S, cara=True):
     for i in (0, 1):
         if i not in amaga:
             _brac_front(fg, p, spec, S, i, hk)
-    if quiet and not back and o.get('agafa') and not spec.get('estira'):   # l'ombra entre la mà i el braç que agafa
+    if quiet and not back and o.get('agafa') and not spec.get('estira') and 'pose' not in spec:   # l'ombra entre la mà i el braç que agafa
         wx, wy = p.wrist[1]
         for q in range(-3, 4):
             fg.shade(wx - 1.5 + q, wy + 2.6, -1.3, S)

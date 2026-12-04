@@ -245,6 +245,58 @@
     "FaU": {
       "loop": false,
       "frameDuration": 90
+    },
+    "AgafaL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaD": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaU": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaDL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "AgafaUL": {
+      "loop": false,
+      "frameDuration": 100
+    },
+    "FaD": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "FaDL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "FaUL": {
+      "loop": false,
+      "frameDuration": 90
+    },
+    "TreballaL": {
+      "loop": true,
+      "frameDuration": 120
+    },
+    "TreballaD": {
+      "loop": true,
+      "frameDuration": 120
+    },
+    "TreballaU": {
+      "loop": true,
+      "frameDuration": 120
+    },
+    "TreballaDL": {
+      "loop": true,
+      "frameDuration": 120
+    },
+    "TreballaUL": {
+      "loop": true,
+      "frameDuration": 120
     }
   },
   "defaultVerb": "look",

@@ -480,7 +480,26 @@
             {
               "who": "player",
               "text": "sala.fabrica_cambra.reixa.fugir1",
-              "sound": "reixa"
+              "sound": "reixa",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "conducte",
+                  "anim": "entra_conducte"
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "conducte",
+                  "visible": true,
+                  "hold": 1.9
+                }
+              ]
             },
             {
               "who": "player",
@@ -514,7 +533,26 @@
             {
               "who": "player",
               "text": "sala.fabrica_cambra.reixa.entrar1",
-              "sound": "reixa"
+              "sound": "reixa",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "prop": "conducte",
+                  "anim": "entra_conducte"
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "conducte",
+                  "visible": true,
+                  "hold": 1.9
+                }
+              ]
             },
             {
               "who": "player",
@@ -556,7 +594,19 @@
             {
               "who": "player",
               "text": "sala.fabrica_cambra.reixa.llimar1",
-              "sound": "llima"
+              "sound": "llima",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Treballa"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "player",
