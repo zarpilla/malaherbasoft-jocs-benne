@@ -11,6 +11,8 @@ import { Narrative, type StageCue, type Condition, type Effect, type GameContent
 import { installGameLogic } from '@aventura/game/logic';
 import bundle from './content.generated.json';
 import mapping from './mapping.generated.json';
+import guiTexts from './guis.generated.json';
+import { idiomaInicial, recordaIdioma } from './idioma';
 import { resetHistory } from './historial';
 import { installStats } from './estadistiques';
 
@@ -67,9 +69,12 @@ const voicesOn = (() => {
 })();
 
 const voiceStems = new Set(
-  Object.keys(import.meta.glob('../assets/audio/voice/*.{mp3,ogg,wav}', { query: '?url', import: 'default' }))
-    .map((path) => path.slice(path.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '')),
+  Object.keys(import.meta.glob('../assets/audio/voice/**/*.{mp3,ogg,wav}', { query: '?url', import: 'default' }))
+    .map((path) => path.slice(path.indexOf('/voice/') + '/voice/'.length).replace(/\.[^.]+$/, '')),
 );
+
+/** La carpeta de veus de l'idioma actiu: l'arrel per al del joc, i `<idioma>` per als altres (`voice/en/vet123.mp3`). */
+const voiceFolder = () => (narrative.i18n.locale === content.manifest.defaultLocale ? '' : narrative.i18n.locale);
 
 /** El número de veu d'una clau de text: FNV-1a de 32 bits, en decimal (el mateix que calcula tools/veus.py). */
 export function voiceNumber(key: string): string {
@@ -84,8 +89,10 @@ export function voiceNumber(key: string): string {
  */
 function recordedVoiceNumber(benneId: string, key: string | undefined, text: string | undefined): string | null {
   if (!key || !voicesOn || !voiceStems.size) return null;
+  // Només les de l'idioma actiu: una línia que no en té va amb text i prou (no es diu en un idioma i es llegeix en un altre).
+  const carpeta = voiceFolder();
   for (const n of [voiceNumber(key), ...(text === undefined ? [] : [voiceNumber(`${key}|${text}`)])]) {
-    if (voiceStems.has(`${benneId}${n}`)) return n;
+    if (voiceStems.has(`${carpeta ? `${carpeta}/` : ''}${benneId}${n}`)) return n;
   }
   return null;
 }
@@ -277,7 +284,7 @@ const { content, locales, locale, zones } = bundle as unknown as {
   zones: Record<string, string[]>;
 };
 
-export const narrative = new Narrative({ content, locales, locale, world });
+export const narrative = new Narrative({ content, locales, locale: idiomaInicial(content.manifest.locales, locale), world });
 installGameLogic(narrative);
 installStats(narrative, JOC_ID);
 
@@ -956,6 +963,11 @@ export function applyStageNow(cue: StageCue) {
       if (prop.alpha === 0) prop.alpha = 1;
       prop.visible = cue.visible;
     }
+    // Les capes del davant que van amb el decorat (`<id>__<capa>`), com fa `applyHotspotVisibility`: si no, la part de
+    // l'armari obert que tapa el taulell sortiria sense l'armari (Ni un ou, tasca 484).
+    if (cue.visible !== undefined && !(cue.visible === false && cue.fade)) {
+      for (const layer of linkedLayers(room, cue.prop)) layer.visible = cue.visible;
+    }
     if (typeof cue.anim === 'string' && prop.animation !== cue.anim) prop.animation = cue.anim;
     return;
   }
@@ -1317,6 +1329,128 @@ export function prepareSituation(s: Situacio): string {
 export function setLanguage(locale: string) {
   narrative.setLocale(locale);
   applyLocalizedNames();
+  applyLanguage();
+}
+
+// ─── La pantalla d'idiomes (la fa adapters/benne/idioma.ts) ─────────────────
+
+type GuiMostrable = { show(): void; hide(): void };
+const guiMostrable = (id: string) => byId<WithId>(guis, id) as unknown as GuiMostrable | undefined;
+
+/** D'on s'ha obert la pantalla d'idiomes (la portada o Opcions): «Torna» hi torna. */
+let idiomesDes: string | null = null;
+
+/** El botó «Idioma» de la portada o d'Opcions: obre la pantalla d'idiomes (Opcions s'amaga mentrestant). */
+export function obreIdiomes(des: string) {
+  const pantalla = guiMostrable('idiomes');
+  if (!pantalla) return;
+  idiomesDes = des;
+  if (des === 'settings-menu') guiMostrable(des)?.hide();
+  pantalla.show();
+}
+
+/** «Torna» de la pantalla d'idiomes. */
+export function tancaIdiomes() {
+  guiMostrable('idiomes')?.hide();
+  if (idiomesDes === 'settings-menu') guiMostrable(idiomesDes)?.show();
+  idiomesDes = null;
+}
+
+/** Un botó de la pantalla d'idiomes: canvia a aquest idioma i el recorda. */
+export function triaIdioma(codi: string) {
+  if (!content.manifest.locales.includes(codi)) return;
+  if (codi !== narrative.i18n.locale) {
+    recordaIdioma(codi);
+    setLanguage(codi);
+  }
+  pintaIdiomes();
+}
+
+/** Un botó d'idioma (`idioma-<codi>`, i `idioma-<codi>-actual`, el mateix destacat): el codi, i si és el destacat. */
+export const botoIdioma = (id: string): [string, boolean] | null => {
+  const m = /^idioma-([a-z]+)(-actual)?$/.exec(id);
+  return m ? [m[1]!, !!m[2]] : null;
+};
+
+/** A la pantalla d'idiomes, l'idioma d'ara es veu destacat (el botó `-actual`) i els altres, normals. */
+export function pintaIdiomes() {
+  const pantalla = guiPerId('idiomes');
+  if (!pantalla) return;
+  for (const c of Object.values(pantalla.controls) as ({ id: string; visible: boolean } | undefined)[]) {
+    const b = c && botoIdioma(c.id);
+    if (b) c.visible = (b[0] === narrative.i18n.locale) === b[1];
+  }
+}
+
+/**
+ * El nom d'una cosa de la sala, un personatge o un objecte en l'idioma actiu. Els noms que porta Benne
+ * (`description`) són els del sync i, si un script els canvia, queden desats a la partida: amb un altre idioma, es
+ * demanen al contingut. En l'idioma del sync, val el de Benne (`nom`).
+ */
+export function nomLocalitzat(target: InteractionTarget, nom: string): string {
+  if (narrative.i18n.locale === locale) return nom;
+  if (target.kind === 'character') return narrative.characterName(target.id);
+  if (target.kind === 'item') return narrative.itemName(target.id);
+  const key = content.rooms[world.currentRoom() ?? '']?.hotspots?.[target.id]?.name;
+  return key ? narrative.t(key) : nom;
+}
+
+type GuiAmbTextos = { onBuilt(fn: () => Promise<void>): void; controls: Record<string, { id: string; text: string } | undefined> };
+const guiPerId = (id: string) => byId<WithId>(guis, id) as unknown as GuiAmbTextos | undefined;
+
+/** Els textos fixos d'una GUI (menús, portada, opcions) en l'idioma actiu, i el botó de canviar d'idioma. */
+function pintaGui(id: string) {
+  const gui = guiPerId(id);
+  if (!gui) return;
+  const perControl = (guiTexts as unknown as Record<string, Record<string, string>>)[id] ?? {};
+  for (const c of Object.values(gui.controls)) {
+    const key = c && perControl[c.id];
+    if (key && (narrative.i18n.has(key) || narrative.i18n.has(key, narrative.i18n.defaultLocale))) c.text = narrative.t(key);
+    // el botó que obre la pantalla d'idiomes, i a la pantalla, cada idioma amb el seu nom (en aquell idioma)
+    if (c?.id === 'idioma') c.text = narrative.t('ui.idioma.boto');
+    const b = c && botoIdioma(c.id);
+    if (c && b) c.text = locales[b[0]]?.['ui.idioma.nom'] ?? b[0];
+  }
+}
+
+/** Tot el que no es torna a demanar sol: les GUI, el títol de la portada i l'idioma de la pàgina. */
+function applyLanguage() {
+  game.setVoiceFolder(voiceFolder());
+  for (const id of Object.keys(guiTexts)) if (id !== '$comment') pintaGui(id);
+  applyLocalizedArt();
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = narrative.i18n.locale;
+    document.title = narrative.t(content.manifest.title);
+  }
+}
+
+/**
+ * El text dibuixat a l'art de la sala (el títol de la portada, la barra «SOSPITA» del vestíbul): un prop amb una
+ * animació `<etiqueta>_<idioma>` (p. ex. `titol_en`) la fa servir en aquell idioma, i la seva en els altres.
+ * Només toca els props que tenen alguna variant d'idioma.
+ */
+export function applyLocalizedArt() {
+  const room = world.currentRoom();
+  if (!room || content.manifest.locales.length < 2) return;
+  const file = roomFiles.find((r) => r.id === toBenne('rooms', room));
+  const variants = new Set(content.manifest.locales.map((l) => `_${l}`));
+  for (const p of (file?.props ?? []) as { id: string; tag?: string; animations?: object }[]) {
+    const animacions = Object.keys(p.animations ?? {});
+    const base = p.tag ?? p.id;
+    if (!animacions.some((a) => a.startsWith(`${base}_`) && variants.has(a.slice(base.length)))) continue;
+    const prop = roomProp(room, p.id);
+    const tag = `${base}_${narrative.i18n.locale}`;
+    if (prop) prop.animation = animacions.includes(tag) ? tag : base;
+  }
+}
+
+if (content.manifest.locales.length > 1) {
+  game.setVoiceFolder(voiceFolder());
+  for (const id of Object.keys(guiTexts)) if (id !== '$comment') guiPerId(id)?.onBuilt(async () => pintaGui(id));
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = narrative.i18n.locale;
+    document.title = narrative.t(content.manifest.title);
+  }
 }
 
 // ─── Provar els finals (`?final=` a l'adreça, només en desenvolupament) ──────
