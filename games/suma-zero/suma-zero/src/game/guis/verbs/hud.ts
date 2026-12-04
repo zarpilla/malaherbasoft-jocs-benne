@@ -22,7 +22,7 @@ import {
   botoEsPista, botoPistaMixt, clickablePrompt, fromBenne, isClickableCutscene, narrative, nomLocalitzat, switchButtonWanted,
   targetFromBenne,
 } from '../../narrative/narrative';
-import { accions, esSortida, queFaElToc, verbAmbObjecte } from '../../narrative/accions';
+import { accions, esSortida, objecteSol, queFaElToc, queFaElTocObjecte, verbAmbObjecte } from '../../narrative/accions';
 import { esDit, ofertaActual, openMenu } from '../../narrative/tactil';
 import { esquerreMira } from '../../narrative/preferencies';
 import {
@@ -222,8 +222,8 @@ export function refreshLine() {
   }
   const icones = controlsBotons();
   // sense els ratolinets al HUD (un joc que encara no els té), amb paraules
-  const apagat = botons ? (icones ? botons.mira : botons.text) : verb;
-  const segon = botons && icones ? botons.fa : '';
+  const apagat = botons ? (icones ? botons.esq : botons.text) : verb;
+  const segon = botons && icones ? botons.dret : '';
   if (verbLineText.text !== text) verbLineText.text = text;
   if (verbLineVerb.text !== apagat) verbLineVerb.text = apagat;
   if (icones) {
@@ -300,22 +300,36 @@ function tx(clau: string, def: string): string {
 }
 
 /**
- * Amb el ratolí i els botons per defecte (l'esquerre mira, el dret fa), sobre una cosa amb alguna acció: què fa cada
- * botó: «mira» i «obre» (o «tria», si n'hi ha més d'una), per posar al costat dels ratolinets; i `text`, el mateix amb
- * paraules («esquerre mira · dret obre») per als jocs sense ratolinets. Sense acció, o a les sortides (el clic hi va i
- * la frase ja ho diu), `null`.
+ * Amb el ratolí i els botons per defecte (l'esquerre mira, el dret fa), què fa cada botó sobre la cosa de sota, per
+ * posar al costat dels ratolinets: a la sala, sobre una cosa amb alguna acció, «mira» i «obre» (o «tria», si n'hi ha
+ * més d'una); a l'inventari, sempre (també «mira» sola). I `text`, el mateix amb paraules («esquerre mira · dret
+ * obre») per als jocs sense ratolinets. Sense acció a la sala, o a les sortides (el clic hi va i la frase ja ho diu),
+ * `null`.
  */
-function pistaBotons(): { mira: string; fa: string; text: string } | null {
+function pistaBotons(): { esq: string; dret: string; text: string } | null {
   const hover = pointer.hover;
   if (esDit() || !esquerreMira() || cartaOberta()) return null;
-  if (!hover?.kind || !hover.id || hover.kind === 'item') return null;
+  if (!hover?.kind || !hover.id) return null;
   const target = targetFromBenne(hover.kind, hover.id);
-  if (esSortida(narrative, target)) return null;
-  const totes = accions(narrative, target);
-  if (totes.length === 0) return null;
   const mira = narrative.t('ui.accio.look').toLowerCase();
-  const fa = totes.length === 1 ? narrative.t(`ui.accio.${totes[0]!.verb}`).toLowerCase() : tx('ui.botons.tria', 'tria');
-  return { mira, fa, text: `${tx('ui.botons.esquerre', 'esquerre')} ${mira}  ·  ${tx('ui.botons.dret', 'dret')} ${fa}` };
+  const tria = tx('ui.botons.tria', 'tria');
+  const verbDe = (v: string) => narrative.t(`ui.accio.${v}`).toLowerCase();
+  let esq: string;
+  let dret: string;
+  if (hover.kind === 'item') {
+    // Els botons, com els fa tactil.script.ts: el dret, `queFaElTocObjecte` (l'acció, el menú o mirar); l'esquerre
+    // mira els objectes que es fan servir sols, i els altres els pren a la mà (el motor, amb el verb `toca`).
+    const toc = queFaElTocObjecte(narrative, target);
+    dret = toc.fa === 'accio' ? verbDe(toc.verb) : toc.fa === 'menu' ? tria : mira;
+    esq = objecteSol(narrative.content, target.id) ? mira : tx('ui.botons.usa', 'usa');
+  } else {
+    if (esSortida(narrative, target)) return null;
+    const totes = accions(narrative, target);
+    if (totes.length === 0) return null;
+    esq = mira;
+    dret = totes.length === 1 ? verbDe(totes[0]!.verb) : tria;
+  }
+  return { esq, dret, text: `${tx('ui.botons.esquerre', 'esquerre')} ${esq}  ·  ${tx('ui.botons.dret', 'dret')} ${dret}` };
 }
 
 /** L'oferta del dit (`ofertaActual`, tactil.ts) com a [apagat, nom], o `null` si no n'hi ha o ja no és a la vista. */
