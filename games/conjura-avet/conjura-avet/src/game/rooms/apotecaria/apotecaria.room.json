@@ -447,7 +447,7 @@
       "id": "morter",
       "active": true,
       "description": "el morter",
-      "zIndex": 10,
+      "zIndex": 9,
       "points": [
         {
           "x": 454,
@@ -479,7 +479,7 @@
       "id": "taula",
       "active": true,
       "description": "la taula",
-      "zIndex": 11,
+      "zIndex": 9,
       "points": [
         {
           "x": 252,

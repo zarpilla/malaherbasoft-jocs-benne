@@ -421,7 +421,7 @@
       "id": "finestra",
       "active": true,
       "description": "la finestra",
-      "zIndex": 10,
+      "zIndex": 9,
       "points": [
         {
           "x": 46,
@@ -453,7 +453,7 @@
       "id": "porta_capitular",
       "active": true,
       "description": "la sortida a l'scriptorium",
-      "zIndex": 11,
+      "zIndex": 9,
       "points": [
         {
           "x": 0,
