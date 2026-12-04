@@ -54,6 +54,10 @@ SENSORS = (527, 557, 587)                          # x del mig de cada columna
 SENS_BASE, SENS_TOP, SENS_W = 206, 112, 13        # (mig ample)
 ALTAVEU = (498, 186)                               # el peu de la caixa (damunt l'escenari, a la dreta)
 CASETA = (548, 21)                                 # la caseta de paper: el mig de la base, damunt el marc de la pantalla
+# La bastida de la pantalla (tasca 419: que es vegi que s'hi pot pujar): dues torres de tubs sota la pantalla, de l'escenari
+# fins a dalt, amb travessers horitzontals (els graons per on s'enfila la Vet) i una diagonal a cada pis.
+BASTIDA = (392, 552)                               # x del mig de cada torre
+BASTIDA_MIG, BASTIDA_DALT, BASTIDA_PEU, BASTIDA_PIS = 10, 112, 178, 9    # mig ample, d'on a on, i d'un travesser a l'altre
 
 
 # ─── Cel i bosc ──────────────────────────────────────────────────────────────
@@ -271,12 +275,7 @@ def faristol(cv):
 def pantalla(cv):
     """La pantalla gegant, sobre una bastida d'acer: «BOSC 2.0» i el lema."""
     x0, x1, y0, y1 = 384, 560, 24, 112
-    # la bastida (darrere i les potes, fins a l'escenari)
-    for x in (x0 + 8, x1 - 8):
-        for k in (-3, 3):
-            cv.rect(x + k, y1, x + k, 178, STEEL, 4.6 - (k > 0), lit=0.3)
-        for y in range(y1, 178, 10):
-            cv.line(x - 3, y, x + 3, y + 10, STEEL, 3.6, lit=0.3)
+    bastida(cv)
     cv.rect(x0 - 3, y0 - 3, x1 + 3, y1 + 3, STEEL, lambda x, y: 3.0 + (1.0 if y < y0 else 0), lit=0.3)
     # la pantalla: píxels de LED, fosca, amb un degradat verd
     for y in range(y0, y1 + 1):
@@ -306,6 +305,30 @@ def pantalla(cv):
         cv.rect(x, 50, x + 8, 72, IRONK, 1.8, lit=0.2)
         cv.disc(x + 4, 58, 2.6, 2.6, IRONK, 0.8, lit=0)
         cv.disc(x + 4, 67, 2, 2, IRONK, 0.8, lit=0)
+
+
+def bastida_travessers(cv, cx):
+    """Els travessers d'una torre de la bastida (els tubs horitzontals, amb les brides fosques als muntants): són al
+    davant, i també tapen la Vet quan s'hi enfila (zona_mati)."""
+    m = BASTIDA_MIG
+    for y in range(BASTIDA_DALT + BASTIDA_PIS, BASTIDA_PEU, BASTIDA_PIS):
+        cv.rect(cx - m, y, cx + m, y, STEEL, lambda xx, yy: 4.4 - abs(xx - cx) * 0.04, lit=0.3)
+        cv.rect(cx - m, y + 1, cx + m, y + 1, STEEL, 1.6, lit=0.3)                           # l'ombra del tub
+        for x in (cx - m, cx + m):
+            cv.rect(x - 1, y - 1, x, y + 1, IRONK, 2.2, lit=0.3)                               # la brida
+
+
+def bastida(cv):
+    """La bastida d'acer de sota la pantalla: dues torres de tubs que s'aguanten damunt l'escenari."""
+    m = BASTIDA_MIG
+    for cx in BASTIDA:
+        for i, y in enumerate(range(BASTIDA_DALT, BASTIDA_PEU - BASTIDA_PIS + 1, BASTIDA_PIS)):   # les diagonals
+            a, b = (cx - m, cx + m) if i % 2 == 0 else (cx + m, cx - m)
+            cv.line(a, y, b, y + BASTIDA_PIS, STEEL, 2.8, lit=0.3)
+        for x in (cx - m, cx + m):                                                             # els muntants
+            cv.rect(x - 1, BASTIDA_DALT, x, BASTIDA_PEU, STEEL, lambda xx, yy, x=x: 4.8 if xx == x - 1 else 3.2, lit=0.3)
+            cv.rect(x - 2, BASTIDA_PEU - 1, x + 1, BASTIDA_PEU, IRONK, 2.0, lit=0.3)            # la placa del peu
+        bastida_travessers(cv, cx)
 
 
 def _lectura(cv, x, y, linies, col, glow):
@@ -464,22 +487,30 @@ def branques(cv):
     arrel(cv, (20, 58), (70, 48), (150, 56), 5, 2, base=3.0, seed=61, lit=0.5, moss=True)
 
 
+CASETA_H = 15                                      # l'alçada de la caseta (419: amb 10 px, de lluny no es veia què era)
+
+
 def caseta_paper(cv):
     """La caseta de paper (el fullet de NaturaPlus doblegat en tres), dalt de la pantalla: blanca, amb la fulla verda
     fluor del logotip a fora, i a la porta, fosca, una cresta de fada que treu el cap."""
     cx, by = CASETA
-    for yy in range(by - 10, by + 1):
-        half = (yy - (by - 10)) * 0.9
+    h = CASETA_H
+    for yy in range(by - h, by + 1):
+        half = (yy - (by - h)) * 0.8
         for xx in range(int(cx - half), int(cx + half) + 1):
             esquerra = xx < cx
-            cv.put(xx, yy, PLASTIC, (5.2 if esquerra else 4.0) - (yy - by + 10) * 0.08, lit=0.4)
-    for yy in range(by - 10, by + 1):                                                           # el plec del mig
+            cv.put(xx, yy, PLASTIC, (5.2 if esquerra else 4.0) - (yy - by + h) * 0.06, lit=0.4)
+    for yy in range(by - h, by + 1):                                                            # el plec del mig
         cv.put(cx, yy, PLASTIC, 2.8, lit=0.4)
-    cv.disc(cx - 4, by - 4, 1.6, 1.4, NEON, 3.6, lit=0)                                         # el logotip
-    cv.rect(cx + 2, by - 4, cx + 4, by, IRONK, 0.8, lit=0)                                      # la porta
-    cv.flat(cx + 3, by - 5, (200, 210, 140))                                                    # una cresta de fada
-    cv.flat(cx + 3, by - 6, (230, 236, 170))
-    ombra(cv, cx + 3, by + 1, 9, 1, k=0.5)
+    for xx in range(int(cx - h * 0.8), int(cx + h * 0.8) + 1):                                  # el doblec de baix
+        cv.put(xx, by, PLASTIC, 3.0, lit=0.4)
+    cv.disc(cx - 5, by - 5, 2.2, 2.0, NEON, 3.6, lit=0)                                         # el logotip
+    cv.flat(cx - 5, by - 2, (60, 120, 40))                                                      # (la tija)
+    cv.rect(cx + 2, by - 6, cx + 5, by - 1, IRONK, 0.8, lit=0)                                  # la porta
+    cv.flat(cx + 3, by - 7, (200, 210, 140))                                                    # una cresta de fada
+    cv.flat(cx + 4, by - 7, (230, 236, 170))
+    cv.flat(cx + 3, by - 8, (230, 236, 170))
+    ombra(cv, cx + 3, by + 1, 12, 1, k=0.5)
 
 
 # ─── Primer pla ──────────────────────────────────────────────────────────────

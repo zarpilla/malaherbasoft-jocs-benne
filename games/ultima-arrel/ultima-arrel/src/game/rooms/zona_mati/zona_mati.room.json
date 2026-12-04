@@ -66,19 +66,19 @@
       "zIndex": 0,
       "points": [
         {
-          "x": 382,
+          "x": 381,
           "y": 112
         },
         {
-          "x": 402,
+          "x": 403,
           "y": 112
         },
         {
-          "x": 402,
+          "x": 403,
           "y": 180
         },
         {
-          "x": 382,
+          "x": 381,
           "y": 180
         }
       ],
@@ -454,6 +454,25 @@
       "tag": "caseta_paper",
       "animations": {
         "caseta_paper": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "vet_enfila",
+      "tag": "vet_enfila",
+      "animations": {
+        "vet_enfila": {},
+        "vet_puja": {
+          "loop": false,
+          "frameDuration": 110
+        },
+        "vet_baixa": {
+          "loop": false,
+          "frameDuration": 110
+        }
       },
       "zIndex": 4,
       "visible": false,

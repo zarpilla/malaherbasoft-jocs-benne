@@ -10,9 +10,14 @@ formigonera), però encara sense el públic:
     convèncer la Txell); el decorat `camera_espatlla` és el de la presentació: la càmera a l'espatlla, sense trípode;
   - a l'esquerra, l'àvia munta la **parada de melmelada**: una taula de taulons amb pots i un rètol;
   - el decorat `caseta_paper`: la caseta de paper que la Vet fa amb el fullet del Kit del Petit Guardabosc, dalt de
-    tot de la pantalla, just a sobre dels sensors (l'amagatall de les fades).
+    tot de la pantalla, just a sobre dels sensors (l'amagatall de les fades);
+  - el decorat `vet_enfila` (tasca 419), amb dues animacions: `vet_puja`, la Vet que puja a l'escenari, s'enfila per la
+    torre de l'esquerra de la bastida, desapareix darrere la pantalla i treu el cap per dalt per deixar-hi la caseta; i
+    `vet_baixa`, el mateix al revés. Mentrestant, la Vet de debò és amagada (game/data/rooms/zona_mati.json).
 """
 import functools
+
+from PIL import Image
 
 from hd.pix import Canvas
 import hd640.rooms.zona_zero as Z
@@ -124,9 +129,132 @@ def _decorat(**estat):
     return draw
 
 
-PROPS = {'camera_espatlla': _decorat(espatlla=True), 'caseta_paper': _decorat(caseta=True)}
+# ─── La Vet s'enfila per la bastida (tasca 419) ─────────────────────────────
 
-ANIMS = {'formigonera': Z.ANIMS['formigonera']}
+ENFILA_MS = 110
+ENFILA_X = Z.BASTIDA[0]                            # la torre de l'esquerra, la de l'arribada (`bastida`, a sota)
+ENFILA_TERRA = 220                                 # els peus, al punt d'arribada de la bastida
+ENFILA_ESCENARI = 186                              # els peus, dalt l'escenari, davant la torre
+ENFILA_CAP = 530                                   # on treu el cap per dalt la pantalla, a l'esquerra de la caseta
+ENFILA_CAP_Y = 51                                  # (els peus, darrere la pantalla: el cap i les espatlles en surten)
+PANTALLA_RECT = (381, 21, 563, 115)                # la pantalla amb el marc: el que hi ha darrere no es veu
+LLUM_VET = (0.86, 0.80, 0.72)                      # la llum de la sala sobre els personatges (characterLights), a ull
+
+
+def _escala(y):
+    """L'escala dels personatges als peus `y` (com les regions de zona_zero: a terra, la perspectiva; dalt
+    l'escenari i més amunt, la de l'escenari)."""
+    if y < 198:
+        return round(0.57 * Z.K_FULLS, 3)
+    lo, hi = Z.ESCALA
+    return lo + (hi - lo) * min(1.0, (y - 198) / 61)
+
+
+@functools.lru_cache(maxsize=None)
+def _vet_poses():
+    """Les postures de la Vet d'esquena (de draw_characters): caminar, quieta, estirar el braç (`Agafa`), i enfilar-se
+    (el braç de l'Agafa estirat, una vegada el dret i una l'esquerre, amb les cames de caminar)."""
+    import draw_characters as D
+    from hd import arrel as A
+    spec, gestos = D.amb_pesos('vet', A.VET)
+    tags = dict(D.person_tags(spec, amb_agafa=True, gestos=gestos))
+    cintura = 74                                   # (al full de 49×95: d'aquí avall, les cames)
+    enfila = []
+    for i in range(4):
+        dalt = tags['AgafaU'][2] if i % 2 == 0 else tags['AgafaU'][2].transpose(Image.FLIP_LEFT_RIGHT)
+        img = tags['WalkU'][(i * 3) % 6].copy()
+        img.paste((0, 0, 0, 0), (0, 0, img.width, cintura))
+        img.alpha_composite(dalt.crop((0, 0, img.width, cintura)), (0, 0))
+        enfila.append(img)
+    return {'walk': tags['WalkU'], 'idle': tags['IdleU'], 'agafa': tags['AgafaU'], 'enfila': enfila}
+
+
+def _vet(img, pose, k, x, y):
+    """Posa la Vet (`pose`, fotograma `k`) amb els peus a (x, y), a l'escala de la sala i amb la llum dels personatges."""
+    import draw_characters as D
+    src = _vet_poses()[pose][k % len(_vet_poses()[pose])]
+    e = _escala(y)
+    spr = src.resize((max(1, round(src.width * e)), max(1, round(src.height * e))), Image.NEAREST)
+    r, g, b, a = spr.split()
+    spr = Image.merge('RGBA', (r.point(lambda v: v * LLUM_VET[0]), g.point(lambda v: v * LLUM_VET[1]),
+                               b.point(lambda v: v * LLUM_VET[2]), a))
+    fx, fy = D.PERSONA_FEET
+    capa = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    capa.alpha_composite(spr, (round(x - fx * e), round(y - fy * e)))
+    px = capa.load()
+    x0, y0, x1, y1 = PANTALLA_RECT                 # darrere la pantalla, no es veu
+    for yy in range(y0, y1 + 1):
+        for xx in range(x0, x1 + 1):
+            px[xx, yy] = (0, 0, 0, 0)
+    img.alpha_composite(capa)
+
+
+def _passos_puja():
+    """(pose, fotograma, x, y, on) de cada fotograma de la pujada. `on`: 'davant' (davant la torre), 'torre' (dins: els
+    travessers la tapen), 'amagada', o 'caseta' (la caseta ja hi és)."""
+    out = []
+    for i, y in enumerate((216, 211, 206, 202)):                                    # cap a l'escenari
+        out.append(('walk', i + 1, ENFILA_X, y, 'davant'))
+    out += [('idle', 0, ENFILA_X, 194, 'davant'), ('idle', 0, ENFILA_X, ENFILA_ESCENARI, 'davant')]   # hi puja d'un salt
+    for i, y in enumerate(range(ENFILA_ESCENARI - 5, 112, -5)):                     # s'enfila, tub a tub
+        out.append(('enfila', i // 2, ENFILA_X, y, 'torre'))
+    out += [(None, 0, 0, 0, 'amagada')] * 3                                         # darrere la pantalla, cap a la dreta
+    for y in (66, 60, 55, ENFILA_CAP_Y):                                            # treu el cap per dalt
+        out.append(('idle', 0, ENFILA_CAP, y, 'amagada'))
+    out += [('agafa', 0, ENFILA_CAP, ENFILA_CAP_Y, 'amagada'), ('agafa', 1, ENFILA_CAP, ENFILA_CAP_Y, 'amagada'),
+            ('agafa', 2, ENFILA_CAP, ENFILA_CAP_Y, 'caseta'), ('agafa', 2, ENFILA_CAP, ENFILA_CAP_Y, 'caseta'),
+            ('agafa', 3, ENFILA_CAP, ENFILA_CAP_Y, 'caseta'), ('agafa', 4, ENFILA_CAP, ENFILA_CAP_Y, 'caseta'),
+            ('idle', 0, ENFILA_CAP, ENFILA_CAP_Y, 'caseta')]
+    return out
+
+
+def _passos_baixa():
+    """La baixada: amaga el cap, i després la pujada al revés (de cara a la torre, com es baixa una escala)."""
+    out = [('idle', 0, ENFILA_CAP, y, 'caseta') for y in (56, 61, 66)] + [(None, 0, 0, 0, 'caseta')] * 2
+    for pose, k, x, y, on in reversed(_passos_puja()):
+        if on == 'torre' or on == 'davant':
+            out.append((pose, k, x, y, on))
+    return out + [('idle', 0, ENFILA_X, ENFILA_TERRA, 'davant')]
+
+
+def _frame_enfila(pas):
+    pose, k, x, y, on = pas
+    base = _base()
+    img = base.copy()
+    cv = Canvas(W, H, light=LIGHT, img=img)
+    if on == 'caseta':
+        Z.caseta_paper(cv)
+    if pose is not None:
+        _vet(cv.img, pose, k, x, y)
+        cv.P = cv.img.load()
+    if on == 'torre':
+        Z.bastida_travessers(cv, ENFILA_X)
+    d = diferencia(cv.img, base)
+    m = mascara(_render()[1])                      # el primer pla, a part
+    a = d.load()
+    for yy in range(H):
+        for xx in range(W):
+            if m(xx, yy):
+                a[xx, yy] = (0, 0, 0, 0)
+    return d
+
+
+def _frames(passos):
+    return lambda: [_frame_enfila(p) for p in passos()]
+
+
+def vet_enfila(cv):
+    """El decorat quiet (el que es veu sense animació): la Vet amb el cap per damunt la pantalla, al costat de la caseta."""
+    cv.img.alpha_composite(_frame_enfila(_passos_puja()[-1]))
+    cv.P = cv.img.load()
+
+
+PROPS = {'camera_espatlla': _decorat(espatlla=True), 'caseta_paper': _decorat(caseta=True), 'vet_enfila': vet_enfila}
+
+ANIMS = {'formigonera': Z.ANIMS['formigonera'],
+         'vet_puja': {'frames': _frames(_passos_puja), 'frameDuration': ENFILA_MS, 'loop': False, 'prop': 'vet_enfila'},
+         'vet_baixa': {'frames': _frames(_passos_baixa), 'frameDuration': ENFILA_MS, 'loop': False,
+                       'prop': 'vet_enfila'}}
 
 FRONT = [{'id': 'davant', 'mask': lambda x, y: mascara(_render()[1])(x, y), 'baseline': 999, 'zIndex': 22}]
 
@@ -134,7 +262,8 @@ FRONT = [{'id': 'davant', 'mask': lambda x, y: mascara(_render()[1])(x, y), 'bas
 # ─── Geometria ───────────────────────────────────────────────────────────────
 
 _things = {k: v for k, v in Z.GEOMETRIA['things'].items() if k != 'public'}
-_things['bastida'] = {'rect': (382, 112, 402, 180), 'walk': (392, 220)}
+_things['bastida'] = {'rect': (ENFILA_X - Z.BASTIDA_MIG - 1, Z.BASTIDA_DALT, ENFILA_X + Z.BASTIDA_MIG + 1, Z.BASTIDA_PEU + 2),
+                      'walk': (ENFILA_X, ENFILA_TERRA)}
 _things['parada'] = {'rect': (66, 160, 126, 204), 'walk': (100, 240)}
 # el càmera de la TV i el trípode (amb el rètol «TV7»), a la dreta de la Txell (que fa guàrdia davant del primer sensor)
 _things['camera'] = {'rect': (578, 150, 634, 248), 'walk': (556, 244)}     # la Vet s'hi posa davant, entre la Txell i el trípode

@@ -183,12 +183,20 @@
               "stage": [
                 {
                   "who": "player",
-                  "visible": false,
-                  "hold": 0.4
+                  "walk": "bastida"
                 },
                 {
-                  "prop": "caseta_paper",
-                  "visible": true
+                  "who": "player",
+                  "face": "U"
+                },
+                {
+                  "who": "player",
+                  "visible": false
+                },
+                {
+                  "prop": "vet_enfila",
+                  "visible": true,
+                  "anim": "vet_puja"
                 }
               ]
             },
@@ -196,6 +204,19 @@
               "who": "urtica",
               "text": "sala.zona_mati.bastida.3",
               "stage": [
+                {
+                  "prop": "caseta_paper",
+                  "visible": true
+                },
+                {
+                  "prop": "vet_enfila",
+                  "anim": "vet_baixa",
+                  "hold": 2.9
+                },
+                {
+                  "prop": "vet_enfila",
+                  "visible": false
+                },
                 {
                   "who": "player",
                   "visible": true
