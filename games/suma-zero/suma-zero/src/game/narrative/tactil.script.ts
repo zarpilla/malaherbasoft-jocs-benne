@@ -10,7 +10,7 @@ import type { FallbackTarget } from '@benne/script';
 import { fromBenne, narrative, nomLocalitzat, targetFromBenne } from './narrative';
 import { performInteraction } from './narrative.script';
 import { accions, esSortida, marcaMirat, potAnarALaMa, queFaElToc, verbAmbObjecte } from './accions';
-import { MENU, esClicDret, esDit, label, openMenu, setMenu, type Opcio } from './tactil';
+import { MENU, esClicDret, esDit, label, openMenu, setMenu, setOferta, type Opcio } from './tactil';
 import { esquerreMira } from './preferencies';
 
 /** Fa el que vol dir un clic de la interfície tàctil (vegeu tactil.ts). */
@@ -47,6 +47,16 @@ function fesElToc(target: FallbackTarget) {
     return;
   }
   doVerb(toc.fa === 'mira' ? 'look' : toc.verb, target);
+  // Amb el dit, el primer toc ha mirat: la frase de sota ofereix el que farà el toc següent (hud.ts).
+  if (toc.fa === 'mira' && esDit()) {
+    const despres = queFaElToc(narrative, targetFromBenne(target.kind, target.id), undefined, { mirarPrimer: true });
+    if (despres.fa !== 'mira') {
+      setOferta({
+        kind: target.kind, id: target.id, name: target.name ?? '', room: narrative.world.currentRoom() ?? null,
+        verb: despres.fa === 'accio' ? despres.verb : null,
+      });
+    }
+  }
 }
 
 /** Fa un verb sobre una cosa (si és mirar, apunta que ja s'ha mirat). */

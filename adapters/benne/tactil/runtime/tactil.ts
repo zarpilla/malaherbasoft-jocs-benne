@@ -51,6 +51,8 @@ let empassaFins = 0;
 if (typeof window !== 'undefined') {
   window.addEventListener('pointerdown', (e) => {
     darrera = { dit: e.pointerType !== 'mouse', boto: e.button };
+    // qualsevol toc nou treu l'oferta del toc anterior (si torna a mirar una cosa, en surt una de nova)
+    oferta = null;
     premut = true;
     if (e.button === 0) prement = true;
   }, true);
@@ -64,6 +66,26 @@ if (typeof window !== 'undefined') {
   };
   window.addEventListener('pointerup', aixeca, true);
   window.addEventListener('pointercancel', aixeca, true);
+}
+
+// ─── L'oferta: després de mirar amb el dit, què faria un altre toc ─────────
+
+export interface Oferta {
+  kind: FallbackTarget['kind'];
+  id: string;
+  /** El nom de la cosa (el de Benne: hud.ts el localitza). */
+  name: string;
+  /** La sala on era. */
+  room: string | null;
+  /** El verb que faria el toc següent, o `null` si obriria el menú (n'hi ha més d'una). */
+  verb: string | null;
+}
+
+let oferta: Oferta | null = null;
+/** L'oferta d'ara (la llegeix hud.ts per a la frase), o `null`. */
+export const ofertaActual = () => oferta;
+export function setOferta(o: Oferta | null) {
+  oferta = o;
 }
 
 /** Si aquest clic d'un botó del menú és, de fet, el dit que s'aixeca després d'obrir-lo (s'ha d'ignorar). */

@@ -3,7 +3,7 @@
 import { game, onUpdate, pointer } from '@benne/script';
 import { guis } from '@game';
 import { gui, bossaBtn, canviaBtn, menuBtn, puntsBtn, puntsPetitBtn } from './verbs.ids';
-import { isTrayOpen, layoutHud, modeTauler, refreshLine, showTray } from './hud';
+import { clauOferta, isTrayOpen, layoutHud, modeTauler, refreshLine, showTray } from './hud';
 import { sayHint, switchProtagonist } from '../../narrative/narrative.script';
 import { botoEsPista } from '../../narrative/narrative';
 
@@ -25,4 +25,13 @@ pointer.onContextChange(() => {
   if (pointer.item && isTrayOpen() && !modeTauler()) showTray(false)
 })
 
-onUpdate(() => layoutHud())
+let ultimaOferta = ''
+onUpdate(() => {
+  layoutHud()
+  // l'oferta del dit (després de mirar) apareix o se'n va sense que el punter canviï de context
+  const clau = clauOferta()
+  if (clau !== ultimaOferta) {
+    ultimaOferta = clau
+    refreshLine()
+  }
+})
