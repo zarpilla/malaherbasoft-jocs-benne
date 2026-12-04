@@ -1013,7 +1013,7 @@ def llanca(fg, p, spec, i):
         w = p.wrist[1]
         x = w[0] + 0.2
     top = max(0.6, 0.4 + (w[1] - 50.5) * 0.6)
-    fg.limb((x, top + 5.0), (x, w[1] + 14.0), 0.7, 0.7, FUSTA, 2.8, cont=(0.0, 0.5))
+    fg.limb((x, top + 5.0), (x, w[1] + 29.5), 0.7, 0.7, FUSTA, 2.8, cont=(0.0, 0.5))    # (gairebé a terra, quiet)
     fg.poly([(x, top - 1.0), (x + 1.4, top + 2.6), (x + 0.8, top + 5.4), (x - 0.8, top + 5.4), (x - 1.4, top + 2.6)],
             ACER, 3.2, amp=0.8, cont=(0.0, 0.6))
     fg.ell(x, w[1] + 2.0, 2.1, 2.3, spec['skin'], 2.6 - 0.4 * (p.f == 'U'), amp=1.2)
