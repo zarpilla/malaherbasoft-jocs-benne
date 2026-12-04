@@ -1441,6 +1441,11 @@ function pintaGui(id: string) {
   }
 }
 
+/** El títol de la pestanya en l'idioma triat, amb on és, com el posa el vite.config a l'index.html: «Verne Water - malaherbasoft.cat». */
+function titolPestanya() {
+  return `${narrative.t(content.manifest.title)} - malaherbasoft.cat`;
+}
+
 /** Tot el que no es torna a demanar sol: les GUI, el títol de la portada i l'idioma de la pàgina. */
 function applyLanguage() {
   game.setVoiceFolder(voiceFolder());
@@ -1448,7 +1453,7 @@ function applyLanguage() {
   applyLocalizedArt();
   if (typeof document !== 'undefined') {
     document.documentElement.lang = narrative.i18n.locale;
-    document.title = narrative.t(content.manifest.title);
+    document.title = titolPestanya();
   }
 }
 
@@ -1477,7 +1482,7 @@ if (content.manifest.locales.length > 1) {
   for (const id of Object.keys(guiTexts)) if (id !== '$comment') guiPerId(id)?.onBuilt(async () => pintaGui(id));
   if (typeof document !== 'undefined') {
     document.documentElement.lang = narrative.i18n.locale;
-    document.title = narrative.t(content.manifest.title);
+    document.title = titolPestanya();
   }
 }
 
