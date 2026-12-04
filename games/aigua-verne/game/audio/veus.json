@@ -669,7 +669,7 @@
   ],
   "idiomes": {
     "en": {
-      "$comment": "Veus en anglès (Verne Water). Textos revisats tres cops i definitius el 2026-12-04 (guio/glossari-en.md). Iri, Vet i narrador: les veus EN de Suma Zero (són les mateixes germanes). La resta, dissenyades el 2026-12-04 (veus-descripcions.json → en). Kessel i Pell encara no hi són (compte ple): fins que s'hi afegeixin, graveu amb --qui sense elles, o farien servir la veu catalana, que ja no existeix.",
+      "$comment": "Veus en anglès (Verne Water). Textos revisats tres cops i definitius el 2026-12-04 (guio/glossari-en.md). Narrador: el EN de Suma Zero. Iri i Vet (pròpies, com en català) i la resta, dissenyades el 2026-12-04 (veus-descripcions.json → en). Kessel i Pell encara no hi són (compte ple): fins que s'hi afegeixin, graveu amb --qui sense elles, o farien servir la veu catalana, que ja no existeix.",
       "validat": true,
       "language": "en",
       "fora_del_joc": [
@@ -677,8 +677,8 @@
         "ui.pista."
       ],
       "voices": {
-        "iri": "eBygDjNxdOV32HX399jn",
-        "vet": "RiRRpRDxi9e09xsTA3qM",
+        "iri": "ypAxMjRVpiUJtOcfQlay",
+        "vet": "dqAZ7IHPsnoH1kM0viRB",
         "narrator": "buOphJ2UevzkPEON5x7z",
         "verne": "QXF7WzkcQjnXtvFu2HID",
         "capitana": "s01SlemXbK8fxLqmZYHs",

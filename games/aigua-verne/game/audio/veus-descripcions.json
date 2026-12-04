@@ -321,6 +321,34 @@
     "model": "eleven_ttv_v3",
     "text": "Security is at the loading dock, sir. There's a tanker that says it's lost its brakes. On Ferrum they say if it goes up any more, they'll go on strike. Yes, sir. Two credits. Right away, sir."
    }
+  },
+  "iri": {
+   "voice_id": "ypAxMjRVpiUJtOcfQlay",
+   "name": "Aigua Verne EN · Iri",
+   "description": "A 29-year-old woman, a cynical, quick-witted freighter pilot in a retro space comedy: a fast talker who haggles over everything, dry humour, confident and a bit cocky, slightly raspy mid-pitched voice, with a modern London accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "A farm on Terra Two. I've got the deeds right here. Grandad sold the well for a tractor. The one in the barn, that's never started. I'll teach you to fly. For free. But from now on, you tell the Magnate what I tell you. ...There was a dress at the Ferrum union hall. Hideous... Perfect. A question for the Bank: do you accept souls as collateral? I'd give it away. But only to people I like. Just in case. [sighs] The kids on the picket have three water jugs between forty of them. This is the case. Not worth the trip. Bad customer.",
+    "triada": "proposta 2 de 3",
+    "data": "2026-12-04"
+   }
+  },
+  "vet": {
+   "voice_id": "dqAZ7IHPsnoH1kM0viRB",
+   "name": "Aigua Verne EN · Vet",
+   "description": "A 31-year-old woman, a practical, calm spaceship engineer who fixes anything with three screws and patience: unhurried, deadpan, few words, quietly stubborn, warm low-mid voice, keeps everything just in case, with a modern London accent. She is the older sister of a fast-talking London pilot. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
+   "voice_design": {
+    "model": "eleven_ttv_v3",
+    "text": "A well for a tractor that won't start. We got done twice. Iri. We've got a mechanic who wants to be a pilot. And a problem. He's all yours. Requirements: twenty-four hours, zero strikes, zero water. No human being passes that quality control. Invitation or no invitation, the palace won't let a gnat dock. And the Canteen is a very big gnat. Rosa's dress is too big for you: I'll take it in with the needle from my drawer. The tomato plant's drinking now. Drop by drop. The last barrel. It's ours. Just in case.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-04"
+   }
   }
  }
 }
