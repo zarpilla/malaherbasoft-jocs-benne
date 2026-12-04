@@ -206,7 +206,8 @@
     "text": "Who's that? Ah! My girls! About time. They give us one glass of water a day in here, and call it a luxury. I'm the one paying for the luxury. Grandad bought a tractor. A Taurus forty, red. Said it was the best deal of his life. ...It never started. Seeds are for sowing, not for keeping. Your mum used to say that. Take some. But keep one sack back. Just in case. The storm of thirty-one! Three days of rain. Ramona the cow swam all the way to the village and came back wearing a hat. Bye, girls. Bring me water. Or a beer. Or both.",
     "triada": "proposta 1 de 3",
     "data": "2026-12-04"
-   }
+   },
+   "esborrada": "2026-12-04: esborrada d'ElevenLabs, després de gravar-la, per fer lloc a Kessel i Pell (màxim 30 veus). Per refer frases, cal dissenyar la veu de nou."
   },
   "nil": {
    "voice_id": "yB8GOyHIt7i8W6Va4oKn",
@@ -220,7 +221,8 @@
     "text": "...and you, rose, chin up, we've got company today. Ah. A person. The flowers don't answer, but they listen. These don't need water. They're plastic. That's why they last. The Magnate knows everything. But he prefers plastic flowers. They don't die. And he doesn't want anything to die. He wants everything to last. Everything to be his. I water it with my drinking water. Half a glass a day. It wants two. Thursday I'll take you up to the palace. As helpers. Bring gloves: plastic plants prickle.",
     "triada": "proposta 1 de 3",
     "data": "2026-12-04"
-   }
+   },
+   "esborrada": "2026-12-04: esborrada d'ElevenLabs, després de gravar-la, per fer lloc a Kessel i Pell (màxim 30 veus). Per refer frases, cal dissenyar la veu de nou."
   },
   "juana": {
    "voice_id": "8bDJUb5Od9mn4byoctsL",
@@ -307,19 +309,31 @@
    }
   },
   "kessel": {
-   "pendent": "triada la proposta 3 de 3 el 2026-12-04; es desarà al segon torn (compte ple)",
+   "voice_id": "nTPP1wTsT1y0BLDSBmEk",
+   "name": "Aigua Verne EN · Kessel",
    "description": "A 70-year-old woman, a very rich and haughty investor in a synthetic fur coat who wears a gilded oxygen mask, her voice slightly muffled by it: slow, languid, condescending and smug, with an upper-class English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
    "voice_design": {
     "model": "eleven_ttv_v3",
-    "text": "I buy air rights. Air is the future. Water is already the past. When everyone breathes my way, then we'll talk. Darling, I don't bid on puddles. I bid on what everyone needs and nobody owns. Yet."
+    "text": "I buy air rights. Air is the future. Water is already the past. When everyone breathes my way, then we'll talk. Darling, I don't bid on puddles. I bid on what everyone needs and nobody owns. Yet.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-04"
    }
   },
   "pell": {
-   "pendent": "triada la proposta 3 de 3 el 2026-12-04; es desarà al segon torn (compte ple)",
+   "voice_id": "os3mNcOuTtMHlVNSWg7g",
+   "name": "Aigua Verne EN · Mrs Pell",
    "description": "A 40-year-old woman, the Magnate's efficient personal assistant at the palace: brisk, clear and professional, a little nervous with her boss, with a neutral southern English accent. Native British English speaker. Natural, close studio recording.",
+   "labels": {
+    "language": "en"
+   },
    "voice_design": {
     "model": "eleven_ttv_v3",
-    "text": "Security is at the loading dock, sir. There's a tanker that says it's lost its brakes. On Ferrum they say if it goes up any more, they'll go on strike. Yes, sir. Two credits. Right away, sir."
+    "text": "Security is at the loading dock, sir. There's a tanker that says it's lost its brakes. On Ferrum they say if it goes up any more, they'll go on strike. Yes, sir. Two credits. Right away, sir.",
+    "triada": "proposta 3 de 3",
+    "data": "2026-12-04"
    }
   },
   "iri": {
