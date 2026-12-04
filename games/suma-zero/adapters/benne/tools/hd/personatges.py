@@ -384,11 +384,14 @@ def diu_estat(estat, cua=0, dorm=False):
 # ─── En Diu en moviment (Escena 1: mossega els cables i salta dins la caixa) ─────────────
 # Un fotograma més gran que el d'assegut, amb els peus al mig: Benne fa el mirall de tot el fotograma (quan camina cap
 # a la dreta), i si els peus no hi fossin, el gat saltaria de lloc. Els fotogrames d'assegut s'hi posen a DIU_PAD.
-DW, DH = 75, 38
-DIU_PAD = (24, 12)
-DIU_PEUS = (13 + DIU_PAD[0], 25 + DIU_PAD[1])     # (37, 37)
-# La caixa, a l'esquerra d'en Diu (l'Iri és a la dreta): hi salta, i en acabar en Diu queda on és la caixa.
-DIU_CAIXA_DX = -14                                  # (tasca 284: la caixa gran hi ha de cabre, al fotograma)
+DW, DH = 83, 38                                     # (83: la caixa del salt, a la dreta, hi ha de cabre)
+DIU_PAD = (28, 12)
+DIU_PEUS = (13 + DIU_PAD[0], 25 + DIU_PAD[1])     # (41, 37)
+# La caixa, a la dreta d'en Diu (l'Iri és a l'esquerra, i a l'esquerra hi ha la cadira de l'escriptori, que la
+# tapava): hi salta, i en acabar en Diu queda on és la caixa (x + DIU_CAIXA_DX de disseny: a pis_estudi, el `stageAfter` del
+# Salta el posa a la x d'aquí, a ×4/3). 18 i no 14: amb 14, la punta de la solapa i la cantonada de baix
+# quedaven sota la capa del davant de la cadira.
+DIU_CAIXA_DX = 18                                   # (tasca 284: la caixa gran hi ha de cabre, al fotograma)
 CABLES = {
     'xarxa': M((10, 30, 70), (24, 70, 150), (50, 120, 220), (110, 170, 250)),
     'alimentacio': M((8, 8, 10), (22, 22, 26), (44, 44, 50), (80, 80, 88)),
@@ -524,20 +527,24 @@ def diu_caixa(cua=0, dorm=False, dx=0):
     """En Diu dins la caixa gran, al fotograma gran: el cap i les orelles per sobre de la boca."""
     gat = diu(cua=0 if dorm else cua, parpelleja=dorm)
     darrere, davant = caixa_gran(dx)
-    alt = Image.new('RGBA', gat.size, (0, 0, 0, 0))   # assegut a dins: el cap i el coll, per sobre de la boca
-    alt.alpha_composite(gat, (0, -9))
-    if dorm:
-        alt = zzz(alt, cua)
+    # assegut a dins: el cap i el coll, per sobre de la boca. Es puja 9 px al fotograma gran, no al d'assegut: allà el
+    # cap hi anava a tocar de dalt i se'n tallaven les orelles.
+    k = gat.width / GW
+    x0, y0 = round((DIU_PAD[0] + dx) * k), round(DIU_PAD[1] * k)
     out = Image.new('RGBA', darrere.size, (0, 0, 0, 0))
     out.alpha_composite(darrere)
-    out.alpha_composite(diu_gran(alt, dx))
+    out.alpha_composite(gat, (x0, y0 - 9))
+    if dorm:                                          # la «z», on sortia abans
+        out.alpha_composite(zzz(Image.new('RGBA', gat.size, (0, 0, 0, 0)), cua), (x0, y0))
     out.alpha_composite(davant)
     return out
 
 
 def diu_salta(k):
     """Salta dins la caixa, que és a DIU_CAIXA_DX: s'aixeca, s'ajup, salta i s'hi fica de cap. k: 0-8; el
-    darrer és el d'«Caixa» a la posició de la caixa (en acabar, en Diu es posa allà)."""
+    darrer és el d'«Caixa» a la posició de la caixa (en acabar, en Diu es posa allà).
+    El gat de perfil mira a l'esquerra: es dibuixa saltant cap a una caixa a -DIU_CAIXA_DX i se'n fa el mirall (només
+    del gat: la caixa ha de ser la mateixa que la del fotograma «Caixa»)."""
     dx = DIU_CAIXA_DX
     darrere, davant = caixa_gran(dx)
     caixa = Image.new('RGBA', darrere.size, (0, 0, 0, 0))
@@ -552,7 +559,7 @@ def diu_salta(k):
         out.alpha_composite(sentat)
         return out
     x, y = DIU_PEUS
-    cx = x + dx                                      # el mig de la caixa
+    cx = x - dx                                      # el mig de la caixa, al gat abans del mirall
     fg = Fig(DW, DH)
     poses = {
         1: dict(x=x, cua=0.4),                                       # s'aixeca
@@ -565,7 +572,7 @@ def diu_salta(k):
     }[k]
     px_ = poses.pop('x')
     _gat_perfil(fg, px_, y, **poses)
-    gat = fg.render()
+    gat = fg.render().transpose(Image.FLIP_LEFT_RIGHT)
     if k <= 3:                                       # encara no hi és: la caixa, al darrere
         out.alpha_composite(caixa)
         out.alpha_composite(gat)
