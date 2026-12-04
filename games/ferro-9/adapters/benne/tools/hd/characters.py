@@ -865,6 +865,7 @@ def person(spec, facing, walk=None, talk=False):
         spec['pose'](p)          # una postura pròpia (els gestos `Agafa`, `Fa` i `Treballa`): canvia les articulacions
     if p.f == 'L':
         _person_side(fg, p, spec, S)
+        _eixampla(fg, p)
     elif p.q:
         _person_front(fg, p, spec, S, cara=False)
         if o and walk is None:
@@ -876,6 +877,50 @@ def person(spec, facing, walk=None, talk=False):
         if o and walk is None:
             _decanta(fg, o)
     return fg.render()
+
+
+# De perfil, el cos més gruixut (tasca 853): de perfil feien 0,4–0,55 de l'amplada de cara i semblaven de paper quan es
+# giraven a mitja conversa. Com el 3/4 (`_gira`), es remapeja el buffer abans de pintar: la roba (solapes, botons,
+# butxaques, ratlles) segueix sola. PERFIL_GRUIX: quant s'estira la franja del tronc (PERFIL_MIG ± PERFIL_FRANJA, en
+# píxels de disseny); el que en queda fora (la mà, el braç que s'allarga, la cama que passa) només es desplaça.
+PERFIL_GRUIX = 1.3
+PERFIL_MIG, PERFIL_FRANJA = 25.4, 6.0
+
+
+def _perfil_k(yd):
+    """Quant s'eixampla el perfil a la fila de disseny yd: res al cap, tot al tronc, i menys a les cames (res als peus)."""
+    g = PERFIL_GRUIX - 1
+    if yd < 25:
+        return 1.0
+    if yd < 31:
+        return 1 + g * (yd - 25) / 6
+    if yd < 52:
+        return PERFIL_GRUIX
+    if yd < 62:
+        return 1 + g * (1 - 0.6 * (yd - 52) / 10)
+    if yd < 76:
+        return 1 + g * 0.4 * (1 - (yd - 62) / 14)
+    return 1.0
+
+
+def _eixampla(fg, p):
+    """De perfil, el cos més gruixut (vegeu PERFIL_GRUIX)."""
+    if PERFIL_GRUIX == 1:
+        return
+    sc = fg.w / 49                                  # píxels del buffer per píxel de disseny
+    cx = PERFIL_MIG * sc + (sc - 1) / 2
+    R = PERFIL_FRANJA * sc
+    old = [row[:] for row in fg.buf]
+    for Y in range(fg.h):
+        k = _perfil_k((Y - (sc - 1) / 2) / sc - p.bob)
+        if k == 1:
+            continue
+        row = old[Y]
+        for X in range(fg.w):
+            v = X - cx
+            xs = cx + v / k if abs(v) <= R * k else X - math.copysign(R * (k - 1), v)
+            i = int(round(xs))
+            fg.buf[Y][X] = row[i] if 0 <= i < fg.w else None
 
 
 # El 3/4: la figura de cara (o d'esquena), estreta i desplaçada cap on mira (el cap, menys que el cos: és rodó), amb
