@@ -109,6 +109,56 @@ def _centrada(im):
     return out
 
 
+# ─── Els ratolinets de la frase del HUD ─────────────────────────────────────
+
+# 9×11, una mica més alt que la lletra de 8: el cos (tinta), el botó que fa (accent) i la ratlla entre els botons i el
+# cos (ombra). Sense contorn: el fons del tauler ja és fosc.
+_RATOLI_PETIT = [
+    '.LLLdRRR.',
+    'LLLLdRRRR',
+    'LLLLdRRRR',
+    'LLLLdRRRR',
+    'ddddddddd',
+    'xxxxxxxxx',
+    'xxxxxxxxx',
+    'xxxxxxxxx',
+    'xxxxxxxxx',
+    '.xxxxxxx.',
+    '..xxxxx..',
+]
+
+
+def icona_ratoli_petit(boto, ink, accent, shadow):
+    """Un ratolí de 9×11 amb el botó `boto` ('esq' o 'dret') encès, per posar dins la frase del HUD."""
+    fila0 = _RATOLI_PETIT[0]
+    im = Image.new('RGBA', (len(fila0), len(_RATOLI_PETIT)), (0, 0, 0, 0))
+    ences = 'L' if boto == 'esq' else 'R'
+    for y, fila in enumerate(_RATOLI_PETIT):
+        for x, c in enumerate(fila):
+            if c == '.':
+                continue
+            im.putpixel((x, y), shadow if c == 'd' else accent if c == ences else ink)
+    return im
+
+
+def frames_botons(ink, accent, shadow):
+    """Els fotogrames dels ratolinets, per al full `verbs` del hud.py del joc: [(imatge, tag)]."""
+    return [(icona_ratoli_petit('esq', ink, accent, shadow), 'RatoliEsq'),
+            (icona_ratoli_petit('dret', ink, accent, shadow), 'RatoliDret')]
+
+
+def controls_botons(font, color, outline):
+    """Els controls dels ratolinets per a la GUI `verbs`: les dues icones i el segon verb apagat (el primer és
+    `verbLineVerb`). hud.ts els posa al lloc i els mostra; un joc sense aquests controls fa servir paraules."""
+    img = lambda cid, tag: {'type': 'image', 'id': cid, 'x': 0, 'y': 0, 'tag': tag, 'backgroundAnchor': 'top-left',
+                            'visible': False, 'clickable': False, 'zIndex': 5, 'anchorY': 'bottom'}
+    return [
+        img('BotoEsq', 'RatoliEsq'), img('BotoDret', 'RatoliDret'),
+        {'type': 'text', 'id': 'verbLinePista', 'x': 0, 'y': 0, 'text': '', 'font': font, 'fontSize': 8,
+         'color': color, 'align': 'left', 'textOutline': outline, 'zIndex': 5, 'anchorY': 'bottom'},
+    ]
+
+
 # ─── La GUI ──────────────────────────────────────────────────────────────────
 
 def build_controls(game, *, write_sheet, nine_slice, nine_slices, checkbox, key_image, punts, pista,

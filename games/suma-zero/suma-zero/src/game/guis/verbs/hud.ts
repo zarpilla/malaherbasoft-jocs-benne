@@ -129,6 +129,7 @@ export function layoutHud() {
   // La pantalla rodona del botó «Canvia» mostra la cara de l'altra protagonista (la que no juga). El botó el mostra o
   // l'amaga narrative.ts (si es pot canviar).
   // (amb `botoPista`, el botó és la lupa i no hi ha cap cara; amb `'mixt'`, la lupa és `caraPista` quan no es pot canviar)
+  alineaBotons();
   const esPista = botoEsPista();
   const on = canviaBtn.visible && !esPista;
   const lupa = canviaBtn.visible && esPista && botoPistaMixt;
@@ -212,31 +213,84 @@ export function refreshLine() {
   // «Parla amb la Vet»: amb un verb, el personatge porta l'article (si el joc el té)
   if (verb && hover?.kind === 'character' && hover.id) text = ambArticle(targetFromBenne('character', hover.id).id, text);
   if (verb) [verb, text] = contreuVerb(verb, text);
-  // Amb el ratolí, el que fa cada botó, a la dreta del nom i apagat: «esquerre mira · dret obre».
-  let botons = !item && sobre && text && !openMenu() ? pistaBotons() : '';
-  // Amb el dit, després de mirar una cosa: «Toca de nou → Obre el passaplats» (fins al toc següent).
+  // Amb el ratolí, el que fa cada botó, a la dreta del nom i apagat: «[ratolí esquerre] mira  [ratolí dret] obre».
+  const botons = !item && sobre && text && !openMenu() ? pistaBotons() : null;
+  // Amb el dit, després de mirar una cosa: «Toca de nou: Obre el passaplats» (fins al toc següent).
   if (!item && !openMenu() && !botons) {
     const o = oferta();
     if (o) [verb, text] = o;
   }
+  const icones = controlsBotons();
+  // sense els ratolinets al HUD (un joc que encara no els té), amb paraules
+  const apagat = botons ? (icones ? botons.mira : botons.text) : verb;
+  const segon = botons && icones ? botons.fa : '';
   if (verbLineText.text !== text) verbLineText.text = text;
-  const apagat = botons || verb;
   if (verbLineVerb.text !== apagat) verbLineVerb.text = apagat;
-  // el verb i el nom (o el nom i els botons), junts al mig
-  const wV = apagat ? verbLineVerb.width : 0;
-  const wN = verbLineText.width;
-  const esquerra = MIG - (wV + (apagat ? ESPAI * (botons ? 3 : 1) : 0) + wN) / 2;
-  let xVerb: number;
-  let xNom: number;
-  if (botons) {
-    xNom = Math.round(esquerra + wN / 2);
-    xVerb = Math.round(esquerra + wN + ESPAI * 3);
-  } else {
-    xVerb = Math.round(esquerra);
-    xNom = verb ? Math.round(esquerra + wV + ESPAI + wN / 2) : MIG;
+  if (icones) {
+    if (icones.pista.text !== segon) icones.pista.text = segon;
+    mostra([icones.esq, icones.dret, icones.pista], !!segon);
   }
-  if (verbLineVerb.x !== xVerb) verbLineVerb.x = xVerb;
-  if (verbLineText.x !== xNom) verbLineText.x = xNom;
+  const wN = verbLineText.width;
+  if (botons) {
+    // el nom; i, a la dreta, el que fa cada botó (amb els ratolinets, si n'hi ha)
+    const wV = verbLineVerb.width;
+    const peces = icones
+      ? [wN, BUIT, ICONA_W + ICONA_ESPAI, wV, BUIT_BOTONS, ICONA_W + ICONA_ESPAI, icones.pista.width]
+      : [wN, BUIT, wV];
+    let x = Math.round(MIG - peces.reduce((a, b) => a + b, 0) / 2);
+    const xNom = x + wN / 2;
+    x += wN + BUIT;
+    if (icones) {
+      posaX(icones.esq, x);
+      x += ICONA_W + ICONA_ESPAI;
+    }
+    posaX(verbLineVerb, x);
+    if (icones) {
+      x += wV + BUIT_BOTONS;
+      posaX(icones.dret, x);
+      x += ICONA_W + ICONA_ESPAI;
+      posaX(icones.pista, x);
+    }
+    posaX(verbLineText, Math.round(xNom));
+    alineaBotons();
+    return;
+  }
+  // el verb i el nom, junts al mig
+  const wV = apagat ? verbLineVerb.width : 0;
+  const esquerra = MIG - (wV + (apagat ? ESPAI : 0) + wN) / 2;
+  posaX(verbLineVerb, Math.round(esquerra));
+  posaX(verbLineText, apagat ? Math.round(esquerra + wV + ESPAI + wN / 2) : MIG);
+}
+
+/** Entre el nom i els botons, i entre botó i botó; i el ratolinet (9×11) i el seu espai fins al verb. */
+const BUIT = 10;
+const BUIT_BOTONS = 8;
+const ICONA_W = 9;
+const ICONA_ESPAI = 3;
+
+const posaX = (c: { x: number }, x: number) => {
+  if (c.x !== x) c.x = x;
+};
+
+type Peca = Lloc & Visible & { text: string; width: number };
+/** Els ratolinets de la frase i el segon verb (tactil/controls.py, `controls_botons`), si el HUD del joc els té. */
+function controlsBotons(): { esq: Lloc & Visible; dret: Lloc & Visible; pista: Peca } | null {
+  const cs = guis.verbs.controls as unknown as Record<string, unknown>;
+  const esq = cs.botoEsq as (Lloc & Visible) | undefined;
+  const dret = cs.botoDret as (Lloc & Visible) | undefined;
+  const pista = cs.verbLinePista as Peca | undefined;
+  return esq && dret && pista ? { esq, dret, pista } : null;
+}
+
+/** Els ratolinets i el segon verb, a l'altura de la frase (que layoutHud mou segons la pantalla). */
+function alineaBotons() {
+  const icones = controlsBotons();
+  if (!icones) return;
+  // (una GUI que es refà mostra els controls amagats al .gui.json: es diu a cada fotograma)
+  mostra([icones.esq, icones.dret, icones.pista], icones.pista.text !== '');
+  const y = verbLineVerb.y;
+  if (icones.pista.y !== y) icones.pista.y = y;
+  for (const c of [icones.esq, icones.dret]) if (c.y !== y + LLETRA_DALT - 2) c.y = y + LLETRA_DALT - 2;
 }
 
 /** Un text de la interfície, o `def` si el joc encara no el té. */
@@ -247,19 +301,21 @@ function tx(clau: string, def: string): string {
 
 /**
  * Amb el ratolí i els botons per defecte (l'esquerre mira, el dret fa), sobre una cosa amb alguna acció: què fa cada
- * botó, «esquerre mira · dret obre» (o «dret tria», si n'hi ha més d'una). Sense acció, o a les sortides (el clic hi
- * va i la frase ja ho diu), res.
+ * botó: «mira» i «obre» (o «tria», si n'hi ha més d'una), per posar al costat dels ratolinets; i `text`, el mateix amb
+ * paraules («esquerre mira · dret obre») per als jocs sense ratolinets. Sense acció, o a les sortides (el clic hi va i
+ * la frase ja ho diu), `null`.
  */
-function pistaBotons(): string {
+function pistaBotons(): { mira: string; fa: string; text: string } | null {
   const hover = pointer.hover;
-  if (esDit() || !esquerreMira() || cartaOberta()) return '';
-  if (!hover?.kind || !hover.id || hover.kind === 'item') return '';
+  if (esDit() || !esquerreMira() || cartaOberta()) return null;
+  if (!hover?.kind || !hover.id || hover.kind === 'item') return null;
   const target = targetFromBenne(hover.kind, hover.id);
-  if (esSortida(narrative, target)) return '';
+  if (esSortida(narrative, target)) return null;
   const totes = accions(narrative, target);
-  if (totes.length === 0) return '';
+  if (totes.length === 0) return null;
+  const mira = narrative.t('ui.accio.look').toLowerCase();
   const fa = totes.length === 1 ? narrative.t(`ui.accio.${totes[0]!.verb}`).toLowerCase() : tx('ui.botons.tria', 'tria');
-  return `${tx('ui.botons.esquerre', 'esquerre')} ${narrative.t('ui.accio.look').toLowerCase()}  ·  ${tx('ui.botons.dret', 'dret')} ${fa}`;
+  return { mira, fa, text: `${tx('ui.botons.esquerre', 'esquerre')} ${mira}  ·  ${tx('ui.botons.dret', 'dret')} ${fa}` };
 }
 
 /** L'oferta del dit (`ofertaActual`, tactil.ts) com a [apagat, nom], o `null` si no n'hi ha o ja no és a la vista. */
