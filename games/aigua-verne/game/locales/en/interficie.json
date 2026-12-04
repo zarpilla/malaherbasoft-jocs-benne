@@ -75,7 +75,7 @@
   "ui.defecte.pickUp.vet.3": "I'll leave it. It hurts, but I'll leave it.",
   "ui.defecte.use.iri": "Doesn't work. And I'm not paying to make it work.",
   "ui.defecte.use.iri.2": "Not like that. Not even if I haggle.",
-  "ui.defecte.use.iri.3": "No. I fly ships, not miracles.",
+  "ui.defecte.use.iri.3": "No. I fly ships. I don't work miracles.",
   "ui.defecte.use.vet": "I wouldn't know what to do with it. And I don't touch what I don't understand.",
   "ui.defecte.use.vet.2": "Doesn't fit. Not even with three screws and some patience.",
   "ui.defecte.use.vet.3": "No. If I force it, I'll be the one fixing it afterwards.",
@@ -156,5 +156,11 @@
   "ui.idioma.boto": "Language",
   "ui.idioma.titol": "Language",
   "ui.desar.buida": "(empty)",
-  "ui.carregar.buida": "(Slot {n}: empty)"
+  "ui.carregar.buida": "(Slot {n}: empty)",
+  "ui.botons.tria": "choose",
+  "ui.botons.usa": "use",
+  "ui.botons.esquerre": "left",
+  "ui.botons.dret": "right",
+  "ui.botons.tocaDeNou": "Tap again:",
+  "ui.botons.triaQue": "choose what to do with"
 }

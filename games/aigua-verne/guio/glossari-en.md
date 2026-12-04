@@ -331,3 +331,6 @@ AQUA, FERRUM; numbers 48, 64, 97, 112, 30, 31, 29, 60, 33 fish, 23 pools.
 - Spoken lines never name the map hotspots ("Fly to Aqua"): say "choose Aqua". In spoken text the locks are "the T2
   lock, the Ferrum lock, the Aqua lock" (capitals only in hotspot names).
 - Independent review applied on 2026-12-04 (dialogues, rooms, hints, UI, items, endings). Text frozen for recording.
+- Second independent review on 2026-12-04 (4 reviewers, all files): ~40 small fixes applied (spoken lock names in
+  normal case, the Fly is always "she", hint wording, a few calques), plus the missing HUD keys `ui.botons.*`.
+  Text definitive for recording EN voices.
