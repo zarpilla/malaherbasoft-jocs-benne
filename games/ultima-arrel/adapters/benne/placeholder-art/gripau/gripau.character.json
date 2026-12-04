@@ -93,6 +93,10 @@
       "loop": false,
       "frameDuration": 90
     },
+    "EmpenyL": {
+      "loop": true,
+      "frameDuration": 150
+    },
     "LliureIdleL": {
       "loop": true,
       "frameDuration": 380
@@ -136,6 +140,10 @@
     "LliureBlinkL": {
       "loop": false,
       "frameDuration": 90
+    },
+    "LliureEmpenyL": {
+      "loop": true,
+      "frameDuration": 150
     }
   },
   "idleActions": [

@@ -1599,14 +1599,15 @@ def _warts(fg, mat, cx, cy, rx, ry, seed):
             fg.shade(x, y + 1, -0.6, mat)
 
 
-def gripau(qui, facing='D', talk=False, closed=False, k=0):
-    """Un gripau buròcrata (bufo o gripau): D, L o U. `k`: la gola, que s'infla i es desinfla (Idle)."""
+def gripau(qui, facing='D', talk=False, closed=False, k=0, empeny=False):
+    """Un gripau buròcrata (bufo o gripau): D, L o U. `k`: la gola, que s'infla i es desinfla (Idle). `empeny`
+    (només de perfil): els dos braços endavant, estirats, empenyent una cosa (tasca 844: la roda del tub)."""
     c = GRIPAUS[qui]
     T, B = c['skin'], c['belly']
     fg = Fig(GRIPAU_W, GRIPAU_H)
     gola = (0.0, 0.5, 1.0, 0.5)[k % 4]
     if facing == 'L':
-        _gripau_side(fg, c, talk, closed, gola)
+        _gripau_side(fg, c, talk, closed, gola, empeny)
         return fg.render()
     back = facing == 'U'
     cx = 24.0
@@ -1733,12 +1734,25 @@ def _pancarta(fg, c, front=True, x0=26, y0=1):
             x += len(g[0]) + 1
 
 
-def _gripau_side(fg, c, talk, closed, gola):
-    """De perfil, mirant a l'esquerra."""
+# Els braços quan el gripau empeny (de perfil, relatius a `cx` = 25): el colze endavant, sota el musell, i la mà
+# enlaire per davant de la cara (la roda del tub li queda més alta que el cap); el de darrere, una mica més amunt.
+EMPENY_COLZE, EMPENY_MA = (-14.0, 25.0), (-16.6, 11.0)
+EMPENY_COLZE_DARRERE, EMPENY_MA_DARRERE = (-13.0, 23.0), (-14.6, 8.6)
+
+
+def _gripau_side(fg, c, talk, closed, gola, empeny=False):
+    """De perfil, mirant a l'esquerra. `empeny`: els dos braços endavant, estirats (la mà de darrere, per sota del
+    cos, ja no aguanta la pancarta: la deixa recolzada a l'esquena)."""
     T, B = c['skin'], c['belly']
     cx = 25.0
     if c.get('pancarta'):
         _pancarta(fg, c, front=False, x0=14, y0=1)
+    if empeny:                                                                    # el braç de darrere, a l'ombra
+        elb = (cx + EMPENY_COLZE_DARRERE[0], EMPENY_COLZE_DARRERE[1])
+        far = (cx + EMPENY_MA_DARRERE[0], EMPENY_MA_DARRERE[1])
+        fg.limb((cx - 1.0, 25.0), elb, 1.5, 1.3, T, 2.0, cont=(0.2, 0.8))
+        fg.limb(elb, far, 1.3, 1.2, T, 2.0, cont=(0.2, 0.8))
+        fg.ell(far[0], far[1] - 0.6, 1.6, 1.2, T, 2.2, amp=1.0)
     fg.ell(cx + 4.6, 37.6, 7.0, 6.2, T, 2.4, amp=1.6, cont=(0.2, 0.8))           # la pota de darrere
     fg.ell(cx - 3.0, 44.6, 7.0, 1.8, T, 2.6, amp=1.2, cont=(0.2, 0.8))           # el peu, llarg
     fg.ell(cx + 1.0, 32.0, 9.6, 11.6, T, 2.8, amp=1.6, cont=(0.2, 0.8))
@@ -1776,8 +1790,14 @@ def _gripau_side(fg, c, talk, closed, gola):
     hand = (cx - 8.4, 26.0) if (talk or c.get('segell')) else (cx - 6.4, 36.0)
     if c.get('pancarta'):
         hand = (cx - 6.6, 26.0)
-    fg.limb((cx - 2.0, 26.0), hand, 1.6, 1.3, T, 2.8, cont=(0.2, 0.8))
-    fg.ell(hand[0], hand[1] + 0.8, 1.6, 1.3, T, 3.0, amp=1.0)
+    if empeny:                                                                    # el colze endavant i la mà amunt
+        elb, hand = (cx + EMPENY_COLZE[0], EMPENY_COLZE[1]), (cx + EMPENY_MA[0], EMPENY_MA[1])
+        fg.limb((cx - 2.0, 26.0), elb, 1.6, 1.4, T, 2.8, cont=(0.2, 0.8))
+        fg.limb(elb, hand, 1.4, 1.3, T, 3.0, cont=(0.2, 0.8))
+        fg.ell(hand[0], hand[1] - 0.6, 1.6, 1.3, T, 3.2, amp=1.0)                 # el palmell, contra la roda
+    else:
+        fg.limb((cx - 2.0, 26.0), hand, 1.6, 1.3, T, 2.8, cont=(0.2, 0.8))
+        fg.ell(hand[0], hand[1] + 0.8, 1.6, 1.3, T, 3.0, amp=1.0)
     if c.get('segell'):
         hx, hy = hand
         fg.ell(hx, hy - 3.6, 1.6, 1.4, STAMPW, 3.2, amp=1.2)

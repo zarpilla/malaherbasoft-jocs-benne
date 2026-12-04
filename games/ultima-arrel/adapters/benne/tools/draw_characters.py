@@ -21,7 +21,8 @@ Animacions (L, D, U; Benne fa el mirall per a R):
     barba i la mà amunt), BlinkD/L (darrere les ulleres).
   - **les fades** (urtica, pica, card): IdleL/D/U (4: les ales baten i el cos sura), TalkL/D/U (4), BlinkD/L; la
     Urtica, que es desplaça, també WalkL/D/U (6: vola, `fada_vola`).
-  - **els gripaus** (bufo, gripau): IdleL/D/U (4: la gola s'infla), TalkL/D/U (2), BlinkD/L.
+  - **els gripaus** (bufo, gripau): IdleL/D/U (4: la gola s'infla), TalkL/D/U (2), BlinkD/L; el vaguista, també
+    WalkL/D/U (6: a salts) i el gest EmpenyL (4: empeny la roda del tub, de perfil; R és el mirall).
 Els fotogrames es retallen al que ocupa el personatge (tots els d'un full, la mateixa capsa), i els peus, el punt
 de parlar i el col·lisionador es calculen a partir del dibuix.
 
@@ -175,6 +176,8 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
             a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
         elif 'Agafa' in t:                              # el gest: un sol cop (el runtime el treu en acabar)
             a = {'loop': False, 'frameDuration': AGAFA_MS}
+        elif 'Empeny' in t:                             # empeny mentre dura (el diàleg el treu amb `gest: null`)
+            a['frameDuration'] = EMPENY_MS
         elif 'Walk' in t:
             a['frameDuration'] = walk[0] if t.endswith('L') else walk[1]
         elif 'Talk' in t:
@@ -403,10 +406,11 @@ def persona(cid, spec, walk_speed, verb, walk=(90, 100)):
 # ─── Criatures ──────────────────────────────────────────────────────────────
 
 def criatura(cid, draw, feet, idle, talk, idle_ms, talk_ms, verb, davant, walk_speed=60, camina=False,
-             walk_ms=(110, 120), roba=None):
+             walk_ms=(110, 120), roba=None, empeny=False):
     """`draw(facing, talk=, closed=, k=)` → imatge. `idle`: els k de l'Idle; `talk`: [(talk, k)] de la Talk.
     `camina`: també WalkL/D/U, de sis fotogrames (`draw(facing, walk=0..5)`). `roba`: {nom: draw} → les mateixes
-    etiquetes amb el prefix `nom` (la roba que es tria a game/data/characters.json, `outfit`)."""
+    etiquetes amb el prefix `nom` (la roba que es tria a game/data/characters.json, `outfit`). `empeny`: també el gest
+    EmpenyL (`draw('L', k=, empeny=inclinat)`; vegeu EMPENY)."""
     tags = []
     for prefix, dr in [('', draw)] + list((roba or {}).items()):
         for f in 'LDU':
@@ -418,6 +422,8 @@ def criatura(cid, draw, feet, idle, talk, idle_ms, talk_ms, verb, davant, walk_s
             tags.append((f'{prefix}Talk{f}', [dr(f, talk=t and f != 'U', k=k) for t, k in talk]))
         for f in 'DL':
             tags.append((f'{prefix}Blink{f}', [dr(f, closed=True, k=idle[0])] * 2))
+        if empeny:
+            tags.append((f'{prefix}EmpenyL', [dr('L', k=k, empeny=e) for e, k in EMPENY]))
     return write(cid, tags, feet, {
         'walkSpeed': walk_speed, 'davant': davant, 'defaultVerb': verb,
         'animations': durations(tags, walk=walk_ms, talk=talk_ms, idle=idle_ms),
@@ -460,6 +466,12 @@ def gripau_draw(qui):
     return lambda f, talk=False, closed=False, k=0: A.gripau(qui, f, talk=talk, closed=closed, k=k)
 
 
+# El gest `Empeny` del vaguista (tasca 844: gira la roda del tub amb l'Iri): els braços endavant, i el cos s'hi
+# inclina i torna, fent força, amb la gola inflada. (quants píxels s'inclina el cos endavant, k de la gola)
+EMPENY = ((0, 1), (1, 2), (2, 2), (1, 1))
+EMPENY_MS = 150
+EMPENY_CINTURA = 38                                 # d'aquí amunt (en el dibuix de 48×48) és el que s'inclina
+
 SALT_MARGE = 8                                      # el lloc de dalt per al salt (la pancarta arriba al capdamunt)
 SALT = (0, 2, 5, 7, 5, 2)                           # quant s'enlaira a cada fotograma de la Walk
 
@@ -467,8 +479,13 @@ SALT = (0, 2, 5, 7, 5, 2)                           # quant s'enlaira a cada fot
 def gripau_salta(qui):
     """El gripau que camina a salts (tasca 049: va a la roda de la comporta): la mateixa figura de l'Idle, enlairada
     `SALT` píxels, i a terra (fotograma 0) una mica aixafada. Tots els fotogrames, amb `SALT_MARGE` de més a dalt."""
-    def dr(f, talk=False, closed=False, k=0, walk=None):
-        img = A.gripau(qui, f, talk=talk, closed=closed, k=k if walk is None else 0)
+    def dr(f, talk=False, closed=False, k=0, walk=None, empeny=None):
+        img = A.gripau(qui, f, talk=talk, closed=closed, k=k if walk is None else 0, empeny=empeny is not None)
+        if empeny:                                      # de la cintura amunt, `empeny` píxels endavant (a l'esquerra)
+            dalt = img.crop((0, 0, img.width, EMPENY_CINTURA))
+            img = img.copy()
+            img.paste(CLEAR, (0, 0, img.width, EMPENY_CINTURA))
+            img.paste(dalt, (-empeny, 0), dalt)
         out = Image.new('RGBA', (img.width, img.height + SALT_MARGE), CLEAR)
         dy = SALT[walk] if walk is not None else 0
         if walk == 0:                                   # aterra: aixafat dos píxels, i més ample
@@ -503,7 +520,8 @@ def repartiment():
                                  420, 180, 'talkTo', 26),
         'gripau': lambda: criatura('gripau', gripau_salta('gripau'), (A.GRIPAU_FEET[0], A.GRIPAU_FEET[1] + SALT_MARGE),
                                    (0, 1, 2, 1), [(False, 0), (True, 0)], 380, 170, 'talkTo', 26, walk_speed=40,
-                                   camina=True, walk_ms=(90, 100), roba={'Lliure': gripau_salta('gripau_lliure')}),
+                                   camina=True, walk_ms=(90, 100), roba={'Lliure': gripau_salta('gripau_lliure')},
+                                   empeny=True),
     }
 
 

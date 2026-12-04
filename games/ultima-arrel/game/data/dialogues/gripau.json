@@ -139,6 +139,10 @@
               "gest": "Agafa"
             },
             {
+              "who": "gripau",
+              "gest": "Empeny"
+            },
+            {
               "shake": 0.4
             },
             {
@@ -149,6 +153,10 @@
             },
             {
               "who": "player",
+              "gest": null
+            },
+            {
+              "who": "gripau",
               "gest": null
             }
           ]
