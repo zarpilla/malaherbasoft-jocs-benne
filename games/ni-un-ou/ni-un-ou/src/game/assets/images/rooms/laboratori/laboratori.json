@@ -23,8 +23,8 @@
     },
     "laboratori 1.aseprite": {
       "frame": {
-        "x": 0,
-        "y": 360,
+        "x": 670,
+        "y": 620,
         "w": 17,
         "h": 4
       },
@@ -44,8 +44,8 @@
     },
     "laboratori 2.aseprite": {
       "frame": {
-        "x": 3159,
-        "y": 0,
+        "x": 3799,
+        "y": 360,
         "w": 251,
         "h": 97
       },
@@ -65,8 +65,8 @@
     },
     "laboratori 3.aseprite": {
       "frame": {
-        "x": 2710,
-        "y": 0,
+        "x": 3350,
+        "y": 360,
         "w": 201,
         "h": 143
       },
@@ -88,16 +88,16 @@
       "frame": {
         "x": 1280,
         "y": 0,
-        "w": 65,
-        "h": 154
+        "w": 640,
+        "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 134,
-        "y": 13,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
       },
       "sourceSize": {
         "w": 640,
@@ -107,18 +107,18 @@
     },
     "laboratori 5.aseprite": {
       "frame": {
-        "x": 1345,
+        "x": 1920,
         "y": 0,
-        "w": 65,
-        "h": 154
+        "w": 640,
+        "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 134,
-        "y": 13,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
       },
       "sourceSize": {
         "w": 640,
@@ -128,18 +128,18 @@
     },
     "laboratori 6.aseprite": {
       "frame": {
-        "x": 1410,
+        "x": 2560,
         "y": 0,
-        "w": 65,
-        "h": 154
+        "w": 640,
+        "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 134,
-        "y": 13,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
       },
       "sourceSize": {
         "w": 640,
@@ -149,18 +149,18 @@
     },
     "laboratori 7.aseprite": {
       "frame": {
-        "x": 1475,
+        "x": 3200,
         "y": 0,
-        "w": 65,
-        "h": 154
+        "w": 640,
+        "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 134,
-        "y": 13,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
       },
       "sourceSize": {
         "w": 640,
@@ -170,18 +170,18 @@
     },
     "laboratori 8.aseprite": {
       "frame": {
-        "x": 1540,
-        "y": 0,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 360,
+        "w": 640,
+        "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 134,
-        "y": 13,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
       },
       "sourceSize": {
         "w": 640,
@@ -191,18 +191,18 @@
     },
     "laboratori 9.aseprite": {
       "frame": {
-        "x": 1605,
-        "y": 0,
-        "w": 65,
-        "h": 154
+        "x": 640,
+        "y": 360,
+        "w": 640,
+        "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 134,
-        "y": 13,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
       },
       "sourceSize": {
         "w": 640,
@@ -213,17 +213,17 @@
     "laboratori 10.aseprite": {
       "frame": {
         "x": 1280,
-        "y": 0,
-        "w": 65,
-        "h": 154
+        "y": 360,
+        "w": 640,
+        "h": 260
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 134,
-        "y": 13,
-        "w": 65,
-        "h": 154
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 260
       },
       "sourceSize": {
         "w": 640,
@@ -233,8 +233,8 @@
     },
     "laboratori 11.aseprite": {
       "frame": {
-        "x": 1670,
-        "y": 0,
+        "x": 1920,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -254,8 +254,8 @@
     },
     "laboratori 12.aseprite": {
       "frame": {
-        "x": 1735,
-        "y": 0,
+        "x": 1985,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -275,8 +275,8 @@
     },
     "laboratori 13.aseprite": {
       "frame": {
-        "x": 1800,
-        "y": 0,
+        "x": 2050,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -296,8 +296,8 @@
     },
     "laboratori 14.aseprite": {
       "frame": {
-        "x": 1865,
-        "y": 0,
+        "x": 2115,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -317,8 +317,8 @@
     },
     "laboratori 15.aseprite": {
       "frame": {
-        "x": 1930,
-        "y": 0,
+        "x": 2180,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -338,8 +338,8 @@
     },
     "laboratori 16.aseprite": {
       "frame": {
-        "x": 1995,
-        "y": 0,
+        "x": 2245,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -359,8 +359,8 @@
     },
     "laboratori 17.aseprite": {
       "frame": {
-        "x": 2060,
-        "y": 0,
+        "x": 1920,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -380,8 +380,8 @@
     },
     "laboratori 18.aseprite": {
       "frame": {
-        "x": 2125,
-        "y": 0,
+        "x": 2310,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -401,8 +401,8 @@
     },
     "laboratori 19.aseprite": {
       "frame": {
-        "x": 2190,
-        "y": 0,
+        "x": 2375,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -422,8 +422,8 @@
     },
     "laboratori 20.aseprite": {
       "frame": {
-        "x": 2255,
-        "y": 0,
+        "x": 2440,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -443,8 +443,8 @@
     },
     "laboratori 21.aseprite": {
       "frame": {
-        "x": 2320,
-        "y": 0,
+        "x": 2505,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -464,8 +464,8 @@
     },
     "laboratori 22.aseprite": {
       "frame": {
-        "x": 1995,
-        "y": 0,
+        "x": 2570,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -485,8 +485,8 @@
     },
     "laboratori 23.aseprite": {
       "frame": {
-        "x": 2385,
-        "y": 0,
+        "x": 2635,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -506,8 +506,8 @@
     },
     "laboratori 24.aseprite": {
       "frame": {
-        "x": 2450,
-        "y": 0,
+        "x": 2700,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -527,8 +527,8 @@
     },
     "laboratori 25.aseprite": {
       "frame": {
-        "x": 2515,
-        "y": 0,
+        "x": 2765,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -548,8 +548,8 @@
     },
     "laboratori 26.aseprite": {
       "frame": {
-        "x": 2580,
-        "y": 0,
+        "x": 2830,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -569,8 +569,8 @@
     },
     "laboratori 27.aseprite": {
       "frame": {
-        "x": 2645,
-        "y": 0,
+        "x": 2895,
+        "y": 360,
         "w": 65,
         "h": 154
       },
@@ -590,18 +590,18 @@
     },
     "laboratori 28.aseprite": {
       "frame": {
-        "x": 3410,
-        "y": 0,
-        "w": 98,
-        "h": 34
+        "x": 2960,
+        "y": 360,
+        "w": 65,
+        "h": 154
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 245,
-        "y": 88,
-        "w": 98,
-        "h": 34
+        "x": 134,
+        "y": 13,
+        "w": 65,
+        "h": 154
       },
       "sourceSize": {
         "w": 640,
@@ -611,18 +611,18 @@
     },
     "laboratori 29.aseprite": {
       "frame": {
-        "x": 3410,
-        "y": 0,
-        "w": 98,
-        "h": 34
+        "x": 2635,
+        "y": 360,
+        "w": 65,
+        "h": 154
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 245,
-        "y": 88,
-        "w": 98,
-        "h": 34
+        "x": 134,
+        "y": 13,
+        "w": 65,
+        "h": 154
       },
       "sourceSize": {
         "w": 640,
@@ -632,18 +632,18 @@
     },
     "laboratori 30.aseprite": {
       "frame": {
-        "x": 3410,
-        "y": 0,
-        "w": 98,
-        "h": 34
+        "x": 3025,
+        "y": 360,
+        "w": 65,
+        "h": 154
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 245,
-        "y": 88,
-        "w": 98,
-        "h": 34
+        "x": 134,
+        "y": 13,
+        "w": 65,
+        "h": 154
       },
       "sourceSize": {
         "w": 640,
@@ -653,18 +653,18 @@
     },
     "laboratori 31.aseprite": {
       "frame": {
-        "x": 3410,
-        "y": 0,
-        "w": 98,
-        "h": 34
+        "x": 3090,
+        "y": 360,
+        "w": 65,
+        "h": 154
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 245,
-        "y": 88,
-        "w": 98,
-        "h": 34
+        "x": 134,
+        "y": 13,
+        "w": 65,
+        "h": 154
       },
       "sourceSize": {
         "w": 640,
@@ -674,18 +674,18 @@
     },
     "laboratori 32.aseprite": {
       "frame": {
-        "x": 3508,
-        "y": 0,
-        "w": 98,
-        "h": 34
+        "x": 3155,
+        "y": 360,
+        "w": 65,
+        "h": 154
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 245,
-        "y": 88,
-        "w": 98,
-        "h": 34
+        "x": 134,
+        "y": 13,
+        "w": 65,
+        "h": 154
       },
       "sourceSize": {
         "w": 640,
@@ -695,18 +695,18 @@
     },
     "laboratori 33.aseprite": {
       "frame": {
-        "x": 3508,
-        "y": 0,
-        "w": 98,
-        "h": 34
+        "x": 3220,
+        "y": 360,
+        "w": 65,
+        "h": 154
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 245,
-        "y": 88,
-        "w": 98,
-        "h": 34
+        "x": 134,
+        "y": 13,
+        "w": 65,
+        "h": 154
       },
       "sourceSize": {
         "w": 640,
@@ -716,18 +716,18 @@
     },
     "laboratori 34.aseprite": {
       "frame": {
-        "x": 3508,
-        "y": 0,
-        "w": 98,
-        "h": 34
+        "x": 3285,
+        "y": 360,
+        "w": 65,
+        "h": 154
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 245,
-        "y": 88,
-        "w": 98,
-        "h": 34
+        "x": 134,
+        "y": 13,
+        "w": 65,
+        "h": 154
       },
       "sourceSize": {
         "w": 640,
@@ -737,8 +737,8 @@
     },
     "laboratori 35.aseprite": {
       "frame": {
-        "x": 3508,
-        "y": 0,
+        "x": 0,
+        "y": 620,
         "w": 98,
         "h": 34
       },
@@ -758,18 +758,18 @@
     },
     "laboratori 36.aseprite": {
       "frame": {
-        "x": 3984,
-        "y": 0,
-        "w": 72,
-        "h": 14
+        "x": 0,
+        "y": 620,
+        "w": 98,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 506,
-        "y": 45,
-        "w": 72,
-        "h": 14
+        "x": 245,
+        "y": 88,
+        "w": 98,
+        "h": 34
       },
       "sourceSize": {
         "w": 640,
@@ -779,18 +779,18 @@
     },
     "laboratori 37.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
-        "w": 12,
-        "h": 14
+        "x": 0,
+        "y": 620,
+        "w": 98,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 566,
-        "y": 45,
-        "w": 12,
-        "h": 14
+        "x": 245,
+        "y": 88,
+        "w": 98,
+        "h": 34
       },
       "sourceSize": {
         "w": 640,
@@ -800,18 +800,18 @@
     },
     "laboratori 38.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
-        "w": 12,
-        "h": 14
+        "x": 0,
+        "y": 620,
+        "w": 98,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 566,
-        "y": 45,
-        "w": 12,
-        "h": 14
+        "x": 245,
+        "y": 88,
+        "w": 98,
+        "h": 34
       },
       "sourceSize": {
         "w": 640,
@@ -821,18 +821,18 @@
     },
     "laboratori 39.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
-        "w": 12,
-        "h": 14
+        "x": 98,
+        "y": 620,
+        "w": 98,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 566,
-        "y": 45,
-        "w": 12,
-        "h": 14
+        "x": 245,
+        "y": 88,
+        "w": 98,
+        "h": 34
       },
       "sourceSize": {
         "w": 640,
@@ -842,18 +842,18 @@
     },
     "laboratori 40.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
-        "w": 12,
-        "h": 14
+        "x": 98,
+        "y": 620,
+        "w": 98,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 566,
-        "y": 45,
-        "w": 12,
-        "h": 14
+        "x": 245,
+        "y": 88,
+        "w": 98,
+        "h": 34
       },
       "sourceSize": {
         "w": 640,
@@ -863,18 +863,18 @@
     },
     "laboratori 41.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
-        "w": 12,
-        "h": 14
+        "x": 98,
+        "y": 620,
+        "w": 98,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 566,
-        "y": 45,
-        "w": 12,
-        "h": 14
+        "x": 245,
+        "y": 88,
+        "w": 98,
+        "h": 34
       },
       "sourceSize": {
         "w": 640,
@@ -884,18 +884,18 @@
     },
     "laboratori 42.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
-        "w": 12,
-        "h": 14
+        "x": 98,
+        "y": 620,
+        "w": 98,
+        "h": 34
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 566,
-        "y": 45,
-        "w": 12,
-        "h": 14
+        "x": 245,
+        "y": 88,
+        "w": 98,
+        "h": 34
       },
       "sourceSize": {
         "w": 640,
@@ -905,17 +905,17 @@
     },
     "laboratori 43.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
-        "w": 12,
+        "x": 574,
+        "y": 620,
+        "w": 72,
         "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 566,
+        "x": 506,
         "y": 45,
-        "w": 12,
+        "w": 72,
         "h": 14
       },
       "sourceSize": {
@@ -926,17 +926,17 @@
     },
     "laboratori 44.aseprite": {
       "frame": {
-        "x": 3984,
-        "y": 0,
-        "w": 72,
+        "x": 646,
+        "y": 620,
+        "w": 12,
         "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 506,
+        "x": 566,
         "y": 45,
-        "w": 72,
+        "w": 12,
         "h": 14
       },
       "sourceSize": {
@@ -947,8 +947,8 @@
     },
     "laboratori 45.aseprite": {
       "frame": {
-        "x": 4068,
-        "y": 0,
+        "x": 646,
+        "y": 620,
         "w": 12,
         "h": 14
       },
@@ -968,8 +968,8 @@
     },
     "laboratori 46.aseprite": {
       "frame": {
-        "x": 4068,
-        "y": 0,
+        "x": 646,
+        "y": 620,
         "w": 12,
         "h": 14
       },
@@ -989,8 +989,8 @@
     },
     "laboratori 47.aseprite": {
       "frame": {
-        "x": 4068,
-        "y": 0,
+        "x": 646,
+        "y": 620,
         "w": 12,
         "h": 14
       },
@@ -1010,8 +1010,8 @@
     },
     "laboratori 48.aseprite": {
       "frame": {
-        "x": 4068,
-        "y": 0,
+        "x": 646,
+        "y": 620,
         "w": 12,
         "h": 14
       },
@@ -1031,8 +1031,8 @@
     },
     "laboratori 49.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
+        "x": 646,
+        "y": 620,
         "w": 12,
         "h": 14
       },
@@ -1052,8 +1052,8 @@
     },
     "laboratori 50.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
+        "x": 646,
+        "y": 620,
         "w": 12,
         "h": 14
       },
@@ -1073,8 +1073,29 @@
     },
     "laboratori 51.aseprite": {
       "frame": {
-        "x": 4056,
-        "y": 0,
+        "x": 574,
+        "y": 620,
+        "w": 72,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 506,
+        "y": 45,
+        "w": 72,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 52.aseprite": {
+      "frame": {
+        "x": 658,
+        "y": 620,
         "w": 12,
         "h": 14
       },
@@ -1092,41 +1113,20 @@
       },
       "duration": 100
     },
-    "laboratori 52.aseprite": {
-      "frame": {
-        "x": 3606,
-        "y": 0,
-        "w": 42,
-        "h": 20
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 350,
-        "y": 100,
-        "w": 42,
-        "h": 20
-      },
-      "sourceSize": {
-        "w": 640,
-        "h": 360
-      },
-      "duration": 100
-    },
     "laboratori 53.aseprite": {
       "frame": {
-        "x": 3648,
-        "y": 0,
-        "w": 42,
-        "h": 20
+        "x": 658,
+        "y": 620,
+        "w": 12,
+        "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 350,
-        "y": 100,
-        "w": 42,
-        "h": 20
+        "x": 566,
+        "y": 45,
+        "w": 12,
+        "h": 14
       },
       "sourceSize": {
         "w": 640,
@@ -1136,18 +1136,18 @@
     },
     "laboratori 54.aseprite": {
       "frame": {
-        "x": 3690,
-        "y": 0,
-        "w": 42,
-        "h": 20
+        "x": 658,
+        "y": 620,
+        "w": 12,
+        "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 350,
-        "y": 100,
-        "w": 42,
-        "h": 20
+        "x": 566,
+        "y": 45,
+        "w": 12,
+        "h": 14
       },
       "sourceSize": {
         "w": 640,
@@ -1157,18 +1157,18 @@
     },
     "laboratori 55.aseprite": {
       "frame": {
-        "x": 3732,
-        "y": 0,
-        "w": 42,
-        "h": 20
+        "x": 658,
+        "y": 620,
+        "w": 12,
+        "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 350,
-        "y": 100,
-        "w": 42,
-        "h": 20
+        "x": 566,
+        "y": 45,
+        "w": 12,
+        "h": 14
       },
       "sourceSize": {
         "w": 640,
@@ -1178,18 +1178,18 @@
     },
     "laboratori 56.aseprite": {
       "frame": {
-        "x": 3774,
-        "y": 0,
-        "w": 42,
-        "h": 20
+        "x": 646,
+        "y": 620,
+        "w": 12,
+        "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 350,
-        "y": 100,
-        "w": 42,
-        "h": 20
+        "x": 566,
+        "y": 45,
+        "w": 12,
+        "h": 14
       },
       "sourceSize": {
         "w": 640,
@@ -1199,18 +1199,18 @@
     },
     "laboratori 57.aseprite": {
       "frame": {
-        "x": 3816,
-        "y": 0,
-        "w": 42,
-        "h": 20
+        "x": 646,
+        "y": 620,
+        "w": 12,
+        "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 350,
-        "y": 100,
-        "w": 42,
-        "h": 20
+        "x": 566,
+        "y": 45,
+        "w": 12,
+        "h": 14
       },
       "sourceSize": {
         "w": 640,
@@ -1220,18 +1220,18 @@
     },
     "laboratori 58.aseprite": {
       "frame": {
-        "x": 3858,
-        "y": 0,
-        "w": 42,
-        "h": 20
+        "x": 646,
+        "y": 620,
+        "w": 12,
+        "h": 14
       },
       "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
-        "x": 350,
-        "y": 100,
-        "w": 42,
-        "h": 20
+        "x": 566,
+        "y": 45,
+        "w": 12,
+        "h": 14
       },
       "sourceSize": {
         "w": 640,
@@ -1241,8 +1241,8 @@
     },
     "laboratori 59.aseprite": {
       "frame": {
-        "x": 3900,
-        "y": 0,
+        "x": 196,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1262,8 +1262,8 @@
     },
     "laboratori 60.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 238,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1283,8 +1283,8 @@
     },
     "laboratori 61.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 280,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1304,8 +1304,8 @@
     },
     "laboratori 62.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 322,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1325,8 +1325,8 @@
     },
     "laboratori 63.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 364,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1346,8 +1346,8 @@
     },
     "laboratori 64.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 406,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1367,8 +1367,8 @@
     },
     "laboratori 65.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 448,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1388,8 +1388,8 @@
     },
     "laboratori 66.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 490,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1409,8 +1409,8 @@
     },
     "laboratori 67.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 532,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1430,8 +1430,8 @@
     },
     "laboratori 68.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 532,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1451,8 +1451,8 @@
     },
     "laboratori 69.aseprite": {
       "frame": {
-        "x": 3942,
-        "y": 0,
+        "x": 532,
+        "y": 620,
         "w": 42,
         "h": 20
       },
@@ -1472,8 +1472,155 @@
     },
     "laboratori 70.aseprite": {
       "frame": {
-        "x": 2911,
-        "y": 0,
+        "x": 532,
+        "y": 620,
+        "w": 42,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 350,
+        "y": 100,
+        "w": 42,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 71.aseprite": {
+      "frame": {
+        "x": 532,
+        "y": 620,
+        "w": 42,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 350,
+        "y": 100,
+        "w": 42,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 72.aseprite": {
+      "frame": {
+        "x": 532,
+        "y": 620,
+        "w": 42,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 350,
+        "y": 100,
+        "w": 42,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 73.aseprite": {
+      "frame": {
+        "x": 532,
+        "y": 620,
+        "w": 42,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 350,
+        "y": 100,
+        "w": 42,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 74.aseprite": {
+      "frame": {
+        "x": 532,
+        "y": 620,
+        "w": 42,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 350,
+        "y": 100,
+        "w": 42,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 75.aseprite": {
+      "frame": {
+        "x": 532,
+        "y": 620,
+        "w": 42,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 350,
+        "y": 100,
+        "w": 42,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 76.aseprite": {
+      "frame": {
+        "x": 532,
+        "y": 620,
+        "w": 42,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 350,
+        "y": 100,
+        "w": 42,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 640,
+        "h": 360
+      },
+      "duration": 100
+    },
+    "laboratori 77.aseprite": {
+      "frame": {
+        "x": 3551,
+        "y": 360,
         "w": 248,
         "h": 112
       },
@@ -1491,7 +1638,7 @@
       },
       "duration": 100
     },
-    "laboratori 71.aseprite": {
+    "laboratori 78.aseprite": {
       "frame": {
         "x": 640,
         "y": 0,
@@ -1519,8 +1666,8 @@
     "image": "laboratori.png",
     "format": "RGBA8888",
     "size": {
-      "w": 4080,
-      "h": 364
+      "w": 4050,
+      "h": 654
     },
     "scale": "1",
     "frameTags": [
@@ -1553,51 +1700,100 @@
         "color": "#000000ff"
       },
       {
-        "name": "mar",
+        "name": "portatil_pla_contrasenya",
         "from": 4,
-        "to": 15,
+        "to": 4,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "portatil_pla_error",
+        "from": 5,
+        "to": 5,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "portatil_pla_escriptori",
+        "from": 6,
+        "to": 6,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "portatil_pla_fotos",
+        "from": 7,
+        "to": 7,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "portatil_pla_carpeta",
+        "from": 8,
+        "to": 8,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "portatil_pla_correu",
+        "from": 9,
+        "to": 9,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "portatil_pla_registre",
+        "from": 10,
+        "to": 10,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "mar",
+        "from": 11,
+        "to": 22,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "ulls_dia_mar",
-        "from": 16,
-        "to": 27,
+        "from": 23,
+        "to": 34,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "portatil",
-        "from": 28,
-        "to": 35,
+        "from": 35,
+        "to": 42,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "nevera",
-        "from": 36,
-        "to": 51,
+        "from": 43,
+        "to": 58,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "bombolla",
-        "from": 52,
-        "to": 69,
+        "from": 59,
+        "to": 76,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant_taulell",
-        "from": 70,
-        "to": 70,
+        "from": 77,
+        "to": 77,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
         "name": "davant",
-        "from": 71,
-        "to": 71,
+        "from": 78,
+        "to": 78,
         "direction": "forward",
         "color": "#000000ff"
       }

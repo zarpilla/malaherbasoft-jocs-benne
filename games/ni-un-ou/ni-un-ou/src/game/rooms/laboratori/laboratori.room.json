@@ -469,6 +469,90 @@
       },
       "zIndex": 32,
       "baseline": 999
+    },
+    {
+      "id": "portatil_pla_contrasenya",
+      "tag": "portatil_pla_contrasenya",
+      "animations": {
+        "portatil_pla_contrasenya": {}
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 999
+    },
+    {
+      "id": "portatil_pla_error",
+      "tag": "portatil_pla_error",
+      "animations": {
+        "portatil_pla_error": {}
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 999
+    },
+    {
+      "id": "portatil_pla_escriptori",
+      "tag": "portatil_pla_escriptori",
+      "animations": {
+        "portatil_pla_escriptori": {}
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 999
+    },
+    {
+      "id": "portatil_pla_fotos",
+      "tag": "portatil_pla_fotos",
+      "animations": {
+        "portatil_pla_fotos": {}
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 999
+    },
+    {
+      "id": "portatil_pla_carpeta",
+      "tag": "portatil_pla_carpeta",
+      "animations": {
+        "portatil_pla_carpeta": {}
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 999
+    },
+    {
+      "id": "portatil_pla_correu",
+      "tag": "portatil_pla_correu",
+      "animations": {
+        "portatil_pla_correu": {}
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 999
+    },
+    {
+      "id": "portatil_pla_registre",
+      "tag": "portatil_pla_registre",
+      "animations": {
+        "portatil_pla_registre": {}
+      },
+      "zIndex": 40,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false,
+      "baseline": 999
     }
   ],
   "characters": [

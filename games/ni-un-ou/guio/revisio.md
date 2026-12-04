@@ -10,14 +10,15 @@
 ```
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
 DECORAT ulls_dia_mar — es veu si escena = 2 o escena = 3
+DECORAT pagina — es veu si aliada_capitana
 
-PORTA «passadís»
+PORTA «el passadís»
     • walkTo/use/open — SEMPRE
         ⇒ → passadis
     • look — SEMPRE
         JUGADORA: La porta del passadís.
 
-CONTRACTE «contracte»
+CONTRACTE «el contracte»
     • look — SEMPRE
         JUGADORA: El contracte de la donació. Capçalera: «FUNDACIÓ BLAU NET · Per un mar més net, junts».
         JUGADORA: Condició 4: embarcar N. Vidal.
@@ -31,11 +32,11 @@ CONTRACTE «contracte»
     • pickUp — SEMPRE
         JUGADORA: És de la Capitana. No el toco.
 
-NOVELLA «novel·la»
+NOVELLA «la novel·la»
     • look — SEMPRE
         JUGADORA: «Amor a alta mar», volum tres. Hi ha un punt de llibre amb una àncora.
 
-CARTA «carta nàutica»
+CARTA «la carta nàutica»
     • look — SEMPRE
         JUGADORA: La carta de la campanya. Galway, encerclat. Port Hallen, encerclat amb un altre color, i més fort.
 
@@ -59,19 +60,17 @@ EN ENTRAR
         JUANA FERRER: M'ha agafat aquesta tarda a la sala de bombes. Duia passamuntanyes. M'ha deixat una manta i un entrepà de truita. El llibre, no. Era a la meitat.
         VET: I l'entrepà, te l'has menjat?
         JUANA FERRER: Aquest sí.
-        NARRADOR: Una pausa.
+        NARRADOR: La Juana somriu.
         JUANA FERRER: Ha estat el millor dia de la campanya.
         JUANA FERRER: Em va preguntar on era la mostra. Li vaig dir que l'havia llençada al mar.
-        NARRADOR: Una pausa.
         JUANA FERRER: No s'ho va creure. No va dir res, però no s'ho va creure.
         JUANA FERRER: Feia olor de pipa.
         IRI: Ell no.
-        NARRADOR: Una pausa.
         IRI: Ell, mai.
         JUANA FERRER: No he dit cap nom.
         ⇒ +juana_trobada, +prova_pipa, +juana_entrepa
 
-ESCOTILLA «escotilla»
+ESCOTILLA «l'escotilla»
     • walkTo/use/open — si escena = 6 i juana_trobada
         VET: Infermeria. Ara, Juana. I no et queixis.
         TÍTOL: Una de la matinada.
@@ -81,7 +80,7 @@ ESCOTILLA «escotilla»
     • look — SEMPRE
         JUGADORA: L'escotilla. Amunt, l'aire.
 
-CADENES «cadenes»
+CADENES «les cadenes»
     • look — SEMPRE
         JUGADORA: Cent metres de cadena, rovellada i freda.
 
@@ -94,7 +93,7 @@ JUANA «—» — hi és si escena = 6
     • talkTo — SEMPRE
         JUANA FERRER: A la infermeria m'explico millor. Aquí fa fred fins i tot per als peixos.
 
-MANTA «manta» — hi és si escena = 6
+MANTA «la manta» — hi és si escena ≥ 6
     • look — SEMPRE
         JUGADORA: Una manta i el paper d'un entrepà de truita.
 
@@ -117,19 +116,19 @@ EN ENTRAR
 
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
 
-PORTA «porta»
+PORTA «la porta»
     • walkTo/use/open — SEMPRE
         ⇒ → passadis_baix
     • look — SEMPRE
         JUGADORA: La porta del camarot. Entreoberta. Aquest gat sap obrir portes, però no sap tancar-les.
 
-CARREGADOR «carregador»
+CARREGADOR «el carregador»
     • look — si juga iri
         JUGADORA: El cable del carregador. Mossegat de punta a punta. Té la forma exacta de les dents d'en Diu.
     • pickUp — SEMPRE
         JUGADORA: Ja no carrega res. Ara és art.
 
-GOT «got d'aigua»
+GOT «el got d'aigua»
     • look — si escena = 1 i juga iri
         JUGADORA: L'aigua del got no està plana. Fa pendent cap a popa.
         JUGADORA: L'Arenga s'ha assegut de cul. I a popa, a sota de la línia de flotació, hi ha la meva sala de màquines.
@@ -138,14 +137,14 @@ GOT «got d'aigua»
     • pickUp/use — SEMPRE
         JUGADORA: Si me l'emporto, qui em dirà com seu el vaixell?
 
-MACETA «maceta» — hi és si NO maceta_agafada
+MACETA «la maceta» — hi és si NO maceta_agafada
     • look — si juga iri
         JUGADORA: La maceta de goma. La tinc aquí per la falca de baix de la porta de màquines, que s'encalla des de l'agost.
     • pickUp — si juga iri
         JUGADORA: Per si la falca de baix ha tornat a fer de les seves. Sempre en fa.
         ⇒ rep maceta, +maceta_agafada
 
-LLITERA «llitera»
+LLITERA «la llitera»
     • look — si juga iri i escena = 1
         JUGADORA: Encara està calenta. Jo també voldria ser-hi.
     • look — SEMPRE
@@ -153,7 +152,7 @@ LLITERA «llitera»
     • use — SEMPRE
         JUGADORA: Ara no és hora de dormir. Bé, sí que ho és. Però no puc.
 
-MOTXILLA «motxilla»
+MOTXILLA «la motxilla»
     • look — si juga iri
         JUGADORA: La motxilla d'en Diu. Bé, meva. Però hi viu ell.
     • pickUp/open — si escena = 1
@@ -161,13 +160,33 @@ MOTXILLA «motxilla»
     • pickUp/open — SEMPRE
         JUGADORA: Millor no remenar-la. Fa olor de sardina.
 
-ULL_DE_BOU «ull de bou»
+ULL_DE_BOU «l'ull de bou»
     • look — si escena = 2 o escena = 3
         JUGADORA: Gris i esquitxat. El mar es veu, i encara se sent més.
     • look — SEMPRE
         JUGADORA: Fosc. El mar no es veu, però se sent.
 
+POSTER «el pòster»
+    • look — SEMPRE
+        JUGADORA: Un dièsel marí en tall, peça per peça. Al cantó, una foto meva amb en Bastida, tots dos negres de grassa fins als colzes.
+
+GRANOTA «la granota»
+    • look — SEMPRE
+        JUGADORA: La granota de recanvi, amb el nom brodat al pit. Fa olor de gasoil fins i tot acabada de rentar.
+
+PROTECTORS «els protectors d'orelles»
+    • look — SEMPRE
+        JUGADORA: Els protectors d'orelles de la sala de màquines. Sense, al cap d'una guàrdia sents el motor fins i tot dormint.
+
+LLUM «el llum de lectura»
+    • look — SEMPRE
+        JUGADORA: El llum de lectura. L'únic del vaixell que no fa pampallugues.
+
 DIU «—» — hi és si escena = 1 i NO diu_fora
+
+CADIRA «la cadira»
+    • look — SEMPRE
+        JUGADORA: La cadira plegable. Fa més de penjador que de cadira: la roba d'ahir encara hi és.
 
 ```
 
@@ -183,7 +202,7 @@ EN ENTRAR
         ERNEST BASTIDA: L'Arenga té quaranta anys, Iri. Les vàlvules velles fan coses.
         CAPITANA ROIG: Si l'Ernest diu que és vella, és vella. Port Hallen.
         NARRADOR: L'Iri baixa a màquines sense acabar-se el cafè.
-        NARRADOR: En Bastida s'aixeca a trincar la zòdiac de la nit, que encara penja de la grua. Hi fa el nus Bastida, a poc a poc.
+        NARRADOR: En Bastida va a trincar la zòdiac de la nit, que encara penja de la grua. Hi fa el nus Bastida, a poc a poc.
         VET: Aquest és el famós nus Bastida?
         MARCEL: El sap fer tothom. Ens el va ensenyar a tots.
         VET: Ernest, hi has fet una volta de més. L'he comptada. Soc metgessa: compto coses.
@@ -199,12 +218,14 @@ EN ENTRAR
         IRI: Doncs fes revisions.
         ⇒ +esmorzar_fet, +prova_volta, esdeveniment situar
     • * (una vegada) — si escena = 6 i NO bastida_baixa
-        NARRADOR: Onze de la nit. Els llums de popa, l'estela blanca i en Bastida, amb una llanterna, «ajudant a buscar».
+        NARRADOR: Onze de la nit. Els llums de popa, l'estela blanca i en Bastida, «ajudant a buscar».
 
 DECORAT dia — es veu si escena = 2 o escena = 3
 DECORAT dia_mar — es veu si escena = 2 o escena = 3
+DECORAT nus_corda — es veu si bomba_engegada i NO bomba_engegada
+DECORAT negre — es veu si bomba_engegada i NO bomba_engegada
 
-PORTA «menjador»
+PORTA «el menjador»
     • walkTo/use/open — si escena = 6 i juga vet i nus_lico
         JUGADORA: Si me'n vaig ara, en Bastida torna a vigilar.
     • walkTo/use/open — SEMPRE
@@ -222,36 +243,36 @@ PROA «cap a proa»
     • look — SEMPRE
         JUGADORA: La coberta lateral, cap a proa.
 
-GRUA «grua»
+GRUA «la grua»
     • look — si escena = 2
         JUGADORA: La zòdiac de la nit, trincada a la grua amb un nus Bastida.
         JUGADORA: Amb una volta de més.
     • look — SEMPRE
         JUGADORA: La grua de popa i la zòdiac, trincada.
 
-BORDA «borda»
+BORDA «la borda»
     • look — si escena ≥ 3
         JUGADORA: La borda de popa. A sota, l'estela blanca.
     • look — SEMPRE
         JUGADORA: La borda. A sota, el mar, quiet com una sopa freda.
 
-PLATAFORMA «plataforma» — hi és si escena = 2
+PLATAFORMA «la plataforma» — hi és si escena = 2
     • look — si juga vet i NO plataforma_vista
         JUGADORA: La plataforma que no surt als mapes. El logotip, tapat amb cinta americana. Al voltant, una taca d'aigua tèrbola.
         JUGADORA: L'aigua és d'un altre color, allà.
-        NARRADOR: Ningú no li respon. A la borda, en Bastida es gira d'esquena a babord.
+        NARRADOR: En Bastida, a la borda, fa com si no l'hagués sentit. Es gira d'esquena a babord.
         ⇒ +plataforma_vista
     • look — SEMPRE
         JUGADORA: La plataforma que no surt als mapes. El logotip, tapat amb cinta americana. Al voltant, una taca d'aigua tèrbola.
         JUGADORA: Les gavines hi passen per sobre i no s'hi posen.
 
-TAULA «esmorzar» — hi és si escena = 2
+TAULA «l'esmorzar» — hi és si escena = 2
     • look — SEMPRE
         JUGADORA: Croissants, cafè i guants. La Nadia n'ha repetit, de croissant.
     • pickUp — SEMPRE
         JUGADORA: Ja n'he pres un. La Nadia, dos.
 
-HORITZO «horitzó» — hi és si escena ≥ 3
+HORITZO «l'horitzó» — hi és si escena ≥ 3
     • look — si escena = 3
         JUGADORA: L'estela blanca i, a l'horitzó, cap a on anem, mar gris i prou.
     • look — SEMPRE
@@ -281,6 +302,22 @@ TOMAS «—» — hi és si escena = 2 i NO esmorzar_fet
     • look — SEMPRE
         JUGADORA: En Tomàs reparteix croissants com qui reparteix medalles.
 
+GALLEDA «la galleda»
+    • look — SEMPRE
+        JUGADORA: Una galleda blava amb una corda lligada a la nansa. Per treure aigua de mar i rentar la coberta.
+
+CAIXA «la caixa de fusta»
+    • look — SEMPRE
+        JUGADORA: Una caixa de fusta amb xarxes velles a dins. Fa olor de peix de fa tres campanyes.
+
+BIDO «el bidó»
+    • look — SEMPRE
+        JUGADORA: Un bidó de residus, ben lligat. Res no es llença per la borda en aquest vaixell.
+
+SALVAVIDES «el salvavides»
+    • look — SEMPRE
+        JUGADORA: Un salvavides penjat a la caseta, amb el nom del vaixell. Arenga.
+
 ```
 
 ## Sala Coberta de proa · `coberta_proa` (iri, vet)
@@ -289,6 +326,8 @@ TOMAS «—» — hi és si escena = 2 i NO esmorzar_fet
 DECORAT dia — es veu si escena = 2 o escena = 3
 DECORAT dia_mar — es veu si escena = 2 o escena = 3
 DECORAT cadenat — es veu si escena ≥ 4 i NO cadenat_tallat
+DECORAT cadenat_terra — es veu si 
+DECORAT escotilla_oberta — es veu si cadenat_tallat i escena = 6
 
 POPA «cap a popa»
     • walkTo/use/open — si juga iri i escena = 3
@@ -300,26 +339,34 @@ POPA «cap a popa»
     • look — SEMPRE
         JUGADORA: La coberta lateral, cap a popa.
 
-PORTA «passadís»
+PORTA «el passadís»
     • walkTo/use/open — SEMPRE
         ⇒ → passadis
     • look — SEMPRE
         JUGADORA: La porta del passadís.
 
-BALSA «balsa salvavides»
+BALSA «la balsa salvavides»
     • look — SEMPRE
         JUGADORA: La balsa salvavides, en el seu contenidor blanc. Sota, un racó on no passa ningú.
     • open/use/pull — SEMPRE
         JUGADORA: Només si ens enfonsem. I no ens enfonsem. Encara.
 
-MOLINET «molinet de l'àncora»
+MOLINET «el molinet de l'àncora»
     • look — SEMPRE
         JUGADORA: El molinet de l'àncora. Les cadenes baixen per un forat a la caixa de cadenes.
 
-ESCOTILLA «escotilla de la caixa de cadenes»
+ESCOTILLA «l'escotilla de la caixa de cadenes»
     • walkTo/use/open — si cadenat_tallat
         ⇒ → caixa_cadenes
     • look — si juga iri i escena = 6
+        JUGADORA: L'escotilla de la caixa de cadenes. Un cadenat nou.
+        [SO: cops] NARRADOR: Cops a dins.
+        JUGADORA: Juana? Juana, ets tu?
+        NARRADOR: Tres cops. Més forts.
+        JUGADORA: Aguanta. Vaig a buscar una cisalla. ⟨si no té cisalla⟩
+        JUGADORA: Aguanta. Ara ho obro. ⟨si té cisalla⟩
+        ⇒ +cops_sentits
+    • open/use/pull — si juga iri i escena = 6 i NO cops_sentits i NO cadenat_tallat
         JUGADORA: L'escotilla de la caixa de cadenes. Un cadenat nou.
         [SO: cops] NARRADOR: Cops a dins.
         JUGADORA: Juana? Juana, ets tu?
@@ -331,18 +378,17 @@ ESCOTILLA «escotilla de la caixa de cadenes»
         JUGADORA: L'escotilla de la caixa de cadenes. Hi ha les cadenes de l'àncora i, diuen, una rata.
     • use + cisalla — si juga iri i escena = 6 i NO bastida_baixa i NO nus_lico
         JUGADORA: Si sent la cisalla, ve. I no vull que vingui.
-        NARRADOR: Una pausa.
         JUGADORA: No sé per què no vull que vingui.
     • use + cisalla — si juga iri i escena = 6
-        [SO: cisalla] JUGADORA: ...
         JUGADORA: Té una dent mellada. ⟨si NO cisalla_mellada⟩
-        NARRADOR: Una pausa. ⟨si NO cisalla_mellada⟩
         JUGADORA: Aquesta matinada, quan vaig tallar la brida, no la tenia. ⟨si NO cisalla_mellada⟩
         JUGADORA: La mateixa que va tallar el cable de la ràdio.
         JUGADORA: És la cisalla del taller. Hi pot entrar tothom.
-        NARRADOR: Una pausa.
         JUGADORA: Tothom que estigués despert després de les quatre.
-        NARRADOR: La Vet arriba corrents per coberta: ha sentit la cisalla. ⟨si no (vet a coberta_proa)⟩
+        [SO: cisalla] JUGADORA: ...
+        [SO: frontissa] NARRADOR: L'escotilla s'obre amb un gemec.
+        NARRADOR: La Vet arriba per coberta. En Bastida s'ha quedat a popa, fent i desfent el nus. ⟨si no (vet a coberta_proa) i NO bastida_baixa⟩
+        NARRADOR: La Vet arriba per coberta. ⟨si no (vet a coberta_proa) i bastida_baixa⟩
         ⇒ +cadenat_tallat, +cisalla_mellada, +prova_cisalla, −nus_lico, esdeveniment situar, → caixa_cadenes
     • open/use/pull — si juga iri i escena = 6 i NO cadenat_tallat
         JUGADORA: Tancada amb un cadenat. Nou.
@@ -351,9 +397,23 @@ ESCOTILLA «escotilla de la caixa de cadenes»
 
 JUANA «—» — hi és si escena = 2
     • look — SEMPRE
-        JUGADORA: La Juana, estirada damunt d'una manta sota la balsa, embolicada fins al nas, llegint. El vent li gira les pàgines.
+        JUGADORA: La Juana, asseguda sota la balsa, embolicada amb una manta, llegint. El vent li gira les pàgines.
     • talkTo — SEMPRE
         ⇒ diàleg juana
+
+CAMPANA «la campana»
+    • look — SEMPRE
+        JUGADORA: La campana de llautó de l'Arenga. Fa anys que ningú no la toca: per a la boira, ara hi ha el radar.
+    • use/push/pull — SEMPRE
+        JUGADORA: Millor no. Una campanada aquí dalt i tot el vaixell surt a coberta a veure què passa.
+
+PAL «el pal de proa»
+    • look — SEMPRE
+        JUGADORA: El pal de proa, amb el focus i el llum de tope. Pujar-hi amb aquest balanceig seria de boges.
+
+EXTINTOR «l'extintor»
+    • look — SEMPRE
+        JUGADORA: Un extintor ben subjecte a la seva brida. Aquí fora, envoltat de mar, fa una mica de gràcia.
 
 ```
 
@@ -367,14 +427,26 @@ JUANA «—» — hi és si escena = 2
 ```
 EN ENTRAR
     • * (una vegada) — si juga vet i escena = 1
-        NARRADOR: La cuina, buida i fosca a aquesta hora. El muntacàrregues és a la paret del fons.
+        NARRADOR: La cuina, buida a aquesta hora. Només hi treballa el forn, amb el pa de l'esmorzar. El muntacàrregues és a la paret del fons.
     • * (una vegada) — si juga vet i escena = 5
         JUGADORA: En Tomàs se n'ha anat a dormir. El torn de cuina és meu: rentar, eixugar i desar. Glamur.
 
 DECORAT armari_obert — es veu si escena = 5 i vet_amagada i NO nadia_decidida
+DECORAT cambra_oberta — es veu si escena = 5 i vet_amagada i NO nadia_decidida
+DECORAT armari_escletxa — es veu si 
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
+DECORAT safata_travesser — es veu si munta_cuina = "travesser"
+DECORAT safata_tram — es veu si munta_cuina = "tram"
+DECORAT safata_cable_nou — es veu si munta_cuina = "cable_nou"
+DECORAT safata_usb — es veu si munta_cuina = "usb"
+DECORAT safata_nota_iri — es veu si munta_cuina = "nota_iri"
+DECORAT safata_nota_vet — es veu si munta_cuina = "nota_vet"
+DECORAT safata_clau_tomas — es veu si munta_cuina = "clau_tomas"
+DECORAT safata_mostra7 — es veu si munta_cuina = "mostra7"
+DECORAT safata_registre — es veu si munta_cuina = "registre"
+DECORAT munta_tancat — es veu si 
 
-PORTA «menjador»
+PORTA «el menjador»
     • walkTo/use/open — si juga vet i escena = 5 i NO nadia_decidida
         JUGADORA: Torn de cuina: a bord, tothom en fa. Fins que no acabi, no em moc.
     • walkTo/use/open — SEMPRE
@@ -382,16 +454,26 @@ PORTA «menjador»
     • look — SEMPRE
         JUGADORA: La porta del menjador.
 
-MUNTA «muntacàrregues»
+MUNTA «el muntacàrregues»
+    • look — si munta_cuina ≠ ""
+        ⇒ acció munta.mirar
     • look — si juga vet
         JUGADORA: El muntacàrregues. Tres botons: CUINA, REBOST, PONT.
         JUGADORA: Un muntacàrregues de cuina, de quan l'Arenga portava trenta persones.
+    • pickUp/open/use — si munta_cuina ≠ "" i munta_cuina = "nota_iri"
+        JUGADORA: Un paper doblegat. Lletra de l'Iri.
+        NARRADOR: «Cada cosa que diem pel walkie, algú hi arriba primer. Ens escolten. Ni una paraula.»
+        JUGADORA: Escric a sota.
+        NARRADOR: «Doncs diguem-los alguna cosa.»
+        ⇒ munta_cuina := "", +nota_llegida, acció munta.nota
+    • pickUp/open/use — si munta_cuina ≠ ""
+        ⇒ acció munta.recollir
     • use + qualsevol objecte — SEMPRE
         ⇒ acció munta.enviar
     • use — si juga vet i munta_cuina = ""
         JUGADORA: Si l'envio buit, no hi haurà res a l'altra banda. Això ho entenc fins i tot jo.
 
-SAFATA «safata del muntacàrregues» — hi és si munta_cuina ≠ ""
+SAFATA «la safata del muntacàrregues» — hi és si munta_cuina ≠ ""
     • look — SEMPRE
         ⇒ acció munta.mirar
     • pickUp/open/use — si munta_cuina = "nota_iri"
@@ -403,7 +485,7 @@ SAFATA «safata del muntacàrregues» — hi és si munta_cuina ≠ ""
     • pickUp/open/use — SEMPRE
         ⇒ acció munta.recollir
 
-BOCA «boca del tub de veu»
+BOCA «la boca del tub de veu»
     • look — si NO tub_de_veu
         JUGADORA: Una trompeta de llautó a la paret. «PONT · MÀQUINES · INFERMERIA».
     • look — SEMPRE
@@ -413,7 +495,7 @@ BOCA «boca del tub de veu»
     • talkTo/use — SEMPRE
         ⇒ −cara_a_cara, diàleg tub
 
-CAMBRA_FREDA «cambra freda»
+CAMBRA_FREDA «la cambra freda»
     • look — SEMPRE
         JUGADORA: La cambra freda. Llet, ous, i el que queda de les postres.
     • open — si escena ≥ 7
@@ -423,11 +505,11 @@ CAMBRA_FREDA «cambra freda»
     • open — SEMPRE
         JUGADORA: Fa fred, i fa olor de peix. Normal.
 
-ARMARI «armari de les olles»
+ARMARI «l'armari de les olles»
     • open/use — si juga vet i escena = 5 i mentida_dita i NO vet_amagada
         NARRADOR: La Vet s'amaga dins l'armari de les olles i mira per l'escletxa.
         NARRADOR: Passa un minut. En passen tres.
-        NARRADOR: Entra la Nadia, amb el mòbil a la mà, i obre la cambra freda.
+        NARRADOR: Entra la Nadia, amb un auricular a l'orella, i obre la cambra freda.
         NADIA VIDAL: Sí. Ja hi soc.
         VET: Bon vespre.
         NADIA VIDAL: ...Tenia gana de postres.
@@ -440,11 +522,11 @@ ARMARI «armari de les olles»
     • open — SEMPRE
         JUGADORA: Olles, paelles i una cassola que sembla un casc.
 
-FORN «forn»
+FORN «el forn»
     • look — si escena = 6
         JUGADORA: El forn. Fa olor de pa.
     • look — SEMPRE
-        JUGADORA: El forn. Encara està tebi.
+        JUGADORA: El forn, encès. A dins hi ha el pa d'en Tomàs.
 
 TOMAS «—» — hi és si (escena = 2 i pacient ≠ "tomas") o escena = 6 o escena = 7
     • look — SEMPRE
@@ -458,6 +540,22 @@ NADIA «—» — hi és si escena = 5 i vet_amagada i NO nadia_decidida
     • talkTo — SEMPRE
         ⇒ diàleg nadia
 
+TAULA «la taula»
+    • look — SEMPRE
+        JUGADORA: La taula de treball, d'acer, amb una post de tallar i un ganivet que talla més del que voldries.
+
+OLLES «les paelles»
+    • look — SEMPRE
+        JUGADORA: Paelles i olles penjades, ben netes. A la cuina, l'ordre és cosa d'en Tomàs.
+
+FARINA «la farina»
+    • look — SEMPRE
+        JUGADORA: Un sac de farina. A bord hi ha pa fresc cada dia: més del que hi ha a molts pisos de terra.
+
+ESPECIES «les espècies»
+    • look — SEMPRE
+        JUGADORA: Pebre, pebre vermell, comí, llorer... En Tomàs diu que el mar només té gust de sal.
+
 ```
 
 ## Sala Dipòsit 2 · `diposit2` (iri, vet)
@@ -467,26 +565,31 @@ EN ENTRAR
     • * (una vegada) — SEMPRE
         NARRADOR: Dins del dipòsit fa fred, i ressona com una catedral petita.
 
-REGISTRE «registre»
+DECORAT filtre_obert — es veu si filtre_obert
+DECORAT bossa — es veu si filtre_obert i NO mostra_trobada
+
+REGISTRE «el registre»
     • walkTo/use/open — SEMPRE
         ⇒ → rebost
     • look — SEMPRE
         JUGADORA: El registre, cap al rebost.
 
-FILTRE «carcassa del filtre»
+FILTRE «la carcassa del filtre»
     • look — si NO mostra_trobada
-        JUGADORA: La carcassa del filtre. Hi ha una bossa a dins.
+        [SO: frontissa] JUGADORA: La carcassa del filtre. Hi ha una bossa a dins.
+        ⇒ +filtre_obert
     • look — SEMPRE
         JUGADORA: La carcassa del filtre. Buida.
     • open/pickUp/use — si NO mostra_trobada
+        [SO: frontissa] JUGADORA: La carcassa del filtre. Hi ha una bossa a dins. ⟨si NO filtre_obert⟩
         [SO: pot] JUGADORA: Un pot de fang, dins d'una bossa segellada.
         JUGADORA: «Mostra 7 — Punt 7 — SK-4».
         JUGADORA: On ningú no beu.
-        ⇒ +mostra_trobada, rep mostra7, perd clau_tubs (iri), −clau_tubs_fora, perd clau_tomas (vet)
+        ⇒ +mostra_trobada, rep mostra7, perd clau_tubs (iri), −clau_tubs_fora, perd clau_tomas (vet), +filtre_obert
     • open/pickUp/use — SEMPRE
         JUGADORA: Ja no hi ha res més.
 
-CARTELL «cartell»
+CARTELL «el cartell»
     • look — SEMPRE
         JUGADORA: «AIGUA NO POTABLE». En lletra de 1984. Amb una gota que somriu.
 
@@ -496,12 +599,13 @@ CARTELL «cartell»
 
 ```
 DECORAT tele_apagada — es veu si tele_apagada
+DECORAT diu_tele — es veu si tele_apagada
 
 IRI «—»
 
 VET «—»
 
-DIU «—»
+DIU «—» — hi és si NO tele_apagada
 
 NADIA «—» — hi és si aliada_nadia
 
@@ -518,7 +622,7 @@ TOMAS «—» — hi és si tomas_content
 ```
 EN ENTRAR
     • * (una vegada) — si escena = 1 i vet_desperta
-        NARRADOR: A la infermeria, la Vet s'incorpora, amb els ulls plens de son.
+        NARRADOR: A la infermeria, la Vet es frega els ulls, plens de son.
         VET: Una barra de metall. D'un pam i mig. A les quatre de la matinada.
         VET: On és la proa, aquí? Bé. És igual.
     • * (una vegada) — si escena = 3
@@ -537,7 +641,7 @@ EN ENTRAR
         ERNEST BASTIDA: El cafè de la infermeria. El pitjor del vaixell. Algun dia te'n faré un de bo.
         ⇒ +prova_cambra, +bastida_cafe, +sync_radio, paciencia := 0, coberta := 0
     • * (una vegada) — si escena = 7
-        NARRADOR: La Juana surt de la caixa de cadenes tremolant, i la Vet no la deixa moure de la llitera.
+        NARRADOR: La Juana encara té fred. La Vet li ha posat una manta de més, i no la deixa moure de la llitera.
         JUANA FERRER: Estic bé.
         VET: Tens hipotèrmia lleu. Metgessa. Mana la metgessa.
         ⇒ diàleg juana
@@ -549,7 +653,7 @@ DECORAT mantes — es veu si escena = 7 o (escena = 8 i NO reunio_comencada)
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
 DECORAT ulls_dia_mar — es veu si escena = 2 o escena = 3
 
-PORTA «passadís»
+PORTA «el passadís»
     • walkTo/use/open — si escena = 1 i NO vet_desperta
         JUGADORA: Encara no sé ni on soc.
     • walkTo/use/open — si escena = 2 i pacient ≠ ""
@@ -563,7 +667,7 @@ PORTA «passadís»
     • look — SEMPRE
         JUGADORA: La porta del passadís.
 
-LLITERA «llitera de rescat»
+LLITERA «la llitera de rescat»
     • look — si juga vet i NO travesser_tret
         JUGADORA: La llitera de rescat. Ningú no l'ha desmuntada mai.
     • look — SEMPRE
@@ -577,17 +681,17 @@ LLITERA «llitera de rescat»
     • pickUp/use/pull/open — SEMPRE
         JUGADORA: Una llitera de rescat s'ha de poder fer servir. No la desmunto per gust.
 
-ARMARI «armari»
+ARMARI «l'armari»
     • look — si juga vet
         JUGADORA: L'armari de la infermeria. Gases, iode, benes. I el jersei de llana del Ferran, que ara porto jo.
     • open — SEMPRE
         JUGADORA: Gases, iode, benes, un tensiòmetre i una ampolla d'alguna cosa que va deixar el metge d'abans. No és alcohol de ferides.
 
-FITXES «fitxes mèdiques»
+FITXES «les fitxes mèdiques»
     • look — si escena < 2
         JUGADORA: Les fitxes mèdiques de la tripulació. Nom i contacte d'emergència, de l'embarcament. La revisió, en blanc: ningú no l'ha passada.
     • look — si escena = 2
-        JUGADORA: Les fitxes mèdiques. Encara no he fet cap revisió. ⟨si revisions = 0⟩
+        JUGADORA: Les fitxes mèdiques de la tripulació. Encara no n'he passat cap per la revisió. ⟨si revisions = 0⟩
         JUGADORA: Les fitxes mèdiques. Una revisió feta. ⟨si revisions = 1⟩
         JUGADORA: Les fitxes mèdiques. Dues revisions fetes. ⟨si revisions = 2⟩
         JUGADORA: Les fitxes mèdiques. Tres revisions fetes. ⟨si revisions = 3⟩
@@ -601,13 +705,13 @@ FITXES «fitxes mèdiques»
     • use/open/pickUp — si escena ≠ 2
         JUGADORA: Les deixo a lloc. Hi ha la vida de tothom, i no és meva.
 
-CAFETERA «cafetera»
+CAFETERA «la cafetera»
     • look — SEMPRE
         JUGADORA: La cafetera de la infermeria. Fa un cafè que no recomanaria a cap pacient.
     • use — SEMPRE
         JUGADORA: No. Ja n'he pres un, i encara el noto.
 
-BOCA «boca del tub de veu»
+BOCA «la boca del tub de veu»
     • look — si NO tub_de_veu
         JUGADORA: A la porta hi ha una boca de llautó. «PONT · MÀQUINES · CUINA».
     • look — SEMPRE
@@ -660,6 +764,30 @@ JUANA «—» — hi és si escena = 7 o (escena = 8 i NO reunio_comencada)
     • talkTo — SEMPRE
         ⇒ diàleg juana
 
+CARTELL «el cartell»
+    • look — SEMPRE
+        JUGADORA: Com fer un embenat, en sis dibuixos. Els dibuixos fan més por que les ferides.
+
+LLUM «el llum articulat»
+    • look — SEMPRE
+        JUGADORA: El llum de cures, plegat contra la paret com un ocell adormit.
+
+MONITOR «el monitor»
+    • look — SEMPRE
+        JUGADORA: La pantalla de la telemedicina. Si passa res greu, un metge de terra ho mira des d'aquí.
+
+CORTINA «la cortina»
+    • look — SEMPRE
+        JUGADORA: La cortina per separar la llitera. Aquí dins, la intimitat és una tela de plàstic.
+
+PAPERERA «la paperera»
+    • look — SEMPRE
+        JUGADORA: La paperera de residus sanitaris. Millor no fer-hi cap ullada.
+
+ULL_BOU «l'ull de bou»
+    • look — SEMPRE
+        JUGADORA: Un ull de bou rodó i negre. A l'Atlàntic Nord, de nit, és com mirar dins d'un pou.
+
 ```
 
 ## Sala Laboratori · `laboratori` (iri, vet)
@@ -684,14 +812,21 @@ EN ENTRAR
 DECORAT remenat — es veu si escena ≥ 4
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
 DECORAT ulls_dia_mar — es veu si escena = 2 o escena = 3
+DECORAT portatil_pla_contrasenya — es veu si portatil_pantalla i NO portatil_obert
+DECORAT portatil_pla_error — es veu si 
+DECORAT portatil_pla_escriptori — es veu si 
+DECORAT portatil_pla_fotos — es veu si 
+DECORAT portatil_pla_carpeta — es veu si 
+DECORAT portatil_pla_correu — es veu si 
+DECORAT portatil_pla_registre — es veu si 
 
-PORTA «passadís»
+PORTA «el passadís»
     • walkTo/use/open — SEMPRE
         ⇒ → passadis
     • look — SEMPRE
         JUGADORA: La porta del passadís.
 
-PORTATIL «portàtil» — hi és si escena < 5
+PORTATIL «el portàtil» — hi és si escena < 5
     • look — si NO portatil_obert
         JUGADORA: El portàtil de la Juana. Amb contrasenya.
     • look — si juga iri
@@ -703,7 +838,7 @@ PORTATIL «portàtil» — hi és si escena < 5
     • use — si juga iri i portatil_obert
         JUGADORA: Ja en tinc la còpia, a l'USB.
 
-LLIBRE «llibre de peixos»
+LLIBRE «el llibre de peixos»
     • look — si juga vet
         JUGADORA: «Peixos de l'Atlàntic Nord». Ple de notes al marge, en lletra petitíssima.
     • look — si juga iri i escena ≥ 4
@@ -715,7 +850,7 @@ LLIBRE «llibre de peixos»
     • look — SEMPRE
         JUGADORA: «Peixos de l'Atlàntic Nord». No és meu.
 
-NOTA «nota» — hi és si escena = 4
+NOTA «la nota» — hi és si escena = 4
     • look — si juga iri
         NARRADOR: «Si no torno, el portàtil. J.»
         JUGADORA: És per a la Vet: és a ella que li va dir com era la contrasenya.
@@ -723,7 +858,7 @@ NOTA «nota» — hi és si escena = 4
         JUGADORA: El portàtil té contrasenya. La Juana li va dir a la Vet que és el nom de la seva mare.
         ⇒ +nota_juana
 
-NEVERA «nevera de mostres»
+NEVERA «la nevera de mostres»
     • look — SEMPRE
         JUGADORA: La nevera de mostres. Pots etiquetats: Punt 3, Punt 4, Punt 5, Punt 6...
         JUGADORA: El 7 no hi és.
@@ -736,7 +871,7 @@ JUANA «—» — hi és si escena = 3
     • talkTo — SEMPRE
         JUANA FERRER: Ara no. Estic comptant. Si em parles, perdo el compte, i si perdo el compte, plorarem totes dues.
 
-TAULELL «taulell»
+TAULELL «el taulell»
     • look — si escena < 4
         JUGADORA: Tot endreçat, com un quiròfan. La Juana és endreçada.
     • look — SEMPRE
@@ -753,14 +888,16 @@ EN ENTRAR
         ⇒ diàleg reunio
 
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
+DECORAT telefon — es veu si 
+DECORAT telefon_nadia — es veu si 
 
-PORTA_PASSADIS «passadís»
+PORTA_PASSADIS «el passadís»
     • walkTo/use/open — SEMPRE
         ⇒ → passadis
     • look — SEMPRE
         JUGADORA: La porta del passadís.
 
-PORTA_CUINA «cuina»
+PORTA_CUINA «la cuina»
     • walkTo/use/open — si juga iri
         JUGADORA: La cuina és d'en Tomàs. Si hi entro, em posa a pelar patates.
     • walkTo/use/open — SEMPRE
@@ -768,7 +905,7 @@ PORTA_CUINA «cuina»
     • look — SEMPRE
         JUGADORA: La cuina.
 
-PORTA_POPA «coberta de popa»
+PORTA_POPA «la coberta de popa»
     • walkTo/use/open — si juga vet i escena = 1
         JUGADORA: A coberta? De nit, amb aquest vent? Ni parlar-ne.
     • walkTo/use/open — si juga iri
@@ -778,18 +915,18 @@ PORTA_POPA «coberta de popa»
     • look — SEMPRE
         JUGADORA: La porta de popa. A fora, el mar.
 
-PASSAPLATS «passaplats»
+PASSAPLATS «el passaplats»
     • look — SEMPRE
         JUGADORA: El passaplats de la cuina. Tot el que es diu a la cuina se sent aquí. I al revés.
     • talkTo — si tub_de_veu
         ⇒ −cara_a_cara, diàleg tub
 
-POSTER «pòster»
+POSTER «el pòster»
     • look — SEMPRE
         JUGADORA: «CIMERA DELS OCEANS · PORT HALLEN». A sota: «Patrocinada per Skarn. Els metalls de la transició verda.»
         JUGADORA: Una balena somriu al costat d'un cotxe elèctric.
 
-TAULA «taula»
+TAULA «la taula»
     • use/talkTo — si escena = 8 i juga vet i NO reunio_comencada
         JUGADORA: La reunió, la convoca la Capitana. És el seu vaixell.
     • talkTo — si escena = 8 i reunio_comencada i juga vet
@@ -849,6 +986,26 @@ NADIA «—» — hi és si (escena = 6 i aliada_nadia) o ((escena = 8 i reunio_
     • talkTo — SEMPRE
         ⇒ diàleg nadia
 
+CAFETERA «la cafetera»
+    • look — SEMPRE
+        JUGADORA: La cafetera gran, sempre engegada. Aquí el cafè no és una beguda: és combustible.
+
+RELLOTGES «els rellotges»
+    • look — SEMPRE
+        JUGADORA: Dos rellotges: l'hora del vaixell i l'hora de casa. Cap dels dos no passa més de pressa.
+
+ULLS_BOU «els ulls de bou»
+    • look — SEMPRE
+        JUGADORA: Dos ulls de bou. Fora, només mar i més mar.
+
+PRESTATGE «el prestatge»
+    • look — SEMPRE
+        JUGADORA: Llibres inflats d'humitat i les tasses de cadascú, penjades pel seu nom.
+
+TAMBORET «el tamboret»
+    • look — SEMPRE
+        JUGADORA: Un tamboret cargolat al terra. Aquí, si no està cargolat, acaba a l'altra punta.
+
 ```
 
 ## Sala Pal · `pal` (iri, vet)
@@ -864,15 +1021,17 @@ EN ENTRAR
         JUGADORA: No miris avall.
         ⇒ +iri_al_pal
 
+DECORAT antena_lliure — es veu si antena_desbloquejada i NO antena_ok
+DECORAT antena_ok — es veu si antena_ok
 DECORAT fosc — es veu si escena = 9 i NO rele_posat
 
-ESCALA «escala»
+ESCALA «l'escala»
     • walkTo/use/open — SEMPRE
         ⇒ → pont
     • look — SEMPRE
         JUGADORA: Avall. A poc a poc.
 
-ANTENA «antena»
+ANTENA «l'antena»
     • use + cisalla — si NO antena_desbloquejada
         JUGADORA: Amb la cisalla, no. Aquí dalt, si rellisca, l'antena acaba al mar. El nus es desfà amb els dits.
     • look — si NO antena_desbloquejada
@@ -892,12 +1051,12 @@ ANTENA «antena»
 
 MARCEL «—» — hi és si escena = 9 i aliat_marcel
     • look — SEMPRE
-        JUGADORA: El Marcel, agafat a la barana amb les dues mans. Diu que no té por. Té por.
+        JUGADORA: El Marcel, enganxat a la barana. No es gira. Diu que no té por. Té por.
     • talkTo — SEMPRE
         JUGADORA: Marcel.
         MARCEL: Aquí. Agafat. Fes via, que fa fred.
 
-MAR «mar»
+MAR «la mar»
     • look — SEMPRE
         JUGADORA: No miris avall. No miris avall.
         JUGADORA: He mirat avall.
@@ -909,13 +1068,13 @@ MAR «mar»
 ```
 DECORAT cadenat_sise — es veu si escena < 4
 
-PORTA «passadís»
+PORTA «el passadís»
     • walkTo/use/open — SEMPRE
         ⇒ → passadis_baix
     • look — SEMPRE
         JUGADORA: La porta del passadís.
 
-PRESTATGES «prestatges»
+PRESTATGES «els prestatges»
     • look — si juga iri i escena = 3
         JUGADORA: Cable apantallat, connectors, cinta, caps. Tot el que algun dia pot fer falta.
     • look — SEMPRE
@@ -926,7 +1085,7 @@ PRESTATGES «prestatges»
     • pickUp — si escena = 3 i té cable_nou (iri)
         JUGADORA: Ja en tinc prou.
 
-INVENTARI «inventari»
+INVENTARI «l'inventari»
     • look — si escena ≥ 4
         JUGADORA: L'inventari del pallol, clavat a la porta. Cadenats: sis.
         JUGADORA: Aquí n'hi ha cinc.
@@ -941,6 +1100,36 @@ MARCEL «—» — hi és si escena ≥ 6 i escena ≤ 7
         ⇒ diàleg marcel
 
 DIU «—» — hi és si escena ≥ 6 i escena ≤ 7
+
+CADENATS «els cadenats»
+    • look — si escena ≥ 4
+        JUGADORA: El tauler dels cadenats. Hi ha un clau buit. Quants n'hi hauria d'haver?
+    • look — SEMPRE
+        JUGADORA: El tauler dels cadenats, cadascun al seu clau.
+
+DEFENSES_PENJADES «les defenses»
+    • look — SEMPRE
+        JUGADORA: Les defenses, per quan atraquem. Al mig del mar fan de decorat.
+
+SALVAVIDES «el salvavides»
+    • look — SEMPRE
+        JUGADORA: Un salvavides de recanvi: «Arenga». Si cal, no ens en faltaran.
+
+CORDA «la corda»
+    • look — SEMPRE
+        JUGADORA: Un rotllo de corda gruixuda, a terra. És fàcil ensopegar-hi, i algú hi ensopega cada setmana.
+
+CAIXA «la caixa»
+    • look — SEMPRE
+        JUGADORA: Una caixa de fusta, tancada. A la tapa, amb guix: «PER A PORT».
+
+ESCOMBRA «l'escombra»
+    • look — SEMPRE
+        JUGADORA: Una escombra. Aquí, l'únic que s'escombra és la sal.
+
+BOMBONA «la bombona»
+    • look — SEMPRE
+        JUGADORA: Una bombona d'oxigen per al bufador. Ben lligada a la paret.
 
 ```
 
@@ -958,7 +1147,7 @@ EN ENTRAR
 
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
 
-PORTA_MENJADOR «menjador»
+PORTA_MENJADOR «el menjador»
     • walkTo/use/open — si juga iri i escena = 5 i NO pla_fet
         JUGADORA: Al menjador hi ha tothom fent el te. Si entro a xiuxiuejar-li coses a la Vet, ho veurà qui no ho ha de veure.
     • walkTo/use/open — si juga iri i escena = 5
@@ -972,7 +1161,7 @@ PORTA_MENJADOR «menjador»
     • look — SEMPRE
         JUGADORA: El menjador. I la cuina, al fons.
 
-PORTA_INFERMERIA «infermeria»
+PORTA_INFERMERIA «la infermeria»
     • walkTo/use/open — si juga iri i escena = 3 i NO radio_feta
         JUGADORA: Ara no. Si l'Ernest em veu, sabrà que no soc a dormir.
     • walkTo/use/open — si juga iri i escena = 4
@@ -986,7 +1175,7 @@ PORTA_INFERMERIA «infermeria»
     • look — SEMPRE
         JUGADORA: La infermeria.
 
-PORTA_LABORATORI «laboratori»
+PORTA_LABORATORI «el laboratori»
     • walkTo/use/open — si juga vet i escena = 1
         JUGADORA: El laboratori de la biòloga. A les fosques, i no és meu.
     • walkTo/use/open — SEMPRE
@@ -994,7 +1183,7 @@ PORTA_LABORATORI «laboratori»
     • look — SEMPRE
         JUGADORA: El laboratori de la Juana.
 
-PORTA_CAPITANA «cabina de la Capitana»
+PORTA_CAPITANA «la cabina de la Capitana»
     • walkTo/use/open — si escena = 1
         JUGADORA: Si la desperto, haurà de baixar a veure-ho. I la maquinista diu que hi ha coses que no ha de veure.
     • walkTo/use/open — si escena = 3
@@ -1012,7 +1201,7 @@ PORTA_CAPITANA «cabina de la Capitana»
     • look — SEMPRE
         JUGADORA: La porta de la cabina de la Capitana. «TRUQUEU ABANS». I a sota, a llapis: «I DESPRÉS NO ENTREU».
 
-ESCALA_AMUNT «escala del pont»
+ESCALA_AMUNT «l'escala del pont»
     • walkTo/use/open — si juga vet i escena = 1 i travesser_tret
         JUGADORA: No. Tinc una maquinista que s'enfonsa, i el travesser és per a ella.
     • walkTo/use/open — si juga vet i escena = 1
@@ -1030,7 +1219,7 @@ ESCALA_AMUNT «escala del pont»
     • look — SEMPRE
         JUGADORA: L'escala del pont.
 
-ESCALA_AVALL «escala de baix»
+ESCALA_AVALL «l'escala de baix»
     • walkTo/use/open — si juga vet i escena = 1
         JUGADORA: La maquinista ha dit «muntacàrregues». No discutiré amb algú que té el vaixell ple d'aigua.
     • walkTo/use/open — si juga vet
@@ -1040,7 +1229,7 @@ ESCALA_AVALL «escala de baix»
     • look — SEMPRE
         JUGADORA: L'escala que baixa a la sala de màquines i als camarots de la tripulació.
 
-PORTA_PROA «porta de proa»
+PORTA_PROA «la porta de proa»
     • walkTo/use/open — si juga vet i escena = 1
         JUGADORA: A coberta? De nit, amb aquest vent? Ni parlar-ne.
     • walkTo/use/open — si juga iri i (escena = 4 o escena = 5 o escena = 8)
@@ -1052,7 +1241,7 @@ PORTA_PROA «porta de proa»
     • look — SEMPRE
         JUGADORA: La porta de coberta, cap a proa.
 
-PLANOL «plànol d'emergència»
+PLANOL «el plànol d'emergència»
     • look — si juga iri
         JUGADORA: El plànol d'emergència. Me'l sé de memòria: tres campanyes.
         JUGADORA: A sota hi ha còpies plastificades, per a qui no se'l sap.
@@ -1072,6 +1261,30 @@ PLANOL «plànol d'emergència»
     • pickUp/use — SEMPRE
         JUGADORA: Ara no tinc temps ni de perdre'm.
 
+CARRETO «el carretó»
+    • look — SEMPRE
+        JUGADORA: El carretó del menjar dels malalts, amb una safata i un termo. Ningú no l'ha tornat a la cuina.
+
+RELLOTGE_PARET «el rellotge»
+    • look — SEMPRE
+        JUGADORA: El rellotge del passadís. Va cinc minuts avançat, perquè ningú no faci tard a la guàrdia.
+
+EXTINTOR «l'extintor»
+    • look — SEMPRE
+        JUGADORA: L'extintor del passadís de dalt, amb la seva fitxa de revisió. Tot en ordre.
+
+ESTORA «l'estora»
+    • look — SEMPRE
+        JUGADORA: Una estora d'espart, xopa de sal. Per eixugar-se les botes abans d'entrar al menjador.
+
+PAPERERA «la paperera»
+    • look — SEMPRE
+        JUGADORA: Una paperera blava, mig plena de llaunes de refresc.
+
+CAIXA «la caixa»
+    • look — SEMPRE
+        JUGADORA: Una caixa de pintura antilliscant, amb ratlles de perill. Esperant el dia que faci bo.
+
 ```
 
 ## Sala Passadís de baix · `passadis_baix` (iri, vet)
@@ -1081,16 +1294,16 @@ EN ENTRAR
     • * (una vegada) — si escena = 1
         [SO: miol] NARRADOR: Un miol, darrere la porta de la sala de màquines.
 
-PORTA_CAMAROT «camarot de l'Iri»
+PORTA_CAMAROT «el camarot de l'Iri»
     • walkTo/use/open — SEMPRE
         ⇒ → camarot_iri
     • look — si juga iri
         JUGADORA: El meu camarot. El més petit del vaixell, al costat de les màquines. El vaig triar jo.
 
-PORTA_MAQUINES «sala de màquines»
+PORTA_MAQUINES «la sala de màquines»
     • use + maceta — si NO falca_desencallada
         [SO: cops] JUGADORA: Un cop. Dos. Tres. La falca salta.
-        [SO: porta_estanca] JUGADORA: La maceta, la deixo penjada aquí. Tornarà a fer falta.
+        [SO: porta_estanca] JUGADORA: La maceta, ja la tornaré al camarot. Tornarà a fer falta.
         ⇒ perd maceta, +falca_desencallada, → sala_maquines
     • walkTo/use/open — si escena = 1 i NO falca_desencallada i té maceta
         JUGADORA: La falca de baix, encallada. Com sempre. Un cop de maceta i va.
@@ -1104,7 +1317,7 @@ PORTA_MAQUINES «sala de màquines»
     • look — SEMPRE
         JUGADORA: La sala de màquines.
 
-REPETIDOR «repetidor d'alarmes»
+REPETIDOR «el repetidor d'alarmes»
     • look — si escena = 1 i juga iri
         JUGADORA: El repetidor d'alarmes de la sala de màquines: sentina, incendi, gasoil, temperatura. Tot verd.
         JUGADORA: Tot verd, i el vaixell assegut de popa. Un dels dos menteix, i el vaixell no sap mentir.
@@ -1113,14 +1326,14 @@ REPETIDOR «repetidor d'alarmes»
     • push/use — si juga iri
         JUGADORA: El botó de prova encén totes les alarmes del vaixell. Despertaria tothom. I la Capitana, la primera.
 
-PETJADES «petjades» — hi és si escena = 1
+PETJADES «les petjades» — hi és si escena = 1
     • look — SEMPRE
         JUGADORA: Petjades mullades, petites. Van i venen entre el meu camarot i la porta de màquines.
         JUGADORA: En Diu ha trepitjat aigua. I dins del vaixell, l'aigua no hi ha de ser.
     • pickUp — SEMPRE
         JUGADORA: Són petjades. No s'agafen. S'interpreten.
 
-PORTA_PALLOL «pallol»
+PORTA_PALLOL «el pallol»
     • walkTo/use/open — si escena = 1 i juga iri
         JUGADORA: Ara no. Primer, en Diu. I l'aigua.
     • walkTo/use/open — SEMPRE
@@ -1128,7 +1341,7 @@ PORTA_PALLOL «pallol»
     • look — SEMPRE
         JUGADORA: El pallol: caps, cadenats, pintura i tot el que algun dia pot fer falta.
 
-ESCOTILLA «escotilla de la sala de bombes»
+ESCOTILLA «l'escotilla de la sala de bombes»
     • walkTo/use/open — si escena = 1 i juga iri
         JUGADORA: Ara no. Primer, en Diu. I l'aigua.
     • walkTo/use/open — si escena < 4
@@ -1138,7 +1351,7 @@ ESCOTILLA «escotilla de la sala de bombes»
     • look — SEMPRE
         JUGADORA: L'escotilla de la sala de bombes. Allà no hi baixa mai ningú.
 
-ESCALA «escala»
+ESCALA «l'escala»
     • walkTo/use/open — si escena = 1 i juga iri
         JUGADORA: Ara no. Primer, en Diu. I l'aigua.
     • walkTo/use/open — SEMPRE
@@ -1146,16 +1359,51 @@ ESCALA «escala»
     • look — SEMPRE
         JUGADORA: L'escala cap a la coberta principal.
 
+SURO «el tauler de suro»
+    • look — SEMPRE
+        JUGADORA: El torn de guàrdies, el plànol d'evacuació i un avís: «LES PORTES ESTANQUES, SEMPRE TANCADES». Algú ho ha subratllat dues vegades.
+
+EXTINTOR «l'extintor»
+    • look — SEMPRE
+        JUGADORA: Revisat el mes passat, diu l'etiqueta. És l'única cosa del vaixell que algú revisa quan toca.
+
+BIDONS «els bidons»
+    • look — SEMPRE
+        JUGADORA: Bidons d'oli i de gasoil, lligats perquè no rodin quan el mar s'enfada.
+
+CAIXES «les caixes vermelles»
+    • look — SEMPRE
+        JUGADORA: Les caixes d'emergència: armilles, bengales i la farmaciola. Precintades, com ha de ser.
+
 ```
 
 ## Sala Pont · `pont` (iri, vet)
 
 ```
+EN ENTRAR
+    • * (una vegada) — si escena = 3 i juga vet i NO prova_cambra
+        NARRADOR: La Capitana vol avisar l'oficina de l'escala, i no pot: la ràdio de llarg abast no funciona.
+        CAPITANA ROIG: La ràdio, morta. I el terminal del satèl·lit, sense senyal.
+        ERNEST BASTIDA: Ja l'arreglo jo, la ràdio. I que l'Iri vagi a dormir, que ha fet nit.
+        CAPITANA ROIG: El satèl·lit sempre fa el que vol. La ràdio no.
+        TÍTOL: Onze del matí. Ara necessites les dues.
+        ⇒ → infermeria
+
 DECORAT dia — es veu si escena = 2 o escena = 3
 DECORAT guardacostes — es veu si escena ≥ 8 i NO rumb_galway
 DECORAT fosc — es veu si escena = 9 i NO rele_posat
+DECORAT safata_travesser — es veu si munta_pont = "travesser"
+DECORAT safata_tram — es veu si munta_pont = "tram"
+DECORAT safata_cable_nou — es veu si munta_pont = "cable_nou"
+DECORAT safata_usb — es veu si munta_pont = "usb"
+DECORAT safata_nota_iri — es veu si munta_pont = "nota_iri"
+DECORAT safata_nota_vet — es veu si munta_pont = "nota_vet"
+DECORAT safata_clau_tomas — es veu si munta_pont = "clau_tomas"
+DECORAT safata_mostra7 — es veu si munta_pont = "mostra7"
+DECORAT safata_registre — es veu si munta_pont = "registre"
+DECORAT munta_tancat — es veu si 
 
-ESCALA «escala»
+ESCALA «l'escala»
     • walkTo/use/open — si juga iri i escena = 8 i NO reunio_comencada
         JUGADORA: Estic de guàrdia. Si deixo el timó, el pilot automàtic fa el que vol.
     • walkTo/use/open — si juga iri i escena = 9 i NO enviat
@@ -1165,13 +1413,13 @@ ESCALA «escala»
     • look — SEMPRE
         JUGADORA: L'escala cap al passadís.
 
-PORTA_RADIO «sala de ràdio»
+PORTA_RADIO «la sala de ràdio»
     • walkTo/use/open — SEMPRE
         ⇒ → sala_radio
     • look — SEMPRE
         JUGADORA: La sala de ràdio.
 
-ESCALA_PAL «escala del pal»
+ESCALA_PAL «l'escala del pal»
     • walkTo/use/open — si escena < 9
         JUGADORA: Amb aquest vent, al pal no s'hi puja. Només si no hi ha més remei.
     • walkTo/use/open — SEMPRE
@@ -1179,10 +1427,12 @@ ESCALA_PAL «escala del pal»
     • look — SEMPRE
         JUGADORA: L'escala del pal. A dalt, l'antena del satèl·lit. I el vent.
 
-TERMINAL «terminal de satèl·lit»
+TERMINAL «el terminal de satèl·lit»
     • look — si escena = 9 i NO antena_ok
         JUGADORA: El terminal de satèl·lit. «SENSE SENYAL»: l'antena del pal no apunta enlloc.
         NARRADOR: SAI: {sai} torns
+    • look — si escena = 9 i rele_posat
+        JUGADORA: El terminal de satèl·lit. Té senyal, i corrent del generador.
     • look — si escena = 9
         JUGADORA: El terminal de satèl·lit. Té senyal, i el SAI encara aguanta.
         NARRADOR: «SENYAL: {senyal}» · SAI: {sai} torns
@@ -1216,19 +1466,35 @@ TERMINAL «terminal de satèl·lit»
     • use + usb — si NO antena_ok
         JUGADORA: Sense senyal. Primer, l'antena.
         ⇒ +intent_buit
+    • use — si NO enviament_iniciat i aliada_nadia i rele_posat
+        [SO: terminal] JUGADORA: Inicio l'enviament.
+        NARRADOR: Pel walkie, la veu de la Nadia:
+        NADIA VIDAL: El primer paquet l'envio jo, pel telèfon de Blau Net. Que la Lind ho vegi. Quan ho vegi, ja serà tard.
+        ⇒ +enviament_iniciat, paquets := 1
     • use — si NO enviament_iniciat i aliada_nadia
         [SO: terminal] JUGADORA: Inicio l'enviament. Amb el SAI.
         NARRADOR: Pel walkie, la veu de la Nadia:
         NADIA VIDAL: El primer paquet l'envio jo, pel telèfon de Blau Net. Que la Lind ho vegi. Quan ho vegi, ja serà tard.
         ⇒ +enviament_iniciat, sai −= 1, paquets := 1
+    • use + usb — si NO enviament_iniciat i aliada_nadia i rele_posat
+        [SO: terminal] JUGADORA: Inicio l'enviament.
+        NARRADOR: Pel walkie, la veu de la Nadia:
+        NADIA VIDAL: El primer paquet l'envio jo, pel telèfon de Blau Net. Que la Lind ho vegi. Quan ho vegi, ja serà tard.
+        ⇒ +enviament_iniciat, paquets := 1
     • use + usb — si NO enviament_iniciat i aliada_nadia
         [SO: terminal] JUGADORA: Inicio l'enviament. Amb el SAI.
         NARRADOR: Pel walkie, la veu de la Nadia:
         NADIA VIDAL: El primer paquet l'envio jo, pel telèfon de Blau Net. Que la Lind ho vegi. Quan ho vegi, ja serà tard.
         ⇒ +enviament_iniciat, sai −= 1, paquets := 1
+    • use — si NO enviament_iniciat i rele_posat
+        [SO: terminal] JUGADORA: Inicio l'enviament.
+        ⇒ +enviament_iniciat
     • use — si NO enviament_iniciat
         [SO: terminal] JUGADORA: Inicio l'enviament. Amb el SAI.
         ⇒ +enviament_iniciat, sai −= 1
+    • use + usb — si NO enviament_iniciat i rele_posat
+        [SO: terminal] JUGADORA: Inicio l'enviament.
+        ⇒ +enviament_iniciat
     • use + usb — si NO enviament_iniciat
         [SO: terminal] JUGADORA: Inicio l'enviament. Amb el SAI.
         ⇒ +enviament_iniciat, sai −= 1
@@ -1273,7 +1539,7 @@ TERMINAL «terminal de satèl·lit»
         [SO: terminal] JUGADORA: Paquet 2 de 3. Amb el SAI.
         ⇒ paquets := 2, sai −= 1
 
-IMPRESSORA «impressora»
+IMPRESSORA «la impressora»
     • look — SEMPRE
         JUGADORA: La impressora del pont. Imprimeix cartes, butlletins i, si li ho demanes bé, coses que no et convenen.
     • use + usb — si escena = 8 i NO registre_impres
@@ -1285,23 +1551,27 @@ IMPRESSORA «impressora»
     • use + usb — SEMPRE
         JUGADORA: Ara no cal imprimir res.
 
-MUNTA «muntacàrregues»
+MUNTA «el muntacàrregues»
+    • look — si munta_pont ≠ ""
+        ⇒ acció munta.mirar
     • use + llibreta — si escena = 5
         JUGADORA: Des del pont? Aquí hi puja tothom a buscar cafè. Millor des del rebost: allà no hi baixa ningú.
     • look — SEMPRE
         JUGADORA: La parada de dalt del muntacàrregues: pugen cafès, baixen tasses.
+    • pickUp/open/use — si munta_pont ≠ ""
+        ⇒ acció munta.recollir
     • use + qualsevol objecte — SEMPRE
         ⇒ acció munta.enviar
     • use — si munta_pont = ""
         JUGADORA: Buit no l'envio.
 
-SAFATA «safata del muntacàrregues» — hi és si munta_pont ≠ ""
+SAFATA «la safata del muntacàrregues» — hi és si munta_pont ≠ ""
     • look — SEMPRE
         ⇒ acció munta.mirar
     • pickUp/open/use — SEMPRE
         ⇒ acció munta.recollir
 
-BOCA «boca del tub de veu»
+BOCA «la boca del tub de veu»
     • look — si tub_de_veu
         JUGADORA: La boca del tub de veu: màquines, cuina i infermeria.
     • look — SEMPRE
@@ -1311,7 +1581,7 @@ BOCA «boca del tub de veu»
     • talkTo/use — si NO tub_de_veu
         JUGADORA: Hola? ...Res. A l'altra banda deu haver-hi un pam de pols.
 
-TIMO «timó»
+TIMO «el timó»
     • look — si rumb_galway
         JUGADORA: El timó. Rumb a Galway.
     • look — si escena ≥ 3
@@ -1321,7 +1591,7 @@ TIMO «timó»
     • use — si juga iri
         JUGADORA: El rumb el decideix la Capitana. Jo només el faig complir.
 
-VIDRE «vidre»
+VIDRE «el vidre»
     • look — si escena ≥ 8 i rumb_galway
         JUGADORA: Pel vidre, només el mar fosc. El guardacostes s'ha quedat enrere.
     • look — si escena ≥ 8
@@ -1337,6 +1607,18 @@ CAPITANA «—» — hi és si escena = 3
     • give + tram — SEMPRE
         CAPITANA ROIG: Tallat, trencat... Me l'arregles igual, Iri. Vull avisar l'oficina.
         IRI: A bord, ningú no vol veure res.
+
+PANTALLA_RADAR «el radar»
+    • look — SEMPRE
+        JUGADORA: El radar. Ara mateix només hi ha mar: ni un vaixell en milles a la rodona.
+
+TAULA_CARTES «la taula de cartes»
+    • look — SEMPRE
+        JUGADORA: La taula de cartes, amb la carta nàutica del Punt 7 i el rumb marcat a llapis.
+
+RELLOTGES «els rellotges»
+    • look — SEMPRE
+        JUGADORA: El rellotge del pont i el baròmetre. El baròmetre baixa i baixa.
 
 ```
 
@@ -1355,7 +1637,7 @@ CAPITANA «—» — hi és si escena = 3
 ```
 EN ENTRAR
     • * — SEMPRE
-        NARRADOR: Atlàntic Nord. Punt 7. Febrer. Tres de la matinada.
+        NARRADOR: Una nit de febrer, a les tres de la matinada, a l'Atlàntic Nord: el Punt 7.
         NARRADOR: A popa de l'Arenga, en Bastida baixa una zòdiac amb la grua. A dins, la Juana.
         JUANA FERRER: Deu minuts, Ernest.
         ERNEST BASTIDA: Deu. I tornes.
@@ -1363,7 +1645,7 @@ EN ENTRAR
         JUANA FERRER: Ni un ou.
         NARRADOR: Hi escriu amb retolador.
         JUANA FERRER: Mostra 7.
-        NARRADOR: Mira la plataforma. Té el logotip tapat amb cinta americana.
+        NARRADOR: La Juana enfoca la plataforma amb la llanterna. Té el logotip tapat amb cinta americana.
         NARRADOR: Als llums de la plataforma, una silueta la mira amb uns prismàtics.
         JUANA FERRER: Bona nit a tu també.
         NARRADOR: A bord, algú més la mira. Quan la Juana aixeca el pot, en algun lloc del vaixell s'encén una pantalla petita. Una mà hi escriu.
@@ -1378,17 +1660,35 @@ EN ENTRAR
 ```
 DECORAT rascades — es veu si escena ≥ 4
 DECORAT registre_obert — es veu si registre_obert
+DECORAT safata_travesser — es veu si munta_rebost = "travesser"
+DECORAT safata_tram — es veu si munta_rebost = "tram"
+DECORAT safata_cable_nou — es veu si munta_rebost = "cable_nou"
+DECORAT safata_usb — es veu si munta_rebost = "usb"
+DECORAT safata_nota_iri — es veu si munta_rebost = "nota_iri"
+DECORAT safata_nota_vet — es veu si munta_rebost = "nota_vet"
+DECORAT safata_clau_tomas — es veu si munta_rebost = "clau_tomas"
+DECORAT safata_mostra7 — es veu si munta_rebost = "mostra7"
+DECORAT safata_registre — es veu si munta_rebost = "registre"
+DECORAT munta_tancat — es veu si 
 
-PORTA «sala de màquines»
+PORTA «la sala de màquines»
     • walkTo/use/open — SEMPRE
         ⇒ → sala_maquines
     • look — SEMPRE
         JUGADORA: La porta de la sala de màquines.
 
-MUNTA «muntacàrregues»
+MUNTA «el muntacàrregues»
+    • look — si munta_rebost ≠ ""
+        ⇒ acció munta.mirar
     • look — SEMPRE
         JUGADORA: El muntacàrregues de la cuina. De quan l'Arenga portava trenta persones.
         JUGADORA: Tres parades: la cuina, el rebost i el pont.
+    • pickUp/open/use — si munta_rebost ≠ "" i munta_rebost = "nota_vet"
+        JUGADORA: La resposta de la Vet, a sota de la meva.
+        NARRADOR: «Doncs diguem-los alguna cosa.»
+        ⇒ munta_rebost := "", +pla_fet, diàleg paperets
+    • pickUp/open/use — si munta_rebost ≠ ""
+        ⇒ acció munta.recollir
     • use + llibreta — si escena = 5 i NO nota_enviada
         JUGADORA: Arrenco un full de la llibreta i hi escric.
         JUGADORA: «Cada cosa que diem pel walkie, algú hi arriba primer. Ens escolten. Ni una paraula.»
@@ -1406,24 +1706,23 @@ MUNTA «muntacàrregues»
     • use — si munta_rebost = ""
         JUGADORA: Sense res a dins, no l'envio. Fer-lo anar buit no porta res a ningú.
 
-SAFATA «safata del muntacàrregues» — hi és si munta_rebost ≠ ""
+SAFATA «la safata del muntacàrregues» — hi és si munta_rebost ≠ ""
     • look — SEMPRE
         ⇒ acció munta.mirar
     • pickUp/open/use — si munta_rebost = "nota_vet"
         JUGADORA: La resposta de la Vet, a sota de la meva.
         NARRADOR: «Doncs diguem-los alguna cosa.»
-        JUGADORA: Ara, la mentida. L'escric i l'envio amunt: que la triï ella.
-        ⇒ munta_rebost := "", +pla_fet
+        ⇒ munta_rebost := "", +pla_fet, diàleg paperets
     • pickUp/open/use — SEMPRE
         ⇒ acció munta.recollir
 
-PRESTATGES «prestatges»
+PRESTATGES «els prestatges»
     • look — si juga iri
         JUGADORA: Llaunes de sardines de Portugal. N'hi falten unes quantes. Cada nit, unes quantes.
     • pickUp — si juga iri
         JUGADORA: Les sardines no són meves. I sé de qui són.
 
-REGISTRE «registre del dipòsit 2»
+REGISTRE «el registre del dipòsit 2»
     • walkTo/use/open — si registre_obert
         ⇒ → diposit2
     • use + cisalla — si NO registre_obert
@@ -1456,6 +1755,22 @@ REGISTRE «registre del dipòsit 2»
     • open/use/pull — si NO registre_obert
         JUGADORA: Tancat amb clau. O amb la clau, o sense les frontisses.
 
+CONGELADOR «el congelador»
+    • look — SEMPRE
+        JUGADORA: El congelador del peix. Zumzeja com si es queixés de la feina.
+
+TAMBORET «el tamboret»
+    • look — SEMPRE
+        JUGADORA: Un tamboret amb un plat blau a sobre. Algú hi berena d'amagat, entre caixes de patates.
+
+CALENDARI «el calendari»
+    • look — SEMPRE
+        JUGADORA: El calendari d'una llotja, amb un lluç a la foto. Els dies de descàrrega, marcats en vermell.
+
+VALVULA «la vàlvula»
+    • look — SEMPRE
+        JUGADORA: La vàlvula de pas de l'aigua del rebost. Vermella, perquè no la toqui qui no sap què fa.
+
 ```
 
 ## Sala Sala de bombes · `sala_bombes` (iri, vet)
@@ -1465,13 +1780,13 @@ EN ENTRAR
     • * (una vegada) — si escena = 4
         NARRADOR: La Juana no hi és.
 
-ESCOTILLA «escotilla»
+ESCOTILLA «l'escotilla»
     • walkTo/use/open — SEMPRE
         ⇒ → passadis_baix
     • look — SEMPRE
         JUGADORA: L'escotilla, cap al passadís.
 
-LLIBRE «llibre» — hi és si escena ≥ 4
+LLIBRE «el llibre» — hi és si escena ≥ 4
     • look/pickUp — si escena = 4
         JUGADORA: El llibre de la Juana, a terra. I la llanterna, encesa.
         IRI: Vet. El llibre de la Juana és a terra de la sala de bombes. I la llanterna, encesa.
@@ -1482,7 +1797,7 @@ LLIBRE «llibre» — hi és si escena ≥ 4
     • look — SEMPRE
         JUGADORA: El llibre de la Juana. «Ous i larves de l'Atlàntic». Era a la meitat.
 
-LLANTERNA «llanterna» — hi és si escena = 4 o escena = 5
+LLANTERNA «la llanterna» — hi és si escena = 4 o escena = 5
     • look — SEMPRE
         JUGADORA: La llanterna de la Juana. Encesa. Fa estona que està encesa.
     • pickUp — SEMPRE
@@ -1494,7 +1809,7 @@ BASTIDA «—» — hi és si escena = 6 i bastida_baixa
     • talkTo — si juga iri
         ERNEST BASTIDA: Aquí no hi ha res, noia. Ni ningú. Ves-te'n a dormir.
 
-BOMBES «bombes»
+BOMBES «les bombes»
     • look — si juga iri
         JUGADORA: Les bombes de llast i de contraincendis. Netes, pintades, callades. No hi baixa mai ningú.
 
@@ -1521,14 +1836,17 @@ EN ENTRAR
         ⇒ dubte := 4
 
 DECORAT aigua — es veu si escena = 1 i NO bomba_engegada
+DECORAT terra_sec — es veu si escena = -1
 DECORAT valvula_tancada — es veu si valvula_tancada
 DECORAT brida — es veu si NO brida_tallada
 DECORAT sentina_oberta — es veu si escena = 9 i NO rele_posat
 DECORAT fosc — es veu si escena = 9 i NO rele_posat
 DECORAT generador_marxa — es veu si escena ≠ 9 o rele_posat
 DECORAT bomba_marxa — es veu si escena = 1 i bomba_engegada
+DECORAT cisalla_ma — es veu si bomba_engegada i NO bomba_engegada
+DECORAT rele_ma — es veu si escena = 9 i NO rele_posat
 
-PORTA_PASSADIS «passadís»
+PORTA_PASSADIS «el passadís»
     • walkTo/use/open — si escena = 1 i valvula_vista
         JUGADORA: No me'n puc anar amb la sentina així.
     • walkTo/use/open — si juga vet i escena = 9
@@ -1539,7 +1857,7 @@ PORTA_PASSADIS «passadís»
     • look — SEMPRE
         JUGADORA: La porta del passadís.
 
-PORTA_TALLER «taller»
+PORTA_TALLER «el taller»
     • walkTo/use/open — si juga vet i escena = 9
         JUGADORA: No. No me'n vaig sense el relé. ⟨si NO rele_posat⟩
         JUGADORA: Em quedo amb l'Ernest. ⟨si rele_posat⟩
@@ -1548,7 +1866,7 @@ PORTA_TALLER «taller»
     • look — SEMPRE
         JUGADORA: El taller.
 
-PORTA_REBOST «rebost»
+PORTA_REBOST «el rebost»
     • walkTo/use/open — si juga vet i escena = 9
         JUGADORA: No. No me'n vaig sense el relé. ⟨si NO rele_posat⟩
         JUGADORA: Em quedo amb l'Ernest. ⟨si rele_posat⟩
@@ -1557,7 +1875,7 @@ PORTA_REBOST «rebost»
     • look — SEMPRE
         JUGADORA: El rebost. Porta amb porta amb la sala de màquines: el cuiner d'abans hi baixava a fumar.
 
-VALVULA «vàlvula de presa de mar»
+VALVULA «la vàlvula de presa de mar»
     • look — si valvula_tancada
         JUGADORA: Tancada. El travesser de la llitera fa de volant.
         JUGADORA: Quedarà millor que l'original.
@@ -1579,7 +1897,7 @@ VALVULA «vàlvula de presa de mar»
         JUGADORA: Sense volant no la puc girar. Necessito una palanca: una barra de metall d'un pam i mig, com a mínim.
         ⇒ +valvula_vista
 
-QUADRE «quadre de la bomba»
+QUADRE «el quadre de la bomba»
     • look — si NO brida_tallada i juga iri
         JUGADORA: El quadre de la bomba de sentina. L'interruptor està lligat amb una brida.
         JUGADORA: Amb un nus Bastida.
@@ -1612,7 +1930,7 @@ QUADRE «quadre de la bomba»
     • use — si juga iri
         JUGADORA: La bomba treballa. A poc a poc, com ha de ser.
 
-VIES «vàlvula de tres vies»
+VIES «la vàlvula de tres vies»
     • look — si NO vies_separador
         JUGADORA: La vàlvula de tres vies de la bomba. Dues posicions: BORDA o SEPARADOR.
     • look — SEMPRE
@@ -1622,14 +1940,14 @@ VIES «vàlvula de tres vies»
     • use — SEMPRE
         JUGADORA: Al separador. I al separador es queda.
 
-SEPARADOR «separador d'aigües oleoses»
+SEPARADOR «el separador d'aigües oleoses»
     • look — si juga iri
         JUGADORA: El separador d'aigües oleoses. Treu el gasoil de l'aigua abans de tornar-la al mar.
         JUGADORA: Va a poc a poc. Com tot el que val la pena.
     • look — si juga vet
         JUGADORA: Una màquina que fa glu-glu. Sembla contenta.
 
-SENSOR «sensor de sentina»
+SENSOR «el sensor de sentina»
     • look — si juga iri i escena = 1 i NO valvula_tancada
         JUGADORA: El sensor de sentina. Desconnectat.
         JUGADORA: Les alarmes no callen soles.
@@ -1642,7 +1960,7 @@ SENSOR «sensor de sentina»
     • use — si escena = 1
         JUGADORA: Si el connecto ara, xisclarà fins a Galway. Quan la sentina estigui buida.
 
-MOTOR «motor principal»
+MOTOR «el motor principal»
     • look — si juga iri i escena = 1
         JUGADORA: El motor principal. Dorm. Com hauria de fer tothom a aquestes hores.
     • look — si juga iri i escena ≥ 4 i escena ≤ 8
@@ -1654,7 +1972,7 @@ MOTOR «motor principal»
     • use — si juga iri
         JUGADORA: No t'espatlles. Et queixes. Ja ho sé.
 
-BOCA «boca del tub de veu»
+BOCA «la boca del tub de veu»
     • look — si NO tub_de_veu
         JUGADORA: La boca del tub de veu. De llautó, de 1984. Ningú no hi parla des que van posar els walkies.
     • look — SEMPRE
@@ -1676,7 +1994,7 @@ BASTIDA «—» — hi és si escena = 9 o (escena = 1 i bomba_engegada)
     • talkTo — si escena = 9
         ⇒ diàleg bastida
 
-GENERADOR «generador»
+GENERADOR «el generador»
     • look — si juga vet i escena = 9 i NO rele_posat
         JUGADORA: El generador. Parat. Sense el relé de sincronització, no arrenca.
     • look — si NO rele_posat
@@ -1686,13 +2004,21 @@ GENERADOR «generador»
     • use — si juga vet i escena = 9 i NO rele_posat
         JUGADORA: Sense el relé no fa res. I el relé el té ell.
 
-SENTINA «registre de la sentina»
+SENTINA «el registre de la sentina»
     • look — si juga vet i escena = 9 i NO rele_posat
         JUGADORA: El registre de la sentina, obert. Aigua bruta i gasoil. Si el relé hi cau, ja no el traurem.
     • look — SEMPRE
         JUGADORA: El registre de la sentina. A sota, aigua bruta i gasoil, com a tots els vaixells.
     • pickUp/use — si juga vet i escena = 9
         JUGADORA: A la sentina no s'hi fica la mà. Ni per un relé.
+
+CALENDARI «el calendari»
+    • look — SEMPRE
+        JUGADORA: Un calendari d'una ferreteria de Vigo. És de fa dos anys, però ningú no l'ha volgut despenjar.
+
+BIDONS «els bidons d'oli»
+    • look — SEMPRE
+        JUGADORA: Oli de motor per a tota la campanya. El motor se'l beu més de pressa que nosaltres el cafè.
 
 ```
 
@@ -1702,15 +2028,16 @@ SENTINA «registre de la sentina»
 DECORAT dia — es veu si escena = 2 o escena = 3
 DECORAT dia_mar — es veu si escena = 2 o escena = 3
 DECORAT panell_obert — es veu si panell_obert
+DECORAT panell_pelat — es veu si panell_obert i empalmat = 1
 DECORAT panell_reparat — es veu si panell_obert i empalmat ≥ 2
 
-PORTA «pont»
+PORTA «el pont»
     • walkTo/use/open — SEMPRE
         ⇒ → pont
     • look — SEMPRE
         JUGADORA: La porta del pont.
 
-RADIO «ràdio de llarg abast»
+RADIO «la ràdio de llarg abast»
     • look — si NO radio_feta i empalmat ≥ 2
         JUGADORA: La ràdio de llarg abast. Cable nou, connector crimpat. A veure si parla.
     • look — si NO radio_feta
@@ -1731,7 +2058,7 @@ RADIO «ràdio de llarg abast»
     • use — SEMPRE
         JUGADORA: Ara no. Aquesta ràdio ara la sent tot Valmark.
 
-PANELL «panell»
+PANELL «el panell»
     • look — si panell_obert i NO prova_sang
         JUGADORA: Una gota de sang a la vora. Seca.
         JUGADORA: Aquesta xapa talla com un ganivet: qui l'ha obert a les fosques s'ha fet mal.
@@ -1744,6 +2071,7 @@ PANELL «panell»
         JUGADORA: El panell de la ràdio. Algú l'ha obert i tancat fa poc: els cargols tenen la pintura saltada.
     • open/use/pull — si (escena = 3 i sync_radio) i NO panell_obert i NO soroll_fet
         [SO: panell] JUGADORA: Els cargols, fora. La xapa grinyola.
+        NARRADOR: Per terra, de l'infermeria de sota, pugen les veus d'en Bastida i de la Vet.
         ERNEST BASTIDA: Sents això?
         VET: És el motor. Sempre fa això.
         ERNEST BASTIDA: El motor no fa aquest soroll.
@@ -1773,7 +2101,7 @@ PANELL «panell»
         [SO: panell] JUGADORA: Tancat. Com si no hagués passat res.
         NARRADOR: En Bastida mira el panell. Mira l'Iri.
         ERNEST BASTIDA: Ja l'has arreglada?
-        NARRADOR: Una pausa.
+        NARRADOR: L'Iri no diu res.
         ERNEST BASTIDA: Ets massa bona, noia.
         IRI: M'ho vas ensenyar tu.
         ERNEST BASTIDA: Sí.
@@ -1789,7 +2117,7 @@ PANELL «panell»
     • close — si panell_obert
         JUGADORA: Encara no.
 
-CABLE «cable tallat» — hi és si panell_obert i NO tram_tret
+CABLE «el cable tallat» — hi és si panell_obert i NO tram_tret
     • look — SEMPRE
         JUGADORA: El cable de l'antena. Tallat. Hi ha un tram que s'ha de treure.
     • pickUp/pull/use — si escena = 3 i sync_radio
@@ -1800,24 +2128,71 @@ CABLE «cable tallat» — hi és si panell_obert i NO tram_tret
         JUGADORA: ...Això no ho ha fet en Diu.
         ⇒ +tram_tret, rep tram, +prova_osca
 
+XAPA «la tapa del panell» — hi és si panell_obert
+    • look — SEMPRE
+        JUGADORA: La tapa del panell, recolzada a la paret. ANTENA, PERILL.
+    • close/use/pickUp/push — si escena = 3 i radio_feta i rut_parlat
+        [SO: panell] JUGADORA: Tancat. Com si no hagués passat res.
+        NARRADOR: En Bastida mira el panell. Mira l'Iri.
+        ERNEST BASTIDA: Ja l'has arreglada?
+        NARRADOR: L'Iri no diu res.
+        ERNEST BASTIDA: Ets massa bona, noia.
+        IRI: M'ho vas ensenyar tu.
+        ERNEST BASTIDA: Sí.
+        NARRADOR: Se'n va.
+        ERNEST BASTIDA: Massa bona.
+        JUGADORA: La vàlvula, la ràdio... Ho ha fet algú de bord. Algú que té una cisalla mellada.
+        VET: Doncs soles no en sortirem. Ens cal gent de bord al nostre costat: com més en siguin, més lluny arribarà la història.
+        JUGADORA: Gent de bord. Que no tingui una cisalla.
+        TÍTOL: Falten 10 hores.
+        TÍTOL: Acte 2 · Algú escolta
+        TÍTOL: Nou del vespre.
+        ⇒ −panell_obert, escena := 4, hores := 10, +bastida_passa, perd tram, esdeveniment situar, esdeveniment anar
+    • close/use/pickUp/push — si panell_obert
+        JUGADORA: Encara no.
+
 BASTIDA «—» — hi és si escena = 3 i rut_parlat
     • look — SEMPRE
         JUGADORA: En Bastida, a la porta. Mira el panell obert.
     • talkTo — SEMPRE
         ERNEST BASTIDA: Tu acaba, noia. Tanca-ho, que no hi entri humitat.
 
+SURO «el tauler de suro»
+    • look — SEMPRE
+        JUGADORA: Freqüències, la foto d'un port i un pòsit groc: «La VHF també és per escoltar».
+
+RELLOTGE «el rellotge»
+    • look — SEMPRE
+        JUGADORA: El rellotge de la ràdio, amb les franges de silenci pintades en vermell. Ara ningú no les respecta.
+
+CAIXA «la caixa»
+    • look — SEMPRE
+        JUGADORA: Una caixa de fusta plena de recanvis: vàlvules, fusibles i cables enrotllats.
+
+ULL_BOU «l'ull de bou»
+    • look — SEMPRE
+        JUGADORA: L'ull de bou. Fora, el pal amb l'antena, tot just visible.
+
+LLIBRES «els llibres»
+    • look — SEMPRE
+        JUGADORA: Manuals de ràdio i un diccionari de codis. Tot amb les puntes doblegades.
+
+EXTINTOR «l'extintor»
+    • look — SEMPRE
+        JUGADORA: L'extintor de la ràdio, de diòxid de carboni. L'aigua i els aparells no es porten bé.
+
 ```
 
 ## Sala Taller · `taller` (iri, vet)
 
 ```
-PORTA «sala de màquines»
+PORTA «la sala de màquines»
     • walkTo/use/open — SEMPRE
         ⇒ → sala_maquines
     • look — SEMPRE
         JUGADORA: La porta de la sala de màquines.
 
-TAULER «tauler d'eines»
+TAULER «el tauler d'eines»
     • look — si juga iri i NO silueta_vista
         JUGADORA: El tauler d'eines. Hi ha una silueta buida: la clau de vàlvules no hi és.
         JUGADORA: Algú ha endreçat el taller a les tres de la matinada. Ningú no endreça res a les tres de la matinada.
@@ -1831,7 +2206,7 @@ TAULER «tauler d'eines»
         JUGADORA: La deixo al seu lloc.
         ⇒ perd clau_tubs, −clau_tubs_fora
 
-CISALLA «cisalla» — hi és si NO cisalla_fora
+CISALLA «la cisalla» — hi és si NO cisalla_fora
     • look — si escena = 1
         JUGADORA: La cisalla del taller. Talla com el primer dia.
     • look — si juga iri i prova_osca i NO cisalla_mellada
@@ -1849,7 +2224,7 @@ CISALLA «cisalla» — hi és si NO cisalla_fora
         JUGADORA: La cisalla.
         ⇒ rep cisalla, +cisalla_fora
 
-CLAU_TUBS «clau de tubs» — hi és si NO clau_tubs_fora
+CLAU_TUBS «la clau de tubs» — hi és si NO clau_tubs_fora
     • look — SEMPRE
         JUGADORA: La clau de tubs. Grossa i pesant.
     • pickUp — si escena = 7
@@ -1861,13 +2236,21 @@ CLAU_TUBS «clau de tubs» — hi és si NO clau_tubs_fora
     • pickUp — SEMPRE
         JUGADORA: La clau de tubs, al seu lloc. Ara no em fa falta.
 
-BANC «banc de treball»
+BANC «el banc de treball»
     • look — si juga iri
         JUGADORA: El banc de treball. Hi ha un torn, un cargol de banc i un entrepà a mig menjar de fa tres dies.
 
+POTS «els pots»
+    • look — SEMPRE
+        JUGADORA: Pots de pintura antioxidant, de massilla i de greix. Cada un amb l'etiqueta escrita a mà per en Bastida.
+
+BIDO «el bidó»
+    • look — SEMPRE
+        JUGADORA: Un bidó de dissolvent. Fa una olor que t'enganxa el nas a la paret.
+
 ```
 
-## Objecte walkie · `walkie`
+## Objecte el walkie · `walkie`
 
 ```
 • look — si nadia_escolta
@@ -1880,26 +2263,26 @@ BANC «banc de treball»
     ⇒ diàleg walkie
 ```
 
-## Objecte quadern · `quadern`
+## Objecte el quadern · `quadern`
 
 ```
 • look — SEMPRE
     ⇒ diàleg quadern
 ```
 
-## Objecte llibreta de màquines · `llibreta`
+## Objecte la llibreta de màquines · `llibreta`
 
 ```
 (sense interaccions: només el text per defecte)
 ```
 
-## Objecte maceta · `maceta`
+## Objecte la maceta · `maceta`
 
 ```
 (sense interaccions: només el text per defecte)
 ```
 
-## Objecte cisalla · `cisalla`
+## Objecte la cisalla · `cisalla`
 
 ```
 • look — si juga iri i cisalla_mellada
@@ -1910,13 +2293,13 @@ BANC «banc de treball»
     JUGADORA: La cisalla del taller.
 ```
 
-## Objecte travesser · `travesser`
+## Objecte el travesser · `travesser`
 
 ```
 (sense interaccions: només el text per defecte)
 ```
 
-## Objecte tram de cable tallat · `tram`
+## Objecte el tram de cable tallat · `tram`
 
 ```
 • look — SEMPRE
@@ -1925,59 +2308,59 @@ BANC «banc de treball»
     ⇒ +prova_osca
 ```
 
-## Objecte cable i connector · `cable_nou`
+## Objecte el cable i connector · `cable_nou`
 
 ```
 (sense interaccions: només el text per defecte)
 ```
 
-## Objecte USB · `usb`
+## Objecte l'USB · `usb`
 
 ```
 (sense interaccions: només el text per defecte)
 ```
 
-## Objecte paper de l'Iri · `nota_iri`
+## Objecte el paper de l'Iri · `nota_iri`
 
 ```
 • look — SEMPRE
     JUGADORA: «Cada cosa que diem pel walkie, algú hi arriba primer. Ens escolten. Ni una paraula.»
 ```
 
-## Objecte paper de la Vet · `nota_vet`
+## Objecte el paper de la Vet · `nota_vet`
 
 ```
 • look — SEMPRE
     JUGADORA: «Doncs diguem-los alguna cosa.»
 ```
 
-## Objecte clau antiga · `clau_tomas`
+## Objecte la clau antiga · `clau_tomas`
 
 ```
 (sense interaccions: només el text per defecte)
 ```
 
-## Objecte clau de tubs · `clau_tubs`
+## Objecte la clau de tubs · `clau_tubs`
 
 ```
 (sense interaccions: només el text per defecte)
 ```
 
-## Objecte Mostra 7 · `mostra7`
+## Objecte la Mostra 7 · `mostra7`
 
 ```
 • look — SEMPRE
     JUGADORA: Un pot de fang gris, dins d'una bossa segellada. «Mostra 7 — Punt 7 — SK-4».
 ```
 
-## Objecte pàgina del registre · `registre`
+## Objecte la pàgina del registre · `registre`
 
 ```
 • look — SEMPRE
     JUGADORA: El registre de fundacions de Valmark. Fundació Blau Net. Patró únic: Skarn.
 ```
 
-## Objecte plànol · `mapa`
+## Objecte el plànol · `mapa`
 
 ```
 • use/open — SEMPRE
@@ -2119,7 +2502,7 @@ COMENÇA A: esc2 (si escena = 2) · esc3 (si escena = 3 i sync_radio) · nus_mes
     ↪ rele
 
 [rele]
-    [SO: generador_engega] NARRADOR: En Bastida s'aixeca. Va fins al generador i hi posa el relé. ⟨si dubte ≤ 0 i NO rele_posat⟩
+    [SO: generador_engega] NARRADOR: En Bastida va fins al generador i hi posa el relé. ⟨si dubte ≤ 0 i NO rele_posat⟩
       ⇒ +rele_posat, +rele_ara
     NARRADOR: Els llums tornen, un darrere l'altre. ⟨si rele_ara⟩
     ERNEST BASTIDA: Si cal declarar, declararé. ⟨si rele_ara i bastida_veritat⟩
@@ -2156,7 +2539,11 @@ COMENÇA A: arriba
     IRI: Algú l'ha oberta, Ernest. I s'ha endut el volant.
     ERNEST BASTIDA: Aquesta vàlvula té quaranta anys. Els volants cauen.
     ERNEST BASTIDA: Demà en parlem amb la Capitana. Ves a dormir.
+    ↪ cisalla
+
+[cisalla]
     ERNEST BASTIDA: I la cisalla, al taller. Que no és teva.
+    NARRADOR: L'Iri li dona la cisalla.
     NARRADOR: En Diu, assegut damunt d'un tub calent, mira en Bastida molta estona.
     NARRADOR: Quan la sentina està buida, l'Iri torna a connectar el sensor. Calla, com ha de fer.
     TÍTOL: Vuit del matí.
@@ -2220,7 +2607,7 @@ COMENÇA A: revisio (si escena = 2 i pacient = "capitana") · cabina2 (si escena
 
 [registre]
     NARRADOR: La Vet posa la pàgina del registre al costat del contracte de Blau Net.
-    NARRADOR: La Capitana les mira molta estona. S'asseu. No diu res.
+    NARRADOR: La Capitana les mira molta estona. Es recolza a l'escriptori. No diu res.
     CAPITANA ROIG: Una periodista que ven el que sent, i una fundació que la hi va posar. Doctora, he estat molt burra. ⟨si nadia_denunciada⟩
     CAPITANA ROIG: Blau Net. «Per un mar més net, junts». Junts.
     CAPITANA ROIG: Galway. I que el guardacostes ens vingui a buscar nedant.
@@ -2273,6 +2660,7 @@ COMENÇA A: enviat
     NARRADOR: El guardacostes de Valmark, que ja no té res a buscar, fa mitja volta.
     CAPITANA ROIG: Galway. ⟨si NO rumb_galway⟩
       ⇒ +rumb_galway
+    NARRADOR: Pel tub, des de màquines, se senten la Vet i en Bastida.
     ERNEST BASTIDA: Em convides a aquell cafè?
     VET: Sí. Però el pagues tu.
     ERNEST BASTIDA: No tinc diners.
@@ -2348,20 +2736,25 @@ COMENÇA A: trobada (si escena = 2 i no ha vist juana.trobada) · hola (si escen
 
 [menu]
     ▸ Revisió mèdica. Cinc minuts. ⟨una vegada⟩ → revisio
-    ▸ Aquesta nit algú ha obert una vàlvula. Ens volen portar a Port Hallen. ⟨si NO juana_explica⟩ → valvula
+    ▸ Aquesta nit algú ha obert una vàlvula. Ens volen portar a Port Hallen. ⟨si NO juana_mostra⟩ → valvula
+    ▸ I per què és tan important, aquesta mostra? ⟨si juana_mostra i NO juana_explica⟩ → mostra_ous
     ▸ Res. Continua descansant. → (es queda) · FI
 
 [valvula]
     JUANA FERRER: El metge d'abans va plegar de cop. Tu vas arribar de cop.
     VET: I per això soc l'única que no sap res. Ni on és la proa.
     JUANA FERRER: Ets a la proa.
-    NARRADOR: La Juana tanca el llibre. S'ho pensa.
+    NARRADOR: La Juana s'ho pensa.
     JUANA FERRER: Aquesta nit he baixat al Punt 7, amb la zòdiac. Al costat hi ha una plataforma que no surt a cap mapa.
     JUANA FERRER: Al fang hi ha el marcador químic que Skarn posa als seus residus. Els de la mina que diuen que tracten a terra.
     JUANA FERRER: Skarn és de Valmark. Bé, mig: el cinquanta-u per cent és de l'estat.
     VET: I Port Hallen?
     JUANA FERRER: És a Valmark.
     JUANA FERRER: N'he agafat una mostra. L'he etiquetada Mostra 7. I l'he posada on ningú no la buscarà.
+    ⇒ +juana_mostra
+    ↪ menu
+
+[mostra_ous]
     JUANA FERRER: L'any passat, al Punt 7, vaig comptar dos mil ous d'arengada per metre quadrat. Aquest any, cap.
     VET: I a la gent? Què fa, aquest marcador?
     JUANA FERRER: A la gent, no ho sé. Als peixos s'hi queda. Hi ha qui se'ls menja.
@@ -2379,6 +2772,7 @@ COMENÇA A: trobada (si escena = 2 i no ha vist juana.trobada) · hola (si escen
     ↪ menu
 
 [esc7]
+    VET: I la Mostra 7, Juana? On és?
     JUANA FERRER: Al dipòsit d'aigua 2. On ningú no beu.
     JUANA FERRER: Fa anys que està fora de servei, i està tancat amb una clau antiga que no té ningú.
     JUANA FERRER: No vaig fer servir la clau. Vaig treure les frontisses del registre i les vaig tornar a posar.
@@ -2403,9 +2797,8 @@ COMENÇA A: trobada (si escena = 2 i no ha vist juana.trobada) · hola (si escen
     VET: Iri. El gat que corre per màquines, què menja? ⟨si NO marcel_secret⟩
     IRI: Sardines de llauna. De Portugal. ⟨si NO marcel_secret⟩
     VET: Bé.
-    NARRADOR: Una pausa.
     VET: Per res.
-    NARRADOR: La Juana es queda la bossa a la falda, sota les mantes. No la deixarà anar fins a terra.
+    NARRADOR: La Juana es queda la bossa a la falda. No la deixarà anar fins a terra.
     CAPITANA ROIG: Atenció. Falten cinc hores per entrar a aigües de Valmark.
     CAPITANA ROIG: Valmark ens ofereix l'escorta d'un guardacostes. Per la nostra seguretat.
     TÍTOL: Falten 5 hores.
@@ -2479,7 +2872,7 @@ COMENÇA A: revisio (si escena = 2 i pacient = "marcel") · callat (si marcel_en
     MARCEL: Diu.
     NARRADOR: El mira.
     MARCEL: Jo li deia Capità.
-    NARRADOR: Una pausa.
+    NARRADOR: Silenci.
     MARCEL: O sigui que he mentit a tothom per protegir el teu gat.
     IRI: Sí.
     MARCEL: De res, eh.
@@ -2543,7 +2936,6 @@ COMENÇA A: revisio (si escena = 2 i pacient = "nadia") · pillada (si escena = 
 
 [juana]
     NADIA VIDAL: La Juana està bé.
-    NARRADOR: Una pausa.
     NADIA VIDAL: Crec. No la conec tant.
     ↪ revisio_menu
 
@@ -2574,7 +2966,7 @@ COMENÇA A: revisio (si escena = 2 i pacient = "nadia") · pillada (si escena = 
     NADIA VIDAL: Una mica, sí.
     VET: No.
     NADIA VIDAL: D'acord, no ho és. Però em pagaven el sou d'un any per escoltar una ràdio. Tu no ho faries?
-    NARRADOR: Una pausa.
+    NARRADOR: La Vet s'ho pensa.
     VET: Depèn de la ràdio.
     ⇒ +nadia_escolta
     ▸ Ho sabrà la Capitana. → denunciada
@@ -2677,10 +3069,12 @@ COMENÇA A: contrasenya
 
 [contrasenya]
     NARRADOR: «CONTRASENYA:»
+    ⇒ +portatil_pantalla
     ▸ Pili65 ⟨una vegada, si postal_vista⟩ → pili
     ▸ Pilar ⟨si sap_pilar⟩ → pilar
     ▸ Juana ⟨una vegada⟩ → juana
     ▸ (Pensar-hi una mica més) → (es queda) · FI
+        ⇒ −portatil_pantalla
 
 [pili]
     NARRADOR: «Contrasenya incorrecta.»
@@ -2766,7 +3160,7 @@ COMENÇA A: trucada
     RUT: S'acaba de comprar un pis. A primera línia de mar.
     IRI: Amb el sou de Mar Obert?
     RUT: Amb el sou de Mar Obert no et compres ni l'aparcament.
-    NARRADOR: La Vet ho ha sentit tot pel walkie.
+    NARRADOR: La revisió s'ha acabat i en Bastida ja és fora. La Vet ho ha sentit tot pel walkie.
     VET: Per això soc aquí. El Ferran feia vint anys que navegava amb vosaltres. Us coneixia a tots. Hauria vist coses.
     VET: Algú li va pagar perquè plegués, comptant que a dos dies de salpar Mar Obert només trobaria algú que no sap on és la proa.
     VET: I aquesta soc jo.
@@ -2923,7 +3317,6 @@ COMENÇA A: torna (si ha vist reunio.inici) · inici
     NARRADOR: Una pausa.
     ERNEST BASTIDA: I que no era tan alt com pensaves.
     ERNEST BASTIDA: Em vaig dir que el mar ja estava mort. Que quan jo era jove les arengades bullien, i ara no en queda ni una. Què hi feia, una mica més de fang?
-    NARRADOR: Una pausa.
     ERNEST BASTIDA: M'ho vaig dir perquè la xifra em fes menys vergonya.
     JUANA FERRER: No estava mort. Al Punt 7 encara hi fresaven. Fins l'any passat.
     IRI: Em vas treure de l'aigua.
@@ -2933,7 +3326,6 @@ COMENÇA A: torna (si ha vist reunio.inici) · inici
     NARRADOR: Mira l'Iri.
     ERNEST BASTIDA: T'ho va explicar igualment la Rut.
     ERNEST BASTIDA: El volant, la clau de vàlvules del taller i el portàtil són al fons del mar.
-    NARRADOR: Una pausa.
     ERNEST BASTIDA: Al fons del mar hi ha moltes coses, últimament.
     JUANA FERRER: I a mi em vas tancar en una caixa.
     ERNEST BASTIDA: Amb una manta.
@@ -2941,7 +3333,8 @@ COMENÇA A: torna (si ha vist reunio.inici) · inici
     [SO: telefon_satellit] NARRADOR: Sona un telèfon de satèl·lit.
     NARRADOR: El de la Nadia. ⟨si aliada_nadia⟩
     NARRADOR: El de la Nadia. El té la Capitana, requisat. ⟨si NO aliada_nadia⟩
-    NARRADOR: Videotrucada. A la pantalla, una dona somriu.
+    NARRADOR: Videotrucada. A la pantalla, una dona somriu. ⟨si aliada_nadia⟩
+    NARRADOR: Videotrucada. A la pantalla, una dona somriu. ⟨si NO aliada_nadia⟩
     HEDDA LIND: Senyor Bastida. Entenc que hi ha hagut un inconvenient.
     HEDDA LIND: Si alguna dada surt d'aquest vaixell, Skarn no ha sentit parlar mai de vostè. Vostè és un mariner que ha sabotejat el seu propi vaixell. Molt trist.
     HEDDA LIND: I, doctora, una cosa. Sense el nostre coure no hi ha cotxes elèctrics, ni molins, ni transició.
@@ -2951,7 +3344,7 @@ COMENÇA A: torna (si ha vist reunio.inici) · inici
     NARRADOR: Penja.
     NADIA VIDAL: L'he gravada. Tota. ⟨si aliada_nadia⟩
       ⇒ +lind_gravada
-    NARRADOR: Una pausa. ⟨si aliada_nadia⟩
+    NARRADOR: Ningú no respira. ⟨si aliada_nadia⟩
     NADIA VIDAL: Soc periodista. Gravo coses. ⟨si aliada_nadia⟩
     NARRADOR: En Bastida s'aixeca, blanc, i surt del menjador.
     [SO: generador_para] NARRADOR: Un minut després, el generador s'atura. El vaixell es queda a les fosques.
@@ -3150,7 +3543,7 @@ COMENÇA A: tria
 ## Diàleg `walkie` amb Vet
 
 ```
-COMENÇA A: trucada (si escena = 1 i juga iri i NO vet_desperta i silueta_vista i valvula_vista) · taller (si escena = 1 i juga iri i NO vet_desperta i valvula_vista) · sala_maquines (si escena = 1 i juga iri i NO vet_desperta i silueta_vista) · aviat (si escena = 1 i juga iri i NO vet_desperta) · esc1_vet (si escena = 1 i juga vet) · esc1_iri (si escena = 1) · esc2 (si escena = 2) · esc3 (si escena = 3) · fitxa (si escena = 4 i postal_vista i NO sap_pilar) · esc4 (si escena = 4) · mentida (si escena = 5 i juga iri i mentida_triada i NO mentida_dita) · esc5_vet (si escena = 5 i juga vet i NO nota_llegida) · escolten (si escena = 5 i NO pla_fet) · esc5 (si escena = 5) · codi (si escena = 7 i no (ha vist walkie.codi)) · res
+COMENÇA A: trucada (si escena = 1 i juga iri i NO vet_desperta i silueta_vista i valvula_vista) · taller (si escena = 1 i juga iri i NO vet_desperta i valvula_vista) · sala_maquines_aqui (si escena = 1 i juga iri i NO vet_desperta i silueta_vista i a sala_maquines) · sala_maquines (si escena = 1 i juga iri i NO vet_desperta i silueta_vista) · aviat (si escena = 1 i juga iri i NO vet_desperta) · esc1_vet (si escena = 1 i juga vet) · esc1_iri (si escena = 1) · esc2 (si escena = 2) · esc3 (si escena = 3) · fitxa (si escena = 4 i postal_vista i NO sap_pilar) · esc4 (si escena = 4) · mentida (si escena = 5 i juga iri i mentida_triada i NO mentida_dita) · esc5_vet (si escena = 5 i juga vet i NO nota_llegida) · escolten (si escena = 5 i NO pla_fet) · esc5 (si escena = 5) · codi (si escena = 7 i no (ha vist walkie.codi)) · res
 
 [trucada]
     JUGADORA: Canal 9. El de la infermeria. Si hi ha metgessa, hi ha d'haver algú despert.
@@ -3160,7 +3553,7 @@ COMENÇA A: trucada (si escena = 1 i juga iri i NO vet_desperta i silueta_vista 
     IRI: Necessito una barra de metall. D'un pam i mig, com a mínim.
     IRI: I no ho diguis pel 6. Si ho sent la Capitana, vindrà a veure-ho, i hi ha coses que no ha de veure.
     VET: Quines coses?
-    NARRADOR: En Diu passa entre les cames de l'Iri.
+    NARRADOR: Damunt del col·lector, en Diu obre un ull i el torna a tancar.
     IRI: Coses.
     IRI: A la cuina hi ha un muntacàrregues. Posa-hi la barra i que baixi al rebost.
     VET: La cuina. I la proa és la punxeguda, oi?
@@ -3174,7 +3567,10 @@ COMENÇA A: trucada (si escena = 1 i juga iri i NO vet_desperta i silueta_vista 
     JUGADORA: Abans de despertar ningú, miro bé el tauler d'eines. Hi hauria de ser la clau de vàlvules.
 
 [sala_maquines]
-    JUGADORA: Falta la clau de vàlvules. Abans de trucar, vull saber per a què la volien: la sala de màquines.
+    JUGADORA: Falta la clau de vàlvules. Abans de trucar, vaig a la sala de màquines a veure per a què la volien.
+
+[sala_maquines_aqui]
+    JUGADORA: Falta la clau de vàlvules. Abans de trucar, vull veure d'on surt tanta aigua.
 
 [esc1_vet]
     VET: Iri? On era la cuina? ⟨si NO travesser_tret⟩
@@ -3322,7 +3718,7 @@ iri_palanca — quan escena = 1 i juga iri i valvula_vista i NO silueta_vista i 
     1. Sense volant, la vàlvula necessita una palanca. El taller és ple d'eines.
     2. Mira el tauler d'eines del taller.
     3. Ves al taller (des de la sala de màquines) i mira el tauler d'eines.
-iri_trucada — quan escena = 1 i juga iri i silueta_vista i NO vet_desperta · fins que vet_desperta
+iri_trucada — quan escena = 1 i juga iri i silueta_vista i NO vet_desperta i valvula_vista · fins que vet_desperta
     1. Algú ha d'estar despert. Algú que no sigui la Capitana.
     2. El walkie. El canal 9 és el de la infermeria: hi ha una metgessa nova.
     3. Parla amb el walkie (és a l'inventari) per trucar a la metgessa.
@@ -3378,9 +3774,13 @@ vet_bastida — quan (escena = 3 i NO radio_feta) i juga vet i (NO eina_temporal
     1. Diagnòstic: un contramestre impacient. Tractament: conversa.
     2. Parla amb en Bastida: el temporal el distreu tres torns; la tensió, dos.
     3. Fes-li explicar el temporal. Quan l'Iri hagi d'empalmar, pren-li la tensió.
+iri_panell_ara — quan (escena = 3 i NO radio_feta) i juga iri i NO panell_obert i (coberta > 0 o coberta_nova > 0 o (eina_temporal i eina_tensio)) · fins que panell_obert
+    1. Ara: la Vet té en Bastida entretingut a l'infermeria.
+    2. Obre el panell, ara que en Bastida està distret.
+    3. Obre el panell de la paret, a la dreta de la ràdio.
 iri_panell — quan (escena = 3 i NO radio_feta) i juga iri i NO panell_obert · fins que panell_obert
     1. Què em diries tu, ràdio? Ensenya'm el cable.
-    2. Obre el panell. Fa soroll: millor si la Vet té en Bastida distret.
+    2. Obre el panell. Fa soroll: millor si abans la Vet distreu en Bastida.
     3. Quan en Bastida estigui distret (amb la Vet), obre el panell.
 iri_tram — quan (escena = 3 i NO radio_feta) i juga iri i panell_obert i NO tram_tret · fins que tram_tret
     1. El tram tallat, fora.
@@ -3408,8 +3808,8 @@ iri_provar — quan (escena = 3 i NO radio_feta) i juga iri i empalmat ≥ 2 · 
     3. Fes servir la ràdio.
 iri_tancar — quan escena = 3 i juga iri i rut_parlat · fins que escena ≥ 4
     1. Com si no hagués passat res.
-    2. Tanca la tapa del panell de la ràdio, a la paret, a la dreta de la ràdio.
-    3. Toca la tapa del panell d'ANTENA / PERILL, a la paret a la dreta de la ràdio, fins que la tanquis.
+    2. Torna a posar la tapa al panell de la ràdio.
+    3. Tanca el panell: toca la tapa d'ANTENA / PERILL, recolzada a la paret, o el forat del panell.
 iri_postal — quan escena = 4 i NO portatil_obert i NO postal_vista · fins que postal_vista
     1. La Juana va dir a la Vet que la contrasenya és el nom de la seva mare. Què hi ha al laboratori que en parli?
     2. Els llibres de la Juana. Algú hi guarda records.
@@ -3542,10 +3942,14 @@ tornar_vet — quan escena = 7 i juga vet i té mostra7 (vet) · fins que escena
     1. La Juana l'ha de veure.
     2. Porta la Mostra 7 a la infermeria.
     3. Porta la Mostra 7 a la infermeria i ensenya-la a la Juana.
-reunio — quan escena = 8 i juga vet i NO reunio_comencada · fins que reunio_comencada
+reunio — quan escena = 8 i juga vet i NO reunio_comencada i NO aliada_capitana · fins que reunio_comencada
     1. Diagnòstic: algú menteix. Tractament: dir-ho davant de tothom.
     2. La reunió, la convoca la Capitana. A la seva cabina.
     3. Parla amb la Capitana i demana-li que reuneixi tothom. (Abans, si vols, ensenya-li qui paga el gasoil.)
+reunio_aliada — quan escena = 8 i juga vet i NO reunio_comencada i aliada_capitana · fins que reunio_comencada
+    1. Diagnòstic: algú menteix. Tractament: dir-ho davant de tothom.
+    2. La reunió, la convoca la Capitana. A la seva cabina.
+    3. Parla amb la Capitana i demana-li que reuneixi tothom.
 imprimir — quan escena = 8 i juga iri i NO registre_impres i NO aliada_capitana i NO reunio_comencada i té usb (iri) · fins que registre_impres o reunio_comencada
     1. La Capitana no sap qui paga el gasoil. L'USB, sí.
     2. Imprimeix la pàgina del registre a la impressora del pont.
@@ -3630,7 +4034,6 @@ final_primera «Primera plana» — quan enviat i (aliada_nadia i aliats ≥ 3)
     NARRADOR: La Capitana torna la donació de Blau Net en una roda de premsa. ⟨si (aliada_nadia i aliats ≥ 3) i aliada_capitana⟩
     IRI: I el Punt 7?
     VET: La Juana diu que, si deixen d'abocar avui, les arengades trigaran vint anys a tornar.
-    NARRADOR: Una pausa.
     VET: Si tornen.
     IRI: Doncs que deixin d'abocar avui.
     NADIA VIDAL: M'han ofert feina fixa. És la primera vegada que algú em paga per dir la veritat. ⟨si aliada_nadia⟩
@@ -3641,33 +4044,31 @@ final_primera «Primera plana» — quan enviat i (aliada_nadia i aliats ≥ 3)
     VET: Diu que és el primer lloc en trenta-cinc anys des d'on no veu el mar. Diu que s'ho mereix. ⟨si aliat_bastida⟩
     IRI: Osca? ⟨si aliat_bastida⟩
     VET: Osca. ⟨si aliat_bastida⟩
-    NARRADOR: Una pausa. ⟨si aliat_bastida⟩
+    NARRADOR: Ningú no diu res. El mar fa el seu soroll. ⟨si aliat_bastida⟩
     IRI: Podríem anar a veure'l. ⟨si aliat_bastida⟩
     VET: Sí. Però el cafè el pagues tu. ⟨si aliat_bastida⟩
     VET: L'Ernest no ha dit res. Skarn diu que no el coneix. L'han deixat anar fins al judici, i ningú no sap on para. ⟨si NO aliat_bastida⟩
     IRI: Ell sí que ho sap. ⟨si NO aliat_bastida⟩
-    NARRADOR: Una pausa. ⟨si NO aliat_bastida⟩
+    NARRADOR: Silenci. Només el vent. ⟨si NO aliat_bastida⟩
     IRI: Mira el mar des d'algun lloc. Segur. ⟨si NO aliat_bastida⟩
-    NARRADOR: Una pausa.
     VET: Tres-cents mil euros. Tu què n'hauries fet?
     IRI: Res. No els hauria agafat.
-    NARRADOR: Una pausa.
+    NARRADOR: Riuen, una mica.
     IRI: Què em compro, amb tres-cents mil euros? Un altre mar?
     VET: Jo tampoc. Fa tres setmanes no sabia on era la proa. Ara em llevo de nit per veure sortir el sol per la popa.
     IRI: Per la proa. Anàvem cap a l'est.
     VET: Per la punxeguda. Això.
-    NARRADOR: Una pausa.
     VET: Això no t'ho paga ningú.
     IRI: La Capitana diu que a l'abril tornem a sortir. Que no tindrem gasoil, però que potser tindrem metgessa.
-    NARRADOR: Una pausa.
+    NARRADOR: El vent porta olor de sal.
     IRI: I que el cap de màquines es jubila. Que la plaça és meva.
     VET: Felicitats, cap.
     VET: I tindreu metgessa.
-    [SO: mossegada] NARRADOR: En Diu salta damunt la taula i mossega el cable de la tele. La pantalla s'apaga a mitja notícia.
+    [SO: mossegada] NARRADOR: En Diu salta de la taula a la tele i mossega el cable. La pantalla s'apaga a mitja notícia.
       ⇒ +tele_apagada
     IRI: Diu!
     VET: Deixa'l. Ja hem vist prou notícies.
-    NARRADOR: Les dues es queden mirant la badia, sense dir res. El sol surt per darrere seu, per damunt de la ciutat, i encén primer el pal de l'Arenga i després l'aigua.
+    NARRADOR: Les dues es giren cap a la badia, i s'hi queden mirant, sense dir res. El sol, que acaba de sortir per darrere el far, encén el pal de l'Arenga i l'aigua.
     Ni un ou. Encara.
 final_testimonis «Testimonis» — quan enviat i aliats ≥ 1
     NARRADOR: Galway. Dues setmanes després, a primera hora del matí.
@@ -3688,7 +4089,6 @@ final_testimonis «Testimonis» — quan enviat i aliats ≥ 1
     NARRADOR: La Capitana torna la donació de Blau Net en una roda de premsa. ⟨si (aliada_nadia i aliats ≥ 3) i aliada_capitana⟩
     IRI: I el Punt 7?
     VET: La Juana diu que, si deixen d'abocar avui, les arengades trigaran vint anys a tornar.
-    NARRADOR: Una pausa.
     VET: Si tornen.
     IRI: Doncs que deixin d'abocar avui.
     NADIA VIDAL: M'han ofert feina fixa. És la primera vegada que algú em paga per dir la veritat. ⟨si aliada_nadia⟩
@@ -3699,33 +4099,31 @@ final_testimonis «Testimonis» — quan enviat i aliats ≥ 1
     VET: Diu que és el primer lloc en trenta-cinc anys des d'on no veu el mar. Diu que s'ho mereix. ⟨si aliat_bastida⟩
     IRI: Osca? ⟨si aliat_bastida⟩
     VET: Osca. ⟨si aliat_bastida⟩
-    NARRADOR: Una pausa. ⟨si aliat_bastida⟩
+    NARRADOR: Ningú no diu res. El mar fa el seu soroll. ⟨si aliat_bastida⟩
     IRI: Podríem anar a veure'l. ⟨si aliat_bastida⟩
     VET: Sí. Però el cafè el pagues tu. ⟨si aliat_bastida⟩
     VET: L'Ernest no ha dit res. Skarn diu que no el coneix. L'han deixat anar fins al judici, i ningú no sap on para. ⟨si NO aliat_bastida⟩
     IRI: Ell sí que ho sap. ⟨si NO aliat_bastida⟩
-    NARRADOR: Una pausa. ⟨si NO aliat_bastida⟩
+    NARRADOR: Silenci. Només el vent. ⟨si NO aliat_bastida⟩
     IRI: Mira el mar des d'algun lloc. Segur. ⟨si NO aliat_bastida⟩
-    NARRADOR: Una pausa.
     VET: Tres-cents mil euros. Tu què n'hauries fet?
     IRI: Res. No els hauria agafat.
-    NARRADOR: Una pausa.
+    NARRADOR: Riuen, una mica.
     IRI: Què em compro, amb tres-cents mil euros? Un altre mar?
     VET: Jo tampoc. Fa tres setmanes no sabia on era la proa. Ara em llevo de nit per veure sortir el sol per la popa.
     IRI: Per la proa. Anàvem cap a l'est.
     VET: Per la punxeguda. Això.
-    NARRADOR: Una pausa.
     VET: Això no t'ho paga ningú.
     IRI: La Capitana diu que a l'abril tornem a sortir. Que no tindrem gasoil, però que potser tindrem metgessa.
-    NARRADOR: Una pausa.
+    NARRADOR: El vent porta olor de sal.
     IRI: I que el cap de màquines es jubila. Que la plaça és meva.
     VET: Felicitats, cap.
     VET: I tindreu metgessa.
-    [SO: mossegada] NARRADOR: En Diu salta damunt la taula i mossega el cable de la tele. La pantalla s'apaga a mitja notícia.
+    [SO: mossegada] NARRADOR: En Diu salta de la taula a la tele i mossega el cable. La pantalla s'apaga a mitja notícia.
       ⇒ +tele_apagada
     IRI: Diu!
     VET: Deixa'l. Ja hem vist prou notícies.
-    NARRADOR: Les dues es queden mirant la badia, sense dir res. El sol surt per darrere seu, per damunt de la ciutat, i encén primer el pal de l'Arenga i després l'aigua.
+    NARRADOR: Les dues es giren cap a la badia, i s'hi queden mirant, sense dir res. El sol, que acaba de sortir per darrere el far, encén el pal de l'Arenga i l'aigua.
     Ni un ou. Encara.
 final_pagina4 «Pàgina 4» — quan enviat
     NARRADOR: Galway. Dues setmanes després, a primera hora del matí.
@@ -3746,7 +4144,6 @@ final_pagina4 «Pàgina 4» — quan enviat
     NARRADOR: La Capitana torna la donació de Blau Net en una roda de premsa. ⟨si (aliada_nadia i aliats ≥ 3) i aliada_capitana⟩
     IRI: I el Punt 7?
     VET: La Juana diu que, si deixen d'abocar avui, les arengades trigaran vint anys a tornar.
-    NARRADOR: Una pausa.
     VET: Si tornen.
     IRI: Doncs que deixin d'abocar avui.
     NADIA VIDAL: M'han ofert feina fixa. És la primera vegada que algú em paga per dir la veritat. ⟨si aliada_nadia⟩
@@ -3757,32 +4154,30 @@ final_pagina4 «Pàgina 4» — quan enviat
     VET: Diu que és el primer lloc en trenta-cinc anys des d'on no veu el mar. Diu que s'ho mereix. ⟨si aliat_bastida⟩
     IRI: Osca? ⟨si aliat_bastida⟩
     VET: Osca. ⟨si aliat_bastida⟩
-    NARRADOR: Una pausa. ⟨si aliat_bastida⟩
+    NARRADOR: Ningú no diu res. El mar fa el seu soroll. ⟨si aliat_bastida⟩
     IRI: Podríem anar a veure'l. ⟨si aliat_bastida⟩
     VET: Sí. Però el cafè el pagues tu. ⟨si aliat_bastida⟩
     VET: L'Ernest no ha dit res. Skarn diu que no el coneix. L'han deixat anar fins al judici, i ningú no sap on para. ⟨si NO aliat_bastida⟩
     IRI: Ell sí que ho sap. ⟨si NO aliat_bastida⟩
-    NARRADOR: Una pausa. ⟨si NO aliat_bastida⟩
+    NARRADOR: Silenci. Només el vent. ⟨si NO aliat_bastida⟩
     IRI: Mira el mar des d'algun lloc. Segur. ⟨si NO aliat_bastida⟩
-    NARRADOR: Una pausa.
     VET: Tres-cents mil euros. Tu què n'hauries fet?
     IRI: Res. No els hauria agafat.
-    NARRADOR: Una pausa.
+    NARRADOR: Riuen, una mica.
     IRI: Què em compro, amb tres-cents mil euros? Un altre mar?
     VET: Jo tampoc. Fa tres setmanes no sabia on era la proa. Ara em llevo de nit per veure sortir el sol per la popa.
     IRI: Per la proa. Anàvem cap a l'est.
     VET: Per la punxeguda. Això.
-    NARRADOR: Una pausa.
     VET: Això no t'ho paga ningú.
     IRI: La Capitana diu que a l'abril tornem a sortir. Que no tindrem gasoil, però que potser tindrem metgessa.
-    NARRADOR: Una pausa.
+    NARRADOR: El vent porta olor de sal.
     IRI: I que el cap de màquines es jubila. Que la plaça és meva.
     VET: Felicitats, cap.
     VET: I tindreu metgessa.
-    [SO: mossegada] NARRADOR: En Diu salta damunt la taula i mossega el cable de la tele. La pantalla s'apaga a mitja notícia.
+    [SO: mossegada] NARRADOR: En Diu salta de la taula a la tele i mossega el cable. La pantalla s'apaga a mitja notícia.
       ⇒ +tele_apagada
     IRI: Diu!
     VET: Deixa'l. Ja hem vist prou notícies.
-    NARRADOR: Les dues es queden mirant la badia, sense dir res. El sol surt per darrere seu, per damunt de la ciutat, i encén primer el pal de l'Arenga i després l'aigua.
+    NARRADOR: Les dues es giren cap a la badia, i s'hi queden mirant, sense dir res. El sol, que acaba de sortir per darrere el far, encén el pal de l'Arenga i l'aigua.
     Ni un ou. Encara.
 ```

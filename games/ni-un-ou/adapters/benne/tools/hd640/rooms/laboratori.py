@@ -477,11 +477,233 @@ def _decorat(*estat):
     return draw
 
 
+# ─── El portàtil de la Juana, en primer pla (tasca 315) ──────────────────────
+# Unes capes que tapen la sala (no són a cap lloc del laboratori): el portàtil obert, gran, al mig, amb el que l'Iri hi
+# llegeix. Les mostren i les amaguen les indicacions d'escena del diàleg `portatil`; en acabar-lo, totes tornen a estar
+# amagades (no tenen cap condició per ser visibles).
+
+PP_LID = (170, 22, 470, 212)                       # la tapa
+PP_SCR = (180, 32, 460, 202)                       # la pantalla
+PP_DY = 24                                         # (i, a la sala, tot plegat aquests píxels més avall)
+
+
+@functools.lru_cache(maxsize=None)
+def _pp_font():
+    from hd640.font import font640
+    return font640(), font640(bold=True)
+
+
+def _pp_text(img, x, y, txt, color, bold=False, center=False, maxw=None, vora=None):
+    """Text a la pantalla (sense vora), partit en línies de `maxw` píxels; torna la y de sota."""
+    from hd640.font import text_width, draw_text
+    g = _pp_font()[1 if bold else 0]
+    maxw = maxw or (PP_SCR[2] - PP_SCR[0] - 20)
+    lines, cur = [], ''
+    for w in txt.split(' '):
+        t = (cur + ' ' + w).strip()
+        if cur and text_width(g, t) > maxw:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    lines.append(cur)
+    for ln in lines:
+        xx = x - text_width(g, ln) // 2 if center else x
+        draw_text(img, g, ln, xx, y - 4, color, outline=vora)
+        y += 13
+    return y
+
+
+def _pp_base(fons):
+    """La sala enfosquida, i el portàtil al mig amb la pantalla pintada per `fons(d)`."""
+    from PIL import ImageDraw
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = PP_LID
+    d.polygon([(x0 - 22, y1 + 2), (x1 + 22, y1 + 2), (x1 + 44, y1 + 26), (x0 - 44, y1 + 26)], fill=(58, 60, 66, 255))   # la base
+    d.line((x0 - 44, y1 + 26, x1 + 44, y1 + 26), fill=(30, 31, 35, 255), width=2)
+    for k in range(4):                                                                 # les files de tecles
+        yy = y1 + 6 + k * 5
+        a = 22 + k * 5.5
+        for t in range(16):
+            tx = x0 - a + 6 + t * (x1 - x0 + 2 * a - 12) / 16
+            d.rectangle((round(tx), yy, round(tx) + 13 + k // 2, yy + 3), fill=(38, 40, 44, 255))
+    d.rectangle((300, y1 + 22, 340, y1 + 24), fill=(48, 50, 55, 255))                  # el ratolí tàctil
+    d.rounded_rectangle(PP_LID, radius=6, fill=(34, 36, 40, 255), outline=(70, 72, 78, 255))
+    d.ellipse((318, 25, 321, 28), fill=(20, 20, 24, 255))                              # la càmera
+    sx0, sy0, sx1, sy1 = PP_SCR
+    d.rectangle(PP_SCR, fill=(20, 24, 30, 255))
+    fons(img, d)
+    llum = Image.new('RGBA', img.size, (0, 0, 0, 0))                                   # una ratlla de llum al vidre
+    ImageDraw.Draw(llum).polygon([(sx1 - 46, sy0), (sx1 - 36, sy0), (sx1 - 66, sy1), (sx1 - 76, sy1)],
+                                 fill=(255, 255, 255, 16))
+    img.alpha_composite(llum)
+    # tot plegat, PP_DY més avall: a dalt hi ha d'haver lloc per al que diu l'Iri (el text li surt sobre el cap)
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(out).rectangle((0, 0, W - 1, BOTTOM), fill=(6, 8, 12, 170))
+    out.alpha_composite(img.crop((0, 0, W, BOTTOM + 1 - PP_DY)), (0, PP_DY))
+    return out
+
+
+def _pp_degradat(d, c0, c1, box=PP_SCR):
+    x0, y0, x1, y1 = box
+    for y in range(y0, y1 + 1):
+        k = (y - y0) / max(1, y1 - y0)
+        d.line((x0, y, x1, y), fill=tuple(round(a + (b - a) * k) for a, b in zip(c0, c1)) + (255,))
+
+
+def _pp_finestra(d, img, titol, box=(196, 46, 444, 190)):
+    """Una finestra de l'escriptori, amb la barra del títol; torna la caixa de dins."""
+    x0, y0, x1, y1 = box
+    d.rectangle((x0 + 3, y0 + 3, x1 + 3, y1 + 3), fill=(0, 0, 0, 90))
+    d.rectangle(box, fill=(236, 234, 226, 255), outline=(90, 96, 108, 255))
+    d.rectangle((x0, y0, x1, y0 + 14), fill=(56, 84, 120, 255))
+    for k, c in enumerate(((220, 90, 80), (226, 190, 70), (110, 190, 100))):
+        d.ellipse((x1 - 34 + k * 10, y0 + 4, x1 - 28 + k * 10, y0 + 10), fill=c + (255,))
+    _pp_text(img, x0 + 6, y0 + 2, titol, (240, 244, 250), bold=True)
+    return (x0 + 8, y0 + 22, x1 - 8, y1 - 6)
+
+
+def _pp_escriptori(img, d):
+    """El fons de l'escriptori: el mar, una foto de la Juana."""
+    sx0, sy0, sx1, sy1 = PP_SCR
+    _pp_degradat(d, (120, 170, 210), (190, 214, 228), (sx0, sy0, sx1, sy0 + 92))
+    _pp_degradat(d, (30, 84, 112), (14, 44, 66), (sx0, sy0 + 93, sx1, sy1))
+    for k in range(40):
+        x = sx0 + (k * 53) % (sx1 - sx0)
+        y = sy0 + 98 + (k * 29) % (sy1 - sy0 - 100)
+        d.line((x, y, x + 6, y), fill=(160, 200, 220, 120))
+    d.rectangle((sx0, sy0, sx1, sy0 + 12), fill=(30, 34, 42, 255))                     # la barra de dalt
+    _pp_text(img, sx0 + 4, sy0 + 2, 'Juana', (220, 226, 236))
+    _pp_text(img, sx1 - 34, sy0 + 2, '21:07', (220, 226, 236))
+
+
+def portatil_pla_contrasenya(cv, error=False):
+    """La pantalla d'entrada: la Juana, el camp de la contrasenya (i, amb `error`, l'avís en vermell)."""
+    def fons(img, d):
+        _pp_degradat(d, (34, 76, 112), (14, 30, 52))
+        d.ellipse((302, 64, 338, 100), fill=(196, 210, 226, 255))                      # la icona de la persona
+        d.ellipse((312, 70, 328, 86), fill=(104, 126, 150, 255))
+        d.pieslice((306, 84, 334, 112), 180, 360, fill=(104, 126, 150, 255))
+        d.ellipse((302, 64, 338, 100), outline=(230, 236, 244, 255))
+        _pp_text(img, 320, 108, 'Juana', (236, 240, 246), bold=True, center=True)
+        _pp_text(img, 320, 126, 'Contrasenya:', (170, 190, 212), center=True)
+        d.rectangle((262, 142, 378, 156), fill=(240, 242, 246, 255), outline=(120, 150, 190, 255))
+        if error:
+            for k in range(6):
+                d.rectangle((268 + k * 8, 148, 271 + k * 8, 151), fill=(40, 44, 56, 255))
+            _pp_text(img, 320, 166, 'Contrasenya incorrecta.', (240, 110, 100), bold=True, center=True)
+        else:
+            d.rectangle((266, 145, 267, 153), fill=(40, 44, 56, 255))                  # el cursor
+    cv.img.alpha_composite(_pp_base(fons))
+    cv.P = cv.img.load()
+
+
+def portatil_pla_error(cv):
+    portatil_pla_contrasenya(cv, error=True)
+
+
+def portatil_pla_escriptori(cv):
+    """«Benvinguda, Juana»: l'escriptori, amb les carpetes."""
+    def fons(img, d):
+        _pp_escriptori(img, d)
+        sx0, sy0 = PP_SCR[:2]
+        noms = ('Fotos plataforma', 'Punt 7', 'Marcador Skarn', 'Qui ens paga el gasoil?')
+        for k, nom in enumerate(noms):
+            x, y = sx0 + 14, sy0 + 22 + k * 30
+            d.rectangle((x, y + 3, x + 18, y + 17), fill=(232, 190, 90, 255))
+            d.rectangle((x, y, x + 8, y + 4), fill=(232, 190, 90, 255))
+            d.line((x, y + 6, x + 18, y + 6), fill=(250, 214, 120, 255))
+            _pp_text(img, x + 26, y + 3, nom, (250, 252, 255), bold=(k == 3), vora=(20, 30, 44))
+        _pp_text(img, 380, 178, 'Benvinguda, Juana.', (250, 252, 255), bold=True, center=True, vora=(20, 30, 44))
+    cv.img.alpha_composite(_pp_base(fons))
+    cv.P = cv.img.load()
+
+
+def portatil_pla_fotos(cv):
+    """Una foto de la plataforma de Skarn sobre el Punt 7, i la gràfica dels canals del marcador."""
+    def fons(img, d):
+        _pp_escriptori(img, d)
+        x0, y0, x1, y1 = _pp_finestra(d, img, 'Punt 7', (192, 44, 380, 168))
+        _pp_degradat(d, (150, 160, 170), (120, 130, 140), (x0, y0, x1, y0 + 50))      # la foto: cel gris
+        _pp_degradat(d, (60, 76, 84), (40, 52, 60), (x0, y0 + 51, x1, y1 - 14))        # mar
+        cx = (x0 + x1) // 2
+        for lx in (cx - 34, cx - 10, cx + 14, cx + 34):                                # les potes
+            d.line((lx, y0 + 40, lx - 2, y1 - 18), fill=(70, 70, 72, 255), width=3)
+        d.rectangle((cx - 44, y0 + 28, cx + 44, y0 + 42), fill=(96, 96, 98, 255))       # la coberta
+        d.rectangle((cx - 30, y0 + 16, cx - 6, y0 + 28), fill=(150, 80, 50, 255))
+        d.line((cx + 20, y0 + 4, cx + 20, y0 + 28), fill=(80, 80, 82, 255), width=2)    # la torre
+        d.line((cx + 20, y0 + 4, cx + 36, y0 + 28), fill=(80, 80, 82, 255))
+        d.line((cx - 2, y1 - 22, cx + 50, y1 - 16), fill=(120, 96, 60, 200), width=3)  # la taca de fang
+        _pp_text(img, x0, y1 - 13, 'Punt 7', (40, 44, 56), bold=True)
+        gx0, gy0, gx1, gy1 = _pp_finestra(d, img, 'Marcador', (330, 98, 452, 196))
+        for k, h in enumerate((10, 14, 12, 40, 52, 46, 16, 12)):                       # els canals: n'hi ha que salten
+            c = (200, 70, 60) if h > 30 else (70, 110, 160)
+            d.rectangle((gx0 + 4 + k * 13, gy1 - h, gx0 + 12 + k * 13, gy1), fill=c + (255,))
+        d.line((gx0, gy1, gx1, gy1), fill=(60, 60, 70, 255))
+    cv.img.alpha_composite(_pp_base(fons))
+    cv.P = cv.img.load()
+
+
+def portatil_pla_carpeta(cv):
+    """«Qui ens paga el gasoil?»: el registre de fundacions de Valmark."""
+    def fons(img, d):
+        _pp_escriptori(img, d)
+        x0, y0, x1, _ = _pp_finestra(d, img, 'Qui ens paga el gasoil?')
+        y = _pp_text(img, x0, y0, 'Registre de fundacions de Valmark', (40, 44, 56), bold=True, maxw=x1 - x0)
+        d.line((x0, y + 1, x1, y + 1), fill=(150, 150, 160, 255))
+        y = _pp_text(img, x0, y + 8, 'Fundació Blau Net', (40, 44, 56), maxw=x1 - x0)
+        y = _pp_text(img, x0, y + 8, 'Patró únic:', (40, 44, 56), maxw=x1 - x0)
+        d.rectangle((x0 + 70, y - 15, x0 + 112, y - 1), outline=(210, 50, 40, 255))
+        _pp_text(img, x0 + 74, y - 13, 'Skarn', (200, 40, 30), bold=True)
+    cv.img.alpha_composite(_pp_base(fons))
+    cv.P = cv.img.load()
+
+
+def portatil_pla_correu(cv):
+    """El correu de l'Ernest, de fa tres dies."""
+    def fons(img, d):
+        _pp_escriptori(img, d)
+        x0, y0, x1, _ = _pp_finestra(d, img, 'Correu')
+        y = _pp_text(img, x0, y0, 'De: Ernest', (40, 44, 56), bold=True, maxw=x1 - x0)
+        y = _pp_text(img, x0, y, 'Fa tres dies', (110, 114, 126), maxw=x1 - x0)
+        d.line((x0, y + 1, x1, y + 1), fill=(150, 150, 160, 255))
+        _pp_text(img, x0, y + 8, 'Juana, fes-me\'n una còpia, de les dades. Per seguretat. Les guardo a la caixa del pont.',
+                 (40, 44, 56), maxw=x1 - x0)
+    cv.img.alpha_composite(_pp_base(fons))
+    cv.P = cv.img.load()
+
+
+def portatil_pla_registre(cv):
+    """L'última entrada del registre de la Juana: avui, a les 15:10."""
+    def fons(img, d):
+        _pp_escriptori(img, d)
+        x0, y0, x1, _ = _pp_finestra(d, img, 'Registre')
+        y = _pp_text(img, x0, y0, 'Avui, 15:10', (40, 44, 56), bold=True, maxw=x1 - x0)
+        d.line((x0, y + 1, x1, y + 1), fill=(150, 150, 160, 255))
+        _pp_text(img, x0, y + 8, 'Algú ha remenat el laboratori. Me\'n vaig a la sala de bombes: allà no hi ve ningú. '
+                 'La 7 és on ningú no beu.', (40, 44, 56), maxw=x1 - x0)
+    cv.img.alpha_composite(_pp_base(fons))
+    cv.P = cv.img.load()
+
+
+PORTATIL_PLA = {
+    'portatil_pla_contrasenya': portatil_pla_contrasenya,
+    'portatil_pla_error': portatil_pla_error,
+    'portatil_pla_escriptori': portatil_pla_escriptori,
+    'portatil_pla_fotos': portatil_pla_fotos,
+    'portatil_pla_carpeta': portatil_pla_carpeta,
+    'portatil_pla_correu': portatil_pla_correu,
+    'portatil_pla_registre': portatil_pla_registre,
+}
+
+
 PROPS = {
     'portatil': _decorat('portatil'),
     'nota': _decorat('nota'),
     'remenat': _decorat('remenat'),
     'ulls_dia': _decorat('dia'),
+    **PORTATIL_PLA,
 }
 
 

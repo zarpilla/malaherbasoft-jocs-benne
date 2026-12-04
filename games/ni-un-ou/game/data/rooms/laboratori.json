@@ -476,6 +476,49 @@
           }
         ]
       }
+    },
+    "portatil_pla_contrasenya": {
+      "visibleIf": {
+        "all": [
+          {
+            "flag": "portatil_pantalla"
+          },
+          {
+            "flag": "portatil_obert",
+            "is": false
+          }
+        ]
+      }
+    },
+    "portatil_pla_error": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "portatil_pla_escriptori": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "portatil_pla_fotos": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "portatil_pla_carpeta": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "portatil_pla_correu": {
+      "visibleIf": {
+        "any": []
+      }
+    },
+    "portatil_pla_registre": {
+      "visibleIf": {
+        "any": []
+      }
     }
   }
 }

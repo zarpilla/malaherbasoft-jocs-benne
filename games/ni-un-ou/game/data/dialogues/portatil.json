@@ -8,7 +8,37 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "dlg.portatil.contrasenya.1"
+          "text": "dlg.portatil.contrasenya.1",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         }
       ],
       "choices": [
@@ -42,7 +72,18 @@
           "id": "adeu",
           "text": "dlg.portatil.opt.adeu",
           "silent": true,
-          "end": true
+          "end": true,
+          "effects": [
+            {
+              "setFlag": "portatil_pantalla",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "portatil_pantalla"
         }
       ]
     },
@@ -50,7 +91,37 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "dlg.portatil.pili.1"
+          "text": "dlg.portatil.pili.1",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "player",
@@ -63,7 +134,37 @@
       "lines": [
         {
           "who": "narrator",
-          "text": "dlg.portatil.juana.1"
+          "text": "dlg.portatil.juana.1",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "player",
@@ -77,19 +178,139 @@
         {
           "who": "narrator",
           "text": "dlg.portatil.pilar.1",
-          "sound": "portatil"
+          "sound": "portatil",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "player",
-          "text": "dlg.portatil.pilar.2"
+          "text": "dlg.portatil.pilar.2",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "player",
-          "text": "dlg.portatil.pilar.3"
+          "text": "dlg.portatil.pilar.3",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "narrator",
-          "text": "dlg.portatil.pilar.4"
+          "text": "dlg.portatil.pilar.4",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "player",
@@ -97,7 +318,37 @@
         },
         {
           "who": "player",
-          "text": "dlg.portatil.pilar.6"
+          "text": "dlg.portatil.pilar.6",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": true
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -109,7 +360,37 @@
         },
         {
           "who": "player",
-          "text": "dlg.portatil.pilar.9"
+          "text": "dlg.portatil.pilar.9",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": true
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -133,7 +414,37 @@
         },
         {
           "who": "iri",
-          "text": "sala.pont.terminal.7"
+          "text": "sala.pont.terminal.7",
+          "stage": [
+            {
+              "prop": "portatil_pla_contrasenya",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_error",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_escriptori",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_fotos",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_carpeta",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_correu",
+              "visible": false
+            },
+            {
+              "prop": "portatil_pla_registre",
+              "visible": false
+            }
+          ]
         },
         {
           "who": "vet",

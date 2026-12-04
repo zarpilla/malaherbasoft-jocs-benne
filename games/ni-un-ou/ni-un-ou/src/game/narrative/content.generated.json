@@ -143,6 +143,7 @@
         "planol_vist": false,
         "plataforma_vista": false,
         "portatil_obert": false,
+        "portatil_pantalla": false,
         "portatil_robat": false,
         "postal_vista": false,
         "prova_blaunet": false,
@@ -3233,10 +3234,53 @@
                     "who": "narrator",
                     "text": "sala.coberta_proa.escotilla.17",
                     "if": {
-                      "not": {
-                        "inRoom": "coberta_proa",
-                        "who": "vet"
+                      "all": [
+                        {
+                          "not": {
+                            "inRoom": "coberta_proa",
+                            "who": "vet"
+                          }
+                        },
+                        {
+                          "flag": "bastida_baixa",
+                          "is": false
+                        }
+                      ]
+                    },
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "at": "porta",
+                        "visible": true
+                      },
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 296,
+                          "y": 230
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "R"
                       }
+                    ]
+                  },
+                  {
+                    "who": "narrator",
+                    "text": "sala.coberta_proa.escotilla.23",
+                    "if": {
+                      "all": [
+                        {
+                          "not": {
+                            "inRoom": "coberta_proa",
+                            "who": "vet"
+                          }
+                        },
+                        {
+                          "flag": "bastida_baixa"
+                        }
+                      ]
                     },
                     "stage": [
                       {
@@ -6258,6 +6302,49 @@
                   "value": 3
                 }
               ]
+            }
+          },
+          "portatil_pla_contrasenya": {
+            "visibleIf": {
+              "all": [
+                {
+                  "flag": "portatil_pantalla"
+                },
+                {
+                  "flag": "portatil_obert",
+                  "is": false
+                }
+              ]
+            }
+          },
+          "portatil_pla_error": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "portatil_pla_escriptori": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "portatil_pla_fotos": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "portatil_pla_carpeta": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "portatil_pla_correu": {
+            "visibleIf": {
+              "any": []
+            }
+          },
+          "portatil_pla_registre": {
+            "visibleIf": {
+              "any": []
             }
           }
         }
@@ -23328,7 +23415,37 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.portatil.contrasenya.1"
+                "text": "dlg.portatil.contrasenya.1",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               }
             ],
             "choices": [
@@ -23362,7 +23479,18 @@
                 "id": "adeu",
                 "text": "dlg.portatil.opt.adeu",
                 "silent": true,
-                "end": true
+                "end": true,
+                "effects": [
+                  {
+                    "setFlag": "portatil_pantalla",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "effects": [
+              {
+                "setFlag": "portatil_pantalla"
               }
             ]
           },
@@ -23370,7 +23498,37 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.portatil.pili.1"
+                "text": "dlg.portatil.pili.1",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -23383,7 +23541,37 @@
             "lines": [
               {
                 "who": "narrator",
-                "text": "dlg.portatil.juana.1"
+                "text": "dlg.portatil.juana.1",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -23397,19 +23585,139 @@
               {
                 "who": "narrator",
                 "text": "dlg.portatil.pilar.1",
-                "sound": "portatil"
+                "sound": "portatil",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "player",
-                "text": "dlg.portatil.pilar.2"
+                "text": "dlg.portatil.pilar.2",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "player",
-                "text": "dlg.portatil.pilar.3"
+                "text": "dlg.portatil.pilar.3",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "narrator",
-                "text": "dlg.portatil.pilar.4"
+                "text": "dlg.portatil.pilar.4",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "player",
@@ -23417,7 +23725,37 @@
               },
               {
                 "who": "player",
-                "text": "dlg.portatil.pilar.6"
+                "text": "dlg.portatil.pilar.6",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": true
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -23429,7 +23767,37 @@
               },
               {
                 "who": "player",
-                "text": "dlg.portatil.pilar.9"
+                "text": "dlg.portatil.pilar.9",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": true
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -23453,7 +23821,37 @@
               },
               {
                 "who": "iri",
-                "text": "sala.pont.terminal.7"
+                "text": "sala.pont.terminal.7",
+                "stage": [
+                  {
+                    "prop": "portatil_pla_contrasenya",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_error",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_escriptori",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_fotos",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_carpeta",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_correu",
+                    "visible": false
+                  },
+                  {
+                    "prop": "portatil_pla_registre",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "vet",
@@ -29940,7 +30338,8 @@
       "sala.pont.terminal.29": "Inicio l'enviament.",
       "sala.coberta_popa.22": "Tothom se'l creu. Fa dues campanyes, en un temporal, vaig caure per la borda. Em va treure ell.",
       "sala.coberta_popa.23": "Tot el que sé de mar, m'ho ha ensenyat ell.",
-      "sala.coberta_proa.escotilla.17": "La Vet arriba per coberta: ha sentit la cisalla.",
+      "sala.coberta_proa.escotilla.17": "La Vet arriba per coberta. En Bastida s'ha quedat a popa, fent i desfent el nus.",
+      "sala.coberta_proa.escotilla.23": "La Vet arriba per coberta.",
       "sala.coberta_proa.escotilla.18": "L'escotilla s'obre amb un gemec.",
       "sala.rebost.registre.20": "Tancat amb clau. Una clau antiga... Com la que guarda en Tomàs, que no sap què obre?",
       "sala.pont.munta.nota": "Des del pont? Aquí hi puja tothom a buscar cafè. Millor des del rebost: allà no hi baixa ningú.",
