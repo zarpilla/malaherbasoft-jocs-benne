@@ -4,7 +4,9 @@
  *  1. `?lang=en` a l'adreça (també `en-GB`): per enllaçar o incrustar el joc en un idioma.
  *  2. El que la jugadora va triar en aquest aparell (el selector de la portada o d'Opcions).
  *  3. L'idioma principal del navegador, si el joc el té.
- *  4. El del joc (`defaultLocale`).
+ *  4. Si no el té: amb el navegador en castellà, el català; amb qualsevol altre idioma, l'anglès (si el joc no té
+ *     el que toca, o no se sap l'idioma del navegador, el del joc).
+ *  5. El del joc (`defaultLocale`).
  *
  * Triar un idioma al joc també canvia el `?lang=` de l'adreça, si n'hi ha: si no, recarregar desfaria la tria.
  *
@@ -28,12 +30,21 @@ function desat(): string | null {
   }
 }
 
+/** Per a un navegador en un idioma que el joc no té: el castellà va al català; la resta, a l'anglès. */
+function semblant(codi: string | null | undefined, idiomes: readonly string[]): string | null {
+  const base = codi?.trim().toLowerCase().split(/[-_]/)[0];
+  if (!base) return null;
+  return delJoc(base === 'es' ? 'ca' : 'en', idiomes);
+}
+
 export function idiomaInicial(idiomes: readonly string[], perDefecte: string): string {
   if (idiomes.length < 2) return perDefecte;
   const url = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('lang');
+  const navegador = typeof navigator === 'undefined' ? null : navigator.language;
   return delJoc(url, idiomes)
     ?? delJoc(desat(), idiomes)
-    ?? delJoc(typeof navigator === 'undefined' ? null : navigator.language, idiomes)
+    ?? delJoc(navegador, idiomes)
+    ?? semblant(navegador, idiomes)
     ?? perDefecte;
 }
 
