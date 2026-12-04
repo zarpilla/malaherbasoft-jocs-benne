@@ -495,6 +495,7 @@ import { guis } from '@game';
 import { gui, continua, comenca, carrega, version } from './portada.ids';
 import { AUTOSAVE } from '../../narrative/narrative';
 import { startFromCover } from '../../narrative/narrative.script';
+import { pantallaCompleta } from '../../narrative/pantalla';
 
 /** Les posicions del diàleg «Carrega» (load-menu.gui.ts); la desada automàtica no hi surt. */
 const SLOTS = 5
@@ -506,9 +507,19 @@ function syncBotons() {
   carrega.visible = Array.from({ length: SLOTS }, (_, i) => saves.get(i)).some((s) => s != null)
 }
 
-continua.onClick(() => saves.load(AUTOSAVE))
-comenca.onClick(() => startFromCover())
-carrega.onClick(() => guis.loadMenu.show())
+// Al mòbil, cada botó torna a posar la pantalla completa si se n'ha sortit (narrative/pantalla.ts).
+continua.onClick(() => {
+  pantallaCompleta()
+  saves.load(AUTOSAVE)
+})
+comenca.onClick(() => {
+  pantallaCompleta()
+  startFromCover()
+})
+carrega.onClick(() => {
+  pantallaCompleta()
+  guis.loadMenu.show()
+})
 
 gui.onBuilt(() => {
   version.text = \`v\${game.version}\`

@@ -5,6 +5,11 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Al mòbil: afegit a la pantalla d'inici, s'obre sense les barres del navegador (l'iPhone no té pantalla completa
+         per a pàgines; a Android, ho fa adapters/benne/runtime/pantalla.ts amb el primer toc). -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Benne — Adventure Engine</title>
     <style>
       /* Pantalla de càrrega: aquí dins perquè es vegi abans que arribi res més (vegeu src/engine/bootLoadingScreen.ts).
