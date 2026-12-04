@@ -603,6 +603,46 @@ def cordo(y=45.0, penja=True):
     return hook
 
 
+# De perfil, l'hàbit feia la meitat que de 3/4 i la figura semblava de paper (tasca 853): l'hàbit és ample. Com el 3/4
+# (`_gira`), es remapeja el buffer abans de pintar: dins la franja del cos (HABIT_MIG ± HABIT_FRANJA, en píxels de
+# disseny) s'estira, i el que en queda fora (la mà, el braç que s'allarga) només es desplaça. El cap no canvia, i de
+# l'hàbit, fins a la vora de baix (és ample fins a terra); les sabates, igual.
+HABIT_GRUIX = 1.4
+HABIT_MIG, HABIT_FRANJA = 25.4, 6.0
+
+
+def _habit_k(y):
+    g = HABIT_GRUIX - 1
+    if y < 25:
+        return 1.0
+    if y < 31:
+        return 1 + g * (y - 25) / 6
+    if y < 79:
+        return HABIT_GRUIX
+    return 1.0
+
+
+def habit_gruixut(fg, p):
+    """El ganxo `final` de la roba `Monjo`: de perfil, l'hàbit amb el gruix que toca (vegeu HABIT_GRUIX)."""
+    if p.f != 'L' or HABIT_GRUIX == 1:
+        return
+    old = [row[:] for row in fg.buf]
+    for Y in range(fg.h):
+        y = fg.disseny_y(Y)
+        k = _habit_k(y - p.bob)
+        if k == 1:
+            continue
+        prop = getattr(fg, 'prop', None)
+        cx = prop.x(HABIT_MIG, y) if prop else HABIT_MIG * fg.w / 49 + (fg.w / 49 - 1) / 2
+        R = HABIT_FRANJA * fg.ample(y)
+        row = old[Y]
+        for X in range(fg.w):
+            v = X - cx
+            xs = cx + v / k if abs(v) <= R * k else X - math.copysign(R * (k - 1), v)
+            i = int(round(xs))
+            fg.buf[Y][X] = row[i] if 0 <= i < fg.w else None
+
+
 def monjo(base, bot=81, flare=3.6, r=8.6, prop=None):
     """La roba `Monjo` sobre una protagonista: la mateixa cara, l'hàbit negre (de la seva mida, una mica gran)."""
     cap, cap_q = caputxa(NEGRE, r=r)
@@ -611,6 +651,7 @@ def monjo(base, bot=81, flare=3.6, r=8.6, prop=None):
         'legs': NEGRE, 'top': NEGRE, 'shoes': SABATA_N, 'thin': -0.4,
         'lip': (90, 44, 44),                                # (la boca, entre la llana de la barba)
         **({'prop': prop} if prop else {}),
+        'final': habit_gruixut,
         'hooks': {'hair': cap, 'face_q': cap_q, 'collar': capull(NEGRE), 'arm': manigues(NEGRE, 3.2),
                   'torso': hooks(skirt(NEGRE, bot, flare, top=44), cordo(45.0))},
     }
