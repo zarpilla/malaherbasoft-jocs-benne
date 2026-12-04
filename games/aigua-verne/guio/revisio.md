@@ -44,7 +44,7 @@ BOIES «les boies»
         JUGADORA: El lot 9 arriba fins a la línia de l'aigua de dimarts. I l'aigua, des de dimarts, no s'ha estat quieta.
         ⇒ +franja_vista
     • look — SEMPRE
-        JUGADORA: Boies de mesurar, clavades a la sorra, amb números pintats: 40, 38, 36, 34... Cada una, més avall que l'anterior.
+        JUGADORA: Boies de mesurar, clavades a la sorra, amb números pintats: 36, 34, 32. Cada una, més avall que l'anterior.
         JUGADORA: Algú mesura com baixa el mar. Dos metres cada vegada.
 
 BASSAL «el bassal»
@@ -93,6 +93,7 @@ OSSOS «l'espina»
 ```
 EN ENTRAR
     • * (una vegada) — SEMPRE
+        NARRADOR: ...i aterra al port d'Aqua, entre una nuvolada de sal.
         NARRADOR: Aqua. Era el mar més gran de Vesper. Ara és un desert de sal amb un port al mig.
         IRI: On és el mar? ⟨si iri a aqua_port i vet a aqua_port⟩
         VET: A baix. Molt a baix. ⟨si iri a aqua_port i vet a aqua_port⟩
@@ -170,7 +171,7 @@ PANELL_PREU «el panell del preu»
         JUGADORA: AIGUA VERNE. Un litre: 97 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 97⟩
         JUGADORA: AIGUA VERNE. Un litre: 112 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 112⟩
         JUGADORA: AIGUA VERNE. Un litre, i la fletxa. Avui, cap avall. ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
-        NARRADOR: AIGUA VERNE · {preu_aigua} ₡ ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
+        NARRADOR: AIGUA VERNE · {preu_aigua} crèdits ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
     • use/push/pull/pickUp — SEMPRE
         JUGADORA: A Aqua, el panell és l'única cosa que encara puja.
 
@@ -364,7 +365,7 @@ EN ENTRAR
 
 TERRA2 «Navega a Terra-2» — hi és si no (planeta = "terra2")
     • walkTo/use — SEMPRE
-        NARRADOR: Rumb a Terra-2 · tres hores
+        NARRADOR: Rumb a Terra-2
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "aqua"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "ferrum"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "verdant"⟩
@@ -376,12 +377,12 @@ TERRA2 «Navega a Terra-2» — hi és si no (planeta = "terra2")
 
 AQUA «Navega a Aqua» — hi és si no (planeta = "aqua") i aqua_oberta
     • walkTo/use — si planeta = "terra2" i NO primer_vol
-        NARRADOR: Rumb a Aqua · nou hores
+        NARRADOR: Rumb a Aqua
         NARRADOR: La Vet ja és a bord: puja sempre abans d'enlairar-se. ⟨si no (vet a cantimplora_pont o vet a cantimplora_bodega)⟩
           ⇒ esdeveniment situar
         ⇒ +enlairant, → port_terra2
     • walkTo/use — SEMPRE
-        NARRADOR: Rumb a Aqua · nou hores
+        NARRADOR: Rumb a Aqua
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "terra2"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "ferrum"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "verdant"⟩
@@ -393,7 +394,7 @@ AQUA «Navega a Aqua» — hi és si no (planeta = "aqua") i aqua_oberta
 
 FERRUM «Navega a Ferrum» — hi és si no (planeta = "ferrum") i ferrum_oberta
     • walkTo/use — SEMPRE
-        NARRADOR: Rumb a Ferrum · sis hores
+        NARRADOR: Rumb a Ferrum
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "terra2"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "aqua"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "verdant"⟩
@@ -405,7 +406,7 @@ FERRUM «Navega a Ferrum» — hi és si no (planeta = "ferrum") i ferrum_oberta
 
 VERDANT «Navega a Verdant» — hi és si no (planeta = "verdant") i verdant_oberta
     • walkTo/use — SEMPRE
-        NARRADOR: Rumb a Verdant · cinc hores
+        NARRADOR: Rumb a Verdant
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "terra2"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "aqua"⟩
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira... ⟨si planeta = "ferrum"⟩
@@ -459,6 +460,7 @@ DECORAT vista_aqua — es veu si planeta = "aqua"
 DECORAT vista_ferrum — es veu si planeta = "ferrum"
 DECORAT vista_verdant — es veu si planeta = "verdant"
 DECORAT pantalla_verne — es veu si trucada_activa
+DECORAT preu_97 — es veu si trucada_activa i preu_aigua = 97
 
 ESCALA «la bodega»
     • walkTo/use/open — SEMPRE
@@ -658,7 +660,7 @@ PANELL_PREU «el panell del preu»
         JUGADORA: AIGUA VERNE. Un litre: 97 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 97⟩
         JUGADORA: AIGUA VERNE. Un litre: 112 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 112⟩
         JUGADORA: AIGUA VERNE. Un litre, i la fletxa. Avui, cap avall. ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
-        NARRADOR: AIGUA VERNE · {preu_aigua} ₡ ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
+        NARRADOR: AIGUA VERNE · {preu_aigua} crèdits ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
     • use/push/pull/pickUp — SEMPRE
         JUGADORA: Té més cops de pedra que llums. El piquet ja hi ha dit la seva.
 
@@ -685,6 +687,7 @@ BAGUL «el bagul»
     • look — SEMPRE
         JUGADORA: El bagul de la colla de teatre de la Festa Major. A dalt de tot, un vestit de reina de vellut granat, amb lluentons de llautó i una corona feta amb un engranatge.
         IRI: Això és el més lleig que he vist mai. I he estat a Verdant.
+        ⇒ +bagul_mirat
     • pickUp — si vestit_agafat
         JUGADORA: El vestit ja el tenim. La resta és de la colla de teatre.
     • pickUp — si rosa_permis i NO vestit_agafat
@@ -698,7 +701,7 @@ BAGUL «el bagul»
         JUGADORA: És de la Rosa, la minera del piquet. Primer, demanar-l'hi.
     • pickUp — si NO vestit_refusat
         JUGADORA: No em posaria això ni morta. I no és meu.
-        ⇒ +vestit_refusat
+        ⇒ +vestit_refusat, +bagul_mirat
     • pickUp — SEMPRE
         JUGADORA: Ni morta, he dit. Però viva i de gala, potser. Per si de cas.
         JUGADORA: És de la Rosa, la minera del piquet. Li ho he de demanar.
@@ -730,18 +733,21 @@ DECORAT plena_piscines1 — es veu si final_piscines
 DECORAT plena_piscines2 — es veu si final_piscines
 DECORAT plena_piscina_central — es veu si final_piscines
 DECORAT aigua — es veu si final_piscines
+DECORAT dividend_neda — es veu si final_neda
 
 IRI «—»
 
 VERNE «—»
 
-DIVIDEND «—»
+DIVIDEND «—» — hi és si NO final_neda
 
 HOLM «—»
 
 LIA «—» — hi és si final_surten
 
 VET «—» — hi és si final_surten
+
+DIU «—» — hi és si final_surten
 
 ```
 
@@ -750,7 +756,7 @@ VET «—» — hi és si final_surten
 ```
 DECORAT barril_ple — es veu si NO barril_donat i NO final_barril
 DECORAT barril_pou — es veu si NO barril_donat i final_barril
-DECORAT caixa_ferrum — es veu si barril_donat
+DECORAT caixa_ferrum — es veu si barril_donat i final_caixa
 DECORAT peix — es veu si final_diu
 
 IRI «—»
@@ -855,7 +861,7 @@ LLIT «el llit de colada»
     • use + sorra — si sync_colada i colat
         [SO: vapor] JUGADORA: Sorra a sobre. A refredar.
         NARRADOR: El vapor puja fins al sostre. Quan s'esvaeix, al motlle hi ha tres claus de ferro, encara roges.
-        ⇒ +claus_fetes, perd sorra, rep claus (iri)
+        ⇒ +claus_fetes, perd sorra
     • use + sorra — si sync_colada
         JUGADORA: Primer, el metall al motlle.
     • use — si motlle_posat i NO motlle_preparat
@@ -1067,7 +1073,7 @@ VIDEOTELEFON «el videotelèfon»
     • use/talkTo/push — si juga vet
         VET: Truca-li tu. A mi em fa repassar els noms de les vaques.
     • use/talkTo/push — SEMPRE
-        [SO: videotelefon] IRI: Ring... ring... ring...
+        [SO: videotelefon] NARRADOR: Ring... ring... ring...
         ⇒ +trucant_pare, diàleg pare
 
 QUADRE «el quadre de la mare» — hi és si NO quadre_apartat
@@ -1222,12 +1228,13 @@ EN ENTRAR
         VET: Per vendre-la cal l'escriptura. Que és en algun racó de la casa del pare.
         IRI: Del pare, que ho guarda tot.
         VET: Tot.
-        NARRADOR: (El retrat rodó, amb la cara de qui jugues, canvia de protagonista. Totes dues poden fer coses, i es poden donar el que porten.)
+        NARRADOR: (El retrat rodó, amb la cara de l'altra protagonista, hi canvia. Totes dues poden fer coses, i es poden donar el que porten.)
     • * (una vegada) — si escena ≥ 5 i NO graner_obert
         JUGADORA: A la porta del graner hi ha un paper groc. El pare no compraria mai res groc.
 
 DECORAT precinte — es veu si escena ≥ 5 i NO graner_obert
 DECORAT bomba_oberta — es veu si bomba_llegida
+DECORAT precinte_verd — es veu si escena < 0
 
 PORTA_CASA «la casa»
     • look — SEMPRE
@@ -1243,7 +1250,7 @@ PORTA_GRANER «el graner»
     • use + escriptura — si escena ≥ 5 i NO graner_obert
         JUGADORA: L'escriptura de la finca, per la ranura...
         NARRADOR: El cadenat la llegeix. El llum es posa verd. «Benvinguda, propietat. Verne S.A. li recorda que l'oferta de compra continua vigent.»
-        JUGADORA: Un crèdit. Per tot. Com oblidar-la.
+        JUGADORA: Un crèdit. Per tot. Com oblidar-la. ⟨si oferta_vista o ha vist fidel.escriptura⟩
         NARRADOR: Clic. El cadenat s'obre i la porta del graner queda lliure.
         ⇒ +precinte_vist, +graner_obert
     • use + contracte_7788 — si escena ≥ 5 i NO graner_obert
@@ -1316,6 +1323,14 @@ BOMBA «la bomba de Verne»
         ⇒ +bomba_vista
     • look — SEMPRE
         JUGADORA: «Estació 7.788. Destinació: Canonada T2. Dipòsit orbital T2.» Ens xucla el pou cap a la Canonada.
+    • open/use/pull/push — si NO bomba_llegida i té tornavis_flor
+        [SO: cargols] JUGADORA: Fora cargols.
+        JUGADORA: Hi ha una etiqueta: «Estació 7.788. Destinació: Canonada T2. Dipòsit orbital T2.»
+        JUGADORA: L'aigua no s'ha acabat. Puja.
+        [SO: bomba] NARRADOR: La bomba s'engega sola i fa un soroll de xuclar.
+        IRI: Ens beu el pou mentre en parlem. ⟨si iri a granja_pati i vet a granja_pati⟩
+        VET: No. Se'l beu ara. En parlem nosaltres. ⟨si iri a granja_pati i vet a granja_pati⟩
+        ⇒ +bomba_llegida
     • open/use/pull/push — si NO bomba_llegida
         JUGADORA: Cargols de cap de flor. Amb els dits, no.
     • open/use/pull/push — SEMPRE
@@ -1334,7 +1349,7 @@ PANELL_PREU «el panell del preu»
         JUGADORA: AIGUA VERNE. Un litre: 97 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 97⟩
         JUGADORA: AIGUA VERNE. Un litre: 112 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 112⟩
         JUGADORA: AIGUA VERNE. Un litre, i la fletxa. Avui, cap avall. ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
-        NARRADOR: AIGUA VERNE · {preu_aigua} ₡ ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
+        NARRADOR: AIGUA VERNE · {preu_aigua} crèdits ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
     • use/push/pull/pickUp — SEMPRE
         JUGADORA: És de Verne. Si el toco, segur que algú em cobra el dit.
 
@@ -1402,6 +1417,7 @@ PANY_T2 «el pany T2»
         MAGNAT VERNE: Terra-2. Pagesos. Que reguin. Encara em queden dos planetes. ⟨si valvules = 1⟩
         NARRADOR: A la pantalla del saló: {preu_aigua}. ⟨si valvules < 3⟩
         NARRADOR: A la pantalla: 31. Per sobre de la ratlla. Per poc. ⟨si valvules = 3⟩
+          ⇒ perd claus (vet)
         NARRADOR: La línia baixa, però encara és per sobre de 60, lluny de la ratlla vermella. El Magnat remata dos lots més, corrent. ⟨si preu_aigua ≥ 60⟩
           ⇒ cuita := 2
         NARRADOR: La línia ja és per sota de 60, a tocar de la ratlla vermella. El Magnat pica el martell sense parar: quatre lots més. ⟨si preu_aigua < 60⟩
@@ -1444,6 +1460,7 @@ PANY_AQUA «el pany AQUA»
         MAGNAT VERNE: Aqua? Cinquanta mil persones i ni un client solvent. Que plogui. ⟨si valvules = 1⟩
         NARRADOR: A la pantalla del saló: {preu_aigua}. ⟨si valvules < 3⟩
         NARRADOR: A la pantalla: 31. Per sobre de la ratlla. Per poc. ⟨si valvules = 3⟩
+          ⇒ perd claus (vet)
         NARRADOR: La línia baixa, però encara és per sobre de 60, lluny de la ratlla vermella. El Magnat remata dos lots més, corrent. ⟨si preu_aigua ≥ 60⟩
           ⇒ cuita := 2
         NARRADOR: La línia ja és per sota de 60, a tocar de la ratlla vermella. El Magnat pica el martell sense parar: quatre lots més. ⟨si preu_aigua < 60⟩
@@ -1486,6 +1503,7 @@ PANY_FERRUM «el pany FERRUM»
         MAGNAT VERNE: Ferrum. Els vaguistes. Ara tenen aigua i no tenen feina. Ja tornaran. ⟨si valvules = 1⟩
         NARRADOR: A la pantalla del saló: {preu_aigua}. ⟨si valvules < 3⟩
         NARRADOR: A la pantalla: 31. Per sobre de la ratlla. Per poc. ⟨si valvules = 3⟩
+          ⇒ perd claus (vet)
         NARRADOR: La línia baixa, però encara és per sobre de 60, lluny de la ratlla vermella. El Magnat remata dos lots més, corrent. ⟨si preu_aigua ≥ 60⟩
           ⇒ cuita := 2
         NARRADOR: La línia ja és per sota de 60, a tocar de la ratlla vermella. El Magnat pica el martell sense parar: quatre lots més. ⟨si preu_aigua < 60⟩
@@ -1642,11 +1660,11 @@ PANTALLA «la pantalla»
         JUGADORA: Vint-i-nou. Sota la ratlla. Ningú no aplaudeix.
     • look — si sync_subhasta
         JUGADORA: El gràfic del preu, i la ratlla vermella a 30: «LLINDAR DEL BANC». Com més s'hi acosta la línia, més de pressa pica el martell el Magnat.
-        NARRADOR: AIGUA VERNE · {preu_aigua} ₡
+        NARRADOR: AIGUA VERNE · {preu_aigua} crèdits
         JUGADORA: A sota, el catàleg. Lots 1 a 4: el subsòl de Terra-2. 5 a 8: la cartera de deutors. 9 a 11: el mar d'Aqua. 12: els peixos d'Aqua.
     • look — SEMPRE
         JUGADORA: El gràfic del preu de l'aigua. I una ratlla vermella a 30: «LLINDAR DEL BANC». La línia, de moment, ben amunt.
-        NARRADOR: AIGUA VERNE · {preu_aigua} ₡
+        NARRADOR: AIGUA VERNE · {preu_aigua} crèdits
         JUGADORA: A sota, el catàleg. Lots 1 a 4: el subsòl de Terra-2. 5 a 8: la cartera de deutors. 9 a 11: el mar d'Aqua. 12: els peixos d'Aqua.
 
 SAFATA «la safata de les copes»
@@ -1725,7 +1743,7 @@ NIL «—»
 EN ENTRAR
     • * — si enlairant
         [SO: motor_nau] NARRADOR: La Cantimplora tus, tremola, s'enlaira...
-        NARRADOR: ...i aterra al port d'Aqua, entre una nuvolada de sal.
+        NARRADOR: 
           ⇒ planeta := "aqua", +primer_vol
         ⇒ → aqua_port
     • * (una vegada) — SEMPRE
@@ -1758,7 +1776,7 @@ PANELL_PREU «el panell del preu»
         JUGADORA: AIGUA VERNE. Un litre: 97 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 97⟩
         JUGADORA: AIGUA VERNE. Un litre: 112 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 112⟩
         JUGADORA: AIGUA VERNE. Un litre, i la fletxa. Avui, cap avall. ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
-        NARRADOR: AIGUA VERNE · {preu_aigua} ₡ ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
+        NARRADOR: AIGUA VERNE · {preu_aigua} crèdits ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
     • use/push/pull/pickUp — SEMPRE
         JUGADORA: El mateix panell que a la granja. Verne no gasta imaginació: gasta panells.
 
@@ -1835,9 +1853,12 @@ EN ENTRAR
 ```
 DECORAT reg_muntat — es veu si reg_muntat
 DECORAT galleda_penjada — es veu si tomaquera_regada
-DECORAT tomaquera_viva — es veu si tomaquera_regada
+DECORAT tomaquera_viva — es veu si tomaquera_fruit
+DECORAT tomaquera_verda — es veu si tomaquera_regada i NO tomaquera_fruit
 
 PORTA «el jardí»
+    • walkTo/use/open — si tomaquera_regada i NO tomaquera_fruit
+        ⇒ +tomaquera_fruit, → verdant_jardi
     • walkTo/use/open — SEMPRE
         ⇒ → verdant_jardi
 
@@ -1894,6 +1915,9 @@ EN ENTRAR
         VET: Doncs no saludaré. ⟨si iri a verdant_jardi i vet a verdant_jardi⟩
         JUGADORA: A Verdant, ningú no saluda qui va amb roba de feina. La Vet hi farà molts amics. ⟨si juga iri i no (iri a verdant_jardi i vet a verdant_jardi)⟩
         JUGADORA: A Verdant, ningú no saluda qui va amb roba de feina. Doncs no saludaré. ⟨si juga vet i no (iri a verdant_jardi i vet a verdant_jardi)⟩
+
+DECORAT preu_64 — es veu si preu_aigua = 64
+DECORAT preu_97 — es veu si preu_aigua = 97
 
 RAMPA «la Cantimplora»
     • walkTo/use/open — SEMPRE
@@ -1955,7 +1979,7 @@ PANELL_PREU «el panell del preu»
         JUGADORA: AIGUA VERNE. Un litre: 97 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 97⟩
         JUGADORA: AIGUA VERNE. Un litre: 112 crèdits. I la fletxa, cap amunt. ⟨si preu_aigua = 112⟩
         JUGADORA: AIGUA VERNE. Un litre, i la fletxa. Avui, cap avall. ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
-        NARRADOR: AIGUA VERNE · {preu_aigua} ₡ ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
+        NARRADOR: AIGUA VERNE · {preu_aigua} crèdits ⟨si preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112⟩
     • use/push/pull/pickUp — SEMPRE
         JUGADORA: Aquí ningú no el mira. A Verdant, el preu no es pregunta.
 
@@ -1972,6 +1996,8 @@ EN ENTRAR
     • * (una vegada) — SEMPRE
         FIDEL: Esperi aquí, senyora inversora. El senyor Verne no hi és: és al seu palau. Com sempre.
         JUGADORA: Esperaré. Molt quieta. Sense tocar res.
+
+DECORAT calaix_obert — es veu si carta_banc
 
 PORTA «el jardí»
     • walkTo/use/open — SEMPRE
@@ -2016,6 +2042,8 @@ FINESTRAL «el finestral»
     • look — SEMPRE
         JUGADORA: El jardí de plàstic. Hi veig la Vet, parlant amb el jardiner. O amb les flors. ⟨si vet a verdant_jardi⟩
         JUGADORA: El jardí de plàstic. Des d'aquí sembla de debò. Només des d'aquí. ⟨si no (vet a verdant_jardi)⟩
+
+FIDEL «—» — hi és si escena = -1
 
 ```
 
@@ -2275,9 +2303,10 @@ COMENÇA A: inici
     ↪ baixar
 
 [baixar]
-    NARRADOR: Baixen el barril amb el carro de la bodega fins al piquet. La canalla fa cua amb gots. ⟨si iri a cantimplora_bodega i vet a cantimplora_bodega⟩
-    NARRADOR: Baixa el barril amb el carro de la bodega fins al piquet. La canalla fa cua amb gots. ⟨si no (iri a cantimplora_bodega i vet a cantimplora_bodega)⟩
-    ⇒ +barril_donat, +canalla_beu
+    NARRADOR: Baixen el barril rodolant per la rampa fins al piquet. ⟨si iri a cantimplora_bodega i vet a cantimplora_bodega⟩
+    NARRADOR: Baixa el barril rodolant per la rampa fins al piquet. ⟨si no (iri a cantimplora_bodega i vet a cantimplora_bodega)⟩
+    NARRADOR: La canalla fa cua amb gots.
+      ⇒ +barril_donat, +canalla_beu
 
 ```
 
@@ -2320,7 +2349,7 @@ COMENÇA A: torna (si bru_set) · carta (si té carta_juana (iri) i iri a ferrum
 
 [canalla]
     RAMON: Ho he vist.
-    NARRADOR: En Ramon mira per la finestra, una estona.
+    NARRADOR: En Ramon mira pel vidre de la porta, una estona.
     RAMON: Una esquirola amb hèlices. Això, a l'assemblea, no ho explico. ⟨si mosca_contractada⟩
     RAMON: Bé. Ara parlem.
     RAMON: Els motlles, els tinc. Fondre les claus, sé fer-ho. Les vaig fondre fa vint anys.
@@ -2621,13 +2650,13 @@ COMENÇA A: inici
     VET: 97 crèdits el litre. I pujant. ⟨si juga iri i preu_aigua = 97⟩
     VET: 112 crèdits el litre. I pujant. ⟨si juga iri i preu_aigua = 112⟩
     VET: Baixant. Que no pari. ⟨si juga iri i (preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112)⟩
-    NARRADOR: AIGUA VERNE · {preu_aigua} ₡ ⟨si juga iri i (preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112)⟩
+    NARRADOR: AIGUA VERNE · {preu_aigua} crèdits ⟨si juga iri i (preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112)⟩
     IRI: 48 crèdits el litre. I pujant. ⟨si juga vet i preu_aigua = 48⟩
     IRI: 64 crèdits el litre. I pujant. ⟨si juga vet i preu_aigua = 64⟩
     IRI: 97 crèdits el litre. I pujant. ⟨si juga vet i preu_aigua = 97⟩
     IRI: 112 crèdits el litre. I pujant. ⟨si juga vet i preu_aigua = 112⟩
     IRI: Baixant. Que no pari. ⟨si juga vet i (preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112)⟩
-    NARRADOR: AIGUA VERNE · {preu_aigua} ₡ ⟨si juga vet i (preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112)⟩
+    NARRADOR: AIGUA VERNE · {preu_aigua} crèdits ⟨si juga vet i (preu_aigua ≠ 48 i preu_aigua ≠ 64 i preu_aigua ≠ 97 i preu_aigua ≠ 112)⟩
     ↪ inici
 
 ```
@@ -2722,22 +2751,28 @@ COMENÇA A: admesa (si fidel_admet) · hola
 
 [escriptura]
     FIDEL: Terra sense aigua. Última operació registrada: una oferta de compra de Verne S.A., d'un crèdit. Valor: un crèdit. Ens consta.
-    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. Llavors que aguanten la secada. El quart sac del pare, al graner! ⟨si no (té sac_llavors) i NO sac4_agafat⟩
-    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. El quart sac del pare! El porta la Vet. ⟨si no (té sac_llavors) i sac4_agafat⟩
+    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. Llavors que aguanten la secada. El quart sac del pare, al graner! ⟨si no (té sac_llavors) i NO sac4_agafat i NO aval_deduit⟩
+      ⇒ +aval_deduit
+    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. El quart sac del pare! El porta la Vet. ⟨si no (té sac_llavors) i sac4_agafat i NO aval_deduit⟩
+      ⇒ +aval_deduit
     ⇒ +cal_aval, +fidel_norma
     ↪ menu
 
 [contracte]
     FIDEL: Un contracte en què l'aigua és nostra i el tractor, seu. Valor: el paper.
-    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. Llavors que aguanten la secada. El quart sac del pare, al graner! ⟨si no (té sac_llavors) i NO sac4_agafat⟩
-    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. El quart sac del pare! El porta la Vet. ⟨si no (té sac_llavors) i sac4_agafat⟩
+    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. Llavors que aguanten la secada. El quart sac del pare, al graner! ⟨si no (té sac_llavors) i NO sac4_agafat i NO aval_deduit⟩
+      ⇒ +aval_deduit
+    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. El quart sac del pare! El porta la Vet. ⟨si no (té sac_llavors) i sac4_agafat i NO aval_deduit⟩
+      ⇒ +aval_deduit
     ⇒ +cal_aval
     ↪ menu
 
 [res]
     FIDEL: Torni quan sigui solvent. Bon dia.
-    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. Llavors que aguanten la secada. El quart sac del pare, al graner! ⟨si no (té sac_llavors) i NO sac4_agafat⟩
-    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. El quart sac del pare! El porta la Vet. ⟨si no (té sac_llavors) i sac4_agafat⟩
+    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. Llavors que aguanten la secada. El quart sac del pare, al graner! ⟨si no (té sac_llavors) i NO sac4_agafat i NO aval_deduit⟩
+      ⇒ +aval_deduit
+    JUGADORA: Què val, a Vesper, més que la terra? ...El que hi creix sense aigua. El quart sac del pare! El porta la Vet. ⟨si no (té sac_llavors) i sac4_agafat i NO aval_deduit⟩
+      ⇒ +aval_deduit
     ⇒ +cal_aval
     ↪ menu
 
@@ -2935,8 +2970,9 @@ COMENÇA A: torna (si ha vist juana.hola) · hola
     ↪ menu
 
 [bru]
-    JUANA: No es fia de ningú. De mi, una mica. Us escric una carta. Té, Iri: tu que parles.
+    JUANA: No es fia de ningú. De mi, una mica. Us escriuré una carta.
     NARRADOR: La Juana escriu una carta, la plega i la tanca amb un segell de cera amb un peix.
+    JUANA: Té, Iri: tu que parles.
     JUANA: Aneu a Ferrum. I si veieu en Ramon, digueu-li que encara li dec una cervesa. D'aigua.
     ⇒ +juana_fet, rep carta_juana (iri)
 
@@ -3221,6 +3257,7 @@ COMENÇA A: torna (si ha vist pare.hola) · hola
 
 [adeu]
     PARE: Adeu, noies. Porteu-me aigua. O una cervesa. O totes dues.
+    NARRADOR: 
     ⇒ −trucant_pare
 
 ```
@@ -3294,6 +3331,7 @@ COMENÇA A: baixat (si tomas_baixa i no (ha vist rosa.baixat)) · torna (si ha v
 
 [vestit]
     ROSA: El de reina? Me'l vaig posar quan vaig ser reina de la Festa Major de la Foneria. Fa trenta anys.
+    JUGADORA: És per a la subhasta del Magnat, al palau. La invitació demana etiqueta rigorosa.
     ROSA: Per entrar a casa del Magnat? Us el deixo. Però una cosa.
     ROSA: Fa setmanes que en Tomàs és a la vostra nau i encara no ha baixat la rampa. Que el vingui a buscar ell.
     ⇒ +rosa_vol_tomas
@@ -3622,10 +3660,7 @@ COMENÇA A: enxampat (si tomas_descobert i NO tomas_girat) · girat (si tomas_gi
     TOMÀS: La mare? ...Vol que baixi jo?
     TOMÀS: Des de la rampa ja la veig. Baixar és una altra cosa.
     NARRADOR: En Tomàs s'eixuga les mans a la granota, dues vegades, i baixa la rampa.
-    NARRADOR: Al piquet, la Rosa li diu alguna cosa. Ell mira a terra. Ella li arregla el coll de la granota.
-    NARRADOR: Quan torna, porta el vestit de reina doblegat sota el braç, i la corona d'engranatge a la mà.
-    TOMÀS: Diu que us el deixa. Que el torneu sense taques de cava. I que menjo poc.
-    ⇒ +tomas_baixa, +rosa_permis, +vestit_agafat, rep vestit
+    ⇒ +tomas_baixa, +rosa_permis, +vestit_agafat, +tomas_surt
 
 ```
 
@@ -3678,7 +3713,8 @@ COMENÇA A: inici
     CAPITANA OR: A mi no em mireu.
     IRI: I la invitació diu «Etiqueta rigorosa». Jo només tinc aquesta jaqueta.
     VET: I la Capitana, un impermeable.
-    IRI: ...Al sindicat de Ferrum hi havia un vestit. Horrible. (pausa) Perfecte. ⟨si NO vestit_agafat⟩
+    IRI: ...Al sindicat de Ferrum hi havia un vestit. Horrible... Perfecte. ⟨si NO vestit_agafat i bagul_mirat⟩
+    IRI: ...A Ferrum, per la Festa Major de la Foneria, coronen una reina. I una reina té vestit. ⟨si NO vestit_agafat i NO bagul_mirat⟩
     IRI: ...Tinc el vestit de reina de la Rosa. Horrible. ⟨si vestit_agafat⟩
     VET: El vas agafar per si de cas. ⟨si vestit_agafat⟩
     IRI: No en parlem. ⟨si vestit_agafat⟩
@@ -3868,7 +3904,7 @@ mosca_targeta — quan cal_targeta i NO mosca_activa i NO mosca_contractada i NO
 mosca_targeta_vet — quan cal_targeta i NO mosca_activa i NO mosca_contractada i NO canalla_beu i juga vet · fins que mosca_activa o mosca_contractada o canalla_beu
     1. Zero vagues, vint-i-quatre hores, zero aigua. Cap persona no ho passa. Una màquina, sí. I jo en tinc una al calaix.
     2. La Mosca, el meu dron, és al calaix de la bodega de la Cantimplora. Només li falta un cargol de cap de flor.
-    3. Posa la punta de flor al tornavís i obre el calaix de la bodega amb el tornavís de flor.
+    3. Posa la punta de flor al tornavís i després obre el meu calaix de la bodega.
 targeta2 — quan (té targeta_verne (iri) o té targeta_verne (vet)) i NO canalla_beu · fins que canalla_beu
     1. La Mosca té feina, i targeta de treballador actiu.
     2. Fes servir la targeta de la Mosca amb el condensador del carrer.
@@ -3962,7 +3998,7 @@ precinte — quan (precinte_vist i NO graner_obert i ((cal_reg i NO reg_agafat) 
 precinte_vet — quan (precinte_vist i NO graner_obert i ((cal_reg i NO reg_agafat) o (cal_aval i NO fidel_admet i NO sac4_agafat))) i juga vet · fins que graner_obert
     1. Símptoma: graner tancat. Causa: un cadenat de Verne que només reconeix la propietat.
     2. Diagnosi: o li ensenyem qui és la propietat, amb l'escriptura que porta l'Iri, o el desmuntem. Va amb cargols de cap de flor.
-    3. L'Iri: l'escriptura amb la porta del graner. O jo: el tornavís de cap de flor amb la porta del graner.
+    3. Amb l'Iri, fes servir l'escriptura amb la porta del graner. O fes servir el tornavís de cap de flor amb la porta del graner.
 reg — quan cal_reg i NO reg_agafat · fins que reg_agafat
     1. La tomaquera necessita un reg gota a gota.
     2. El pare en té un al graner de Terra-2. Però «no es toca».
@@ -3978,7 +4014,7 @@ reg2_vet — quan cal_reg i (té reg (iri) o té reg (vet)) i NO cal_agulla i ju
 agulla — quan cal_agulla i no (té agulla (iri) o té agulla (vet)) i NO reg_muntat i no (té reg_foradat (iri) o té reg_foradat (vet)) i juga iri · fins que (té agulla (iri) o té agulla (vet)) o reg_muntat o (té reg_foradat (iri) o té reg_foradat (vet))
     1. Els goters del reg estan tapats. Cal foradar-los.
     2. La Vet té una agulla al seu calaix.
-    3. Agafa l'agulla del calaix de la Vet, a la bodega de la nau.
+    3. Amb la Vet, agafa l'agulla del seu calaix, a la bodega de la nau.
 agulla_vet — quan cal_agulla i no (té agulla (iri) o té agulla (vet)) i NO reg_muntat i no (té reg_foradat (iri) o té reg_foradat (vet)) i juga vet · fins que (té agulla (iri) o té agulla (vet)) o reg_muntat o (té reg_foradat (iri) o té reg_foradat (vet))
     1. Els goters del reg estan tapats. Cal foradar-los.
     2. La Vet té una agulla al seu calaix.
@@ -4175,9 +4211,11 @@ plou «Plou» — quan reserva_oberta
     NARRADOR: Les vint-i-tres piscines s'omplen, d'una en una, en cascada, davant de tots els inversors.
       ⇒ +final_piscines
     NARRADOR: En Dividend s'hi tira. Neda. El Magnat el mira. I plora.
+      ⇒ +final_neda
     MAGNAT VERNE: Era meva.
       ⇒ +dividend_moll
     IRI: Ara és d'en Dividend.
+      ⇒ −final_neda
     NARRADOR: La Lia, la Vet i l'Iri surten pel moll de càrrega, on les espera la Cantimplora.
     NARRADOR: Ningú no es fixa en en Diu, que passa per davant de l'aquari.
     NARRADOR: Tres setmanes després. Terra-2.
@@ -4202,6 +4240,7 @@ plou «Plou» — quan reserva_oberta
     IRI: No he dit res. ⟨si NO barril_donat⟩
     VET: Ho has pensat. ⟨si NO barril_donat⟩
     NARRADOR: Arriba una caixa de Ferrum. A dins, un barril ple d'aigua del condensador i una nota d'en Ramon: «Per si de cas.» ⟨si barril_donat⟩
+      ⇒ +final_caixa
     VET: Una mica de per si de cas està bé. ⟨si barril_donat⟩
     VET: Saps què és el pitjor?
     IRI: Què?
