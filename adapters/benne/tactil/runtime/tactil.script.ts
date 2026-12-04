@@ -33,9 +33,35 @@ export function routeTouch(verb: string, target: FallbackTarget, item?: string) 
     else doVerb('look', target);
     return;
   }
-  // el clic esquerre (o el toc); a les sortides, el que mira també hi va
+  // el clic esquerre (o el toc); a les sortides, el que mira també hi va, i el doble clic hi passa de seguida
+  const doble = dobleASortida(target);
+  if (doble) {
+    performInteraction(doble, target, undefined, true);
+    return;
+  }
   if (esquerrePerMirar && !esSortida(narrative, targetFromBenne(target.kind, target.id))) doVerb('look', target);
   else fesElToc(target);
+}
+
+/** Dos clics (o tocs) a la mateixa sortida en menys d'aquesta estona: un doble clic. */
+const DOBLE_CLIC_MS = 450;
+let darrerClic: { id: string; room: string | null; t: number } | null = null;
+
+/**
+ * Si aquest clic és el segon d'un doble clic a una sortida, el verb d'anar-hi: llavors no cal esperar que la protagonista hi arribi
+ * caminant, es canvia de sala de seguida, com a les aventures d'ara (tasca 299). El primer clic ja l'hi ha posat en
+ * camí; el segon atura la caminada (el motor atura l'acció d'abans) i hi passa.
+ */
+function dobleASortida(target: FallbackTarget): string | null {
+  const room = narrative.world.currentRoom() ?? null;
+  const ara = performance.now();
+  const abans = darrerClic;
+  darrerClic = { id: `${target.kind}:${target.id}`, room, t: ara };
+  if (!abans || abans.id !== darrerClic.id || abans.room !== room || ara - abans.t > DOBLE_CLIC_MS) return null;
+  const t = targetFromBenne(target.kind, target.id);
+  if (!esSortida(narrative, t)) return null;
+  darrerClic = null;
+  return accions(narrative, t)[0]!.verb;
 }
 
 /**
