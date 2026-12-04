@@ -64,6 +64,10 @@ AMB_GRAN = {'vet'}
 AMB_AGAFA = {'iri', 'vet'}
 AGAFA = (0.45, 0.85, 1.0, 1.0, 0.5)
 AGAFA_MS = 100
+# El gest `Walkie` (tasca 424, com el 523 de Ni un ou): es posa el walkie a la boca (la postura A.WALKIE_BOCA). El fa sol el
+# runtime comú mentre dura una conversa pel walkie, i el deixa en acabar; la mà hi tapa la boca (no cal `Talk`).
+WALKIE = (0.4, 0.8, 1.0)
+WALKIE_MS = 110
 
 
 def _cap(a, b, t):
@@ -174,6 +178,8 @@ def durations(tags, walk=(90, 100), talk=140, idle=IDLE_MS):
             a = {'loop': False}
         elif 'Blink' in t or 'Look' in t:               # micro-accions: un sol cop i torna a l'Idle
             a = {'loop': False, 'frameDuration': 90 if 'Blink' in t else 260}
+        elif 'Walkie' in t:                             # (abans que `Walk`): s'hi queda, a l'últim fotograma
+            a = {'loop': False, 'frameDuration': WALKIE_MS}
         elif 'Agafa' in t:                              # el gest: un sol cop (el runtime el treu en acabar)
             a = {'loop': False, 'frameDuration': AGAFA_MS}
         elif 'Empeny' in t:                             # empeny mentre dura (el diàleg el treu amb `gest: null`)
@@ -340,7 +346,7 @@ DIRS = ('L', 'D', 'U', 'DL', 'UL')
 PERSONA_FEET = (25, 83 + A.PAD)
 
 
-def person_tags(spec, dirs=DIRS, figura=A.figura, respira=A.respira, prefix='', amb_agafa=False, gestos=None):
+def person_tags(spec, dirs=DIRS, figura=A.figura, respira=A.respira, prefix='', amb_agafa=False, gestos=None, walkie=None):
     """Les etiquetes d'una persona; amb `figura` i `respira` de hd/gran.py (i `prefix`), les de la mida gran.
     `amb_agafa`: també el gest `Agafa` (vegeu AGAFA)."""
     out = []
@@ -376,22 +382,27 @@ def person_tags(spec, dirs=DIRS, figura=A.figura, respira=A.respira, prefix='', 
     if amb_agafa:
         for f in dirs:
             out.append((f'Agafa{f}', [figura({**spec, 'pose': agafa(t)}, f) for t in AGAFA]))
+    if walkie:                                          # el walkie a la boca: de la postura de base a WALKIE_BOCA
+        for f in dirs:
+            out.append((f'Walkie{f}', [figura({**spec, 'gest': walkie, 'k': t, **({'walkie_ma': True, 'ma': A.walkie_a_la_boca} if t >= 0.8 else {})}, f)
+                                       for t in WALKIE]))
     return [(prefix + n, imgs) for n, imgs in out]
 
 
-def gran_tags(spec, amb_agafa=False, gestos=None):
+def gran_tags(spec, amb_agafa=False, gestos=None, walkie=None):
     """`gran(sub)` per a `write`: les mateixes etiquetes a ×1,5, amb el prefix `Gran`."""
     def make(sub):
         return person_tags(spec, figura=lambda s, f, **kw: G.figura(s, f, sub=sub, **kw),
                            respira=lambda img, s, k: G.respira(img, s, k, sub=sub), prefix=GRAN, amb_agafa=amb_agafa,
-                           gestos=gestos)
+                           gestos=gestos, walkie=walkie)
     return make
 
 
 def persona(cid, spec, walk_speed, verb, walk=(90, 100)):
     spec, gestos = amb_pesos(cid, spec)
-    tags = person_tags(spec, amb_agafa=cid in AMB_AGAFA, gestos=gestos)
-    gran = gran_tags(spec, amb_agafa=cid in AMB_AGAFA, gestos=gestos) if cid in AMB_GRAN else None
+    walkie = sobre_els_peus(A.WALKIE_BOCA, spec['posa']) if cid in AMB_AGAFA else None
+    tags = person_tags(spec, amb_agafa=cid in AMB_AGAFA, gestos=gestos, walkie=walkie)
+    gran = gran_tags(spec, amb_agafa=cid in AMB_AGAFA, gestos=gestos, walkie=walkie) if cid in AMB_GRAN else None
     names = tags + ([(GRAN + n, imgs) for n, imgs in tags] if gran else [])
     extra = {
         'walkSpeed': walk_speed, 'animations': durations(names, walk=walk), 'defaultVerb': verb,

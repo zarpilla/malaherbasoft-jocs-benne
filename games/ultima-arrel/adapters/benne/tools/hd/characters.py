@@ -1056,6 +1056,8 @@ def _person_front(fg, p, spec, S, cara=True):
             p.head = (hx, hy)
     if 'hair' in hk:
         hk['hair'](fg, p, spec)
+    if 'ma' in spec and not back:                        # el que porta a la mà (el walkie, a la boca): davant de tot
+        spec['ma'](fg, p, spec)
 
 
 def _ma_side(fg, p, e, w, S, lvl):
@@ -1120,6 +1122,8 @@ def _person_side(fg, p, spec, S):
     side_face(fg, p, spec)
     if 'hair' in hk:
         hk['hair'](fg, p, spec)
+    if 'ma' in spec:                                     # el que porta a la mà (el walkie, a la boca): davant de tot
+        spec['ma'](fg, p, spec)
 
 
 # ─── Cabells i roba: ajudes ─────────────────────────────────────────────────

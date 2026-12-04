@@ -250,7 +250,19 @@
             {
               "who": "player",
               "text": "sala.caseta_obra.canal7.2",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "iri",
@@ -326,7 +338,19 @@
             {
               "who": "player",
               "text": "sala.caseta_obra.canal7.2",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "iri",
@@ -457,7 +481,19 @@
             {
               "who": "player",
               "text": "obs.obs_maqueta.1",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "iri",
@@ -538,7 +574,19 @@
             {
               "who": "player",
               "text": "obs.obs_cartell.1",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "iri",

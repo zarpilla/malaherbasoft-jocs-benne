@@ -220,6 +220,26 @@
       "loop": false,
       "frameDuration": 100
     },
+    "WalkieL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieD": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieDL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieUL": {
+      "loop": false,
+      "frameDuration": 110
+    },
     "GranIdleL": {
       "loop": true,
       "frameDuration": 650
@@ -391,6 +411,26 @@
     "GranAgafaUL": {
       "loop": false,
       "frameDuration": 100
+    },
+    "GranWalkieL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "GranWalkieD": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "GranWalkieU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "GranWalkieDL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "GranWalkieUL": {
+      "loop": false,
+      "frameDuration": 110
     }
   },
   "defaultVerb": "look",

@@ -15,7 +15,19 @@
         {
           "who": "player",
           "text": "sala.zona_mati.intro.2",
-          "sound": "walkie"
+          "sound": "walkie",
+          "stage": [
+            {
+              "who": "player",
+              "gest": "Walkie"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "iri",

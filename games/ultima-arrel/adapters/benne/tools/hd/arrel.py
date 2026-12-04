@@ -447,12 +447,13 @@ def iri_over(fg, p, spec):
         for sx in (-1, 1):                                                          # corretges
             for y in range(30 + b, 44 + b):
                 fg.px(24.5 + sx * 6.0, y, BAG, 2.2)
-        for y in range(34 + b, 39 + b):                                             # el walkie, a la corretja
-            for x in (17, 18):
-                fg.px(x, y, BLACKM, 2.0 + (1.0 if y == 34 + b else 0))
-        fg.px(17, 32 + b, BLACKM, 2.6)                                              # l'antena
-        fg.px(17, 33 + b, BLACKM, 2.6)
-        fg.px(18, 35 + b, TURQ, 3.4)                                                # el pilot
+        if not spec.get('walkie_ma'):                                               # (si no el té a la mà)
+            for y in range(34 + b, 39 + b):                                         # el walkie, a la corretja
+                for x in (17, 18):
+                    fg.px(x, y, BLACKM, 2.0 + (1.0 if y == 34 + b else 0))
+            fg.px(17, 32 + b, BLACKM, 2.6)                                          # l'antena
+            fg.px(17, 33 + b, BLACKM, 2.6)
+            fg.px(18, 35 + b, TURQ, 3.4)                                            # el pilot
         fg.line(22, 30 + b, 24, 37 + b, BLACKM, 1.4)                                # el cordó de la lupa
         fg.line(27, 30 + b, 25, 37 + b, BLACKM, 1.4)
         fg.ell(24.5, 39.0 + b, 2.2, 2.2, BRASS, 3.0, amp=0.8)
@@ -464,10 +465,11 @@ def iri_over(fg, p, spec):
         fg.line(25, 30 + b, 25, 44 + b, BAG, 2.0)                                   # la corretja
         fg.ell(20.6, 38.0 + b, 1.6, 1.6, BRASS, 3.0, amp=0.6)                       # la lupa, penjada
         fg.px(20.2, 37.6 + b, LENS, 4.0)
-        for y in range(33 + b, 37 + b):                                             # el walkie
-            fg.px(24, y, BLACKM, 2.2)
-            fg.px(25, y, BLACKM, 1.8)
-        fg.px(24, 32 + b, BLACKM, 2.6)
+        if not spec.get('walkie_ma'):
+            for y in range(33 + b, 37 + b):                                         # el walkie
+                fg.px(24, y, BLACKM, 2.2)
+                fg.px(25, y, BLACKM, 1.8)
+            fg.px(24, 32 + b, BLACKM, 2.6)
     else:
         fg.ell(24.5, 39.0 + b, 7.4, 9.0, BAG, 2.6, amp=1.6, cont=(0.2, 0.8))        # la motxilla
         fg.ell(24.5, 43.0 + b, 5.0, 3.6, BAG, 2.0, amp=1.0)                         # la butxaca
@@ -488,11 +490,17 @@ def iri_collar(fg, p, spec):
         fg.ell(24.5, 28.4 + b, 5.6, 1.8, OCHRE, 3.0, amp=1.0, cont=(0.2, 0.8))
 
 
+def iri_arm(fg, p, spec, i):
+    """Amb el gest `Walkie` (tasca 424), el walkie de la corretja, a la mà: com el de la Vet."""
+    if spec.get('walkie_ma'):
+        _vet_arm(fg, p, spec, i)
+
+
 IRI = {
     'skin': SKIN_IRI, 'legs': MOSS, 'top': OCHRE, 'shoes': BOOT, 'lashes': True, 'thin': 0.4,
     'iris': (52, 38, 30), 'brow': (24, 16, 22),   # la cara de l'Iri, la de sempre
     'prop': IRI_PROP,
-    'hooks': {'hair_back': iri_back, 'hair': iri_hair, 'over': iri_over, 'collar': iri_collar},
+    'hooks': {'hair_back': iri_back, 'hair': iri_hair, 'over': iri_over, 'collar': iri_collar, 'arm': iri_arm},
 }
 
 
@@ -644,9 +652,34 @@ def vet_boot_side(fg, p, spec, leg, dl):
         fg.ell(x, y, 2.8, 1.2, WELLY, 2.8 + dl, amp=1.0)
 
 
+def _walkie_boca(fg, p, spec, i):
+    """Amb el gest `Walkie` (tasca 424), de cara i de perfil: el walkie dret, de la mà (a la barbeta) fins a la boca, amb
+    l'antena enlaire i els dits al voltant. D'esquena, no es veu."""
+    if p.f == 'U' or (i != 1 and p.f != 'L'):
+        return
+    wx, wy = p.arms[0][2] if p.f == 'L' else p.wrist[1]
+    for y in range(round(wy) - 6, round(wy) + 1):
+        fg.px(wx - 1.0, y, BLACKM, 2.4)
+        fg.px(wx, y, BLACKM, 2.0)
+        fg.px(wx + 1.0, y, BLACKM, 1.5)
+    fg.px(wx - 0.5, wy - 7, BLACKM, 2.6)                                         # l'antena
+    fg.px(wx - 0.5, wy - 8, BLACKM, 2.6)
+    fg.px(wx + 0.5, wy - 5, TURQ, 3.4)                                           # el pilot
+    fg.ell(wx, wy + 0.6, 1.7, 1.5, spec['skin'], 2.8, amp=1.3)                   # els dits
+
+
+def walkie_a_la_boca(fg, p, spec):
+    """El ganxo `ma` del gest `Walkie` (hd/characters.py el dibuixa a l'últim, davant del cap)."""
+    _walkie_boca(fg, p, spec, 1)
+
+
 def _vet_arm(fg, p, spec, i):
-    if p.f == 'L':
+    if p.f == 'L' and spec.get('walkie_ma'):
+        pass                                            # (el dibuixa `walkie_a_la_boca`, davant del cap)
+    elif p.f == 'L':
         _vet_arm_side(fg, p, spec, i)
+    elif spec.get('walkie_ma'):
+        pass                                            # (el dibuixa `walkie_a_la_boca`, davant del cap)
     else:
         vet_arm(fg, p, spec, i)
 
@@ -1055,6 +1088,9 @@ _MALUC = dict(el=[(12.2, 40.8), (41.2, 39.2)], wr=[(11.8, 50.2), (34.8, 46.0)], 
               side=[((6, 9.5), (0.2, 16.5)), ((-2.5, 10.3), (-3.2, 20))])
 _ORELLA = dict(el=[(12.8, 41.0), (40.6, 32.6)], wr=[(12.4, 50.4), (36.4, 23.0)],            # el walkie a l'orella
                side=[((-5.6, 8.0), (-9.2, -0.6)), ((-1.5, 10.4), (-2.2, 19.8))])    # (de perfil, a la boca)
+# el gest `Walkie` (tasca 424): el walkie a la boca, per parlar-hi (el runtime el fa mentre dura una conversa pel walkie)
+WALKIE_BOCA = dict(_DRETA, el=[(12.8, 41.0), (37.4, 36.4)], wr=[(12.4, 50.4), (27.4, 29.0)], side=_ORELLA['side'],
+                   back=dict(el=[(12.8, 41.0), (39.4, 33.0)], wr=[(12.4, 50.4), (33.6, 22.0)]))
 # l'àvia: el cistell penja de l'avantbraç, davant del cos; l'altra mà, a sobre, o al ronyó
 _CISTELL = dict(_PEUS_JUNTS, shy=[0.6, 0.6], cap=(0, 0.6), el=[(12.8, 40.6), (36.2, 40.6)], wr=[(19.4, 46.4), (27.4, 46.0)],
                 side=[((0.4, 10.6), (-7.0, 16.4)), ((-0.4, 10.4), (-7.4, 16.0))],

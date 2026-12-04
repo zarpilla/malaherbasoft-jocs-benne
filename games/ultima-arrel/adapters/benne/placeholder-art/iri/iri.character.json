@@ -219,6 +219,26 @@
     "AgafaUL": {
       "loop": false,
       "frameDuration": 100
+    },
+    "WalkieL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieD": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieU": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieDL": {
+      "loop": false,
+      "frameDuration": 110
+    },
+    "WalkieUL": {
+      "loop": false,
+      "frameDuration": 110
     }
   },
   "defaultVerb": "look",

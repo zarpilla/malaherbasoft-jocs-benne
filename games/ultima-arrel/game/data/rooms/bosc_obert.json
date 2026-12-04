@@ -160,7 +160,19 @@
             {
               "who": "player",
               "text": "sala.bosc_obert.taula.10",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -257,7 +269,19 @@
             {
               "who": "player",
               "text": "sala.bosc_obert.taula.10",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",

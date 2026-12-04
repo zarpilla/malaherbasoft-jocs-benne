@@ -802,12 +802,24 @@
               {
                 "who": "narrator",
                 "text": "sala.zona_zero.crit.2",
-                "sound": "walkie"
+                "sound": "walkie",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Walkie"
+                  }
+                ]
               },
               {
                 "who": "narrator",
                 "text": "sala.zona_zero.crit.3",
-                "sound": "crit"
+                "sound": "crit",
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -889,12 +901,24 @@
               {
                 "who": "narrator",
                 "text": "sala.zona_zero.dhora.1",
-                "sound": "walkie"
+                "sound": "walkie",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Walkie"
+                  }
+                ]
               },
               {
                 "who": "iri",
                 "text": "sala.zona_zero.dhora.2",
-                "sound": "altaveu_iri"
+                "sound": "altaveu_iri",
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -1690,7 +1714,19 @@
                   {
                     "who": "player",
                     "text": "sala.bosc_obert.taula.10",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -1787,7 +1823,19 @@
                   {
                     "who": "player",
                     "text": "sala.bosc_obert.taula.10",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -1939,7 +1987,19 @@
               {
                 "who": "player",
                 "text": "sala.campament_fades.intro.7",
-                "sound": "walkie"
+                "sound": "walkie",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Walkie"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -2362,7 +2422,19 @@
                   {
                     "who": "player",
                     "text": "sala.campament_fades.empenta.12",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -2557,7 +2629,19 @@
                   {
                     "who": "player",
                     "text": "sala.campament_fades.empenta.12",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -3186,7 +3270,19 @@
                   {
                     "who": "player",
                     "text": "sala.caseta_obra.canal7.2",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -3262,7 +3358,19 @@
                   {
                     "who": "player",
                     "text": "sala.caseta_obra.canal7.2",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -3393,7 +3501,19 @@
                   {
                     "who": "player",
                     "text": "obs.obs_maqueta.1",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -3474,7 +3594,19 @@
                   {
                     "who": "player",
                     "text": "obs.obs_cartell.1",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
@@ -6395,7 +6527,19 @@
               {
                 "who": "player",
                 "text": "sala.zona_mati.intro.2",
-                "sound": "walkie"
+                "sound": "walkie",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Walkie"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -7353,7 +7497,13 @@
                   {
                     "who": "narrator",
                     "text": "sala.zona_zero.crit.2",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -7374,6 +7524,12 @@
                       {
                         "who": "avia",
                         "face": "R"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
                       }
                     ]
                   },
@@ -7500,12 +7656,24 @@
                   {
                     "who": "narrator",
                     "text": "sala.zona_zero.dhora.1",
-                    "sound": "walkie"
+                    "sound": "walkie",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "gest": "Walkie"
+                      }
+                    ]
                   },
                   {
                     "who": "iri",
                     "text": "sala.zona_zero.dhora.2",
-                    "sound": "altaveu_iri"
+                    "sound": "altaveu_iri",
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "narrator",
@@ -9110,7 +9278,19 @@
               {
                 "who": "player",
                 "text": "dlg.bufo.segell.11",
-                "sound": "walkie"
+                "sound": "walkie",
+                "stage": [
+                  {
+                    "who": "player",
+                    "gest": "Walkie"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "vet",

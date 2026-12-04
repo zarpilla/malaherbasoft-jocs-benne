@@ -255,7 +255,13 @@
             {
               "who": "narrator",
               "text": "sala.zona_zero.crit.2",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ]
             },
             {
               "who": "narrator",
@@ -276,6 +282,12 @@
                 {
                   "who": "avia",
                   "face": "R"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
                 }
               ]
             },
@@ -402,12 +414,24 @@
             {
               "who": "narrator",
               "text": "sala.zona_zero.dhora.1",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ]
             },
             {
               "who": "iri",
               "text": "sala.zona_zero.dhora.2",
-              "sound": "altaveu_iri"
+              "sound": "altaveu_iri",
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "narrator",

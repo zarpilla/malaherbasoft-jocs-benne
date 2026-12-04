@@ -35,7 +35,19 @@
         {
           "who": "player",
           "text": "sala.campament_fades.intro.7",
-          "sound": "walkie"
+          "sound": "walkie",
+          "stage": [
+            {
+              "who": "player",
+              "gest": "Walkie"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "iri",
@@ -458,7 +470,19 @@
             {
               "who": "player",
               "text": "sala.campament_fades.empenta.12",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [
@@ -653,7 +677,19 @@
             {
               "who": "player",
               "text": "sala.campament_fades.empenta.12",
-              "sound": "walkie"
+              "sound": "walkie",
+              "stage": [
+                {
+                  "who": "player",
+                  "gest": "Walkie"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
             }
           ],
           "effects": [

@@ -178,7 +178,19 @@
         {
           "who": "player",
           "text": "dlg.bufo.segell.11",
-          "sound": "walkie"
+          "sound": "walkie",
+          "stage": [
+            {
+              "who": "player",
+              "gest": "Walkie"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "vet",
