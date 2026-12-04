@@ -389,6 +389,48 @@
       },
       "visible": false,
       "anchorY": "bottom"
+    },
+    {
+      "type": "image",
+      "id": "BotoEsq",
+      "x": 0,
+      "y": 0,
+      "tag": "RatoliEsq",
+      "backgroundAnchor": "top-left",
+      "visible": false,
+      "clickable": false,
+      "zIndex": 5,
+      "anchorY": "bottom"
+    },
+    {
+      "type": "image",
+      "id": "BotoDret",
+      "x": 0,
+      "y": 0,
+      "tag": "RatoliDret",
+      "backgroundAnchor": "top-left",
+      "visible": false,
+      "clickable": false,
+      "zIndex": 5,
+      "anchorY": "bottom"
+    },
+    {
+      "type": "text",
+      "id": "verbLinePista",
+      "x": 0,
+      "y": 0,
+      "text": "",
+      "font": "niunou-regular",
+      "fontSize": 8,
+      "color": "#7c8a85",
+      "align": "left",
+      "textOutline": {
+        "enabled": true,
+        "color": "#03060c",
+        "sides": "allSides"
+      },
+      "zIndex": 5,
+      "anchorY": "bottom"
     }
   ]
 }

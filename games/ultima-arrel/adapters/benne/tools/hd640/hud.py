@@ -355,6 +355,19 @@ def text_outline():
     return {'enabled': True, 'color': TEXT_OUTLINE, 'sides': 'allSides'}
 
 
+def _botons():
+    sys.path.insert(0, str(TOOLS.parents[4] / 'adapters/benne/tactil'))
+    import controls
+    return controls
+
+
+def _rgb(c):
+    """Un color, de '#rrggbb' (o ja RGB) a RGBA."""
+    if isinstance(c, str):
+        return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    return tuple(c) + ((255,) if len(c) == 3 else ())
+
+
 # ─── El HUD (`verbs`) ──────────────────────────────────────────────────────
 
 def build_hud():
@@ -380,6 +393,7 @@ def build_hud():
         (cara['iri'], 'CaraIri'), (cara['vet'], 'CaraVet'),
         (tauler(), 'Tauler'), (safata2(), 'Safata2'), (safata3(), 'Safata3'),
     ]
+    frames += _botons().frames_botons(_rgb(VERB_LINE), _rgb(TEXT_HOVER), _rgb(TEXT_OUTLINE))
     sheet_dir = GAME / 'assets/images/guis/verbs'
     write_sheet(sheet_dir, 'verbs', [(im, tag, (0, 0), im.size) for im, tag in frames])
 
@@ -454,6 +468,8 @@ def build_hud():
         {**button('downBtn3', (s3_fx1, s3_top), FLETXA_W, SLOT_H, 'DownBtn', {'hover': 'DownBtn-hover'}, visible=False),
          'anchorY': 'bottom'},
     ]
+    # els ratolinets de la frase («esquerre mira · dret obre», amb icones): compartits (tactil/controls.py)
+    controls += _botons().controls_botons(FONT, VERB_DIM, text_outline())
     # Pantalla adaptable (dissenyada a 288 d'alt): el que és a baix va enganxat a baix. En un monitor (360) la safata,
     # la frase i els botons queden a la franja de sota l'escena.
     for c in controls:

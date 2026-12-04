@@ -461,6 +461,48 @@
     "h": 44
    },
    "duration": 100
+  },
+  "verbs 22.aseprite": {
+   "frame": {
+    "x": 1049,
+    "y": 100,
+    "w": 9,
+    "h": 11
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 9,
+    "h": 11
+   },
+   "sourceSize": {
+    "w": 9,
+    "h": 11
+   },
+   "duration": 100
+  },
+  "verbs 23.aseprite": {
+   "frame": {
+    "x": 1058,
+    "y": 100,
+    "w": 9,
+    "h": 11
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 9,
+    "h": 11
+   },
+   "sourceSize": {
+    "w": 9,
+    "h": 11
+   },
+   "duration": 100
   }
  },
  "meta": {
@@ -625,6 +667,20 @@
     "name": "Safata3",
     "from": 21,
     "to": 21,
+    "direction": "forward",
+    "color": "#000000ff"
+   },
+   {
+    "name": "RatoliEsq",
+    "from": 22,
+    "to": 22,
+    "direction": "forward",
+    "color": "#000000ff"
+   },
+   {
+    "name": "RatoliDret",
+    "from": 23,
+    "to": 23,
     "direction": "forward",
     "color": "#000000ff"
    }
