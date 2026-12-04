@@ -436,10 +436,53 @@
               "who": "narrator",
               "text": "sala.coberta_proa.escotilla.17",
               "if": {
-                "not": {
-                  "inRoom": "coberta_proa",
-                  "who": "vet"
+                "all": [
+                  {
+                    "not": {
+                      "inRoom": "coberta_proa",
+                      "who": "vet"
+                    }
+                  },
+                  {
+                    "flag": "bastida_baixa",
+                    "is": false
+                  }
+                ]
+              },
+              "stage": [
+                {
+                  "who": "vet",
+                  "at": "porta",
+                  "visible": true
+                },
+                {
+                  "who": "vet",
+                  "walk": {
+                    "x": 296,
+                    "y": 230
+                  }
+                },
+                {
+                  "who": "vet",
+                  "face": "R"
                 }
+              ]
+            },
+            {
+              "who": "narrator",
+              "text": "sala.coberta_proa.escotilla.23",
+              "if": {
+                "all": [
+                  {
+                    "not": {
+                      "inRoom": "coberta_proa",
+                      "who": "vet"
+                    }
+                  },
+                  {
+                    "flag": "bastida_baixa"
+                  }
+                ]
               },
               "stage": [
                 {

@@ -740,7 +740,8 @@ Talla el cadenat. [SO: cisalla] Quan la mira:
 > IRI: ...Té una dent mellada. *(pausa)* Aquesta matinada, quan vaig tallar la brida, no la tenia.
 > IRI: La mateixa que va tallar el cable de la ràdio. És la cisalla del taller. Hi pot entrar tothom. *(pausa)* Tothom que estigués despert després de les quatre.
 
-La Vet arriba corrents per coberta: ha sentit la cisalla.
+La Vet arriba per coberta. En Bastida s'ha quedat a popa, fent i desfent el nus (si l'havia entretingut amb la lliçó;
+si en Bastida era a baix, només «La Vet arriba per coberta»). L'escotilla s'obre amb un gemec.
 
 Dins la caixa de cadenes, a les fosques, hi ha la **Juana**, amb una manta i un paper d'entrepà.
 
