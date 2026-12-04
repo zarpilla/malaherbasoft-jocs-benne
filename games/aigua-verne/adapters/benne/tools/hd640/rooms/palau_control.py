@@ -520,7 +520,8 @@ FRONT = [
     {'id': 'davant_tub', 'mask': _amo({'tub', 'camera'}), 'baseline': _p(TX, TZ - TR)[1], 'zIndex': 20,
      'props': ('camera_llum', 'flors_camera')},    # (el llum i les flors són a la càmera: per sobre de la capa;
                                                    # amb el mateix zIndex va per nom, i les flors tapen el llum)
-    {'id': 'davant_armari', 'mask': _amo({'armari', 'palanca'}), 'baseline': _p((ARM[0] + ARM[1]) / 2, ARM[2])[1], 'zIndex': 20},
+    {'id': 'davant_armari', 'mask': _amo({'armari', 'palanca'}), 'baseline': _p((ARM[0] + ARM[1]) / 2, ARM[2])[1], 'zIndex': 20,
+     'props': ('reserva_oberta',)},    # (la palanca oberta, per sobre de la tancada i amb la línia base de l'armari)
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
 ]
 

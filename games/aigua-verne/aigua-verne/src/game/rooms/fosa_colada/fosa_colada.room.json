@@ -1145,42 +1145,6 @@
       "baseline": 184
     },
     {
-      "id": "davant_canal",
-      "tag": "davant_canal",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_canal": {}
-      },
-      "zIndex": 24,
-      "baseline": 187
-    },
-    {
-      "id": "gresol_ple__davant_canal",
-      "tag": "gresol_ple__davant_canal",
-      "visible": false,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "gresol_ple__davant_canal": {}
-      },
-      "zIndex": 25,
-      "baseline": 187
-    },
-    {
-      "id": "gresol_ple_canal__davant_canal",
-      "tag": "gresol_ple_canal__davant_canal",
-      "visible": false,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "gresol_ple_canal__davant_canal": {}
-      },
-      "zIndex": 25,
-      "baseline": 187
-    },
-    {
       "id": "gresol_ple_canal__davant_caixes",
       "tag": "gresol_ple_canal__davant_caixes",
       "visible": false,
