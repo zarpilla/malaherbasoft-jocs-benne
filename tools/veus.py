@@ -16,8 +16,10 @@ al dia `npm run benne:sync`) i la configuració `game/audio/veus.json`:
       "variables": { "observacions": [0, 1, 2] },   // opcional: valors de les variables, per gravar-ne cada versió
       "etiqueta": { "narrator": "[central Catalan accent]" },   // opcional: etiqueta del v3 davant de cada línia d'una veu
       "tempo": { "narrator": 1.15 },   // opcional: accelera (o alenteix) les preses d'una veu amb ffmpeg, sense canviar-ne el to
-      "jugadora": { "bosc_obert": "vet", "walkie.e3": "vet" }   // opcional: qui juga a una sala compartida, a un
+      "jugadora": { "bosc_obert": "vet", "walkie.e3": "vet" },  // opcional: qui juga a una sala compartida, a un
                                                               // diàleg o a un node d'un diàleg (si no, es dedueix)
+      "fora_del_joc": ["pista.", "ui.pista."]   // opcional: claus (o començaments) gravades que es guarden aquí però
+                                                // `benne:sync` no copia al joc (també per idioma, a `idiomes`)
       // opcional: els altres idiomes (vegeu --idioma)
       "idiomes": { "en": { "validat": false, "language": "en", "voices": {}, "text": {}, "pronuncia": {} } }
     }

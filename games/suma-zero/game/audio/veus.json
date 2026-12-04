@@ -117,6 +117,7 @@
   "idiomes": {
     "en": {
       "validat": true,
+      "fora_del_joc": ["pista.", "ui.pista."],
       "language": "en",
       "voices": {
         "tomas": "OqK97prGmoQN3ndC5HTL",

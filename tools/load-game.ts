@@ -103,11 +103,31 @@ export function gameVoicesMode(dir = gameDir()): 'sempre' | 'url' | null {
   return actiu === true ? 'sempre' : actiu === 'url' ? 'url' : null;
 }
 
-/** Veus gravades de `game/audio/voice/` (les genera `npm run veus`): `<personatge de Benne><número>.mp3`. Amb `idioma`, les de `voice/<idioma>/`. */
+/**
+ * Veus gravades de `game/audio/voice/` (les genera `npm run veus`): `<personatge de Benne><número>.mp3`. Amb `idioma`, les de `voice/<idioma>/`.
+ * No hi entren les de `fora_del_joc` de veus.json (claus o començaments de clau; el de l'idioma, si en té, i si no el
+ * del joc): són gravades i es guarden, però no van al joc (les pistes de la Vet en anglès, a Suma Zero). La clau de
+ * cada fitxer es treu del `veus.lock.json` de la carpeta.
+ */
 export function gameVoiceFiles(dir = gameDir(), idioma = '') {
   const voice = join(dir, 'audio', 'voice', idioma);
   if (!existsSync(voice)) return [];
-  return readdirSync(voice).filter((f) => SOUND_EXTENSIONS.some((e) => f.endsWith(e))).map((f) => join(voice, f));
+  const fora = voicesForaDelJoc(dir, idioma);
+  return readdirSync(voice)
+    .filter((f) => SOUND_EXTENSIONS.some((e) => f.endsWith(e)) && !fora.has(f.replace(/\.[^.]+$/, '')))
+    .map((f) => join(voice, f));
+}
+
+/** Els fitxers (sense extensió) de `voice/<idioma>/` que no van al joc, segons `fora_del_joc` de veus.json. */
+function voicesForaDelJoc(dir: string, idioma: string): Set<string> {
+  const config = join(dir, 'audio', 'veus.json');
+  const lock = join(dir, 'audio', 'voice', idioma, 'veus.lock.json');
+  if (!existsSync(config) || !existsSync(lock)) return new Set();
+  const cfg = JSON.parse(readFileSync(config, 'utf8'));
+  const claus: string[] = (idioma ? cfg.idiomes?.[idioma]?.fora_del_joc : undefined) ?? cfg.fora_del_joc ?? [];
+  if (!claus.length) return new Set();
+  const entrades = Object.entries(JSON.parse(readFileSync(lock, 'utf8')) as Record<string, { key?: string }>);
+  return new Set(entrades.filter(([, e]) => e.key && claus.some((c) => e.key!.startsWith(c))).map(([stem]) => stem));
 }
 
 /** Noms dels sons (sense extensió), el que va al camp `sound` de les línies. */
