@@ -44,5 +44,9 @@
     "titol": "ui.controls.titol",
     "dacord": "ui.controls.dacord",
     "intercanviaText": "ui.controls.intercanvia"
+  },
+  "idiomes": {
+    "title": "ui.idioma.titol",
+    "back": "ui.menu.tornar"
   }
 }

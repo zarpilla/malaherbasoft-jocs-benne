@@ -67,8 +67,8 @@ voiceVolume.onChange((v: number) => {
   opcionsVeus.voiceVolume = v / 100
 })
 
-// Afegit per adapters/benne/idioma.ts: el selector d'idioma (el text del botó el posa narrative.ts, `pintaGuis`).
+// Afegit per adapters/benne/idioma.ts: el botó «Idioma», que obre la pantalla d'idiomes (el text el posa narrative.ts, `pintaGui`).
 import { idioma } from './settings-menu.ids'
-import { canviaIdioma } from '../../narrative/narrative'
+import { obreIdiomes } from '../../narrative/narrative'
 
-idioma.onClick(() => canviaIdioma())
+idioma.onClick(() => obreIdiomes('settings-menu'))

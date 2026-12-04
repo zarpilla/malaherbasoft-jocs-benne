@@ -1331,16 +1331,54 @@ export function setLanguage(locale: string) {
   applyLanguage();
 }
 
-/** El botó de la portada i d'Opcions: passa a l'idioma següent i el recorda. */
-export function canviaIdioma() {
-  const nou = idiomaSeguent();
-  recordaIdioma(nou);
-  setLanguage(nou);
+// ─── La pantalla d'idiomes (la fa adapters/benne/idioma.ts) ─────────────────
+
+type GuiMostrable = { show(): void; hide(): void };
+const guiMostrable = (id: string) => byId<WithId>(guis, id) as unknown as GuiMostrable | undefined;
+
+/** D'on s'ha obert la pantalla d'idiomes (la portada o Opcions): «Torna» hi torna. */
+let idiomesDes: string | null = null;
+
+/** El botó «Idioma» de la portada o d'Opcions: obre la pantalla d'idiomes (Opcions s'amaga mentrestant). */
+export function obreIdiomes(des: string) {
+  const pantalla = guiMostrable('idiomes');
+  if (!pantalla) return;
+  idiomesDes = des;
+  if (des === 'settings-menu') guiMostrable(des)?.hide();
+  pantalla.show();
 }
 
-function idiomaSeguent(): string {
-  const tots = content.manifest.locales;
-  return tots[(tots.indexOf(narrative.i18n.locale) + 1) % tots.length]!;
+/** «Torna» de la pantalla d'idiomes. */
+export function tancaIdiomes() {
+  guiMostrable('idiomes')?.hide();
+  if (idiomesDes === 'settings-menu') guiMostrable(idiomesDes)?.show();
+  idiomesDes = null;
+}
+
+/** Un botó de la pantalla d'idiomes: canvia a aquest idioma i el recorda. */
+export function triaIdioma(codi: string) {
+  if (!content.manifest.locales.includes(codi)) return;
+  if (codi !== narrative.i18n.locale) {
+    recordaIdioma(codi);
+    setLanguage(codi);
+  }
+  pintaIdiomes();
+}
+
+/** Un botó d'idioma (`idioma-<codi>`, i `idioma-<codi>-actual`, el mateix destacat): el codi, i si és el destacat. */
+export const botoIdioma = (id: string): [string, boolean] | null => {
+  const m = /^idioma-([a-z]+)(-actual)?$/.exec(id);
+  return m ? [m[1]!, !!m[2]] : null;
+};
+
+/** A la pantalla d'idiomes, l'idioma d'ara es veu destacat (el botó `-actual`) i els altres, normals. */
+export function pintaIdiomes() {
+  const pantalla = guiPerId('idiomes');
+  if (!pantalla) return;
+  for (const c of Object.values(pantalla.controls) as ({ id: string; visible: boolean } | undefined)[]) {
+    const b = c && botoIdioma(c.id);
+    if (b) c.visible = (b[0] === narrative.i18n.locale) === b[1];
+  }
 }
 
 /**
@@ -1367,7 +1405,10 @@ function pintaGui(id: string) {
   for (const c of Object.values(gui.controls)) {
     const key = c && perControl[c.id];
     if (key && (narrative.i18n.has(key) || narrative.i18n.has(key, narrative.i18n.defaultLocale))) c.text = narrative.t(key);
-    if (c?.id === 'idioma') c.text = locales[idiomaSeguent()]?.['ui.idioma.nom'] ?? idiomaSeguent();
+    // el botó que obre la pantalla d'idiomes, i a la pantalla, cada idioma amb el seu nom (en aquell idioma)
+    if (c?.id === 'idioma') c.text = narrative.t('ui.idioma.boto');
+    const b = c && botoIdioma(c.id);
+    if (c && b) c.text = locales[b[0]]?.['ui.idioma.nom'] ?? b[0];
   }
 }
 

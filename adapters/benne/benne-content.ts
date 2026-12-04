@@ -154,12 +154,14 @@ export function writeBenneContent(gameDir: string, content: GameContent, text: L
   filaVolumVeus(gameDir);  // després d'opcionsTactils, que esborra el que hi ha sota la seva marca
   if (addSwitchButton(gameDir)) report.needsArt.push('guis/verbs');
   if (content.manifest.cover && addCoverGui(gameDir, joc)) report.needsArt.push('guis/portada');
-  if (content.manifest.locales.length > 1) selectorIdioma(gameDir);  // després de la portada i d'Opcions
+  if (content.manifest.locales.length > 1) selectorIdioma(gameDir, content.manifest.locales);  // després de la portada i d'Opcions
   const guiTexts = structuredClone(GUI_TEXTS);
   // La interfície tàctil no té barra de verbs: la frase la posa el HUD (tactil/guis/verbs/hud.ts), que comença buida.
   if (joc.tactil) delete guiTexts.verbs;
   if (joc.tactil) for (const [gui, extra] of Object.entries(TACTIL_TEXTOS)) guiTexts[gui] = { ...guiTexts[gui], ...extra };
   for (const [gui, extra] of Object.entries(joc.textosGui ?? {})) guiTexts[gui] = { ...guiTexts[gui], ...extra };
+  // la pantalla d'idiomes (idioma.ts): el títol i «Torna», com a Opcions
+  guiTexts.idiomes = { title: 'ui.idioma.titol', back: guiTexts['settings-menu']?.back ?? 'ui.menu.tornar' };
   report.guiTexts = guiTexts;
   for (const [gui, controls] of Object.entries(guiTexts)) {
     const path = join(gameDir, 'guis', gui, `${gui}.gui.json`);

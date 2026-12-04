@@ -1,0 +1,215 @@
+{
+  "id": "idiomes",
+  "name": "Idiomes",
+  "description": "El selector d'idioma (adapters/benne/idioma.ts). [288]",
+  "visible": false,
+  "display": {
+    "aseprite": true
+  },
+  "modal": true,
+  "zIndex": 101,
+  "anchorY": "center",
+  "pauseGame": true,
+  "controls": [
+    {
+      "type": "nineSliceImage",
+      "id": "idiomes-BG",
+      "x": 131,
+      "y": 9,
+      "width": 379,
+      "height": 269,
+      "tag": "9-slice-BG",
+      "sliceNames": {
+        "topLeft": "TopLeft",
+        "topCenter": "TopMid",
+        "topRight": "TopRight",
+        "middleLeft": "MidLeft",
+        "center": "Mid",
+        "middleRight": "MidRight",
+        "bottomLeft": "BottomLeft",
+        "bottomCenter": "BottomMid",
+        "bottomRight": "BottomRight"
+      },
+      "zIndex": 101
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "x": 320,
+      "y": 25,
+      "text": "Idioma",
+      "font": "suma-negreta",
+      "fontSize": 8,
+      "color": "#4fd3bf",
+      "align": "center",
+      "zIndex": 102
+    },
+    {
+      "type": "button",
+      "id": "idioma-ca",
+      "x": 275,
+      "y": 109,
+      "width": 91,
+      "height": 27,
+      "backgroundAnchor": "top-left",
+      "text": "ca",
+      "font": "suma-regular",
+      "fontSize": 8,
+      "textColor": "#bfeee4",
+      "textAlign": "center",
+      "textOffsetX": 0,
+      "textOffsetY": -1,
+      "backgroundTag": "key-91x27",
+      "zIndex": 103,
+      "states": {
+        "hover": "key-91x27-hover",
+        "pressed": "key-91x27-pressed",
+        "disabled": "key-91x27-disabled"
+      },
+      "textColorStates": {
+        "hover": "#ff78d2",
+        "pressed": "#ff78d2",
+        "disabled": "#4a5670"
+      },
+      "textOutline": {
+        "enabled": true,
+        "color": "#03040a",
+        "sides": "bottomRight"
+      }
+    },
+    {
+      "type": "button",
+      "id": "idioma-ca-actual",
+      "x": 275,
+      "y": 109,
+      "width": 91,
+      "height": 27,
+      "backgroundAnchor": "top-left",
+      "text": "ca",
+      "font": "suma-regular",
+      "fontSize": 8,
+      "textColor": "#ff78d2",
+      "textAlign": "center",
+      "textOffsetX": 0,
+      "textOffsetY": -1,
+      "backgroundTag": "key-91x27",
+      "zIndex": 103,
+      "states": {
+        "hover": "key-91x27-hover",
+        "pressed": "key-91x27-pressed",
+        "disabled": "key-91x27-disabled"
+      },
+      "textColorStates": {
+        "hover": "#ff78d2",
+        "pressed": "#ff78d2",
+        "disabled": "#4a5670"
+      },
+      "textOutline": {
+        "enabled": true,
+        "color": "#03040a",
+        "sides": "bottomRight"
+      },
+      "visible": false
+    },
+    {
+      "type": "button",
+      "id": "idioma-en",
+      "x": 275,
+      "y": 144,
+      "width": 91,
+      "height": 27,
+      "backgroundAnchor": "top-left",
+      "text": "en",
+      "font": "suma-regular",
+      "fontSize": 8,
+      "textColor": "#bfeee4",
+      "textAlign": "center",
+      "textOffsetX": 0,
+      "textOffsetY": -1,
+      "backgroundTag": "key-91x27",
+      "zIndex": 103,
+      "states": {
+        "hover": "key-91x27-hover",
+        "pressed": "key-91x27-pressed",
+        "disabled": "key-91x27-disabled"
+      },
+      "textColorStates": {
+        "hover": "#ff78d2",
+        "pressed": "#ff78d2",
+        "disabled": "#4a5670"
+      },
+      "textOutline": {
+        "enabled": true,
+        "color": "#03040a",
+        "sides": "bottomRight"
+      }
+    },
+    {
+      "type": "button",
+      "id": "idioma-en-actual",
+      "x": 275,
+      "y": 144,
+      "width": 91,
+      "height": 27,
+      "backgroundAnchor": "top-left",
+      "text": "en",
+      "font": "suma-regular",
+      "fontSize": 8,
+      "textColor": "#ff78d2",
+      "textAlign": "center",
+      "textOffsetX": 0,
+      "textOffsetY": -1,
+      "backgroundTag": "key-91x27",
+      "zIndex": 103,
+      "states": {
+        "hover": "key-91x27-hover",
+        "pressed": "key-91x27-pressed",
+        "disabled": "key-91x27-disabled"
+      },
+      "textColorStates": {
+        "hover": "#ff78d2",
+        "pressed": "#ff78d2",
+        "disabled": "#4a5670"
+      },
+      "textOutline": {
+        "enabled": true,
+        "color": "#03040a",
+        "sides": "bottomRight"
+      },
+      "visible": false
+    },
+    {
+      "type": "button",
+      "id": "back",
+      "x": 394,
+      "y": 233,
+      "width": 91,
+      "height": 27,
+      "backgroundAnchor": "top-left",
+      "text": "Torna",
+      "font": "suma-regular",
+      "fontSize": 8,
+      "textColor": "#bfeee4",
+      "textAlign": "center",
+      "textOffsetX": 0,
+      "textOffsetY": -1,
+      "backgroundTag": "key-91x27",
+      "zIndex": 103,
+      "states": {
+        "hover": "key-91x27-hover",
+        "pressed": "key-91x27-pressed",
+        "disabled": "key-91x27-disabled"
+      },
+      "textColorStates": {
+        "hover": "#ff78d2",
+        "pressed": "#ff78d2",
+        "disabled": "#4a5670"
+      },
+      "textOutline": {
+        "enabled": true,
+        "color": "#03040a",
+        "sides": "bottomRight"
+      }
+    }
+  ]
+}
