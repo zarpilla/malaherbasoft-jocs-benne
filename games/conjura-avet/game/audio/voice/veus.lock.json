@@ -205,7 +205,7 @@
   "who": "ermessenda"
  },
  "ermessenda1462838557": {
-  "hash": "3f2fc4a88f6232ba",
+  "hash": "3d1f9ea824ecfded",
   "key": "dlg.ermessenda.4",
   "who": "ermessenda"
  },
@@ -365,13 +365,18 @@
   "who": "gueraula"
  },
  "gueraula192976740": {
-  "hash": "d68cae3e03148f5e",
+  "hash": "7046871e2e379fd0",
   "key": "dlg.gueraula.19b",
   "who": "gueraula"
  },
  "gueraula1975267854": {
   "hash": "48cb0861326e40fa",
   "key": "dlg.ingilberga.19",
+  "who": "gueraula"
+ },
+ "gueraula2005358126": {
+  "hash": "5a307e9dc5818c46",
+  "key": "sala.claustre.4c",
   "who": "gueraula"
  },
  "gueraula201469270": {
@@ -450,7 +455,7 @@
   "who": "gueraula"
  },
  "gueraula335690222": {
-  "hash": "a87a254af440faea",
+  "hash": "0ccb6f253357ff8c",
   "key": "dlg.gueraula.19",
   "who": "gueraula"
  },
@@ -524,6 +529,16 @@
   "key": "sala.claustre.22b",
   "who": "ingilberga"
  },
+ "ingilberga1784131923": {
+  "hash": "10be2fa8e6683a43",
+  "key": "dlg.ingilberga.p1",
+  "who": "ingilberga"
+ },
+ "ingilberga1800909542": {
+  "hash": "89b6ee5d0a012aa6",
+  "key": "dlg.ingilberga.p2",
+  "who": "ingilberga"
+ },
  "ingilberga1807491664": {
   "hash": "e68a9354034357a8",
   "key": "dlg.ingilberga.13",
@@ -532,6 +547,11 @@
  "ingilberga1824269283": {
   "hash": "35398e3396f32ef4",
   "key": "dlg.ingilberga.12",
+  "who": "ingilberga"
+ },
+ "ingilberga1834464780": {
+  "hash": "9a16bfb0da97028c",
+  "key": "dlg.ingilberga.p4",
   "who": "ingilberga"
  },
  "ingilberga1841046902": {
@@ -544,14 +564,29 @@
   "key": "dlg.ingilberga.10",
   "who": "ingilberga"
  },
+ "ingilberga1868020018": {
+  "hash": "65422800f223a123",
+  "key": "dlg.ingilberga.p6",
+  "who": "ingilberga"
+ },
  "ingilberga1874602140": {
   "hash": "dc88d76ce04c2c34",
   "key": "dlg.ingilberga.17",
   "who": "ingilberga"
  },
+ "ingilberga1884797637": {
+  "hash": "6a7d7aa13575116b",
+  "key": "dlg.ingilberga.p7",
+  "who": "ingilberga"
+ },
  "ingilberga1891379759": {
   "hash": "b111f33b633685ee",
   "key": "dlg.ingilberga.16",
+  "who": "ingilberga"
+ },
+ "ingilberga1901575256": {
+  "hash": "7401c510b7d2c8e2",
+  "key": "dlg.ingilberga.p8",
   "who": "ingilberga"
  },
  "ingilberga1908157378": {
@@ -575,13 +610,18 @@
   "who": "ingilberga"
  },
  "ingilberga1975414949": {
-  "hash": "2a1d74b91a4c0d94",
+  "hash": "532d33e5f52eac6f",
   "key": "dlg.ingilberga.21",
   "who": "ingilberga"
  },
  "ingilberga1992045473": {
   "hash": "b2703ef0b941128e",
   "key": "dlg.ingilberga.18",
+  "who": "ingilberga"
+ },
+ "ingilberga2022135745": {
+  "hash": "975e22357b5b00fa",
+  "key": "sala.claustre.4b",
   "who": "ingilberga"
  },
  "ingilberga2201770016": {
@@ -662,6 +702,11 @@
  "ingilberga3673292035": {
   "hash": "d7bbf9af3f1bcefd",
   "key": "sala.epileg.36",
+  "who": "ingilberga"
+ },
+ "ingilberga3811870682": {
+  "hash": "b2a7e03502522165",
+  "key": "dlg.ingilberga.17b",
   "who": "ingilberga"
  },
  "iri1053670672": {
@@ -3994,6 +4039,11 @@
   "key": "sala.mur_avet.34",
   "who": "ramon"
  },
+ "ramon2077699440": {
+  "hash": "a7954978b7277a85",
+  "key": "dlg.pare_reixa.4",
+  "who": "ramon"
+ },
  "ramon2161587535": {
   "hash": "c47ba31d60c7aa72",
   "key": "dlg.pare_reixa.1",
@@ -4044,13 +4094,18 @@
   "key": "sala.epileg.38",
   "who": "ramon"
  },
+ "sanca1431196475": {
+  "hash": "dcdc15f7dea82e3e",
+  "key": "dlg.sanca.12b",
+  "who": "sanca"
+ },
  "sanca1568409449": {
   "hash": "83aa7a4794b5e143",
   "key": "dlg.sanca.18",
   "who": "sanca"
  },
  "sanca1669075163": {
-  "hash": "d21d717371b98f99",
+  "hash": "9a65caf112f0ab7c",
   "key": "dlg.sanca.12",
   "who": "sanca"
  },
@@ -4162,6 +4217,11 @@
  "sunifred1035501506": {
   "hash": "789dceff8087a40d",
   "key": "sala.cuina.2",
+  "who": "sunifred"
+ },
+ "sunifred222518327": {
+  "hash": "35487774bd62ef2b",
+  "key": "sala.mur_avet.serra_sunifred.2",
   "who": "sunifred"
  },
  "sunifred2404087182": {
