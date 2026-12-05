@@ -91,7 +91,11 @@ function match<T>(word: string, list: T[], keys: (x: T) => string[]): T | undefi
 }
 
 function findThing(word: string) {
-  // una cosa de la sala o, si no, l'altra protagonista quan és a la mateixa sala (es pot mirar i parlar-hi)
+  // una cosa de la sala o, si no, l'altra protagonista quan és a la mateixa sala (es pot mirar i parlar-hi).
+  // L'altra pel nom exacte va primer: «Vet» no ha de caure a «l'avet» per una coincidència parcial.
+  const w = word.toLowerCase();
+  const altra = altraAqui().find((id) => id === w || n.characterName(id).toLowerCase() === w);
+  if (altra) return altra;
   return match(word, visibleThings(), ([id, h]) => [id, h.name ? n.t(h.name) : id])?.[0]
     ?? match(word, altraAqui(), (id) => [id, n.characterName(id)]);
 }
