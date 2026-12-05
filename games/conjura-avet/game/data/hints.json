@@ -1253,7 +1253,7 @@
     ]
   },
   "i_foc": {
-    "priority": 5,
+    "priority": 6,
     "when": {
       "all": [
         {
@@ -1474,6 +1474,9 @@
             "hasItem": "caparros",
             "who": "iri"
           }
+        },
+        {
+          "flag": "bagul_obert"
         }
       ]
     },

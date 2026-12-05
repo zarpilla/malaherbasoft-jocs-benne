@@ -102,7 +102,10 @@
           "id": "tint",
           "text": "dlg.gueraula.opt.tint",
           "once": true,
-          "next": "tint"
+          "next": "tint",
+          "if": {
+            "flag": "bagul_obert"
+          }
         },
         {
           "id": "dormir",

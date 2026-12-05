@@ -295,6 +295,43 @@
             "giveItem": "pot_segellat"
           }
         ]
+      },
+      {
+        "verb": "use",
+        "item": "pegot",
+        "lines": [
+          {
+            "who": "player",
+            "text": "obj.combo.segellar.1",
+            "stage": [
+              {
+                "who": "player",
+                "face": "L"
+              },
+              {
+                "who": "player",
+                "gest": "Feina"
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "player",
+                "gest": null
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "takeItem": "pegot"
+          },
+          {
+            "takeItem": "pot_cartes"
+          },
+          {
+            "giveItem": "pot_segellat"
+          }
+        ]
       }
     ]
   },

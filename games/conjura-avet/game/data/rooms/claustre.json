@@ -45,6 +45,22 @@
         {
           "who": "ingilberga",
           "text": "sala.claustre.4"
+        },
+        {
+          "who": "ingilberga",
+          "text": "sala.claustre.4b",
+          "if": {
+            "flag": "corranda_sentida",
+            "is": false
+          }
+        },
+        {
+          "who": "gueraula",
+          "text": "sala.claustre.4c",
+          "if": {
+            "flag": "corranda_sentida",
+            "is": false
+          }
         }
       ]
     },

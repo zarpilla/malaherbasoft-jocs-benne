@@ -50,7 +50,8 @@
         {
           "id": "adeu",
           "text": "dlg.pare_reixa.opt.adeu",
-          "end": true
+          "end": true,
+          "next": "adeu"
         }
       ]
     },
@@ -103,6 +104,30 @@
         }
       ],
       "goto": "m"
+    },
+    "adeu": {
+      "lines": [
+        {
+          "who": "ramon",
+          "text": "dlg.pare_reixa.4",
+          "stage": [
+            {
+              "who": "player",
+              "face": "L"
+            },
+            {
+              "who": "player",
+              "gest": "Ajup"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -14,6 +14,10 @@ options.m1__ordre.onChoose(() => {
   chooseNarrativeOption('ingilberga', dialog, 'm1', 'ordre')
 })
 
+options.m1__proves.onChoose(() => {
+  chooseNarrativeOption('ingilberga', dialog, 'm1', 'proves')
+})
+
 options.m1__arxiu.onChoose(() => {
   chooseNarrativeOption('ingilberga', dialog, 'm1', 'arxiu')
 })

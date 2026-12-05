@@ -61,6 +61,36 @@
           "next": "ordre"
         },
         {
+          "id": "proves",
+          "text": "dlg.ingilberga.opt.proves",
+          "if": {
+            "all": [
+              {
+                "flag": "pare_detingut"
+              },
+              {
+                "flag": "segell_emma_vist",
+                "is": false
+              },
+              {
+                "any": [
+                  {
+                    "flag": "queixa_copiada"
+                  },
+                  {
+                    "flag": "ordre_llegida"
+                  },
+                  {
+                    "hasItem": "serra",
+                    "who": "vet"
+                  }
+                ]
+              }
+            ]
+          },
+          "next": "proves"
+        },
+        {
           "id": "arxiu",
           "text": "dlg.ingilberga.opt.arxiu",
           "if": {
@@ -464,6 +494,10 @@
         },
         {
           "who": "ingilberga",
+          "text": "dlg.ingilberga.17b"
+        },
+        {
+          "who": "ingilberga",
           "text": "dlg.ingilberga.18"
         },
         {
@@ -578,6 +612,88 @@
           "end": true
         }
       ]
+    },
+    "proves": {
+      "lines": [
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.p1"
+        },
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.p2"
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ingilberga.p3",
+          "if": {
+            "all": [
+              {
+                "flag": "cera_agafada"
+              },
+              {
+                "flag": "cera_neta",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.p4",
+          "if": {
+            "all": [
+              {
+                "flag": "cera_agafada"
+              },
+              {
+                "flag": "cera_neta",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ingilberga.p5",
+          "if": {
+            "flag": "cera_neta"
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.p6",
+          "if": {
+            "flag": "cera_neta"
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.p7",
+          "if": {
+            "flag": "cera_agafada",
+            "is": false
+          },
+          "effects": [
+            {
+              "setFlag": "pla_segell"
+            }
+          ]
+        },
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.p8",
+          "if": {
+            "flag": "cera_agafada"
+          },
+          "effects": [
+            {
+              "setFlag": "pla_segell"
+            }
+          ]
+        }
+      ],
+      "goto": "m1"
     }
   }
 }

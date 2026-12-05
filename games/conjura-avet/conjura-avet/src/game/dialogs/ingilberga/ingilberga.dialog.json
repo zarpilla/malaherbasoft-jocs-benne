@@ -17,6 +17,13 @@
       "say": false
     },
     {
+      "id": "m1__proves",
+      "scriptName": "m1__proves",
+      "text": "Tenim proves que és un engany.",
+      "enabled": false,
+      "say": false
+    },
+    {
       "id": "m1__arxiu",
       "scriptName": "m1__arxiu",
       "text": "Algú s'ha endut un document de sota l'avet. On el pot tenir?",

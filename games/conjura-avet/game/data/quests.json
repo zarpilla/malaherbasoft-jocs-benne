@@ -45,6 +45,23 @@
         }
       },
       {
+        "id": "segell",
+        "text": "mis.acte1.obj.segell",
+        "completeWhen": {
+          "flag": "segell_emma_vist"
+        },
+        "showWhen": {
+          "any": [
+            {
+              "flag": "pla_segell"
+            },
+            {
+              "flag": "segell_emma_vist"
+            }
+          ]
+        }
+      },
+      {
         "id": "abadessa",
         "text": "mis.acte1.obj.abadessa",
         "completeWhen": {

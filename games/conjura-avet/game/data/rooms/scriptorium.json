@@ -79,6 +79,29 @@
           ]
         },
         {
+          "verb": "use",
+          "item": "tauleta",
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 4
+              },
+              {
+                "flag": "canonges_fora",
+                "is": false
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.scriptorium.5b"
+            }
+          ]
+        },
+        {
           "verb": [
             "pickUp",
             "use"

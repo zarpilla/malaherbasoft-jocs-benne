@@ -72,7 +72,11 @@
           "id": "pare",
           "text": "dlg.bonfill.opt.pare",
           "once": true,
-          "next": "pare"
+          "next": "pare",
+          "if": {
+            "flag": "pare_detingut",
+            "is": false
+          }
         },
         {
           "id": "adeu",

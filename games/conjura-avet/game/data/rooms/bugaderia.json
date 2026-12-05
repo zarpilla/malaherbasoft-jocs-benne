@@ -693,6 +693,20 @@
         },
         {
           "verb": "use",
+          "item": "carbo",
+          "if": {
+            "flag": "foc_ences",
+            "is": false
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.bugaderia.30"
+            }
+          ]
+        },
+        {
+          "verb": "use",
           "item": "*",
           "if": {
             "flag": "foc_ences"

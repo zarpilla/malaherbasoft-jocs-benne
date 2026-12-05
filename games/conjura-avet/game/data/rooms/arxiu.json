@@ -196,6 +196,26 @@
         {
           "verb": "look",
           "if": {
+            "all": [
+              {
+                "flag": "contrapes_despenjat"
+              },
+              {
+                "flag": "doble_fons_obert",
+                "is": false
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.arxiu.11b"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
             "flag": "doble_fons_obert",
             "is": false
           },

@@ -298,6 +298,36 @@
         {
           "verb": "look",
           "if": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "var": "fase",
+                    "op": "==",
+                    "value": 0
+                  },
+                  {
+                    "var": "fase",
+                    "op": "==",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "flag": "tall_vist"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.17b"
+            }
+          ]
+        },
+        {
+          "verb": "look",
+          "if": {
             "any": [
               {
                 "var": "fase",
@@ -1133,7 +1163,31 @@
           }
         ]
       },
-      "interactions": []
+      "interactions": [
+        {
+          "verb": "give",
+          "item": "serra",
+          "if": {
+            "var": "fase",
+            "op": "==",
+            "value": 1
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.serra_sunifred.1"
+            },
+            {
+              "who": "sunifred",
+              "text": "sala.mur_avet.serra_sunifred.2"
+            },
+            {
+              "who": "player",
+              "text": "sala.mur_avet.serra_sunifred.3"
+            }
+          ]
+        }
+      ]
     },
     "ramon": {
       "visibleIf": {

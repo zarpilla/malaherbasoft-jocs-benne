@@ -105,10 +105,11 @@ export function ordres(p: Jugador, n: Narrative) {
   p.do('pickUp', 'mel');
   p.do('pickUp', 'llar');
   p.use('carbo', item('mel'));
+  // El caparrós, encara no: ningú no sap que els hàbits són blancs.
   p.do('pickUp', 'atramentum');
+  expect(n.world.hasItem('caparros')).toBe(false);
   p.do('pickUp', 'cardo');
   p.do('walkTo', 'porta');
-  p.do('give', 'iri', 'caparros');
   // L'Iri: el bagul, les tisores i la tina, en desordre.
   canvia('iri');
   p.do('give', 'vet', 'pot_resina');
@@ -118,6 +119,15 @@ export function ordres(p: Jugador, n: Narrative) {
   p.use('tuniques', 'tina');
   expect(n.flag('habits_tenyits')).toBe(false);
   p.use('clofolles', 'tina');
+  p.do('walkTo', 'porta');
+  // Ara que se sap que són blancs, la Vet va a buscar el caparrós.
+  canvia('vet');
+  p.do('walkTo', 'porta_apotecaria');
+  p.do('pickUp', 'atramentum');
+  p.do('walkTo', 'porta');
+  p.do('give', 'iri', 'caparros');
+  canvia('iri');
+  p.do('walkTo', 'porta_bugaderia');
   p.use('caparros', 'tina');
   p.do('pickUp', 'llenya_alzina');
   p.use('alzina', 'fogo');
