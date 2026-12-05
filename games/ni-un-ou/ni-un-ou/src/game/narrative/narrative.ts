@@ -993,7 +993,10 @@ export function applyStageNow(cue: StageCue) {
     if (cue.visible !== undefined && !(cue.visible === false && cue.fade)) {
       for (const layer of linkedLayers(room, cue.prop)) layer.visible = cue.visible;
     }
-    if (typeof cue.anim === 'string' && prop.animation !== cue.anim) prop.animation = cue.anim;
+    if (typeof cue.anim === 'string') {
+      const anim = localizedTag(room, cue.prop, cue.anim);
+      if (prop.animation !== anim) prop.animation = anim;
+    }
     return;
   }
   if (cue.who === undefined) return;
@@ -1106,7 +1109,8 @@ export function resetStageAnims(room: string) {
     if (!thing) continue;
     const prop = new PropHandle(toBenne('rooms', room), id);
     const base = thing.tag ?? id;
-    if (prop.animation !== base) prop.animation = base;
+    const anim = localizedTag(room, id, base);
+    if (prop.animation !== anim) prop.animation = anim;
   }
 }
 
@@ -1497,6 +1501,17 @@ export function applyLocalizedArt() {
     const tag = `${base}_${narrative.i18n.locale}`;
     if (prop) prop.animation = animacions.includes(tag) ? tag : base;
   }
+}
+
+/**
+ * L'etiqueta `tag` d'un prop de la sala en l'idioma triat: `<tag>_<idioma>` si l'art en té la variant (el text pintat
+ * en anglès d'Aigua Verne, també en les animacions que posen les indicacions d'escena), si no la mateixa.
+ */
+export function localizedTag(room: string, propId: string, tag: string): string {
+  const file = roomFiles.find((r) => r.id === toBenne('rooms', room));
+  const p = (file?.props ?? []).find((x) => (x as { id: string }).id === propId) as { animations?: object } | undefined;
+  const local = `${tag}_${narrative.i18n.locale}`;
+  return p && Object.keys(p.animations ?? {}).includes(local) ? local : tag;
 }
 
 if (content.manifest.locales.length > 1) {
