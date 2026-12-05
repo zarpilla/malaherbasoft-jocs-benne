@@ -113,7 +113,8 @@
         "x": 113,
         "y": 184
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "cartell",
@@ -210,7 +211,8 @@
         "x": 319,
         "y": 103
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "porta_memoria",
@@ -243,7 +245,8 @@
         "x": 404,
         "y": 175
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "contenidor",

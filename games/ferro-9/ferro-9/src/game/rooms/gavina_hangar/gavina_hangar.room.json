@@ -115,7 +115,8 @@
         "x": 165,
         "y": 161
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "comporta",
@@ -276,7 +277,8 @@
         "x": 215,
         "y": 162
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "sortida_conducte",
@@ -309,7 +311,8 @@
         "x": 159,
         "y": 222
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "manega",

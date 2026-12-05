@@ -243,6 +243,7 @@ export function writeBenneContent(gameDir: string, content: GameContent, text: L
     const path = join(gameDir, 'rooms', id, `${id}.room.json`);
     if (!existsSync(path)) {
       const { room: benneRoom, request } = layoutRoom(id, room, content, t, joc);
+      if (!joc.tactil) marcaSortides(benneRoom, room);
       writeJson(path, benneRoom);
       writeJson(join(requestsDir(gameDir), 'rooms', `${id}.json`), request);
       report.created.push(`rooms/${id}`);
@@ -294,6 +295,7 @@ export function writeBenneContent(gameDir: string, content: GameContent, text: L
         spawns.push(c);
         report.created.push(`rooms/${id}: ${String(c.definition).split('/')[0]}`);
       }
+      if (!joc.tactil) marcaSortides(benneRoom, room);
       writeJson(path, benneRoom);
       for (const w of coveredProps(benneRoom)) console.warn(`⚠ rooms/${id}: ${w}`);
       for (const w of puntsSobreCapes(benneRoom)) console.warn(`⚠ rooms/${id}: ${w}`);
@@ -652,6 +654,21 @@ function voicesIn(room: RoomDef, content: GameContent, joc: JocBenne): string[] 
   return [...who].filter((w) =>
     content.characters[w] && !(w in room.hotspots) && !room.protagonists?.includes(w)
     && (joc.veusProtagonistes ? w !== room.protagonist : !protagonists.includes(w)));
+}
+
+/**
+ * Amb la barra de verbs (Ferro-9), el clic esquerre és «Camina cap a», i el motor només hi camina, sense passar pel
+ * joc. A les sortides (alguna interacció amb `walkTo` porta a una altra sala), `walkVerb: "walkTo"` fa que el clic
+ * arribi al joc com a «Ves a»: hi camina i hi passa, com als jocs tàctils, i un doble clic hi passa de seguida
+ * (tasca 299, `dobleClicASortida` a runtime/narrative.script.ts). Una porta tancada respon el que digui el JSON.
+ */
+function marcaSortides(benneRoom: Json, room: RoomDef) {
+  for (const thing of [...((benneRoom.hotspots as Json[]) ?? []), ...((benneRoom.props as Json[]) ?? [])]) {
+    const def = room.hotspots[String(thing.id)];
+    const sortida = (def?.interactions ?? []).some((i) => i.goTo && [i.verb].flat().includes('walkTo'));
+    if (sortida) thing.walkVerb = 'walkTo';
+    else if (thing.walkVerb === 'walkTo') delete thing.walkVerb;
+  }
 }
 
 function layoutRoom(id: string, room: RoomDef, content: GameContent, t: (k?: string, d?: string) => string, joc: JocBenne) {

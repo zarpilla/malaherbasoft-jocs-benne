@@ -163,7 +163,8 @@
         "x": 95,
         "y": 142
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "palanca",
@@ -259,7 +260,8 @@
       "lookAtPoint": {
         "x": 451,
         "y": 151
-      }
+      },
+      "walkVerb": "walkTo"
     },
     {
       "id": "consola",

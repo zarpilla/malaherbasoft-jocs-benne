@@ -135,7 +135,8 @@
         "x": 181,
         "y": 146
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "panell",
@@ -296,7 +297,8 @@
         "x": 228,
         "y": 143
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     }
   ],
   "points": [],

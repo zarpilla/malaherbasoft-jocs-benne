@@ -121,7 +121,8 @@
         "x": 89,
         "y": 158
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "calaix",

@@ -137,7 +137,8 @@
         "x": 161,
         "y": 163
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "holograma",

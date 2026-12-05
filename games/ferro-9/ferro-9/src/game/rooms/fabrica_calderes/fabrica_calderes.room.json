@@ -129,7 +129,8 @@
         "x": 98,
         "y": 137
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "porta_cambra",
@@ -162,7 +163,8 @@
         "x": 445,
         "y": 140
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "tauler",
@@ -259,7 +261,8 @@
         "x": 305,
         "y": 115
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "caldera",

@@ -796,6 +796,28 @@ const OFFSTAGE_Y = 0.24;
  */
 const offstagePoints = (mapping as unknown as { offstage?: Record<string, Record<string, Point & { nom?: boolean }>> }).offstage ?? {};
 
+/**
+ * Quant es mouen, a una sala concreta, les línies de qui parla a la vista (`subtitols` al mapping.json del joc: sala →
+ * desplaçament en píxels de pantalla, `y` negativa per pujar-les): on el text, damunt del cap, cauria sobre un rètol
+ * que no el deixa llegir (el del preu al pati d'Aigua Verne, tasca 849). No toca les línies de qui no es veu.
+ */
+const speechOffsets = (mapping as unknown as { subtitols?: Record<string, Partial<Point> | string> }).subtitols ?? {};
+
+/**
+ * En entrar a una sala: el desplaçament de `subtitols` d'aquesta sala a tots els personatges, o cap si no en té.
+ * (Benne el desa a la partida: per això es torna a posar, o a treure, a cada sala.)
+ */
+export function applyRoomSpeechOffset(room: string) {
+  const vol = speechOffsets[room];
+  const offset = vol && typeof vol === 'object' ? { x: vol.x ?? 0, y: vol.y ?? 0 } : null;
+  for (const id of Object.keys(content.characters)) {
+    const handle = benneCharacter(id) as unknown as { speechOffset: Point | null } | undefined;
+    if (!handle) continue;
+    const ara = handle.speechOffset;
+    if (offset ? !ara || ara.x !== offset.x || ara.y !== offset.y : ara) handle.speechOffset = offset;
+  }
+}
+
 /** Les capes de l'art lligades a la cosa `id` d'una sala (props `<id>__<capa>`): es mostren i s'amaguen amb ella. */
 function linkedLayers(room: string, id: string): PropHandle[] {
   const file = roomFiles.find((r) => r.id === toBenne('rooms', room));
@@ -971,7 +993,10 @@ export function applyStageNow(cue: StageCue) {
     if (cue.visible !== undefined && !(cue.visible === false && cue.fade)) {
       for (const layer of linkedLayers(room, cue.prop)) layer.visible = cue.visible;
     }
-    if (typeof cue.anim === 'string' && prop.animation !== cue.anim) prop.animation = cue.anim;
+    if (typeof cue.anim === 'string') {
+      const anim = localizedTag(room, cue.prop, cue.anim);
+      if (prop.animation !== anim) prop.animation = anim;
+    }
     return;
   }
   if (cue.who === undefined) return;
@@ -1084,7 +1109,8 @@ export function resetStageAnims(room: string) {
     if (!thing) continue;
     const prop = new PropHandle(toBenne('rooms', room), id);
     const base = thing.tag ?? id;
-    if (prop.animation !== base) prop.animation = base;
+    const anim = localizedTag(room, id, base);
+    if (prop.animation !== anim) prop.animation = anim;
   }
 }
 
@@ -1475,6 +1501,17 @@ export function applyLocalizedArt() {
     const tag = `${base}_${narrative.i18n.locale}`;
     if (prop) prop.animation = animacions.includes(tag) ? tag : base;
   }
+}
+
+/**
+ * L'etiqueta `tag` d'un prop de la sala en l'idioma triat: `<tag>_<idioma>` si l'art en té la variant (el text pintat
+ * en anglès d'Aigua Verne, també en les animacions que posen les indicacions d'escena), si no la mateixa.
+ */
+export function localizedTag(room: string, propId: string, tag: string): string {
+  const file = roomFiles.find((r) => r.id === toBenne('rooms', room));
+  const p = (file?.props ?? []).find((x) => (x as { id: string }).id === propId) as { animations?: object } | undefined;
+  const local = `${tag}_${narrative.i18n.locale}`;
+  return p && Object.keys(p.animations ?? {}).includes(local) ? local : tag;
 }
 
 if (content.manifest.locales.length > 1) {

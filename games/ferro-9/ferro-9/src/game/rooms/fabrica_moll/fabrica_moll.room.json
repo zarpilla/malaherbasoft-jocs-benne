@@ -163,7 +163,8 @@
         "x": 168,
         "y": 148
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "trapa",
@@ -291,7 +292,8 @@
       "lookAtPoint": {
         "x": 332,
         "y": 114
-      }
+      },
+      "walkVerb": "walkTo"
     },
     {
       "id": "pilar",
@@ -712,7 +714,7 @@
         "y": 104,
         "radius": 200,
         "color": "#ff8a3c",
-        "intensity": 1.0
+        "intensity": 1
       },
       {
         "x": 513,

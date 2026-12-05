@@ -167,7 +167,8 @@
         "x": 97,
         "y": 157
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "prestatges",
@@ -232,7 +233,8 @@
         "x": 142,
         "y": 141
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "taquilla",

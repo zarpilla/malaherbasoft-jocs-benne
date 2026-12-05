@@ -131,7 +131,8 @@
         "x": 182,
         "y": 146
       },
-      "defaultVerb": "open"
+      "defaultVerb": "open",
+      "walkVerb": "walkTo"
     },
     {
       "id": "expedient_iri",
