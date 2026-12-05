@@ -3574,11 +3574,6 @@
   "key": "sala.granja_graner.tractor.11",
   "who": "iri"
  },
- "iri3533409804": {
-  "hash": "3ce0b23d8fdfce2f",
-  "key": "sala.granja_casa.videotelefon.2",
-  "who": "iri"
- },
  "iri3534814520": {
   "hash": "fd82d56d7a1fbc87",
   "key": "mosca.envia.carta_juana.iri",
@@ -6037,6 +6032,11 @@
  "narrator3529876444": {
   "hash": "ad6e97e49fb09c66",
   "key": "dlg.mapa.aqua.1",
+  "who": "narrator"
+ },
+ "narrator3533409804": {
+  "hash": "5af9a71bc62e3232",
+  "key": "sala.granja_casa.videotelefon.2",
   "who": "narrator"
  },
  "narrator3538080196": {
