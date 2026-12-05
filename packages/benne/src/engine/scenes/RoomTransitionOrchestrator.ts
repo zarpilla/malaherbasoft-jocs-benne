@@ -58,6 +58,33 @@ export class RoomTransitionOrchestrator {
     return this.hooks;
   }
 
+  /** Transitions queued on {@link transitionChain} that have not finished yet. */
+  private queuedTransitions = 0;
+
+  /**
+   * True while a room change is queued, deferred or running. `isRoomTransitionInProgress` only covers a change once
+   * its body has started: a `goTo` made while the boot room is still being entered (its enter can wait for the first
+   * tap to wake the audio) waits in {@link deferredReentrantChange} without it. Whatever rebuilds the room from a
+   * snapshot (the adaptive resize when a phone turns) must wait for this, or it reloads the room being left on top of
+   * the change.
+   */
+  isBusy(): boolean {
+    return this.deferredReentrantChange !== null || this.queuedTransitions > 0;
+  }
+
+  private chain(what: string, run: () => Promise<void>): void {
+    this.queuedTransitions++;
+    this.transitionChain = this.transitionChain
+      .then(run)
+      .catch((err) => {
+        console.error(`[Benne] ${what} failed:`, err);
+        setRoomTransitionInProgress(this.game, false);
+      })
+      .finally(() => {
+        this.queuedTransitions--;
+      });
+  }
+
   /**
    * Call from the shipped {@link import('./BootScene.js').BootScene} when the start room’s assets have finished loading.
    * Sets `GameStateManager` **lastRoom** to **`null`**, **{@link BENNE_ROOM_START_KIND_KEY}** to **`'boot'`**,
@@ -97,18 +124,13 @@ export class RoomTransitionOrchestrator {
   }
 
   private enqueueChange(id: string, immediate: boolean | 'cut', freshStart: boolean): void {
-    this.transitionChain = this.transitionChain
-      .then(() =>
-        this.runChangeToImpl(id, immediate, {
-          startKind: 'transition',
-          forceRestart: freshStart,
-          freshStart,
-        }),
-      )
-      .catch((err) => {
-        console.error('[Benne] Room transition failed:', err);
-        setRoomTransitionInProgress(this.game, false);
-      });
+    this.chain('Room transition', () =>
+      this.runChangeToImpl(id, immediate, {
+        startKind: 'transition',
+        forceRestart: freshStart,
+        freshStart,
+      }),
+    );
   }
 
   /** Runs a changeTo that was requested from the transition it would otherwise have waited on. */
@@ -134,18 +156,13 @@ export class RoomTransitionOrchestrator {
       }
       return;
     }
-    this.transitionChain = this.transitionChain
-      .then(() =>
-        this.runChangeToImpl(targetRoomId, immediate, {
-          startKind: 'load',
-          forceRestart: true,
-          preserveRoomContextFromSnapshot: true,
-        }),
-      )
-      .catch((err) => {
-        console.error('[Benne] Room load transition failed:', err);
-        setRoomTransitionInProgress(this.game, false);
-      });
+    this.chain('Room load transition', () =>
+      this.runChangeToImpl(targetRoomId, immediate, {
+        startKind: 'load',
+        forceRestart: true,
+        preserveRoomContextFromSnapshot: true,
+      }),
+    );
     return this.transitionChain;
   }
 

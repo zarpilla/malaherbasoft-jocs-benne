@@ -38,7 +38,7 @@ diff -ruN electron-builder.config.cjs electron-builder.config.cjs
 diff -ruN index.html index.html
 --- index.html
 +++ index.html
-@@ -1,12 +1,50 @@
+@@ -1,12 +1,55 @@
  <!doctype html>
 -<html lang="en">
 +<html lang="ca">
@@ -47,6 +47,11 @@ diff -ruN index.html index.html
 +    <link rel="icon" href="/favicon.ico" sizes="any" />
      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++    <!-- Al mòbil: afegit a la pantalla d'inici, s'obre sense les barres del navegador (l'iPhone no té pantalla completa
++         per a pàgines; a Android, ho fa adapters/benne/runtime/pantalla.ts amb el primer toc). -->
++    <meta name="mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-capable" content="yes" />
++    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
      <title>Benne — Adventure Engine</title>
 +    <style>
 +      /* Pantalla de càrrega: aquí dins perquè es vegi abans que arribi res més (vegeu src/engine/bootLoadingScreen.ts).
@@ -332,11 +337,11 @@ diff -ruN src/engine/Game.ts src/engine/Game.ts
 diff -ruN src/engine/adaptiveResize.ts src/engine/adaptiveResize.ts
 --- src/engine/adaptiveResize.ts
 +++ src/engine/adaptiveResize.ts
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,72 @@
 +import * as Phaser from 'phaser';
 +import { adaptiveHeightFor, applyAdaptiveResolution, getGameSettings } from './ConfigManager.js';
 +import { tryGetActiveGameStateManager } from './gameState/resolveGameStateManager.js';
-+import { isGameplayInteractionRunning } from './interaction/interactionActivity.js';
++import { isGameplayInteractionRunning, isInteractionActivityRunning } from './interaction/interactionActivity.js';
 +import { getActiveDialogSession } from './dialog/dialogSession.js';
 +import { isRoomTransitionInProgress, tryGetRoomTransitionOrchestrator } from './scenes/roomTransitionGlobals.js';
 +import { SCENE_ROOM } from './content/constants.js';
@@ -349,7 +354,8 @@ diff -ruN src/engine/adaptiveResize.ts src/engine/adaptiveResize.ts
 + * Adaptive height (`resolution.minHeight`) after boot: when the window changes shape (a resize, full screen, a phone
 + * turned), the height is chosen again and the room is rebuilt for it, the way a loaded game enters its room: the game
 + * state goes out to JSON and back in (no save slot is touched), so GUIs, anchors and the camera are all laid out anew.
-+ * It waits for a quiet moment: no interaction, dialog, cutscene, room transition or modal GUI (a menu) under way.
++ * It waits for a quiet moment: no interaction (GUI handlers included), dialog, cutscene, room transition (started or
++ * queued) or modal GUI (a menu) under way.
 + */
 +export function wireAdaptiveResolutionResize(game: Phaser.Game): void {
 +  if (getGameSettings().resolution.minHeight === undefined || typeof window === 'undefined') {
@@ -375,7 +381,12 @@ diff -ruN src/engine/adaptiveResize.ts src/engine/adaptiveResize.ts
 +      !room?.sys.isActive() ||
 +      !manager ||
 +      !orchestrator ||
++      // A room change queued but not started yet: rebuilding now would reload the room being left on top of it.
++      orchestrator.isBusy() ||
 +      isGameplayInteractionRunning() ||
++      // GUI handlers too (they aren't gameplay): a title screen's «New game» that fades the title out and then calls
++      // `goTo` would lose that `goTo` if the room were rebuilt during the fade (a phone turning on its first tap).
++      isInteractionActivityRunning() ||
 +      getActiveDialogSession() != null ||
 +      isRoomTransitionInProgress(game) ||
 +      !room.isQuietForRebuild()
@@ -5542,7 +5553,41 @@ diff -ruN src/engine/scenes/RoomTransitionOrchestrator.ts src/engine/scenes/Room
      null;
    private readonly hooks: RoomTransitionHookRegistry;
  
-@@ -82,7 +82,7 @@
+@@ -58,6 +58,33 @@
+     return this.hooks;
+   }
+ 
++  /** Transitions queued on {@link transitionChain} that have not finished yet. */
++  private queuedTransitions = 0;
++
++  /**
++   * True while a room change is queued, deferred or running. `isRoomTransitionInProgress` only covers a change once
++   * its body has started: a `goTo` made while the boot room is still being entered (its enter can wait for the first
++   * tap to wake the audio) waits in {@link deferredReentrantChange} without it. Whatever rebuilds the room from a
++   * snapshot (the adaptive resize when a phone turns) must wait for this, or it reloads the room being left on top of
++   * the change.
++   */
++  isBusy(): boolean {
++    return this.deferredReentrantChange !== null || this.queuedTransitions > 0;
++  }
++
++  private chain(what: string, run: () => Promise<void>): void {
++    this.queuedTransitions++;
++    this.transitionChain = this.transitionChain
++      .then(run)
++      .catch((err) => {
++        console.error(`[Benne] ${what} failed:`, err);
++        setRoomTransitionInProgress(this.game, false);
++      })
++      .finally(() => {
++        this.queuedTransitions--;
++      });
++  }
++
+   /**
+    * Call from the shipped {@link import('./BootScene.js').BootScene} when the start room’s assets have finished loading.
+    * Sets `GameStateManager` **lastRoom** to **`null`**, **{@link BENNE_ROOM_START_KIND_KEY}** to **`'boot'`**,
+@@ -82,7 +109,7 @@
    /**
     * Main transition.
     */
@@ -5551,16 +5596,59 @@ diff -ruN src/engine/scenes/RoomTransitionOrchestrator.ts src/engine/scenes/Room
      const id = String(targetRoomId);
      const freshStart = this.pendingFreshStart;
      this.pendingFreshStart = false;
-@@ -96,7 +96,7 @@
+@@ -96,19 +123,14 @@
      return this.transitionChain;
    }
  
 -  private enqueueChange(id: string, immediate: boolean, freshStart: boolean): void {
+-    this.transitionChain = this.transitionChain
+-      .then(() =>
+-        this.runChangeToImpl(id, immediate, {
+-          startKind: 'transition',
+-          forceRestart: freshStart,
+-          freshStart,
+-        }),
+-      )
+-      .catch((err) => {
+-        console.error('[Benne] Room transition failed:', err);
+-        setRoomTransitionInProgress(this.game, false);
+-      });
 +  private enqueueChange(id: string, immediate: boolean | 'cut', freshStart: boolean): void {
-     this.transitionChain = this.transitionChain
-       .then(() =>
-         this.runChangeToImpl(id, immediate, {
-@@ -151,7 +151,7 @@
++    this.chain('Room transition', () =>
++      this.runChangeToImpl(id, immediate, {
++        startKind: 'transition',
++        forceRestart: freshStart,
++        freshStart,
++      }),
++    );
+   }
+ 
+   /** Runs a changeTo that was requested from the transition it would otherwise have waited on. */
+@@ -134,24 +156,19 @@
+       }
+       return;
+     }
+-    this.transitionChain = this.transitionChain
+-      .then(() =>
+-        this.runChangeToImpl(targetRoomId, immediate, {
+-          startKind: 'load',
+-          forceRestart: true,
+-          preserveRoomContextFromSnapshot: true,
+-        }),
+-      )
+-      .catch((err) => {
+-        console.error('[Benne] Room load transition failed:', err);
+-        setRoomTransitionInProgress(this.game, false);
+-      });
++    this.chain('Room load transition', () =>
++      this.runChangeToImpl(targetRoomId, immediate, {
++        startKind: 'load',
++        forceRestart: true,
++        preserveRoomContextFromSnapshot: true,
++      }),
++    );
+     return this.transitionChain;
+   }
  
    private async runChangeToImpl(
      targetRoomId: string,
@@ -5569,7 +5657,7 @@ diff -ruN src/engine/scenes/RoomTransitionOrchestrator.ts src/engine/scenes/Room
      options: {
        startKind: BenneRoomStartKind;
        forceRestart: boolean;
-@@ -175,7 +175,8 @@
+@@ -175,7 +192,8 @@
  
    private async runChangeToImplBody(
      targetRoomId: string,
@@ -5579,7 +5667,7 @@ diff -ruN src/engine/scenes/RoomTransitionOrchestrator.ts src/engine/scenes/Room
      options: {
        startKind: BenneRoomStartKind;
        forceRestart: boolean;
-@@ -194,7 +195,7 @@
+@@ -194,7 +212,7 @@
        return;
      }
  
@@ -5588,7 +5676,7 @@ diff -ruN src/engine/scenes/RoomTransitionOrchestrator.ts src/engine/scenes/Room
      setRoomTransitionInProgress(this.game, true);
      const manager = resolveGameStateManager(this.game);
      try {
-@@ -231,7 +232,7 @@
+@@ -231,7 +249,7 @@
            BENNE_SCREEN_FADE_DEFAULT_DURATION_SEC,
            BENNE_SCREEN_FADE_DEFAULT_COLOR,
          );
@@ -5597,7 +5685,7 @@ diff -ruN src/engine/scenes/RoomTransitionOrchestrator.ts src/engine/scenes/Room
          fromScene.screenFadeLayer?.setAlpha(1);
        }
  
-@@ -406,7 +407,11 @@
+@@ -406,7 +424,11 @@
          await entranceSound.prepareForPlayback();
        }
  

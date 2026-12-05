@@ -387,15 +387,40 @@ function releaseTalkGesture() {
 }
 
 /**
+ * La barra de verbs i els botons de la portada, segons la sala (en entrar-hi i en carregar-la). Diu si és la portada.
+ */
+function applyRoomGuis(room: string) {
+  // A la portada i a les cinemàtiques (el pròleg) no hi ha res per clicar: fora la barra de verbs. Una cinemàtica
+  // amb coses per tocar (la carta de navegació), amb la interfície tàctil, deixa la frase (el HUD només hi posa això).
+  const portada = room === narrative.content.manifest.cover
+  const ambFrase = isClickableCutscene(room) && touchRouter() !== null
+  if (portada || (narrative.content.rooms[room]?.cutscene && !ambFrase)) guis.verbs.hide()
+  else guis.verbs.show()
+  if (portada) {
+    guis.portada.show()
+    // «Comença» esvaeix el títol (vegeu `startFromCover`), i l'alfa queda desada: en tornar-hi, torna a ser-hi.
+    const titol = roomProp(room, 'titol')
+    if (titol) titol.alpha = 1
+  } else guis.portada.hide()
+  return portada
+}
+
+/**
  * En carregar una partida (des de `game.onLoadedAnyRoom`): Benne no crida els ganxos d'entrada, i la
  * partida porta desat qui es veia. Una veu desada visible (partides d'abans) sortiria a la sala.
  */
 export function onRoomLoaded() {
   adoptLoadedState()
+  const room = narrative.world.currentRoom()
+  // Les GUI no viatgen amb la partida: sense això, la barra de verbs (l'inventari, les opcions) sortiria a la portada o
+  // a una cinemàtica, i els botons de la portada no.
+  if (room) applyRoomGuis(room)
+  // A la portada no s'hi desa mai: si s'hi «carrega», és el motor que la refà en girar el mòbil o canviar la mida de
+  // la finestra (adaptiveResize.ts del motor), no una partida que continua.
+  if (room === narrative.content.manifest.cover) return
   untouchedNewGame = false
   statsLoadedGame()
   applySwitchButton()
-  const room = narrative.world.currentRoom()
   if (room) resetStageAnims(room)
   applyHotspotVisibility()
   applyAppearances()
@@ -415,18 +440,7 @@ export function onRoomEntered() {
   ensureStarted()
   const room = narrative.world.currentRoom()
   if (!room) return
-  // A la portada i a les cinemàtiques (el pròleg) no hi ha res per clicar: fora la barra de verbs. Una cinemàtica
-  // amb coses per tocar (la carta de navegació), amb la interfície tàctil, deixa la frase (el HUD només hi posa això).
-  const portada = room === narrative.content.manifest.cover
-  const ambFrase = isClickableCutscene(room) && touchRouter() !== null
-  if (portada || (narrative.content.rooms[room]?.cutscene && !ambFrase)) guis.verbs.hide()
-  else guis.verbs.show()
-  if (portada) {
-    guis.portada.show()
-    // «Comença» esvaeix el títol (vegeu `startFromCover`), i l'alfa queda desada: en tornar-hi, torna a ser-hi.
-    const titol = roomProp(room, 'titol')
-    if (titol) titol.alpha = 1
-  } else guis.portada.hide()
+  const portada = applyRoomGuis(room)
   applyLocalizedArt()
   applySwitchButton()
   applyRoomSpeechOffset(room)
