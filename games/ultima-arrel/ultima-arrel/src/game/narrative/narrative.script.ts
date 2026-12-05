@@ -310,8 +310,11 @@ export function routeInteraction(verb: string, target: FallbackTarget, item?: st
 /** Quanta estona es veu oberta una porta abans de passar-hi. */
 const PORTA_OBERTA_S = 0.35
 
-/** Fa la interacció del JSON: hi va caminant, s'hi gira, i el nucli la resol. */
-export function performInteraction(verb: string, target: FallbackTarget, item?: string) {
+/**
+ * Fa la interacció del JSON: hi va caminant, s'hi gira, i el nucli la resol. Amb `senseCaminar` no hi va: el doble
+ * clic a una sortida canvia de sala de seguida (tasca 299, vegeu tactil.script.ts).
+ */
+export function performInteraction(verb: string, target: FallbackTarget, item?: string, senseCaminar = false) {
   // Un objecte amb ell mateix («Usa el llapis amb el llapis») no és cap combinació: el deixa anar (tasca 326).
   if (item !== undefined && target.kind === 'item' && target.id === item) {
     pointer.item = null
@@ -325,7 +328,7 @@ export function performInteraction(verb: string, target: FallbackTarget, item?: 
   // aventures clàssiques. Ha de ser el primer pas: així, si el jugador clica una altra cosa pel camí,
   // el motor atura aquesta acció i fa la nova. (`walkToClicked` no serveix: als fallbacks no hi ha clic.)
   // A una cinemàtica amb coses per tocar (la carta de navegació) no hi ha ningú que hi vagi.
-  if (target.kind !== 'item' && !isClickableCutscene(narrative.world.currentRoom())) {
+  if (target.kind !== 'item' && !senseCaminar && !isClickableCutscene(narrative.world.currentRoom())) {
     // Qui fa ronda s'atura mentre la protagonista hi va (vegeu `patrol`).
     approaching = target.kind === 'character' ? { id: fromBenne('characters', target.id), until: Date.now() + APROPANT_MAX_MS } : null
     player.walkTo(target.id)
@@ -385,15 +388,40 @@ function releaseTalkGesture() {
 }
 
 /**
+ * La barra de verbs i els botons de la portada, segons la sala (en entrar-hi i en carregar-la). Diu si és la portada.
+ */
+function applyRoomGuis(room: string) {
+  // A la portada i a les cinemàtiques (el pròleg) no hi ha res per clicar: fora la barra de verbs. Una cinemàtica
+  // amb coses per tocar (la carta de navegació), amb la interfície tàctil, deixa la frase (el HUD només hi posa això).
+  const portada = room === narrative.content.manifest.cover
+  const ambFrase = isClickableCutscene(room) && touchRouter() !== null
+  if (portada || (narrative.content.rooms[room]?.cutscene && !ambFrase)) guis.verbs.hide()
+  else guis.verbs.show()
+  if (portada) {
+    guis.portada.show()
+    // «Comença» esvaeix el títol (vegeu `startFromCover`), i l'alfa queda desada: en tornar-hi, torna a ser-hi.
+    const titol = roomProp(room, 'titol')
+    if (titol) titol.alpha = 1
+  } else guis.portada.hide()
+  return portada
+}
+
+/**
  * En carregar una partida (des de `game.onLoadedAnyRoom`): Benne no crida els ganxos d'entrada, i la
  * partida porta desat qui es veia. Una veu desada visible (partides d'abans) sortiria a la sala.
  */
 export function onRoomLoaded() {
   adoptLoadedState()
+  const room = narrative.world.currentRoom()
+  // Les GUI no viatgen amb la partida: sense això, la barra de verbs (l'inventari, les opcions) sortiria a la portada o
+  // a una cinemàtica, i els botons de la portada no.
+  if (room) applyRoomGuis(room)
+  // A la portada no s'hi desa mai: si s'hi «carrega», és el motor que la refà en girar el mòbil o canviar la mida de
+  // la finestra (adaptiveResize.ts del motor), no una partida que continua.
+  if (room === narrative.content.manifest.cover) return
   untouchedNewGame = false
   statsLoadedGame()
   applySwitchButton()
-  const room = narrative.world.currentRoom()
   if (room) resetStageAnims(room)
   applyHotspotVisibility()
   applyAppearances()
@@ -413,18 +441,7 @@ export function onRoomEntered() {
   ensureStarted()
   const room = narrative.world.currentRoom()
   if (!room) return
-  // A la portada i a les cinemàtiques (el pròleg) no hi ha res per clicar: fora la barra de verbs. Una cinemàtica
-  // amb coses per tocar (la carta de navegació), amb la interfície tàctil, deixa la frase (el HUD només hi posa això).
-  const portada = room === narrative.content.manifest.cover
-  const ambFrase = isClickableCutscene(room) && touchRouter() !== null
-  if (portada || (narrative.content.rooms[room]?.cutscene && !ambFrase)) guis.verbs.hide()
-  else guis.verbs.show()
-  if (portada) {
-    guis.portada.show()
-    // «Comença» esvaeix el títol (vegeu `startFromCover`), i l'alfa queda desada: en tornar-hi, torna a ser-hi.
-    const titol = roomProp(room, 'titol')
-    if (titol) titol.alpha = 1
-  } else guis.portada.hide()
+  const portada = applyRoomGuis(room)
   applyLocalizedArt()
   applySwitchButton()
   applyRoomSpeechOffset(room)
