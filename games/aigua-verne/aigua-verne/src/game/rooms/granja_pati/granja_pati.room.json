@@ -34,31 +34,35 @@
             "y": 201
           },
           {
-            "x": 304,
+            "x": 316,
+            "y": 210
+          },
+          {
+            "x": 391,
             "y": 221
           },
           {
-            "x": 312,
+            "x": 402,
             "y": 225
           },
           {
-            "x": 329,
+            "x": 419,
             "y": 225
           },
           {
-            "x": 348,
+            "x": 437,
             "y": 223
           },
           {
-            "x": 363,
+            "x": 449,
             "y": 219
           },
           {
-            "x": 371,
+            "x": 450,
             "y": 211
           },
           {
-            "x": 376,
+            "x": 445,
             "y": 198
           },
           {
@@ -116,35 +120,35 @@
             "active": true,
             "points": [
               {
-                "x": 428,
+                "x": 503,
                 "y": 206
               },
               {
-                "x": 428,
+                "x": 502,
                 "y": 204
               },
               {
-                "x": 420,
+                "x": 493,
                 "y": 203
               },
               {
-                "x": 409,
+                "x": 483,
                 "y": 204
               },
               {
-                "x": 400,
+                "x": 476,
                 "y": 206
               },
               {
-                "x": 400,
+                "x": 476,
                 "y": 208
               },
               {
-                "x": 408,
+                "x": 485,
                 "y": 209
               },
               {
-                "x": 419,
+                "x": 496,
                 "y": 208
               }
             ]
@@ -154,28 +158,28 @@
             "active": true,
             "points": [
               {
-                "x": 307,
-                "y": 227
+                "x": 383,
+                "y": 210
               },
               {
-                "x": 307,
-                "y": 225
+                "x": 382,
+                "y": 209
               },
               {
-                "x": 299,
-                "y": 225
+                "x": 375,
+                "y": 209
               },
               {
-                "x": 290,
-                "y": 227
+                "x": 369,
+                "y": 210
               },
               {
-                "x": 289,
-                "y": 228
+                "x": 369,
+                "y": 211
               },
               {
-                "x": 298,
-                "y": 228
+                "x": 376,
+                "y": 211
               }
             ]
           }
@@ -290,28 +294,28 @@
       "zIndex": 9,
       "points": [
         {
-          "x": 301,
+          "x": 389,
           "y": 158
         },
         {
-          "x": 346,
+          "x": 434,
           "y": 158
         },
         {
-          "x": 346,
+          "x": 434,
           "y": 222
         },
         {
-          "x": 301,
+          "x": 389,
           "y": 222
         }
       ],
       "walkToPoint": {
-        "x": 319,
+        "x": 411,
         "y": 227
       },
       "lookAtPoint": {
-        "x": 323,
+        "x": 411,
         "y": 222
       }
     },
@@ -322,28 +326,28 @@
       "zIndex": 9,
       "points": [
         {
-          "x": 399,
+          "x": 475,
           "y": 179
         },
         {
-          "x": 424,
+          "x": 500,
           "y": 179
         },
         {
-          "x": 424,
+          "x": 500,
           "y": 207
         },
         {
-          "x": 399,
+          "x": 475,
           "y": 207
         }
       ],
       "walkToPoint": {
-        "x": 433,
+        "x": 509,
         "y": 207
       },
       "lookAtPoint": {
-        "x": 411,
+        "x": 487,
         "y": 207
       }
     },
@@ -418,29 +422,29 @@
       "zIndex": 7,
       "points": [
         {
-          "x": 233,
+          "x": 320,
           "y": 114
         },
         {
-          "x": 370,
+          "x": 438,
           "y": 114
         },
         {
-          "x": 370,
-          "y": 227
+          "x": 438,
+          "y": 210
         },
         {
-          "x": 233,
-          "y": 227
+          "x": 320,
+          "y": 210
         }
       ],
       "walkToPoint": {
-        "x": 310,
-        "y": 235
+        "x": 390,
+        "y": 216
       },
       "lookAtPoint": {
-        "x": 301,
-        "y": 227
+        "x": 379,
+        "y": 210
       }
     },
     {
@@ -585,7 +589,7 @@
       "animations": {
         "davant_pou": {}
       },
-      "zIndex": 30,
+      "zIndex": 24,
       "baseline": 218
     },
     {
@@ -609,8 +613,8 @@
       "animations": {
         "davant_arbre": {}
       },
-      "zIndex": 32,
-      "baseline": 227
+      "zIndex": 22,
+      "baseline": 210
     },
     {
       "id": "davant",
@@ -621,56 +625,8 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 34,
-      "baseline": 999
-    },
-    {
-      "id": "davant_tub0",
-      "tag": "davant_tub0",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_tub0": {}
-      },
-      "zIndex": 22,
-      "baseline": 208
-    },
-    {
-      "id": "davant_tub1",
-      "tag": "davant_tub1",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_tub1": {}
-      },
-      "zIndex": 24,
-      "baseline": 211
-    },
-    {
-      "id": "davant_tub2",
-      "tag": "davant_tub2",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_tub2": {}
-      },
       "zIndex": 26,
-      "baseline": 214
-    },
-    {
-      "id": "davant_tub3",
-      "tag": "davant_tub3",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_tub3": {}
-      },
-      "zIndex": 28,
-      "baseline": 215
+      "baseline": 999
     },
     {
       "id": "precinte",
@@ -723,8 +679,8 @@
     {
       "instanceId": "iri-1",
       "definition": "iri/iri.character.json",
-      "x": 384,
-      "y": 242,
+      "x": 519,
+      "y": 231,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -733,8 +689,8 @@
     {
       "instanceId": "vet-1",
       "definition": "vet/vet.character.json",
-      "x": 442,
-      "y": 236,
+      "x": 615,
+      "y": 225,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,
@@ -743,7 +699,7 @@
     {
       "instanceId": "diu-1",
       "definition": "diu/diu.character.json",
-      "x": 331,
+      "x": 419,
       "y": 198,
       "initialFacing": "D",
       "initialAnimation": "Idle",

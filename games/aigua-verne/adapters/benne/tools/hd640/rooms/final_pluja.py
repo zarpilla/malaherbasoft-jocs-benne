@@ -49,8 +49,8 @@ LIGHT_PLA.point(320, -120, r=700, k=0.7, power=1.0)
 # On són les coses noves (x, z del món)
 CADIRA = None                                      # (es calcula: davant la porta de la casa, a la dreta)
 BARRIL = (-426.0, 546.0)                           # ple, cap a la casa: la Vet l'agafa i el porta al pou (tasca 359)
-BARRIL_BUIT = (-352.0, 566.0)                      # buit, ajagut davant del pou, amb la boca cap a l'esquerra
-CAIXA = (-142.0, 652.0)                            # a la dreta de la Iri, sense ningú que la tapi (tasca 537)
+BARRIL_BUIT = (-352.0 + P.DX_POU, 566.0)                     # buit, ajagut davant del pou, amb la boca cap a l'esquerra
+CAIXA = (-120.0, 652.0)                            # a la dreta de la Iri, sense ningú que la tapi (tasca 537)
 BASSALS = [                                        # (x, z, radi x, radi z): on el pati fa clot
     (-262, 548, 46, 20), (-96, 602, 58, 24), (-418, 528, 30, 12), (-190, 688, 34, 16), (-30, 760, 50, 20),
     (-560, 470, 40, 14), (-330, 840, 44, 18), (90, 520, 36, 14),
@@ -170,6 +170,7 @@ def pou(e):
     e.cable('pou_pals', [(cx + 5, 67, cz), (cx + 5, 54, cz)], P.PLANK, 2.8, gruix=0.8)
     P.cilindre(e, 'pou_pals', cx + 5, cz, 6, 42, 54, IRONR, lambda a, y, Pw: 2.6 - (1.2 if abs(y - 49) < 0.8 else 0),
                n=12)
+    P.tub(e)
 
 
 def tanca(e):
@@ -417,7 +418,7 @@ def peix(cv):
     cap a la dreta i un ull fosc."""
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     o = out.load()
-    x0, y0, n = 404, 227, 18                                   # el musell, a l'esquerra dels peus de la Iri
+    x0, y0, n = 442, 232, 18                                   # el musell, a l'esquerra dels peus de la Iri
     for i in range(n):
         t = i / (n - 1)
         half = round(3.6 * math.sin(math.pi * min(1.0, 0.06 + t * 1.02)))   # el cos, més gruixut cap al cap
@@ -549,8 +550,6 @@ FRONT = [
     {'id': 'davant_pou', 'mask': _amo({'pou', 'pou_vora', 'pou_aigua', 'pou_pals'}), 'baseline': round(_v(POU[1])),
      'zIndex': 20},
     {'id': 'davant_bomba', 'mask': _amo({'bomba'}), 'baseline': round(_v(BOMBA[1])), 'zIndex': 20},
-    *[{'id': f'davant_tub{k}', 'mask': _amo({f'tub{k}'}), 'baseline': round(_v((A[2] + B[2]) / 2)), 'zIndex': 20}
-      for k, (A, B) in enumerate(zip(P.TUB, P.TUB[1:]))],
     {'id': 'davant_arbre', 'mask': _amo({'arbre'}), 'baseline': round(_v(ARBRE[1])), 'zIndex': 20},
     {'id': 'davant', 'mask': _amo({'primer_pla'}), 'baseline': 999, 'zIndex': 20},
 ]
@@ -582,9 +581,9 @@ _Q = P._p(CADIRA[0], CADIRA[2])
 
 GEOMETRIA = {
     'things': {},
-    # en Quim, assegut a la cadira de la porta; la Iri i la Vet al mig del pati, davant del pou; en Diu, a la dreta,
-    # entre la bomba i les roques
-    'spawns': {'quim': (_Q[0], _Q[1] + 1), 'iri': P._p(-222, 600), 'vet': P._p(-362, 585), 'diu': P._p(-150, 640)},
+    # en Quim, assegut a la cadira de la porta; la Iri a la dreta de la bomba i la Vet a la dreta de la caixa (que no
+    # tapin el pou, la bomba ni la caixa: 437); en Diu, a la dreta
+    'spawns': {'quim': (_Q[0], _Q[1] + 1), 'iri': P._p(-138, 574), 'vet': P._p(-60, 603), 'diu': P._p(-60, 690)},
     'walkable': _WALK,
     'floorSquash': 0.25,
     # el cel tapat: l'ombra de contacte, rodona i suau, just a sota (sense una llum que l'allargui)

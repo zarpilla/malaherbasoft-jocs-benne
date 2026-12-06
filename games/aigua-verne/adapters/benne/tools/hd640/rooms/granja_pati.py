@@ -56,17 +56,19 @@ LC = (PORTA_C[0] - 103 * KM * TF[0], 0.0, PORTA_C[2] - 103 * KM * TF[2])   # el 
 R = (LC[0] + FW * TF[0], 0.0, LC[2] + FW * TF[2])  # el cantó de baix a la dreta de la façana
 BK = (-NF[0] * FD, 0.0, -NF[2] * FD)              # cap enrere
 
-POU = (-395.0, 650.0)                              # el centre del pou (x, z)
+# El pou, la bomba i l'olivera, separats de la masia (des que és més gran hi quedaven enganxats: tasca 437)
+DX_POU = 110.0
+POU = (-395.0 + DX_POU, 650.0)                     # el centre del pou (x, z)
 POU_R, POU_H = 26.0, 30.0
-BOMBA = (-330.0, 730.0)
-ARBRE = (-410.0, 600.0)                            # al cantó de la masia, davant del pou (437)
+BOMBA = (-330.0 + DX_POU, 730.0)
+ARBRE = (POU[0] - 85, POU[1] + 50)                 # a l'esquerra del pou, una mica més enrere
 GRANER_X, GRANER_Z = 738.0, 1290.0                 # la porta del graner (el centre) i la façana
 PORT = (740.0, 600.0)
 SENYAL_PORT = (-55.0, 0, 610.0)                     # el pal «PORT →» que es veu des del pou (x, y, z)
 PANELL = (-210.0, 1050.0)                         # (a una distància on el rètol es llegeix)
 PANELL_HW, PANELL_HH = 68, 29                      # mitja amplada i mitja alçada: ≈ la mida del dibuix pla
 TANCA0, TANCA1 = (-250.0, 790.0), (1000.0, 3300.0)
-RASA_C, RASA_K = -38.0, -0.4                       # la rasa: x = RASA_C + RASA_K·z (fuig cap a la Canonada)
+RASA_C, RASA_K = -38.0 + DX_POU, -0.4              # la rasa: x = RASA_C + RASA_K·z (surt de la bomba i fuig cap a la Canonada)
 CAMI = ((100.0, 835.0), (GRANER_X, 1272.0))        # el camí del graner
 CARRETERA = ((735.0, 583.0), 1.02)                 # la carretera del port: un punt i x/z cap a l'horitzó
 
@@ -79,9 +81,12 @@ def _up(P, h):
     return (P[0], P[1] + h, P[2])
 
 
-# El tub de la bomba al pou (punts del món): surt del costat de la bomba, fa un arc i es fica al pou.
-TUB = [(BOMBA[0] - 10, 26, BOMBA[1] - 4), (BOMBA[0] - 22, 34, BOMBA[1] - 24), (POU[0] + 18, 36, POU[1] + 30),
-       (POU[0] + 12, 33, POU[1] + 18), (POU[0] + 11, 26, POU[1] + 16)]
+# El tub de la bomba al pou: va enterrat (una rasa tapada, com la de la Canonada) i només en surt el tros que puja per
+# la paret del pou i s'hi fica per la vora. Abans feia un arc per l'aire de la bomba al pou, i els personatges el
+# travessaven (tasca 437).
+TUB_TERRA = (POU[0] + POU_R + 5, POU[1] + 6)        # on surt de terra, al costat del pou (x, z)
+TUB = [(TUB_TERRA[0], 0, TUB_TERRA[1]), (TUB_TERRA[0], POU_H + 3, TUB_TERRA[1]),
+       (POU[0] + POU_R - 4, POU_H + 4, TUB_TERRA[1]), (POU[0] + POU_R - 8, POU_H - 4, TUB_TERRA[1])]
 
 
 # ─── Les textures: el pati pla de sempre ─────────────────────────────────────
@@ -156,6 +161,10 @@ def _terra(s, t, P):
         if d < hw:
             rut = abs(d / hw - 0.5) < 0.12
             lvl = 5.8 + (hr(int(x) // 3, int(z) // 4) - 0.5) * 0.6 - (0.8 if rut else 0)
+    # la rasa del tub, tapada, del pou a la bomba
+    d, _ = _dist_seg(x, z, TUB_TERRA, (BOMBA[0] - 8, BOMBA[1] - 2))
+    if d < 3.5:
+        lvl = 5.4 + (hr(int(x), int(z), 8) - 0.5) * 1.6
     # la rasa del tub de Verne, tapada de pressa, fins a la Canonada
     if z > BOMBA[1] - 6:
         d = abs(x - (RASA_C + RASA_K * z)) / math.sqrt(1 + RASA_K * RASA_K)
@@ -233,6 +242,12 @@ def pou(e):
     e.cable('pou_pals', [(cx - 5, 67, cz), (cx - 5, POU_H + 2, cz)], PLANK, 3.4, gruix=0.8)
     e.cable('pou_pals', [(cx + 5, 67, cz), (cx + 5, 54, cz)], PLANK, 3.4, gruix=0.8)
     cilindre(e, 'pou_pals', cx + 5, cz, 6, 42, 54, IRONR, lambda a, y, P: 3.0 - (1.2 if abs(y - 49) < 0.8 else 0), n=12)
+    tub(e)
+
+
+def tub(e):
+    """El tub blanc i nou de Verne, que surt de terra i es fica al pou (amb el pou: la seva capa del davant)."""
+    e.cable('pou_pals', TUB, WHITEP, 4.6, gruix=3.0)
 
 
 def bomba(e, tex):
@@ -242,10 +257,6 @@ def bomba(e, tex):
                    cares={'davant': {'tex': (tex['bomba'], (G.BX0, G.BY0, G.BX1 + 1, G.BY1 + 1))},
                           'dalt': {'ramp': WHITEP, 'lvl': 5.4}, 'dreta': {'ramp': WHITEP, 'lvl': 3.0},
                           'esquerra': {'ramp': WHITEP, 'lvl': 2.4}})
-    # el tub, blanc i nou, que fa un arc i es fica al pou: per trams, cadascun a la seva capa del davant (amb la línia
-    # base de la seva profunditat), perquè qui es posa entre el pou i la bomba en tingui una part davant i una darrere
-    for k, (A, B) in enumerate(zip(TUB, TUB[1:])):
-        e.cable(f'tub{k}', [A, B], WHITEP, 4.6, gruix=3.0)
 
 
 def tanca(e):
@@ -463,9 +474,6 @@ FRONT = [
     {'id': 'davant_pou', 'mask': _amo({'pou', 'pou_pals'}), 'baseline': round(_v(POU[1])), 'zIndex': 20},
     {'id': 'davant_bomba', 'mask': _amo({'bomba'}), 'baseline': round(_v(BOMBA[1])), 'zIndex': 20,
      'props': ('bomba_oberta',)},          # (la bomba oberta, a la capa de la bomba: si no, la tancada la taparia)
-    # els trams del tub, cadascun amb la profunditat del seu mig
-    *[{'id': f'davant_tub{k}', 'mask': _amo({f'tub{k}'}), 'baseline': round(_v((A[2] + B[2]) / 2)), 'zIndex': 20}
-      for k, (A, B) in enumerate(zip(TUB, TUB[1:]))],
     {'id': 'davant_arbre', 'mask': _amo({'arbre'}), 'baseline': round(_v(ARBRE[1])), 'zIndex': 20},
     {'id': 'davant', 'mask': _amo({'primer_pla', 'pal_port'}), 'baseline': 999, 'zIndex': 20},
 ]
@@ -523,8 +531,15 @@ _WALK = [_p(x, z) for x, z in WALK_MON]
 _V_FONS, _V_PROP = min(v for _, v in _WALK), max(v for _, v in _WALK)
 # (tasca 294) El pou, retallat del contorn del terra (abans era un forat): darrere seu quedava una franja de terra, i
 # clicant el cel per sobre del pou l'Iri hi anava a parar, dreta dins el pou entre els dos pals.
+# (els punts, de quan el pou era 110 més a l'esquerra: es tornen al món i es mouen amb el pou)
+def _mou_pou(u, v):
+    z = CAM.f * CAM.pos[1] / (v - HOR)
+    return _p((u - CAM.centre[0]) * z / CAM.f + DX_POU, z)
+
+
 _i = _WALK.index(_p(round(_C[2][0]) + 6, 800))
-_WALK[_i:_i + 2] = [(304, 221), (312, 225), (329, 225), (348, 223), (363, 219), (371, 211), (376, 198)]
+_WALK[_i:_i + 2] = [_p(round(_C[2][0]) + 6, 700)] + [_mou_pou(u, v) for u, v in (
+    (304, 221), (312, 225), (329, 225), (348, 223), (363, 219), (371, 211), (376, 198))]
 
 GEOMETRIA = {
     'things': {
@@ -551,7 +566,8 @@ GEOMETRIA = {
                   'walk': _p(-240, 770)},
     },
     # (en Diu, a la vora del pou, entre els dos pals: així no en queda cap davant seu)
-    'spawns': {'iri': (384, 242), 'vet': (442, 236), 'diu': _p(POU[0] + 8, POU[1] - POU_R + 2, POU_H)},
+    'spawns': {'iri': _p(-140, 580), 'vet': _p(-30, 610),   # (a la dreta del pou i de la bomba)
+                'diu': _p(POU[0] + 8, POU[1] - POU_R + 2, POU_H)},
     'walkable': _WALK,
     # L'ombra de contacte dels personatges: el sol és a dalt a la dreta, l'ombra cau cap a l'esquerra i una mica cap
     # endavant (com les dels objectes); aixafada com el terra que veu la càmera a la distància del pati (140 / 500).
