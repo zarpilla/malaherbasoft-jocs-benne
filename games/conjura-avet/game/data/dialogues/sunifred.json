@@ -123,7 +123,8 @@
         {
           "id": "adeu",
           "text": "dlg.sunifred.opt.adeu",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -213,6 +214,20 @@
             {
               "prop": "vi_creu",
               "visible": false
+            },
+            {
+              "who": "vet",
+              "lookAt": "sunifred"
+            },
+            {
+              "who": "vet",
+              "gest": "Mostra"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
             }
           ]
         },
@@ -245,8 +260,22 @@
           "text": "dlg.sunifred.9"
         },
         {
-          "who": "vet",
-          "text": "dlg.sunifred.10"
+          "who": "narrator",
+          "text": "joc.gest",
+          "stage": [
+            {
+              "who": "vet",
+              "gest": "Ajup",
+              "hold": 0.7,
+              "lookAt": "sunifred"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "narrator",
@@ -269,7 +298,23 @@
       "lines": [
         {
           "who": "vet",
-          "text": "dlg.sunifred.13"
+          "text": "dlg.sunifred.13",
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "sunifred"
+            },
+            {
+              "who": "vet",
+              "gest": "Mostra"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "sunifred",
@@ -324,7 +369,8 @@
           "id": "adeu7",
           "text": "dlg.sunifred.opt.adeu7",
           "silent": true,
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -340,11 +386,27 @@
       "lines": [
         {
           "who": "vet",
-          "text": "dlg.sunifred.13"
+          "text": "dlg.sunifred.13",
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "sunifred"
+            },
+            {
+              "who": "vet",
+              "gest": "Mostra"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
-          "who": "vet",
-          "text": "sala.cuina.22",
+          "who": "narrator",
+          "text": "joc.gest",
           "stage": [
             {
               "prop": "sunifred_dorm",
@@ -357,9 +419,22 @@
             {
               "who": "sunifred",
               "anim": null
+            },
+            {
+              "who": "vet",
+              "lookAt": "sunifred"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa",
+              "hold": 0.9
             }
           ],
           "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            },
             {
               "who": "sunifred",
               "anim": "BeuD",

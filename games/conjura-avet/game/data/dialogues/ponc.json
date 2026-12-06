@@ -125,7 +125,8 @@
         {
           "id": "adeu0",
           "text": "dlg.ponc.opt.adeu0",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -304,6 +305,17 @@
             {
               "setVar": "fase",
               "value": 1
+            },
+            {
+              "setFlag": "plou",
+              "value": false
+            }
+          ],
+          "stage": [
+            {
+              "prop": "pluja",
+              "visible": false,
+              "fade": 2.5
             }
           ]
         },
@@ -473,7 +485,8 @@
         {
           "id": "adeu1",
           "text": "dlg.ponc.opt.adeu1",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -514,7 +527,8 @@
         {
           "id": "adeu1i",
           "text": "dlg.ponc.opt.adeu1i",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -574,7 +588,8 @@
         {
           "id": "adeu7",
           "text": "dlg.ponc.opt.adeu7",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },

@@ -171,6 +171,214 @@
         "name": "pj.iri.nom",
         "interactions": [
           {
+            "verb": [
+              "use",
+              "give"
+            ],
+            "item": "mocador",
+            "if": {
+              "all": [
+                {
+                  "inRoom": "cuina"
+                },
+                {
+                  "protagonist": "vet"
+                },
+                {
+                  "flag": "signe_vist",
+                  "is": false
+                }
+              ]
+            },
+            "lines": [
+              {
+                "who": "narrator",
+                "text": "joc.gest",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "face": "L"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa",
+                    "hold": 0.9
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
+              },
+              {
+                "who": "iri",
+                "text": "sala.cuina.9"
+              }
+            ]
+          },
+          {
+            "verb": [
+              "use",
+              "give"
+            ],
+            "item": "mocador",
+            "if": {
+              "all": [
+                {
+                  "inRoom": "cuina"
+                },
+                {
+                  "protagonist": "vet"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "signe_vist"
+                    },
+                    {
+                      "flag": "vi_drogat",
+                      "is": false
+                    },
+                    {
+                      "flag": "olles_caigudes",
+                      "is": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "lines": [
+              {
+                "who": "narrator",
+                "text": "joc.gest",
+                "stage": [
+                  {
+                    "prop": "olles_caigudes",
+                    "visible": false
+                  },
+                  {
+                    "who": "vet",
+                    "face": "L"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa",
+                    "hold": 0.9
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
+              },
+              {
+                "who": "iri",
+                "text": "sala.cuina.11",
+                "sound": "olles",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "face": "L"
+                  },
+                  {
+                    "who": "iri",
+                    "gest": "Fa"
+                  },
+                  {
+                    "prop": "olles_cauen",
+                    "visible": true,
+                    "hold": 0.35
+                  },
+                  {
+                    "prop": "olles_caigudes",
+                    "visible": true
+                  },
+                  {
+                    "prop": "olles_cauen",
+                    "visible": false
+                  },
+                  {
+                    "shake": 0.4
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "iri",
+                    "gest": null
+                  }
+                ]
+              },
+              {
+                "who": "sunifred",
+                "text": "sala.cuina.12",
+                "stage": [
+                  {
+                    "who": "sunifred",
+                    "face": "L"
+                  }
+                ]
+              }
+            ],
+            "effects": [
+              {
+                "setFlag": "olles_caigudes"
+              },
+              {
+                "setFlag": "sunifred_girat"
+              }
+            ]
+          },
+          {
+            "verb": [
+              "use",
+              "give"
+            ],
+            "item": "mocador",
+            "lines": [
+              {
+                "who": "iri",
+                "text": "sala.cuina.13"
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "inRoom": "cuina"
+                },
+                {
+                  "protagonist": "vet"
+                }
+              ]
+            }
+          },
+          {
+            "verb": "talkTo",
+            "if": {
+              "all": [
+                {
+                  "inRoom": "cuina"
+                },
+                {
+                  "protagonist": "vet"
+                },
+                {
+                  "flag": "olles_caigudes",
+                  "is": false
+                }
+              ]
+            },
+            "lines": [
+              {
+                "who": "iri",
+                "text": "sala.cuina.44"
+              }
+            ]
+          },
+          {
             "verb": "talkTo",
             "if": {
               "all": [
@@ -1317,7 +1525,10 @@
       },
       "habits_curts": {
         "name": "obj.habits_curts.nom",
-        "description": "obj.habits_curts.desc"
+        "description": "obj.habits_curts.desc",
+        "props": {
+          "refusa_vet": "obj.habits_curts.refusa_vet"
+        }
       },
       "tisores": {
         "name": "obj.tisores.nom",
@@ -1439,6 +1650,16 @@
                     "gest": null
                   }
                 ]
+              },
+              {
+                "who": "player",
+                "text": "obj.cardo.deixa",
+                "effects": [
+                  {
+                    "takeItem": "cardo"
+                  }
+                ],
+                "itemsNow": true
               }
             ],
             "effects": [
@@ -1983,6 +2204,26 @@
                     "gest": null
                   }
                 ]
+              },
+              {
+                "who": "player",
+                "text": "obj.pegot.deixa",
+                "if": {
+                  "any": [
+                    {
+                      "hasItem": "salconduit_resina"
+                    },
+                    {
+                      "hasItem": "salconduit"
+                    }
+                  ]
+                },
+                "effects": [
+                  {
+                    "takeItem": "pegot"
+                  }
+                ],
+                "itemsNow": true
               }
             ],
             "effects": [
@@ -2178,6 +2419,19 @@
                     "gest": null
                   }
                 ]
+              },
+              {
+                "who": "player",
+                "text": "obj.pegot.deixa",
+                "if": {
+                  "hasItem": "barbes"
+                },
+                "effects": [
+                  {
+                    "takeItem": "pegot"
+                  }
+                ],
+                "itemsNow": true
               }
             ],
             "effects": [
@@ -2880,6 +3134,108 @@
                     "text": "sala.apotecaria.26"
                   }
                 ]
+              },
+              {
+                "verb": "use",
+                "item": "mel",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "obj.combo.unguent.1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 431,
+                          "y": 200
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Feina"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "gueraula",
+                    "text": "obj.combo.unguent.g.1"
+                  }
+                ],
+                "effects": [
+                  {
+                    "takeItem": "mel"
+                  },
+                  {
+                    "takeItem": "carbo"
+                  },
+                  {
+                    "giveItem": "unguent"
+                  }
+                ],
+                "if": {
+                  "hasItem": "carbo"
+                }
+              },
+              {
+                "verb": "use",
+                "item": "carbo",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "obj.combo.unguent.1",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "walk": {
+                          "x": 431,
+                          "y": 200
+                        }
+                      },
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Feina"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "gueraula",
+                    "text": "obj.combo.unguent.g.1"
+                  }
+                ],
+                "effects": [
+                  {
+                    "takeItem": "mel"
+                  },
+                  {
+                    "takeItem": "carbo"
+                  },
+                  {
+                    "giveItem": "unguent"
+                  }
+                ],
+                "if": {
+                  "hasItem": "mel"
+                }
               },
               {
                 "verb": "use",
@@ -3692,7 +4048,8 @@
                 "verb": [
                   "push",
                   "pull",
-                  "use"
+                  "use",
+                  "pickUp"
                 ],
                 "if": {
                   "all": [
@@ -3717,7 +4074,8 @@
                 "verb": [
                   "push",
                   "pull",
-                  "use"
+                  "use",
+                  "pickUp"
                 ],
                 "if": {
                   "flag": "estendard_paret",
@@ -3739,7 +4097,8 @@
                 "verb": [
                   "push",
                   "pull",
-                  "use"
+                  "use",
+                  "pickUp"
                 ],
                 "lines": [
                   {
@@ -4953,7 +5312,7 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.bugaderia.30"
+                    "text": "sala.bugaderia.30b"
                   }
                 ]
               },
@@ -5560,7 +5919,21 @@
               },
               {
                 "who": "gueraula",
-                "text": "sala.claustre.2b"
+                "text": "sala.claustre.2b",
+                "stage": [
+                  {
+                    "who": "gueraula",
+                    "gest": "Feina",
+                    "lookAt": "ingilberga"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "gueraula",
+                    "gest": null,
+                    "face": "D"
+                  }
+                ]
               }
             ]
           },
@@ -5594,7 +5967,21 @@
                 "if": {
                   "flag": "corranda_sentida",
                   "is": false
-                }
+                },
+                "stage": [
+                  {
+                    "who": "gueraula",
+                    "gest": "Feina",
+                    "lookAt": "ingilberga"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "gueraula",
+                    "gest": null,
+                    "face": "D"
+                  }
+                ]
               }
             ]
           },
@@ -6205,7 +6592,23 @@
               },
               {
                 "who": "vet",
-                "text": "sala.cuina.3"
+                "text": "sala.cuina.3",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "sunifred"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Mostra"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "iri",
@@ -6303,8 +6706,8 @@
                 },
                 "lines": [
                   {
-                    "who": "vet",
-                    "text": "sala.cuina.8",
+                    "who": "narrator",
+                    "text": "joc.gest",
                     "stage": [
                       {
                         "who": "vet",
@@ -6312,7 +6715,8 @@
                       },
                       {
                         "who": "vet",
-                        "gest": "Fa"
+                        "gest": "Fa",
+                        "hold": 0.9
                       }
                     ],
                     "stageAfter": [
@@ -6348,8 +6752,8 @@
                 },
                 "lines": [
                   {
-                    "who": "vet",
-                    "text": "sala.cuina.10",
+                    "who": "narrator",
+                    "text": "joc.gest",
                     "stage": [
                       {
                         "prop": "olles_caigudes",
@@ -6361,7 +6765,8 @@
                       },
                       {
                         "who": "vet",
-                        "gest": "Fa"
+                        "gest": "Fa",
+                        "hold": 0.9
                       }
                     ],
                     "stageAfter": [
@@ -6526,8 +6931,25 @@
                     "text": "sala.cuina.19"
                   },
                   {
-                    "who": "vet",
-                    "text": "sala.cuina.20"
+                    "who": "narrator",
+                    "text": "joc.gest",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "lookAt": "sunifred"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.9
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "sunifred",
@@ -6557,8 +6979,8 @@
                 },
                 "lines": [
                   {
-                    "who": "vet",
-                    "text": "sala.cuina.22",
+                    "who": "narrator",
+                    "text": "joc.gest",
                     "stage": [
                       {
                         "prop": "sunifred_dorm",
@@ -6571,9 +6993,22 @@
                       {
                         "who": "sunifred",
                         "anim": null
+                      },
+                      {
+                        "who": "vet",
+                        "lookAt": "sunifred"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.9
                       }
                     ],
                     "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      },
                       {
                         "who": "sunifred",
                         "anim": "BeuD",
@@ -6641,8 +7076,25 @@
                 },
                 "lines": [
                   {
-                    "who": "vet",
-                    "text": "sala.cuina.26"
+                    "who": "narrator",
+                    "text": "joc.gest",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "lookAt": "sunifred"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.9
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
                   },
                   {
                     "who": "sunifred",
@@ -6780,8 +7232,8 @@
                 },
                 "lines": [
                   {
-                    "who": "vet",
-                    "text": "sala.cuina.33",
+                    "who": "narrator",
+                    "text": "joc.gest",
                     "stage": [
                       {
                         "who": "sunifred",
@@ -6800,7 +7252,8 @@
                       },
                       {
                         "who": "vet",
-                        "gest": "Ploma"
+                        "gest": "Ploma",
+                        "hold": 1.4
                       }
                     ]
                   },
@@ -9055,6 +9508,10 @@
                 ]
               },
               {
+                "who": "ramon",
+                "text": "sala.mur_avet.77b"
+              },
+              {
                 "who": "iri",
                 "text": "sala.mur_avet.4",
                 "stage": [
@@ -9342,6 +9799,75 @@
               },
               {
                 "verb": "use",
+                "item": "guants",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.28",
+                    "stage": [
+                      {
+                        "who": "player",
+                        "face": "L"
+                      },
+                      {
+                        "who": "player",
+                        "gest": "Ajup"
+                      },
+                      {
+                        "prop": "branques_apartades",
+                        "visible": true,
+                        "fade": 0.8,
+                        "hold": 0.8
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "player",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "ponc",
+                    "text": "sala.mur_avet.28b",
+                    "if": {
+                      "any": [
+                        {
+                          "var": "fase",
+                          "op": "==",
+                          "value": 0
+                        },
+                        {
+                          "var": "fase",
+                          "op": "==",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "branques_apartades"
+                  }
+                ],
+                "if": {
+                  "flag": "branques_apartades",
+                  "is": false
+                }
+              },
+              {
+                "verb": "use",
+                "item": "guants",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.27"
+                  }
+                ]
+              },
+              {
+                "verb": "use",
                 "item": "destral",
                 "if": {
                   "any": [
@@ -9477,6 +10003,24 @@
                         "gest": null
                       }
                     ]
+                  },
+                  {
+                    "who": "ponc",
+                    "text": "sala.mur_avet.28b",
+                    "if": {
+                      "any": [
+                        {
+                          "var": "fase",
+                          "op": "==",
+                          "value": 0
+                        },
+                        {
+                          "var": "fase",
+                          "op": "==",
+                          "value": 1
+                        }
+                      ]
+                    }
                   }
                 ],
                 "effects": [
@@ -11748,6 +12292,24 @@
                     ]
                   },
                   {
+                    "who": "ermessenda",
+                    "text": "sala.pont_ter.13b",
+                    "if": {
+                      "flag": "testimoni_ermessenda",
+                      "is": false
+                    },
+                    "stage": [
+                      {
+                        "who": "ermessenda",
+                        "lookAt": "player"
+                      },
+                      {
+                        "who": "player",
+                        "lookAt": "ermessenda"
+                      }
+                    ]
+                  },
+                  {
                     "who": "player",
                     "text": "sala.pont_ter.14"
                   }
@@ -12728,11 +13290,7 @@
               },
               {
                 "who": "narrator",
-                "text": "sala.proleg.4"
-              },
-              {
-                "who": "narrator",
-                "text": "sala.proleg.5",
+                "text": "sala.proleg.4",
                 "stageAfter": [
                   {
                     "prop": "fanal",
@@ -17973,7 +18531,8 @@
               {
                 "id": "adeu",
                 "text": "dlg.bonfill.opt.adeu",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -18463,6 +19022,20 @@
             "node": "gracies"
           },
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "aigua_baixa"
+                },
+                {
+                  "flag": "serra_treta",
+                  "is": false
+                }
+              ]
+            },
+            "node": "hola_baixa"
+          },
+          {
             "node": "hola"
           }
         ],
@@ -18487,7 +19060,8 @@
               {
                 "id": "adeu",
                 "text": "dlg.ermessenda.opt.adeu",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -18583,6 +19157,15 @@
                 "text": "dlg.ermessenda.9"
               }
             ]
+          },
+          "hola_baixa": {
+            "lines": [
+              {
+                "who": "ermessenda",
+                "text": "dlg.ermessenda.1b"
+              }
+            ],
+            "goto": "m"
           }
         }
       },
@@ -18643,7 +19226,8 @@
               {
                 "id": "adeu",
                 "text": "dlg.gueraula.opt.adeu",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -18786,7 +19370,8 @@
               {
                 "id": "adeu2",
                 "text": "dlg.gueraula.opt.adeu2",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -18837,6 +19422,23 @@
                   },
                   {
                     "setFlag": "xarop_donat"
+                  }
+                ],
+                "itemsNow": true,
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "gueraula"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
                   }
                 ]
               }
@@ -19258,7 +19860,8 @@
               {
                 "id": "adeu",
                 "text": "dlg.ingilberga.opt.adeu",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -19346,7 +19949,23 @@
                       "flag": "queixa_copiada"
                     }
                   ]
-                }
+                },
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "ingilberga"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Mostra"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "ingilberga",
@@ -19400,7 +20019,23 @@
                       "who": "vet"
                     }
                   ]
-                }
+                },
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "ingilberga"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "ingilberga",
@@ -19683,7 +20318,8 @@
               {
                 "id": "adeu2",
                 "text": "dlg.ingilberga.opt.adeu2",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -19703,7 +20339,8 @@
                 "id": "adeu7",
                 "text": "dlg.ingilberga.opt.adeu7",
                 "silent": true,
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -19875,7 +20512,8 @@
               {
                 "id": "adeu",
                 "text": "dlg.joanet.opt.adeu",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -20083,7 +20721,33 @@
                     "who": "player",
                     "gest": null
                   }
-                ]
+                ],
+                "if": {
+                  "protagonist": "vet"
+                }
+              },
+              {
+                "who": "ramon",
+                "text": "dlg.pare_reixa.4b",
+                "stage": [
+                  {
+                    "who": "player",
+                    "face": "L"
+                  },
+                  {
+                    "who": "player",
+                    "gest": "Ajup"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "player",
+                    "gest": null
+                  }
+                ],
+                "if": {
+                  "protagonist": "iri"
+                }
               }
             ]
           }
@@ -20215,7 +20879,8 @@
               {
                 "id": "adeu0",
                 "text": "dlg.ponc.opt.adeu0",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -20394,6 +21059,17 @@
                   {
                     "setVar": "fase",
                     "value": 1
+                  },
+                  {
+                    "setFlag": "plou",
+                    "value": false
+                  }
+                ],
+                "stage": [
+                  {
+                    "prop": "pluja",
+                    "visible": false,
+                    "fade": 2.5
                   }
                 ]
               },
@@ -20563,7 +21239,8 @@
               {
                 "id": "adeu1",
                 "text": "dlg.ponc.opt.adeu1",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -20604,7 +21281,8 @@
               {
                 "id": "adeu1i",
                 "text": "dlg.ponc.opt.adeu1i",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -20664,7 +21342,8 @@
               {
                 "id": "adeu7",
                 "text": "dlg.ponc.opt.adeu7",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -20764,6 +21443,12 @@
           "mi": {
             "choices": [
               {
+                "id": "queixa_i",
+                "text": "dlg.sanca.opt.queixa",
+                "once": true,
+                "next": "queixa_i"
+              },
+              {
                 "id": "canem_i",
                 "text": "dlg.sanca.opt.canem_i",
                 "if": {
@@ -20782,7 +21467,8 @@
               {
                 "id": "adeu_i",
                 "text": "dlg.sanca.opt.adeu_i",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -20889,7 +21575,8 @@
               {
                 "id": "adeu",
                 "text": "dlg.sanca.opt.adeu",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -21025,7 +21712,23 @@
             "lines": [
               {
                 "who": "sanca",
-                "text": "dlg.sanca.12b"
+                "text": "dlg.sanca.12b",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "sanca"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Mostra"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "vet",
@@ -21099,6 +21802,15 @@
                 "text": "dlg.sanca.18"
               }
             ]
+          },
+          "queixa_i": {
+            "lines": [
+              {
+                "who": "sanca",
+                "text": "dlg.sanca.4"
+              }
+            ],
+            "goto": "mi"
           }
         }
       },
@@ -21226,7 +21938,8 @@
               {
                 "id": "adeu",
                 "text": "dlg.sunifred.opt.adeu",
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -21316,6 +22029,20 @@
                   {
                     "prop": "vi_creu",
                     "visible": false
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "sunifred"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Mostra"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
                   }
                 ]
               },
@@ -21348,8 +22075,22 @@
                 "text": "dlg.sunifred.9"
               },
               {
-                "who": "vet",
-                "text": "dlg.sunifred.10"
+                "who": "narrator",
+                "text": "joc.gest",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "gest": "Ajup",
+                    "hold": 0.7,
+                    "lookAt": "sunifred"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "narrator",
@@ -21372,7 +22113,23 @@
             "lines": [
               {
                 "who": "vet",
-                "text": "dlg.sunifred.13"
+                "text": "dlg.sunifred.13",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "sunifred"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Mostra"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
                 "who": "sunifred",
@@ -21427,7 +22184,8 @@
                 "id": "adeu7",
                 "text": "dlg.sunifred.opt.adeu7",
                 "silent": true,
-                "end": true
+                "end": true,
+                "nomesAmbAltres": true
               }
             ]
           },
@@ -21443,11 +22201,27 @@
             "lines": [
               {
                 "who": "vet",
-                "text": "dlg.sunifred.13"
+                "text": "dlg.sunifred.13",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "sunifred"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Mostra"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
               },
               {
-                "who": "vet",
-                "text": "sala.cuina.22",
+                "who": "narrator",
+                "text": "joc.gest",
                 "stage": [
                   {
                     "prop": "sunifred_dorm",
@@ -21460,9 +22234,22 @@
                   {
                     "who": "sunifred",
                     "anim": null
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "sunifred"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa",
+                    "hold": 0.9
                   }
                 ],
                 "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  },
                   {
                     "who": "sunifred",
                     "anim": "BeuD",
@@ -21531,7 +22318,7 @@
       "dlg.bonfill.12": "Un segell! I ben vell. Els segells vells són els que manen més.",
       "dlg.bonfill.13": "I aquests de la conjura de l'avet ho pagaran car, eh, germans?",
       "dlg.bonfill.14": "La Vet fa un bot.",
-      "dlg.bonfill.15": "(Tos d'ultratomba.)",
+      "dlg.bonfill.15": "Cof! COF... cof, cof.",
       "dlg.bonfill.16": "Germà, us conec d'algun lloc?",
       "dlg.bonfill.17": "La Vet aixeca la tauleta: «Vot de silenci extrem».",
       "dlg.bonfill.18": "Ah. Lletres. Doncs no, no em sona.",
@@ -21541,7 +22328,7 @@
       "dlg.bonfill.21": "Ramona?",
       "dlg.bonfill.22": "I ell?",
       "dlg.bonfill.23": "La Vet fa el senyal del vot de silenci.",
-      "dlg.bonfill.24": "(Tos, tos, TOS.)",
+      "dlg.bonfill.24": "Cof, cof... COF!",
       "dlg.bonfill.25": "Germà... Tos. I germà... Silenci. Passeu.",
       "dlg.bonfill.26": "En Bonfill hi dibuixa dos ninots: no sap escriure.",
       "dlg.bonfill.27": "Aneu a la cuina, que hi ha foc. I digueu a l'escrivà que el vi s'acaba.",
@@ -21568,20 +22355,21 @@
       "dlg.bonfill.opt.tres": "Tres testimonis i un segell.",
       "dlg.bonfill.opt.visca": "Visca el comte.",
       "dlg.ermessenda.1": "El rec sec, i el blat del monestir a mig moldre.",
+      "dlg.ermessenda.1b": "Resclosa buida i rec sec. Si m'has de deixar sense aigua, almenys treu-me aquell ferro de la comporta.",
       "dlg.ermessenda.2": "Una cosa que brilla, al mig de la resclosa. Amb barca hi arribaries, però en Joanet la té, i fa aigua.",
       "dlg.ermessenda.2b": "Una cosa que brilla, al mig de la resclosa. Ara que la barca ja no fa aigua, hi pots arribar.",
       "dlg.ermessenda.3": "L'aigua torna al rec. Que Déu et pagui, i si no, les nous.",
       "dlg.ermessenda.4": "Un monjo que sap on era la serra? Doncs sí, ho diria davant del jutge.",
       "dlg.ermessenda.5": "I la mola, qui la vigila? Si la deixo rodant sola, se m'encalla.",
       "dlg.ermessenda.6": "Mola aturada. Com sabeu vós, germà, com s'atura un molí?",
-      "dlg.ermessenda.7": "(Tos d'ultratomba.)",
+      "dlg.ermessenda.7": "Cof! COF... cof, cof.",
       "dlg.ermessenda.8": "Doncs vinga. Diré el que vaig veure.",
       "dlg.ermessenda.9": "Ja hi vaig, ja.",
       "dlg.ermessenda.opt.adeu": "Ja hi miro.",
       "dlg.ermessenda.opt.comporta": "Què hi ha a la comporta?",
       "dlg.gueraula.1": "Vet! Que bé. Tinc les mans plenes de sàlvia.",
       "dlg.gueraula.10": "La que fa dormir fa olor de mitjons.",
-      "dlg.gueraula.11": "Xarop de menta picant. Un glop, i fareu veu d'avi tota la nit. Dos glops, i no parlareu fins dijous.",
+      "dlg.gueraula.11": "Té, ja el tenia fet: xarop de menta picant. Un glop, i fareu veu d'avi tota la nit. Dos glops, i no parlareu fins dijous.",
       "dlg.gueraula.12": "Llana i resina. La pell d'ovella que hi ha al tamboret és blanca, però. Un monjo negre amb barba blanca és un avi.",
       "dlg.gueraula.13": "Tot? A veure...",
       "dlg.gueraula.14": "Barbes, no en veig.",
@@ -21663,13 +22451,13 @@
       "dlg.joanet.opt.barca": "Per què no pesques des de la barca?",
       "dlg.joanet.opt.comporta": "Què hi ha a la comporta?",
       "dlg.pare_reixa.1": "Filla? Soc aquí baix, entre bótes.",
-      "dlg.pare_reixa.2": "Mànec de boix i tres osques. És la meva marca.",
+      "dlg.pare_reixa.2": "Mànec de boix i tres osques. És la meva marca. Qui me l'hagi presa ja se n'haurà desfet: una serra robada crema a les mans. Amb el Ter tan ple, jo l'hauria llençada al riu.",
       "dlg.pare_reixa.3": "Aquest és el vi del batlle? Ara entenc per què no convida mai.",
       "dlg.pare_reixa.opt.adeu": "Te'n traurem, pare.",
       "dlg.pare_reixa.opt.be": "Estàs bé?",
       "dlg.pare_reixa.opt.serra": "Com és la teva serra?",
       "dlg.ponc.1": "Jutge Ponç, al servei del comte. Si veniu a declarar, porteu tres testimonis i un segell.",
-      "dlg.ponc.10": "M'ho ha dit la Gueraula. On és el pare?",
+      "dlg.ponc.10": "M'ho ha dit la Gueraula, l'apotecària del monestir. On és el pare?",
       "dlg.ponc.11": "Al celler del batlle. La serra és seva, l'ordre és d'ahir, i jo no sé llegir què hi diu.",
       "dlg.ponc.12": "Una serra robada, una ordre ja escrita i un culpable a punt. Massa a punt, tot plegat.",
       "dlg.ponc.13": "Això no és un arbre caigut, Iri. És una conjura.",
@@ -21702,7 +22490,7 @@
       "dlg.ponc.6": "Tothom mira en Ramon.",
       "dlg.ponc.7": "Saig. Custòdia preventiva, pendent de tres testimonis.",
       "dlg.ponc.8": "La serra me la van robar dijous, Iri. Digues-ho a la Vet. Ella sabrà què fer amb els pergamins.",
-      "dlg.ponc.9": "Tu ho has vist tot, eh? I no diràs res.",
+      "dlg.ponc.9": "I tu, avet, ho has vist tot, eh? I no diràs res.",
       "dlg.ponc.opt.adeu0": "Res, gràcies.",
       "dlg.ponc.opt.adeu1": "Res, gràcies.",
       "dlg.ponc.opt.adeu1i": "Ja ho veurem.",
@@ -21719,7 +22507,7 @@
       "dlg.sanca.10": "Doncs aquí tens una signatura molt recta.",
       "dlg.sanca.11": "I a la molinera, que fa tot el matí que crida? El rec s'ha quedat sense aigua. Alguna cosa ha encallat la comporta.",
       "dlg.sanca.12": "Un monjo a la plaça, de bon matí? Què voleu, pare?",
-      "dlg.sanca.13": "(Amb la veu més greu que li surt) Al judici. Signareu amb la vostra creu, davant de tothom.",
+      "dlg.sanca.13": "Al judici. Signareu amb la vostra creu, davant de tothom.",
       "dlg.sanca.14": "Amb la torta?",
       "dlg.sanca.15": "Amb la torta.",
       "dlg.sanca.16": "Doncs vinga, dones. Anem a fer creus.",
@@ -21742,7 +22530,6 @@
       "dlg.sanca.opt.queixa": "Què és aquesta queixa?",
       "dlg.sanca.opt.tracte": "Si puc llegir la queixa, us diré quins noms hi ha.",
       "dlg.sunifred.1": "En què us puc servir? Amb molt de gust, i amb tinta.",
-      "dlg.sunifred.10": "(S'ennuega. En silenci.)",
       "dlg.sunifred.11": "A la llar, a l'Iri li cau el cullerot.",
       "dlg.sunifred.12": "(fluix) És ell. La serra, la queixa, l'ordre. És el signe d'en Sunifred.",
       "dlg.sunifred.13": "«Més vi, germà?»",
@@ -21768,7 +22555,7 @@
       "dlg.sunifred.opt.vi": "(Escriu a la tauleta) «Més vi, germà?»",
       "dlg.ponc.36": "El judici, demà al matí, aquí davant de l'avet.",
       "dlg.ponc.37": "Tenim fins demà al matí per saber qui l'ha tombat. I per què.",
-      "dlg.ponc.38": "Quan em necessitis, toca la meva cara, a baix a l'esquerra. Les pistes, ara, al menú.",
+      "dlg.ponc.38": "Si em necessites, no aniré gaire lluny. Tu ves per la serra; jo, per l'abadessa.",
       "dlg.gueraula.25": "A veure aquest xarop de menta... Glup.",
       "dlg.gueraula.26": "Cof! Cof, cof! Crema!",
       "dlg.gueraula.27": "Era mig glop! Veu d'avi, però amb algun gall. Quan se t'escapi, tus. I tu, Vet, que no n'has begut, ni una paraula.",
@@ -21776,9 +22563,9 @@
       "dlg.gueraula.19b": "I els hàbits? Torna'ls a l'Iri, que els porti ella quan vingui a vestir-se: cadascuna el que ha fet.",
       "dlg.sanca.11b": "I la molinera, almenys, ja no crida. Diu que la llenyatera li ha desencallat la comporta. Aquesta sí que no llegeix, però s'espavila.",
       "dlg.ponc.37b": "L'abadessa ens pot ajudar, però voldrà proves. L'ordre del jutge, i la queixa contra les monges que diuen que han clavat a la porta de Sant Pol.",
-      "dlg.ponc.37c": "I la serra del pare. Si no la té ell, algú la té.",
-      "dlg.ingilberga.9b": "(Li ensenya la tauleta) La queixa: tots els noms, copiats aquí.",
-      "dlg.ingilberga.10b": "(Li ensenya la serra) La serra del pare. Era encallada a la comporta del rec.",
+      "dlg.ponc.37c": "I la serra del pare. Qui l'ha feta servir se n'haurà volgut desfer, i aquesta nit el Ter baixava ple.",
+      "dlg.ingilberga.9b": "La queixa: tots els noms, copiats aquí.",
+      "dlg.ingilberga.10b": "La serra del pare. Era encallada a la comporta del rec.",
       "dlg.sanca.3b": "Ja tens el cànem, noia. Ara vull aquells noms.",
       "dlg.sanca.3c": "Trenta noms i una sola mà. Encara em bull la sang.",
       "dlg.sunifred.19": "Aneu en pau, germà. I amb la gerra plena.",
@@ -21791,10 +22578,11 @@
       "dlg.ingilberga.p5": "Hi ha un tros de segell que era sota les arrels. Però el relleu és tan gastat que no s'hi llegeix res.",
       "dlg.ingilberga.p6": "Tu tens carbonet i pergamí, Vet. Fes-ne un calc, i sabrem de qui és.",
       "dlg.ingilberga.p7": "Torneu a mirar on era l'avet. Si l'han tombat per alguna cosa, potser la cosa encara hi és.",
-      "dlg.ingilberga.p8": "Aquest segell em diu més que tota la resta. Quan sàpigues de qui és, torna.",
+      "dlg.ingilberga.p8": "Aquest segell em pot dir més que tota la resta. Quan sàpigues de qui és, torna.",
       "dlg.ingilberga.17b": "I a la porta de l'ala dels canonges, de nit, hi ha guàrdia. Sense un salconduit segellat, no passareu.",
       "dlg.pare_reixa.4": "Ja ho sé, filla. Tu porta-hi les lletres, que la tossuderia ja la hi posa la teva germana.",
-      "dlg.ermessenda.4a": "(Amb veu d'avi) Molinera: al judici us necessiten. Vós vau veure on era la serra.",
+      "dlg.pare_reixa.4b": "Ja ho sé, filla. Tu porta-hi la tossuderia, que les lletres ja les hi posa la teva germana.",
+      "dlg.ermessenda.4a": "Molinera: al judici us necessiten. Vós vau veure on era la serra.",
       "dlg.sanca.12b": "Pare, si jo no sé llegir. Per això signo amb una creu.",
       "final.avet.1": "El jutge Ponç va demanar al comte un faristol nou. L'acta del judici té tres còpies, sense cap errata.",
       "final.avet.2": "En Sunifred rega l'avet cada dia. Diu que és el document més ben arxivat que ha vist mai.",
@@ -21968,6 +22756,7 @@
       "donar.guarda": "Això ho guardo jo. Les proves, les porto jo.",
       "donar.ara_no": "Ara no. Ja ho porto jo, i ara no hi ha temps per anar passant-nos coses.",
       "donar.guarda_disfressa": "Això ho porto jo fins que la Gueraula ens vesteixi.",
+      "joc.gest": "",
       "mis.acte1.obj.abadessa": "Convèncer l'abadessa.",
       "mis.acte1.obj.ordre": "Llegir l'ordre del jutge.",
       "mis.acte1.obj.queixa": "Llegir la queixa de la plaça.",
@@ -22015,6 +22804,8 @@
       "obj.carbonet.nom": "el carbonet",
       "obj.cardo.amb_article": "el cardó",
       "obj.cardo.desc": "Un cap de cardó sec, ple de ganxos. Carda la llana millor que una pinta.",
+      "obj.cardo.deixa": "El cardó ja ha fet la seva feina. El deixo aquí, que no em punxi la bossa.",
+      "obj.pegot.deixa": "I el que queda del pegot ja no em serveix de res: el deixo, que m'ho enganxa tot.",
       "obj.cardo.nom": "el cardó",
       "obj.carta_calcada.amb_article": "la carta calcada",
       "obj.carta_calcada.desc": "La carta d'en Sunifred al comte, calcada amb carbonet: «quan l'avet caigui, la terra tornarà a vós...».",
@@ -22071,6 +22862,7 @@
       "obj.habits_curts.amb_article": "els hàbits",
       "obj.habits_curts.desc": "Dos hàbits negres, a la mida. Bé, gairebé.",
       "obj.habits_curts.nom": "els hàbits de monjo",
+      "obj.habits_curts.refusa_vet": "Porta'ls tu, que els has fet tu i te'ls has de posar. La Gueraula vol que cadascuna porti el que ha fet.",
       "obj.llana.amb_article": "la llana",
       "obj.llana.desc": "Llana negra, cardada i esponjosa. Encara no és una barba.",
       "obj.llana.nom": "la llana cardada",
@@ -22482,7 +23274,7 @@
       "sala.apotecaria.29": "La taula de la Gueraula. Pergamins, flascons i una cullera que no vull saber per a què és.",
       "sala.apotecaria.3": "«Mentha». Menta.",
       "sala.apotecaria.30": "La porta del claustre.",
-      "sala.apotecaria.4": "Menta. Fa olor de cuina neta: no fa dormir ningú. I el xarop de la veu, la Gueraula ja el té fet.",
+      "sala.apotecaria.4": "Menta. Fa olor de cuina neta: no fa dormir ningú. Per a la veu, potser sí: la Gueraula en deu saber alguna cosa.",
       "sala.apotecaria.5": "«Ruta». Ruda.",
       "sala.apotecaria.6": "Ruda. Pudor, però de ruda. No de mitjons.",
       "sala.apotecaria.7": "«Salvia». Sàlvia.",
@@ -22604,6 +23396,7 @@
       "sala.bugaderia.29": "Pi, no. Fa més fum que foc.",
       "sala.bugaderia.3": "El bagul, obert i buit. Bé, hi ha un mitjó desaparellat.",
       "sala.bugaderia.30": "Carbó apagat. D'una espurna no pren, i jo vull una cosa que s'encengui de seguida. I aquest carbó és de la Vet.",
+      "sala.bugaderia.30b": "Pollancre: tou i lleuger com el suro. Fa una flamarada i s'apaga abans que l'aigua se n'adoni.",
       "sala.bugaderia.31": "Pollancre, no. Una flamarada i adeu.",
       "sala.bugaderia.32": "Alzina: seca, densa, i crema tota la nit.",
       "sala.bugaderia.33": "Alzina. Aquesta és la bona.",
@@ -22661,7 +23454,7 @@
       "sala.claustre.27": "Jo amb tines, menys. La bugaderia és de l'Iri.",
       "sala.claustre.28": "La porta de l'apotecaria. Fa olor de romaní i de coses que exploten.",
       "sala.claustre.29": "Jo amb flascons, no. Que la Gueraula ho faci amb la Vet.",
-      "sala.claustre.3": "Emma abbatissa. La primera abadessa. Això és el seu segell.",
+      "sala.claustre.3": "La mare Emma... Feia setanta anys que ningú no veia aquest segell.",
       "sala.claustre.4": "Hi havia una cosa de l'Emma sota l'avet. I algú ho sabia.",
       "sala.claustre.5": "Ja s'ha fet fosc. Que la sort us acompanyi, i la Gueraula també.",
       "sala.claustre.6": "Bon dia, germans. Ja sé que no sou germans. Ningú més ho sap.",
@@ -22681,32 +23474,27 @@
       "sala.claustre.porta_monestir.nom": "la sortida",
       "sala.credits.nom": "Crèdits",
       "sala.cuina.1": "Per fi, servei! Han fet fora les dones de la cuina, per la inspecció. Des d'aleshores sopo fred.",
-      "sala.cuina.10": "(Fa un senyal a l'Iri amb el mocador, cap a la pila d'olles.)",
-      "sala.cuina.11": "(Amb veu d'avi) Ui, quin entrebanc! Cof, cof.",
+      "sala.cuina.11": "Ui, quin entrebanc! Cof, cof.",
       "sala.cuina.12": "Germà! Que no som a Ripoll!",
       "sala.cuina.13": "Ja està tot per terra.",
-      "sala.cuina.14": "Si les tiro jo, em veurà. Que ho faci l'Iri, des de la llar. Un senyal, i prou.",
+      "sala.cuina.14": "Si les tiro jo, em veurà. Que ho faci l'Iri, des de la llar: un senyal amb el mocador, i prou.",
       "sala.cuina.15": "La taula llarga del refetor. Per a trenta monges, i avui només hi ha un escrivà.",
       "sala.cuina.16": "Una gerra de vi del monestir.",
       "sala.cuina.17": "Vi amb valeriana. Fa una mica de pudor de mitjons, però en Sunifred ja ha begut prou per no notar-ho.",
       "sala.cuina.18": "Tiro la valeriana a la gerra mentre ell mira les olles. Remeno amb el dit.",
       "sala.cuina.19": "Germà?",
       "sala.cuina.2": "Germà, vi.",
-      "sala.cuina.20": "(Serveix vi a l'escrivà, com si res.)",
       "sala.cuina.21": "Molt bé.",
-      "sala.cuina.22": "(Omple la copa de l'escrivà.)",
       "sala.cuina.23": "Ah, un vi amb caràcter. Una mica de... formatge?",
       "sala.cuina.25": "Un document... segellat... Zzz.",
-      "sala.cuina.26": "(Omple la copa de l'escrivà.)",
       "sala.cuina.27": "Gràcies, germà. Que no s'acabi.",
       "sala.cuina.28": "Ja n'ha begut prou.",
       "sala.cuina.29": "La copa de l'escrivà. La tapa amb la mà entre glop i glop.",
-      "sala.cuina.3": "(Escriu a la tauleta) «Sí, germà.»",
+      "sala.cuina.3": "«Sí, germà.»",
       "sala.cuina.30": "No puc: la tapa amb la mà. Hi ha molt verí en aquest món, diu.",
       "sala.cuina.31": "La copa, no. La gerra.",
       "sala.cuina.32": "Un banc llarg, de roure. Fa trenta anys que hi seuen monges, i no s'ha queixat mai.",
-      "sala.cuina.33": "(Li fa pessigolles al nas amb la ploma.)",
-      "sala.cuina.34": "(Es grata el nas amb la mà del cinyell.) Mmf...",
+      "sala.cuina.34": "Mmf...",
       "sala.cuina.35": "Les claus! Ja les tinc.",
       "sala.cuina.36": "Ha dit «s'arxiva». El document de l'Emma no l'ha cremat.",
       "sala.cuina.37": "I la seva, la del comte, l'ha escrita al faristol.",
@@ -22717,7 +23505,6 @@
       "sala.cuina.5": "Olles de ferro penjades. Si en cau una, ho sent tot el comtat.",
       "sala.cuina.6": "Una pila d'olles en equilibri. Ve de gust.",
       "sala.cuina.7": "Les olles, per terra. Un terrabastall de primera.",
-      "sala.cuina.8": "(Fa un senyal a l'Iri amb el mocador, cap a la pila d'olles.)",
       "sala.cuina.9": "Primer fes-lo xerrar, que estigui entretingut. Després faig soroll.",
       "sala.cuina.banc.nom": "el banc",
       "sala.cuina.copa.nom": "la copa",
@@ -22896,7 +23683,7 @@
       "sala.mur_avet.16": "Si toco una pedra, cau tot. I aleshores la negligència serà meva.",
       "sala.mur_avet.17": "Cent trenta anys dret, i una nit de vent.",
       "sala.mur_avet.18": "L'avet de l'Emma. Avui té més públic que mai.",
-      "sala.mur_avet.19": "Ningú no toca l'avet fins que no consti en acta.",
+      "sala.mur_avet.19": "Ningú no talla l'avet fins que no consti en acta. És una prova.",
       "sala.mur_avet.2": "Per ordre del comte Bernat: l'abadessa Ingilberga, culpable de negligència arbòria.",
       "sala.mur_avet.20": "Ja està serrat. Per això som aquí.",
       "sala.mur_avet.21": "Pesa més que un bou. Ni s'immuta.",
@@ -22906,6 +23693,7 @@
       "sala.mur_avet.26": "Branques apartades. El camí cap a les arrels és lliure.",
       "sala.mur_avet.27": "Ja les he apartat.",
       "sala.mur_avet.28": "Amb els guants, les aparto. Ja hi ha pas cap a les arrels.",
+      "sala.mur_avet.28b": "Apartar no és tallar. Aparteu, aparteu: també vull veure-hi les arrels. Però ni una estella, eh?",
       "sala.mur_avet.29": "Ningú no talla l'avet fins que no consti en acta. Ni les branques.",
       "sala.mur_avet.3": "I de bruixeria meteorològica, pendent de confirmar.",
       "sala.mur_avet.30": "Ai! Punxen com un gat enfadat. Sense guants, no.",
@@ -23031,6 +23819,7 @@
       "sala.pont_ter.11": "El sobreeixidor, aixecat. L'aigua s'escola per sota.",
       "sala.pont_ter.12": "No és per tallar, eh. És per fer palanca.",
       "sala.pont_ter.13": "...Ja està! L'aigua s'escola i la resclosa baixa.",
+      "sala.pont_ter.13b": "Ei! Què fas, desgraciada? Que em buides la resclosa! ...Ah. Mira-la, ara: hi ha una cosa encallada a la comporta.",
       "sala.pont_ter.14": "Ara es veu què hi ha a la comporta: ferro, i dents. Però és al mig de la resclosa. A peu no hi arribo.",
       "sala.pont_ter.15": "Fusta molla i plena d'aigua. Pesa com un bou. Amb les mans, no.",
       "sala.pont_ter.16": "Ja és aixecat.",
@@ -23066,7 +23855,7 @@
       "sala.pont_ter.43": "Empenyo la barca al corrent, amb en Joanet dormint a dins.",
       "sala.pont_ter.44": "...Ja hi som, a l'altre món?",
       "sala.pont_ter.45": "Sense pega, aquesta barca fa més aigua que un cistell.",
-      "sala.pont_ter.46": "El rec del molí, sec. Fa pena.",
+      "sala.pont_ter.46": "L'aigua cau per la resclosa, però al rec del molí no n'hi entra ni un raig. Alguna cosa encalla la comporta.",
       "sala.pont_ter.47": "El rec, ple. L'aigua torna al molí del monestir. I el rec passa per sota, diu l'Ermessenda.",
       "sala.pont_ter.48": "Els horts de la vora del riu. Cols, porros i fang.",
       "sala.pont_ter.49": "Un salze. Fusta tova, que no serveix ni per encendre. Bonic, però.",
@@ -23132,15 +23921,15 @@
       "sala.scriptorium.28": "La porta per on hem entrat. Per aquí se'n van els canonges, i per aquí tornen.",
       "sala.scriptorium.29": "No me'n vaig sense el que hem vingut a buscar.",
       "sala.scriptorium.3": "Faristols inclinats, amb tinters i plomes. Fa olor de cola de pell i de feina.",
-      "sala.scriptorium.30": "(Li ensenya la tauleta: «Quina paraula és aquesta?»)",
+      "sala.scriptorium.30": "«Quina paraula és aquesta?»",
       "sala.scriptorium.31": "«Abadessa». Amb una essa.",
       "sala.scriptorium.32": "Amb dues!",
       "sala.scriptorium.33": "Amb una!",
       "sala.scriptorium.34": "Discuteixen la lletra, de nas a nas. Ningú no mira l'espelma.",
-      "sala.scriptorium.35": "(Escriu a la tauleta: «Un ratolí! A la cuina! N'he vist la cua!»)",
+      "sala.scriptorium.35": "«Un ratolí! A la cuina! N'he vist la cua!»",
       "sala.scriptorium.36": "Un ratolí? A la cuina? Amb l'escrivà dormint-hi?",
       "sala.scriptorium.37": "Som-hi, germà. Armats.",
-      "sala.scriptorium.38": "(Imita la tos de l'Iri.)",
+      "sala.scriptorium.38": "Cof... cof, COF!",
       "sala.scriptorium.39": "Germà, això no és una tos, és un terratrèmol. Aneu-vos-en al llit.",
       "sala.scriptorium.4": "L'ordre d'expulsió, per triplicat. A la primera hi diu «abadesa», a la segona «abbadessa», a la tercera «avadesa».",
       "sala.scriptorium.40": "Shhh. Silenci, germà. Copiem.",
@@ -23171,9 +23960,9 @@
       "sala.moli.34": "Per fi! Què, que us heu trobat una romaguera pel camí?",
       "sala.moli.35": "Dues. Amb tonsura, buscant un ratolí amb un faristol.",
       "sala.proleg.4": "Fa cent trenta anys, l'abadessa Emma va plantar un avet al costat del monestir. L'únic de la vall.",
-      "sala.proleg.5": "El comte Bernat de Besalú deu una fortuna al monestir. I el comte té mala memòria per als deutes.",
       "sala.mur_avet.76": "Ens han cridat del monestir per desembussar el carrer. Avui cobrem en llenya.",
       "sala.mur_avet.77": "Per tant, les terres del monestir tornen al comte. Tres testimonis i un segell.",
+      "sala.mur_avet.77b": "(fluix) Tornen al comte, diu. El comte deu al monestir més del que val tota la vall: amb les terres a la butxaca, s'acaba el deute.",
       "sala.mur_avet.78": "(fluix) Tres testimonis. La Sança, que no ha signat res.",
       "sala.mur_avet.78b": "(fluix) L'Ermessenda, que va veure com treien la serra de la comporta.",
       "sala.mur_avet.78c": "(fluix) I en Joanet, que pesca cada nit davant de l'avet. Alguna cosa deu haver vist.",
@@ -23193,13 +23982,14 @@
       "sala.cuina.copa_girat": "Ni mirant les olles no deixa anar la copa. La gerra, en canvi, no la vigila ningú.",
       "sala.placa_sant_pol.11b": "Si aquesta campana sonés, el saig hi correria: és la seva feina. Però el campanar no té corda.",
       "sala.placa_sant_pol.31b": "I la Vet no és aquí per llegir la queixa. Ho hem de fer juntes: ella a la porta, jo a la corda.",
-      "sala.claustre.2b": "(Cantant fluixet, mentre pica herbes) L'avet que plantà l'Emma... té les arrels... la-ra-la...",
+      "sala.claustre.2b": "L'avet que plantà l'Emma... té les arrels... la-ra-la...",
       "sala.bugaderia.27b": "L'alzina ja hi és, i el foguer el porto a la bossa. Però l'alzina no pren d'una espurna: li cal alguna cosa que s'encengui de seguida.",
       "sala.scriptorium.26b": "Ja no hi ha cap canonge. Ara, la clau.",
       "sala.claustre.4b": "La Gueraula sempre taral·leja una cançó de l'Emma i de l'avet. Fes-te-la cantar sencera, Vet.",
-      "sala.claustre.4c": "(Sense deixar de picar) Si m'ho demana bé...",
+      "sala.claustre.4c": "Si m'ho demana bé...",
       "sala.apotecaria.14b": "Caparrós, per fer tinta. Ara no em cal fer tinta.",
-      "sala.cuina.43": "(fluix) I si cal que es giri, fes-me un senyal. Tinc una pila d'olles a tocar.",
+      "sala.cuina.43": "(fluix) I si cal que es giri, fes-me un senyal amb el mocador. Tinc una pila d'olles a tocar.",
+      "sala.cuina.44": "(fluix) Xerrar, no. Quan vulguis que es giri, ensenya'm el mocador i tiro les olles.",
       "sala.cuina.21b": "(fluix) M'ha vist la mà a la gerra. Amb ell mirant, no hi puc tirar res.",
       "sala.scriptorium.5b": "Tres còpies, tres maneres d'escriure «abadessa». Qui s'hi ha de barallar són ells: li ho hauria d'ensenyar a un dels canonges.",
       "sala.arxiu.11b": "Rotlles de comptes... i el fons ha fet clic. Ara balla una mica.",

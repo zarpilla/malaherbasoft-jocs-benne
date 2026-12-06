@@ -4,6 +4,214 @@
     "name": "pj.iri.nom",
     "interactions": [
       {
+        "verb": [
+          "use",
+          "give"
+        ],
+        "item": "mocador",
+        "if": {
+          "all": [
+            {
+              "inRoom": "cuina"
+            },
+            {
+              "protagonist": "vet"
+            },
+            {
+              "flag": "signe_vist",
+              "is": false
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "joc.gest",
+            "stage": [
+              {
+                "who": "vet",
+                "face": "L"
+              },
+              {
+                "who": "vet",
+                "gest": "Fa",
+                "hold": 0.9
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "vet",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "iri",
+            "text": "sala.cuina.9"
+          }
+        ]
+      },
+      {
+        "verb": [
+          "use",
+          "give"
+        ],
+        "item": "mocador",
+        "if": {
+          "all": [
+            {
+              "inRoom": "cuina"
+            },
+            {
+              "protagonist": "vet"
+            },
+            {
+              "all": [
+                {
+                  "flag": "signe_vist"
+                },
+                {
+                  "flag": "vi_drogat",
+                  "is": false
+                },
+                {
+                  "flag": "olles_caigudes",
+                  "is": false
+                }
+              ]
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "joc.gest",
+            "stage": [
+              {
+                "prop": "olles_caigudes",
+                "visible": false
+              },
+              {
+                "who": "vet",
+                "face": "L"
+              },
+              {
+                "who": "vet",
+                "gest": "Fa",
+                "hold": 0.9
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "vet",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "iri",
+            "text": "sala.cuina.11",
+            "sound": "olles",
+            "stage": [
+              {
+                "who": "iri",
+                "face": "L"
+              },
+              {
+                "who": "iri",
+                "gest": "Fa"
+              },
+              {
+                "prop": "olles_cauen",
+                "visible": true,
+                "hold": 0.35
+              },
+              {
+                "prop": "olles_caigudes",
+                "visible": true
+              },
+              {
+                "prop": "olles_cauen",
+                "visible": false
+              },
+              {
+                "shake": 0.4
+              }
+            ],
+            "stageAfter": [
+              {
+                "who": "iri",
+                "gest": null
+              }
+            ]
+          },
+          {
+            "who": "sunifred",
+            "text": "sala.cuina.12",
+            "stage": [
+              {
+                "who": "sunifred",
+                "face": "L"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "setFlag": "olles_caigudes"
+          },
+          {
+            "setFlag": "sunifred_girat"
+          }
+        ]
+      },
+      {
+        "verb": [
+          "use",
+          "give"
+        ],
+        "item": "mocador",
+        "lines": [
+          {
+            "who": "iri",
+            "text": "sala.cuina.13"
+          }
+        ],
+        "if": {
+          "all": [
+            {
+              "inRoom": "cuina"
+            },
+            {
+              "protagonist": "vet"
+            }
+          ]
+        }
+      },
+      {
+        "verb": "talkTo",
+        "if": {
+          "all": [
+            {
+              "inRoom": "cuina"
+            },
+            {
+              "protagonist": "vet"
+            },
+            {
+              "flag": "olles_caigudes",
+              "is": false
+            }
+          ]
+        },
+        "lines": [
+          {
+            "who": "iri",
+            "text": "sala.cuina.44"
+          }
+        ]
+      },
+      {
         "verb": "talkTo",
         "if": {
           "all": [

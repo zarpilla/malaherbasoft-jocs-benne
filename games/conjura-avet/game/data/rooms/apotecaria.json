@@ -452,6 +452,108 @@
           "lines": [
             {
               "who": "player",
+              "text": "obj.combo.unguent.1",
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 431,
+                    "y": 200
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
+            },
+            {
+              "who": "gueraula",
+              "text": "obj.combo.unguent.g.1"
+            }
+          ],
+          "effects": [
+            {
+              "takeItem": "mel"
+            },
+            {
+              "takeItem": "carbo"
+            },
+            {
+              "giveItem": "unguent"
+            }
+          ],
+          "if": {
+            "hasItem": "carbo"
+          }
+        },
+        {
+          "verb": "use",
+          "item": "carbo",
+          "lines": [
+            {
+              "who": "player",
+              "text": "obj.combo.unguent.1",
+              "stage": [
+                {
+                  "who": "player",
+                  "walk": {
+                    "x": 431,
+                    "y": 200
+                  }
+                },
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Feina"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
+            },
+            {
+              "who": "gueraula",
+              "text": "obj.combo.unguent.g.1"
+            }
+          ],
+          "effects": [
+            {
+              "takeItem": "mel"
+            },
+            {
+              "takeItem": "carbo"
+            },
+            {
+              "giveItem": "unguent"
+            }
+          ],
+          "if": {
+            "hasItem": "mel"
+          }
+        },
+        {
+          "verb": "use",
+          "item": "mel",
+          "lines": [
+            {
+              "who": "player",
               "text": "sala.apotecaria.27"
             }
           ]

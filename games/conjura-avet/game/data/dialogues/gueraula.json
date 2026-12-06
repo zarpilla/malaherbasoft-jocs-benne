@@ -56,7 +56,8 @@
         {
           "id": "adeu",
           "text": "dlg.gueraula.opt.adeu",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -199,7 +200,8 @@
         {
           "id": "adeu2",
           "text": "dlg.gueraula.opt.adeu2",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -250,6 +252,23 @@
             },
             {
               "setFlag": "xarop_donat"
+            }
+          ],
+          "itemsNow": true,
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "gueraula"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
             }
           ]
         }

@@ -3,6 +3,13 @@
   "displayName": "sanca",
   "options": [
     {
+      "id": "mi__queixa_i",
+      "scriptName": "mi__queixa_i",
+      "text": "Què és aquesta queixa?",
+      "enabled": false,
+      "say": false
+    },
+    {
       "id": "mi__canem_i",
       "scriptName": "mi__canem_i",
       "text": "Em deixaríeu cànem?",

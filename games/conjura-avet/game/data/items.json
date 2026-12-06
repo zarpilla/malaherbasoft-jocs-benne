@@ -116,7 +116,10 @@
   },
   "habits_curts": {
     "name": "obj.habits_curts.nom",
-    "description": "obj.habits_curts.desc"
+    "description": "obj.habits_curts.desc",
+    "props": {
+      "refusa_vet": "obj.habits_curts.refusa_vet"
+    }
   },
   "tisores": {
     "name": "obj.tisores.nom",
@@ -238,6 +241,16 @@
                 "gest": null
               }
             ]
+          },
+          {
+            "who": "player",
+            "text": "obj.cardo.deixa",
+            "effects": [
+              {
+                "takeItem": "cardo"
+              }
+            ],
+            "itemsNow": true
           }
         ],
         "effects": [
@@ -782,6 +795,26 @@
                 "gest": null
               }
             ]
+          },
+          {
+            "who": "player",
+            "text": "obj.pegot.deixa",
+            "if": {
+              "any": [
+                {
+                  "hasItem": "salconduit_resina"
+                },
+                {
+                  "hasItem": "salconduit"
+                }
+              ]
+            },
+            "effects": [
+              {
+                "takeItem": "pegot"
+              }
+            ],
+            "itemsNow": true
           }
         ],
         "effects": [
@@ -977,6 +1010,19 @@
                 "gest": null
               }
             ]
+          },
+          {
+            "who": "player",
+            "text": "obj.pegot.deixa",
+            "if": {
+              "hasItem": "barbes"
+            },
+            "effects": [
+              {
+                "takeItem": "pegot"
+              }
+            ],
+            "itemsNow": true
           }
         ],
         "effects": [

@@ -72,6 +72,10 @@
           ]
         },
         {
+          "who": "ramon",
+          "text": "sala.mur_avet.77b"
+        },
+        {
           "who": "iri",
           "text": "sala.mur_avet.4",
           "stage": [
@@ -359,6 +363,75 @@
         },
         {
           "verb": "use",
+          "item": "guants",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.28",
+              "stage": [
+                {
+                  "who": "player",
+                  "face": "L"
+                },
+                {
+                  "who": "player",
+                  "gest": "Ajup"
+                },
+                {
+                  "prop": "branques_apartades",
+                  "visible": true,
+                  "fade": 0.8,
+                  "hold": 0.8
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "player",
+                  "gest": null
+                }
+              ]
+            },
+            {
+              "who": "ponc",
+              "text": "sala.mur_avet.28b",
+              "if": {
+                "any": [
+                  {
+                    "var": "fase",
+                    "op": "==",
+                    "value": 0
+                  },
+                  {
+                    "var": "fase",
+                    "op": "==",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "branques_apartades"
+            }
+          ],
+          "if": {
+            "flag": "branques_apartades",
+            "is": false
+          }
+        },
+        {
+          "verb": "use",
+          "item": "guants",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.27"
+            }
+          ]
+        },
+        {
+          "verb": "use",
           "item": "destral",
           "if": {
             "any": [
@@ -494,6 +567,24 @@
                   "gest": null
                 }
               ]
+            },
+            {
+              "who": "ponc",
+              "text": "sala.mur_avet.28b",
+              "if": {
+                "any": [
+                  {
+                    "var": "fase",
+                    "op": "==",
+                    "value": 0
+                  },
+                  {
+                    "var": "fase",
+                    "op": "==",
+                    "value": 1
+                  }
+                ]
+              }
             }
           ],
           "effects": [

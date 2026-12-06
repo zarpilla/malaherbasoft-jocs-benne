@@ -81,7 +81,8 @@
         {
           "id": "adeu",
           "text": "dlg.bonfill.opt.adeu",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },

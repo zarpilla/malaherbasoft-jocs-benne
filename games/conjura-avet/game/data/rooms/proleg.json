@@ -25,11 +25,7 @@
         },
         {
           "who": "narrator",
-          "text": "sala.proleg.4"
-        },
-        {
-          "who": "narrator",
-          "text": "sala.proleg.5",
+          "text": "sala.proleg.4",
           "stageAfter": [
             {
               "prop": "fanal",

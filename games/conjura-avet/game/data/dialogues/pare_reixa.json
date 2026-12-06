@@ -125,7 +125,33 @@
               "who": "player",
               "gest": null
             }
-          ]
+          ],
+          "if": {
+            "protagonist": "vet"
+          }
+        },
+        {
+          "who": "ramon",
+          "text": "dlg.pare_reixa.4b",
+          "stage": [
+            {
+              "who": "player",
+              "face": "L"
+            },
+            {
+              "who": "player",
+              "gest": "Ajup"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "player",
+              "gest": null
+            }
+          ],
+          "if": {
+            "protagonist": "iri"
+          }
         }
       ]
     }

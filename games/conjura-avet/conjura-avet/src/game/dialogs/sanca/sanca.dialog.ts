@@ -6,6 +6,10 @@ dialog.onStart(() => {
   startNarrativeDialog('sanca', dialog)
 })
 
+options.mi__queixa_i.onChoose(() => {
+  chooseNarrativeOption('sanca', dialog, 'mi', 'queixa_i')
+})
+
 options.mi__canem_i.onChoose(() => {
   chooseNarrativeOption('sanca', dialog, 'mi', 'canem_i')
 })

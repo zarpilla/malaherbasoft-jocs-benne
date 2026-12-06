@@ -83,7 +83,8 @@
         {
           "id": "adeu",
           "text": "dlg.joanet.opt.adeu",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },

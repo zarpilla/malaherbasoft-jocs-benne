@@ -740,7 +740,8 @@
           "verb": [
             "push",
             "pull",
-            "use"
+            "use",
+            "pickUp"
           ],
           "if": {
             "all": [
@@ -765,7 +766,8 @@
           "verb": [
             "push",
             "pull",
-            "use"
+            "use",
+            "pickUp"
           ],
           "if": {
             "flag": "estendard_paret",
@@ -787,7 +789,8 @@
           "verb": [
             "push",
             "pull",
-            "use"
+            "use",
+            "pickUp"
           ],
           "lines": [
             {

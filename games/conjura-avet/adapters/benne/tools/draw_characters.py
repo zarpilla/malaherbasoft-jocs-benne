@@ -322,7 +322,7 @@ def person_tags(spec, gestos, dirs=DIRS, prefix='', camina=True):
 # El gest `Fa` (de perfil): el braç del davant s'estira endavant i una mica avall (fer anar el salabre, donar, agafar)
 # i s'hi queda fins que la indicació d'escena el treu (`"gest": null`) o s'acaben les línies.
 GEST_FA = (0.35, 0.7, 1.0, 1.0)
-AMB_GEST = ('iri', 'vet')
+AMB_GEST = ('iri', 'vet', 'gueraula')               # (la Gueraula, per picar al morter: `Feina`, tasca 874)
 
 
 def _estira(k, abans=None, colze=(70, 4)):

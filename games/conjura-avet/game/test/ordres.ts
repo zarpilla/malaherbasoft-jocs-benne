@@ -104,7 +104,9 @@ export function ordres(p: Jugador, n: Narrative) {
   p.use('ploma', item('pergamins'));
   p.do('pickUp', 'mel');
   p.do('pickUp', 'llar');
-  p.use('carbo', item('mel'));
+  // L'ungüent, al morter: amb la mel i el carbó a la bossa, hi barreja totes dues coses (tasca 878).
+  p.use('carbo', 'morter');
+  expect(n.world.hasItem('unguent')).toBe(true);
   // El caparrós, encara no: ningú no sap que els hàbits són blancs.
   p.do('pickUp', 'atramentum');
   expect(n.world.hasItem('caparros')).toBe(false);
@@ -136,18 +138,18 @@ export function ordres(p: Jugador, n: Narrative) {
   p.use('tisores', item('habits'));
   p.do('walkTo', 'porta');
   p.do('give', 'vet', 'retalls');
-  // Els hàbits a les mans de la Vet: la Gueraula ho veu, i la Vet els torna.
-  p.do('give', 'vet', 'habits_curts');
+  // Els hàbits, la Vet no els agafa: que els porti qui els ha fet (tasca 880).
+  expect(claus(p.do('give', 'vet', 'habits_curts'))).toEqual(['obj.habits_curts.refusa_vet']);
+  expect(p.inventory('iri')).toContain('habits_curts');
   canvia('vet');
   p.do('walkTo', 'porta_apotecaria');
   p.use('pegot', item('salconduit_brut'));
   p.use('cera', item('salconduit_resina'));
-  p.use('cardo', item('retalls'));
-  p.use('pegot', item('llana'));
-  expect(claus(p.talk('gueraula', 'falta', 'adeu2'))).toContain('dlg.gueraula.19b');
-  p.do('walkTo', 'porta');
-  p.do('give', 'iri', 'habits_curts');
-  p.do('walkTo', 'porta_apotecaria');
+  // El cardó i el pegot, quan ja han fet la feina, la Vet els deixa dient-ho (tasca 881).
+  expect(claus(p.use('cardo', item('retalls')))).toContain('obj.cardo.deixa');
+  expect(p.inventory('vet')).not.toContain('cardo');
+  expect(claus(p.use('pegot', item('llana')))).toContain('obj.pegot.deixa');
+  expect(p.inventory('vet')).not.toContain('pegot');
   p.talk('gueraula', 'llest');
   expect(n.flag('disfressades')).toBe(true);
   expect(p.inventory('vet')).not.toContain('xarop');
@@ -160,7 +162,10 @@ export function ordres(p: Jugador, n: Narrative) {
   p.talk('sunifred', 'vi', 'ofici', 'adeu_c');
   p.use('valeriana', 'copa');
   expect(n.flag('vi_drogat')).toBe(false);
-  p.use('mocador', 'pila_olles');
+  // El senyal, a l'Iri: amb el mocador (tasca 882).
+  expect(claus(p.do('talkTo', 'iri'))).toEqual(['sala.cuina.44']);
+  p.do('give', 'iri', 'mocador');
+  expect(n.flag('olles_caigudes')).toBe(true);
   p.use('valeriana', 'gerra');
   p.do('use', 'gerra');
   p.talk('sunifred');

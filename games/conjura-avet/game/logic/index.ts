@@ -14,7 +14,7 @@ export const GAME_TEXT_KEYS: string[] = ['donar.dona', 'donar.no', 'donar.ja', '
 /** Les de `GAME_TEXT_KEYS` més les que depenen del contingut: el nom amb article de cada objecte. */
 export function gameTextKeys(content: GameContent): string[] {
   const reps = Object.values(content.items).flatMap((it) =>
-    Object.entries(it.props ?? {}).filter(([k, v]) => k.startsWith('rep_') && typeof v === 'string').map(([, v]) => v as string));
+    Object.entries(it.props ?? {}).filter(([k, v]) => (k.startsWith('rep_') || k.startsWith('refusa_')) && typeof v === 'string').map(([, v]) => v as string));
   return [...GAME_TEXT_KEYS, ...Object.keys(content.items).map((id) => `obj.${id}.amb_article`), ...reps];
 }
 
@@ -31,6 +31,10 @@ export function donar(n: Narrative, item: string): ActionResult {
     const text = typeof props.guarda_text === 'string' ? props.guarda_text : 'donar.guarda';
     return { lines: [{ who: 'player', text }] };
   }
+  // El que l'altra no vol agafar (`refusa_<altra>`): ho diu ella, i l'objecte no es mou (els hàbits, que la Gueraula
+  // vol que porti qui els ha fet).
+  const refusa = props[`refusa_${other}`];
+  if (typeof refusa === 'string') return { lines: [{ who: other, text: refusa, stage: [{ who: other, lookAt: 'player' }] }] };
   // El pot de resina no es dona: se'n dona un pegot (`dona`), i el pot es queda (l'Iri el necessita al molí).
   if (typeof props.dona === 'string') {
     if (n.world.hasItem(props.dona, other)) return { lines: [{ who: 'player', text: 'donar.ja' }] };

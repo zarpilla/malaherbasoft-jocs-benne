@@ -26,7 +26,21 @@
         },
         {
           "who": "gueraula",
-          "text": "sala.claustre.2b"
+          "text": "sala.claustre.2b",
+          "stage": [
+            {
+              "who": "gueraula",
+              "gest": "Feina",
+              "lookAt": "ingilberga"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "gueraula",
+              "gest": null,
+              "face": "D"
+            }
+          ]
         }
       ]
     },
@@ -60,7 +74,21 @@
           "if": {
             "flag": "corranda_sentida",
             "is": false
-          }
+          },
+          "stage": [
+            {
+              "who": "gueraula",
+              "gest": "Feina",
+              "lookAt": "ingilberga"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "gueraula",
+              "gest": null,
+              "face": "D"
+            }
+          ]
         }
       ]
     },

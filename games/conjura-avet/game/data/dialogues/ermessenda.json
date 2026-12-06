@@ -53,6 +53,20 @@
       "node": "gracies"
     },
     {
+      "if": {
+        "all": [
+          {
+            "flag": "aigua_baixa"
+          },
+          {
+            "flag": "serra_treta",
+            "is": false
+          }
+        ]
+      },
+      "node": "hola_baixa"
+    },
+    {
       "node": "hola"
     }
   ],
@@ -77,7 +91,8 @@
         {
           "id": "adeu",
           "text": "dlg.ermessenda.opt.adeu",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -173,6 +188,15 @@
           "text": "dlg.ermessenda.9"
         }
       ]
+    },
+    "hola_baixa": {
+      "lines": [
+        {
+          "who": "ermessenda",
+          "text": "dlg.ermessenda.1b"
+        }
+      ],
+      "goto": "m"
     }
   }
 }

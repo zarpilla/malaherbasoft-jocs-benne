@@ -26,7 +26,23 @@
         },
         {
           "who": "vet",
-          "text": "sala.cuina.3"
+          "text": "sala.cuina.3",
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "sunifred"
+            },
+            {
+              "who": "vet",
+              "gest": "Mostra"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "iri",
@@ -124,8 +140,8 @@
           },
           "lines": [
             {
-              "who": "vet",
-              "text": "sala.cuina.8",
+              "who": "narrator",
+              "text": "joc.gest",
               "stage": [
                 {
                   "who": "vet",
@@ -133,7 +149,8 @@
                 },
                 {
                   "who": "vet",
-                  "gest": "Fa"
+                  "gest": "Fa",
+                  "hold": 0.9
                 }
               ],
               "stageAfter": [
@@ -169,8 +186,8 @@
           },
           "lines": [
             {
-              "who": "vet",
-              "text": "sala.cuina.10",
+              "who": "narrator",
+              "text": "joc.gest",
               "stage": [
                 {
                   "prop": "olles_caigudes",
@@ -182,7 +199,8 @@
                 },
                 {
                   "who": "vet",
-                  "gest": "Fa"
+                  "gest": "Fa",
+                  "hold": 0.9
                 }
               ],
               "stageAfter": [
@@ -347,8 +365,25 @@
               "text": "sala.cuina.19"
             },
             {
-              "who": "vet",
-              "text": "sala.cuina.20"
+              "who": "narrator",
+              "text": "joc.gest",
+              "stage": [
+                {
+                  "who": "vet",
+                  "lookAt": "sunifred"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.9
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "sunifred",
@@ -378,8 +413,8 @@
           },
           "lines": [
             {
-              "who": "vet",
-              "text": "sala.cuina.22",
+              "who": "narrator",
+              "text": "joc.gest",
               "stage": [
                 {
                   "prop": "sunifred_dorm",
@@ -392,9 +427,22 @@
                 {
                   "who": "sunifred",
                   "anim": null
+                },
+                {
+                  "who": "vet",
+                  "lookAt": "sunifred"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.9
                 }
               ],
               "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                },
                 {
                   "who": "sunifred",
                   "anim": "BeuD",
@@ -462,8 +510,25 @@
           },
           "lines": [
             {
-              "who": "vet",
-              "text": "sala.cuina.26"
+              "who": "narrator",
+              "text": "joc.gest",
+              "stage": [
+                {
+                  "who": "vet",
+                  "lookAt": "sunifred"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.9
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ]
             },
             {
               "who": "sunifred",
@@ -601,8 +666,8 @@
           },
           "lines": [
             {
-              "who": "vet",
-              "text": "sala.cuina.33",
+              "who": "narrator",
+              "text": "joc.gest",
               "stage": [
                 {
                   "who": "sunifred",
@@ -621,7 +686,8 @@
                 },
                 {
                   "who": "vet",
-                  "gest": "Ploma"
+                  "gest": "Ploma",
+                  "hold": 1.4
                 }
               ]
             },

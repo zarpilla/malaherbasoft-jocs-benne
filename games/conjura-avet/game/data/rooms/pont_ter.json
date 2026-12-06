@@ -264,6 +264,24 @@
               ]
             },
             {
+              "who": "ermessenda",
+              "text": "sala.pont_ter.13b",
+              "if": {
+                "flag": "testimoni_ermessenda",
+                "is": false
+              },
+              "stage": [
+                {
+                  "who": "ermessenda",
+                  "lookAt": "player"
+                },
+                {
+                  "who": "player",
+                  "lookAt": "ermessenda"
+                }
+              ]
+            },
+            {
               "who": "player",
               "text": "sala.pont_ter.14"
             }

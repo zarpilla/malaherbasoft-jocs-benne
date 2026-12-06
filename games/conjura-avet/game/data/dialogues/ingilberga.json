@@ -164,7 +164,8 @@
         {
           "id": "adeu",
           "text": "dlg.ingilberga.opt.adeu",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -252,7 +253,23 @@
                 "flag": "queixa_copiada"
               }
             ]
-          }
+          },
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "ingilberga"
+            },
+            {
+              "who": "vet",
+              "gest": "Mostra"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "ingilberga",
@@ -306,7 +323,23 @@
                 "who": "vet"
               }
             ]
-          }
+          },
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "ingilberga"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
         },
         {
           "who": "ingilberga",
@@ -589,7 +622,8 @@
         {
           "id": "adeu2",
           "text": "dlg.ingilberga.opt.adeu2",
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
@@ -609,7 +643,8 @@
           "id": "adeu7",
           "text": "dlg.ingilberga.opt.adeu7",
           "silent": true,
-          "end": true
+          "end": true,
+          "nomesAmbAltres": true
         }
       ]
     },
