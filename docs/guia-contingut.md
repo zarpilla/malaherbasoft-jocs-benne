@@ -327,7 +327,8 @@ respondre).
 - **Opcions**: `if` (només surt si...), `once` (desapareix un cop triada), `silent` (el protagonista
   no la diu en veu alta), `nova` (una condició: mentre es compleixi, l'opció té una resposta nova i no surt en gris
   com les ja dites, fins que es torna a triar; p. ex. «Necessito la clau» quan ja es porta el formulari segellat),
-  `effects`, `next` (a quin node va), `end` (acaba la conversa).
+  `nomesAmbAltres` (si és l'única opció que queda, el menú no surt i la conversa s'acaba: per a les sortides com
+  «Res.», que soles fan semblar el diàleg trencat), `effects`, `next` (a quin node va), `end` (acaba la conversa).
 - `goto`: quan un node no té opcions, salta a un altre (típicament, tornar al `menu`).
 - Una opció sense `next` torna al mateix node.
 - Si els efectes d'un diàleg canvien de protagonista (`protagonista`), de sala (`anar`) o acaben el joc (`final`),

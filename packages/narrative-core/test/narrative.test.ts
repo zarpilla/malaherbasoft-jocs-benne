@@ -114,6 +114,21 @@ describe('diàlegs i memòria', () => {
     expect(() => n.choose('pescador', 'adeu')).toThrow(/no està en curs/);
   });
 
+  it('una sortida amb "nomesAmbAltres" no fa menú sola: la conversa s\'acaba després de la línia', () => {
+    const c = structuredClone(content);
+    const menu = c.dialogues.pescador!.nodes.menu!;
+    menu.choices = menu.choices!.filter((x) => x.id === 'far' || x.id === 'adeu');
+    menu.choices.find((x) => x.id === 'adeu')!.nomesAmbAltres = true;
+    const { n } = setup(c);
+    expect(n.startDialogue('pescador').choices.map((x) => x.id)).toEqual(['far', 'adeu']);
+    const despres = n.choose('pescador', 'far');
+    expect(despres.choices).toEqual([]);
+    expect(despres.ended).toBe(true);
+    const altra = n.startDialogue('pescador');
+    expect(altra.ended).toBe(true);
+    expect(altra.lines.map((l) => l.key)).toEqual(['p.hola']);
+  });
+
   it('una opció amb "nova" és nova mentre es compleix la condició, fins que es tria amb la condició complerta', () => {
     const c = structuredClone(content);
     const adeu = c.dialogues.pescador!.nodes.menu!.choices!.find((x) => x.id === 'adeu')!;

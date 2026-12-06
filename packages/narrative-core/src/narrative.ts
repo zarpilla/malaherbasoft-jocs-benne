@@ -751,8 +751,10 @@ export class Narrative {
   }
 
   private availableChoices(def: DialogueDef, nodeId: Id): ResolvedChoice[] {
-    return (def.nodes[nodeId]?.choices ?? [])
-      .filter((c) => this.isChoiceAvailable(def.id, nodeId, c))
+    const available = (def.nodes[nodeId]?.choices ?? []).filter((c) => this.isChoiceAvailable(def.id, nodeId, c));
+    // (una sortida «Res.» sola no fa menú: `nomesAmbAltres`)
+    if (available.length === 1 && available[0]!.nomesAmbAltres) return [];
+    return available
       .map((c) => {
         const choice: ResolvedChoice = { id: c.id, node: nodeId, key: c.text, text: this.t(c.text) };
         if (c.nova === 'resposta') {

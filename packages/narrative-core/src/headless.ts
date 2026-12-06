@@ -108,6 +108,10 @@ export class HeadlessPlayer {
     let step = this.narrative.startDialogue(dialogue);
     const lines = this.say(step.lines);
     for (const choice of choices) {
+      // Una sortida `nomesAmbAltres` que no ha sortit perquè era sola: la conversa ja s'ha acabat, com si s'hagués triat.
+      const sola = step.ended && this.narrative.content.dialogues[dialogue]?.nodes[step.node]?.choices
+        ?.some((c) => c.id === choice && c.nomesAmbAltres);
+      if (sola) continue;
       if (!step.choices.some((c) => c.id === choice)) {
         throw new Error(`Opció "${choice}" no disponible a ${dialogue}/${step.node}. Hi ha: ${step.choices.map((c) => c.id).join(', ')}`);
       }

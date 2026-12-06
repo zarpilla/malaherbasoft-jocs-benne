@@ -363,6 +363,11 @@ export interface DialogueChoiceDef {
   next?: Id;
   /** Acaba la conversa després de les línies del node `next` (si n'hi ha). */
   end?: boolean;
+  /**
+   * Si és l'única opció que queda al menú, no surt: el menú no es mostra i la conversa s'acaba (o segueix el `goto`
+   * del node). Per a les sortides com «Res.», que soles no diuen res: el personatge diu la seva línia i prou.
+   */
+  nomesAmbAltres?: boolean;
 }
 
 export interface DialogueNodeDef {
