@@ -53,12 +53,21 @@ export interface BenneTestHooks {
   verb(verbId: string, targetId: string): void;
   /** Walk to a prop/hotspot/character stand point, a room point id, a region (its centre), or room pixels. */
   walkTo(target: string | { x: number; y: number }): void;
-  /** Use inventory `itemId` on a prop, hotspot or character in the current room (`verbId`: an item verb, default the use verb). */
-  useItem(itemId: string, targetId: string, verbId?: string): void;
-  /** Use inventory `itemId` on another inventory item (clicks that item's inventory slot). */
-  combine(itemId: string, targetItemId: string, verbId?: string): void;
-  /** Select `verbId` as the verb bar does (dropping any armed item), then click `itemId`'s inventory slot (e.g. Look at an item). */
-  inventoryVerb(verbId: string, itemId: string): void;
+  /**
+   * Use inventory `itemId` on a prop, hotspot or character in the current room (`verbId`: an item verb, default the
+   * use verb). Resolves once clicked; waits (up to {@link CLICKABLE_TIMEOUT_MS}) while the target is not clickable yet.
+   */
+  useItem(itemId: string, targetId: string, verbId?: string): Promise<void>;
+  /**
+   * Use inventory `itemId` on another inventory item: pages the inventory to that item's slot, as a player would, and
+   * clicks it. Resolves once clicked; waits (up to {@link CLICKABLE_TIMEOUT_MS}) while the slot is not clickable yet.
+   */
+  combine(itemId: string, targetItemId: string, verbId?: string): Promise<void>;
+  /**
+   * Select `verbId` as the verb bar does (dropping any armed item), then page to and click `itemId`'s inventory slot
+   * (e.g. Look at an item). Resolves once clicked, like {@link combine}.
+   */
+  inventoryVerb(verbId: string, itemId: string): Promise<void>;
   /** Pick a dialog option by its id in `*.dialog.json`. */
   choose(optionId: string): void;
   /** Go to a room directly, as `rooms.x.goTo()` with a cut (to test a room without playing up to it). */
@@ -80,6 +89,12 @@ export interface BenneTestHooks {
    */
   speech(): string[];
 }
+
+/**
+ * How long {@link BenneTestHooks.useItem}, {@link BenneTestHooks.combine} and {@link BenneTestHooks.inventoryVerb}
+ * wait for their target to become clickable (an appear animation, a panel being laid out) before failing.
+ */
+const CLICKABLE_TIMEOUT_MS = 3000;
 
 class HookError extends Error {
   override name = 'BenneHookError';
@@ -206,6 +221,25 @@ export function installBenneTestHooks(game: Phaser.Game): BenneTestHooks {
     return found;
   };
 
+  /** Why `itemId` has no clickable slot: every slot carrying it, and what stops each one. For hook errors. */
+  const describeInventorySlots = (scene: RoomScene, itemId: string): string => {
+    const seen: string[] = [];
+    forEachGameObject(scene.children.list, (go) => {
+      if (go.getData?.('benneInventoryItemId') !== itemId) {
+        return;
+      }
+      const why: string[] = [];
+      for (let o: Clickable | null | undefined = go as Clickable; o; o = o.parentContainer) {
+        if (o.visible === false) why.push(`hidden ${o.type}${o.name ? ` "${o.name}"` : ''}`);
+        else if (typeof o.alpha === 'number' && o.alpha <= 0) why.push(`transparent ${o.type}`);
+      }
+      if (!go.input) why.push('no input');
+      else if (!go.input.enabled) why.push('input disabled');
+      seen.push(why.length ? why.join(', ') : 'clickable');
+    });
+    return seen.length ? `slots: ${seen.join('; ')}` : 'no slot on screen';
+  };
+
   const rawPhase = (): BenneTestPhase => {
     const scene = room();
     if (!scene || isRoomTransitionInProgress(game)) {
@@ -263,15 +297,48 @@ export function installBenneTestHooks(game: Phaser.Game): BenneTestHooks {
     button.emit('pointerup', pointer, 0, 0, { stopPropagation() {} });
   };
 
-  /** Pages inventory panels with their back/forward buttons, as a player would, until `itemId` shows. */
-  const pageInventoryTo = (scene: RoomScene, itemId: string): Phaser.GameObjects.GameObject | null => {
+  /**
+   * Resolves after the game's next step (or 50 ms, if frames are not running). A change to the inventory or the armed
+   * item rebuilds the inventory panel, and the GUI's own script may only lay it out (show it) on the next frame: a
+   * player never clicks between the two, so the hooks wait for it too.
+   */
+  const nextStep = (): Promise<void> =>
+    new Promise((resolve) => {
+      const done = (): void => {
+        game.events.off(Phaser.Core.Events.POST_STEP, done);
+        clearTimeout(timer);
+        resolve();
+      };
+      const timer = setTimeout(done, 50);
+      game.events.once(Phaser.Core.Events.POST_STEP, done);
+    });
+
+  /** Item ids of the inventory slots on screen now (to tell when a page button no longer moves the panel). */
+  const shownInventoryIds = (scene: RoomScene): string => {
+    const ids: string[] = [];
+    forEachGameObject(scene.children.list, (go) => {
+      const id = go.getData?.('benneInventoryItemId') as string | undefined;
+      if (id && isShown(go as Clickable)) {
+        ids.push(id);
+      }
+    });
+    return ids.join(',');
+  };
+
+  /**
+   * Pages inventory panels with their back/forward buttons, as a player would, until `itemId` has a clickable slot;
+   * waits a step after each page (see {@link nextStep}), and up to {@link CLICKABLE_TIMEOUT_MS} in all.
+   */
+  const pageInventoryTo = async (scene: RoomScene, itemId: string): Promise<Phaser.GameObjects.GameObject | null> => {
+    const deadline = performance.now() + CLICKABLE_TIMEOUT_MS;
+    await nextStep();
     for (const gui of getAllGuiData()) {
       for (const c of gui.controls ?? []) {
         if (c.type !== 'inventoryPanel') {
           continue;
         }
         for (const buttonId of [c.backButton, c.forwardButton]) {
-          for (let i = 0; i < 50; i++) {
+          for (let i = 0; i < 50 && performance.now() < deadline; i++) {
             const slot = findInventorySlot(scene, itemId);
             if (slot) {
               return slot;
@@ -280,12 +347,39 @@ export function installBenneTestHooks(game: Phaser.Game): BenneTestHooks {
             if (!button || benneGuiButtonReadEnabled(button) === false) {
               break;
             }
+            const before = shownInventoryIds(scene);
             clickButton(scene, button);
+            await nextStep();
+            if (shownInventoryIds(scene) === before) {
+              break; // at the end of the list: the arrow no longer moves it
+            }
           }
         }
       }
     }
+    // Not on any page yet: the slot may still be appearing (an item just added, an animation).
+    while (performance.now() < deadline) {
+      const slot = findInventorySlot(scene, itemId);
+      if (slot) {
+        return slot;
+      }
+      await nextStep();
+    }
     return findInventorySlot(scene, itemId);
+  };
+
+  /** Waits (up to {@link CLICKABLE_TIMEOUT_MS}) until room target `targetId` is clickable, then clicks it. */
+  const clickTargetWhenReady = async (scene: RoomScene, targetId: string): Promise<void> => {
+    const deadline = performance.now() + CLICKABLE_TIMEOUT_MS;
+    for (;;) {
+      const target = scene.getClickTargetObjectForTesting(targetId);
+      const go = target?.object;
+      if ((go && isShown(go as Clickable) && go.input?.enabled) || performance.now() >= deadline) {
+        clickTarget(scene, targetId);
+        return;
+      }
+      await nextStep();
+    }
   };
 
   /** Selects `verbId` (the default item verb) and `itemId`, as clicking Use and then the item in the inventory panel does. */
@@ -363,34 +457,41 @@ export function installBenneTestHooks(game: Phaser.Game): BenneTestHooks {
       scene.input.emit('pointerdown', syntheticPointer(scene, sx, sy), []);
     },
 
-    useItem(itemId, targetId, verbId) {
+    async useItem(itemId, targetId, verbId) {
       requirePhase('world', `useItem ${itemId} ${targetId}`);
       const scene = requireRoom();
       armItem(itemId, verbId);
-      clickTarget(scene, targetId);
+      await clickTargetWhenReady(scene, targetId);
     },
 
-    combine(itemId, targetItemId, verbId) {
+    async combine(itemId, targetItemId, verbId) {
       requirePhase('world', `combine ${itemId} ${targetItemId}`);
       const scene = requireRoom();
-      const slot = pageInventoryTo(scene, targetItemId);
-      if (!slot) {
-        throw new HookError(`combine: "${targetItemId}" is not in the inventory panel.`);
-      }
+      // Arm first: changing the armed item rebuilds the inventory panel (the armed slot is marked), which
+      // destroys the slots found before it. The slot is looked up after, as a player clicks what is on screen.
       armItem(itemId, verbId);
+      const slot = await pageInventoryTo(scene, targetItemId);
+      if (!slot) {
+        throw new HookError(
+          `combine: "${targetItemId}" is not in the inventory panel (${describeInventorySlots(scene, targetItemId)}).`,
+        );
+      }
       clickObject(scene, slot, `inventory slot "${targetItemId}"`);
     },
 
-    inventoryVerb(verbId, itemId) {
+    async inventoryVerb(verbId, itemId) {
       requirePhase('world', `inventoryVerb ${verbId} ${itemId}`);
       const scene = requireRoom();
-      const slot = pageInventoryTo(scene, itemId);
-      if (!slot) {
-        throw new HookError(`inventoryVerb: "${itemId}" is not in the inventory panel.`);
-      }
+      // Drop the armed item before finding the slot: that rebuilds the panel too (see `combine`).
       const manager = resolveGameStateManager(game);
       manager.clearActiveInventoryItem();
       manager.setActiveVerb(verbId);
+      const slot = await pageInventoryTo(scene, itemId);
+      if (!slot) {
+        throw new HookError(
+          `inventoryVerb: "${itemId}" is not in the inventory panel (${describeInventorySlots(scene, itemId)}).`,
+        );
+      }
       clickObject(scene, slot, `inventory slot "${itemId}"`);
     },
 
