@@ -186,9 +186,9 @@ def _pila_img(nom):
     if nom == 'llenya_pi':            # clar, resinós: testes grogues amb anells i gotes de resina
         ramp, base, escorca = [(70, 46, 22), (120, 84, 40), (170, 128, 64), (206, 168, 96), (232, 204, 136),
                                (248, 228, 176)], 3.4, [(40, 26, 16), (70, 44, 26), (100, 66, 38)]
-    elif nom == 'llenya_pollancre':   # blanc i lleuger
-        ramp, base, escorca = [(110, 106, 96), (150, 146, 134), (190, 186, 172), (220, 218, 204), (240, 238, 228),
-                               (252, 252, 246)], 3.6, [(80, 86, 80), (120, 126, 118), (160, 164, 154)]
+    elif nom == 'llenya_pollancre':   # clar i lleuger: testes de color crema, escorça grisa verdosa ben marcada
+        ramp, base, escorca = [(84, 66, 40), (128, 104, 66), (168, 142, 96), (198, 174, 124), (218, 198, 152),
+                               (232, 218, 180)], 2.7, [(30, 30, 26), (58, 60, 50), (92, 94, 80)]
     else:                             # alzina: fosca i densa, més prima
         ramp, base, escorca = [(30, 14, 12), (54, 26, 20), (82, 42, 30), (110, 60, 40), (140, 82, 54),
                                (166, 106, 70)], 3.0, [(14, 10, 10), (28, 20, 18), (44, 32, 26)]
@@ -203,8 +203,11 @@ def _pila_img(nom):
             k += 1
             rr = r * (0.8 + hr(k, 5) * 0.35)
             cv.disc(x, y, rr, rr, escorca, lambda nx, ny: 1.4 - ny * 0.8, lit=0)
-            cv.disc(x, y, rr - 1.2, rr - 1.2, ramp,
+            gruix = 1.9 if nom == 'llenya_pollancre' else 1.2       # el pollancre, amb l'escorça gruixuda: troncs
+            cv.disc(x, y, rr - gruix, rr - gruix, ramp,
                     lambda nx, ny, k=k: base - ny * 0.6 - (0.9 if int(math.hypot(nx, ny) * 4) % 2 else 0) * 0.6, lit=0)
+            if nom == 'llenya_pollancre':
+                cv.flat(x, y, (120, 96, 62))                                  # el cor, fosc
             if nom == 'llenya_pi' and hr(k, 9) < 0.5:
                 cv.flat(x + 1, y - 1, (255, 214, 120))                        # una gota de resina
             if nom == 'llenya_alzina':
