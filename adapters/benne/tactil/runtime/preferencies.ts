@@ -11,9 +11,11 @@ import mapping from './mapping.generated.json';
 export interface Preferencies {
   /** Amb el ratolí, el clic esquerre fa i el dret mira; per defecte, a l'inrevés (l'esquerre mira, el dret fa). */
   esquerreFa: boolean;
+  /** Si ja ha vist parpellejar la cara del botó «Canvia» (la primera vegada que es pot canviar de protagonista). */
+  caraCanviaVista: boolean;
 }
 
-const PER_DEFECTE: Preferencies = { esquerreFa: false };
+const PER_DEFECTE: Preferencies = { esquerreFa: false, caraCanviaVista: false };
 // (abans hi havia `esquerreMira`, amb l'esquerre que feia per defecte, i `noMostrisControls`: no es llegeixen, i així
 // tothom comença amb el valor per defecte d'ara)
 const CLAU = `benne-tactil:${(mapping as { id?: string }).id ?? 'joc'}`;
@@ -24,6 +26,7 @@ let actuals: Preferencies | null = null;
 function neteja(desat: Record<string, unknown>): Partial<Preferencies> {
   const net: Partial<Preferencies> = {};
   if (typeof desat.esquerreFa === 'boolean') net.esquerreFa = desat.esquerreFa;
+  if (typeof desat.caraCanviaVista === 'boolean') net.caraCanviaVista = desat.caraCanviaVista;
   return net;
 }
 

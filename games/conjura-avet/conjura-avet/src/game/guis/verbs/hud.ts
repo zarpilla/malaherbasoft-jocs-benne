@@ -24,7 +24,7 @@ import {
 } from '../../narrative/narrative';
 import { accions, esSortida, objecteSol, queFaElToc, queFaElTocObjecte, verbAmbObjecte } from '../../narrative/accions';
 import { esDit, ofertaActual, openMenu } from '../../narrative/tactil';
-import { esquerreMira } from '../../narrative/preferencies';
+import { esquerreMira, preferencies, setPreferencia } from '../../narrative/preferencies';
 import {
   bossaBtn, canviaBtn, caraIri, caraVet, downBtn, downBtn2, downBtn3, inventoryPanel, inventoryPanel2, inventoryPanel3,
   menuBtn, puntsBtn, puntsPetitBtn, safata, safata2, safata3, tauler, upBtn, upBtn2, upBtn3, verbLineText,
@@ -76,6 +76,24 @@ const mostra = (cs: Visible[], on: boolean) => {
 const caraPistaCtrl = () => (guis.verbs.controls as unknown as Record<string, (Lloc & Visible) | undefined>).caraPista;
 
 const cartaOberta = () => isClickableCutscene(narrative.world.currentRoom());
+
+/**
+ * La primera vegada que surt la cara de l'altra protagonista al botó «Canvia» (en aquest aparell), parpelleja una
+ * estona: així la interfície ensenya que es pot canviar, sense que cap personatge hagi de parlar de botons (tasca 867).
+ */
+const PARPELLEIG_MS = 3600;
+let parpelleigFins: number | null = null;
+function parpelleigAmaga(): boolean {
+  const ara = performance.now();
+  if (parpelleigFins === null) {
+    if (preferencies().caraCanviaVista) parpelleigFins = 0;
+    else {
+      parpelleigFins = ara + PARPELLEIG_MS;
+      setPreferencia('caraCanviaVista', true);
+    }
+  }
+  return ara < parpelleigFins && Math.floor((parpelleigFins - ara) / 300) % 2 === 1;
+}
 
 /** Posa cada cosa on va en el mode d'ara (els controls es tornen a fer a cada sala: es crida a cada fotograma). */
 export function layoutHud() {
@@ -134,8 +152,9 @@ export function layoutHud() {
   const on = canviaBtn.visible && !esPista;
   const lupa = canviaBtn.visible && esPista && botoPistaMixt;
   if (caraPista && caraPista.visible !== lupa) caraPista.visible = lupa;
-  const iri = on && player.id === 'vet';
-  const vet = on && player.id !== 'vet';
+  const cara = on && !parpelleigAmaga();
+  const iri = cara && player.id === 'vet';
+  const vet = cara && player.id !== 'vet';
   if (caraIri.visible !== iri) caraIri.visible = iri;
   if (caraVet.visible !== vet) caraVet.visible = vet;
 }
