@@ -238,10 +238,10 @@ def escena(cv, tex):
     # de lluny a prop
     _panell_vesper(e, P.panell(e, tex, 'AIGUA VESPER', (236, 238, 220)))
     tanca(e)
+    P.masia(e, tex)                    # (abans que el pou i l'olivera, que són davant la paret del costat: 437)
     P.bomba(e, tex)
     e.sprite('arbre', tex['arbre'], (232, 188), (ARBRE[0], 0, ARBRE[1]), escala_img=1.5)
     pou(e)
-    P.masia(e, tex)
     P.roques(e)
     # tot, més fred i apagat; i la cortina de pluja, que s'empassa la part de dalt
     cv.tint(0, 0, W - 1, RH - 1, (96, 104, 112), 0.16)

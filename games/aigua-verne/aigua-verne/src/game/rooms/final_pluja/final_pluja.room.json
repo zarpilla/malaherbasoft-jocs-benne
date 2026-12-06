@@ -20,15 +20,15 @@
         "points": [
           {
             "x": 0,
-            "y": 249
+            "y": 250
           },
           {
-            "x": 228,
-            "y": 237
+            "x": 282,
+            "y": 234
           },
           {
-            "x": 295,
-            "y": 206
+            "x": 342,
+            "y": 201
           },
           {
             "x": 304,
@@ -177,28 +177,28 @@
             "active": true,
             "points": [
               {
-                "x": 304,
-                "y": 210
+                "x": 307,
+                "y": 227
               },
               {
-                "x": 305,
-                "y": 209
+                "x": 307,
+                "y": 225
               },
               {
-                "x": 298,
-                "y": 209
+                "x": 299,
+                "y": 225
               },
               {
                 "x": 290,
-                "y": 210
+                "y": 227
               },
               {
                 "x": 289,
-                "y": 211
+                "y": 228
               },
               {
-                "x": 296,
-                "y": 211
+                "x": 298,
+                "y": 228
               }
             ]
           }
@@ -321,8 +321,8 @@
       "animations": {
         "davant_arbre": {}
       },
-      "zIndex": 24,
-      "baseline": 210
+      "zIndex": 32,
+      "baseline": 227
     },
     {
       "id": "davant_tub1",
@@ -333,7 +333,7 @@
       "animations": {
         "davant_tub1": {}
       },
-      "zIndex": 26,
+      "zIndex": 24,
       "baseline": 211
     },
     {
@@ -345,7 +345,7 @@
       "animations": {
         "davant_tub2": {}
       },
-      "zIndex": 28,
+      "zIndex": 26,
       "baseline": 214
     },
     {
@@ -357,7 +357,7 @@
       "animations": {
         "davant_tub3": {}
       },
-      "zIndex": 30,
+      "zIndex": 28,
       "baseline": 215
     },
     {
@@ -369,7 +369,7 @@
       "animations": {
         "davant_pou": {}
       },
-      "zIndex": 32,
+      "zIndex": 30,
       "baseline": 218
     },
     {
@@ -453,8 +453,8 @@
     {
       "instanceId": "quim-1",
       "definition": "quim/quim.character.json",
-      "x": 123,
-      "y": 246,
+      "x": 141,
+      "y": 245,
       "initialFacing": "D",
       "initialAnimation": "Idle",
       "visible": true,

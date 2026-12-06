@@ -42,19 +42,24 @@ LIGHT = Light(ambient=0.0, vignette=None, floor_fade=None)
 LLUMS = [Llum((6000, 5000, 2000), 1e6, 2.0, power=1.0)]   # el sol, a dalt a la dreta (ombres cap a l'esquerra)
 AMBIENT = -1.1
 
-# La masia: girada 15°, la façana mira cap al pati
+# La masia: girada 15°, la façana mira cap al pati. El dibuix pla de la façana (208 d'ample, 160 d'alt) es posa al món
+# a escala KM: a 1×, la porta (≈77) era més baixa que l'Iri al llindar (≈87) i les finestres dels dos pisos cabien en
+# l'alçada d'una persona (tasca 437). A 1,5×, la porta fa ≈1,3 vegades l'Iri, com a dins. S'agranda al voltant de la
+# porta, que es queda on era (si no, fugiria de pantalla per l'esquerra).
+KM = 1.5
 TH = math.radians(15)
 NF = (math.sin(TH), 0.0, -math.cos(TH))            # la normal de la façana
 TF = (math.cos(TH), 0.0, math.sin(TH))             # al llarg de la façana, d'esquerra a dreta
-R = (-470.0, 0.0, 560.0)                           # el cantó de baix a la dreta de la façana
-FW, FD = 208.0, 170.0                              # l'amplada de la façana i la fondària de la casa
-LC = (R[0] - FW * TF[0], 0.0, R[2] - FW * TF[2])   # el cantó de l'esquerra
+PORTA_C = (-571.4, 0.0, 532.8)                     # el peu de la porta (al pla, x = 103)
+FW, FD = 208.0 * KM, 200.0                         # l'amplada de la façana i la fondària de la casa
+LC = (PORTA_C[0] - 103 * KM * TF[0], 0.0, PORTA_C[2] - 103 * KM * TF[2])   # el cantó de l'esquerra
+R = (LC[0] + FW * TF[0], 0.0, LC[2] + FW * TF[2])  # el cantó de baix a la dreta de la façana
 BK = (-NF[0] * FD, 0.0, -NF[2] * FD)              # cap enrere
 
 POU = (-395.0, 650.0)                              # el centre del pou (x, z)
 POU_R, POU_H = 26.0, 30.0
 BOMBA = (-330.0, 730.0)
-ARBRE = (-480.0, 700.0)
+ARBRE = (-410.0, 600.0)                            # al cantó de la masia, davant del pou (437)
 GRANER_X, GRANER_Z = 738.0, 1290.0                 # la porta del graner (el centre) i la façana
 PORT = (740.0, 600.0)
 SENYAL_PORT = (-55.0, 0, 610.0)                     # el pal «PORT →» que es veu des del pou (x, y, z)
@@ -175,15 +180,15 @@ def cilindre(e, sid, cx, cz, r, y0, y1, ramp, lvl, n=32):
 
 def masia(e, tex):
     # el teulat: el vessant de la dreta (el de l'esquerra no es veu), de teules, amb el ràfec
-    apex = _up(((LC[0] + R[0]) / 2, 0, (LC[2] + R[2]) / 2), 150)
-    eave = _add(_up(R, 99), TF, 8)
+    apex = _up(((LC[0] + R[0]) / 2, 0, (LC[2] + R[2]) / 2), 150 * KM)
+    eave = _add(_up(R, 99 * KM), TF, 8 * KM)
     e.quad('masia', apex, _add(apex, BK), _add(eave, BK), eave, ramp=TILE, dues_cares=True,
            lvl=lambda s, t, P: 3.4 - (1.6 if s % 7 < 1.6 else 0) - (1.0 if t % 9 < 1.4 else 0) + t * 0.01
            + (fbm(s / 20, t / 10, 3) - 0.5) * 0.8)
 
     # la paret del costat (la de la dreta), amb el sòcol de pedra i un finestró
     def paret(s, t, P):
-        y = P[1]
+        s, y = s / KM, P[1] / KM                                   # (en unitats del dibuix pla)
         if y < 12:
             return 3.0 + (0.8 if (int(s) // 9 + int(y) // 4) % 2 else 0) - (1.4 if s % 9 < 1 or y % 4 < 0.8 else 0)
         if 64 < s < 86 and 40 < y < 66:
@@ -192,11 +197,13 @@ def masia(e, tex):
         if fbm(s / 22, y / 16, 61) > 0.68 and 20 < y < 90:
             v = 3.0 + (hr(int(s) // 9, int(y) // 5) - 0.5) - (1.8 if y % 5 < 1 else 0)
         return v
-    e.quad('masia', _up(R, 102), _add(_up(R, 102), BK), _add(R, BK), R, ramp=ADOBE, lvl=paret)
+    e.quad('masia', _up(R, 102 * KM), _add(_up(R, 102 * KM), BK), _add(R, BK), R, ramp=ADOBE, lvl=paret)
     # sota el ràfec, la paret a l'ombra
-    e.foscor('masia_ombra', _up(R, 102), _add(_up(R, 102), BK), _add(_up(R, 92), BK), _up(R, 92), lambda s, t: 0.5)
-    # la façana: el dibuix pla (x 0..208, de y 26 a 186; la base, a y 184)
-    e.quad('masia', _up(LC, 158), _up(R, 158), _up(R, -2), _up(LC, -2), tex=(tex['masia'], (0, 26, FW, 186)))
+    e.foscor('masia_ombra', _up(R, 102 * KM), _add(_up(R, 102 * KM), BK), _add(_up(R, 92 * KM), BK), _up(R, 92 * KM),
+             lambda s, t: 0.5)
+    # la façana: el dibuix pla (x 0..208, de y 26 a 186; la base, a y 184), a escala KM
+    e.quad('masia', _up(LC, 158 * KM), _up(R, 158 * KM), _up(R, -2 * KM), _up(LC, -2 * KM),
+           tex=(tex['masia'], (0, 26, 208, 186)))
 
 
 def pou(e):
@@ -285,17 +292,25 @@ def panell(e, tex, marca='AIGUA VERNE', color=None):
     return round(u), round(v)
 
 
+KG = 1.6        # el graner, a escala: a 1× la porta (72) era més baixa que la Vet (≈84) i no hi cabia el tractor (tasca 437)
+
+
 def graner(e, tex):
     gx, gz = GRANER_X, GRANER_Z
-    left, right = gx - (558 - 436), gx + (640 - 558)
-    wall = gx - (558 - 472)                                        # la paret de l'esquerra (al pla, x = 472)
-    # la paret del costat (la de l'esquerra), de taulons, a l'ombra, sota el ràfec
-    e.quad('graner', (wall, 92, gz + 130), (wall, 92, gz + 1), (wall, 0, gz + 1), (wall, 0, gz + 130), ramp=GREYW,
-           lvl=lambda s, t, P: 2.4 - (1.6 if (130 - s) % 8 < 1 else 0) + (fbm(s / 6, P[1] / 18, 41) - 0.5) * 1.0)
-    e.quad('graner', (wall - 4, 98, gz + 134), (wall - 4, 98, gz + 1), (wall + 26, 120, gz + 1),
-           (wall + 26, 120, gz + 134), ramp=RUSTT, lvl=lambda s, t, P: 2.8 + (0.8 if s % 5 < 2 else -0.4),
-           dues_cares=True)
-    e.quad('graner', (left, 128, gz), (right, 128, gz), (right, -2, gz), (left, -2, gz),
+    k = KG
+    left, right = gx - (558 - 436) * k, gx + (640 - 558) * k
+    wall = gx - (558 - 472) * k                                    # la paret de l'esquerra (al pla, x = 472)
+    fons = 130 * k
+    # la paret del costat (la de l'esquerra), de taulons, a l'ombra, fins a sota el ràfec
+    e.quad('graner', (wall, 96 * k, gz + fons), (wall, 96 * k, gz + 1), (wall, 0, gz + 1), (wall, 0, gz + fons),
+           ramp=GREYW, lvl=lambda s, t, P: 2.4 - (1.6 if (fons - s) / k % 8 < 1 else 0)
+           + (fbm(s / k / 6, P[1] / k / 18, 41) - 0.5) * 1.0)
+    # el vessant de l'esquerra: la vora de baix, damunt la paret, i el pendent del ràfec del dibuix pla (al pla, la
+    # teulada va de (468, 94) a (532, 66): y del món = 190 − y del pla). Abans començava 6 més amunt i surava.
+    e.quad('graner', (wall - 4 * k, 96 * k, gz + fons + 4 * k), (wall - 4 * k, 96 * k, gz + 1),
+           (wall + 26 * k, 109 * k, gz + 1), (wall + 26 * k, 109 * k, gz + fons + 4 * k), ramp=RUSTT,
+           lvl=lambda s, t, P: 2.8 + (0.8 if s / k % 5 < 2 else -0.4), dues_cares=True)
+    e.quad('graner', (left, 128 * k, gz), (right, 128 * k, gz), (right, -2 * k, gz), (left, -2 * k, gz),
            tex=(tex['graner'], (436, 62, 640, 192)))
 
 
@@ -319,7 +334,7 @@ def ombres(e):
     ellipse(BOMBA[0] - 16, BOMBA[1] - 4, 22, 14)
     ellipse(ARBRE[0] - 26, ARBRE[1] - 4, 34, 14, 0.4)
     ellipse(PANELL[0] - 30, PANELL[1] - 8, 66, 22, 0.4)
-    ellipse(GRANER_X - 130, GRANER_Z + 40, 60, 80, 0.5)
+    ellipse(GRANER_X - 130 * KG, GRANER_Z + 40 * KG, 60 * KG, 80 * KG, 0.5)
     ellipse(-112, 492, 40, 16, 0.6)
 
 
@@ -345,12 +360,13 @@ def escena(cv, tex, panell_terra=False):
     panell(e, tex)
     tanca(e)
     abeurador(e)
+    # (la masia, abans que el pou i l'olivera: des que és més gran, la paret del costat els queda darrere, 437)
+    masia(e, tex)
     bomba(e, tex)
     if panell_terra:
         panell_bomba_terra(e)
     e.sprite('arbre', tex['arbre'], (232, 188), (ARBRE[0], 0, ARBRE[1]), escala_img=1.5)
     pou(e)
-    masia(e, tex)
     e.sprite('pal_port', tex['cami'], (621, 202), (PORT[0] - 20, 0, PORT[1] - 30))
     # un altre pal del port, a la vora de la tanca, que es veu des del pou: el camí continua cap a la dreta (tasca 073)
     e.sprite('senyal_port', tex['cami'], (621, 202), SENYAL_PORT)
@@ -470,7 +486,7 @@ def _rect(*Ps):
 
 def _facana(fx, fy):
     """Un punt del dibuix pla de la façana (x 0..208, y amb la base a 184) al món."""
-    return (LC[0] + TF[0] * fx, 184 - fy, LC[2] + TF[2] * fx)
+    return (LC[0] + TF[0] * fx * KM, (184 - fy) * KM, LC[2] + TF[2] * fx * KM)
 
 
 def _cercle(cx, cz, r, n=10):
@@ -507,7 +523,7 @@ _WALK = [_p(x, z) for x, z in WALK_MON]
 _V_FONS, _V_PROP = min(v for _, v in _WALK), max(v for _, v in _WALK)
 # (tasca 294) El pou, retallat del contorn del terra (abans era un forat): darrere seu quedava una franja de terra, i
 # clicant el cel per sobre del pou l'Iri hi anava a parar, dreta dins el pou entre els dos pals.
-_i = _WALK.index(_p(-496, 800))
+_i = _WALK.index(_p(round(_C[2][0]) + 6, 800))
 _WALK[_i:_i + 2] = [(304, 221), (312, 225), (329, 225), (348, 223), (363, 219), (371, 211), (376, 198)]
 
 GEOMETRIA = {
@@ -515,7 +531,7 @@ GEOMETRIA = {
         'porta_casa': {'rect': _rect(_facana(78, 104), _facana(128, 185)),
                        'walk': _p(_PORTA[0] + NF[0] * 26, _PORTA[2] + NF[2] * 26)},
         # tot el graner (de lluny, la porta sola és massa petita per encertar-la)
-        'porta_graner': {'rect': _rect((GRANER_X - 140, 120, GRANER_Z), (GRANER_X + 84, 0, GRANER_Z)),
+        'porta_graner': {'rect': _rect((GRANER_X - 140 * KG, 120 * KG, GRANER_Z), (GRANER_X + 84 * KG, 0, GRANER_Z)),
                          'walk': (948, 169), 'mira': (934, 163)},   # (a la dreta del paper i del cadenat, mirant-los: 505)
         # el rètol PORT i el tros del camí de terra que hi arriba (tasca 221: el rètol sol era massa petit)
         'cami_port': {'rect': (1190, 180, ROOM_W - 1, 258), 'walk': _p(760, 640)},
