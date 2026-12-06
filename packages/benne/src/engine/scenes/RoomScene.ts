@@ -2519,6 +2519,8 @@ export class RoomScene extends Phaser.Scene {
     handle.setVisible = (visible: boolean) => {
       overlayVisible = visible;
       originalSetVisible(visible);
+      // The armed item's badge hides over a modal: don't wait for the pointer to move.
+      this.updateCursorItemBadge(this.editorUiCamera ? this.customCursorWorldScratch : this.input.activePointer);
     };
     this.modalGuiEntries.push({ depth, isVisible: () => overlayVisible });
   }
@@ -7058,7 +7060,8 @@ export class RoomScene extends Phaser.Scene {
   /**
    * With an inventory item armed ("use X with..."), its icon, half size, below and to the right of the cursor, so
    * the player sees what she carries (the cursor keeps its crosshair and hover look). Not when the item has its own
-   * cursor clip (`cursorAnimation`: then the cursor is the item), nor while the cursor is hidden or busy.
+   * cursor clip (`cursorAnimation`: then the cursor is the item), nor while the cursor is hidden or busy, nor over a
+   * modal GUI (the game menu, Save, Load...), where the item has nothing to do.
    */
   private updateCursorItemBadge(at: { x: number; y: number }): void {
     const badge = this.cursorItemBadge;
@@ -7068,7 +7071,13 @@ export class RoomScene extends Phaser.Scene {
     const itemId = resolveGameStateManager(this.game).getActiveInventoryItemId();
     const def = itemId ? getInventoryDefinition(itemId) : undefined;
     let frame: { textureKey: string; frameName: string | number } | null = null;
-    if (def && !this.isUserInputDisabled() && !this.isBusyCursorActive() && !this.tryActiveInventoryCursorClip()) {
+    if (
+      def &&
+      !this.isUserInputDisabled() &&
+      !this.isBusyCursorActive() &&
+      !hasAnyVisibleModal(this.modalGuiEntries) &&
+      !this.tryActiveInventoryCursorClip()
+    ) {
       const mode = def.display?.aseprite;
       const textureKey = mode === 'shared' ? sharedInventoryTextureKey : getPerItemInventoryTextureKey(def.id);
       if ((mode === true || mode === 'shared') && this.textures.exists(textureKey)) {
