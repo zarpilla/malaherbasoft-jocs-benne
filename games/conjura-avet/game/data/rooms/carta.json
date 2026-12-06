@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/room.schema.json",
+  "name": "sala.carta.nom",
+  "cutscene": {},
+  "onEnter": [
+    {
+      "verb": "*",
+      "if": {
+        "flag": "carta_girada",
+        "is": false
+      },
+      "lines": [
+        {
+          "who": "vet",
+          "text": "sala.arxiu.40"
+        },
+        {
+          "who": "player",
+          "text": "sala.arxiu.41"
+        }
+      ]
+    }
+  ],
+  "decor": {
+    "carta_dors": {
+      "visibleIf": {
+        "flag": "carta_girada"
+      }
+    },
+    "carta_gira": {
+      "visibleIf": {
+        "any": []
+      }
+    }
+  },
+  "hotspots": {
+    "pergami": {
+      "name": "sala.carta.pergami.nom",
+      "interactions": [
+        {
+          "verb": [
+            "use",
+            "look",
+            "walkTo",
+            "push",
+            "pull",
+            "pickUp",
+            "open"
+          ],
+          "if": {
+            "flag": "carta_girada",
+            "is": false
+          },
+          "lines": [
+            {
+              "who": "vet",
+              "text": "sala.arxiu.42",
+              "sound": "pergami",
+              "stage": [
+                {
+                  "prop": "carta_gira",
+                  "visible": true,
+                  "anim": "gira",
+                  "hold": 0.85
+                },
+                {
+                  "prop": "carta_dors",
+                  "visible": true
+                },
+                {
+                  "prop": "carta_gira",
+                  "visible": false
+                }
+              ]
+            },
+            {
+              "who": "vet",
+              "text": "sala.arxiu.43"
+            },
+            {
+              "who": "player",
+              "text": "sala.arxiu.44"
+            },
+            {
+              "who": "vet",
+              "text": "sala.arxiu.45"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "carta_girada"
+            },
+            {
+              "event": "anar",
+              "args": {
+                "room": "arxiu"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

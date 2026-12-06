@@ -48,9 +48,17 @@
             "value": 2
           },
           {
-            "var": "fase",
-            "op": "==",
-            "value": 5
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 5
+              },
+              {
+                "flag": "cofre_agafat",
+                "is": false
+              }
+            ]
           },
           {
             "var": "fase",
@@ -85,6 +93,7 @@
         "claus_agafades": false,
         "clofolles_tina": false,
         "cofre_agafat": false,
+        "carta_girada": false,
         "cofre_posat": false,
         "comporta_tancada": false,
         "contrapes_despenjat": false,
@@ -2968,6 +2977,64 @@
                 "text": "sala.arxiu.2"
               }
             ]
+          },
+          {
+            "id": "arx_alarma",
+            "once": true,
+            "verb": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "carta_girada"
+                },
+                {
+                  "var": "fase",
+                  "op": "==",
+                  "value": 5
+                }
+              ]
+            },
+            "lines": [
+              {
+                "who": "narrator",
+                "text": "sala.arxiu.46",
+                "sound": "alarma",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
+              },
+              {
+                "who": "sunifred",
+                "text": "sala.arxiu.47"
+              },
+              {
+                "who": "gueraula",
+                "text": "sala.arxiu.48",
+                "stage": [
+                  {
+                    "prop": "gueraula_finestra",
+                    "visible": true
+                  },
+                  {
+                    "who": "vet",
+                    "face": "L"
+                  },
+                  {
+                    "who": "player",
+                    "face": "L"
+                  }
+                ]
+              }
+            ],
+            "effects": [
+              {
+                "setVar": "fase",
+                "value": 6
+              }
+            ]
           }
         ],
         "decor": {
@@ -3786,63 +3853,6 @@
                         "lookAt": "vet"
                       }
                     ]
-                  },
-                  {
-                    "who": "vet",
-                    "text": "sala.arxiu.40"
-                  },
-                  {
-                    "who": "player",
-                    "text": "sala.arxiu.41"
-                  },
-                  {
-                    "who": "vet",
-                    "text": "sala.arxiu.42"
-                  },
-                  {
-                    "who": "vet",
-                    "text": "sala.arxiu.43"
-                  },
-                  {
-                    "who": "player",
-                    "text": "sala.arxiu.44"
-                  },
-                  {
-                    "who": "vet",
-                    "text": "sala.arxiu.45"
-                  },
-                  {
-                    "who": "narrator",
-                    "text": "sala.arxiu.46",
-                    "sound": "alarma",
-                    "stage": [
-                      {
-                        "who": "vet",
-                        "gest": null
-                      }
-                    ]
-                  },
-                  {
-                    "who": "sunifred",
-                    "text": "sala.arxiu.47"
-                  },
-                  {
-                    "who": "gueraula",
-                    "text": "sala.arxiu.48",
-                    "stage": [
-                      {
-                        "prop": "gueraula_finestra",
-                        "visible": true
-                      },
-                      {
-                        "who": "vet",
-                        "face": "L"
-                      },
-                      {
-                        "who": "player",
-                        "face": "L"
-                      }
-                    ]
                   }
                 ],
                 "effects": [
@@ -3860,10 +3870,6 @@
                     "giveItem": "carta_emma"
                   },
                   {
-                    "setVar": "fase",
-                    "value": 6
-                  },
-                  {
                     "takeItem": "rascador",
                     "who": "vet"
                   },
@@ -3874,6 +3880,12 @@
                   {
                     "takeItem": "claus",
                     "who": "iri"
+                  },
+                  {
+                    "event": "anar",
+                    "args": {
+                      "room": "carta"
+                    }
                   }
                 ]
               }
@@ -5410,6 +5422,109 @@
                     "event": "anar",
                     "args": {
                       "room": "scriptorium"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "carta": {
+        "name": "sala.carta.nom",
+        "cutscene": {},
+        "onEnter": [
+          {
+            "verb": "*",
+            "if": {
+              "flag": "carta_girada",
+              "is": false
+            },
+            "lines": [
+              {
+                "who": "vet",
+                "text": "sala.arxiu.40"
+              },
+              {
+                "who": "player",
+                "text": "sala.arxiu.41"
+              }
+            ]
+          }
+        ],
+        "decor": {
+          "carta_dors": {
+            "visibleIf": {
+              "flag": "carta_girada"
+            }
+          },
+          "carta_gira": {
+            "visibleIf": {
+              "any": []
+            }
+          }
+        },
+        "hotspots": {
+          "pergami": {
+            "name": "sala.carta.pergami.nom",
+            "interactions": [
+              {
+                "verb": [
+                  "use",
+                  "look",
+                  "walkTo",
+                  "push",
+                  "pull",
+                  "pickUp",
+                  "open"
+                ],
+                "if": {
+                  "flag": "carta_girada",
+                  "is": false
+                },
+                "lines": [
+                  {
+                    "who": "vet",
+                    "text": "sala.arxiu.42",
+                    "sound": "pergami",
+                    "stage": [
+                      {
+                        "prop": "carta_gira",
+                        "visible": true,
+                        "anim": "gira",
+                        "hold": 0.85
+                      },
+                      {
+                        "prop": "carta_dors",
+                        "visible": true
+                      },
+                      {
+                        "prop": "carta_gira",
+                        "visible": false
+                      }
+                    ]
+                  },
+                  {
+                    "who": "vet",
+                    "text": "sala.arxiu.43"
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.arxiu.44"
+                  },
+                  {
+                    "who": "vet",
+                    "text": "sala.arxiu.45"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "carta_girada"
+                  },
+                  {
+                    "event": "anar",
+                    "args": {
+                      "room": "arxiu"
                     }
                   }
                 ]
@@ -16342,6 +16457,31 @@
           "cofre"
         ]
       },
+      "i_carta": {
+        "priority": 5,
+        "when": {
+          "all": [
+            {
+              "flag": "cofre_agafat"
+            },
+            {
+              "flag": "carta_girada",
+              "is": false
+            }
+          ]
+        },
+        "doneWhen": {
+          "flag": "carta_girada"
+        },
+        "levels": [
+          "pista.i_carta.1",
+          "pista.i_carta.2",
+          "pista.i_carta.3"
+        ],
+        "targets": [
+          "pergami"
+        ]
+      },
       "i_banc": {
         "priority": 7,
         "when": {
@@ -22114,6 +22254,9 @@
       "pista.i_clofolles.3": "Fes servir les clofolles amb la tina.",
       "pista.i_cofre.1": "El cofre de l'Emma!",
       "pista.i_cofre.2": "Agafa el cofre.",
+      "pista.i_carta.1": "Jo no sé llegir, però una fusta té dues cares. I un pergamí, també.",
+      "pista.i_carta.2": "La Vet només n'ha llegit el davant. I el dors?",
+      "pista.i_carta.3": "Toca la carta per girar-la.",
       "pista.i_contrapes.1": "Ara m'hi puc enfilar.",
       "pista.i_contrapes.2": "Despenja el contrapès (estira'l).",
       "pista.i_doble_fons.1": "Clic, ha fet el bagul.",
@@ -23063,7 +23206,9 @@
       "sala.mur_avet.serra_sunifred.1": "Mireu quina serra. Algú li havia embolicat el mànec amb pergamí, per no fer-se butllofes.",
       "sala.mur_avet.serra_sunifred.2": "Fascinant. Jo, de serres, no n'entenc. Les meves mans són per a la ploma.",
       "sala.mur_avet.serra_sunifred.3": "(fluix) Ja ho veig, ja. I tan netes.",
-      "sala.mur_avet.17b": "Cent trenta anys dret, i una serra en una nit."
+      "sala.mur_avet.17b": "Cent trenta anys dret, i una serra en una nit.",
+      "sala.carta.nom": "La carta de l'Emma",
+      "sala.carta.pergami.nom": "la carta de l'Emma"
     }
   },
   "locale": "ca",

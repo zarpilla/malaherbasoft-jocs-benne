@@ -72,6 +72,10 @@
     {
       "id": "scriptorium",
       "definition": "scriptorium/scriptorium.room.json"
+    },
+    {
+      "id": "carta",
+      "definition": "carta/carta.room.json"
     }
   ]
 }

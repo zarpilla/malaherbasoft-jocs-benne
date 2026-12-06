@@ -364,6 +364,14 @@ def segell():
     return mix(pof, (clac, 0.3))
 
 
+def pergami():
+    """La carta de l'Emma que es gira: el frec de la pell que s'aixeca, l'aire que mou i el «flap» en caure de dors."""
+    frec = band(noise(0.55), 1800, 7000) * lin(0, 1, 0.55, 2.0) * env(0.55, 0.05, 0.1) * 0.35
+    grinyol_ = band(noise(0.55), 600, 2200) * (0.5 + 0.5 * osc(23, 0.55)) * env(0.55, 0.1, 0.2) * 0.15
+    flap = mix(band(noise(0.18), 150, 1600) * env(0.18, 0.002, 0.04), cop_sord(0.18, 60, 300, 0.03) * 0.5)
+    return mix(mix(frec, grinyol_), (flap * 0.7, 0.52))
+
+
 # ─── Sons de fons ─────────────────────────────────────────────────────────────
 
 def _lfo(d, rate, lo, hi):
@@ -536,6 +544,7 @@ AMBIENTS = {
 SONS = {
     'campana': campana, 'alarma': alarma, 'avet_cau': avet_cau, 'post': post, 'aigua': aigua, 'olles': olles,
     'cullerot': cullerot, 'pedra': pedra, 'destral': destral, 'truca': truca, 'segell': segell,
+    'pergami': pergami,
 }
 VOLUM = {'campana': 0.8, 'alarma': 0.7, 'cullerot': 0.6, 'aigua': 0.8}
 COMPRIMEIX = {'segell': 3, 'destral': 2.5, 'truca': 2.5, 'pedra': 2.5, 'olles': 2}

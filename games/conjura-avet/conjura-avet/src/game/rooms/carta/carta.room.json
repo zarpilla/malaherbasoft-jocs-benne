@@ -1,0 +1,127 @@
+{
+  "id": "carta",
+  "name": "La carta de l'Emma",
+  "size": {
+    "width": 640,
+    "height": 360
+  },
+  "scrollBounds": {
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 360
+  },
+  "walkable": {
+    "polygons": [
+      {
+        "id": "walk-1",
+        "active": true,
+        "points": [
+          {
+            "x": 0,
+            "y": 250
+          },
+          {
+            "x": 639,
+            "y": 250
+          },
+          {
+            "x": 639,
+            "y": 258
+          },
+          {
+            "x": 0,
+            "y": 258
+          }
+        ],
+        "holes": []
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "pergami",
+      "active": true,
+      "description": "la carta de l'Emma",
+      "zIndex": 0,
+      "points": [
+        {
+          "x": 117,
+          "y": 36
+        },
+        {
+          "x": 498,
+          "y": 36
+        },
+        {
+          "x": 498,
+          "y": 248
+        },
+        {
+          "x": 117,
+          "y": 248
+        }
+      ],
+      "walkToPoint": {
+        "x": 320,
+        "y": 300
+      },
+      "lookAtPoint": {
+        "x": 307,
+        "y": 248
+      }
+    }
+  ],
+  "points": [],
+  "regions": [],
+  "props": [
+    {
+      "id": "BG",
+      "tag": "BG",
+      "animations": {
+        "BG": {}
+      },
+      "zIndex": 0,
+      "visible": true,
+      "alpha": 1
+    },
+    {
+      "id": "carta_dors",
+      "tag": "carta_dors",
+      "animations": {
+        "carta_dors": {}
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    },
+    {
+      "id": "carta_gira",
+      "tag": "carta_gira",
+      "animations": {
+        "carta_gira": {},
+        "gira": {
+          "loop": false,
+          "frameDuration": 75
+        }
+      },
+      "zIndex": 4,
+      "visible": false,
+      "alpha": 1,
+      "clickable": false
+    }
+  ],
+  "characters": [
+    {
+      "instanceId": "iri-1",
+      "definition": "iri/iri.character.json",
+      "x": 320,
+      "y": 247,
+      "initialFacing": "D",
+      "initialAnimation": "Idle",
+      "visible": true,
+      "zIndex": 10
+    }
+  ]
+}

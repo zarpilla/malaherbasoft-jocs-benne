@@ -30,6 +30,9 @@ ElevenLabs: `npm run veus`; configuració a [game/audio/veus.json](game/audio/ve
   dona un pegot (`props.dona`).
 - **El calc amb carbonet**: la pantalla `calc`, on es frega el pergamí (tres tocs) i surt el segell de l'Emma o la
   carta de l'escrivà.
+- **La carta que es gira**: la pantalla `carta` (arxiu, acte 3), on es toca la carta de l'Emma i es gira en 3D per
+  llegir-ne el dors. El 3D no és al motor: `hd640/rooms/carta.py` projecta el pergamí girat amb una càmera i en
+  renderitza els fotogrames (una animació de Benne, `gira`).
 - La música d'algunes sales canvia a l'acte 4 (casos `{if, track}` a `music` del
   [mapping.json](adapters/benne/mapping.json)).
 - Sense barra de verbs, amb la interfície tàctil compartida.

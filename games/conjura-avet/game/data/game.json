@@ -46,9 +46,17 @@
         "value": 2
       },
       {
-        "var": "fase",
-        "op": "==",
-        "value": 5
+        "all": [
+          {
+            "var": "fase",
+            "op": "==",
+            "value": 5
+          },
+          {
+            "flag": "cofre_agafat",
+            "is": false
+          }
+        ]
       },
       {
         "var": "fase",

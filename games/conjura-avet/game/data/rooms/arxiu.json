@@ -25,6 +25,64 @@
           "text": "sala.arxiu.2"
         }
       ]
+    },
+    {
+      "id": "arx_alarma",
+      "once": true,
+      "verb": "*",
+      "if": {
+        "all": [
+          {
+            "flag": "carta_girada"
+          },
+          {
+            "var": "fase",
+            "op": "==",
+            "value": 5
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "sala.arxiu.46",
+          "sound": "alarma",
+          "stage": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
+        },
+        {
+          "who": "sunifred",
+          "text": "sala.arxiu.47"
+        },
+        {
+          "who": "gueraula",
+          "text": "sala.arxiu.48",
+          "stage": [
+            {
+              "prop": "gueraula_finestra",
+              "visible": true
+            },
+            {
+              "who": "vet",
+              "face": "L"
+            },
+            {
+              "who": "player",
+              "face": "L"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "setVar": "fase",
+          "value": 6
+        }
+      ]
     }
   ],
   "decor": {
@@ -843,63 +901,6 @@
                   "lookAt": "vet"
                 }
               ]
-            },
-            {
-              "who": "vet",
-              "text": "sala.arxiu.40"
-            },
-            {
-              "who": "player",
-              "text": "sala.arxiu.41"
-            },
-            {
-              "who": "vet",
-              "text": "sala.arxiu.42"
-            },
-            {
-              "who": "vet",
-              "text": "sala.arxiu.43"
-            },
-            {
-              "who": "player",
-              "text": "sala.arxiu.44"
-            },
-            {
-              "who": "vet",
-              "text": "sala.arxiu.45"
-            },
-            {
-              "who": "narrator",
-              "text": "sala.arxiu.46",
-              "sound": "alarma",
-              "stage": [
-                {
-                  "who": "vet",
-                  "gest": null
-                }
-              ]
-            },
-            {
-              "who": "sunifred",
-              "text": "sala.arxiu.47"
-            },
-            {
-              "who": "gueraula",
-              "text": "sala.arxiu.48",
-              "stage": [
-                {
-                  "prop": "gueraula_finestra",
-                  "visible": true
-                },
-                {
-                  "who": "vet",
-                  "face": "L"
-                },
-                {
-                  "who": "player",
-                  "face": "L"
-                }
-              ]
             }
           ],
           "effects": [
@@ -917,10 +918,6 @@
               "giveItem": "carta_emma"
             },
             {
-              "setVar": "fase",
-              "value": 6
-            },
-            {
               "takeItem": "rascador",
               "who": "vet"
             },
@@ -931,6 +928,12 @@
             {
               "takeItem": "claus",
               "who": "iri"
+            },
+            {
+              "event": "anar",
+              "args": {
+                "room": "carta"
+              }
             }
           ]
         }

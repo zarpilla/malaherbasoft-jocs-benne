@@ -182,6 +182,13 @@ export function acte3(p: Jugador, n: Narrative) {
   p.switchTo('iri');
   p.do('open', 'bagul_sunifred');
   p.do('pickUp', 'cofre');
+  // La carta de l'Emma, en primer pla: la Vet en llegeix el davant; es gira i hi ha el dors.
+  expect(p.room).toBe('carta');
+  expect(n.canSwitch()).toBe(false);
+  expect(n.getVar('fase')).toBe(5);
+  p.do('use', 'pergami');
+  expect(n.flag('carta_girada')).toBe(true);
+  expect(p.room).toBe('arxiu');
   expect(n.getVar('fase')).toBe(6);
   p.do('push', 'banc_fons');
   p.do('use', 'trapa');

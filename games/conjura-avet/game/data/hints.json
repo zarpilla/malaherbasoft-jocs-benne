@@ -2549,6 +2549,31 @@
       "cofre"
     ]
   },
+  "i_carta": {
+    "priority": 5,
+    "when": {
+      "all": [
+        {
+          "flag": "cofre_agafat"
+        },
+        {
+          "flag": "carta_girada",
+          "is": false
+        }
+      ]
+    },
+    "doneWhen": {
+      "flag": "carta_girada"
+    },
+    "levels": [
+      "pista.i_carta.1",
+      "pista.i_carta.2",
+      "pista.i_carta.3"
+    ],
+    "targets": [
+      "pergami"
+    ]
+  },
   "i_banc": {
     "priority": 7,
     "when": {

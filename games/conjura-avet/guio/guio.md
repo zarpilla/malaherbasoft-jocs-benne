@@ -788,12 +788,17 @@ tornen (9.4). Quan la Vet se'ls ha tret de sobre, el doble fons es pot obrir: a 
 segell vermell trencat. Si la Vet encara no ha calcat la carta d'en Sunifred, l'Iri no se l'endú: «Vet! Abans que
 res, el pergamí del faristol d'en Sunifred.» (Un cop agafat el cofre, sona l'alarma i ja no hi ha temps.)
 
-**Trencaclosques 10.4 — La carta de l'Emma (llegir; sense bromes).** Dins el cofre, mig pergamí tallat en ziga-zaga.
-L'Iri crida la Vet, que hi entra i el llegeix:
+**Trencaclosques 10.4 — La carta de l'Emma (llegir i girar; sense bromes).** Dins el cofre, mig pergamí tallat en
+ziga-zaga. L'Iri crida la Vet, que hi entra i el llegeix. La carta surt en primer pla (la sala `carta`), damunt la tapa
+de plom del cofre: el davant, amb la caplletra vermella i, al llarg del tall, mitges lletres de «CIROGRAPHVM» (l'altra
+meitat és a la del comte). Després del «Doncs ja està», **qui juga gira el pergamí** (tocar-lo): es gira en 3D (el
+ziga-zaga passa a l'altra banda) i al dors hi ha la línia de l'Emma, d'una altra mà. És un gest, no un trencaclosques
+difícil: el descobriment el fa la jugadora. En acabar, es torna a l'arxiu i sona l'alarma.
 
 > VET: *Aquestes terres seran de les dones del monestir mentre l'avet de l'Emma sigui dret.*
 > IRI: Doncs ja està. L'avet és a terra.
-> VET: *(gira el pergamí)* Espera. Al dors hi ha una altra lletra.
+> *(qui juga gira el pergamí)*
+> VET: Espera. Al dors hi ha una altra lletra.
 > VET: *I si l'avet cau per mà d'home, que qui l'hagi tombat en planti un altre, i que la terra sigui de les dones mentre el nou sigui dret.*
 > *(silenci)*
 > IRI: Ho sabia. Fa cent trenta anys, ho sabia.
