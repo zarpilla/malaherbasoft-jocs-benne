@@ -1356,18 +1356,24 @@ def branca_trencada(v, e):
     sid = 'branca_trencada'
     d = P1 - P0
     branca(v, e, P0 + d * 0.15 + np.array((6.0, 8.0, 0)), P0 + d * 0.7 + np.array((22.0, 16.0, -4.0)), 20, sid, seed=77, lv=0.4)
-    _barra(v, e, P0, P1, 4.6, ESCORÇA, 3.6, sid)
+    _barra(v, e, P0, P1, 6.4, ESCORÇA, 4.0, sid)                    # el braç, gruixut i clar: es llegeix com a branca
+    _barra(v, e, P0 + np.array((0, 3.0, -2.0)), P1 + np.array((0, 3.0, -2.0)), 1.4, ESCORÇA, 5.0, sid)  # la llum de dalt
     # la punta, que penja fins a terra
     peu = P1 + np.array((14.0, -P1[1] + 4.0, -10.0))
     _barra(v, e, P1 + np.array((3.0, -2.0, 0)), P1 + (peu - P1) * 0.5, 1.6, ESCORÇA, 3.2, sid)
     branca(v, e, P1 + (peu - P1) * 0.35, peu, 22, sid, seed=78, lv=0.4)
     # l'esqueix: estelles de fusta clara, de llargades diferents
-    for k, (dx, dy, dz, g) in enumerate(((-10, 1, -2, 1.9), (-7, 5, -1, 1.5), (-13, -2, -3, 1.3), (-6, -4, -3, 1.6), (-9, 3, 0, 1.2))):
-        _barra(v, e, P1, P1 + np.array((dx, dy, dz)), g, TALL, 4.2 - (k % 2) * 0.8, sid)
-    # la resina: un regalim i tres gotes
-    _barra(v, e, P1 + np.array((-5.0, -2.0, -3)), P1 + np.array((-6.0, -11.0, -3)), 1.5, RESINA, 3.4, sid)
-    for dy, g in ((-15.0, 1.9), (-23.0, 1.5), (-31.0, 1.2)):
-        _barra(v, e, P1 + np.array((-6.0, dy, -3)), P1 + np.array((-6.0, dy - 1.6, -3)), g, RESINA, 4.0, sid)
+    # (primes, llargues i obertes en ventall, amb l'una clara i l'altra fosca: si són gruixudes, es fonen en una bola
+    # clara que sembla un bolet; tasca 871)
+    for k, (dx, dy, dz, g) in enumerate(((-17, 3, -2, 1.0), (-12, 10, -1, 0.9), (-19, -4, -3, 0.8), (-11, -9, -3, 1.0),
+                                         (-15, 7, 1, 0.7), (-9, 1, 2, 1.1), (-13, -1, -4, 0.8))):
+        _barra(v, e, P1 + np.array((0, 0, 0)), P1 + np.array((dx, dy, dz)), g, TALL, 4.4 - (k % 2) * 1.4, sid)
+    # la resina: una bona taca d'ambre sobre el tall, que hi brilla, i un regalim llarg amb gotes fins a mig camí de terra
+    _barra(v, e, P1 + np.array((-3.0, 2.0, -3)), P1 + np.array((-6.0, -4.0, -3)), 2.4, RESINA, 2.8, sid)
+    _barra(v, e, P1 + np.array((-6.0, -4.0, -3)), P1 + np.array((-6.5, -16.0, -3)), 1.7, RESINA, 3.0, sid)
+    _barra(v, e, P1 + np.array((-4.2, 1.0, -4)), P1 + np.array((-5.6, -9.0, -4)), 0.6, RESINA, 4.6, sid)   # la lluïssor
+    for dy, g in ((-21.0, 1.8), (-29.0, 1.5), (-37.0, 1.2)):
+        _barra(v, e, P1 + np.array((-6.5, dy, -3)), P1 + np.array((-6.5, dy - 2.0, -3)), g, RESINA, 3.6, sid)
 
 
 # ─── El faristol, l'ordre, la cera ──────────────────────────────────────────

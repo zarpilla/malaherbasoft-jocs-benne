@@ -772,7 +772,7 @@
     {
       "instanceId": "ramon-1",
       "definition": "ramon/ramon.character.json",
-      "x": 190,
+      "x": 172,
       "y": 218,
       "initialFacing": "D",
       "initialAnimation": "Idle",
@@ -782,7 +782,7 @@
     {
       "instanceId": "bonfill-1",
       "definition": "bonfill/bonfill.character.json",
-      "x": 228,
+      "x": 206,
       "y": 216,
       "initialFacing": "D",
       "initialAnimation": "Idle",

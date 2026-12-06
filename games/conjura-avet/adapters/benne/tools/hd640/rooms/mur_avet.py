@@ -220,7 +220,7 @@ GEOMETRIA = {
     },
     'spawns': {
         'iri': (560, 246), 'vet': _p(-300, 455),
-        'ponc': (440, 228), 'sunifred': (474, 222), 'ramon': (190, 218), 'bonfill': (228, 216),
+        'ponc': (440, 228), 'sunifred': (474, 222), 'ramon': (172, 218), 'bonfill': (206, 216),     # (en Bonfill, lluny de la branca trencada: tasca 871)
     },
     'walkable': WALK,
     'forats': [_forat_abeurador()],
