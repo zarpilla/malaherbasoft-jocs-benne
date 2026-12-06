@@ -112,16 +112,5 @@
       "clickable": false
     }
   ],
-  "characters": [
-    {
-      "instanceId": "iri-1",
-      "definition": "iri/iri.character.json",
-      "x": 320,
-      "y": 247,
-      "initialFacing": "D",
-      "initialAnimation": "Idle",
-      "visible": true,
-      "zIndex": 10
-    }
-  ]
+  "characters": []
 }
