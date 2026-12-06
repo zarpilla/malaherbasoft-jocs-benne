@@ -224,6 +224,11 @@
   "key": "sala.pont_ter.30",
   "who": "ermessenda"
  },
+ "ermessenda3209770964": {
+  "hash": "4a4c2b7472123ea5",
+  "key": "dlg.ermessenda.1b",
+  "who": "ermessenda"
+ },
  "ermessenda3248265420": {
   "hash": "1286a30fbc249b75",
   "key": "sala.pont_ter.27",
@@ -232,6 +237,11 @@
  "ermessenda3365708753": {
   "hash": "05c5c3e732bda8ee",
   "key": "sala.pont_ter.28",
+  "who": "ermessenda"
+ },
+ "ermessenda3881066039": {
+  "hash": "c8b1876278ea114e",
+  "key": "sala.pont_ter.13b",
   "who": "ermessenda"
  },
  "ermessenda55073427": {
@@ -380,7 +390,7 @@
   "who": "gueraula"
  },
  "gueraula201469270": {
-  "hash": "ff4576df39f4ce6a",
+  "hash": "29e20e65b8b45d48",
   "key": "dlg.gueraula.11",
   "who": "gueraula"
  },
@@ -510,7 +520,7 @@
   "who": "ingilberga"
  },
  "ingilberga1558013772": {
-  "hash": "05778bbdac16db23",
+  "hash": "fa062319f4069028",
   "key": "sala.claustre.3",
   "who": "ingilberga"
  },
@@ -585,7 +595,7 @@
   "who": "ingilberga"
  },
  "ingilberga1901575256": {
-  "hash": "7401c510b7d2c8e2",
+  "hash": "f0243cae532f95cb",
   "key": "dlg.ingilberga.p8",
   "who": "ingilberga"
  },
@@ -1029,6 +1039,11 @@
   "key": "sala.mur_avet.50",
   "who": "iri"
  },
+ "iri1412505700": {
+  "hash": "a35da19b60329e58",
+  "key": "dlg.ermessenda.7",
+  "who": "iri"
+ },
  "iri1415763431": {
   "hash": "8b7d042e25a880a1",
   "key": "sala.mur_avet.35",
@@ -1469,6 +1484,11 @@
   "key": "dlg.ponc.opt.pare",
   "who": "iri"
  },
+ "iri1860867898": {
+  "hash": "a67d2362c0288dfe",
+  "key": "sala.epileg.40",
+  "who": "iri"
+ },
  "iri1874156084": {
   "hash": "22b7849aacbdde86",
   "key": "sala.moli.23",
@@ -1755,7 +1775,7 @@
   "who": "iri"
  },
  "iri2385014955": {
-  "hash": "372f930a706637ab",
+  "hash": "266a852b74d0f830",
   "key": "dlg.ponc.37c",
   "who": "iri"
  },
@@ -1797,6 +1817,11 @@
  "iri247837372": {
   "hash": "1c297bd2b25c969c",
   "key": "sala.arxiu.38",
+  "who": "iri"
+ },
+ "iri2480163024": {
+  "hash": "44bbbb29746ac68b",
+  "key": "obj.cardo.deixa",
   "who": "iri"
  },
  "iri2487283729": {
@@ -1900,7 +1925,7 @@
   "who": "iri"
  },
  "iri2660528139": {
-  "hash": "edfdb7f2925ce17f",
+  "hash": "474a493e4be5004c",
   "key": "dlg.ponc.9",
   "who": "iri"
  },
@@ -2145,7 +2170,7 @@
   "who": "iri"
  },
  "iri2976810113": {
-  "hash": "d96c12dff1d569fd",
+  "hash": "34ec3a2d6036e624",
   "key": "sala.cuina.14",
   "who": "iri"
  },
@@ -2350,7 +2375,7 @@
   "who": "iri"
  },
  "iri3266028777": {
-  "hash": "0b8e1ffdec85927d",
+  "hash": "6e3c53b3483e8d02",
   "key": "sala.pont_ter.46",
   "who": "iri"
  },
@@ -2549,6 +2574,11 @@
   "key": "sala.bugaderia.28",
   "who": "iri"
  },
+ "iri3525095726": {
+  "hash": "c4764770f3fe8e64",
+  "key": "dlg.bonfill.24",
+  "who": "iri"
+ },
  "iri3526594765": {
   "hash": "4cea5b81538361fd",
   "key": "sala.bugaderia.tina_feta",
@@ -2567,6 +2597,11 @@
  "iri3536508021": {
   "hash": "5c6496c2266ebdff",
   "key": "sala.bugaderia.29",
+  "who": "iri"
+ },
+ "iri3541726250": {
+  "hash": "a35da19b60329e58",
+  "key": "dlg.bonfill.15",
   "who": "iri"
  },
  "iri3546815234": {
@@ -2794,6 +2829,11 @@
   "key": "ui.defecte.open.iri.3",
   "who": "iri"
  },
+ "iri3767296080": {
+  "hash": "ee6b48d782d700aa",
+  "key": "obj.pegot.deixa",
+  "who": "iri"
+ },
  "iri3776315869": {
   "hash": "e2ae302595765244",
   "key": "ui.defecte.open.iri.2",
@@ -2865,7 +2905,7 @@
   "who": "iri"
  },
  "iri3972462076": {
-  "hash": "76b95eb1d23e48fa",
+  "hash": "984644d3ffbde473",
   "key": "sala.pont_ter.barca_ronca",
   "who": "iri"
  },
@@ -3060,13 +3100,18 @@
   "who": "iri"
  },
  "iri442654169": {
-  "hash": "b6eaa6bf00430b93",
+  "hash": "cd92a4fa2a257c13",
   "key": "sala.cuina.43",
   "who": "iri"
  },
  "iri449315895": {
   "hash": "91b6cdfac8641158",
   "key": "sala.arxiu.22",
+  "who": "iri"
+ },
+ "iri459431788": {
+  "hash": "bc3c61b38a06bbd7",
+  "key": "sala.cuina.44",
   "who": "iri"
  },
  "iri466093514": {
@@ -3215,7 +3260,7 @@
   "who": "iri"
  },
  "iri772582815": {
-  "hash": "3dd8d5c1a895340d",
+  "hash": "0a6415f5193f4a77",
   "key": "obj.combo.salconduit.2.1",
   "who": "iri"
  },
@@ -3277,6 +3322,11 @@
  "iri831108846": {
   "hash": "33673ba83f498793",
   "key": "sala.bugaderia.2",
+  "who": "iri"
+ },
+ "iri836979155": {
+  "hash": "e75dd4f4f5fadbdb",
+  "key": "sala.bugaderia.30b",
   "who": "iri"
  },
  "iri847886465": {
@@ -3609,11 +3659,6 @@
   "key": "dlg.bonfill.20",
   "who": "narrator"
  },
- "narrator3628974040": {
-  "hash": "a039164e8eb0a23e",
-  "key": "sala.proleg.5",
-  "who": "narrator"
- },
  "narrator3645751659": {
   "hash": "bfcf8a766e94748e",
   "key": "sala.proleg.4",
@@ -3642,11 +3687,6 @@
  "narrator554882606": {
   "hash": "a13bd2f7ebce65e2",
   "key": "dlg.sunifred.8",
-  "who": "narrator"
- },
- "narrator578007954": {
-  "hash": "ec40dddd6b34ccdd",
-  "key": "sala.cuina.33",
   "who": "narrator"
  },
  "narrator597014216": {
@@ -3935,7 +3975,7 @@
   "who": "ponc"
  },
  "ponc3563592853": {
-  "hash": "ee0dd7469f5b2e7e",
+  "hash": "085740822dd234f7",
   "key": "sala.mur_avet.19",
   "who": "ponc"
  },
@@ -4009,6 +4049,11 @@
   "key": "dlg.ponc.36",
   "who": "ponc"
  },
+ "ponc4044182913": {
+  "hash": "0e3b617dc2116133",
+  "key": "sala.mur_avet.28b",
+  "who": "ponc"
+ },
  "ramon1099556431": {
   "hash": "dbb839233c3c0183",
   "key": "pj.ramon.parla.1",
@@ -4050,7 +4095,7 @@
   "who": "ramon"
  },
  "ramon2178365154": {
-  "hash": "87684b072441af2a",
+  "hash": "6d3ddb0d2d64a478",
   "key": "dlg.pare_reixa.2",
   "who": "ramon"
  },
@@ -4092,6 +4137,16 @@
  "ramon3908178701": {
   "hash": "6534743f31c34ba1",
   "key": "sala.epileg.38",
+  "who": "ramon"
+ },
+ "ramon936612289": {
+  "hash": "f19b6bbeca9021b5",
+  "key": "sala.mur_avet.77b",
+  "who": "ramon"
+ },
+ "ramon96203606": {
+  "hash": "d028f5a3618ae1f5",
+  "key": "dlg.pare_reixa.4b",
   "who": "ramon"
  },
  "sanca1431196475": {
@@ -4565,7 +4620,7 @@
   "who": "vet"
  },
  "vet1318601337": {
-  "hash": "ef78cd3c69bf0991",
+  "hash": "adeca3b10061adb8",
   "key": "dlg.ponc.10",
   "who": "vet"
  },
@@ -5069,6 +5124,11 @@
   "key": "dlg.ingilberga.p5",
   "who": "vet"
  },
+ "vet1860867898": {
+  "hash": "ddde3ceb23e9e05a",
+  "key": "sala.epileg.40",
+  "who": "vet"
+ },
  "vet1861706541": {
   "hash": "1a76aac3cac272b5",
   "key": "sala.epileg.12",
@@ -5087,6 +5147,11 @@
  "vet1907711322": {
   "hash": "da84262a208718c0",
   "key": "sala.moli.21",
+  "who": "vet"
+ },
+ "vet1919752464": {
+  "hash": "474bca231647fc53",
+  "key": "sala.scriptorium.38",
   "who": "vet"
  },
  "vet1921015528": {
@@ -5159,6 +5224,11 @@
   "key": "sala.apotecaria.14b",
   "who": "vet"
  },
+ "vet2053973416": {
+  "hash": "fd383fe837527f4f",
+  "key": "sala.scriptorium.30",
+  "who": "vet"
+ },
  "vet2057162307": {
   "hash": "4277e7b8a4b6c757",
   "key": "obj.pala.desc",
@@ -5197,6 +5267,11 @@
  "vet2121378082": {
   "hash": "85cd7f92c7cac3dc",
   "key": "sala.scriptorium.18",
+  "who": "vet"
+ },
+ "vet2137861511": {
+  "hash": "7bf3d1609b3262c8",
+  "key": "sala.scriptorium.35",
   "who": "vet"
  },
  "vet2138008606": {
@@ -5479,6 +5554,11 @@
   "key": "sala.arxiu.38",
   "who": "vet"
  },
+ "vet2480163024": {
+  "hash": "c047a573f53ae26e",
+  "key": "obj.cardo.deixa",
+  "who": "vet"
+ },
  "vet2490596621": {
   "hash": "d28e21d92201cf75",
   "key": "sala.moli.8",
@@ -5675,13 +5755,18 @@
   "who": "vet"
  },
  "vet2712583429": {
-  "hash": "13a27dc2f0940e53",
+  "hash": "d4539e7b8459dbba",
   "key": "sala.apotecaria.4",
   "who": "vet"
  },
  "vet2724171900": {
   "hash": "4ff0c3dfb002c406",
   "key": "sala.placa_sant_pol.39",
+  "who": "vet"
+ },
+ "vet272618783": {
+  "hash": "3b6be0bafe3dbfd5",
+  "key": "obj.habits_curts.refusa_vet",
   "who": "vet"
  },
  "vet2727147969": {
@@ -5895,7 +5980,7 @@
   "who": "vet"
  },
  "vet2976810113": {
-  "hash": "1afdbb3188bf2a2f",
+  "hash": "e1a1bb4df87369c7",
   "key": "sala.cuina.14",
   "who": "vet"
  },
@@ -6250,7 +6335,7 @@
   "who": "vet"
  },
  "vet3533541235": {
-  "hash": "a2b3d2698dd88779",
+  "hash": "723cf96aca797d6c",
   "key": "dlg.ponc.38",
   "who": "vet"
  },
@@ -6492,6 +6577,11 @@
  "vet3763051898": {
   "hash": "51e0e43aff484141",
   "key": "pj.vet.parla.1c",
+  "who": "vet"
+ },
+ "vet3767296080": {
+  "hash": "7014adc188ece64a",
+  "key": "obj.pegot.deixa",
   "who": "vet"
  },
  "vet3769335054": {
@@ -7000,7 +7090,7 @@
   "who": "vet"
  },
  "vet772582815": {
-  "hash": "f8b7b6867ac2e128",
+  "hash": "0193b1dfe38e32f8",
   "key": "obj.combo.salconduit.2.1",
   "who": "vet"
  },
