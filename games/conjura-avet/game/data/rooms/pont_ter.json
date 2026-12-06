@@ -677,6 +677,61 @@
                   "lookAt": "ermessenda"
                 }
               ]
+            },
+            {
+              "who": "ermessenda",
+              "text": "dlg.ermessenda.6",
+              "if": {
+                "flag": "testimoni_ermessenda",
+                "is": false
+              },
+              "stage": [
+                {
+                  "who": "ermessenda",
+                  "lookAt": "player"
+                }
+              ]
+            },
+            {
+              "who": "iri",
+              "text": "dlg.ermessenda.7",
+              "if": {
+                "flag": "testimoni_ermessenda",
+                "is": false
+              }
+            },
+            {
+              "who": "ermessenda",
+              "text": "dlg.ermessenda.8",
+              "effects": [
+                {
+                  "setFlag": "testimoni_ermessenda"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "ermessenda",
+                  "walk": {
+                    "x": 446,
+                    "y": 190
+                  }
+                },
+                {
+                  "who": "ermessenda",
+                  "walk": {
+                    "x": 420,
+                    "y": 204
+                  }
+                },
+                {
+                  "who": "ermessenda",
+                  "walk": "cami"
+                }
+              ],
+              "if": {
+                "flag": "testimoni_ermessenda",
+                "is": false
+              }
             }
           ],
           "effects": [

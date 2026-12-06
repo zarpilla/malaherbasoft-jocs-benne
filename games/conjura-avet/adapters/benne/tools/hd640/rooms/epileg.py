@@ -38,8 +38,37 @@ def _r(e):
     return A.render(e)
 
 
+GALLEDA = (258, 229)                                       # la galleda d'en Sunifred, al costat del forat (tasca 887)
+
+
+def _galleda(im, x0=GALLEDA[0], y0=GALLEDA[1]):
+    """Una galleda de fusta plena d'aigua, als peus d'en Sunifred: dogues, dos cèrcols de ferro i una nansa de corda.
+    (x0, y0): el mig del cul, a terra."""
+    d = ImageDraw.Draw(im)
+    d.ellipse([x0 - 7, y0 - 1, x0 + 7, y0 + 2], fill=(40, 32, 22, 110))                   # l'ombra
+    fusta = ((112, 78, 44), (138, 98, 56), (160, 118, 70), (126, 88, 50), (98, 68, 38))
+    for k in range(12):                                                                  # les dogues, més amples a dalt
+        for y in range(y0 - 11, y0 + 1):
+            t = (y0 - y) / 11
+            mig = 5 + t * 1.2
+            x = x0 - mig + k * (2 * mig) / 12
+            c = fusta[(k // 2) % len(fusta)]
+            llum = 1.12 if k >= 7 else (0.86 if k <= 2 else 1.0)
+            d.point((round(x), y), fill=tuple(min(255, int(v * llum)) for v in c) + (255,))
+    for yc in (y0 - 2, y0 - 8):                                                          # els cèrcols
+        mig = 5 + (y0 - yc) / 11 * 1.2
+        d.line([(x0 - mig, yc), (x0 + mig, yc)], fill=(58, 60, 66, 255))
+        d.point((round(x0 + mig - 2), yc), fill=(120, 124, 132, 255))
+    d.ellipse([x0 - 6, y0 - 13, x0 + 6, y0 - 10], fill=(96, 66, 36, 255))                 # la boca
+    d.ellipse([x0 - 5, y0 - 12, x0 + 5, y0 - 10], fill=(92, 128, 140, 255))               # l'aigua
+    d.point((x0 + 2, y0 - 12), fill=(196, 220, 226, 255))
+    d.arc([x0 - 7, y0 - 19, x0 + 7, y0 - 6], 200, 340, fill=(150, 126, 84, 255))         # la nansa
+
+
 def bg(cv):
     img, _ = _r(BASE)
+    img = img.convert('RGBA')
+    _galleda(img)
     cv.img.paste(img)
     cv.P = cv.img.load()
 
@@ -151,10 +180,10 @@ GEOMETRIA = {
         'forat_nou': {'rect': _rect([_F + (-44, 0, -28), _F + (44, 8, 28)], 3), 'walk': (181, 226)},
         'rotul': {'rect': _rect([A.ROTUL + (-20, 0, 0), A.ROTUL + (20, 44, 0)], 1), 'walk': (296, 224)},
     },
-    # en Ponç i en Sunifred a la dreta del faristol (ni ells ni el faristol no tapen la civera ni el forat: 645), el pare, l'abadessa, la Gueraula, la Sança; l'Iri i la Vet
+    # en Sunifred al costat del forat, amb la galleda (887); en Ponç a la dreta del faristol (ni ells ni el faristol no tapen la civera ni el forat: 645), el pare, l'abadessa, la Gueraula, la Sança; l'Iri i la Vet
     'spawns': {
         'iri': (340, 242), 'vet': (150, 242),
-        'ponc': (440, 228), 'sunifred': (474, 222), 'ramon': (520, 240),
+        'ponc': (440, 228), 'sunifred': (272, 228), 'ramon': (520, 240),
         'ingilberga': p(330, 612), 'gueraula': p(372, 640), 'sanca': (606, 238),
     },
     'walkable': MA.WALK,

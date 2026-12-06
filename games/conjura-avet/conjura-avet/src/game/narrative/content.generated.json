@@ -7957,6 +7957,15 @@
           "sunifred": {
             "interactions": [
               {
+                "verb": "look",
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.epileg.40"
+                  }
+                ]
+              },
+              {
                 "verb": "talkTo",
                 "if": {
                   "not": {
@@ -12705,6 +12714,61 @@
                         "lookAt": "ermessenda"
                       }
                     ]
+                  },
+                  {
+                    "who": "ermessenda",
+                    "text": "dlg.ermessenda.6",
+                    "if": {
+                      "flag": "testimoni_ermessenda",
+                      "is": false
+                    },
+                    "stage": [
+                      {
+                        "who": "ermessenda",
+                        "lookAt": "player"
+                      }
+                    ]
+                  },
+                  {
+                    "who": "iri",
+                    "text": "dlg.ermessenda.7",
+                    "if": {
+                      "flag": "testimoni_ermessenda",
+                      "is": false
+                    }
+                  },
+                  {
+                    "who": "ermessenda",
+                    "text": "dlg.ermessenda.8",
+                    "effects": [
+                      {
+                        "setFlag": "testimoni_ermessenda"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "ermessenda",
+                        "walk": {
+                          "x": 446,
+                          "y": 190
+                        }
+                      },
+                      {
+                        "who": "ermessenda",
+                        "walk": {
+                          "x": 420,
+                          "y": 204
+                        }
+                      },
+                      {
+                        "who": "ermessenda",
+                        "walk": "cami"
+                      }
+                    ],
+                    "if": {
+                      "flag": "testimoni_ermessenda",
+                      "is": false
+                    }
                   }
                 ],
                 "effects": [
@@ -19275,7 +19339,19 @@
                 "once": true,
                 "next": "tint",
                 "if": {
-                  "flag": "bagul_obert"
+                  "all": [
+                    {
+                      "flag": "bagul_obert"
+                    },
+                    {
+                      "flag": "caparros_tina",
+                      "is": false
+                    },
+                    {
+                      "flag": "habits_tenyits",
+                      "is": false
+                    }
+                  ]
                 }
               },
               {
@@ -22845,7 +22921,7 @@
       "obj.combo.salc_resina.1": "Una gota de resina, on hi aniria la cera.",
       "obj.combo.salc_sense.1": "La cera no s'hi enganxa, al pergamí. Necessito alguna cosa enganxosa a sota.",
       "obj.combo.salconduit.1": "«Que passin aquests dos germans, per ordre de l'abadessa Emma.» Total, el saig no sap llegir.",
-      "obj.combo.salconduit.2.1": "Ara li falta un segell. I la cera és tota a la capella, comptada pels canonges.",
+      "obj.combo.salconduit.2.1": "Ara li falta un segell. Cera nova no en tinc, i la de la capella la compten els canonges... Però un segell vell, potser sí.",
       "obj.combo.segellar.1": "Resina al voltant del tap, ben espessa. Ni l'aigua, ni el vent, ni l'escrivà.",
       "obj.combo.unguent.1": "Mel i carbó, ben barrejats. Unes celles en un pot.",
       "obj.combo.unguent.g.1": "Enganxa. I fa gust de dissabte.",
@@ -23547,6 +23623,7 @@
       "sala.epileg.37": "Quan sigui gran, la resina serà meva.",
       "sala.epileg.38": "Fondo, filla. Els avets volen fondària.",
       "sala.epileg.39": "Jo ja sé escriure la S. Dijous, la A.",
+      "sala.epileg.40": "En Sunifred, amb la galleda als peus. Ahir volia tallar l'avet; avui li toca regar-lo.",
       "sala.epileg.4": "La clàusula diu que el planteu. No diu que no us puguin ajudar.",
       "sala.epileg.5": "Té el cofre. Les dues meitats, juntes. Que no es tornin a separar.",
       "sala.epileg.6": "L'absis, amb el mur arreglat. Pedra nova, més clara, com un pedaç.",
@@ -23977,7 +24054,7 @@
       "sala.pont_ter.comporta_bull": "L'aigua hi bull massa i no es veu què hi ha encallat. Primer l'he de fer baixar.",
       "sala.bugaderia.tina_feta": "La tina, encara negra. Ja ha fet la feina: dos hàbits de monjo.",
       "sala.bugaderia.tina_freda": "La tina, amb aigua negra com la nit. Però freda: el fogó és apagat.",
-      "sala.pont_ter.barca_ronca": "La barca, amb en Joanet a dins, roncant com una mola.",
+      "sala.pont_ter.barca_ronca": "La barca, amb en Joanet a dins, roncant com una mola. Ni cridant no es desperta. Li caldria un bon sotrac.",
       "sala.mur_avet.forat_mati": "El forat on hi havia el cofre de l'Emma. Ara el cofre el tenim nosaltres.",
       "sala.cuina.copa_girat": "Ni mirant les olles no deixa anar la copa. La gerra, en canvi, no la vigila ningú.",
       "sala.placa_sant_pol.11b": "Si aquesta campana sonés, el saig hi correria: és la seva feina. Però el campanar no té corda.",

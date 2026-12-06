@@ -566,6 +566,15 @@
     "sunifred": {
       "interactions": [
         {
+          "verb": "look",
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.epileg.40"
+            }
+          ]
+        },
+        {
           "verb": "talkTo",
           "if": {
             "not": {

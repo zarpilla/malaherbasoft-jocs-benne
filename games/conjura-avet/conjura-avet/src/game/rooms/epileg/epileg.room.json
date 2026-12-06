@@ -500,9 +500,9 @@
     {
       "instanceId": "sunifred-1",
       "definition": "sunifred/sunifred.character.json",
-      "x": 474,
-      "y": 222,
-      "initialFacing": "D",
+      "x": 272,
+      "y": 228,
+      "initialFacing": "L",
       "initialAnimation": "Idle",
       "visible": true,
       "zIndex": 9

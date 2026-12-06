@@ -105,7 +105,19 @@
           "once": true,
           "next": "tint",
           "if": {
-            "flag": "bagul_obert"
+            "all": [
+              {
+                "flag": "bagul_obert"
+              },
+              {
+                "flag": "caparros_tina",
+                "is": false
+              },
+              {
+                "flag": "habits_tenyits",
+                "is": false
+              }
+            ]
           }
         },
         {
