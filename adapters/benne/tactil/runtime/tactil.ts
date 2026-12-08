@@ -11,7 +11,8 @@
  *    prendre'l a la mà el motor. Amb el dit, el toc el pren a la mà; amb el ratolí, com a la sala: el botó que mira
  *    el mira, i el que fa el pren a la mà. Llavors tocar una cosa el fa servir amb ella, o li dona si és un
  *    personatge; tocar el mateix objecte o el terra, el deixa. Si l'objecte es fa servir sol (el contingut no el
- *    combina mai amb res: el plànol), en lloc de prendre'l se'n fa l'acció (`queFaElTocObjecte`).
+ *    combina mai amb res: el plànol), en lloc de prendre'l se'n fa l'acció (`queFaElTocObjecte`). Si es combina però
+ *    ara també té una acció pròpia que fa alguna cosa (el kit, que es doblega), el toc obre el menú d'accions.
  *
  * Els clics arriben al pont compartit (`routeInteraction`, narrative.script.ts) i aquest encaminador (que registra
  * el bloc generat de globalScript.ts) se'ls queda; la interacció del JSON la fa `performInteraction`, com sempre.

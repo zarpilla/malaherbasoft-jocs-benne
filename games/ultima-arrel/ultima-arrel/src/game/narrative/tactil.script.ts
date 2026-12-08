@@ -67,10 +67,15 @@ function dobleASortida(target: FallbackTarget): string | null {
 
 /**
  * El toc (o el clic que fa): mira primer amb el dit; després, l'acció, o el menú si n'hi ha més d'una. Un objecte de
- * l'inventari que es combina amb altres coses es pren a la mà.
+ * l'inventari que es combina amb altres coses es pren a la mà; però si ara també té una acció pròpia que fa alguna cosa
+ * (el kit de l'Última Arrel, que es doblega en una caseta), obre el menú: si no, l'acció només sortiria mantenint premut.
  */
 function fesElToc(target: FallbackTarget) {
   if (target.kind === 'item' && !objecteSol(narrative.content, fromBenne('items', target.id))) {
+    if (accions(narrative, targetFromBenne(target.kind, target.id)).some((a) => !a.inert)) {
+      openActions(target);
+      return;
+    }
     pointer.item = { id: target.id };
     return;
   }
