@@ -881,27 +881,6 @@
         "h": 36
       },
       "duration": 100
-    },
-    "inventory 42.aseprite": {
-      "frame": {
-        "x": 2730,
-        "y": 0,
-        "w": 65,
-        "h": 36
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 65,
-        "h": 36
-      },
-      "sourceSize": {
-        "w": 65,
-        "h": 36
-      },
-      "duration": 100
     }
   },
   "meta": {
@@ -910,7 +889,7 @@
     "image": "inventory.png",
     "format": "RGBA8888",
     "size": {
-      "w": 2795,
+      "w": 2730,
       "h": 36
     },
     "scale": "1",
@@ -1049,170 +1028,163 @@
         "color": "#000000ff"
       },
       {
-        "name": "planco",
+        "name": "pala",
         "from": 19,
         "to": 19,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "pala",
+        "name": "cofre",
         "from": 20,
         "to": 20,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "cofre",
+        "name": "tauleta",
         "from": 21,
         "to": 21,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "tauleta",
+        "name": "carbonet",
         "from": 22,
         "to": 22,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "carbonet",
+        "name": "pergamins",
         "from": 23,
         "to": 23,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "pergamins",
+        "name": "ploma",
         "from": 24,
         "to": 24,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "ploma",
+        "name": "rascador",
         "from": 25,
         "to": 25,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "rascador",
+        "name": "mocador",
         "from": 26,
         "to": 26,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "mocador",
+        "name": "cardo",
         "from": 27,
         "to": 27,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "cardo",
+        "name": "llana",
         "from": 28,
         "to": 28,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "llana",
+        "name": "barbes",
         "from": 29,
         "to": 29,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "barbes",
+        "name": "mel",
         "from": 30,
         "to": 30,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "mel",
+        "name": "carbo",
         "from": 31,
         "to": 31,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "carbo",
+        "name": "unguent",
         "from": 32,
         "to": 32,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "unguent",
+        "name": "valeriana",
         "from": 33,
         "to": 33,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "valeriana",
+        "name": "caparros",
         "from": 34,
         "to": 34,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "caparros",
+        "name": "salconduit_brut",
         "from": 35,
         "to": 35,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "salconduit_brut",
+        "name": "salconduit_resina",
         "from": 36,
         "to": 36,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "salconduit_resina",
+        "name": "salconduit",
         "from": 37,
         "to": 37,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "salconduit",
+        "name": "xarop",
         "from": 38,
         "to": 38,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "xarop",
+        "name": "claus",
         "from": 39,
         "to": 39,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "claus",
+        "name": "carta_calcada",
         "from": 40,
         "to": 40,
         "direction": "forward",
         "color": "#000000ff"
       },
       {
-        "name": "carta_calcada",
+        "name": "carta_emma",
         "from": 41,
         "to": 41,
-        "direction": "forward",
-        "color": "#000000ff"
-      },
-      {
-        "name": "carta_emma",
-        "from": 42,
-        "to": 42,
         "direction": "forward",
         "color": "#000000ff"
       }

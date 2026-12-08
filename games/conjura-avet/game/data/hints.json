@@ -3203,44 +3203,6 @@
     ],
     "who": "ingilberga"
   },
-  "e_planco": {
-    "priority": 6,
-    "when": {
-      "all": [
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 9
-        },
-        {
-          "not": {
-            "hasItem": "planco"
-          }
-        },
-        {
-          "flag": "planco_plantat",
-          "is": false
-        }
-      ]
-    },
-    "doneWhen": {
-      "any": [
-        {
-          "hasItem": "planco"
-        },
-        {
-          "flag": "planco_plantat"
-        }
-      ]
-    },
-    "levels": [
-      "pista.e_planco.1",
-      "pista.e_planco.2"
-    ],
-    "targets": [
-      "carretilla"
-    ]
-  },
   "e_pala": {
     "priority": 5,
     "when": {
@@ -3351,9 +3313,6 @@
           "flag": "cofre_posat"
         },
         {
-          "hasItem": "planco"
-        },
-        {
           "flag": "planco_plantat",
           "is": false
         }
@@ -3367,7 +3326,8 @@
       "pista.e_plantar.2"
     ],
     "targets": [
-      "forat_nou"
+      "forat_nou",
+      "carretilla"
     ]
   },
   "e_rotul": {

@@ -274,7 +274,7 @@ def finestra(e, cv):
 
 # ─── La roda ───────────────────────────────────────────────────────────────
 
-ROD_GIR = 0.42                 # la roda, girada: l'eix apunta enrere i cap a l'esquerra (es veuen les pales)
+ROD_GIR = 0.0                  # la roda, paral·lela a la paret i al corrent del canal; l'eix entra a la paret
 
 
 _ROT = [0.0]                   # quant ha girat la roda (l'animació `roda_gira`)

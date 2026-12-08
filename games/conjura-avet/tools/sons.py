@@ -393,14 +393,11 @@ def _posa(out, x, t):
 
 
 def _murmuri(d, veus, lo=250, hi=2800):
-    """Gent que parla lluny: cada veu és un to que puja i baixa, que obre i tanca bandes a ritme de síl·laba."""
+    """Gent que parla lluny: soroll que obre i tanca bandes de formant a ritme de síl·laba. Sense to de base: amb un to
+    (una dent de serra de 100-240 Hz) el conjunt sonava a motor, a serra mecànica."""
     out = np.zeros(int(SR * d))
     for _ in range(veus):
-        # Freqüència de cada veu: entera en tot el bucle perquè la fase tanqui.
-        f0 = _lfo(d, 0.8, 100, 240)
-        ph = np.cumsum(f0) / SR
-        ph *= np.round(ph[-1]) / ph[-1]
-        so = sum(np.sin(2 * np.pi * h * ph) / h for h in range(1, 20))
+        so = noise(d)
         parla = _lfo(d, 0.3, 0, 1) > 0.45  # ara parla, ara escolta
         parla = band(parla.astype(float), None, 3)
         for blo, bhi in ((300, 700), (700, 1300), (1300, 2500)):

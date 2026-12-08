@@ -390,6 +390,21 @@
         "text": "final.post.3",
         "room": "postcredits",
         "sound": "truca"
+      },
+      {
+        "who": "bonfill",
+        "text": "dlg.bonfill.4",
+        "room": "postcredits"
+      },
+      {
+        "who": "iri",
+        "text": "dlg.bonfill.24",
+        "room": "postcredits"
+      },
+      {
+        "who": "bonfill",
+        "text": "dlg.bonfill.25",
+        "room": "postcredits"
       }
     ],
     "when": {

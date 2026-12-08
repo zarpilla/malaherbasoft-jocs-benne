@@ -45,6 +45,7 @@ TORXES = ((-84, 122), (70, 122))                   # x, y del braç de cada torx
 BANC = (112, 214, 24, 34)                           # x0, x1, fons, alçada del seient
 COLUMNA = (318, 352, 15)                            # x, z, radi
 FARISTOL = (-112, 384, 0.6)                        # x, z, angle (girat cap a la sala)
+FARISTOL_H = (60, 52)                              # alçada del pupitre, darrere i davant: a l'altura del pit (l'Iri fa 84)
 PILAR = (-150, -118, 238, 266)                      # el pilar del primer pla: x0, x1, z0, z1
 
 LIGHT = Light(ambient=0.0, vignette=(60, 30), floor_fade=None)
@@ -251,9 +252,9 @@ def faristol(e):
     e.foscor('ombra', G(-26, 0.3, 30), G(36, 0.3, 30), G(36, 0.3, -20), G(-26, 0.3, -20),
              lambda s, t: 0.5 * max(0.0, 1 - math.hypot(s - 30, t - 26) / 34))
     e.caixa_girada('faristol', fx, fz, 30, 22, 5, a, FUSTA, 2.6)                 # el peu
-    e.caixa_girada('faristol', fx, fz, 7, 7, 84, a, FUSTA, 3.0, y0=5)
+    e.caixa_girada('faristol', fx, fz, 7, 7, FARISTOL_H[1] - 5, a, FUSTA, 3.0, y0=5)
     # el pupitre: inclinat cap a la sala (el cantó de davant més baix)
-    hb, hd = 98, 84
+    hb, hd = FARISTOL_H
     e.quad('faristol', G(-26, hb, 12), G(26, hb, 12), G(26, hd, -12), G(-26, hd, -12), ramp=FUSTA,
            lvl=lambda s, t, P: veta(s, t, seed=35, base=3.2), dues_cares=True)
     e.quad('faristol', G(-26, hd, -12), G(26, hd, -12), G(26, hd - 4, -12), G(-26, hd - 4, -12), ramp=FUSTA, lvl=2.6)
@@ -309,7 +310,7 @@ def llibre(e, ninots):
 
     def G(lx, y, lz):
         return (fx + lx * c - lz * s_, y, fz + lx * s_ + lz * c)
-    hb, hd = 98, 84
+    hb, hd = FARISTOL_H
     e.quad('llibre', G(-23, hb + 2.2, 10), G(23, hb + 2.2, 10), G(23, hd + 2.2, -10), G(-23, hd + 2.2, -10),
            tex=(_llibre_tex(ninots), (0, 0, 48, 22)), dues_cares=True)
 
@@ -538,7 +539,8 @@ def _geometria():
 
     def G(lx, y, lz):
         return CAM.projecta((fx + lx * c - lz * s_, y, fz + lx * s_ + lz * c))[:2]
-    llibre_r = rect_de(G(-26, 100, 12), G(26, 100, 12), G(26, 82, -12), G(-26, 82, -12), pad=3)
+    hb, hd = FARISTOL_H
+    llibre_r = rect_de(G(-26, hb + 2, 12), G(26, hb + 2, 12), G(26, hd - 2, -12), G(-26, hd - 2, -12), pad=3)
     # el terra on es camina: del peu de la paret (sense el banc ni la base de la columna) fins on l'Iri fa ≈1,2;
     # a l'esquerra, fins al pilar del primer pla; a la dreta, fins on fa ≈0,7.
     peu = lambda x, dz=22: _p(x, ZB - dz)  # noqa: E731

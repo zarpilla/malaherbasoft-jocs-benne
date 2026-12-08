@@ -143,7 +143,7 @@ export function acte2(p: Jugador, n: Narrative) {
   expect(p.room).toBe('cuina');
   p.talk('sunifred', 'ofici', 'adeu_c');
   expect(n.flag('signe_vist')).toBe(true);
-  p.use('mocador', 'pila_olles');
+  p.do('push', 'pila_olles');  // el senyal a l'Iri, sense el mocador
   p.use('valeriana', 'gerra');
   p.do('use', 'gerra');
   expect(n.flag('sunifred_dorm')).toBe(true);
@@ -233,11 +233,10 @@ export function acte4(p: Jugador, n: Narrative) {
   // L'epíleg: l'Iri.
   expect(p.active).toBe('iri');
   expect(p.room).toBe('epileg');
-  p.do('pickUp', 'carretilla');
   p.do('talkTo', 'sunifred');
   p.use('pala', 'forat_nou');
   p.use('cofre', 'forat_nou');
-  p.use('planco', 'forat_nou');
+  p.do('use', 'forat_nou');
   p.do('look', 'rotul');
   expect(n.flag('final_avet')).toBe(true);
 }

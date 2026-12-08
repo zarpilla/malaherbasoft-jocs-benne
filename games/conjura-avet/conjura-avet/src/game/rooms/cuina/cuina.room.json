@@ -122,6 +122,28 @@
                 "y": 168
               }
             ]
+          },
+          {
+            "id": "forat-3",
+            "active": true,
+            "points": [
+              {
+                "x": 551,
+                "y": 213
+              },
+              {
+                "x": 589,
+                "y": 218
+              },
+              {
+                "x": 579,
+                "y": 204
+              },
+              {
+                "x": 544,
+                "y": 199
+              }
+            ]
           }
         ]
       }
@@ -263,29 +285,29 @@
       "zIndex": 4,
       "points": [
         {
-          "x": 440,
-          "y": 127
+          "x": 554,
+          "y": 150
         },
         {
-          "x": 460,
-          "y": 127
+          "x": 576,
+          "y": 150
         },
         {
-          "x": 460,
-          "y": 156
+          "x": 576,
+          "y": 181
         },
         {
-          "x": 440,
-          "y": 156
+          "x": 554,
+          "y": 181
         }
       ],
       "walkToPoint": {
-        "x": 396,
-        "y": 233
+        "x": 574,
+        "y": 230
       },
       "lookAtPoint": {
-        "x": 450,
-        "y": 156
+        "x": 565,
+        "y": 181
       }
     },
     {
@@ -438,20 +460,8 @@
       "animations": {
         "davant_taula": {}
       },
-      "zIndex": 20,
+      "zIndex": 34,
       "baseline": 219
-    },
-    {
-      "id": "davant_banc",
-      "tag": "davant_banc",
-      "visible": true,
-      "alpha": 1,
-      "clickable": false,
-      "animations": {
-        "davant_banc": {}
-      },
-      "zIndex": 22,
-      "baseline": 234
     },
     {
       "id": "davant",
@@ -462,7 +472,7 @@
       "animations": {
         "davant": {}
       },
-      "zIndex": 24,
+      "zIndex": 50,
       "baseline": 999
     },
     {
@@ -474,7 +484,7 @@
       "animations": {
         "sunifred_dorm__davant_taula": {}
       },
-      "zIndex": 21,
+      "zIndex": 35,
       "baseline": 219
     },
     {
@@ -508,8 +518,176 @@
       "animations": {
         "vi_creu__davant_taula": {}
       },
-      "zIndex": 21,
+      "zIndex": 35,
       "baseline": 219
+    },
+    {
+      "id": "davant_banc_20",
+      "tag": "davant_banc_20",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_20": {}
+      },
+      "zIndex": 20,
+      "baseline": 206
+    },
+    {
+      "id": "davant_banc_21",
+      "tag": "davant_banc_21",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_21": {}
+      },
+      "zIndex": 22,
+      "baseline": 208
+    },
+    {
+      "id": "davant_banc_22",
+      "tag": "davant_banc_22",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_22": {}
+      },
+      "zIndex": 24,
+      "baseline": 211
+    },
+    {
+      "id": "davant_banc_23",
+      "tag": "davant_banc_23",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_23": {}
+      },
+      "zIndex": 26,
+      "baseline": 213
+    },
+    {
+      "id": "davant_banc_24",
+      "tag": "davant_banc_24",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_24": {}
+      },
+      "zIndex": 30,
+      "baseline": 216
+    },
+    {
+      "id": "davant_banc_25",
+      "tag": "davant_banc_25",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_25": {}
+      },
+      "zIndex": 32,
+      "baseline": 219
+    },
+    {
+      "id": "davant_banc_26",
+      "tag": "davant_banc_26",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_26": {}
+      },
+      "zIndex": 36,
+      "baseline": 221
+    },
+    {
+      "id": "davant_banc_27",
+      "tag": "davant_banc_27",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_27": {}
+      },
+      "zIndex": 38,
+      "baseline": 224
+    },
+    {
+      "id": "davant_banc_28",
+      "tag": "davant_banc_28",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_28": {}
+      },
+      "zIndex": 40,
+      "baseline": 226
+    },
+    {
+      "id": "davant_banc_29",
+      "tag": "davant_banc_29",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_29": {}
+      },
+      "zIndex": 42,
+      "baseline": 229
+    },
+    {
+      "id": "davant_banc_30",
+      "tag": "davant_banc_30",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_30": {}
+      },
+      "zIndex": 44,
+      "baseline": 231
+    },
+    {
+      "id": "davant_banc_31",
+      "tag": "davant_banc_31",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_31": {}
+      },
+      "zIndex": 46,
+      "baseline": 234
+    },
+    {
+      "id": "davant_banc_32",
+      "tag": "davant_banc_32",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_banc_32": {}
+      },
+      "zIndex": 48,
+      "baseline": 234
+    },
+    {
+      "id": "davant_tamboret",
+      "tag": "davant_tamboret",
+      "visible": true,
+      "alpha": 1,
+      "clickable": false,
+      "animations": {
+        "davant_tamboret": {}
+      },
+      "zIndex": 28,
+      "baseline": 215
     }
   ],
   "characters": [

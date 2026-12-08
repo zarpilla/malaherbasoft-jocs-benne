@@ -68,6 +68,19 @@ describe("La Conjura de l'Avet: la partida", () => {
     }
   });
 
+  it("el que només fa servir una germana, l'altra no ho vol: ho diu ella, i l'objecte no es mou", () => {
+    const { n, p } = partida();
+    acte1(p, n);
+    const refusa = (de: string, a: string) => [...p.inventory(de)].filter((id) => content.items[id]?.props?.[`refusa_${a}`]);
+    p.switchTo('iri');
+    const iri = refusa('iri', 'vet');
+    expect(iri.length).toBeGreaterThan(0);
+    for (const obj of iri) {
+      expect((p.do('give', 'vet', obj) as { key: string }[]).map((l) => l.key)).toEqual(['donar.refusa_vet']);
+      expect(p.inventory('iri')).toContain(obj);
+    }
+  });
+
   it("l'Iri no s'endu el cofre fins que la Vet ha calcat la carta d'en Sunifred", () => {
     const { n, p } = partida();
     acte1(p, n);

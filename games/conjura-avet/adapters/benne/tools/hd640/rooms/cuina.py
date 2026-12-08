@@ -37,6 +37,9 @@ LLAR = (-292, -112, 118, 44)                         # la boca: x0, x1, alçada,
 MANTELL = 54                                        # quant surt la campana de la paret
 TAULA = (30, 440, 230, 58, 44, -0.16)               # cx, cz, llarg, ample, alt, angle
 BANC = (20, 384, 180, 20, 26, -0.16)                # (davant la taula)
+# El tamboret amb la gerra, a la dreta d'en Sunifred (en coordenades de la taula: lx, lz; costat, alçada). Quan es gira
+# cap a les olles (a l'esquerra), la gerra li queda a l'esquena.
+TAMBORET = (146, 6, 22, 30)
 BIGA = (20, 196, 150)                              # la biga de les olles: x0, x1, y
 PILA = (-300, 470)                                  # la pila d'olles: x, z (a terra, a la cantonada)
 PILAR = (150, 184, 262, 292)                        # el pilar del primer pla: x0, x1, z0, z1
@@ -301,7 +304,20 @@ def taula(cv, e, estat):
         e.caixa_girada('banc', X, Z, 6, ba - 4, bh - 4, ba_, FUSTA, 2.4)
     e.caixa_girada('banc', bx, bz, bl, ba, 4, ba_, FUSTA, 3.0, y0=bh - 4,
                    cares={'dalt': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=53, base=3.6)}})
-    # damunt la taula: pa, una escudella, la gerra i la copa (davant en Sunifred, al cap de la dreta)
+    # el tamboret, a la dreta d'en Sunifred, amb la gerra
+    tx, tz, tc, th = TAMBORET
+    X, _, Z = g(tx, tz)
+    for dx, dz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        L = _girat(X, Z, a)(dx * (tc / 2 - 3), dz * (tc / 2 - 3))
+        e.caixa_girada('tamboret', L[0], L[2], 4, 4, th - 4, a, FUSTA, 2.6)
+    e.caixa_girada('tamboret', X, Z, tc, tc, 4, a, FUSTA, 3.0, y0=th - 4,
+                   cares={'dalt': {'ramp': FUSTA, 'lvl': lambda s, t, P: veta(s, t, seed=54, base=3.4)}})
+
+    def sobre_tamboret():
+        P = g(tx, tz, th)
+        gerra(cv, CAM.projecta(P)[:2], CAM.escala((P[0], 0, P[2])) * 0.84)
+    marca(e, 'tamboret', sobre_tamboret)
+    # damunt la taula: pa, una escudella i la copa (davant en Sunifred, al cap de la dreta)
     def obj(lx, lz):
         X, Y, Z = g(lx, lz, h)
         return CAM.projecta((X, Y, Z))[:2], CAM.escala((X, 0, Z))
@@ -316,8 +332,6 @@ def _damunt(cv, obj, estat):
     (u, v), s = obj(-20, -8)
     cv.disc(u, v - 2 * s, 9 * s, 3.5 * s, FANG, lambda nx, ny: 3.8 - nx * 0.8, lit=0)                    # l'escudella
     cv.disc(u, v - 3.5 * s, 7 * s, 2 * s, FANG, 1.4, lit=0)
-    (guv, gs) = obj(36, 4)
-    gerra(cv, guv, gs * 0.84)
     if 'creu' in estat:
         creu_vi(cv, *obj(92, -15))
     if 'dorm' in estat:
@@ -551,8 +565,44 @@ def _baseline(cx, cz, ll, am, a):
     return max(_p(*[g(lx, -am / 2)[k] for k in (0, 2)])[1] for lx in (-ll / 2, ll / 2)) - 0
 
 
+# El banc, en franges: és girat, i el cantell de davant baixa de l'esquerra (més al fons) a la dreta. Amb una sola línia
+# base (la del cap de la dreta), qui s'aturava davant la meitat esquerra quedava darrere el banc.
+FRANJA = 16
+
+
+def _banc_v(u):
+    """La fila de pantalla del cantell de davant del banc, a terra, a la columna u (la línia base de la franja)."""
+    bx, bz, bl, ba, _, a = BANC
+    g = _girat(bx, bz, a)
+    pts = [_p(*[g(-bl / 2 + bl * k / 200, -ba / 2)[i] for i in (0, 2)]) for k in range(201)]
+    return min(pts, key=lambda p: abs(p[0] - u))[1]
+
+
+def _franja_banc(x0):
+    banc = _amo({'banc'})
+    return lambda x, y: x0 <= x < x0 + FRANJA and banc(x, y)
+
+
+def _franges_banc():
+    bx, bz, bl, ba, bh, a = BANC
+    g = _girat(bx, bz, a)
+    us = [CAM.projecta(g(lx, lz, y))[0] for lx in (-bl / 2, bl / 2) for lz in (-ba / 2, ba / 2)
+          for y in (0, bh)]
+    u0, u1 = int(min(us)) // FRANJA * FRANJA, int(max(us)) + 1
+    return [{'id': f'davant_banc_{x0 // FRANJA:02d}', 'mask': _franja_banc(x0),
+             'baseline': max(_banc_v(x0), _banc_v(x0 + FRANJA - 1)), 'zIndex': 20} for x0 in range(u0, u1, FRANJA)]
+
+
+def _baseline_tamboret():
+    cx, cz, ll, am, h, a = TAULA
+    tx, tz, tc, th = TAMBORET
+    X, _, Z = _girat(cx, cz, a)(tx, tz)
+    return _baseline(X, Z, tc, tc, a)
+
+
 FRONT = [
-    {'id': 'davant_banc', 'mask': _amo({'banc'}), 'baseline': _baseline(*BANC[:4], BANC[5]), 'zIndex': 20},
+    *_franges_banc(),
+    {'id': 'davant_tamboret', 'mask': _amo({'tamboret'}), 'baseline': _baseline_tamboret(), 'zIndex': 20},
     {'id': 'davant_taula', 'mask': _taula_sense_la_vora(), 'baseline': _baseline(*TAULA[:4], TAULA[5]), 'zIndex': 20,
      'variants': ('sunifred_dorm', 'vi_creu')},
     {'id': 'davant', 'mask': _amo({'davant', 'llenya_davant'}), 'baseline': 999, 'zIndex': 20},
@@ -592,6 +642,11 @@ def _geometria():
         u, v, _ = CAM.projecta((X, Y, Z))
         s = CAM.escala((X, 0, Z))
         return (round(u - w_ * s), round(v - hh_ * s), round(u + w_ * s), round(v + 3))
+    tx, tz, tc, th = TAMBORET
+    Pg = g(tx, tz, th)
+    ug, vg, _ = CAM.projecta(Pg)
+    sg = CAM.escala((Pg[0], 0, Pg[2]))
+    gerra_r = (round(ug - 11 * sg), round(vg - 29 * sg), round(ug + 11 * sg), round(vg + 3))
     bx, bz, bl, ba, bh, ba_ = BANC
     gb = _girat(bx, bz, ba_)
     banc_r = rect_de(*(CAM.projecta(gb(lx, lz, y))[:2] for lx in (-bl / 2, bl / 2) for lz in (-ba / 2, ba / 2)
@@ -603,8 +658,8 @@ def _geometria():
         'olles': {'rect': olles_r, 'walk': _p((bx0 + bx1) / 2, ZB - 50)},
         'pila_olles': {'rect': pila_r, 'walk': _p(px + 168, pz - 96)},
         'taula': {'rect': taula_r, 'walk': _p(*[g(-30, -am / 2 - 70)[k] for k in (0, 2)])},
-        # la gerra: la Vet s'hi atura més cap a l'esquerra, perquè no tapi en Sunifred (al cap de la taula)
-        'gerra': {'rect': obj_r(36, 4, 11, 29), 'walk': _p(*[g(-8, -am / 2 - 70)[k] for k in (0, 2)])},
+        # la gerra, al tamboret: la Vet s'hi atura al davant, a l'esquena d'en Sunifred quan mira les olles
+        'gerra': {'rect': gerra_r, 'walk': _p(*[g(TAMBORET[0] - 4, TAMBORET[1] - 46)[k] for k in (0, 2)])},
         'copa': {'rect': obj_r(68, -2, 8, 19), 'walk': _p(*[g(60, -am / 2 - 70)[k] for k in (0, 2)])},
         'banc': {'rect': banc_r, 'walk': _p(*[gb(-40, -ba / 2 - 30)[k] for k in (0, 2)])},
     }
@@ -620,7 +675,9 @@ def _geometria():
     forats = [[sb[0], sb[1], _p(*[g(ll / 2 + 4, -am / 2 - 6)[k] for k in (0, 2)]),
                _p(*[g(ll / 2 - 2, am / 2 + 44)[k] for k in (0, 2)]),
                _p(*[g(-ll / 2 - 6, am / 2 + 44)[k] for k in (0, 2)]), st[0]],
-              [_p(px + 30 * math.cos(k * math.pi / 4), pz + 22 * math.sin(k * math.pi / 4)) for k in range(8)]]
+              [_p(px + 30 * math.cos(k * math.pi / 4), pz + 22 * math.sin(k * math.pi / 4)) for k in range(8)],
+              [_p(*[g(tx + dx * (tc / 2 + 5), tz + dz * (tc / 2 + 5))[k] for k in (0, 2)])
+               for dx, dz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]]
     lights = [llum_personatge(CAM, (FOC_POS[0], 40, ZB - 10), 520, (255, 150, 70), 0.95),
               llum_personatge(CAM, (FOC_POS[0], 40, ZB - 10), 200, (255, 200, 120), 0.4)]
     return {

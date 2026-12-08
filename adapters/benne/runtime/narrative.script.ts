@@ -947,7 +947,13 @@ function sayEndingLine(line: EndingLine, enSala: boolean) {
   }
   const speaker = enSala ? (benneCharacter(line.who) as { id: string; visible?: boolean; say?(text: string): void } | undefined) : undefined
   if (speaker?.visible && speaker.say) speaker.say(voiced(speaker.id, line.key, line.text))
-  else display(`${narrative.characterName(line.who)}: ${line.text}`)
+  else if (speaker?.say) {
+    // Damunt d'una sala, qui no es veu parla des de fora (amb veu), com a les interaccions: l'Iri, darrere la porta.
+    const text = voiced(speaker.id, line.key, line.text)
+    const fora = offstageLine(line.who, text)
+    speaker.say(fora ?? text)
+    if (fora !== null) endOffstageLine(line.who)
+  } else display(`${narrative.characterName(line.who)}: ${line.text}`)
 }
 
 /**

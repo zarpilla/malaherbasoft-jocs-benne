@@ -1319,6 +1319,11 @@
   "key": "sala.placa_sant_pol.4",
   "who": "iri"
  },
+ "iri1658650164": {
+  "hash": "c0759a29e5caf106",
+  "key": "donar.refusa_iri",
+  "who": "iri"
+ },
  "iri1674229497": {
   "hash": "8cd9d6e0d644d77d",
   "key": "ui.defecte.look.iri.3",
@@ -5437,6 +5442,11 @@
  "vet2278223461": {
   "hash": "30bdc8e034489ef8",
   "key": "sala.arxiu.15",
+  "who": "vet"
+ },
+ "vet2286663897": {
+  "hash": "0d0d8bbc4fe52d7f",
+  "key": "donar.refusa_vet",
   "who": "vet"
  },
  "vet2289265193": {

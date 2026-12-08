@@ -52,15 +52,7 @@
     },
     "planco_agafat": {
       "visibleIf": {
-        "any": [
-          {
-            "hasItem": "planco",
-            "who": "iri"
-          },
-          {
-            "flag": "planco_plantat"
-          }
-        ]
+        "flag": "planco_plantat"
       }
     },
     "segell_planco": {
@@ -136,9 +128,8 @@
         {
           "verb": "look",
           "if": {
-            "not": {
-              "hasItem": "planco"
-            }
+            "flag": "planco_plantat",
+            "is": false
           },
           "lines": [
             {
@@ -161,35 +152,48 @@
             "pickUp",
             "use"
           ],
-          "if": {
-            "all": [
-              {
-                "not": {
-                  "hasItem": "planco"
-                }
-              },
-              {
-                "flag": "planco_plantat",
-                "is": false
-              }
-            ]
-          },
           "lines": [
             {
               "who": "player",
-              "text": "sala.epileg.11",
+              "text": "sala.epileg.23",
               "stage": [
                 {
                   "who": "player",
-                  "face": "L"
+                  "walk": {
+                    "x": 181,
+                    "y": 226
+                  }
+                },
+                {
+                  "prop": "rotul_clavat",
+                  "visible": false
+                },
+                {
+                  "prop": "planco_plantat",
+                  "visible": false
+                },
+                {
+                  "prop": "segell_planco",
+                  "visible": false
+                },
+                {
+                  "who": "player",
+                  "face": "R"
                 },
                 {
                   "who": "player",
                   "gest": "Ajup",
                   "hold": 0.5
-                }
-              ],
-              "stageAfter": [
+                },
+                {
+                  "prop": "planco_plantat",
+                  "visible": true
+                },
+                {
+                  "prop": "segell_planco",
+                  "visible": true,
+                  "hold": 0.3
+                },
                 {
                   "who": "player",
                   "gest": null
@@ -197,13 +201,112 @@
               ]
             },
             {
-              "who": "vet",
-              "text": "sala.epileg.12"
+              "who": "sunifred",
+              "text": "sala.epileg.24"
+            },
+            {
+              "who": "ramon",
+              "text": "sala.epileg.25"
+            },
+            {
+              "who": "ponc",
+              "text": "sala.epileg.26"
+            },
+            {
+              "who": "narrator",
+              "text": "sala.epileg.27",
+              "stage": [
+                {
+                  "who": "vet",
+                  "walk": {
+                    "x": 298,
+                    "y": 224
+                  }
+                },
+                {
+                  "who": "vet",
+                  "face": "L"
+                },
+                {
+                  "who": "vet",
+                  "gest": "Fa",
+                  "hold": 0.3
+                },
+                {
+                  "prop": "rotul_clavat",
+                  "visible": true
+                },
+                {
+                  "shake": 0.15,
+                  "hold": 0.5
+                },
+                {
+                  "who": "vet",
+                  "gest": null
+                }
+              ],
+              "sound": "destral",
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "walk": {
+                    "x": 150,
+                    "y": 242
+                  }
+                },
+                {
+                  "who": "vet",
+                  "face": "R"
+                }
+              ]
             }
           ],
           "effects": [
             {
-              "giveItem": "planco"
+              "setFlag": "planco_plantat"
+            }
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "cofre_posat"
+              },
+              {
+                "flag": "planco_plantat",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "verb": [
+            "pickUp",
+            "use"
+          ],
+          "if": {
+            "flag": "forat_gran",
+            "is": false
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.epileg.22"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "pickUp",
+            "use"
+          ],
+          "if": {
+            "flag": "cofre_posat",
+            "is": false
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.epileg.21"
             }
           ]
         },
@@ -215,7 +318,7 @@
           "lines": [
             {
               "who": "player",
-              "text": "sala.epileg.13"
+              "text": "sala.epileg.10"
             }
           ]
         }
@@ -367,21 +470,6 @@
         },
         {
           "verb": "use",
-          "item": "planco",
-          "if": {
-            "flag": "cofre_posat",
-            "is": false
-          },
-          "lines": [
-            {
-              "who": "player",
-              "text": "sala.epileg.21"
-            }
-          ]
-        },
-        {
-          "verb": "use",
-          "item": "planco",
           "if": {
             "flag": "forat_gran",
             "is": false
@@ -395,7 +483,19 @@
         },
         {
           "verb": "use",
-          "item": "planco",
+          "if": {
+            "flag": "cofre_posat",
+            "is": false
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.epileg.21"
+            }
+          ]
+        },
+        {
+          "verb": "use",
           "lines": [
             {
               "who": "player",
@@ -500,12 +600,20 @@
           ],
           "effects": [
             {
-              "takeItem": "planco"
-            },
-            {
               "setFlag": "planco_plantat"
             }
-          ]
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "cofre_posat"
+              },
+              {
+                "flag": "planco_plantat",
+                "is": false
+              }
+            ]
+          }
         }
       ]
     },

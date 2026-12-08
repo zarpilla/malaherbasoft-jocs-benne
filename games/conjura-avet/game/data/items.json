@@ -2,7 +2,10 @@
   "$schema": "../schemas/items.schema.json",
   "guants": {
     "name": "obj.guants.nom",
-    "description": "obj.guants.desc"
+    "description": "obj.guants.desc",
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "destral": {
     "name": "obj.destral.nom",
@@ -45,7 +48,10 @@
   "olla": {
     "name": "obj.olla.nom",
     "description": "obj.olla.desc",
-    "interactions": []
+    "interactions": [],
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "pot_resina": {
     "name": "obj.pot_resina.nom",
@@ -58,7 +64,8 @@
     "name": "obj.pegot.nom",
     "description": "obj.pegot.desc",
     "props": {
-      "rep_vet": "obj.pegot.rep_vet"
+      "rep_vet": "obj.pegot.rep_vet",
+      "refusa_iri": "donar.refusa_iri"
     }
   },
   "cera": {
@@ -87,12 +94,16 @@
     "name": "obj.canem.nom",
     "description": "obj.canem.desc",
     "props": {
-      "rep_iri": "obj.canem.rep_iri"
+      "rep_iri": "obj.canem.rep_iri",
+      "refusa_vet": "donar.refusa_vet"
     }
   },
   "salabre": {
     "name": "obj.salabre.nom",
-    "description": "obj.salabre.desc"
+    "description": "obj.salabre.desc",
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "serra": {
     "name": "obj.serra.nom",
@@ -104,15 +115,24 @@
   },
   "clofolles": {
     "name": "obj.clofolles.nom",
-    "description": "obj.clofolles.desc"
+    "description": "obj.clofolles.desc",
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "tuniques": {
     "name": "obj.tuniques.nom",
-    "description": "obj.tuniques.desc"
+    "description": "obj.tuniques.desc",
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "habits": {
     "name": "obj.habits.nom",
-    "description": "obj.habits.desc"
+    "description": "obj.habits.desc",
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "habits_curts": {
     "name": "obj.habits_curts.nom",
@@ -173,11 +193,17 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "alzina": {
     "name": "obj.alzina.nom",
-    "description": "obj.alzina.desc"
+    "description": "obj.alzina.desc",
+    "props": {
+      "refusa_vet": "donar.refusa_vet"
+    }
   },
   "retalls": {
     "name": "obj.retalls.nom",
@@ -264,7 +290,8 @@
       }
     ],
     "props": {
-      "rep_vet": "obj.retalls.rep_vet"
+      "rep_vet": "obj.retalls.rep_vet",
+      "refusa_iri": "donar.refusa_iri"
     }
   },
   "pot_apotecari": {
@@ -351,10 +378,6 @@
   "pot_segellat": {
     "name": "obj.pot_segellat.nom",
     "description": "obj.pot_segellat.desc"
-  },
-  "planco": {
-    "name": "obj.planco.nom",
-    "description": "obj.planco.desc"
   },
   "pala": {
     "name": "obj.pala.nom",
@@ -731,7 +754,10 @@
   },
   "cardo": {
     "name": "obj.cardo.nom",
-    "description": "obj.cardo.desc"
+    "description": "obj.cardo.desc",
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   },
   "llana": {
     "name": "obj.llana.nom",
@@ -826,7 +852,10 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   },
   "barbes": {
     "name": "obj.barbes.nom",
@@ -919,11 +948,17 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   },
   "carbo": {
     "name": "obj.carbo.nom",
-    "description": "obj.carbo.desc"
+    "description": "obj.carbo.desc",
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   },
   "unguent": {
     "name": "obj.unguent.nom",
@@ -945,7 +980,8 @@
     "name": "obj.caparros.nom",
     "description": "obj.caparros.desc",
     "props": {
-      "rep_iri": "obj.caparros.rep_iri"
+      "rep_iri": "obj.caparros.rep_iri",
+      "refusa_vet": "donar.refusa_vet"
     }
   },
   "salconduit_brut": {
@@ -1044,7 +1080,10 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   },
   "salconduit_resina": {
     "name": "obj.salconduit_resina.nom",
@@ -1133,7 +1172,10 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   },
   "salconduit": {
     "name": "obj.salconduit.nom",
@@ -1214,7 +1256,10 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   },
   "carta_emma": {
     "name": "obj.carta_emma.nom",
@@ -1275,6 +1320,9 @@
           }
         ]
       }
-    ]
+    ],
+    "props": {
+      "refusa_iri": "donar.refusa_iri"
+    }
   }
 }

@@ -1411,7 +1411,10 @@
     "items": {
       "guants": {
         "name": "obj.guants.nom",
-        "description": "obj.guants.desc"
+        "description": "obj.guants.desc",
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "destral": {
         "name": "obj.destral.nom",
@@ -1454,7 +1457,10 @@
       "olla": {
         "name": "obj.olla.nom",
         "description": "obj.olla.desc",
-        "interactions": []
+        "interactions": [],
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "pot_resina": {
         "name": "obj.pot_resina.nom",
@@ -1467,7 +1473,8 @@
         "name": "obj.pegot.nom",
         "description": "obj.pegot.desc",
         "props": {
-          "rep_vet": "obj.pegot.rep_vet"
+          "rep_vet": "obj.pegot.rep_vet",
+          "refusa_iri": "donar.refusa_iri"
         }
       },
       "cera": {
@@ -1496,12 +1503,16 @@
         "name": "obj.canem.nom",
         "description": "obj.canem.desc",
         "props": {
-          "rep_iri": "obj.canem.rep_iri"
+          "rep_iri": "obj.canem.rep_iri",
+          "refusa_vet": "donar.refusa_vet"
         }
       },
       "salabre": {
         "name": "obj.salabre.nom",
-        "description": "obj.salabre.desc"
+        "description": "obj.salabre.desc",
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "serra": {
         "name": "obj.serra.nom",
@@ -1513,15 +1524,24 @@
       },
       "clofolles": {
         "name": "obj.clofolles.nom",
-        "description": "obj.clofolles.desc"
+        "description": "obj.clofolles.desc",
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "tuniques": {
         "name": "obj.tuniques.nom",
-        "description": "obj.tuniques.desc"
+        "description": "obj.tuniques.desc",
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "habits": {
         "name": "obj.habits.nom",
-        "description": "obj.habits.desc"
+        "description": "obj.habits.desc",
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "habits_curts": {
         "name": "obj.habits_curts.nom",
@@ -1582,11 +1602,17 @@
               }
             ]
           }
-        ]
+        ],
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "alzina": {
         "name": "obj.alzina.nom",
-        "description": "obj.alzina.desc"
+        "description": "obj.alzina.desc",
+        "props": {
+          "refusa_vet": "donar.refusa_vet"
+        }
       },
       "retalls": {
         "name": "obj.retalls.nom",
@@ -1673,7 +1699,8 @@
           }
         ],
         "props": {
-          "rep_vet": "obj.retalls.rep_vet"
+          "rep_vet": "obj.retalls.rep_vet",
+          "refusa_iri": "donar.refusa_iri"
         }
       },
       "pot_apotecari": {
@@ -1760,10 +1787,6 @@
       "pot_segellat": {
         "name": "obj.pot_segellat.nom",
         "description": "obj.pot_segellat.desc"
-      },
-      "planco": {
-        "name": "obj.planco.nom",
-        "description": "obj.planco.desc"
       },
       "pala": {
         "name": "obj.pala.nom",
@@ -2140,7 +2163,10 @@
       },
       "cardo": {
         "name": "obj.cardo.nom",
-        "description": "obj.cardo.desc"
+        "description": "obj.cardo.desc",
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       },
       "llana": {
         "name": "obj.llana.nom",
@@ -2235,7 +2261,10 @@
               }
             ]
           }
-        ]
+        ],
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       },
       "barbes": {
         "name": "obj.barbes.nom",
@@ -2328,11 +2357,17 @@
               }
             ]
           }
-        ]
+        ],
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       },
       "carbo": {
         "name": "obj.carbo.nom",
-        "description": "obj.carbo.desc"
+        "description": "obj.carbo.desc",
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       },
       "unguent": {
         "name": "obj.unguent.nom",
@@ -2354,7 +2389,8 @@
         "name": "obj.caparros.nom",
         "description": "obj.caparros.desc",
         "props": {
-          "rep_iri": "obj.caparros.rep_iri"
+          "rep_iri": "obj.caparros.rep_iri",
+          "refusa_vet": "donar.refusa_vet"
         }
       },
       "salconduit_brut": {
@@ -2453,7 +2489,10 @@
               }
             ]
           }
-        ]
+        ],
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       },
       "salconduit_resina": {
         "name": "obj.salconduit_resina.nom",
@@ -2542,7 +2581,10 @@
               }
             ]
           }
-        ]
+        ],
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       },
       "salconduit": {
         "name": "obj.salconduit.nom",
@@ -2623,7 +2665,10 @@
               }
             ]
           }
-        ]
+        ],
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       },
       "carta_emma": {
         "name": "obj.carta_emma.nom",
@@ -2684,7 +2729,10 @@
               }
             ]
           }
-        ]
+        ],
+        "props": {
+          "refusa_iri": "donar.refusa_iri"
+        }
       }
     },
     "rooms": {
@@ -6846,7 +6894,157 @@
               {
                 "verb": [
                   "push",
-                  "use",
+                  "use"
+                ],
+                "if": {
+                  "flag": "signe_vist",
+                  "is": false
+                },
+                "lines": [
+                  {
+                    "who": "narrator",
+                    "text": "joc.gest",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.9
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "iri",
+                    "text": "sala.cuina.9"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "push",
+                  "use"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "flag": "signe_vist"
+                    },
+                    {
+                      "flag": "vi_drogat",
+                      "is": false
+                    },
+                    {
+                      "flag": "olles_caigudes",
+                      "is": false
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "narrator",
+                    "text": "joc.gest",
+                    "stage": [
+                      {
+                        "prop": "olles_caigudes",
+                        "visible": false
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.9
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "iri",
+                    "text": "sala.cuina.11",
+                    "sound": "olles",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "face": "L"
+                      },
+                      {
+                        "who": "iri",
+                        "gest": "Fa"
+                      },
+                      {
+                        "prop": "olles_cauen",
+                        "visible": true,
+                        "hold": 0.35
+                      },
+                      {
+                        "prop": "olles_caigudes",
+                        "visible": true
+                      },
+                      {
+                        "prop": "olles_cauen",
+                        "visible": false
+                      },
+                      {
+                        "shake": 0.4
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "iri",
+                        "gest": null
+                      }
+                    ]
+                  },
+                  {
+                    "who": "sunifred",
+                    "text": "sala.cuina.12",
+                    "stage": [
+                      {
+                        "who": "sunifred",
+                        "face": "L"
+                      }
+                    ]
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "olles_caigudes"
+                  },
+                  {
+                    "setFlag": "sunifred_girat"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "push",
+                  "use"
+                ],
+                "lines": [
+                  {
+                    "who": "iri",
+                    "text": "sala.cuina.13"
+                  }
+                ]
+              },
+              {
+                "verb": [
                   "pull"
                 ],
                 "lines": [
@@ -7443,15 +7641,7 @@
           },
           "planco_agafat": {
             "visibleIf": {
-              "any": [
-                {
-                  "hasItem": "planco",
-                  "who": "iri"
-                },
-                {
-                  "flag": "planco_plantat"
-                }
-              ]
+              "flag": "planco_plantat"
             }
           },
           "segell_planco": {
@@ -7527,9 +7717,8 @@
               {
                 "verb": "look",
                 "if": {
-                  "not": {
-                    "hasItem": "planco"
-                  }
+                  "flag": "planco_plantat",
+                  "is": false
                 },
                 "lines": [
                   {
@@ -7552,35 +7741,48 @@
                   "pickUp",
                   "use"
                 ],
-                "if": {
-                  "all": [
-                    {
-                      "not": {
-                        "hasItem": "planco"
-                      }
-                    },
-                    {
-                      "flag": "planco_plantat",
-                      "is": false
-                    }
-                  ]
-                },
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.epileg.11",
+                    "text": "sala.epileg.23",
                     "stage": [
                       {
                         "who": "player",
-                        "face": "L"
+                        "walk": {
+                          "x": 181,
+                          "y": 226
+                        }
+                      },
+                      {
+                        "prop": "rotul_clavat",
+                        "visible": false
+                      },
+                      {
+                        "prop": "planco_plantat",
+                        "visible": false
+                      },
+                      {
+                        "prop": "segell_planco",
+                        "visible": false
+                      },
+                      {
+                        "who": "player",
+                        "face": "R"
                       },
                       {
                         "who": "player",
                         "gest": "Ajup",
                         "hold": 0.5
-                      }
-                    ],
-                    "stageAfter": [
+                      },
+                      {
+                        "prop": "planco_plantat",
+                        "visible": true
+                      },
+                      {
+                        "prop": "segell_planco",
+                        "visible": true,
+                        "hold": 0.3
+                      },
                       {
                         "who": "player",
                         "gest": null
@@ -7588,13 +7790,112 @@
                     ]
                   },
                   {
-                    "who": "vet",
-                    "text": "sala.epileg.12"
+                    "who": "sunifred",
+                    "text": "sala.epileg.24"
+                  },
+                  {
+                    "who": "ramon",
+                    "text": "sala.epileg.25"
+                  },
+                  {
+                    "who": "ponc",
+                    "text": "sala.epileg.26"
+                  },
+                  {
+                    "who": "narrator",
+                    "text": "sala.epileg.27",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 298,
+                          "y": 224
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "L"
+                      },
+                      {
+                        "who": "vet",
+                        "gest": "Fa",
+                        "hold": 0.3
+                      },
+                      {
+                        "prop": "rotul_clavat",
+                        "visible": true
+                      },
+                      {
+                        "shake": 0.15,
+                        "hold": 0.5
+                      },
+                      {
+                        "who": "vet",
+                        "gest": null
+                      }
+                    ],
+                    "sound": "destral",
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "walk": {
+                          "x": 150,
+                          "y": 242
+                        }
+                      },
+                      {
+                        "who": "vet",
+                        "face": "R"
+                      }
+                    ]
                   }
                 ],
                 "effects": [
                   {
-                    "giveItem": "planco"
+                    "setFlag": "planco_plantat"
+                  }
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "flag": "cofre_posat"
+                    },
+                    {
+                      "flag": "planco_plantat",
+                      "is": false
+                    }
+                  ]
+                }
+              },
+              {
+                "verb": [
+                  "pickUp",
+                  "use"
+                ],
+                "if": {
+                  "flag": "forat_gran",
+                  "is": false
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.epileg.22"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "pickUp",
+                  "use"
+                ],
+                "if": {
+                  "flag": "cofre_posat",
+                  "is": false
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.epileg.21"
                   }
                 ]
               },
@@ -7606,7 +7907,7 @@
                 "lines": [
                   {
                     "who": "player",
-                    "text": "sala.epileg.13"
+                    "text": "sala.epileg.10"
                   }
                 ]
               }
@@ -7758,21 +8059,6 @@
               },
               {
                 "verb": "use",
-                "item": "planco",
-                "if": {
-                  "flag": "cofre_posat",
-                  "is": false
-                },
-                "lines": [
-                  {
-                    "who": "player",
-                    "text": "sala.epileg.21"
-                  }
-                ]
-              },
-              {
-                "verb": "use",
-                "item": "planco",
                 "if": {
                   "flag": "forat_gran",
                   "is": false
@@ -7786,7 +8072,19 @@
               },
               {
                 "verb": "use",
-                "item": "planco",
+                "if": {
+                  "flag": "cofre_posat",
+                  "is": false
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.epileg.21"
+                  }
+                ]
+              },
+              {
+                "verb": "use",
                 "lines": [
                   {
                     "who": "player",
@@ -7891,12 +8189,20 @@
                 ],
                 "effects": [
                   {
-                    "takeItem": "planco"
-                  },
-                  {
                     "setFlag": "planco_plantat"
                   }
-                ]
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "flag": "cofre_posat"
+                    },
+                    {
+                      "flag": "planco_plantat",
+                      "is": false
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -17733,44 +18039,6 @@
         ],
         "who": "ingilberga"
       },
-      "e_planco": {
-        "priority": 6,
-        "when": {
-          "all": [
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 9
-            },
-            {
-              "not": {
-                "hasItem": "planco"
-              }
-            },
-            {
-              "flag": "planco_plantat",
-              "is": false
-            }
-          ]
-        },
-        "doneWhen": {
-          "any": [
-            {
-              "hasItem": "planco"
-            },
-            {
-              "flag": "planco_plantat"
-            }
-          ]
-        },
-        "levels": [
-          "pista.e_planco.1",
-          "pista.e_planco.2"
-        ],
-        "targets": [
-          "carretilla"
-        ]
-      },
       "e_pala": {
         "priority": 5,
         "when": {
@@ -17881,9 +18149,6 @@
               "flag": "cofre_posat"
             },
             {
-              "hasItem": "planco"
-            },
-            {
               "flag": "planco_plantat",
               "is": false
             }
@@ -17897,7 +18162,8 @@
           "pista.e_plantar.2"
         ],
         "targets": [
-          "forat_nou"
+          "forat_nou",
+          "carretilla"
         ]
       },
       "e_rotul": {
@@ -18503,6 +18769,21 @@
             "text": "final.post.3",
             "room": "postcredits",
             "sound": "truca"
+          },
+          {
+            "who": "bonfill",
+            "text": "dlg.bonfill.4",
+            "room": "postcredits"
+          },
+          {
+            "who": "iri",
+            "text": "dlg.bonfill.24",
+            "room": "postcredits"
+          },
+          {
+            "who": "bonfill",
+            "text": "dlg.bonfill.25",
+            "room": "postcredits"
           }
         ],
         "when": {
@@ -22832,6 +23113,8 @@
       "donar.guarda": "Això ho guardo jo. Les proves, les porto jo.",
       "donar.ara_no": "Ara no. Ja ho porto jo, i ara no hi ha temps per anar passant-nos coses.",
       "donar.guarda_disfressa": "Això ho porto jo fins que la Gueraula ens vesteixi.",
+      "donar.refusa_iri": "I jo què en faig, d'això? Queda-t'ho, que t'ho faràs servir tu.",
+      "donar.refusa_vet": "Per a què ho vull, això? Guarda-t'ho tu, que ho sabràs fer servir.",
       "joc.gest": "",
       "mis.acte1.obj.abadessa": "Convèncer l'abadessa.",
       "mis.acte1.obj.ordre": "Llegir l'ordre del jutge.",
@@ -22962,9 +23245,6 @@
       "obj.pergamins.cera_sense.1": "El pergamí damunt la cera, sí. Però per fer sortir el segell hi he de fregar alguna cosa que tenyeixi.",
       "obj.pergamins.desc": "Pergamins en blanc, tallats petits. El pergamí és car: aquests són retalls.",
       "obj.pergamins.nom": "els pergamins en blanc",
-      "obj.planco.amb_article": "el plançó",
-      "obj.planco.desc": "Un avet petit com un braç. Dues lliures. Té cent anys per endavant.",
-      "obj.planco.nom": "el plançó d'avet",
       "obj.ploma.amb_article": "la ploma",
       "obj.ploma.desc": "Una ploma d'oca, ben tallada.",
       "obj.ploma.nom": "la ploma",
@@ -23094,10 +23374,8 @@
       "pista.e_pala.1": "El forat és massa petit. La destral, no.",
       "pista.e_pala.2": "En Sunifred té la pala, i no la vol.",
       "pista.e_pala.3": "Parla amb en Sunifred.",
-      "pista.e_planco.1": "El plançó és a la civera.",
-      "pista.e_planco.2": "Agafa el plançó.",
-      "pista.e_plantar.1": "Ara, el plançó.",
-      "pista.e_plantar.2": "Fes servir el plançó amb el forat.",
+      "pista.e_plantar.1": "Ara, el plançó. És a la civera.",
+      "pista.e_plantar.2": "Amb el cofre al fons, fes servir el forat (o la civera): plantareu el plançó.",
       "pista.e_rotul.1": "La Vet hi ha clavat una paraula. Llegeix-la.",
       "pista.e_rotul.2": "Mira el tros de fusta.",
       "pista.i_bagul_id.1": "Cent baguls. No sé llegir les etiquetes. Però sí els dibuixos.",
@@ -23265,7 +23543,7 @@
       "pista.v_serra_lluny.2": "Porta totes dues a l'avet caigut (canviant de germana) i que l'Iri doni la serra a la Vet.",
       "pista.v_distraccio.1": "Tapa la copa amb la mà. Cal que es giri.",
       "pista.v_distraccio.2": "L'Iri és a la llar, al costat de la pila d'olles. Un senyal...",
-      "pista.v_distraccio.3": "Fes servir el mocador amb la pila d'olles: l'Iri entendrà.",
+      "pista.v_distraccio.3": "Fes un senyal a l'Iri cap a la pila d'olles (empeny-la, o ensenya-li el mocador): ella les tirarà.",
       "pista.v_distreure.1": "Els canonges no es mouran fins a matines, quan l'espelma arribi a la ratlla vermella.",
       "pista.v_distreure.2": "Per tocar l'espelma, cal que no la mirin. Fes-los discutir de lletra.",
       "pista.v_distreure.3": "Fes servir la tauleta amb en Gombau.",
@@ -23592,9 +23870,6 @@
       "sala.cuina.taula.nom": "la taula",
       "sala.epileg.1": "Ha arribat el plançó. Plantació d'avet per ordre judicial. Tres testimonis i un segell.",
       "sala.epileg.10": "Una civera buida.",
-      "sala.epileg.11": "El plançó. Dues lliures.",
-      "sala.epileg.12": "Aquest el pots empènyer.",
-      "sala.epileg.13": "Ja el tinc.",
       "sala.epileg.14": "Un forat al costat de les arrels velles. Massa petit.",
       "sala.epileg.15": "El forat, a la mida d'un cofre i d'un avet.",
       "sala.epileg.16": "Iri, la destral no.",

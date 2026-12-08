@@ -269,13 +269,13 @@ export function ordres(p: Jugador, n: Narrative) {
   expect(p.room).toBe('epileg');
   p.use('destral', 'forat_nou');
   p.use('cofre', 'forat_nou');
-  p.do('pickUp', 'carretilla');
-  p.use('planco', 'forat_nou');
+  p.do('pickUp', 'carretilla');  // encara no: el forat és petit
+  p.do('use', 'forat_nou');
   p.do('talkTo', 'sunifred');
   p.use('pala', 'forat_nou');
-  p.use('planco', 'forat_nou');
+  p.do('use', 'forat_nou');
   p.use('cofre', 'forat_nou');
-  p.use('planco', 'forat_nou');
+  p.do('pickUp', 'carretilla');  // planta des de la civera
   p.do('look', 'rotul');
   expect(n.flag('final_avet')).toBe(true);
   expect(n.resolveEnding()).toBe('avet');
