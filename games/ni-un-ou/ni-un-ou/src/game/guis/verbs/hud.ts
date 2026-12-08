@@ -22,7 +22,7 @@ import {
   botoEsPista, botoPistaMixt, clickablePrompt, fromBenne, isClickableCutscene, narrative, nomLocalitzat, switchButtonWanted,
   targetFromBenne,
 } from '../../narrative/narrative';
-import { accions, esSortida, objecteSol, queFaElToc, queFaElTocObjecte, verbAmbObjecte } from '../../narrative/accions';
+import { accions, esSortida, objecteSol, obreMenuObjecte, queFaElToc, queFaElTocObjecte, textAccio, verbAmbObjecte } from '../../narrative/accions';
 import { esDit, ofertaActual, openMenu } from '../../narrative/tactil';
 import { esquerreMira, preferencies, setPreferencia } from '../../narrative/preferencies';
 import {
@@ -333,21 +333,23 @@ function pistaBotons(): { esq: string; dret: string; text: string } | null {
   const target = targetFromBenne(hover.kind, hover.id);
   const mira = narrative.t('ui.accio.look').toLowerCase();
   const tria = tx('ui.botons.tria', 'tria');
-  const verbDe = (v: string) => narrative.t(`ui.accio.${v}`).toLowerCase();
+  const verbDe = (a: { verb: string; label?: string }) => textAccio(narrative, a).toLowerCase();
   // el botó que fa (tactil.script.ts): a l'inventari, pren l'objecte a la mà, o, si es fa servir sol, fa el que diu
   // `queFaElTocObjecte` (l'acció, el menú o mirar); a la sala, l'acció o el menú
   let fa: string;
   if (hover.kind === 'item') {
-    if (!objecteSol(narrative.content, target.id)) fa = tx('ui.botons.usa', 'usa');
+    if (!objecteSol(narrative.content, target.id)) {
+      fa = obreMenuObjecte(narrative, target) ? tria : tx('ui.botons.usa', 'usa');
+    }
     else {
       const toc = queFaElTocObjecte(narrative, target);
-      fa = toc.fa === 'accio' ? verbDe(toc.verb) : toc.fa === 'menu' ? tria : mira;
+      fa = toc.fa === 'accio' ? verbDe(toc) : toc.fa === 'menu' ? tria : mira;
     }
   } else {
     if (esSortida(narrative, target)) return null;
     const totes = accions(narrative, target);
     if (totes.length === 0) return null;
-    fa = totes.length === 1 ? verbDe(totes[0]!.verb) : tria;
+    fa = totes.length === 1 ? verbDe(totes[0]!) : tria;
   }
   // per defecte l'esquerre mira i el dret fa; amb `esquerreFa` (preferencies.ts), a l'inrevés
   const [esq, dret] = esquerreMira() ? [mira, fa] : [fa, mira];

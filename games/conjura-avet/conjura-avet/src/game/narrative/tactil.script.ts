@@ -9,7 +9,7 @@ import { pointer } from '@benne/script';
 import type { FallbackTarget } from '@benne/script';
 import { fromBenne, narrative, nomLocalitzat, targetFromBenne } from './narrative';
 import { performInteraction } from './narrative.script';
-import { accions, esSortida, marcaMirat, objecteSol, potAnarALaMa, queFaElToc, verbAmbObjecte } from './accions';
+import { accions, esSortida, marcaMirat, objecteSol, obreMenuObjecte, potAnarALaMa, queFaElToc, textAccio, verbAmbObjecte } from './accions';
 import { MENU, esClicDret, esDit, label, openMenu, setMenu, setOferta, type Opcio } from './tactil';
 import { esquerreMira } from './preferencies';
 
@@ -72,7 +72,7 @@ function dobleASortida(target: FallbackTarget): string | null {
  */
 function fesElToc(target: FallbackTarget) {
   if (target.kind === 'item' && !objecteSol(narrative.content, fromBenne('items', target.id))) {
-    if (accions(narrative, targetFromBenne(target.kind, target.id)).some((a) => !a.inert)) {
+    if (obreMenuObjecte(narrative, targetFromBenne(target.kind, target.id))) {
       openActions(target);
       return;
     }
@@ -113,7 +113,7 @@ export function openActions(target: FallbackTarget) {
     opcions.push({ text: label('armar'), verb: null });
   }
   const totes = accions(narrative, targetFromBenne(target.kind, target.id));
-  for (const a of totes) opcions.push({ text: label(a.verb), verb: a.verb });
+  for (const a of totes) opcions.push({ text: textAccio(narrative, a), verb: a.verb });
   const on = pointer.screen;
   setMenu({ target, titol: nomLocalitzat(targetFromBenne(target.kind, target.id), target.name), opcions, x: on.x, y: on.y });
   guis.accions.show();

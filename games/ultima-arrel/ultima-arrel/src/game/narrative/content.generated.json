@@ -1504,6 +1504,7 @@
               "use",
               "open"
             ],
+            "label": "ui.accio.plega",
             "if": {
               "all": [
                 {
@@ -11349,6 +11350,7 @@
       "ui.accio.use": "Fes servir",
       "ui.accio.give": "Dona",
       "ui.accio.armar": "Usa-ho amb...",
+      "ui.accio.plega": "Plega",
       "ui.menu.pista": "Pista",
       "ui.portada.continua": "Continua",
       "ui.portada.comenca": "Comença",

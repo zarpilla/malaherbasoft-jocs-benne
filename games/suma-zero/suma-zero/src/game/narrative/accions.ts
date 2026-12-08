@@ -19,6 +19,13 @@ export interface Accio {
   verbs: string[];
   /** La interacció no canvia res (només diu línies): una broma, un «no puc». */
   inert: boolean;
+  /** El text propi de l'acció al menú (`label` de la interacció, una clau de text), si en té. */
+  label?: string;
+}
+
+/** El text d'una acció al menú i a la frase dels botons: el `label` de la interacció, o el del verb. */
+export function textAccio(narrative: Narrative, a: Pick<Accio, 'verb' | 'label'>): string {
+  return narrative.t(a.label ?? `ui.accio.${a.verb}`);
 }
 
 /** Si una interacció només diu coses: ni efectes, ni acció, ni diàleg, ni canvi de sala. */
@@ -41,7 +48,7 @@ export function accions(narrative: Narrative, target: InteractionTarget, room?: 
     const que = queFa(def);
     const same = out.find((a) => a.def === def || a.que === que);
     if (same) same.verbs.push(verb);
-    else out.push({ verb, verbs: [verb], inert: isInert(def), def, que });
+    else out.push({ verb, verbs: [verb], inert: isInert(def), ...(def.label ? { label: def.label } : {}), def, que });
   }
   // L'etiqueta és el primer verb que l'autor ha escrit a la interacció (`["open", "use", "pickUp"]` → «Obre»), no
   // el primer de `VERBS_ACCIO`: si no, tot el que també es pot «agafar» diria «Agafa». Una porta (per on es pot
@@ -195,13 +202,22 @@ export function objecteSol(content: GameContent, item: string): boolean {
   return true;
 }
 
+/**
+ * Si tocar un objecte que es combina (no `objecteSol`) obre el menú en lloc de prendre'l a la mà: quan ara també té
+ * una acció pròpia que fa alguna cosa (el kit de l'Última Arrel, que es plega en una caseta). Si no, l'acció només
+ * sortiria mantenint premut.
+ */
+export function obreMenuObjecte(narrative: Narrative, target: InteractionTarget): boolean {
+  return accions(narrative, target).some((a) => !a.inert);
+}
+
 /** Si un objecte es pot prendre a la mà (per fer-lo servir amb una altra cosa): el toc o, si és sol, el menú. */
 export function potAnarALaMa(content: GameContent, item: string): boolean {
   return !objecteSol(content, item) || hiHaComodi(content);
 }
 
 /** Què fa un toc: mirar, fer una acció, o obrir el menú perquè triï el jugador. */
-export type Toc = { fa: 'mira' } | { fa: 'accio'; verb: string } | { fa: 'menu' };
+export type Toc = { fa: 'mira' } | { fa: 'accio'; verb: string; label?: string } | { fa: 'menu' };
 
 /**
  * Què fa tocar una cosa:
@@ -223,7 +239,7 @@ export function queFaElToc(
   const sortida = esSortida(narrative, target, room);
   const teMira = narrative.peek({ verb: 'look', target, room }) !== undefined;
   if (mirarPrimer && teMira && !sortida && !isMirat(narrative, target, room)) return { fa: 'mira' };
-  if (unica) return { fa: 'accio', verb: unica.verb };
+  if (unica) return { fa: 'accio', verb: unica.verb, label: unica.label };
   if (totes.length === 0) return { fa: 'mira' };
   return { fa: 'menu' };
 }
@@ -253,7 +269,7 @@ export function verbAmbObjecte(narrative: Narrative, target: InteractionTarget, 
  */
 export function queFaElTocObjecte(narrative: Narrative, target: InteractionTarget): Toc {
   const totes = accions(narrative, target);
-  if (totes.length === 1) return { fa: 'accio', verb: totes[0]!.verb };
+  if (totes.length === 1) return { fa: 'accio', verb: totes[0]!.verb, label: totes[0]!.label };
   if (totes.length > 1) return { fa: 'menu' };
   return { fa: 'mira' };
 }

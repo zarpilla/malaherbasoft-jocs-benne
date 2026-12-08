@@ -157,6 +157,7 @@ export function validateContent(
       if (i.action && options.actions && !options.actions.includes(i.action.name)) {
         err(w, `Acció de joc desconeguda "${i.action.name}". Les que hi ha: ${options.actions.join(', ')}.`);
       }
+      if (i.label) text(`${w}.label`, i.label);
       cond(`${w}.if`, i.if);
       effects(`${w}.effects`, i.effects);
       i.lines?.forEach((l, k) => {

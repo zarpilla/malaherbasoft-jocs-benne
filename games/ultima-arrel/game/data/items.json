@@ -731,6 +731,7 @@
           "use",
           "open"
         ],
+        "label": "ui.accio.plega",
         "if": {
           "all": [
             {

@@ -175,6 +175,11 @@ export interface InteractionDef {
   if?: Condition;
   /** Només passa una vegada. */
   once?: boolean;
+  /**
+   * El text de l'acció al menú d'accions de la interfície tàctil, en lloc del nom del verb (`ui.accio.<verb>`):
+   * p. ex. «Plega» per doblegar el kit, que per al motor és `use`/`open`.
+   */
+  label?: TextKey;
   lines?: DialogueLineDef[];
   effects?: Effect[];
   /** Acció de la lògica del joc (codi), p. ex. la finestra de fase. `"$item"` als args = l'objecte fet servir. */
