@@ -20,7 +20,8 @@ noms que veuràs a la pantalla. Les novetats són al final.
 3. **Vet**: **Parla amb Ponç**: «No la llegiré en públic. La llegiré en privat, en veu baixa.»
 
 ### La plaça de Sant Pol
-4. **Vet**, a la plaça: **Mira campanar**. **Parla amb Sança**: «Em deixaríeu cànem?…» → «Si puc llegir la queixa, us
+4. **Vet**, a la plaça: **Mira queixa** (el saig no la deixa llegir, i d'aquí surt el pla de la campana) i **Mira
+   campanar**. **Parla amb Sança**: «Em deixaríeu cànem?…» → «Si puc llegir la queixa, us
    diré quins noms hi ha.» → «Gràcies, Sança.»
 5. **Iri** també hi va. **Vet**: **Dona cabdell de cànem a Iri**. **Iri**: **Usa cabdell de cànem amb campanar** i
    **Estira campanar**. **Vet**: **Mira queixa**.
@@ -73,7 +74,9 @@ noms que veuràs a la pantalla. Les novetats són al final.
 2. **Iri**, a l'**arxiu**: **Mira bagul del segell**, **Usa claus de l'arxiu amb bagul del segell** i **Usa bagul del
    segell**. **Estira tapís**, **Empeny estendard** i **Estira contrapès**.
 3. **Vet**: els canonges tornen. **Usa tauleta de cera amb Gombau**.
-4. **Iri**: **Obre bagul del segell**, **Agafa cofre de l'Emma**, **Empeny banc del fons** i **Usa trapa del rec**.
+4. **Iri**: **Obre bagul del segell** i **Agafa cofre de l'Emma**. La carta surt en primer pla: la Vet en llegeix el
+   davant; **Usa carta de l'Emma** per girar-la i llegir-ne el dors. Després, **Empeny banc del fons** i **Usa trapa del
+   rec**.
 5. Al **molí**: **Parla amb Gueraula**, **Usa carta de l'Emma amb pot d'apotecari**, **Usa pot de resina amb pot amb les
    cartes**, **Usa destral amb falca**, **Empeny pastera** i **Parla amb Gueraula** una altra vegada.
 
@@ -81,8 +84,8 @@ noms que veuràs a la pantalla. Les novetats són al final.
 
 ## Acte 4: el judici
 
-1. **Vet**: **Dona tros de cera a Ponç**. A la **plaça**, **Parla amb Sança**: «(Amb veu greu) «Signareu amb la vostra
-   creu…»»
+1. **Vet**: **Dona tros de cera a Ponç**. A la **plaça**, **Parla amb Sança**:
+   «(Escriu a la tauleta) «Veniu al judici, i signeu amb la vostra creu.»»
 2. **Iri**, al **Pont Vell**: **Empeny comporta del rec** i **Parla amb Ermessenda**. **Empeny barca d'en Joanet** i
    **Parla amb Joanet**. Torna a l'avet i **Parla amb Ponç**.
 3. **Vet**, al judici, dona a **Ponç**: la **serra del pare** i la **tauleta de cera**; **Parla amb Iri**; i després la
@@ -92,9 +95,12 @@ noms que veuràs a la pantalla. Les novetats són al final.
 
 ---
 
-## Novetats per mirar (28 de novembre)
-- [ ] **Colors de text** propis, que ja no es confonen amb l'Iri: en **Ponç** (1.1), en **Joanet** (1.6), la **Gueraula** i
-  la **Ingilberga** (1.9, 1.10), en **Bonfill** (2.6) i en **Gombau** (3.1).
-- [ ] **A tot arreu**: clicar el fons del tauler no fa caminar ningú; les figures queden una mica més separades en parlar;
-  quan dos objectes en fan un, el nou queda a la casella del de més a l'esquerra (la mel i el carbó, el salconduit, la
-  llana cardada).
+## Novetats per mirar (8 de desembre)
+- [ ] **La carta de l'Emma** (3.4) es gira en 3D per llegir-ne el dors.
+- [ ] **Camins alternatius** que també funcionen: l'ungüent es pot fer al **morter** amb la mel i el carbó a la bossa
+  (2.2); el senyal de les olles es pot fer **donant el mocador a l'Iri** (2.7). La Vet ja no agafa els hàbits de
+  l'Iri, i el cardó i el pegot es deixen sols quan ja han fet la feina.
+- [ ] **Acte 2**: amb la valeriana a la gerra, «Més vi, germà?» adorm en Sunifred; el xarop dona a l'Iri veu d'avi amb
+  algun gall.
+- [ ] **Epíleg**: en Sunifred és al forat; a l'acte 4, l'Ermessenda respon a la comporta.
+- [ ] **A tot arreu**: un doble clic a una sortida canvia de sala de seguida, sense caminar-hi.
