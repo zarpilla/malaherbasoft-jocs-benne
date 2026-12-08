@@ -1613,7 +1613,7 @@ def brillantor(img_base, u, vv, k, col=(255, 40, 30), r=26.0, h=360):
 FORAT_NOU = np.array((-120.0, 0.0, 570.0))
 CARRETILLA = (np.array((-310.0, 0.0, 520.0)), -0.2)
 RODANXES = np.array((170.0, 0.0, 900.0))
-ROTUL = np.array((-66.0, 0.0, 560.0))
+ROTUL = np.array((-125.0, 0.0, 470.0))   # a l'esquerra del plançó i més endavant: en Sunifred no el tapa
 FLORIT = np.array((-110.0, 0.0, 1420.0))          # l'arbre florit de l'hort, on hi havia l'avet
 PLANCO = FORAT_NOU + np.array((0, 0, 0.0))
 

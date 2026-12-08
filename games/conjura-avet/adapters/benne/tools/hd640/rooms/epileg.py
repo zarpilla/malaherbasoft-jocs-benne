@@ -177,8 +177,8 @@ GEOMETRIA = {
                    'walk': (124, 222)},
         'rodanxes': {'rect': _rect([_R + (-100, 0, 0), _R + (100, 150, 0)], 2), 'walk': p(60, 628)},
         'carretilla': {'rect': _rect([_C + (-64, 0, -20), _C + (64, 90, 20)], 1), 'walk': (112, 236)},
-        'forat_nou': {'rect': _rect([_F + (-44, 0, -28), _F + (44, 8, 28)], 3), 'walk': (181, 226)},
-        'rotul': {'rect': _rect([A.ROTUL + (-20, 0, 0), A.ROTUL + (20, 44, 0)], 1), 'walk': (296, 224)},
+        'forat_nou': {'rect': _rect([_F + (-44, 0, -28), _F + (44, 8, 28)], 3), 'walk': (172, 226)},
+        'rotul': {'rect': _rect([A.ROTUL + (-20, 0, 0), A.ROTUL + (20, 44, 0)], 1), 'walk': (232, 240)},
     },
     # en Sunifred al costat del forat, amb la galleda (887); en Ponç a la dreta del faristol (ni ells ni el faristol no tapen la civera ni el forat: 645), el pare, l'abadessa, la Gueraula, la Sança; l'Iri i la Vet
     'spawns': {
