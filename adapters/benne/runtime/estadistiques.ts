@@ -2,6 +2,8 @@
  * Estadístiques anònimes: quantes partides es comencen, fins a quin acte arriben, a quin final i
  * quanta estona es juga. El servidor només suma comptadors per dia; no hi ha cap identificador.
  *
+ * Cada avís diu també d'on es juga (`o`): la web, itch.io, la versió d'escriptori o un altre lloc.
+ *
  * Res no es desa al dispositiu (ni galetes ni localStorage) i no s'envia res si el navegador demana
  * no ser seguit (Global Privacy Control o Do Not Track), ni des d'un robot o un navegador automatitzat
  * (cercadors, eines d'auditoria, scripts de proves), ni des de localhost (`npm run dev` o un build
@@ -28,9 +30,21 @@ const robot =
 const desactivat =
   import.meta.env.DEV || local || robot || !navegador || navegador.globalPrivacyControl === true || navegador.doNotTrack === '1';
 
+/** D'on es juga, per l'adreça de la pàgina: l'escriptori la serveix amb `benne://`, itch.io des de html-classic.itch.zone. */
+const origen =
+  typeof location !== 'object'
+    ? 'altres'
+    : location.protocol === 'benne:'
+      ? 'escriptori'
+      : /(^|\.)itch\.(zone|io)$/.test(location.hostname)
+        ? 'itch'
+        : /(^|\.)malaherbasoft\.cat$/.test(location.hostname)
+          ? 'web'
+          : 'altres';
+
 function envia(ev: Esdeveniment, v: string | number = '') {
   if (desactivat || !joc) return;
-  const cos = JSON.stringify({ joc, ev, v: String(v) });
+  const cos = JSON.stringify({ joc, ev, v: String(v), o: origen });
   // sendBeacon arriba encara que es tanqui la pestanya; si no hi és, fetch amb keepalive.
   const blob = new Blob([cos], { type: 'text/plain' });
   if (navegador?.sendBeacon?.(ENDPOINT, blob)) return;
