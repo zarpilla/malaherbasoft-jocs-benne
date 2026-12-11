@@ -39,10 +39,10 @@ jobs:
     outputs:
       jocs: ${{ steps.jocs.outputs.jocs }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Tests (les partides senceres de cada joc)
@@ -68,13 +68,13 @@ jobs:
       matrix:
         joc: ${{ fromJSON(needs.tests.outputs.jocs) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Tota la història: el tercer número de la versió és el compte de commits del joc (vite.config.ts)
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             package-lock.json
