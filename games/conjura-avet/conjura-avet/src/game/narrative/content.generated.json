@@ -2950,9 +2950,6 @@
                     {
                       "flag": "caparros_tina",
                       "is": false
-                    },
-                    {
-                      "flag": "bagul_obert"
                     }
                   ]
                 },
@@ -2965,22 +2962,6 @@
                 "effects": [
                   {
                     "giveItem": "caparros"
-                  }
-                ]
-              },
-              {
-                "verb": [
-                  "use",
-                  "pickUp"
-                ],
-                "if": {
-                  "flag": "bagul_obert",
-                  "is": false
-                },
-                "lines": [
-                  {
-                    "who": "player",
-                    "text": "sala.apotecaria.14b"
                   }
                 ]
               },
@@ -16310,9 +16291,6 @@
                 "hasItem": "caparros",
                 "who": "iri"
               }
-            },
-            {
-              "flag": "bagul_obert"
             }
           ]
         },
@@ -19622,9 +19600,6 @@
                 "if": {
                   "all": [
                     {
-                      "flag": "bagul_obert"
-                    },
-                    {
                       "flag": "caparros_tina",
                       "is": false
                     },
@@ -19813,10 +19788,6 @@
           },
           "falta": {
             "lines": [
-              {
-                "who": "gueraula",
-                "text": "dlg.gueraula.13"
-              },
               {
                 "who": "gueraula",
                 "text": "dlg.gueraula.14",
@@ -22728,7 +22699,6 @@
       "dlg.gueraula.10": "La que fa dormir fa olor de mitjons.",
       "dlg.gueraula.11": "Té, ja el tenia fet: xarop de menta picant. Un glop, i fareu veu d'avi tota la nit. Dos glops, i no parlareu fins dijous.",
       "dlg.gueraula.12": "Llana i resina. La pell d'ovella que hi ha al tamboret és blanca, però. Un monjo negre amb barba blanca és un avi.",
-      "dlg.gueraula.13": "Tot? A veure...",
       "dlg.gueraula.14": "Barbes, no en veig.",
       "dlg.gueraula.15": "Les celles! Sense celles un monjo sembla un ou.",
       "dlg.gueraula.16": "I la veu?",
@@ -22754,7 +22724,7 @@
       "dlg.gueraula.opt.barbes": "I les barbes?",
       "dlg.gueraula.opt.canta": "Què cantes?",
       "dlg.gueraula.opt.dormir": "Quina herba fa dormir?",
-      "dlg.gueraula.opt.falta": "Ja ho tenim tot.",
+      "dlg.gueraula.opt.falta": "Què ens falta?",
       "dlg.gueraula.opt.llest": "Ja ho tenim tot.",
       "dlg.gueraula.opt.sencera": "Canta-la sencera.",
       "dlg.gueraula.opt.tint": "Com es tenyeix de negre?",
@@ -23592,7 +23562,7 @@
       "pista.v_servir.2": "Serveix-li vi: fes servir la gerra.",
       "pista.v_valeriana.1": "Una herba per adormir l'escrivà.",
       "pista.v_valeriana.2": "La Gueraula diu que fa olor de mitjons. L'etiqueta no es llegeix.",
-      "pista.v_valeriana.3": "Olora el flascó sense nom (fes-lo servir).",
+      "pista.v_valeriana.3": "Olora el flascó sense etiqueta (fes-lo servir).",
       "pista.v_valeriana2.1": "Ara que mira les olles!",
       "pista.v_valeriana2.2": "Fes servir la valeriana amb la gerra.",
       "pista.v_xarop.1": "I la veu d'home? La Gueraula en sabrà.",
@@ -23605,7 +23575,7 @@
       "pista.i_feina_vet.1": "Barbes, herbes i pergamins: això és cosa de la Vet, a l'apotecaria.",
       "pista.i_feina_vet.2": "Dona-li a la Vet el que és seu (totes dues al claustre).",
       "pista.e_forat.0": "Ara que tinc la pala, el forat pot créixer.",
-      "sala.apotecaria.1": "Barbes, celles, veu d'home i una herba per adormir un escrivà. Quina nit més bonica!",
+      "sala.apotecaria.1": "Barbes, celles, veu d'home, una herba per adormir un escrivà i un salconduit amb segell. Quina nit més bonica!",
       "sala.apotecaria.10": "L'oloro... Mitjons! Mitjons d'una setmana.",
       "sala.apotecaria.11": "És valeriana. Fa dormir i fa pudor de peus. Les dues coses són certes.",
       "sala.apotecaria.13": "«Atramentum». Caparrós: el que fa negra la tinta.",
@@ -23634,12 +23604,12 @@
       "sala.apotecaria.7": "«Salvia». Sàlvia.",
       "sala.apotecaria.8": "Sàlvia. Fa olor de la Gueraula.",
       "sala.apotecaria.9": "Una etiqueta que no es llegeix. La germana Adelaida, segur.",
-      "sala.apotecaria.atramentum.nom": "el pot amb etiqueta",
+      "sala.apotecaria.atramentum.nom": "el pot d'Atramentum",
       "sala.apotecaria.cardo.nom": "el cardó",
-      "sala.apotecaria.flasco_menta.nom": "el flascó",
-      "sala.apotecaria.flasco_ruda.nom": "el flascó",
-      "sala.apotecaria.flasco_salvia.nom": "el flascó",
-      "sala.apotecaria.flasco_sense_nom.nom": "el flascó",
+      "sala.apotecaria.flasco_menta.nom": "el flascó de menta",
+      "sala.apotecaria.flasco_ruda.nom": "el flascó de ruda",
+      "sala.apotecaria.flasco_salvia.nom": "el flascó de sàlvia",
+      "sala.apotecaria.flasco_sense_nom.nom": "el flascó sense etiqueta",
       "sala.apotecaria.llar.nom": "la llar",
       "sala.apotecaria.manats.nom": "els manats d'herbes",
       "sala.apotecaria.mel.nom": "la gerra de mel",
@@ -24339,7 +24309,6 @@
       "sala.scriptorium.26b": "Ja no hi ha cap canonge. Ara, la clau.",
       "sala.claustre.4b": "La Gueraula sempre taral·leja una cançó de l'Emma i de l'avet. Fes-te-la cantar sencera, Vet.",
       "sala.claustre.4c": "Si m'ho demana bé...",
-      "sala.apotecaria.14b": "Caparrós, per fer tinta. Ara no em cal fer tinta.",
       "sala.cuina.43": "(fluix) I si cal que es giri, fes-me un senyal amb el mocador. Tinc una pila d'olles a tocar.",
       "sala.cuina.44": "(fluix) Xerrar, no. Quan vulguis que es giri, ensenya'm el mocador i tiro les olles.",
       "sala.cuina.21b": "(fluix) M'ha vist la mà a la gerra. Amb ell mirant, no hi puc tirar res.",

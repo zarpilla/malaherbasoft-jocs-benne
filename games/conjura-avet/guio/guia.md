@@ -49,8 +49,8 @@ noms que veuràs a la pantalla. Les novetats són al final.
    de clofolles de nou amb tina gran**, **Agafa llenya d'alzina**, **Usa llenya d'alzina amb fogó**, **Usa pot de resina
    amb fogó** i **Agafa tisores**. Surt.
 2. **Vet**, a l'**apotecaria**: **Parla amb Gueraula**: «Com es tenyeix de negre?» → «Quina herba fa dormir?» → «I la veu
-   d'home?» → «Res, germana.» **Agafa** el **pot amb etiqueta**, el **cardó**, la **gerra de mel** i la **llar** (carbó).
-   **Usa gerra de mel amb carbó** i **Usa flascó**.
+   d'home?» → «Res, germana.» **Agafa** el **pot d'Atramentum**, el **cardó**, la **gerra de mel** i la **llar** (carbó).
+   **Usa gerra de mel amb carbó** i **Usa flascó sense etiqueta**.
 3. **Usa ploma amb pergamins en blanc**, **Usa pegot de resina amb salconduit sense segell** i **Usa tros de cera amb
    salconduit amb resina**. Surt i **Dona caparrós a Iri**.
 4. **Iri**, a la **bugaderia**: **Usa caparrós amb tina gran**, **Usa túniques blanques amb tina gran** i **Usa tisores
@@ -94,6 +94,15 @@ noms que veuràs a la pantalla. Les novetats són al final.
    forat**, **Usa plançó d'avet amb forat** i **Mira tros de fusta**. Fi.
 
 ---
+
+## Novetats per mirar (11 de desembre)
+- [ ] **L'apotecaria** (2.2), més amable:
+  - Cada flascó té nom (**de menta**, **de ruda**, **de sàlvia**, **sense etiqueta**), i el caparrós és el **pot
+    d'Atramentum**.
+  - La Vet pot agafar el caparrós de seguida, encara que l'Iri no hagi obert el bagul.
+  - En entrar, la Gueraula ja parla del salconduit amb segell.
+  - Mentre falta alguna cosa, l'opció és «Què ens falta?», i la Gueraula diu què és; quan ja ho tens tot, «Ja ho
+    tenim tot.»
 
 ## Novetats per mirar (8 de desembre)
 - [ ] **La carta de l'Emma** (3.4) es gira en 3D per llegir-ne el dors.

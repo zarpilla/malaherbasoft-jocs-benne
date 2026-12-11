@@ -583,7 +583,8 @@ colors.
 
 **Entrada.**
 
-> GUERAULA: Barbes, celles, veu d'home i una herba per adormir un escrivà. Quina nit més bonica!
+> GUERAULA: Barbes, celles, veu d'home, una herba per adormir un escrivà i un salconduit amb segell. Quina nit més
+> bonica!
 
 **Trencaclosques 6.1 — El caparrós (llegir, per a l'Iri).** Si la Vet pregunta a la Gueraula per tenyir de negre:
 «De tenyir no en sé. D'herbes, sí.» Però la Vet ho sap per l'ofici: la tinta negra dels escrivans es fa amb gal·les i

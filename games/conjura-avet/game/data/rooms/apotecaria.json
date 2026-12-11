@@ -213,9 +213,6 @@
               {
                 "flag": "caparros_tina",
                 "is": false
-              },
-              {
-                "flag": "bagul_obert"
               }
             ]
           },
@@ -228,22 +225,6 @@
           "effects": [
             {
               "giveItem": "caparros"
-            }
-          ]
-        },
-        {
-          "verb": [
-            "use",
-            "pickUp"
-          ],
-          "if": {
-            "flag": "bagul_obert",
-            "is": false
-          },
-          "lines": [
-            {
-              "who": "player",
-              "text": "sala.apotecaria.14b"
             }
           ]
         },

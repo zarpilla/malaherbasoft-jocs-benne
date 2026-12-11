@@ -107,29 +107,23 @@ export function ordres(p: Jugador, n: Narrative) {
   // L'ungüent, al morter: amb la mel i el carbó a la bossa, hi barreja totes dues coses (tasca 878).
   p.use('carbo', 'morter');
   expect(n.world.hasItem('unguent')).toBe(true);
-  // El caparrós, encara no: ningú no sap que els hàbits són blancs.
+  // El caparrós, ja d'entrada, encara que l'Iri no hagi obert el bagul.
   p.do('pickUp', 'atramentum');
-  expect(n.world.hasItem('caparros')).toBe(false);
+  expect(n.world.hasItem('caparros')).toBe(true);
   p.do('pickUp', 'cardo');
   p.do('walkTo', 'porta');
   // L'Iri: el bagul, les tisores i la tina, en desordre.
   canvia('iri');
   p.do('give', 'vet', 'pot_resina');
+  canvia('vet');
+  p.do('give', 'iri', 'caparros');
+  canvia('iri');
   p.do('walkTo', 'porta_bugaderia');
   p.do('pickUp', 'tisores');
   p.do('open', 'bagul');
   p.use('tuniques', 'tina');
   expect(n.flag('habits_tenyits')).toBe(false);
   p.use('clofolles', 'tina');
-  p.do('walkTo', 'porta');
-  // Ara que se sap que són blancs, la Vet va a buscar el caparrós.
-  canvia('vet');
-  p.do('walkTo', 'porta_apotecaria');
-  p.do('pickUp', 'atramentum');
-  p.do('walkTo', 'porta');
-  p.do('give', 'iri', 'caparros');
-  canvia('iri');
-  p.do('walkTo', 'porta_bugaderia');
   p.use('caparros', 'tina');
   p.do('pickUp', 'llenya_alzina');
   p.use('alzina', 'fogo');

@@ -107,9 +107,6 @@
           "if": {
             "all": [
               {
-                "flag": "bagul_obert"
-              },
-              {
                 "flag": "caparros_tina",
                 "is": false
               },
@@ -298,10 +295,6 @@
     },
     "falta": {
       "lines": [
-        {
-          "who": "gueraula",
-          "text": "dlg.gueraula.13"
-        },
         {
           "who": "gueraula",
           "text": "dlg.gueraula.14",

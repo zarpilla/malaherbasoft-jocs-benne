@@ -190,7 +190,7 @@
     {
       "id": "flasco_menta",
       "active": true,
-      "description": "el flascó",
+      "description": "el flascó de menta",
       "zIndex": 2,
       "points": [
         {
@@ -222,7 +222,7 @@
     {
       "id": "flasco_ruda",
       "active": true,
-      "description": "el flascó",
+      "description": "el flascó de ruda",
       "zIndex": 3,
       "points": [
         {
@@ -254,7 +254,7 @@
     {
       "id": "flasco_salvia",
       "active": true,
-      "description": "el flascó",
+      "description": "el flascó de sàlvia",
       "zIndex": 4,
       "points": [
         {
@@ -286,7 +286,7 @@
     {
       "id": "flasco_sense_nom",
       "active": true,
-      "description": "el flascó",
+      "description": "el flascó sense etiqueta",
       "zIndex": 5,
       "points": [
         {
@@ -318,7 +318,7 @@
     {
       "id": "atramentum",
       "active": true,
-      "description": "el pot amb etiqueta",
+      "description": "el pot d'Atramentum",
       "zIndex": 6,
       "points": [
         {
