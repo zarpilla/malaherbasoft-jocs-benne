@@ -213,8 +213,9 @@ El joc s'identifica amb el nom de la seva carpeta (`games/<joc>`), que el sync p
 
 - **No es desa res al dispositiu** (ni galetes ni localStorage) ni s'envia cap identificador. La web
   promet «sense galetes»: no hi afegiu res que ho trenqui.
-- **No s'envia res** en desenvolupament (`npm run dev`), des de localhost ni si el navegador té Global
-  Privacy Control o Do Not Track.
+- **No s'envia res** en desenvolupament (`npm run dev`) ni des de localhost.
+- **Amb Global Privacy Control o Do Not Track** només s'envien `nova` i `continua`. Ho diu l'avís legal de la web
+  (`app/pages/avis-legal.vue`, repo `malaherbasoft`): si canvia una cosa, ha de canviar l'altra.
 - **Un joc nou:** perquè se'n comptin els actes, les missions principals s'han de dir `acte1`, `acte2`,
   `acte3`… I el servidor l'ha de tenir a la llista `JOCS` (`api/compose.yaml` del repo de la web), o
   rebutjarà els seus esdeveniments.

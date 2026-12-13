@@ -5,10 +5,13 @@
  *
  * Cada avís diu també d'on es juga (`o`): la web, itch.io, la versió d'escriptori o un altre lloc.
  *
- * Res no es desa al dispositiu (ni galetes ni localStorage) i no s'envia res si el navegador demana
- * no ser seguit (Global Privacy Control o Do Not Track), ni des d'un robot o un navegador automatitzat
- * (cercadors, eines d'auditoria, scripts de proves), ni des de localhost (`npm run dev` o un build
- * provat en local): les proves no compten.
+ * Res no es desa al dispositiu (ni galetes ni localStorage) i no s'envia res des d'un robot o un
+ * navegador automatitzat (cercadors, eines d'auditoria, scripts de proves), ni des de localhost
+ * (`npm run dev` o un build provat en local): les proves no compten.
+ *
+ * Si el navegador demana no ser seguit (Global Privacy Control o Do Not Track), només s'avisa que es
+ * comença o es continua una partida: ni actes, ni finals, ni temps. Ho diu l'avís legal de la web
+ * (malaherbasoft/app/pages/avis-legal.vue): si canvia una cosa, ha de canviar l'altra.
  *
  * Es copia a `src/game/narrative/` amb `npm run benne:sync`. No l'editis allà.
  */
@@ -29,7 +32,9 @@ const local = typeof location === 'object' && /^(localhost|127\.0\.0\.1|\[::1\])
 const robot =
   navegador?.webdriver === true || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navegador?.userAgent ?? '');
 const desactivat =
-  import.meta.env.DEV || local || robot || !navegador || navegador.globalPrivacyControl === true || navegador.doNotTrack === '1';
+  import.meta.env.DEV || local || robot || !navegador;
+/** Demana no ser seguit: només es compta la partida (nova o continuada). */
+const nomesPartida = navegador?.globalPrivacyControl === true || navegador?.doNotTrack === '1';
 
 /** D'on es juga, per l'adreça de la pàgina: l'escriptori la serveix amb `benne://`, itch.io des de html-classic.itch.zone. */
 const origen =
@@ -44,7 +49,7 @@ const origen =
           : 'altres';
 
 function envia(ev: Esdeveniment, v: string | number = '') {
-  if (desactivat || !joc) return;
+  if (desactivat || !joc || (nomesPartida && ev !== 'nova' && ev !== 'continua')) return;
   const cos = JSON.stringify({ joc, ev, v: String(v), o: origen });
   // sendBeacon arriba encara que es tanqui la pestanya; si no hi és, fetch amb keepalive.
   const blob = new Blob([cos], { type: 'text/plain' });
@@ -88,6 +93,7 @@ function accio() {
 function comencaTemps() {
   if (actiu || desactivat || typeof document !== 'object') return;
   actiu = true;
+  if (nomesPartida) return;
   darreraAccio = Date.now();
   desDe = document.visibilityState === 'visible' ? darreraAccio : null;
   for (const tipus of ['pointerdown', 'keydown']) addEventListener(tipus, accio, { passive: true, capture: true });
