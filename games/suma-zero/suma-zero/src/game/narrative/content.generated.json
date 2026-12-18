@@ -3815,7 +3815,15 @@
           "ballester": {
             "name": "sala.bcmu_avantdespatx.ballester.nom",
             "visibleIf": {
-              "flag": "ballester_acompanya"
+              "all": [
+                {
+                  "flag": "ballester_acompanya"
+                },
+                {
+                  "flag": "vet_al_despatx",
+                  "is": false
+                }
+              ]
             },
             "interactions": [
               {

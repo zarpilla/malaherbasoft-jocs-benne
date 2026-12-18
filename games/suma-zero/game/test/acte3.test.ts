@@ -229,6 +229,19 @@ describe('Acte 3 · la sortida', () => {
     expect(n.flag('escapada')).toBe(false);
   });
 
+  it('en Ballester es queda al despatx: en sortir-ne, la Vet no el torna a trobar a l\'avantdespatx', () => {
+    const { n, p } = ambElVirus({ aliats: true });
+    const ballester = () => n.hotspotsIn('bcmu_avantdespatx').find((h) => h.id === 'ballester')?.visible;
+    jugarDespatx(p);
+    expect(n.flag('ballester_acompanya')).toBe(true);
+    p.switchTo('vet');
+    expect(p.room).toBe('bcmu_despatx');
+    expect(n.hotspotsIn('bcmu_despatx').find((h) => h.id === 'ballester')?.visible).toBe(true);
+    p.do('use', 'porta');
+    expect(p.room).toBe('bcmu_avantdespatx');
+    expect(ballester()).toBe(false);
+  });
+
   it('si el Director va sospitar molt, la recepcionista la reconeix i l\'ha d\'enredar', () => {
     const { n, p } = ambElVirus();
     n.apply({ setVar: 'sospita_max', value: 60 });
