@@ -304,7 +304,33 @@ export function routeInteraction(verb: string, target: FallbackTarget, item?: st
     router.route(verb, target, item)
     return
   }
-  performInteraction(verb, target, item)
+  const senseCaminar = dobleClicASortida(verb, target, item)
+  performInteraction(verb, target, item, senseCaminar)
+}
+
+/** Dos clics a la mateixa sortida en menys d'aquesta estona: un doble clic (com a tactil.script.ts). */
+const DOBLE_CLIC_MS = 450
+let darrerClic: { id: string; room: string | null; t: number } | null = null
+
+/**
+ * Amb la barra de verbs (Ferro-9): si aquest clic és el segon d'un doble clic amb «Ves a» a una cosa que porta a
+ * una altra sala, no cal esperar que la protagonista hi arribi caminant: es canvia de sala de seguida (tasca 299).
+ * El primer clic ja l'hi ha posat en camí; el segon atura la caminada (el motor atura l'acció d'abans) i hi passa.
+ * Una porta tancada (la interacció d'ara no porta enlloc) respon com sempre.
+ */
+function dobleClicASortida(verb: string, target: FallbackTarget, item?: string): boolean {
+  if (verb !== 'walkTo' || item !== undefined || target.kind === 'item') {
+    darrerClic = null
+    return false
+  }
+  const room = narrative.world.currentRoom() ?? null
+  const ara = performance.now()
+  const abans = darrerClic
+  darrerClic = { id: `${target.kind}:${target.id}`, room, t: ara }
+  if (!abans || abans.id !== darrerClic.id || abans.room !== room || ara - abans.t > DOBLE_CLIC_MS) return false
+  if (!narrative.peek({ verb, target: targetFromBenne(target.kind, target.id) })?.goTo) return false
+  darrerClic = null
+  return true
 }
 
 /** Quanta estona es veu oberta una porta abans de passar-hi. */
@@ -922,7 +948,13 @@ function sayEndingLine(line: EndingLine, enSala: boolean) {
   }
   const speaker = enSala ? (benneCharacter(line.who) as { id: string; visible?: boolean; say?(text: string): void } | undefined) : undefined
   if (speaker?.visible && speaker.say) speaker.say(voiced(speaker.id, line.key, line.text))
-  else display(`${narrative.characterName(line.who)}: ${line.text}`)
+  else if (speaker?.say) {
+    // Damunt d'una sala, qui no es veu parla des de fora (amb veu), com a les interaccions: l'Iri, darrere la porta.
+    const text = voiced(speaker.id, line.key, line.text)
+    const fora = offstageLine(line.who, text)
+    speaker.say(fora ?? text)
+    if (fora !== null) endOffstageLine(line.who)
+  } else display(`${narrative.characterName(line.who)}: ${line.text}`)
 }
 
 /**
