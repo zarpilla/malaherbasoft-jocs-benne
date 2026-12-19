@@ -21,7 +21,10 @@ export default {
   // Sense barra de verbs, pensat també per al mòbil (adapters/benne/tactil). L'art del HUD i del menú d'accions:
   // tools/hd640/hud.py; les sales i les GUI a l'alçada adaptable: tools/hd640/pantalla.py.
   tactil: true,
+  // «Història», a la portada: el món de Vesper (runtime/mon-vesper.ts; el text, a game/mon.json).
+  historia: true,
   textosGui: {
+    portada: { historia: 'ui.portada.historia' },
     'game-menu': { historial: 'ui.menu.historial', pista: 'ui.menu.pista' },
   },
   configura(config, t) {
@@ -35,6 +38,7 @@ export default {
   guis(gameDir) {
     addGameMenuButtons(gameDir);
     addHistoryGui(gameDir);
+    writeJson(join(gameDir, 'narrative/mon.generated.json'), readJson(join(import.meta.dirname, '../../game/mon.json')));
   },
 } satisfies JocBenne;
 

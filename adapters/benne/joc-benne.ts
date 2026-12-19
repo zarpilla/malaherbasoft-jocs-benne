@@ -43,6 +43,8 @@ export interface JocBenne {
    * trams seguits). L'art del botó el fa el hud.py del joc (amb `'mixt'`, la lupa és un control a part, `caraPista`).
    */
   botoPista?: boolean | 'mixt';
+  /** El botó «Història» a la portada (historia.ts); el joc hi posa `runtime/mon-vesper.ts` i el text. */
+  historia?: boolean;
   /** Retocs propis a game-config.json, cada vegada que se sincronitza. */
   configura?(config: Json, t: Translate): void;
   /** GUI pròpies del joc (menú, historial...), cada vegada que se sincronitza. */

@@ -41,3 +41,9 @@ import { idioma } from './portada.ids'
 import { obreIdiomes } from '../../narrative/narrative'
 
 idioma.onClick(() => obreIdiomes('portada'))
+
+// Afegit per adapters/benne/historia.ts: el botó «Història» (el món de Vesper).
+import { historia } from './portada.ids'
+import { obreHistoria } from '../../narrative/mon-vesper'
+
+historia.onClick(() => obreHistoria())

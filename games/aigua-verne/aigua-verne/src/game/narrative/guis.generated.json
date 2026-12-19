@@ -3,7 +3,8 @@
   "portada": {
     "continua": "ui.portada.continua",
     "comenca": "ui.portada.comenca",
-    "carrega": "ui.portada.carrega"
+    "carrega": "ui.portada.carrega",
+    "historia": "ui.portada.historia"
   },
   "game-menu": {
     "title": "ui.menu.titol",

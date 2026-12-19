@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 import type { DialogueLineDef, GameContent, InteractionDef, LocaleTable, RoomDef } from '@aventura/narrative-core';
 import { jocAdapterDir, type JocBenne } from './joc-benne.js';
 import { configuraTactil, dialegTauler, FES, menuDialeg, opcionsTactils, TACTIL_TEXTOS } from './tactil/index.js';
+import { botoHistoria } from './historia.js';
 import { selectorIdioma } from './idioma.js';
 import { filaVolumVeus } from './volum-veus.js';
 
@@ -155,6 +156,7 @@ export function writeBenneContent(gameDir: string, content: GameContent, text: L
   if (addSwitchButton(gameDir)) report.needsArt.push('guis/verbs');
   if (content.manifest.cover && addCoverGui(gameDir, joc)) report.needsArt.push('guis/portada');
   if (content.manifest.locales.length > 1) selectorIdioma(gameDir, content.manifest.locales);  // després de la portada i d'Opcions
+  if (joc.historia) botoHistoria(gameDir);  // després del d'idioma, que li fa de model
   const guiTexts = structuredClone(GUI_TEXTS);
   // La interfície tàctil no té barra de verbs: la frase la posa el HUD (tactil/guis/verbs/hud.ts), que comença buida.
   if (joc.tactil) delete guiTexts.verbs;
