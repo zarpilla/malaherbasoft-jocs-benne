@@ -35,9 +35,3 @@ gui.onBuilt(() => {
   syncBotons()
 })
 gui.onShow(() => syncBotons())
-
-// Afegit per adapters/benne/idioma.ts: el botó «Idioma», que obre la pantalla d'idiomes (el text el posa narrative.ts, `pintaGui`).
-import { idioma } from './portada.ids'
-import { obreIdiomes } from '../../narrative/narrative'
-
-idioma.onClick(() => obreIdiomes('portada'))
