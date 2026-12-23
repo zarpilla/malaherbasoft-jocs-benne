@@ -31,7 +31,7 @@ what each line gives the player must not change.
 | **l'Arenga** (the ship) | **the Arenga** | Decided by the user (2026-12-23): the name stays in Catalan, as painted on the hull. With "the": "the Arenga", "aboard the Arenga". Map title «PLÀNOL D'EMERGÈNCIA · ARENGA» → **"EMERGENCY PLAN · ARENGA"**. *Arenga* means herring: the fish itself stays "herring". |
 | Mar Obert (the NGO) | **Open Sea** | "Open Sea's office", "the Open Sea office". |
 | Skarn (mining company) | **Skarn** | Slogan «Els metalls de la transició verda» → **"The metals of the green transition."** |
-| Fundació Blau Net | **the Clean Blue Foundation** / **Clean Blue** | *Blau net* = clean blue. Slogan «Per un mar més net, junts» → **"For a cleaner sea, together."** |
+| Fundació Blau Net | **the Clean Blue Foundation** / **Clean Blue** | *Blau net* = clean blue. Slogan «Per un mar més net, junts» → **"For a cleaner sea, together."** When a character means «és una fundació» (= a good cause, not a front), say **"a charity"**. |
 | Valmark, Port Hallen | **Valmark, Port Hallen** | Valmark is the country, Port Hallen its port. |
 | Galway (Irlanda) | **Galway** (Ireland) | |
 | Cimera dels Oceans | **the Oceans Summit** | Poster: «Patrocinada per Skarn. Els metalls de la transició verda.» → "Sponsored by Skarn. The metals of the green transition." |
@@ -143,7 +143,7 @@ guardacostes **coastguard cutter**, aigües de Valmark **Valmark waters**.
 | «Ni un ou.» | **"Not one egg."** | Prologue, title, final card. |
 | «el gat no té polzes» | **"the cat hasn't got thumbs"** | Running gag: "But the cat hasn't got thumbs." / Credits: "No cat opened any valve... He hasn't got thumbs." |
 | «un motor molt expressiu» | **"a very expressive engine"** | Credits: "With the participation of the Arenga's engine." |
-| «Depèn de la ràdio.» | **"Depends on the radio."** | Nadia: "...You wouldn't?" Vet: "Depends on the radio." |
+| «Depèn de la ràdio.» | **"Depends on the radio."** | Nadia: "...Wouldn't you?" Vet: "Depends on the radio." |
 | «Soc el millor error de càlcul que tindran mai.» | **"I'm the best miscalculation they'll ever make."** | After "You're a miscalculation." |
 | el codi flam: «Flam.» = tot va bé; «gelatina» = corre | **the flan code**: "Flan." = all good; **"jelly"** = run | The flan "has to rest a night. Like people." |
 | «Un nus ha de tenir un secret.» | **"A knot should keep a secret."** | |
