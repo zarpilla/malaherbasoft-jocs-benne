@@ -52,7 +52,6 @@
     "marcel": "iri",
     "marcel.revisio": "vet",
     "marcel.revisio_menu": "vet",
-    "walkie.trucada": "iri",
     "walkie.aviat": "iri",
     "walkie.taller": "iri",
     "walkie.sala_maquines": "iri",
@@ -288,7 +287,16 @@
       "vet"
     ],
     "munta.mira.nota_iri": "vet",
-    "munta.mira.nota_vet": "iri"
+    "munta.mira.nota_vet": "iri",
+    "dlg.walkie.trucada.0": "narrator",
+    "obertes.3.iri": "iri",
+    "obertes.4.iri": "iri",
+    "obertes.5.iri": "iri",
+    "obertes.6.iri": "iri",
+    "obertes.7.iri": "iri",
+    "obertes.6.vet": "vet",
+    "obertes.7.vet": "vet",
+    "obertes.8.vet": "vet"
   },
   "sense_veu": [
     "dlg.juana.mostra.7",

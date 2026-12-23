@@ -114,16 +114,16 @@ export function escena1(p: Jugador) {
   p.do('look', 'valvula');
   p.do('look', 'quadre');
   anar(p, 'taller');
-  p.do('look', 'tauler');
-  p.do('pickUp', 'cisalla');
-  anar(p, 'sala_maquines');
-  p.use('cisalla', 'quadre');
-  p.do('talkTo', item('walkie')); // la Vet es desperta, i el joc hi canvia
+  p.do('look', 'tauler'); // la clau de vàlvules no hi és: truca la Vet, i el joc hi canvia
   expect(p.active).toBe('vet');
   p.do('pickUp', 'llitera');
   anar(p, 'cuina');
   p.use('travesser', 'munta');
-  amb(p, 'iri', 'rebost');
+  amb(p, 'iri', 'taller');
+  p.do('pickUp', 'cisalla');
+  anar(p, 'sala_maquines');
+  p.use('cisalla', 'quadre');
+  anar(p, 'rebost');
   p.do('pickUp', 'safata');
   anar(p, 'sala_maquines');
   p.use('travesser', 'valvula');
@@ -205,6 +205,10 @@ export function escena5(p: Jugador, o: Opcions = {}) {
 
 /** Escena 6: on és la Juana. */
 export function escena6(p: Jugador, o: Opcions & { nadia?: boolean } = {}) {
+  // El fil (guio.md, Annex H): en Tomàs ha vist el Marcel baixar al pallol.
+  amb(p, 'vet', 'cuina');
+  expect(keys(p.talk('tomas'))).toContain('dlg.tomas.esc6.3');
+  expect(keys(p.talk('tub'))).toContain('dlg.tub.esc6.16');
   amb(p, 'iri', 'taller');
   p.do('pickUp', 'cisalla');
   anar(p, 'pallol');

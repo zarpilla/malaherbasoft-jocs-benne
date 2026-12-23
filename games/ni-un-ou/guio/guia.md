@@ -18,15 +18,17 @@ veuràs a la pantalla. Els passos amb **✦** tenen una novetat: la llista és a
 ### Escena 1: la vàlvula
 1. **Iri**, al camarot: **Agafa maceta**. Surt al **passadís de baix** i **Usa maceta amb sala de màquines**.
 2. A la **sala de màquines**: **Mira vàlvula de presa de mar** i **Mira quadre de la bomba** ✦.
-3. Ves al **taller**: **Agafa cisalla** *(de passada, mira el bidó* ✦*)*. Torna i **Usa cisalla amb quadre de la bomba**.
-4. **Parla amb walkie**: la Vet es desperta i passes a jugar amb ella.
-5. **Vet**: **Agafa llitera de rescat** (el travesser). Ves a la **cuina** i **Usa travesser amb muntacàrregues**.
-6. **Iri**: al **rebost**, **Agafa safata**. A la **sala de màquines**, **Usa travesser amb vàlvula de presa de mar**.
+3. Ves al **taller** i **Mira tauler d'eines**: hi falta la clau de vàlvules. Llavors truca la Vet pel walkie, i passes
+   a jugar amb ella.
+4. **Vet**: **Agafa llitera de rescat** (el travesser). Ves a la **cuina** i **Usa travesser amb muntacàrregues**.
+5. **Iri**: al **taller**, **Agafa cisalla** *(de passada, mira el bidó* ✦*)*. A la **sala de màquines**, **Usa cisalla
+   amb quadre de la bomba**.
+6. Al **rebost**, **Agafa safata**. A la **sala de màquines**, **Usa travesser amb vàlvula de presa de mar**.
 7. **Usa** les **vies** i tria «SEPARADOR». **Usa quadre de la bomba**.
 
 ### Escena 2: les revisions
 8. **Vet**, a popa: **Mira plataforma**. **Parla amb Bastida**: «Bon dia per pescar?»
-9. A la **infermeria**, les **fitxes mèdiques** fan venir la gent, un per un:
+9. A la **infermeria**, les **fitxes mèdiques** fan venir la gent, un per un i en aquest ordre:
    - «La Capitana.»: «Has vist la Juana?» → «Com es paga, una campanya així?» → «Ja està…»
    - «En Tomàs, el cuiner.»: «Has vist la Juana?» → «Alguna cosa més?…» → «Has dormit, aquesta nit?» → «Ja està…»
    - «La Nadia, la periodista.»: **Mira Nadia**. «Com estàs?» → «Ja està…»
@@ -62,6 +64,9 @@ no en gasten.
    **Aliada 1 de 4.**
 
 ### Escena 6: on és la Juana
+De l'Escena 3 a la reunió, cada escena només obre les sales on hi ha alguna cosa a fer; la resta diuen «Ara no» i què
+toca.
+6b. **Vet**, a la **cuina**: **Parla amb Tomàs** (l'entrepà robat, i el Marcel que baixa al pallol amb sardines).
 7. **Iri**: al **taller**, **Agafa cisalla**. Al **pallol**, **Mira inventari** i **Parla amb Marcel**: «Aquest gat...»
    → «No ho sabrà ningú…» **Aliat 2 de 4.**
 8. A la **coberta de proa**, **Mira escotilla de la caixa de cadenes** ✦.

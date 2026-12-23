@@ -19,6 +19,40 @@ export interface Transicio {
 const escena = (n: number): Condition => ({ var: 'escena', op: '==', value: n });
 
 export const TRANSICIONS: Transicio[] = [
+  // Escena 1: quan l'Iri ha vist la vàlvula oberta i el buit de la clau al tauler, truca la Vet (no és l'Iri qui
+  // busca algú despert: la metgessa nova s'ha despertat perquè la infermeria fa pendent).
+  {
+    id: 'trucada',
+    when: {
+      all: [
+        escena(1), { protagonist: 'iri' }, { flag: 'vet_desperta', is: false },
+        { flag: 'valvula_vista' }, { flag: 'silueta_vista' },
+      ],
+    },
+    linies: [
+      'dlg.walkie.trucada.0',
+      { who: 'vet', text: 'dlg.walkie.trucada.1' },
+      { who: 'vet', text: 'dlg.walkie.trucada.2' },
+      { who: 'iri', text: 'dlg.walkie.trucada.3' },
+      { who: 'vet', text: 'dlg.walkie.trucada.4' },
+      { who: 'iri', text: 'dlg.walkie.trucada.5' },
+      { who: 'iri', text: 'dlg.walkie.trucada.13' },
+      { who: 'vet', text: 'dlg.walkie.trucada.14' },
+      { who: 'iri', text: 'dlg.walkie.trucada.15' },
+      { who: 'vet', text: 'dlg.walkie.trucada.6' },
+      { who: 'iri', text: 'dlg.walkie.trucada.16' },
+      { who: 'vet', text: 'dlg.walkie.trucada.7' },
+      'dlg.walkie.trucada.8',
+      { who: 'iri', text: 'dlg.walkie.trucada.9' },
+      { who: 'iri', text: 'dlg.walkie.trucada.10' },
+      { who: 'vet', text: 'dlg.walkie.trucada.11' },
+      { who: 'iri', text: 'dlg.walkie.trucada.12' },
+    ],
+    efectes: [
+      { setFlag: 'vet_desperta' },
+      { event: 'protagonista', args: { id: 'vet' } },
+    ],
+  },
   // Escena 2 → 3: l'Arenga salpa cap a Port Hallen.
   {
     id: 'esc2',

@@ -174,6 +174,25 @@
           }
         },
         {
+          "who": "player",
+          "text": "dlg.tub.esc6.16",
+          "if": {
+            "all": [
+              {
+                "flag": "cops_sentits",
+                "is": false
+              },
+              {
+                "flag": "entrepa_robat"
+              },
+              {
+                "flag": "cops_marcel",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
           "who": "iri",
           "text": "dlg.tub.esc6.2",
           "if": {
@@ -187,6 +206,10 @@
               },
               {
                 "flag": "cops_marcel",
+                "is": false
+              },
+              {
+                "flag": "entrepa_robat",
                 "is": false
               }
             ]
@@ -207,6 +230,54 @@
               {
                 "flag": "cops_marcel",
                 "is": false
+              },
+              {
+                "flag": "entrepa_robat",
+                "is": false
+              }
+            ]
+          }
+        },
+        {
+          "who": "iri",
+          "text": "dlg.tub.esc6.17",
+          "if": {
+            "all": [
+              {
+                "protagonist": "vet"
+              },
+              {
+                "flag": "cops_sentits",
+                "is": false
+              },
+              {
+                "flag": "cops_marcel",
+                "is": false
+              },
+              {
+                "flag": "entrepa_robat"
+              }
+            ]
+          }
+        },
+        {
+          "who": "vet",
+          "text": "dlg.tub.esc6.18",
+          "if": {
+            "all": [
+              {
+                "protagonist": "iri"
+              },
+              {
+                "flag": "cops_sentits",
+                "is": false
+              },
+              {
+                "flag": "cops_marcel",
+                "is": false
+              },
+              {
+                "flag": "entrepa_robat"
               }
             ]
           }

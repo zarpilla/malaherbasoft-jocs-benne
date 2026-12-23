@@ -347,16 +347,21 @@ primer dia.» (Encara no té cap dent mellada: vegeu l'Escena 6.) L'Iri la torna
 **Trencaclosques 1.2 — La palanca (les dues, tutorial de walkie i muntacàrregues).** Sense volant, la vàlvula
 necessita una palanca llarga. Al tauler d'eines del taller hi ha **una silueta buida**: la clau de vàlvules no hi
 és («Algú ha endreçat el taller a les tres de la matinada. Ningú no endreça res a les tres de la matinada.»).
-L'Iri ho diu pel walkie, pel canal 9 («El de la infermeria. Si hi ha metgessa, hi ha d'haver algú despert.»), i
-li contesta una veu adormida:
+Llavors el walkie xiula: és el canal 9, el de la infermeria (vegeu l'Annex H). La metgessa nova no dorm: la
+infermeria també fa pendent.
 
-> VET (walkie): Hola? Soc la metgessa nova. Si algú sagna, digues on. Si no, deixa'm dormir.
-> IRI: No sagna ningú. S'enfonsa una mica el vaixell.
-> VET: Una mica com?
-> IRI: Necessito una barra de metall. D'un pam i mig, com a mínim.
-> IRI: I no ho diguis pel 6. Si ho sent la Capitana, vindrà a veure-ho, i hi ha coses que no ha de veure.
+> VET (walkie): Hola? Hi ha algú despert? Soc la metgessa nova. Se m'acaba de caure mitja infermeria del prestatge.
+> VET: Els vaixells fan pendent, de nit?
+> IRI: Aquest, no. Soc l'Iri, la maquinista. Entra aigua a popa.
+> VET: Ens enfonsem?
+> IRI: Una mica. Algú s'ha endut la clau de vàlvules, i sense clau no la puc tancar.
+> IRI: Necessito una barra de metall. D'un pam i mig, com a mínim. Aquí baix, tot el que és llarg és cargolat a la paret.
+> VET: A la infermeria tot és de plàstic. Menys la llitera.
+> IRI: Doncs la llitera.
+> VET: Aviso la Capitana pel 6?
+> IRI: No. Si ve la Capitana, vindrà tothom. I aquí baix hi ha coses que no ha de veure.
 > VET: Quines coses?
-> IRI *(en Diu li passa entre les cames)*: Coses.
+> IRI *(damunt del col·lector, en Diu obre un ull i el torna a tancar)*: Coses.
 
 **Primer canvi de protagonista.** La Vet, a la infermeria, té la **llitera de rescat**, que es desmunta («Ningú no
 l'ha desmuntat mai. Avui sí.»). En treu el **travesser**, va a la cuina a les fosques i l'envia pel
@@ -444,7 +449,7 @@ En Bastida no hi és: «Ara no puc, doctora. Més tard.» (La seva revisió és 
 
 Queda al quadern. A l'Escena 9, la Vet hi té una opció més amb ell.
 
-Per avançar cal fer les quatre revisions (en Bastida diu «ara no»; la seva és a l'Escena 3). Així el Marcel surt
+Les fitxes les fan venir en aquest ordre: la Capitana, en Tomàs, la Nadia i el Marcel (Annex H). Per avançar cal fer les quatre revisions (en Bastida diu «ara no»; la seva és a l'Escena 3). Així el Marcel surt
 sempre en escena abans de l'Acte 2: menteix («Dormia»), i té pèls de gat i olor de sardina.
 
 **Trencaclosques 2.2 — On és la Juana.** La Juana no ha vingut a esmorzar. Al laboratori no hi és. En Tomàs (o la
@@ -676,7 +681,7 @@ I es fan el compte del que saben, perquè el jugador surti de l'escena sabent qu
 > IRI: El llibre a terra. La llanterna encesa. La Juana no descansa.
 > IRI: La busquem. Ara.
 > VET: On? D'aquest vaixell, jo només conec la infermeria i la cuina.
-> IRI: Per tot arreu. Pregunta a tothom: aquí tothom sent coses. Al passadís hi ha el plànol d'emergència.
+> IRI: Comença per la cuina: en Tomàs sap qui ha sopat i qui no. Jo miro a baix.
 > IRI: I ens parlem pel tub. El walkie, només per dir mentides.
 
 ### Escena 6 — On és la Juana (les dues, exploració)
@@ -685,14 +690,14 @@ I es fan el compte del que saben, perquè el jugador surti de l'escena sabent qu
 i la proa; la Vet, la popa, el menjador, la cuina, la cabina de la Capitana i la infermeria. El passadís i el
 laboratori, les dues. Onze de la nit. No hi ha rellotge. Al passadís hi ha el plànol d'emergència (vegeu «Regles del
 món · 8»): la primera que hi passa se n'adona, i amb una còpia es va a qualsevol sala on es pugui anar sense caminar-hi
-porta a porta. Cinc llocs, en l'ordre que es vulgui; a cadascun hi ha algú (o alguna cosa) i una pista. El que troba
+porta a porta. Cinc llocs; el fil va de la cuina al pallol i del pallol a proa (Annex H), i a cadascun hi ha algú (o alguna cosa) i una pista. El que troba
 l'una, l'altra ho sap pel tub:
 
 | Lloc | Qui hi va | Qui hi ha | Què passa |
 |---|---|---|---|
 | **Coberta de popa** | Vet | En Bastida, amb una llanterna, «ajudant a buscar». | «A proa ja hi he mirat jo. Deu ser per aquí, a popa: li agrada el vent.» No hi és. (Pista a l'inrevés: ell envia les dues lluny de proa. I el racó de la Juana, des de l'Escena 2, se sap que és a proa.) Exterior, de nit: els llums de popa, l'estela blanca i, a l'horitzó, cap a on van, res. |
 | **Pallol** | Iri | El Marcel, recolzat a les caixes, i **en Diu**, als seus peus, menjant sardines. | El secret del Marcel (vegeu sota). «Aquesta tarda he sentit cops a proa. Pensava que eren fantasmes. Jo crec en fantasmes.» A l'inventari, sobre la porta: falta un **cadenat**. |
-| **Cuina** | Vet | En Tomàs, fent pa. | «Algú m'ha robat un entrepà de truita de la safata del berenar. Si és la Juana, li perdono.» |
+| **Cuina** | Vet | En Tomàs, fent pa. | «Algú m'ha robat un entrepà de truita de la safata del berenar. Si és la Juana, li perdono.» I «fa una estona, el Marcel ha baixat al pallol amb una llauna de sardines. A aquestes hores.» És el primer pas del fil (Annex H): de la cuina al pallol, del pallol a proa. |
 | **Cabina de la Capitana** | Vet | La Capitana, llegint una novel·la romàntica. | «La Juana sempre torna.» Damunt la taula, el contracte de Blau Net, amb el lema a la capçalera («Per un mar més net, junts»): «Condició 4: embarcar N. Vidal.» |
 | **Caixa de cadenes** (proa) | Iri (si en Bastida veiés la Vet anar cap a proa, sabria on busquen) | Un cadenat nou a la porta. | Cops a dins. «Juana? Juana, ets tu?» Tres cops, més forts. «Aguanta.» |
 
@@ -1342,3 +1347,38 @@ caminant a una sala de l'altra.
 **Frases sense veu, acceptades:** quan l'Iri és a la reunió del menjador, o la Vet a la sala de màquines a l'Escena 9,
 el que miren i que no és només seu (les portes, el pòster, la vàlvula...) es diu sense veu: està gravat amb la veu
 de qui té la sala.
+
+## Annex H: que la història porti el jugador (desembre de 2026)
+
+L'única cosa bona que ens han dit de Suma Zero és que la història et va portant: no has d'investigar ni anar d'aquí cap
+allà. Ni un ou feia el contrari: a partir de l'Escena 2, l'Iri tenia sempre **11–13 sales obertes**, i la Vet **7–9**,
+encara que l'escena no hi tingués res a fer. A més, la primera trucada (l'Iri que, amb el taller al costat, demana una
+barra de metall a una metgessa que no coneix) era forçada. **La regla:** cada cosa porta a la següent, i el joc no
+obre cap sala on ara no hi hagi res a fer. No hi ha cap regla nova ni cap condició de més; els finals, els aliats i les
+sincronies no canvien.
+
+| # | Canvi | Com |
+|---|---|---|
+| 1 | **Truca la Vet** (Escena 1). | Quan l'Iri ha vist la vàlvula oberta i el buit de la clau al tauler, el walkie xiula: és la metgessa nova, que s'ha despertat perquè mitja infermeria li ha caigut del prestatge («Els vaixells fan pendent, de nit?»). L'Iri li explica l'aigua i la clau que falta, i la barra surt de la Vet («A la infermeria tot és de plàstic. Menys la llitera.»). «Aviso la Capitana pel 6?» porta al «Coses» d'en Diu. Es fa sola (`logic/escenes.ts`, transició `trucada`): l'Iri ja no ha de trucar a ningú, i la cisalla del quadre es pot fer abans o després. |
+| 2 | **Les revisions, en ordre** (Escena 2). | Les fitxes només ofereixen el següent: la Capitana, en Tomàs, la Nadia i el Marcel. Les mateixes converses, sense menú de quatre. |
+| 3 | **La cerca, encadenada** (Escena 6). | El tub ja no diu «Per tot arreu. Pregunta a tothom»: «Comença per la cuina: en Tomàs sap qui ha sopat i qui no.» En Tomàs, a més de l'entrepà robat, ha vist el Marcel baixant al pallol amb una llauna de sardines; el Marcel ha sentit cops a proa i al pallol falta un cadenat; a proa, el cadenat demana la cisalla; i la cisalla, que en Bastida no la senti. El tub i les pistes segueixen el mateix fil. En Bastida a popa continua sent la pista a l'inrevés, opcional. |
+| 4 | **Les sales de cada escena** (escenes 3–8). | La protagonista que juga només pot anar on hi ha alguna cosa a fer, i a les sales de pas per arribar-hi. A la resta, la porta la para amb una frase que diu què toca (`obertes.<escena>.<qui>`: «Ara no. Allà la Juana no hi és. Algú l'haurà vista, o l'haurà sentida.»). L'Iri passa de 11–13 sales a 5–6; la Vet, de 7–9 a 4–6. El plànol també ho respecta (és caminar). |
+
+**Les sales obertes** (`logic/obertes.ts`):
+
+| Escena | Iri | Vet |
+|---|---|---|
+| 3 · La ràdio | sala de ràdio, pont, passadissos, pallol | (infermeria) |
+| 4 · El portàtil | laboratori, pont, passadissos, sala de bombes | (no juga) |
+| 5 · El parany | laboratori, passadissos, sala de màquines, rebost | (cuina) |
+| 6 · On és la Juana | sala de màquines, taller, pallol, passadissos, proa, caixa de cadenes | cuina, menjador, popa, infermeria, cabina, passadís |
+| 7 · On ningú no beu | sala de màquines, taller, rebost, dipòsit 2, pallol, passadís de baix | infermeria, passadís, menjador, cuina |
+| 8 · La reunió (fins que comença) | (pont, sala de ràdio) | infermeria, passadís, menjador, cuina, cabina |
+
+Amb això, «Que no us vegin juntes» (regla 9) gairebé no es nota: ja no hi ha sales on puguin coincidir. Es manté pel
+que pugui venir.
+
+**Què es perd:** algunes frases d'ambient de sales que ara no s'obren en aquella escena (l'ull de bou del camarot i
+l'horitzó de popa a l'Escena 3, el forn de la cuina a l'Escena 6). Cap pista ni cap prova.
+
+**Veus noves en català:** 30 línies (1.848 caràcters): la trucada, el fil de l'Escena 6 i les vuit frases de les portes.

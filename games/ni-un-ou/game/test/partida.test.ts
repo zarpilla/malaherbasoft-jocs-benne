@@ -130,10 +130,10 @@ describe('Coherència (segona repassada)', () => {
     anar(p, 'infermeria');
     p.talk('fitxes', 'capitana');
     p.talk('capitana', 'gasoil', 'fi');
-    p.talk('fitxes', 'nadia');
-    p.talk('nadia', 'fi');
     p.talk('fitxes', 'tomas');
     p.talk('tomas', 'fi');
+    p.talk('fitxes', 'nadia');
+    p.talk('nadia', 'fi');
     p.talk('fitxes', 'marcel');
     const lines = p.talk('marcel', 'fi');
     expect(n.getVar('escena')).toBe(3);
@@ -175,7 +175,9 @@ describe('Que no us vegin juntes (logic/separades.ts)', () => {
   it("de l'Escena 4 a la reunió, cap no entra on és l'altra; pels passadissos, sí que es creuen", () => {
     const { p, world } = partida();
     escena1(p); escena2(p); escena3(p); escena4(p); escena5(p);
-    amb(p, 'iri', 'laboratori');
+    // A l'Escena 6 cap de les dues no té res a fer al laboratori (logic/obertes.ts): l'Iri hi és posada a mà.
+    p.narrative.apply([{ event: 'situar', args: { who: 'iri', room: 'laboratori' } }]);
+    expect(world.protagonistRoom?.('iri')).toBe('laboratori');
     amb(p, 'vet', 'passadis');
     const linies = p.do('use', 'porta_laboratori');
     expect(p.room).toBe('passadis');
@@ -220,6 +222,8 @@ describe('Pistes (revisió)', () => {
     const { n, p } = partida();
     escena1(p);
     anar(p, 'infermeria');
+    p.talk('fitxes', 'capitana');
+    p.talk('capitana', 'fi');
     p.talk('fitxes', 'tomas');
     p.talk('tomas', 'fi');
     expect(n.flag('sap_raco')).toBe(false);
@@ -228,13 +232,12 @@ describe('Pistes (revisió)', () => {
     expect(n.flag('sap_raco')).toBe(true);
   });
 
-  it("Escena 5: la llibreta pel muntacàrregues del pont diu que millor des del rebost", () => {
-    const { n, p } = partida();
+  it("Escena 5: l'Iri no puja al pont; la porta diu què toca (logic/obertes.ts)", () => {
+    const { p } = partida();
     escena1(p); escena2(p); escena3(p); escena4(p);
-    amb(p, 'iri', 'pont');
-    const linies = p.use('llibreta', 'munta');
-    expect(linies.map((l) => l.key)).toEqual(['sala.pont.munta.nota']);
-    expect(n.flag('nota_enviada')).toBe(false);
+    amb(p, 'iri', 'passadis');
+    expect(keys(p.do('use', 'escala_amunt'))).toEqual(['obertes.5.iri']);
+    expect(p.room).toBe('passadis');
   });
 
   it("Escena 7: la clau i la mostra que esperen a la safata tenen pista", () => {
@@ -331,19 +334,18 @@ describe('Pistes (revisió)', () => {
     expect(n.getVar('munta_cuina')).toBe('mostra7');
   });
 
-  it("Escena 1: sense haver mirat la vàlvula, el walkie i la pista no envien a trucar", () => {
-    const { n, p } = partida();
+  it("Escena 1: la Vet truca quan l'Iri ha vist la vàlvula i el buit de la clau, no abans", () => {
+    const { p } = partida();
     p.do('pickUp', 'maceta');
     anar(p, 'passadis_baix');
     p.use('maceta', 'porta_maquines');
     anar(p, 'taller');
-    p.do('look', 'tauler');
-    expect(n.flag('silueta_vista')).toBe(true);
-    expect(n.activeHints()).not.toContain('iri_trucada');
+    expect(keys(p.do('look', 'tauler'))).not.toContain('dlg.walkie.trucada.1');
+    expect(p.active).toBe('iri');
     anar(p, 'sala_maquines');
     expect(keys(p.do('talkTo', item('walkie')))).toEqual(['dlg.walkie.sala_maquines_aqui.1']);
-    p.do('look', 'valvula');
-    expect(n.activeHints()[0]).toBe('iri_trucada');
+    expect(keys(p.do('look', 'valvula'))).toContain('dlg.walkie.trucada.1');
+    expect(p.active).toBe('vet');
   });
 
   it("Escena 6: obrir l'escotilla de proa (no només mirar-la) fa sentir els cops de dins", () => {

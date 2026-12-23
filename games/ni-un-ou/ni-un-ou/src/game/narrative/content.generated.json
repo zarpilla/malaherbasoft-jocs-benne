@@ -107,6 +107,7 @@
         "esmorzar_fet": false,
         "falca_desencallada": false,
         "ferran_pis": false,
+        "filtre_obert": false,
         "frontissa1": false,
         "intent_buit": false,
         "iri_al_pal": false,
@@ -128,7 +129,6 @@
         "mentida_dita": false,
         "mentida_triada": false,
         "mostra_trobada": false,
-        "filtre_obert": false,
         "nadia_croissant": false,
         "nadia_decidida": false,
         "nadia_denunciada": false,
@@ -185,6 +185,7 @@
         "tomas_ofes": false,
         "tram_tret": false,
         "trans_esc2": false,
+        "trans_trucada": false,
         "travesser_tret": false,
         "tub_de_veu": false,
         "valvula_tancada": false,
@@ -15497,39 +15498,6 @@
           "pista.iri_palanca.3"
         ]
       },
-      "iri_trucada": {
-        "priority": 5,
-        "when": {
-          "all": [
-            {
-              "var": "escena",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "protagonist": "iri"
-            },
-            {
-              "flag": "silueta_vista"
-            },
-            {
-              "flag": "vet_desperta",
-              "is": false
-            },
-            {
-              "flag": "valvula_vista"
-            }
-          ]
-        },
-        "doneWhen": {
-          "flag": "vet_desperta"
-        },
-        "levels": [
-          "pista.iri_trucada.1",
-          "pista.iri_trucada.2",
-          "pista.iri_trucada.3"
-        ]
-      },
       "vet_travesser": {
         "priority": 5,
         "when": {
@@ -16829,7 +16797,7 @@
           ]
         },
         "levels": [
-          "pista.buscar.1",
+          "pista.buscar_vet.1",
           "pista.buscar_vet.2",
           "pista.buscar_vet.3"
         ],
@@ -21468,8 +21436,15 @@
                 "id": "tomas",
                 "text": "dlg.fitxes.opt.tomas",
                 "if": {
-                  "flag": "revisio_tomas",
-                  "is": false
+                  "all": [
+                    {
+                      "flag": "revisio_tomas",
+                      "is": false
+                    },
+                    {
+                      "flag": "revisio_capitana"
+                    }
+                  ]
                 },
                 "next": "tomas"
               },
@@ -21477,8 +21452,15 @@
                 "id": "nadia",
                 "text": "dlg.fitxes.opt.nadia",
                 "if": {
-                  "flag": "revisio_nadia",
-                  "is": false
+                  "all": [
+                    {
+                      "flag": "revisio_nadia",
+                      "is": false
+                    },
+                    {
+                      "flag": "revisio_tomas"
+                    }
+                  ]
                 },
                 "next": "nadia"
               },
@@ -21486,8 +21468,15 @@
                 "id": "marcel",
                 "text": "dlg.fitxes.opt.marcel",
                 "if": {
-                  "flag": "revisio_marcel",
-                  "is": false
+                  "all": [
+                    {
+                      "flag": "revisio_marcel",
+                      "is": false
+                    },
+                    {
+                      "flag": "revisio_nadia"
+                    }
+                  ]
                 },
                 "next": "marcel"
               },
@@ -25802,6 +25791,10 @@
               {
                 "who": "tomas",
                 "text": "dlg.tomas.esc6.2"
+              },
+              {
+                "who": "tomas",
+                "text": "dlg.tomas.esc6.3"
               }
             ],
             "effects": [
@@ -26248,6 +26241,25 @@
                 }
               },
               {
+                "who": "player",
+                "text": "dlg.tub.esc6.16",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "cops_sentits",
+                      "is": false
+                    },
+                    {
+                      "flag": "entrepa_robat"
+                    },
+                    {
+                      "flag": "cops_marcel",
+                      "is": false
+                    }
+                  ]
+                }
+              },
+              {
                 "who": "iri",
                 "text": "dlg.tub.esc6.2",
                 "if": {
@@ -26261,6 +26273,10 @@
                     },
                     {
                       "flag": "cops_marcel",
+                      "is": false
+                    },
+                    {
+                      "flag": "entrepa_robat",
                       "is": false
                     }
                   ]
@@ -26281,6 +26297,54 @@
                     {
                       "flag": "cops_marcel",
                       "is": false
+                    },
+                    {
+                      "flag": "entrepa_robat",
+                      "is": false
+                    }
+                  ]
+                }
+              },
+              {
+                "who": "iri",
+                "text": "dlg.tub.esc6.17",
+                "if": {
+                  "all": [
+                    {
+                      "protagonist": "vet"
+                    },
+                    {
+                      "flag": "cops_sentits",
+                      "is": false
+                    },
+                    {
+                      "flag": "cops_marcel",
+                      "is": false
+                    },
+                    {
+                      "flag": "entrepa_robat"
+                    }
+                  ]
+                }
+              },
+              {
+                "who": "vet",
+                "text": "dlg.tub.esc6.18",
+                "if": {
+                  "all": [
+                    {
+                      "protagonist": "iri"
+                    },
+                    {
+                      "flag": "cops_sentits",
+                      "is": false
+                    },
+                    {
+                      "flag": "cops_marcel",
+                      "is": false
+                    },
+                    {
+                      "flag": "entrepa_robat"
                     }
                   ]
                 }
@@ -26712,31 +26776,6 @@
                   "is": false
                 },
                 {
-                  "flag": "silueta_vista"
-                },
-                {
-                  "flag": "valvula_vista"
-                }
-              ]
-            },
-            "node": "trucada"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "var": "escena",
-                  "op": "==",
-                  "value": 1
-                },
-                {
-                  "protagonist": "iri"
-                },
-                {
-                  "flag": "vet_desperta",
-                  "is": false
-                },
-                {
                   "flag": "valvula_vista"
                 }
               ]
@@ -26965,69 +27004,6 @@
           }
         ],
         "nodes": {
-          "trucada": {
-            "lines": [
-              {
-                "who": "player",
-                "text": "dlg.walkie.trucada.1"
-              },
-              {
-                "who": "vet",
-                "text": "dlg.walkie.trucada.2"
-              },
-              {
-                "who": "iri",
-                "text": "dlg.walkie.trucada.3"
-              },
-              {
-                "who": "vet",
-                "text": "dlg.walkie.trucada.4"
-              },
-              {
-                "who": "iri",
-                "text": "dlg.walkie.trucada.5"
-              },
-              {
-                "who": "iri",
-                "text": "dlg.walkie.trucada.6"
-              },
-              {
-                "who": "vet",
-                "text": "dlg.walkie.trucada.7"
-              },
-              {
-                "who": "narrator",
-                "text": "dlg.walkie.trucada.8"
-              },
-              {
-                "who": "iri",
-                "text": "dlg.walkie.trucada.9"
-              },
-              {
-                "who": "iri",
-                "text": "dlg.walkie.trucada.10"
-              },
-              {
-                "who": "vet",
-                "text": "dlg.walkie.trucada.11"
-              },
-              {
-                "who": "iri",
-                "text": "dlg.walkie.trucada.12"
-              }
-            ],
-            "effects": [
-              {
-                "setFlag": "vet_desperta"
-              },
-              {
-                "event": "protagonista",
-                "args": {
-                  "id": "vet"
-                }
-              }
-            ]
-          },
           "aviat": {
             "lines": [
               {
@@ -28227,12 +28203,12 @@
   },
   "locales": {
     "ca": {
-      "dlg.walkie.trucada.1": "Canal 9. El de la infermeria. Si hi ha metgessa, hi ha d'haver algú despert.",
-      "dlg.walkie.trucada.2": "Hola? Soc la metgessa nova. Si algú sagna, digues on. Si no, deixa'm dormir.",
-      "dlg.walkie.trucada.3": "No sagna ningú. S'enfonsa una mica el vaixell.",
-      "dlg.walkie.trucada.4": "Una mica com?",
-      "dlg.walkie.trucada.5": "Necessito una barra de metall. D'un pam i mig, com a mínim.",
-      "dlg.walkie.trucada.6": "I no ho diguis pel 6. Si ho sent la Capitana, vindrà a veure-ho, i hi ha coses que no ha de veure.",
+      "dlg.walkie.trucada.1": "Hola? Hi ha algú despert? Soc la metgessa nova. Se m'acaba de caure mitja infermeria del prestatge.",
+      "dlg.walkie.trucada.2": "Els vaixells fan pendent, de nit?",
+      "dlg.walkie.trucada.3": "Aquest, no. Soc l'Iri, la maquinista. Entra aigua a popa.",
+      "dlg.walkie.trucada.4": "Ens enfonsem?",
+      "dlg.walkie.trucada.5": "Una mica. Algú s'ha endut la clau de vàlvules, i sense clau no la puc tancar.",
+      "dlg.walkie.trucada.6": "Aviso la Capitana pel 6?",
       "dlg.walkie.trucada.7": "Quines coses?",
       "dlg.walkie.trucada.8": "Damunt del col·lector, en Diu obre un ull i el torna a tancar.",
       "dlg.walkie.trucada.9": "Coses.",
@@ -28277,8 +28253,8 @@
       "dlg.walkie.res.1": "Pel walkie no. Ens escolten.",
       "dlg.tub.lluny.1": "No contesta. No deu ser a prop de cap boca del tub.",
       "dlg.tub.esc6.1": "On pot ser, la Juana?",
-      "dlg.tub.esc6.2": "Pregunta. Algú haurà sentit alguna cosa. En aquest vaixell, tothom sent coses.",
-      "dlg.tub.esc6.3": "Pregunta. Algú haurà sentit alguna cosa. En aquest vaixell, tothom sent coses.",
+      "dlg.tub.esc6.2": "Pregunta a en Tomàs. Si algú no ha sopat, ell ho sap.",
+      "dlg.tub.esc6.3": "Ara pregunto a en Tomàs. Tu, mira a baix: hi ha racons que jo ni sé que existeixen.",
       "dlg.tub.esc6.4": "A proa, a la caixa de cadenes, hi ha un cadenat nou. I cops a dins.",
       "dlg.tub.esc6.5": "La cisalla és al taller. Però en Bastida és a popa. Si la sent, vindrà.",
       "dlg.tub.esc7.1": "La tenim. La Mostra 7. Ara, a la infermeria, que la vegi la Juana.",
@@ -28805,7 +28781,7 @@
       "dlg.quadern.llegir.27": "Encara no hi ha res apuntat.",
       "dlg.bastida.torna9.1": "Doctora.",
       "dlg.walkie.esc1_vet.5": "I la barra?",
-      "dlg.walkie.esc1_vet.6": "La busco. A la infermeria tot és de plàstic, menys la llitera.",
+      "dlg.walkie.esc1_vet.6": "Ara la desmunto. Una llitera no es desmunta sola.",
       "dlg.walkie.esc3.4": "Iri? Ja tenim ràdio?",
       "dlg.bastida1.arriba.1": "He sentit la bomba.",
       "dlg.bastida1.arriba.2": "Mira la vàlvula. Mira l'Iri.",
@@ -28879,7 +28855,7 @@
       "dlg.quadern.llegir.28": "L'antena del satèl·lit, desorientada. Al pal, de nit, no s'hi puja.",
       "dlg.nadia.ultima.9": "El llibre a terra. La llanterna encesa. La Juana no descansa.",
       "dlg.nadia.ultima.10": "On? D'aquest vaixell, jo només conec la infermeria i la cuina.",
-      "dlg.nadia.ultima.11": "Per tot arreu. Pregunta a tothom: aquí tothom sent coses. Al passadís hi ha el plànol d'emergència.",
+      "dlg.nadia.ultima.11": "Comença per la cuina: en Tomàs sap qui ha sopat i qui no. Jo miro a baix.",
       "dlg.nadia.ultima.12": "I ens parlem pel tub. El walkie, només per dir mentides.",
       "dlg.tub.esc6.8": "En Bastida diu que deu ser a popa, que li agrada el vent. Però quan la Juana vol estar sola, va a proa.",
       "dlg.tub.esc6.9": "El Marcel diu que aquesta tarda va sentir cops a proa.",
@@ -28916,6 +28892,15 @@
       "dlg.bastida1.arriba.14": "Quan la sentina està buida, l'Iri torna a connectar el sensor. Calla, com ha de fer.",
       "dlg.reunio.confessio.44": "Hi pujo primer, Iri. L'antena, la desbloquejo jo.",
       "dlg.walkie.esc2.9": "En Tomàs diu que, quan la Juana vol estar sola, va on hi ha sol i no hi ha gent.",
+      "dlg.walkie.trucada.0": "El walkie de l'Iri xiula. Canal 9, el de la infermeria.",
+      "dlg.walkie.trucada.13": "Necessito una barra de metall. D'un pam i mig, com a mínim. Aquí baix, tot el que és llarg és cargolat a la paret.",
+      "dlg.walkie.trucada.14": "A la infermeria tot és de plàstic. Menys la llitera.",
+      "dlg.walkie.trucada.15": "Doncs la llitera.",
+      "dlg.walkie.trucada.16": "No. Si ve la Capitana, vindrà tothom. I aquí baix hi ha coses que no ha de veure.",
+      "dlg.tomas.esc6.3": "I fa una estona, el Marcel ha baixat al pallol amb una llauna de sardines. A aquestes hores.",
+      "dlg.tub.esc6.16": "I el Marcel ha baixat al pallol amb una llauna de sardines, fa una estona.",
+      "dlg.tub.esc6.17": "El Marcel. Hi baixo jo, al pallol.",
+      "dlg.tub.esc6.18": "El Marcel, Iri. Al pallol.",
       "final.1": "Galway. Dues setmanes després, a primera hora del matí.",
       "final.2": "A la terrassa d'un bar del port. Davant, al moll, l'Arenga espera que li posin un volant nou a la vàlvula de popa.",
       "final.3": "Ho hem aconseguit?",
@@ -29111,6 +29096,14 @@
       "munta.recull.mapa": "Agafo el plànol de la safata.",
       "munta.retorna.mapa": "Abans, el muntacàrregues torna amb el plànol, que encara hi era.",
       "donar.dona.mapa": "Té: el plànol.",
+      "obertes.3.iri": "Ara no. En Bastida no s'estarà tota l'estona a la infermeria: el cable, i de pressa.",
+      "obertes.4.iri": "Ara no. Primer, la Juana: el seu portàtil, i on s'ha ficat.",
+      "obertes.5.iri": "Ara no. Primer, fer saber a la Vet que ens escolten. I sense walkie.",
+      "obertes.6.iri": "Ara no. Allà la Juana no hi és. Algú l'haurà vista, o l'haurà sentida.",
+      "obertes.6.vet": "Ara no. Primer, la Juana. Algú de bord ha de saber alguna cosa.",
+      "obertes.7.iri": "Ara no. La mostra és al dipòsit 2, i algú ja ha provat d'entrar-hi.",
+      "obertes.7.vet": "Ara no. La Juana no es mou de la infermeria, i jo no me n'allunyo gaire.",
+      "obertes.8.vet": "Ara no. Falten cinc hores: que la Capitana reuneixi tothom.",
       "ui.verb.give": "Dona",
       "ui.verb.give.prep": "a",
       "ui.verb.pickUp": "Agafa",
@@ -29414,9 +29407,6 @@
       "pista.iri_palanca.1": "Sense volant, la vàlvula necessita una palanca. El taller és ple d'eines.",
       "pista.iri_palanca.2": "Mira el tauler d'eines del taller.",
       "pista.iri_palanca.3": "Ves al taller (des de la sala de màquines) i mira el tauler d'eines.",
-      "pista.iri_trucada.1": "Algú ha d'estar despert. Algú que no sigui la Capitana.",
-      "pista.iri_trucada.2": "El walkie. El canal 9 és el de la infermeria: hi ha una metgessa nova.",
-      "pista.iri_trucada.3": "Parla amb el walkie (és a l'inventari) per trucar a la metgessa.",
       "pista.vet_travesser.1": "Símptomes: una maquinista que necessita una barra de metall. Tractament: buscar acer.",
       "pista.vet_travesser.2": "A la infermeria tot és de plàstic. Menys la llitera de rescat.",
       "pista.vet_travesser.3": "Agafa la llitera de rescat: en trauràs un travesser.",
@@ -29522,9 +29512,9 @@
       "pista.vet_nadia.1": "La Nadia. Ara toca decidir.",
       "pista.vet_nadia.2": "Parla amb la Nadia.",
       "pista.vet_nadia.3": "Parla amb la Nadia.",
-      "pista.buscar.1": "On pot ser la Juana? Algú haurà sentit alguna cosa.",
-      "pista.buscar.2": "El Marcel és al pallol. I a proa, on no hi passa ningú?",
-      "pista.buscar.3": "Mira l'escotilla de la caixa de cadenes, a la coberta de proa.",
+      "pista.buscar.1": "On pot ser la Juana? Algú l'haurà vista, o haurà sentit alguna cosa.",
+      "pista.buscar.2": "Aquí baix, al pallol, hi ha el Marcel. I la Vet pot preguntar a en Tomàs.",
+      "pista.buscar.3": "Ves al pallol i parla amb el Marcel.",
       "pista.buscar_proa.1": "El Marcel ha sentit cops a proa aquesta tarda.",
       "pista.buscar_proa.2": "A la coberta de proa hi ha l'escotilla de la caixa de cadenes.",
       "pista.buscar_proa.3": "Mira l'escotilla de la caixa de cadenes, a la coberta de proa.",
@@ -29629,14 +29619,15 @@
       "pista.iri_maceta.1": "Tens la maceta. La falca de baix, un cop i va.",
       "pista.iri_maceta.2": "La porta de la sala de màquines és al passadís de baix.",
       "pista.iri_maceta.3": "Fes servir la maceta amb la porta de la sala de màquines.",
-      "pista.buscar_vet.2": "La Capitana és a la cabina; en Tomàs, a la cuina; en Bastida, a popa. Pregunta. I el que sàpigues, digues-ho a l'Iri pel tub.",
-      "pista.buscar_vet.3": "A proa hi ha d'anar l'Iri: a tu, en Bastida et veuria. Canvia a l'Iri i que miri l'escotilla de la caixa de cadenes.",
+      "pista.buscar_vet.2": "En Tomàs és aquí, a la cuina. Pregunta-li, i el que et digui, digues-ho a l'Iri pel tub.",
+      "pista.buscar_vet.3": "Parla amb en Tomàs. Després, pel tub, que l'Iri vagi a veure el Marcel al pallol.",
       "pista.buscar_proa_vet.1": "Símptomes: cops a proa, aquesta tarda. Ho diu el Marcel.",
       "pista.buscar_proa_vet.2": "A proa, si en Bastida em veu, sabrà on busquem. Que hi vagi l'Iri: digues-l'hi pel tub.",
       "pista.buscar_proa_vet.3": "Canvia a l'Iri: que miri l'escotilla de la caixa de cadenes, a la coberta de proa.",
       "pista.mostra_vet.1": "Diagnòstic: el registre és obert. La mostra, a l'altra banda.",
       "pista.mostra_vet.2": "El dipòsit 2 és cosa de l'Iri. Ella hi pot entrar.",
       "pista.mostra_vet.3": "Canvia a l'Iri: que entri al dipòsit 2 i obri la carcassa del filtre.",
+      "pista.buscar_vet.1": "On pot ser la Juana? En Tomàs sap qui ha sopat i qui no.",
       "sala.camarot_iri.porta.1": "La porta del camarot. Entreoberta. Aquest gat sap obrir portes, però no sap tancar-les.",
       "sala.camarot_iri.porta.nom": "la porta",
       "sala.camarot_iri.carregador.1": "El cable del carregador. Mossegat de punta a punta. Té la forma exacta de les dents d'en Diu.",
@@ -30327,9 +30318,9 @@
       "sala.passadis.planol.7": "Quaranta metres de vaixell. I em cal un plànol.",
       "sala.passadis.planol.8": "No el necessito. Me'l sé de memòria.",
       "sala.passadis.planol.9": "Ara no tinc temps ni de perdre'm.",
-      "sala.passadis.esc6.1": "Cinc llocs on mirar, i jo encara confonc babord amb estribord.",
+      "sala.passadis.esc6.1": "Quaranta metres de vaixell, i jo encara confonc babord amb estribord.",
       "sala.passadis.esc6.2": "Aquell plànol de la paret m'aniria bé.",
-      "sala.passadis.esc6.3": "Ara cal mirar per tot el vaixell. La Vet, amb el plànol de la paret, ho faria més de pressa.",
+      "sala.passadis.esc6.3": "La Vet és nova. Amb el plànol de la paret, no es perdria.",
       "sala.laboratori.nota.3": "«Si no torno.» I no ha tornat.",
       "sala.laboratori.nota.4": "El portàtil té contrasenya. La Juana li va dir a la Vet que és el nom de la seva mare.",
       "sala.pont.terminal.26": "Les dades poden esperar. La Juana, no.",

@@ -19,31 +19,6 @@
             "is": false
           },
           {
-            "flag": "silueta_vista"
-          },
-          {
-            "flag": "valvula_vista"
-          }
-        ]
-      },
-      "node": "trucada"
-    },
-    {
-      "if": {
-        "all": [
-          {
-            "var": "escena",
-            "op": "==",
-            "value": 1
-          },
-          {
-            "protagonist": "iri"
-          },
-          {
-            "flag": "vet_desperta",
-            "is": false
-          },
-          {
             "flag": "valvula_vista"
           }
         ]
@@ -272,69 +247,6 @@
     }
   ],
   "nodes": {
-    "trucada": {
-      "lines": [
-        {
-          "who": "player",
-          "text": "dlg.walkie.trucada.1"
-        },
-        {
-          "who": "vet",
-          "text": "dlg.walkie.trucada.2"
-        },
-        {
-          "who": "iri",
-          "text": "dlg.walkie.trucada.3"
-        },
-        {
-          "who": "vet",
-          "text": "dlg.walkie.trucada.4"
-        },
-        {
-          "who": "iri",
-          "text": "dlg.walkie.trucada.5"
-        },
-        {
-          "who": "iri",
-          "text": "dlg.walkie.trucada.6"
-        },
-        {
-          "who": "vet",
-          "text": "dlg.walkie.trucada.7"
-        },
-        {
-          "who": "narrator",
-          "text": "dlg.walkie.trucada.8"
-        },
-        {
-          "who": "iri",
-          "text": "dlg.walkie.trucada.9"
-        },
-        {
-          "who": "iri",
-          "text": "dlg.walkie.trucada.10"
-        },
-        {
-          "who": "vet",
-          "text": "dlg.walkie.trucada.11"
-        },
-        {
-          "who": "iri",
-          "text": "dlg.walkie.trucada.12"
-        }
-      ],
-      "effects": [
-        {
-          "setFlag": "vet_desperta"
-        },
-        {
-          "event": "protagonista",
-          "args": {
-            "id": "vet"
-          }
-        }
-      ]
-    },
     "aviat": {
       "lines": [
         {

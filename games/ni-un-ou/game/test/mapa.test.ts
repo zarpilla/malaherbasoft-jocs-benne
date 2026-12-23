@@ -61,10 +61,10 @@ describe('El plànol', () => {
 
   it("Escena 6: cadascuna va a les seves sales (guio.md, «Regles del món · 9»)", () => {
     const { n, p } = finsEscena6();
-    amb(p, 'iri', 'laboratori');
+    amb(p, 'iri', 'pallol');
     amb(p, 'vet', 'passadis');
     const vet = accessibles(n);
-    // On és l'Iri, no: no les han de veure juntes (logic/separades.ts).
+    // El laboratori, a l'Escena 6, no hi té res a fer (logic/obertes.ts).
     expect(vet.has('laboratori')).toBe(false);
     for (const s of ['coberta_popa', 'cabina_capitana', 'menjador', 'cuina', 'infermeria']) expect(vet.has(s), s).toBe(true);
     // El pont, la coberta de baix i, a l'Escena 6, la proa són de l'Iri.
@@ -79,12 +79,17 @@ describe('El plànol', () => {
 
     amb(p, 'iri', 'passadis');
     const iri = accessibles(n);
-    for (const s of ['coberta_proa', 'pallol', 'taller', 'sala_bombes', 'pont', 'sala_radio', 'camarot_iri', 'rebost', 'sala_maquines', 'laboratori']) {
+    for (const s of ['coberta_proa', 'pallol', 'taller', 'sala_maquines']) {
       expect(iri.has(s), s).toBe(true);
     }
     for (const s of ['menjador', 'cuina', 'coberta_popa', 'cabina_capitana', 'infermeria', 'caixa_cadenes', 'diposit2', 'pal']) {
       expect(iri.has(s), s).toBe(false);
     }
+    // Les sales on ara no hi ha res a fer, tancades amb una frase que diu què toca (logic/obertes.ts).
+    for (const s of ['sala_bombes', 'pont', 'sala_radio', 'camarot_iri', 'rebost', 'laboratori']) {
+      expect(iri.has(s), s).toBe(false);
+    }
+    expect(viatge(n, 'pont').linies).toEqual([{ who: 'player', text: 'obertes.6.iri' }]);
     expect(viatge(n, 'caixa_cadenes').sala).toBeNull();
     expect(viatge(n, 'cuina').linies).toEqual([{ who: 'player', text: 'sala.passadis.porta_menjador.5' }]);
     expect(viatge(n, 'infermeria').linies).toEqual([{ who: 'player', text: 'sala.passadis.porta_infermeria.6' }]);

@@ -250,39 +250,6 @@
       "pista.iri_palanca.3"
     ]
   },
-  "iri_trucada": {
-    "priority": 5,
-    "when": {
-      "all": [
-        {
-          "var": "escena",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "protagonist": "iri"
-        },
-        {
-          "flag": "silueta_vista"
-        },
-        {
-          "flag": "vet_desperta",
-          "is": false
-        },
-        {
-          "flag": "valvula_vista"
-        }
-      ]
-    },
-    "doneWhen": {
-      "flag": "vet_desperta"
-    },
-    "levels": [
-      "pista.iri_trucada.1",
-      "pista.iri_trucada.2",
-      "pista.iri_trucada.3"
-    ]
-  },
   "vet_travesser": {
     "priority": 5,
     "when": {
@@ -1582,7 +1549,7 @@
       ]
     },
     "levels": [
-      "pista.buscar.1",
+      "pista.buscar_vet.1",
       "pista.buscar_vet.2",
       "pista.buscar_vet.3"
     ],
