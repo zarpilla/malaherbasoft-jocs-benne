@@ -107,7 +107,7 @@ guardacostes **coastguard cutter**, aigües de Valmark **Valmark waters**.
 | la falca de baix de la porta | **the bottom dog of the door** (the wedge clip of a watertight door) |
 | la vàlvula de presa de mar, el volant | **the seacock**, **the handwheel** |
 | la clau de vàlvules | **the valve key** |
-| el quadre de la bomba, la brida | **the pump panel**, **the cable tie** |
+| el quadre de la bomba, la brida | **the pump panel**, **the lashing** (not "cable tie": it holds a knot) |
 | la vàlvula de tres vies: BORDA / SEPARADOR | **the three-way valve: OVERBOARD / SEPARATOR** |
 | el separador d'aigües oleoses | **the oily-water separator** |
 | el sensor de sentina, el repetidor d'alarmes | **the bilge sensor**, **the alarm repeater** |
