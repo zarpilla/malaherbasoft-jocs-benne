@@ -681,7 +681,7 @@ I es fan el compte del que saben, perquè el jugador surti de l'escena sabent qu
 > IRI: El llibre a terra. La llanterna encesa. La Juana no descansa.
 > IRI: La busquem. Ara.
 > VET: On? D'aquest vaixell, jo només conec la infermeria i la cuina.
-> IRI: Comença per la cuina: en Tomàs sap qui ha sopat i qui no. Jo miro a baix.
+> IRI: Comença per en Tomàs: ja deu haver tornat a pastar, i sap qui ha sopat i qui no. Jo miro a baix.
 > IRI: I ens parlem pel tub. El walkie, només per dir mentides.
 
 ### Escena 6 — On és la Juana (les dues, exploració)
@@ -1361,7 +1361,7 @@ sincronies no canvien.
 |---|---|---|
 | 1 | **Truca la Vet** (Escena 1). | Quan l'Iri ha vist la vàlvula oberta i el buit de la clau al tauler, el walkie xiula: és la metgessa nova, que s'ha despertat perquè mitja infermeria li ha caigut del prestatge («Els vaixells fan pendent, de nit?»). L'Iri li explica l'aigua i la clau que falta, i la barra surt de la Vet («A la infermeria tot és de plàstic. Menys la llitera.»). «Aviso la Capitana pel 6?» porta al «Coses» d'en Diu. Es fa sola (`logic/escenes.ts`, transició `trucada`): l'Iri ja no ha de trucar a ningú, i la cisalla del quadre es pot fer abans o després. |
 | 2 | **Les revisions, en ordre** (Escena 2). | Les fitxes només ofereixen el següent: la Capitana, en Tomàs, la Nadia i el Marcel. Les mateixes converses, sense menú de quatre. |
-| 3 | **La cerca, encadenada** (Escena 6). | El tub ja no diu «Per tot arreu. Pregunta a tothom»: «Comença per la cuina: en Tomàs sap qui ha sopat i qui no.» En Tomàs, a més de l'entrepà robat, ha vist el Marcel baixant al pallol amb una llauna de sardines; el Marcel ha sentit cops a proa i al pallol falta un cadenat; a proa, el cadenat demana la cisalla; i la cisalla, que en Bastida no la senti. El tub i les pistes segueixen el mateix fil. En Bastida a popa continua sent la pista a l'inrevés, opcional. |
+| 3 | **La cerca, encadenada** (Escena 6). | El tub ja no diu «Per tot arreu. Pregunta a tothom»: «Comença per en Tomàs: ja deu haver tornat a pastar, i sap qui ha sopat i qui no.» En Tomàs, a més de l'entrepà robat, ha vist el Marcel baixant al pallol amb una llauna de sardines; el Marcel ha sentit cops a proa i al pallol falta un cadenat; a proa, el cadenat demana la cisalla; i la cisalla, que en Bastida no la senti. El tub i les pistes segueixen el mateix fil. En Bastida a popa continua sent la pista a l'inrevés, opcional. |
 | 4 | **Les sales de cada escena** (escenes 3–8). | La protagonista que juga només pot anar on hi ha alguna cosa a fer, i a les sales de pas per arribar-hi. A la resta, la porta la para amb una frase que diu què toca (`obertes.<escena>.<qui>`: «Ara no. Allà la Juana no hi és. Algú l'haurà vista, o l'haurà sentida.»). L'Iri passa de 11–13 sales a 5–6; la Vet, de 7–9 a 4–6. El plànol també ho respecta (és caminar). |
 
 **Les sales obertes** (`logic/obertes.ts`):

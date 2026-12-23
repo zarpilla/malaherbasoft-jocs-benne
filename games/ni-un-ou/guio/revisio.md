@@ -429,7 +429,7 @@ EN ENTRAR
     • * (una vegada) — si juga vet i escena = 1
         NARRADOR: La cuina, buida a aquesta hora. Només hi treballa el forn, amb el pa de l'esmorzar. El muntacàrregues és a la paret del fons.
     • * (una vegada) — si juga vet i escena = 5
-        JUGADORA: En Tomàs se n'ha anat a dormir. El torn de cuina és meu: rentar, eixugar i desar. Glamur.
+        JUGADORA: En Tomàs ha anat a fer una becaina abans de pastar. El torn de cuina és meu: rentar, eixugar i desar. Glamur.
 
 DECORAT armari_obert — es veu si escena = 5 i vet_amagada i NO nadia_decidida
 DECORAT cambra_oberta — es veu si escena = 5 i vet_amagada i NO nadia_decidida
@@ -1138,11 +1138,11 @@ BOMBONA «la bombona»
 ```
 EN ENTRAR
     • * — si escena = 6 i NO planol_vist i NO mapa_agafat i juga vet
-        JUGADORA: Cinc llocs on mirar, i jo encara confonc babord amb estribord.
+        JUGADORA: Quaranta metres de vaixell, i jo encara confonc babord amb estribord.
         JUGADORA: Aquell plànol de la paret m'aniria bé.
         ⇒ +planol_vist
     • * — si escena = 6 i NO planol_vist i NO mapa_agafat i juga iri
-        JUGADORA: Ara cal mirar per tot el vaixell. La Vet, amb el plànol de la paret, ho faria més de pressa.
+        JUGADORA: La Vet és nova. Amb el plànol de la paret, no es perdria.
         ⇒ +planol_vist
 
 DECORAT ulls_dia — es veu si escena = 2 o escena = 3
@@ -2071,7 +2071,7 @@ PANELL «el panell»
         JUGADORA: El panell de la ràdio. Algú l'ha obert i tancat fa poc: els cargols tenen la pintura saltada.
     • open/use/pull — si (escena = 3 i sync_radio) i NO panell_obert i NO soroll_fet
         [SO: panell] JUGADORA: Els cargols, fora. La xapa grinyola.
-        NARRADOR: Per terra, de l'infermeria de sota, pugen les veus d'en Bastida i de la Vet.
+        NARRADOR: Per terra, de la infermeria de sota, pugen les veus d'en Bastida i de la Vet.
         ERNEST BASTIDA: Sents això?
         VET: És el motor. Sempre fa això.
         ERNEST BASTIDA: El motor no fa aquest soroll.
@@ -2678,9 +2678,9 @@ COMENÇA A: tria
 [tria]
     JUGADORA: Revisió d'inici de campanya. Qui ve ara?
     ▸ La Capitana. ⟨si NO revisio_capitana⟩ → capitana
-    ▸ En Tomàs, el cuiner. ⟨si NO revisio_tomas⟩ → tomas
-    ▸ La Nadia, la periodista. ⟨si NO revisio_nadia⟩ → nadia
-    ▸ El Marcel, el mariner. ⟨si NO revisio_marcel⟩ → marcel
+    ▸ En Tomàs, el cuiner. ⟨si NO revisio_tomas i revisio_capitana⟩ → tomas
+    ▸ La Nadia, la periodista. ⟨si NO revisio_nadia i revisio_tomas⟩ → nadia
+    ▸ El Marcel, el mariner. ⟨si NO revisio_marcel i revisio_nadia⟩ → marcel
     ▸ En Bastida, el contramestre. → bastida
     ▸ La Juana, la biòloga. ⟨si NO juana_explica⟩ → juana
     ▸ Ningú, de moment. → (es queda) · FI
@@ -2998,7 +2998,7 @@ COMENÇA A: revisio (si escena = 2 i pacient = "nadia") · pillada (si escena = 
     IRI: El llibre a terra. La llanterna encesa. La Juana no descansa.
     IRI: La busquem. Ara.
     VET: On? D'aquest vaixell, jo només conec la infermeria i la cuina.
-    IRI: Per tot arreu. Pregunta a tothom: aquí tothom sent coses. Al passadís hi ha el plànol d'emergència.
+    IRI: Comença per en Tomàs: ja deu haver tornat a pastar, i sap qui ha sopat i qui no. Jo miro a baix.
     IRI: I ens parlem pel tub. El walkie, només per dir mentides.
     TÍTOL: Onze de la nit.
     ⇒ +tub_de_veu, escena := 6, esdeveniment situar
@@ -3160,7 +3160,7 @@ COMENÇA A: trucada
     RUT: S'acaba de comprar un pis. A primera línia de mar.
     IRI: Amb el sou de Mar Obert?
     RUT: Amb el sou de Mar Obert no et compres ni l'aparcament.
-    NARRADOR: La revisió s'ha acabat i en Bastida ja és fora. La Vet ho ha sentit tot pel walkie.
+    NARRADOR: La revisió s'ha acabat i en Bastida ha sortit de la infermeria. La Vet ho ha sentit tot pel walkie.
     VET: Per això soc aquí. El Ferran feia vint anys que navegava amb vosaltres. Us coneixia a tots. Hauria vist coses.
     VET: Algú li va pagar perquè plegués, comptant que a dos dies de salpar Mar Obert només trobaria algú que no sap on és la proa.
     VET: I aquesta soc jo.
@@ -3413,6 +3413,7 @@ COMENÇA A: revisio (si escena = 2 i pacient = "tomas") · cuina2 (si escena = 2
 [esc6]
     TOMÀS: Algú m'ha robat un entrepà de truita de la safata del berenar.
     TOMÀS: Si és la Juana, l'hi perdono.
+    TOMÀS: I fa una estona, el Marcel ha baixat al pallol amb una llauna de sardines. A aquestes hores.
     ⇒ +entrepa_robat
 
 [esc7]
@@ -3478,15 +3479,18 @@ COMENÇA A: lluny (si juga iri i no (vet a pont/sala_maquines/cuina/infermeria/m
     JUGADORA: El Marcel diu que aquesta tarda va sentir cops a proa. ⟨si NO cops_sentits i cops_marcel⟩
     JUGADORA: I al pallol falta un cadenat. ⟨si NO cops_sentits i cadenat_falta⟩
     JUGADORA: A en Tomàs li han robat un entrepà de truita. Algú alimenta algú que no pot venir a sopar. ⟨si NO cops_sentits i entrepa_robat⟩
-    IRI: Pregunta. Algú haurà sentit alguna cosa. En aquest vaixell, tothom sent coses. ⟨si juga vet i NO cops_sentits i NO cops_marcel⟩
-    VET: Pregunta. Algú haurà sentit alguna cosa. En aquest vaixell, tothom sent coses. ⟨si juga iri i NO cops_sentits i NO cops_marcel⟩
+    JUGADORA: I el Marcel ha baixat al pallol amb una llauna de sardines, fa una estona. ⟨si NO cops_sentits i entrepa_robat i NO cops_marcel⟩
+    IRI: Pregunta a en Tomàs. Si algú no ha sopat, ell ho sap. ⟨si juga vet i NO cops_sentits i NO cops_marcel i NO entrepa_robat⟩
+    VET: Ara pregunto a en Tomàs. Tu, mira a baix: hi ha racons que jo ni sé que existeixen. ⟨si juga iri i NO cops_sentits i NO cops_marcel i NO entrepa_robat⟩
+    IRI: El Marcel. Hi baixo jo, al pallol. ⟨si juga vet i NO cops_sentits i NO cops_marcel i entrepa_robat⟩
+    VET: El Marcel, Iri. Al pallol. ⟨si juga iri i NO cops_sentits i NO cops_marcel i entrepa_robat⟩
     IRI: Cops a proa. On no hi passa ningú. Hi pujo jo a mirar. ⟨si juga vet i NO cops_sentits i cops_marcel⟩
     VET: Cops a proa. On no hi passa ningú. Ves-hi a mirar, Iri. ⟨si juga iri i NO cops_sentits i cops_marcel⟩
     JUGADORA: A proa, a la caixa de cadenes, hi ha un cadenat nou. I cops a dins. ⟨si cops_sentits i NO cadenat_tallat⟩
-    IRI: La cisalla és al taller. Però en Bastida és a popa. Si la sent, vindrà. ⟨si cops_sentits i NO cadenat_tallat i NO bastida_baixa i NO nus_lico⟩
+    IRI: Per al cadenat, la cisalla del taller. Però en Bastida és a popa. Si la sent, vindrà. ⟨si cops_sentits i NO cadenat_tallat i NO bastida_baixa i NO nus_lico⟩
     VET: Doncs que no la senti. L'entretinc jo. ⟨si cops_sentits i NO cadenat_tallat i NO bastida_baixa i NO nus_lico⟩
     VET: En Bastida m'està ensenyant el nus. A poc a poc. Ara, Iri: la cisalla. ⟨si cops_sentits i NO cadenat_tallat i nus_lico i NO bastida_baixa⟩
-    IRI: La cisalla és al taller. I en Bastida ara és a la sala de bombes, buscant soroll: no ens sentirà. ⟨si cops_sentits i NO cadenat_tallat i bastida_baixa⟩
+    IRI: Per al cadenat, la cisalla del taller. I en Bastida ara és a la sala de bombes, buscant soroll: no ens sentirà. ⟨si cops_sentits i NO cadenat_tallat i bastida_baixa⟩
     JUGADORA: Ja la tenim. Ara, a la infermeria. ⟨si cadenat_tallat⟩
 
 [esc7]
@@ -3543,22 +3547,7 @@ COMENÇA A: tria
 ## Diàleg `walkie` amb Vet
 
 ```
-COMENÇA A: trucada (si escena = 1 i juga iri i NO vet_desperta i silueta_vista i valvula_vista) · taller (si escena = 1 i juga iri i NO vet_desperta i valvula_vista) · sala_maquines_aqui (si escena = 1 i juga iri i NO vet_desperta i silueta_vista i a sala_maquines) · sala_maquines (si escena = 1 i juga iri i NO vet_desperta i silueta_vista) · aviat (si escena = 1 i juga iri i NO vet_desperta) · esc1_vet (si escena = 1 i juga vet) · esc1_iri (si escena = 1) · esc2 (si escena = 2) · esc3 (si escena = 3) · fitxa (si escena = 4 i postal_vista i NO sap_pilar) · esc4 (si escena = 4) · mentida (si escena = 5 i juga iri i mentida_triada i NO mentida_dita) · esc5_vet (si escena = 5 i juga vet i NO nota_llegida) · escolten (si escena = 5 i NO pla_fet) · esc5 (si escena = 5) · codi (si escena = 7 i no (ha vist walkie.codi)) · res
-
-[trucada]
-    JUGADORA: Canal 9. El de la infermeria. Si hi ha metgessa, hi ha d'haver algú despert.
-    VET: Hola? Soc la metgessa nova. Si algú sagna, digues on. Si no, deixa'm dormir.
-    IRI: No sagna ningú. S'enfonsa una mica el vaixell.
-    VET: Una mica com?
-    IRI: Necessito una barra de metall. D'un pam i mig, com a mínim.
-    IRI: I no ho diguis pel 6. Si ho sent la Capitana, vindrà a veure-ho, i hi ha coses que no ha de veure.
-    VET: Quines coses?
-    NARRADOR: Damunt del col·lector, en Diu obre un ull i el torna a tancar.
-    IRI: Coses.
-    IRI: A la cuina hi ha un muntacàrregues. Posa-hi la barra i que baixi al rebost.
-    VET: La cuina. I la proa és la punxeguda, oi?
-    IRI: La cuina és al fons del menjador. Surt al passadís.
-    ⇒ +vet_desperta, esdeveniment protagonista
+COMENÇA A: taller (si escena = 1 i juga iri i NO vet_desperta i valvula_vista) · sala_maquines_aqui (si escena = 1 i juga iri i NO vet_desperta i silueta_vista i a sala_maquines) · sala_maquines (si escena = 1 i juga iri i NO vet_desperta i silueta_vista) · aviat (si escena = 1 i juga iri i NO vet_desperta) · esc1_vet (si escena = 1 i juga vet) · esc1_iri (si escena = 1) · esc2 (si escena = 2) · esc3 (si escena = 3) · fitxa (si escena = 4 i postal_vista i NO sap_pilar) · esc4 (si escena = 4) · mentida (si escena = 5 i juga iri i mentida_triada i NO mentida_dita) · esc5_vet (si escena = 5 i juga vet i NO nota_llegida) · escolten (si escena = 5 i NO pla_fet) · esc5 (si escena = 5) · codi (si escena = 7 i no (ha vist walkie.codi)) · res
 
 [aviat]
     JUGADORA: A qui truco, i per demanar què? Primer, mirar com està la sala de màquines.
@@ -3576,7 +3565,7 @@ COMENÇA A: trucada (si escena = 1 i juga iri i NO vet_desperta i silueta_vista 
     VET: Iri? On era la cuina? ⟨si NO travesser_tret⟩
     IRI: Al fons del menjador. Surt al passadís, primera porta. ⟨si NO travesser_tret⟩
     IRI: I la barra? ⟨si NO travesser_tret⟩
-    VET: La busco. A la infermeria tot és de plàstic, menys la llitera. ⟨si NO travesser_tret⟩
+    VET: Ara la desmunto. Una llitera no es desmunta sola. ⟨si NO travesser_tret⟩
     VET: Iri? Tinc una barra. Un travesser de la llitera. ⟨si té travesser (vet)⟩
     IRI: Perfecte. Al muntacàrregues de la cuina, i avall. ⟨si té travesser (vet)⟩
     VET: Iri? Ja l'he enviada avall. T'ha arribat? ⟨si munta_rebost = "travesser"⟩
@@ -3718,10 +3707,6 @@ iri_palanca — quan escena = 1 i juga iri i valvula_vista i NO silueta_vista i 
     1. Sense volant, la vàlvula necessita una palanca. El taller és ple d'eines.
     2. Mira el tauler d'eines del taller.
     3. Ves al taller (des de la sala de màquines) i mira el tauler d'eines.
-iri_trucada — quan escena = 1 i juga iri i silueta_vista i NO vet_desperta i valvula_vista · fins que vet_desperta
-    1. Algú ha d'estar despert. Algú que no sigui la Capitana.
-    2. El walkie. El canal 9 és el de la infermeria: hi ha una metgessa nova.
-    3. Parla amb el walkie (és a l'inventari) per trucar a la metgessa.
 vet_travesser — quan escena = 1 i juga vet i vet_desperta i NO travesser_tret · fins que travesser_tret
     1. Símptomes: una maquinista que necessita una barra de metall. Tractament: buscar acer.
     2. A la infermeria tot és de plàstic. Menys la llitera de rescat.
@@ -3753,7 +3738,7 @@ iri_bomba — quan escena = 1 i juga iri i valvula_tancada i brida_tallada i vie
 iri_espera — quan escena = 1 i juga iri i vet_desperta i NO valvula_tancada i no té travesser (iri) i munta_rebost ≠ "travesser" · fins que valvula_tancada
     1. La metgessa busca la barra. Ara és cosa seva.
     2. Canvia a la Vet: ella ha de trobar la barra i enviar-la pel muntacàrregues.
-    3. Amb el botó «Canvia», passa a la Vet. A la infermeria hi ha la llitera de rescat.
+    3. Toca el retrat rodó amb la cara de la Vet per passar a ella. A la infermeria hi ha la llitera de rescat.
 vet_revisions — quan escena = 2 i (NO revisio_capitana o revisions < 4) i pacient = "" · fins que revisio_capitana i revisions ≥ 4
     1. Diagnòstic: una tripulació sense revisió mèdica. Tractament: revisions.
     2. A la infermeria hi ha les fitxes. Des d'allà, tothom es crida pel canal 6.
@@ -3775,7 +3760,7 @@ vet_bastida — quan (escena = 3 i NO radio_feta) i juga vet i (NO eina_temporal
     2. Parla amb en Bastida: el temporal el distreu tres torns; la tensió, dos.
     3. Fes-li explicar el temporal. Quan l'Iri hagi d'empalmar, pren-li la tensió.
 iri_panell_ara — quan (escena = 3 i NO radio_feta) i juga iri i NO panell_obert i (coberta > 0 o coberta_nova > 0 o (eina_temporal i eina_tensio)) · fins que panell_obert
-    1. Ara: la Vet té en Bastida entretingut a l'infermeria.
+    1. Ara: la Vet té en Bastida entretingut a la infermeria.
     2. Obre el panell, ara que en Bastida està distret.
     3. Obre el panell de la paret, a la dreta de la ràdio.
 iri_panell — quan (escena = 3 i NO radio_feta) i juga iri i NO panell_obert · fins que panell_obert
@@ -3863,13 +3848,13 @@ vet_nadia — quan escena = 5 i juga vet i vet_amagada i NO nadia_decidida · fi
     2. Parla amb la Nadia.
     3. Parla amb la Nadia.
 buscar — quan escena = 6 i juga iri i NO cops_sentits i NO cops_marcel · fins que cops_sentits o cops_marcel
-    1. On pot ser la Juana? Algú haurà sentit alguna cosa.
-    2. El Marcel és al pallol. I a proa, on no hi passa ningú?
-    3. Mira l'escotilla de la caixa de cadenes, a la coberta de proa.
+    1. On pot ser la Juana? Algú l'haurà vista, o haurà sentit alguna cosa.
+    2. Aquí baix, al pallol, hi ha el Marcel. I la Vet pot preguntar a en Tomàs.
+    3. Ves al pallol i parla amb el Marcel.
 buscar_vet — quan escena = 6 i juga vet i NO cops_sentits i NO cops_marcel · fins que cops_sentits o cops_marcel
-    1. On pot ser la Juana? Algú haurà sentit alguna cosa.
-    2. La Capitana és a la cabina; en Tomàs, a la cuina; en Bastida, a popa. Pregunta. I el que sàpigues, digues-ho a l'Iri pel tub.
-    3. A proa hi ha d'anar l'Iri: a tu, en Bastida et veuria. Canvia a l'Iri i que miri l'escotilla de la caixa de cadenes.
+    1. On pot ser la Juana? En Tomàs sap qui ha sopat i qui no.
+    2. En Tomàs és aquí, a la cuina. Pregunta-li, i el que et digui, digues-ho a l'Iri pel tub.
+    3. Parla amb en Tomàs. Després, pel tub, que l'Iri vagi a veure el Marcel al pallol.
 buscar_proa — quan escena = 6 i juga iri i NO cops_sentits i cops_marcel · fins que cops_sentits
     1. El Marcel ha sentit cops a proa aquesta tarda.
     2. A la coberta de proa hi ha l'escotilla de la caixa de cadenes.
@@ -3969,7 +3954,7 @@ registre_safata — quan escena = 8 i juga vet i munta_cuina = "registre" · fin
 qui — quan escena = 8 i juga vet i reunio_comencada i NO bastida_confessa · fins que bastida_confessa
     1. Qui, i per què ho sabem. Tres proves.
     2. Pensa en qui estava despert, qui fuma pipa, qui fa el nus amb una volta de més.
-    3. Acusa en Bastida i tria tres proves del quadern: el nus amb la volta de més, el tall a la mà i la pipa.
+    3. Acusa en Bastida i tria tres proves del quadern: el nus de la brida, el tall a la mà i la pipa.
 pal — quan (escena = 9 i NO enviat) i juga iri i NO antena_ok i no (a pal) · fins que antena_ok
     1. Ja no hi ha més remei: l'antena del pal.
     2. Puja al pal per l'escala del pont.
