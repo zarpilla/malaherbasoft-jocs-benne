@@ -109,8 +109,13 @@ def night_sea(cv, hor, y1, moon_x=None, seed=2, phase=0.0, calm=1.0, path=(6, 0.
 
 # ─── El títol ──────────────────────────────────────────────────────────────
 
-def title(cv):
-    word = 'NI UN OU'
+TITOL = {'ca': ('NI UN OU', S), 'en': ('NOT ONE EGG', 9)}   # la paraula i la mida de les lletres, per idioma
+
+
+def title(cv, idioma='ca'):
+    """El títol, amb les lletres de blocs de room_designs. En anglès és la capa `titol_en` de la portada (la posa el
+    runtime: applyLocalizedArt), amb lletres una mica més petites perquè «NOT ONE EGG» és més llarg."""
+    word, S = TITOL[idioma]
     advance = [3 if ch == ' ' else 6 for ch in word]       # l'espai, mitja lletra: es llegeix com una frase
     width = sum(advance) * S - S
     x0 = (W - width) // 2

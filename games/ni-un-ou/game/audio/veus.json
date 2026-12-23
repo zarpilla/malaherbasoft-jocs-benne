@@ -333,5 +333,27 @@
   },
   "clons": {
     "fjVc08M9VPgKB76vROx0": "SamRAJCxRZRhEEWSPqaY"
+  },
+  "idiomes": {
+    "en": {
+      "$comment": "Veus en anglès (Not One Egg). Textos traduïts el 2026-12-23 (guio/glossari-en.md), per revisar: mentre `validat` sigui false, --idioma en només fa --prova. Les veus, per dissenyar (veus-descripcions.json → en). Narrador: el EN de Suma Zero, com a Verne Water. Compte: un personatge que no surti a `voices` faria servir la veu catalana.",
+      "validat": false,
+      "language": "en",
+      "fora_del_joc": [
+        "pista.",
+        "ui.pista."
+      ],
+      "voices": {
+        "narrator": "buOphJ2UevzkPEON5x7z"
+      },
+      "text": {},
+      "etiqueta": {},
+      "pronuncia": {
+        "Roig": "Rotch",
+        "SK-4": "S K four",
+        "1984": "nineteen eighty-four",
+        " · ": ", "
+      }
+    }
   }
 }

@@ -667,9 +667,9 @@ def _frames():
     return [_diff(_fons(i), base) for i in range(N)]
 
 
-def _title_frames():
+def _title_frames(idioma='ca'):
     cv = Canvas(light=LIGHT, transparent=True)
-    title(cv)
+    title(cv, idioma)
     return [cv.img]
 
 
@@ -1128,6 +1128,8 @@ ANIMS = {
     'zodiac': ZODIAC_ESPERA,
     'bastida_popa': BASTIDA,       # «bastida» sol xocaria amb la seva veu (el personatge) a BenneScript
     'titol': {'frames': _title_frames, 'frameDuration': 1000, 'loop': False, 'zIndex': 3},
+    # el títol en anglès: el posa el runtime (applyLocalizedArt, `titol_<idioma>`)
+    'titol_en': {'frames': lambda: _title_frames('en'), 'frameDuration': 1000, 'loop': False, 'prop': 'titol'},
 }
 
 GEOMETRIA = {'things': {}, 'spawns': {}}

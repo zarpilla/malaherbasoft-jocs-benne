@@ -1,195 +1,342 @@
 {
- "iri": {
-  "voice_id": "ynlvmqXJVlmbL80DaOGt",
-  "name": "Ni un ou · Iri",
-  "description": "Woman, 28, ship's engineer on an old research vessel. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Low, calm, slightly husky voice. Laconic, dry humour, practical, few words; warmer when she talks to the engines. Unhurried, natural, close microphone.",
-  "labels": {
-   "language": "ca"
+  "iri": {
+    "voice_id": "ynlvmqXJVlmbL80DaOGt",
+    "name": "Ni un ou · Iri",
+    "description": "Woman, 28, ship's engineer on an old research vessel. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Low, calm, slightly husky voice. Laconic, dry humour, practical, few words; warmer when she talks to the engines. Unhurried, natural, close microphone.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "El terra fa pendent. Poquet. Però fa tres campanyes que dormo a bord d'aquest vaixell, i l'Arenga no dorm mai torçada. Tot verd, i el vaixell assegut de popa. Un dels dos menteix, i el vaixell no sap mentir. Fa dues campanyes, en un temporal, vaig caure per la borda. Em va treure ell.",
+      "triada": "proposta 3 de 3",
+      "data": "2026-11-23"
+    },
+    "substitueix": {
+      "voice_id": "4wahcyauG9mc3d0il5xS",
+      "description": "Woman, 28, ship's engineer on an old research vessel. Native Catalan speaker with a Central Catalan (Barcelona) accent. Low, calm, slightly husky voice. Laconic, dry humour, practical, few words; warmer when she talks to the engines. Unhurried, natural, close microphone.",
+      "motiu": "es va provar una veu occidental (1Tflsy9CR1RiO8jZfvGb), però barrejava accents; es va tornar al central amb la descripció forta"
+    }
   },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "El terra fa pendent. Poquet. Però fa tres campanyes que dormo a bord d'aquest vaixell, i l'Arenga no dorm mai torçada. Tot verd, i el vaixell assegut de popa. Un dels dos menteix, i el vaixell no sap mentir. Fa dues campanyes, en un temporal, vaig caure per la borda. Em va treure ell.",
-   "triada": "proposta 3 de 3",
-   "data": "2026-11-23"
+  "vet": {
+    "voice_id": "d2T6rzJDQPIJNNAbrnOm",
+    "name": "Ni un ou · Vet",
+    "description": "Woman, 32, emergency doctor. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Bright, clear mid-pitched voice. Quick-witted, charming, cheeky and a little sarcastic; lively delivery with a smile in the voice, confident.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Algú li va pagar perquè plegués, comptant que a dos dies de salpar Mar Obert només trobaria algú que no sap on és la proa. Algú d'aquesta taula ha obert una vàlvula, ha tallat una ràdio i ha tancat la Juana en una caixa de cadenes. Fa tres setmanes no sabia on era la proa. Ara em llevo de nit per veure sortir el sol per la popa.",
+      "triada": "proposta 1 de 3",
+      "data": "2026-11-23"
+    },
+    "substitueix": {
+      "voice_id": "36eTEZUgZ8uiSh82dpWv",
+      "description": "Woman, 32, emergency doctor. Native Catalan speaker with a Central Catalan (Barcelona) accent. Bright, clear mid-pitched voice. Quick-witted, charming, cheeky and a little sarcastic; lively delivery with a smile in the voice, confident.",
+      "motiu": "accent poc fixat: calia l'etiqueta [central Catalan accent]"
+    }
   },
-  "substitueix": {
-   "voice_id": "4wahcyauG9mc3d0il5xS",
-   "description": "Woman, 28, ship's engineer on an old research vessel. Native Catalan speaker with a Central Catalan (Barcelona) accent. Low, calm, slightly husky voice. Laconic, dry humour, practical, few words; warmer when she talks to the engines. Unhurried, natural, close microphone.",
-   "motiu": "es va provar una veu occidental (1Tflsy9CR1RiO8jZfvGb), però barrejava accents; es va tornar al central amb la descripció forta"
+  "bastida": {
+    "voice_id": "UzjXTybjixmzG5YEx821",
+    "name": "Ni un ou · Bastida",
+    "description": "Man, 63, old boatswain with 35 years at sea, pipe smoker. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Deep, gravelly, weathered voice. Slow, warm storyteller, fatherly, with hidden sadness and guilt.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Trenta-cinc anys traient gent de l'aigua per un sou de misèria, i un dia et truquen i et diuen una xifra. I descobreixes que tens un preu. Em vaig dir que el mar ja estava mort. Que quan jo era jove les arengades bullien, i ara no en queda ni una. Què hi feia, una mica més de fang? A tu no et tinc por, doctora.",
+      "triada": "proposta 1 de 3",
+      "data": "2026-11-23"
+    },
+    "substitueix": {
+      "voice_id": "asgMXeRMGqgJjGGUfsxW",
+      "description": "Man, 63, old boatswain with 35 years at sea, pipe smoker. Native Catalan speaker with a Central Catalan (Barcelona) accent. Deep, gravelly, weathered voice. Slow, warm storyteller, fatherly, with hidden sadness and guilt.",
+      "motiu": "accent poc fixat: perdia l'accent central en frases llargues"
+    },
+    "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "capitana": {
+    "voice_id": "SxLuhp7Kn2DhGjEHr2DK",
+    "name": "Ni un ou · Capitana Roig",
+    "description": "Woman, 55, ship captain. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Firm, low-to-mid voice. Dry, terse, honest and authoritative; clipped sentences, little emotion, a hint of dry humour.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Cinc minuts, doctora. Tinc un vaixell. Aquesta nit hem tingut una fuita a popa. Per seguretat, farem escala a Port Hallen. Galway. I que el guardacostes ens vingui a buscar nedant.",
+      "triada": "proposta 3 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "juana": {
+    "voice_id": "QisoB07wFDxOQJ06bDXf",
+    "name": "Ni un ou · Juana",
+    "description": "Woman, about 45, marine biologist. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Soft-spoken, precise, introverted and a bit anxious; deadpan, slightly awkward, prefers being alone.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Ah. M'heu trobat. Desapareguda no. Descansant. Porto quaranta-vuit hores sense parlar amb ningú. L'any passat, al Punt 7, vaig comptar dos mil ous d'arengada per metre quadrat. Aquest any, cap.",
+      "triada": "proposta 2 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "nadia": {
+    "voice_id": "I3pXfYhG38SCe8J0oQTS",
+    "name": "Ni un ou · Nadia",
+    "description": "Woman, about 30, freelance journalist. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Quick, slightly breathy mid-high voice. Nervous, talkative, defensive and streetwise, a little guilty.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "D'acord. D'acord. Tinc un escàner. Escolto el walkie. Tots els canals. Mira, jo no soc dolenta. Soc pobra. És diferent. Soc periodista. Gravo coses.",
+      "triada": "proposta 2 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-23: esborrada d'ElevenLabs per fer lloc a Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "marcel": {
+    "voice_id": "VEiVQcyYGkszifba8MS0",
+    "name": "Ni un ou · Marcel",
+    "description": "Man, about 40, deckhand. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Rough, slightly nasal mid voice, casual. Grumpy, sulky, conspiracy-minded, mumbles, but soft-hearted underneath.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "No sé res de res. Si voleu saber qui ha obert la vàlvula: el Tomàs. O el vent. O tu. Vacunes? Totes. I cap xip. Això és el que diria el xip.",
+      "triada": "proposta 2 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-23: esborrada d'ElevenLabs per fer lloc a Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "tomas": {
+    "voice_id": "T5H30oeODD4Kwtne2xYs",
+    "name": "Ni un ou · Tomàs",
+    "description": "Man, about 55, ship's cook. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Round, warm baritone. Emotional, easily offended, gently dramatic, kind.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Revisió? Jo estic bé. Faig pa. Ahir li vaig portar un entrepà. No el va agafar. M'ha ofès una mica, la veritat. Un entrepà fet amb amor, doctora.",
+      "triada": "proposta 1 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-23: esborrada d'ElevenLabs per fer lloc a Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "lind": {
+    "voice_id": "TLt9eWt0O83JFiSHoHvJ",
+    "name": "Ni un ou · Hedda Lind",
+    "description": "Woman, about 45, communications director of a Scandinavian mining company, on a video call. Speaks fluent Catalan with a very slight Nordic accent. Smooth, calm, polished; never raises her voice; smiling and quietly menacing.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Senyor Bastida. Entenc que hi ha hagut un inconvenient. Sense el nostre coure no hi ha cotxes elèctrics, ni molins, ni transició. Vol ser vostè qui l'atura per un pot de fang?",
+      "triada": "proposta 2 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "rut": {
+    "voice_id": "FpNmTQqizuW0db8igA09",
+    "name": "Ni un ou · Rut",
+    "description": "Woman, about 35, radio operator at an NGO office on shore. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Friendly, efficient, clear voice, as if speaking into a marine radio.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Arenga, aquí Mar Obert. Us sento. Per fi. No envieu res de les mostres per aquí: Valmark escolta tota la banda. Amb el sou de Mar Obert no et compres ni l'aparcament.",
+      "triada": "proposta 1 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "tele": {
+    "voice_id": "IubAbOiRv37Z7ET8MdWO",
+    "name": "Ni un ou · Tele",
+    "description": "Man, about 50, television news anchor. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Neutral, formal broadcast delivery, measured and authoritative.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "La periodista Nadia Vidal, que viatjava a bord pagada per la mateixa fundació, ha publicat la gravació. I el govern de Valmark ha suspès el permís d'abocament mentre duri la investigació.",
+      "triada": "proposta 1 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "narrator": {
+    "voice_id": "fjVc08M9VPgKB76vROx0",
+    "name": "Ni un ou · Narrador",
+    "description": "Woman in her fifties, narrator of a graphic adventure. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Warm, calm, slightly wry storyteller voice, intimate, like a radio documentary.",
+    "labels": {
+      "language": "ca"
+    },
+    "voice_design": {
+      "model": "eleven_ttv_v3",
+      "text": "Tres i quaranta de la matinada. A bord de l'Arenga, tothom dorm. Bé, gairebé tothom. L'Iri s'ha despertat i no sap per què. En Diu mossega el cable del carregador.",
+      "triada": "proposta 1 de 3",
+      "data": "2026-11-23"
+    },
+    "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
+  },
+  "en": {
+    "$comment": "Veus en anglès (Not One Egg), per dissenyar quan hi hagi crèdits. Cap no té voice_id encara. El narrador pot ser el EN de Suma Zero (buOphJ2UevzkPEON5x7z), com a Verne Water. Iri i Vet: o pròpies, o les EN de Verne Water si encara hi són (estalvia dos llocs del compte).",
+    "iri": {
+      "name": "Not One Egg EN · Iri",
+      "description": "A 28-year-old woman, second engineer on an old research ship: low, calm, slightly husky voice, laconic, dry humour, practical, few words; warmer when she talks to the engines. A light London accent, understated. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "The floor's on a slope. Only a little. But I've slept on this ship for three campaigns, and the Herring never sleeps crooked. All green, and the ship sitting on her stern. One of them's lying, and ships can't lie. Two campaigns ago, in a storm, I went overboard. He pulled me out.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "vet": {
+      "name": "Not One Egg EN · Vet",
+      "description": "A 32-year-old woman, an emergency doctor who has never been on a ship: bright, clear mid-pitched voice, quick-witted, charming, cheeky and a little sarcastic, lively delivery with a smile in the voice, confident. A standard southern English accent. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "Hello? Is anyone awake? I'm the new doctor. Half my sickbay has just fallen off the shelf. Do ships always slope at night? Somebody at this table opened a valve, cut a radio and locked Juana in a chain locker. Three weeks ago I didn't know where the bow was.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "bastida": {
+      "name": "Not One Egg EN · Bastida",
+      "description": "A 63-year-old man, an old bosun with thirty-five years at sea and a pipe: deep, gravelly, weathered voice, a slow, warm storyteller, fatherly, with hidden sadness and something he won't say. A gentle Scottish accent from the north-east fishing towns. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "When I was young, in winter, the sea boiled with herring. You could scoop them up with a bucket. Now there's not one left. The sea's already dead, Doc. It just doesn't know it yet. A knot should keep a secret. You did well, kid. Very well.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "capitana": {
+      "name": "Not One Egg EN · Captain Roig",
+      "description": "A 55-year-old woman, captain of a small, broke research ship: dry, honest, low and firm voice, few words, tired authority, a hidden soft spot. A Liverpool accent, toned down. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "We had a leak aft last night. For safety, we'll put in at Port Hallen. If Ernest says it's old, it's old. Galway. And the coastguard can swim out to meet us. I've been very stupid, Doctor.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "juana": {
+      "name": "Not One Egg EN · Juana",
+      "description": "A 45-year-old woman, a marine biologist who counts herring eggs and wants to be left alone: dry, precise, quiet voice, short declarative sentences, deadpan humour, a little anxious. A soft Irish accent. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "Oh. You found me. Disappeared, no. Resting. I've gone forty-eight hours without talking to anyone. Last year, at Point 7, I counted two thousand herring eggs per square metre. This year, not one. At Minamata, in Japan, the first to fall ill were the cats.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "nadia": {
+      "name": "Not One Egg EN · Nadia",
+      "description": "A 30-year-old woman, a broke freelance journalist: quick, nervous, self-deprecating, defensive and funny, talks fast when caught out. A London accent. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "I was hungry for pudding. Look, I'm not bad. I'm broke. It's different. They were paying me a year's salary to listen to a radio. Wouldn't you? With my byline?",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "marcel": {
+      "name": "Not One Egg EN · Marcel",
+      "description": "A 40-year-old man, a grumpy deckhand and conspiracy theorist who believes in ghosts: grumbling, suspicious, mutters, soft-hearted underneath. A Manchester accent. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "I don't know anything about anything. But if you want to know who opened the valve: Tomàs. Or the wind. Or you. This afternoon I heard knocking up at the bow. I thought it was ghosts. I believe in ghosts.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "tomas": {
+      "name": "Not One Egg EN · Tomàs",
+      "description": "A 50-year-old man, a ship's cook who takes offence very easily and forgives at once: warm, round voice, wounded dignity, sentimental. A Welsh accent. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "I took her a sandwich. She didn't take it. I'm a bit offended, to be honest. Someone's stolen an omelette sandwich off the tea tray. If it was Juana, I forgive her. The best day of the season? Here. The key.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "lind": {
+      "name": "Not One Egg EN · Hedda Lind",
+      "description": "A 50-year-old woman, head of communications at a mining company: impeccably polite, calm, smiling, never raises her voice, says 'inconvenience' when she means 'crime'. A light Scandinavian accent in perfect English. Fluent, educated English. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "Good evening. I'm sorry about the inconvenience. Without metals there is no green transition. Do you want to be the one who stops it?",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "rut": {
+      "name": "Not One Egg EN · Rut",
+      "description": "A 35-year-old woman on duty at a small NGO's office, heard only over the radio: brisk, warm, efficient. A Scottish accent from Edinburgh. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "Herring, don't send anything about the samples on this channel. Valmark listens to the whole band. And another thing. Your doctor, Ferran, has just bought a flat. On the seafront.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "tele": {
+      "name": "Not One Egg EN · TV",
+      "description": "A 45-year-old TV newsreader: polished, neutral broadcast delivery, measured pace. Received Pronunciation. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "Good evening. Tonight, at the Oceans Summit in Valmark, sponsored by Skarn, delegates agreed to keep talking.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    },
+    "narrator": {
+      "name": "Not One Egg EN · Narrator",
+      "description": "Narrator. Wry, neutral, present tense, short sentences. Native British English speaker. Natural, close studio recording.",
+      "labels": {
+        "language": "en"
+      },
+      "voice_design": {
+        "model": "eleven_ttv_v3",
+        "text": "At three in the morning, on a February night, in the North Atlantic: Point 7.",
+        "triada": "per dissenyar (2026-12-24)"
+      }
+    }
   }
- },
- "vet": {
-  "voice_id": "d2T6rzJDQPIJNNAbrnOm",
-  "name": "Ni un ou · Vet",
-  "description": "Woman, 32, emergency doctor. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Bright, clear mid-pitched voice. Quick-witted, charming, cheeky and a little sarcastic; lively delivery with a smile in the voice, confident.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Algú li va pagar perquè plegués, comptant que a dos dies de salpar Mar Obert només trobaria algú que no sap on és la proa. Algú d'aquesta taula ha obert una vàlvula, ha tallat una ràdio i ha tancat la Juana en una caixa de cadenes. Fa tres setmanes no sabia on era la proa. Ara em llevo de nit per veure sortir el sol per la popa.",
-   "triada": "proposta 1 de 3",
-   "data": "2026-11-23"
-  },
-  "substitueix": {
-   "voice_id": "36eTEZUgZ8uiSh82dpWv",
-   "description": "Woman, 32, emergency doctor. Native Catalan speaker with a Central Catalan (Barcelona) accent. Bright, clear mid-pitched voice. Quick-witted, charming, cheeky and a little sarcastic; lively delivery with a smile in the voice, confident.",
-   "motiu": "accent poc fixat: calia l'etiqueta [central Catalan accent]"
-  }
- },
- "bastida": {
-  "voice_id": "UzjXTybjixmzG5YEx821",
-  "name": "Ni un ou · Bastida",
-  "description": "Man, 63, old boatswain with 35 years at sea, pipe smoker. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Deep, gravelly, weathered voice. Slow, warm storyteller, fatherly, with hidden sadness and guilt.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Trenta-cinc anys traient gent de l'aigua per un sou de misèria, i un dia et truquen i et diuen una xifra. I descobreixes que tens un preu. Em vaig dir que el mar ja estava mort. Que quan jo era jove les arengades bullien, i ara no en queda ni una. Què hi feia, una mica més de fang? A tu no et tinc por, doctora.",
-   "triada": "proposta 1 de 3",
-   "data": "2026-11-23"
-  },
-  "substitueix": {
-   "voice_id": "asgMXeRMGqgJjGGUfsxW",
-   "description": "Man, 63, old boatswain with 35 years at sea, pipe smoker. Native Catalan speaker with a Central Catalan (Barcelona) accent. Deep, gravelly, weathered voice. Slow, warm storyteller, fatherly, with hidden sadness and guilt.",
-   "motiu": "accent poc fixat: perdia l'accent central en frases llargues"
-  },
-  "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "capitana": {
-  "voice_id": "SxLuhp7Kn2DhGjEHr2DK",
-  "name": "Ni un ou · Capitana Roig",
-  "description": "Woman, 55, ship captain. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Firm, low-to-mid voice. Dry, terse, honest and authoritative; clipped sentences, little emotion, a hint of dry humour.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Cinc minuts, doctora. Tinc un vaixell. Aquesta nit hem tingut una fuita a popa. Per seguretat, farem escala a Port Hallen. Galway. I que el guardacostes ens vingui a buscar nedant.",
-   "triada": "proposta 3 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-12-04: esborrada d'ElevenLabs per fer lloc a les veus EN d'Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "juana": {
-  "voice_id": "QisoB07wFDxOQJ06bDXf",
-  "name": "Ni un ou · Juana",
-  "description": "Woman, about 45, marine biologist. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Soft-spoken, precise, introverted and a bit anxious; deadpan, slightly awkward, prefers being alone.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Ah. M'heu trobat. Desapareguda no. Descansant. Porto quaranta-vuit hores sense parlar amb ningú. L'any passat, al Punt 7, vaig comptar dos mil ous d'arengada per metre quadrat. Aquest any, cap.",
-   "triada": "proposta 2 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "nadia": {
-  "voice_id": "I3pXfYhG38SCe8J0oQTS",
-  "name": "Ni un ou · Nadia",
-  "description": "Woman, about 30, freelance journalist. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Quick, slightly breathy mid-high voice. Nervous, talkative, defensive and streetwise, a little guilty.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "D'acord. D'acord. Tinc un escàner. Escolto el walkie. Tots els canals. Mira, jo no soc dolenta. Soc pobra. És diferent. Soc periodista. Gravo coses.",
-   "triada": "proposta 2 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-23: esborrada d'ElevenLabs per fer lloc a Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "marcel": {
-  "voice_id": "VEiVQcyYGkszifba8MS0",
-  "name": "Ni un ou · Marcel",
-  "description": "Man, about 40, deckhand. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Rough, slightly nasal mid voice, casual. Grumpy, sulky, conspiracy-minded, mumbles, but soft-hearted underneath.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "No sé res de res. Si voleu saber qui ha obert la vàlvula: el Tomàs. O el vent. O tu. Vacunes? Totes. I cap xip. Això és el que diria el xip.",
-   "triada": "proposta 2 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-23: esborrada d'ElevenLabs per fer lloc a Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "tomas": {
-  "voice_id": "T5H30oeODD4Kwtne2xYs",
-  "name": "Ni un ou · Tomàs",
-  "description": "Man, about 55, ship's cook. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Round, warm baritone. Emotional, easily offended, gently dramatic, kind.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Revisió? Jo estic bé. Faig pa. Ahir li vaig portar un entrepà. No el va agafar. M'ha ofès una mica, la veritat. Un entrepà fet amb amor, doctora.",
-   "triada": "proposta 1 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-23: esborrada d'ElevenLabs per fer lloc a Aigua Verne (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "lind": {
-  "voice_id": "TLt9eWt0O83JFiSHoHvJ",
-  "name": "Ni un ou · Hedda Lind",
-  "description": "Woman, about 45, communications director of a Scandinavian mining company, on a video call. Speaks fluent Catalan with a very slight Nordic accent. Smooth, calm, polished; never raises her voice; smiling and quietly menacing.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Senyor Bastida. Entenc que hi ha hagut un inconvenient. Sense el nostre coure no hi ha cotxes elèctrics, ni molins, ni transició. Vol ser vostè qui l'atura per un pot de fang?",
-   "triada": "proposta 2 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "rut": {
-  "voice_id": "FpNmTQqizuW0db8igA09",
-  "name": "Ni un ou · Rut",
-  "description": "Woman, about 35, radio operator at an NGO office on shore. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Friendly, efficient, clear voice, as if speaking into a marine radio.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Arenga, aquí Mar Obert. Us sento. Per fi. No envieu res de les mostres per aquí: Valmark escolta tota la banda. Amb el sou de Mar Obert no et compres ni l'aparcament.",
-   "triada": "proposta 1 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "tele": {
-  "voice_id": "IubAbOiRv37Z7ET8MdWO",
-  "name": "Ni un ou · Tele",
-  "description": "Man, about 50, television news anchor. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Neutral, formal broadcast delivery, measured and authoritative.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "La periodista Nadia Vidal, que viatjava a bord pagada per la mateixa fundació, ha publicat la gravació. I el govern de Valmark ha suspès el permís d'abocament mentre duri la investigació.",
-   "triada": "proposta 1 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- },
- "narrator": {
-  "voice_id": "fjVc08M9VPgKB76vROx0",
-  "name": "Ni un ou · Narrador",
-  "description": "Woman in her fifties, narrator of a graphic adventure. Native Catalan speaker from Barcelona with a clear central Catalan accent (neutral vowels, Barcelona pronunciation). Warm, calm, slightly wry storyteller voice, intimate, like a radio documentary.",
-  "labels": {
-   "language": "ca"
-  },
-  "voice_design": {
-   "model": "eleven_ttv_v3",
-   "text": "Tres i quaranta de la matinada. A bord de l'Arenga, tothom dorm. Bé, gairebé tothom. L'Iri s'ha despertat i no sap per què. En Diu mossega el cable del carregador.",
-   "triada": "proposta 1 de 3",
-   "data": "2026-11-23"
-  },
-  "esborrada": "2026-11-24: esborrada d'ElevenLabs per fer lloc a La Conjura de l'Avet (màxim 30 veus). Els MP3 del joc hi són; per refer frases, cal dissenyar la veu de nou."
- }
 }
