@@ -169,6 +169,162 @@
           "text": "sala.mur_avet.79"
         }
       ]
+    },
+    {
+      "id": "mur_porta",
+      "once": true,
+      "verb": "*",
+      "if": {
+        "all": [
+          {
+            "var": "fase",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "var": "pas1",
+            "op": "==",
+            "value": 3
+          },
+          {
+            "flag": "serra_treta"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "vet",
+          "text": "sala.mur_avet.80",
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            },
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            }
+          ]
+        },
+        {
+          "who": "iri",
+          "text": "sala.mur_avet.81",
+          "stage": [
+            {
+              "who": "iri",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "iri",
+              "gest": null
+            }
+          ],
+          "effects": [
+            {
+              "takeItem": "serra",
+              "who": "iri"
+            },
+            {
+              "giveItem": "serra",
+              "who": "vet"
+            }
+          ]
+        },
+        {
+          "who": "iri",
+          "text": "sala.mur_avet.82",
+          "if": {
+            "hasItem": "cera",
+            "who": "iri"
+          },
+          "stage": [
+            {
+              "who": "iri",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "iri",
+              "gest": null
+            }
+          ],
+          "effects": [
+            {
+              "takeItem": "cera",
+              "who": "iri"
+            },
+            {
+              "giveItem": "cera",
+              "who": "vet"
+            }
+          ]
+        },
+        {
+          "who": "iri",
+          "text": "sala.mur_avet.82",
+          "if": {
+            "all": [
+              {
+                "not": {
+                  "hasItem": "cera",
+                  "who": "iri"
+                }
+              },
+              {
+                "not": {
+                  "hasItem": "cera",
+                  "who": "vet"
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "giveItem": "cera",
+              "who": "vet"
+            },
+            {
+              "setFlag": "cera_agafada"
+            }
+          ]
+        },
+        {
+          "who": "vet",
+          "text": "sala.mur_avet.83",
+          "if": {
+            "flag": "pla_segell",
+            "is": false
+          }
+        },
+        {
+          "who": "iri",
+          "text": "sala.mur_avet.74",
+          "effects": [
+            {
+              "event": "situar",
+              "args": {
+                "who": "vet",
+                "room": "claustre"
+              }
+            },
+            {
+              "event": "protagonista",
+              "args": {
+                "id": "vet"
+              }
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "walk": "porta_monestir"
+            }
+          ]
+        }
+      ]
     }
   ],
   "decor": {
@@ -1402,6 +1558,64 @@
             "walkTo",
             "use"
           ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 0
+              },
+              {
+                "protagonist": "vet"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_ordre"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use"
+          ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 2
+              },
+              {
+                "protagonist": "iri"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_riu"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use"
+          ],
           "goTo": "placa_sant_pol"
         }
       ]
@@ -1432,6 +1646,93 @@
             {
               "who": "player",
               "text": "sala.mur_avet.70"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use"
+          ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 0
+              },
+              {
+                "protagonist": "vet"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_ordre"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use"
+          ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "protagonist": "vet"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_placa_vet"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use"
+          ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "protagonist": "iri"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_placa_iri"
             }
           ]
         },
@@ -1486,6 +1787,96 @@
             {
               "who": "player",
               "text": "sala.mur_avet.73"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use",
+            "open"
+          ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 0
+              },
+              {
+                "protagonist": "vet"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_ordre"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use",
+            "open"
+          ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "protagonist": "vet"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_placa_vet"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use",
+            "open"
+          ],
+          "if": {
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 2
+              },
+              {
+                "protagonist": "iri"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.mur_avet.pas_riu"
             }
           ]
         },

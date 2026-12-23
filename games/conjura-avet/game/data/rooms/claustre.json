@@ -519,6 +519,24 @@
           "if": {
             "var": "fase",
             "op": "==",
+            "value": 1
+          },
+          "lines": [
+            {
+              "who": "player",
+              "text": "sala.claustre.25"
+            }
+          ]
+        },
+        {
+          "verb": [
+            "walkTo",
+            "use",
+            "open"
+          ],
+          "if": {
+            "var": "fase",
+            "op": "==",
             "value": 2
           },
           "lines": [

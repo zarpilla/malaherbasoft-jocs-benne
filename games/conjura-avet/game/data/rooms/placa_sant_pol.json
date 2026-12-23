@@ -283,6 +283,58 @@
                   "face": "R"
                 }
               ]
+            },
+            {
+              "who": "vet",
+              "text": "dlg.sanca.8",
+              "stage": [
+                {
+                  "who": "vet",
+                  "lookAt": "sanca"
+                }
+              ]
+            },
+            {
+              "who": "sanca",
+              "text": "dlg.sanca.9"
+            },
+            {
+              "who": "vet",
+              "text": "dlg.sanca.10"
+            },
+            {
+              "who": "sanca",
+              "text": "dlg.sanca.11"
+            },
+            {
+              "who": "iri",
+              "text": "sala.placa_sant_pol.41",
+              "stage": [
+                {
+                  "who": "iri",
+                  "lookAt": "vet"
+                }
+              ]
+            },
+            {
+              "who": "vet",
+              "text": "sala.placa_sant_pol.42",
+              "stage": [
+                {
+                  "who": "vet",
+                  "lookAt": "iri"
+                }
+              ],
+              "stageAfter": [
+                {
+                  "who": "vet",
+                  "walk": "carrer"
+                },
+                {
+                  "who": "vet",
+                  "visible": false
+                }
+              ]
             }
           ],
           "effects": [
@@ -295,6 +347,26 @@
             {
               "setFlag": "bonfill_campanar",
               "value": false
+            },
+            {
+              "setFlag": "sanca_sap"
+            },
+            {
+              "setVar": "pas1",
+              "value": 2
+            },
+            {
+              "event": "situar",
+              "args": {
+                "who": "vet",
+                "room": "mur_avet"
+              }
+            },
+            {
+              "event": "protagonista",
+              "args": {
+                "id": "iri"
+              }
             }
           ]
         },

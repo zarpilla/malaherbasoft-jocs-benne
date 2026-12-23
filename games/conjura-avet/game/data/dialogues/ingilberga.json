@@ -651,6 +651,161 @@
     "proves": {
       "lines": [
         {
+          "who": "vet",
+          "text": "dlg.ingilberga.9b",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_queixa",
+                "is": false
+              },
+              {
+                "flag": "queixa_copiada"
+              }
+            ]
+          },
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "ingilberga"
+            },
+            {
+              "who": "vet",
+              "gest": "Mostra"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
+        },
+        {
+          "who": "ingilberga",
+          "text": "sala.claustre.19",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_queixa",
+                "is": false
+              },
+              {
+                "flag": "queixa_copiada"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setFlag": "prova_queixa"
+            }
+          ]
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ingilberga.10b",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_serra",
+                "is": false
+              },
+              {
+                "hasItem": "serra",
+                "who": "vet"
+              }
+            ]
+          },
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "ingilberga"
+            },
+            {
+              "who": "vet",
+              "gest": "Fa"
+            }
+          ],
+          "stageAfter": [
+            {
+              "who": "vet",
+              "gest": null
+            }
+          ]
+        },
+        {
+          "who": "ingilberga",
+          "text": "sala.claustre.20",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_serra",
+                "is": false
+              },
+              {
+                "hasItem": "serra",
+                "who": "vet"
+              }
+            ]
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "sala.claustre.21",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_serra",
+                "is": false
+              },
+              {
+                "hasItem": "serra",
+                "who": "vet"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setFlag": "prova_serra"
+            }
+          ]
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ingilberga.opt.ordre",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_ordre",
+                "is": false
+              },
+              {
+                "flag": "ordre_llegida"
+              }
+            ]
+          }
+        },
+        {
+          "who": "ingilberga",
+          "text": "dlg.ingilberga.3",
+          "if": {
+            "all": [
+              {
+                "flag": "prova_ordre",
+                "is": false
+              },
+              {
+                "flag": "ordre_llegida"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setFlag": "prova_ordre"
+            }
+          ]
+        },
+        {
           "who": "ingilberga",
           "text": "dlg.ingilberga.p1"
         },

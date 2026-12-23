@@ -325,15 +325,19 @@
         },
         {
           "who": "vet",
-          "text": "dlg.ponc.37b"
-        },
-        {
-          "who": "iri",
-          "text": "dlg.ponc.37c"
-        },
-        {
-          "who": "vet",
-          "text": "dlg.ponc.38"
+          "text": "dlg.ponc.37d",
+          "effects": [
+            {
+              "setVar": "pas1",
+              "value": 0
+            },
+            {
+              "event": "protagonista",
+              "args": {
+                "id": "vet"
+              }
+            }
+          ]
         }
       ]
     },
@@ -452,6 +456,34 @@
             {
               "who": "player",
               "gest": null
+            }
+          ]
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ponc.22b",
+          "stage": [
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            },
+            {
+              "who": "iri",
+              "lookAt": "vet"
+            }
+          ]
+        },
+        {
+          "who": "iri",
+          "text": "dlg.ponc.22c"
+        },
+        {
+          "who": "vet",
+          "text": "dlg.ponc.22d",
+          "effects": [
+            {
+              "setVar": "pas1",
+              "value": 1
             }
           ]
         }

@@ -36,24 +36,32 @@ describe("La Conjura de l'Avet: la partida", () => {
     expect(n.resolveEnding()).toBe('avet');
   });
 
-  it("a l'acte 1, el pont es pot fer abans que la plaça, i la Vet no hi entra", () => {
-    const { n, p } = partida({ checkHints: true });
+  it("a l'acte 1, cada lloc s'obre quan la història hi porta, i el que ja s'ha fet es tanca", () => {
+    const { n, p } = partida();
     tutorial(p, n);
-    p.do('walkTo', 'cami_riu');
-    p.use('destral', 'sobreeixidor');
-    p.use('pot_resina', 'barca');
-    p.use('salabre', 'comporta');
-    expect(n.flag('serra_treta')).toBe(true);
-    p.switchTo('vet');
-    p.do('walkTo', 'cami_riu');
-    expect(p.room).toBe('mur_avet');
-    p.do('walkTo', 'porta_monestir');
-    expect(p.room).toBe('claustre');
+    // Fins que no ha llegit l'ordre, la Vet no surt de l'avet.
+    for (const sortida of ['carrer', 'cami_riu', 'porta_monestir']) {
+      p.do('walkTo', sortida);
+      expect(p.room).toBe('mur_avet');
+    }
+    p.talk('ponc', 'privat');
+    // L'ordre porta a la plaça; el riu i el monestir, encara no (ni per a l'una ni per a l'altra).
+    for (const who of ['vet', 'iri'] as const) {
+      p.switchTo(who);
+      p.do('walkTo', 'cami_riu');
+      expect(p.room).toBe('mur_avet');
+      p.do('walkTo', 'porta_monestir');
+      expect(p.room).toBe('mur_avet');
+    }
+    p.do('walkTo', 'carrer');
+    expect(p.room).toBe('placa_sant_pol');
   });
 
   it("l'Iri no entra al claustre a l'acte 1, ni a l'apotecaria a l'acte 2", () => {
     const { n, p } = partida();
     tutorial(p, n);
+    p.talk('ponc', 'privat');
+    p.switchTo('iri');
     p.do('walkTo', 'porta_monestir');
     expect(p.room).toBe('mur_avet');
   });

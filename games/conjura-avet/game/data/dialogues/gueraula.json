@@ -78,10 +78,44 @@
         },
         {
           "who": "vet",
-          "text": "dlg.gueraula.4b",
+          "text": "dlg.gueraula.4",
           "effects": [
             {
               "setFlag": "corranda_sentida"
+            }
+          ]
+        },
+        {
+          "who": "vet",
+          "text": "dlg.gueraula.5",
+          "effects": [
+            {
+              "event": "situar",
+              "args": {
+                "who": "iri",
+                "room": "claustre"
+              }
+            }
+          ]
+        },
+        {
+          "who": "iri",
+          "text": "dlg.gueraula.4i",
+          "stage": [
+            {
+              "who": "iri",
+              "at": "porta_monestir",
+              "visible": true,
+              "face": "L"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
+            }
+          ],
+          "effects": [
+            {
+              "setFlag": "corranda_entesa"
             }
           ]
         }

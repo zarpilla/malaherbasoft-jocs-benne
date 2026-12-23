@@ -216,6 +216,11 @@
         {
           "flag": "crida_feta",
           "is": false
+        },
+        {
+          "var": "pas1",
+          "op": "==",
+          "value": 1
         }
       ]
     },
@@ -463,6 +468,11 @@
           "not": {
             "visited": "pont_ter"
           }
+        },
+        {
+          "var": "pas1",
+          "op": "==",
+          "value": 2
         }
       ]
     },
@@ -563,94 +573,6 @@
     ],
     "targets": [
       "comporta"
-    ]
-  },
-  "i_dona_cera": {
-    "priority": 4,
-    "when": {
-      "all": [
-        {
-          "protagonist": "iri"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "hasItem": "cera",
-          "who": "iri"
-        }
-      ]
-    },
-    "doneWhen": {
-      "not": {
-        "hasItem": "cera",
-        "who": "iri"
-      }
-    },
-    "levels": [
-      "pista.i_dona_cera.1",
-      "pista.i_dona_cera.2"
-    ]
-  },
-  "i_dona_serra": {
-    "priority": 4,
-    "when": {
-      "all": [
-        {
-          "protagonist": "iri"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "hasItem": "serra",
-          "who": "iri"
-        }
-      ]
-    },
-    "doneWhen": {
-      "not": {
-        "hasItem": "serra",
-        "who": "iri"
-      }
-    },
-    "levels": [
-      "pista.i_dona_serra.1",
-      "pista.i_dona_serra.2"
-    ]
-  },
-  "v_claustre": {
-    "priority": 4,
-    "when": {
-      "all": [
-        {
-          "protagonist": "vet"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "not": {
-            "visited": "claustre"
-          }
-        }
-      ]
-    },
-    "doneWhen": {
-      "visited": "claustre"
-    },
-    "levels": [
-      "pista.v_claustre.1",
-      "pista.v_claustre.2"
-    ],
-    "targets": [
-      "porta_monestir"
     ]
   },
   "v_rentar": {
@@ -767,209 +689,6 @@
     ],
     "targets": [
       "forat"
-    ]
-  },
-  "v_serra_aqui": {
-    "priority": 7,
-    "when": {
-      "all": [
-        {
-          "protagonist": "vet"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "hasItem": "serra",
-          "who": "iri"
-        },
-        {
-          "any": [
-            {
-              "all": [
-                {
-                  "inRoom": "mur_avet"
-                },
-                {
-                  "inRoom": "mur_avet",
-                  "who": "iri"
-                }
-              ]
-            },
-            {
-              "all": [
-                {
-                  "inRoom": "placa_sant_pol"
-                },
-                {
-                  "inRoom": "placa_sant_pol",
-                  "who": "iri"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "doneWhen": {
-      "not": {
-        "hasItem": "serra",
-        "who": "iri"
-      }
-    },
-    "levels": [
-      "pista.v_serra_aqui.1",
-      "pista.v_serra_aqui.2"
-    ]
-  },
-  "v_serra": {
-    "priority": 6,
-    "when": {
-      "all": [
-        {
-          "protagonist": "vet"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "hasItem": "serra",
-          "who": "iri"
-        },
-        {
-          "inRoom": "mur_avet",
-          "who": "iri"
-        },
-        {
-          "not": {
-            "inRoom": "mur_avet"
-          }
-        }
-      ]
-    },
-    "doneWhen": {
-      "not": {
-        "hasItem": "serra",
-        "who": "iri"
-      }
-    },
-    "levels": [
-      "pista.v_serra.1",
-      "pista.v_serra.2"
-    ]
-  },
-  "v_serra_placa": {
-    "priority": 6,
-    "when": {
-      "all": [
-        {
-          "protagonist": "vet"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "hasItem": "serra",
-          "who": "iri"
-        },
-        {
-          "inRoom": "placa_sant_pol",
-          "who": "iri"
-        },
-        {
-          "not": {
-            "inRoom": "placa_sant_pol"
-          }
-        }
-      ]
-    },
-    "doneWhen": {
-      "not": {
-        "hasItem": "serra",
-        "who": "iri"
-      }
-    },
-    "levels": [
-      "pista.v_serra_placa.1",
-      "pista.v_serra_placa.2"
-    ]
-  },
-  "v_serra_pont": {
-    "priority": 6,
-    "when": {
-      "all": [
-        {
-          "protagonist": "vet"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "hasItem": "serra",
-          "who": "iri"
-        },
-        {
-          "inRoom": "pont_ter",
-          "who": "iri"
-        }
-      ]
-    },
-    "doneWhen": {
-      "not": {
-        "hasItem": "serra",
-        "who": "iri"
-      }
-    },
-    "levels": [
-      "pista.v_serra_pont.1",
-      "pista.v_serra_pont.2"
-    ]
-  },
-  "v_serra_lluny": {
-    "priority": 5,
-    "when": {
-      "all": [
-        {
-          "protagonist": "vet"
-        },
-        {
-          "var": "fase",
-          "op": "==",
-          "value": 1
-        },
-        {
-          "hasItem": "serra",
-          "who": "iri"
-        },
-        {
-          "not": {
-            "inRoom": [
-              "mur_avet",
-              "placa_sant_pol",
-              "pont_ter"
-            ],
-            "who": "iri"
-          }
-        }
-      ]
-    },
-    "doneWhen": {
-      "not": {
-        "hasItem": "serra",
-        "who": "iri"
-      }
-    },
-    "levels": [
-      "pista.v_serra_lluny.1",
-      "pista.v_serra_lluny.2"
     ]
   },
   "v_arxiu": {
@@ -3536,6 +3255,73 @@
     "levels": [
       "pista.i_feina_vet.1",
       "pista.i_feina_vet.2"
+    ]
+  },
+  "i_placa": {
+    "priority": 5,
+    "when": {
+      "all": [
+        {
+          "protagonist": "iri"
+        },
+        {
+          "var": "fase",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "var": "pas1",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "not": {
+            "visited": "placa_sant_pol"
+          }
+        }
+      ]
+    },
+    "doneWhen": {
+      "visited": "placa_sant_pol"
+    },
+    "levels": [
+      "pista.i_placa.1",
+      "pista.i_placa.2"
+    ],
+    "targets": [
+      "carrer"
+    ]
+  },
+  "i_tornar": {
+    "priority": 5,
+    "when": {
+      "all": [
+        {
+          "protagonist": "iri"
+        },
+        {
+          "var": "fase",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "var": "pas1",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    "doneWhen": {
+      "var": "fase",
+      "op": "!=",
+      "value": 1
+    },
+    "levels": [
+      "pista.i_tornar.1",
+      "pista.i_tornar.2"
+    ],
+    "targets": [
+      "cami"
     ]
   }
 }

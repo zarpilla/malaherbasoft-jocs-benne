@@ -91,7 +91,9 @@ l'altre, i **trams seguits**, on juga una sola i el joc passa a l'altra quan toc
 | Tram | Què | Canvi |
 |---|---|---|
 | Pròleg i escena 1 (tutorial) | L'Iri, a l'avet caigut | No |
-| **Acte 1, el poble** | L'avet, la plaça, el pont i el claustre, en qualsevol ordre | **Sí** |
+| Acte 1, l'ordre | La Vet llegeix l'ordre, a l'avet | No |
+| **Acte 1, la plaça** | La campana i la queixa, les dues | **Sí** |
+| Acte 1, el pont i el claustre | L'Iri al pont; la Vet al claustre (annex E) | No |
 | **Acte 2, la preparació** | La bugaderia i l'apotecaria, alhora | **Sí** |
 | Acte 2, la nit | La porteria (Iri) i la cuina (Vet) | No |
 | **Acte 3, l'arxiu** | L'scriptorium (Vet) i l'arxiu (Iri), alhora | **Sí** |
@@ -347,8 +349,8 @@ La Vet arriba corrent pel carrer, amb la tinta encara als dits.
 > VET: Això no és un arbre caigut, Iri. És una conjura.
 > VET: Tenim fins demà al matí per saber qui l'ha tombat. I per què.
 
-**Comença el tram obert.** Des d'aquí es pot canviar de germana, i el poble s'obre: la plaça pel carrer, el pont pel
-camí del riu i el claustre per la porta del monestir. L'Iri té els guants, la destral, la resina i el tros de cera.
+**L'acte 1, d'escena en escena** (annex E). La Vet llegeix l'ordre, que porta a la plaça; la plaça porta al pont, i
+el pont, al claustre. Cada lloc s'obre quan la història hi porta. L'Iri té els guants, la destral, la resina i el tros de cera.
 La Vet, la tauleta, el carbonet, el rascador, la ploma, els pergamins i el mocador.
 
 ### 1b. L'ordre del jutge (Vet, a l'avet)
@@ -1274,3 +1276,176 @@ El jugador no llegeix el guió. Línies noves perquè a cada tram se sàpiga qu�
 és l'avet, el deute del comte), a l'entrada de l'avet (qui és la Iri, què vol dir l'ordre: les terres tornen al comte),
 a la detenció (el judici és demà; «tenim fins demà al matí»), a la cuina (les claus, quan dormi), a l'scriptorium (on és
 l'arxiu) i al matí de l'acte 4 (qui són els tres testimonis, i qui va on).
+
+## Annex E: l'acte 1, guiat (proposta, 23-12-2026)
+
+> **Aprovat i fet al joc el 23-12-2026.** Mana sobre les seccions de l'acte 1 d'aquest guió on diguin una altra cosa.
+> Al joc, la sortida del pont no es tanca (si l'Iri no ha agafat la resina al tutorial, l'ha d'anar a buscar a l'avet),
+> i per això les frases noves són 16 i no 17. Les claus (`dlg.ponc.37b`...) són les del joc d'avui
+> (`game/locales/ca/`). Les veus, al final: primer el text i el joc.
+
+### Per què
+
+El que més agrada de Suma Zero és que es llegeix com una novel·la gràfica: cada escena acaba obrint la següent, i
+sempre se sap què toca. A la Conjura, l'acte 1 fa el contrari. Just després del tutorial s'obren quatre llocs
+(l'avet, la plaça, el pont i el claustre), amb cinc objectius alhora, i l'única guia és «tenim fins demà al matí».
+Els punts on la gent s'encalla:
+
+- **Res no diu per on començar.** La Vet enumera tres proves (`dlg.ponc.37b`, `37c`) i reparteix la feina
+  (`dlg.ponc.38`), però totes queden obertes alhora.
+- **Coses a la butxaca equivocada.** El tros de cera i la serra els troba l'Iri i els fa servir la Vet, al claustre.
+  Si no es donen a mà abans, el claustre s'encalla. L'abadessa ho ha d'arreglar amb una pista (`dlg.ingilberga.p7`:
+  «Torneu a mirar on era l'avet»).
+- **Un anar i tornar amagat.** Per convèncer l'abadessa, la Vet ha de sentir la cançó, **sortir del claustre, mirar
+  el forat de l'avet i tornar a entrar** (`corranda_entesa`, `dlg.gueraula.4b`). Res de la història t'hi porta.
+
+El que s'hi proposa: **una cadena de quatre escenes, on cada una obre la següent.** Els trencaclosques no canvien
+(l'ordre en privat, la campana, el sobreeixidor, la barca, el calc, l'argument): canvia en quin ordre arriben i què
+t'hi porta. Les germanes es continuen canviant on col·laboren (la plaça).
+
+### La cadena
+
+| Escena | Qui juga | Canvi de germana | Què l'obre | Què obre en acabar |
+|---|---|---|---|---|
+| 1a. L'avet (tutorial) | Iri | No | — | 1b, seguit |
+| 1b. L'ordre | Vet (l'Iri hi és) | No | Arriba la Vet | La plaça: «segons la queixa de trenta veïns» |
+| 2. La plaça | Les dues | **Sí** | L'ordre | El riu: la comporta encallada i la serra que algú s'ha volgut treure de sobre |
+| 3. El pont | Iri | No | La plaça | El claustre: «això ho ha de veure l'abadessa» |
+| 4. El claustre | Vet (l'Iri a la porta) | No | La serra | L'acte 2 |
+
+**Les sortides que encara no toquen**, la germana les refusa amb una línia. Es poden mirar, però no s'hi va. Quan una
+escena s'ha acabat, el lloc on ja s'ha estat també es tanca («Ja hi hem estat»), fins a l'acte 4.
+
+**Les coses que es passen soles.** La serra i el tros de cera passen de l'Iri a la Vet amb una línia, quan es troben
+a la porta del monestir (escena 4). Només el cànem de la plaça es continua donant a mà, perquè forma part del
+trencaclosques.
+
+**Els objectius**, d'un en un: «Llegir l'ordre del jutge» → «Llegir la queixa de la plaça» → «Trobar la serra del
+pare» → «Convèncer l'abadessa» (amb «Llegir el segell del forat» a sota, quan surt). Cada un apareix quan s'acaba
+l'anterior.
+
+### 1a. L'avet (tutorial, Iri)
+
+Sense canvis fins que arriba la Vet (`dlg.ponc.10` – `dlg.ponc.37`). Canvia el que ve després: la Vet ja no
+reparteix tres feines, i diu només la primera.
+
+> VET: Tenim fins demà al matí per saber qui l'ha tombat. I per què. — *es manté (`dlg.ponc.37`)*
+> VET: I tot comença amb aquesta ordre. Vull saber què hi diu. — **nova, en lloc de `dlg.ponc.37b`**
+
+Es treuen `dlg.ponc.37b` (l'abadessa voldrà tres proves), `dlg.ponc.37c` (la serra al Ter) i `dlg.ponc.38` («Tu ves
+per la serra; jo, per l'abadessa»). Cadascuna es dirà al seu moment, quan la història hi porti.
+
+### 1b. L'ordre (Vet, seguit)
+
+La Vet juga, i l'Iri es queda al costat. El trencaclosques és el d'ara (`dlg.ponc.14` – `dlg.ponc.24`: «en privat,
+en veu baixa»). Les tres sortides, tancades:
+
+> VET: *(carrer, riu o monestir)* Primer, l'ordre. Fins que no sàpiga què hi diu, no em moc d'aquí. — **nova**
+
+Després del «Ahir l'avet era dret» (`dlg.ponc.19` – `dlg.ponc.21`) i del signe (`dlg.ponc.22`), el que obre la plaça:
+
+> VET: *(fluix, a l'Iri)* I diu «segons la queixa de trenta veïns». Quins trenta veïns? — **nova**
+> IRI: En Bonfill n'ha clavat una a la porta de Sant Pol. I el pare és al celler del batlle, a la mateixa plaça. — **nova**
+> VET: Doncs anem a Sant Pol. — **nova**
+
+S'acaba el tram seguit: des d'aquí es pot canviar de germana, però de moment només s'obre el carrer de la plaça.
+
+### 2. La plaça (les dues)
+
+Sense canvis: la crida d'en Bonfill (`sala.placa_sant_pol.1`, `.2`), la reixa del pare (`dlg.pare_reixa.*`), el
+cànem de la Sança i la campana. Les sortides de l'avet que encara no toquen:
+
+> VET: *(riu o monestir)* Ara no. Primer, Sant Pol: la queixa i el pare. — **nova**
+> IRI: *(riu)* La Vet vol veure aquells noms. Primer, la plaça. — **nova**
+> IRI: *(monestir)* Les monges em miren la destral com si fos un drac. Entra-hi tu, Vet. — *es manté (`sala.mur_avet.74`)*
+
+**El final de la plaça.** Ara, que la Sança parli de la molinera depèn que la Vet li ensenyi la tauleta. Passa a
+ser l'escena que tanca la plaça, sola, en acabar de copiar la queixa (les dues hi són, perquè la campana les hi ha
+fet anar):
+
+> VET: Sança, fornera. Joan, pescador. Ermessenda, molinera... Trenta noms, tots amb la mateixa lletra. — *es manté (`dlg.sanca.8`)*
+> SANÇA: Jo signo amb una creu. I torta. — *es manté (`dlg.sanca.9`)*
+> VET: Doncs aquí tens una signatura molt recta. — *es manté (`dlg.sanca.10`)*
+> SANÇA: I a la molinera, que fa tot el matí que crida? El rec s'ha quedat sense aigua. Alguna cosa ha encallat la comporta. — *es manté (`dlg.sanca.11`)*
+> IRI: Una cosa encallada al riu, la mateixa nit que algú es desfà d'una serra. Hi vaig. — **nova**
+> VET: Jo no sé nedar. T'espero a la porta del monestir, amb la queixa. — **nova**
+
+La Vet surt (es queda a l'avet, a la porta del monestir) i el joc passa a l'Iri. Si l'Iri ha parlat amb el pare per
+la reixa, el «jo l'hauria llençada al riu» (`dlg.pare_reixa.2`) ja ho anunciava; si no, no cal.
+
+### 3. El pont (Iri, seguit)
+
+Sense canvis: l'Ermessenda, en Joanet, el sobreeixidor, la barca, el salabre i la serra. A l'avet, de camí, les
+altres sortides:
+
+> IRI: *(plaça o monestir)* Primer, el riu. La comporta no s'escurarà sola. — **nova**
+
+I al pont, si se'n vol anar abans de treure la serra:
+
+> IRI: Sense saber què hi ha a la comporta, no me'n vaig. — **nova**
+
+**El final del pont.** Després de l'Ermessenda (`sala.pont_ter.27` – `sala.pont_ter.30`), l'Iri:
+
+> IRI: Pergamí al mànec i una creu amb un llaç. Això ho ha de veure l'abadessa. — **nova**
+
+El camí torna a l'avet, i ara l'única sortida oberta és la porta del monestir.
+
+### 4. El claustre (Vet, seguit)
+
+**A la porta del monestir**, quan hi arriba l'Iri, la Vet l'espera. L'Iri li dona la serra i la cera, sola, sense
+que el jugador ho hagi de fer:
+
+> VET: Què hi havia, a la comporta? — **nova**
+> IRI: La serra del pare. Té. Pesa. No te la clavis. — **nova** (la frase ja era al guió, però no al joc)
+> IRI: I això: era al fons del forat de les arrels. Un tros de segell, tot de fang. — **nova**
+> VET: Un segell, sota un arbre? Això també ho ha de veure l'abadessa. — **nova**
+> IRI: Les monges em miren la destral com si fos un drac. Entra-hi tu. — *es manté (`sala.mur_avet.74`)*
+
+El joc passa a la Vet, que entra al claustre. L'Iri es queda a la porta (com ara) i surt a l'escena de la cançó.
+
+**Les proves, d'una tirada.** Ara la Vet sempre té la queixa, l'ordre i la serra quan entra al claustre. La part de
+«Porta'm proves» i el que falta (`dlg.ingilberga.9`, `10`, `11`, `sala.claustre.22b`) ja no surt mai. Quan la Vet
+diu «Tenim proves que és un engany» (`dlg.ingilberga.opt.proves`), les ensenya totes tres seguides, amb les línies
+d'avui (`dlg.ingilberga.9b`, `sala.claustre.19`; `10b`, `sala.claustre.20`, `21`; `opt.ordre`, `dlg.ingilberga.3`), i
+l'abadessa continua amb el que vol saber (`dlg.ingilberga.p1`, `p2`: «per què ara, i per què l'avet»). Després, el
+calc del segell, com ara (`p3`, `p4`, `p5`, `p6`). La `p7` («Torneu a mirar on era l'avet») es treu: la cera ja la
+porta la Vet.
+
+**La cançó, sense sortir.** La Vet ja no ha d'anar a mirar el forat. Quan la Gueraula canta la cançó sencera
+(`dlg.gueraula.3`), la Vet ho entén (`dlg.gueraula.4`, `5`), i l'Iri, que ha vist el forat, ho acaba des de la porta:
+
+> VET: «Té les arrels de paper.» Arrels de paper... és un document. — *es manté (`dlg.gueraula.4`)*
+> VET: L'Emma va enterrar un document sota l'avet. — *es manté (`dlg.gueraula.5`)*
+> IRI: *(des de la porta)* El forat tenia la forma d'una caixa. Hi havia una caixa, i algú se l'ha enduta. — **nova
+> amb la veu de l'Iri** (el text és `sala.mur_avet.47`, que avui diu la Vet)
+
+Es treu `dlg.gueraula.4b` («Hi he de tornar a mirar»). L'abadessa continua igual: l'arxiu (`dlg.ingilberga.4` – `7`),
+l'argument i el pla. El final de l'acte no canvia.
+
+### El que no canvia
+
+- Els trencaclosques de l'acte 1, l'escena de la campana i la col·laboració de la plaça.
+- Els actes 2, 3 i 4. A l'acte 4 es torna a la plaça i al pont com ara, amb el tram obert dels testimonis: allà la
+  Vet ja diu qui és cada testimoni i on és (`sala.mur_avet.78` – `79`), i funciona.
+- El mirar de l'avet amb la Vet (`sala.mur_avet.42`, `47`) es queda, per si hi passa a l'acte 4.
+
+### Les veus
+
+| | Línies |
+|---|---|
+| Noves | 17: la Vet, 8 (la que substitueix `37b`, l'1b ×3, la plaça ×2, la porta del monestir ×2); l'Iri, 9 (l'1b, la plaça ×2, el pont ×3, la porta del monestir ×2, el forat). Cada frase de sortida tancada compta com una |
+| Que es deixen de dir | 9: `dlg.ponc.37b`, `37c`, `38`, `dlg.ingilberga.9`, `10`, `11`, `p7`, `dlg.gueraula.4b`, `sala.claustre.22b` (algunes encara es poden sentir a l'acte 4 o en un altre ordre: es comprova al joc abans d'esborrar-les) |
+| Que es mantenen | Totes les altres de l'acte 1 |
+
+17 línies noves (unes 20 si al joc en surt alguna més), totes de les dues germanes. Cap personatge secundari no ha de gravar res.
+
+### Com es fa al joc
+
+- Una variable nova, `pas1` (0 l'ordre, 1 la plaça, 2 el pont, 3 el claustre), dins de `fase` = 1. Les sortides de
+  `mur_avet`, `placa_sant_pol` i `pont_ter` en depenen, com ara depenen de `fase`.
+- `switchWhen`: es pot canviar de germana només a `pas1` = 1 (la plaça). A la resta, el botó fa de pista, com als
+  trams seguits d'avui.
+- Els objectius de `acte1`, amb `showWhen` per `pas1`.
+- Les pistes de l'acte 1 queden més senzilles: ja no cal la de «això és feina de l'altra» ni la de donar la cera i la
+  serra.
+- Els tests de partida (`game/test/`) i la [guia](guia.md) s'adapten a l'ordre nou.

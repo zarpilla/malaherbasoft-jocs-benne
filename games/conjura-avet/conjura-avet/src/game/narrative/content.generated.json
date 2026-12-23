@@ -38,9 +38,18 @@
       "switchWhen": {
         "any": [
           {
-            "var": "fase",
-            "op": "==",
-            "value": 1
+            "all": [
+              {
+                "var": "fase",
+                "op": "==",
+                "value": 1
+              },
+              {
+                "var": "pas1",
+                "op": "==",
+                "value": 1
+              }
+            ]
           },
           {
             "var": "fase",
@@ -163,7 +172,8 @@
         "calc": "",
         "calc_pas": 0,
         "fase": 0,
-        "judici": 0
+        "judici": 0,
+        "pas1": 0
       }
     },
     "characters": {
@@ -6441,6 +6451,24 @@
                 "if": {
                   "var": "fase",
                   "op": "==",
+                  "value": 1
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.claustre.25"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use",
+                  "open"
+                ],
+                "if": {
+                  "var": "fase",
+                  "op": "==",
                   "value": 2
                 },
                 "lines": [
@@ -9901,6 +9929,162 @@
                 "text": "sala.mur_avet.79"
               }
             ]
+          },
+          {
+            "id": "mur_porta",
+            "once": true,
+            "verb": "*",
+            "if": {
+              "all": [
+                {
+                  "var": "fase",
+                  "op": "==",
+                  "value": 1
+                },
+                {
+                  "var": "pas1",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "flag": "serra_treta"
+                }
+              ]
+            },
+            "lines": [
+              {
+                "who": "vet",
+                "text": "sala.mur_avet.80",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
+                  }
+                ]
+              },
+              {
+                "who": "iri",
+                "text": "sala.mur_avet.81",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "iri",
+                    "gest": null
+                  }
+                ],
+                "effects": [
+                  {
+                    "takeItem": "serra",
+                    "who": "iri"
+                  },
+                  {
+                    "giveItem": "serra",
+                    "who": "vet"
+                  }
+                ]
+              },
+              {
+                "who": "iri",
+                "text": "sala.mur_avet.82",
+                "if": {
+                  "hasItem": "cera",
+                  "who": "iri"
+                },
+                "stage": [
+                  {
+                    "who": "iri",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "iri",
+                    "gest": null
+                  }
+                ],
+                "effects": [
+                  {
+                    "takeItem": "cera",
+                    "who": "iri"
+                  },
+                  {
+                    "giveItem": "cera",
+                    "who": "vet"
+                  }
+                ]
+              },
+              {
+                "who": "iri",
+                "text": "sala.mur_avet.82",
+                "if": {
+                  "all": [
+                    {
+                      "not": {
+                        "hasItem": "cera",
+                        "who": "iri"
+                      }
+                    },
+                    {
+                      "not": {
+                        "hasItem": "cera",
+                        "who": "vet"
+                      }
+                    }
+                  ]
+                },
+                "effects": [
+                  {
+                    "giveItem": "cera",
+                    "who": "vet"
+                  },
+                  {
+                    "setFlag": "cera_agafada"
+                  }
+                ]
+              },
+              {
+                "who": "vet",
+                "text": "sala.mur_avet.83",
+                "if": {
+                  "flag": "pla_segell",
+                  "is": false
+                }
+              },
+              {
+                "who": "iri",
+                "text": "sala.mur_avet.74",
+                "effects": [
+                  {
+                    "event": "situar",
+                    "args": {
+                      "who": "vet",
+                      "room": "claustre"
+                    }
+                  },
+                  {
+                    "event": "protagonista",
+                    "args": {
+                      "id": "vet"
+                    }
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "walk": "porta_monestir"
+                  }
+                ]
+              }
+            ]
           }
         ],
         "decor": {
@@ -11134,6 +11318,64 @@
                   "walkTo",
                   "use"
                 ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 0
+                    },
+                    {
+                      "protagonist": "vet"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_ordre"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 2
+                    },
+                    {
+                      "protagonist": "iri"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_riu"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use"
+                ],
                 "goTo": "placa_sant_pol"
               }
             ]
@@ -11164,6 +11406,93 @@
                   {
                     "who": "player",
                     "text": "sala.mur_avet.70"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 0
+                    },
+                    {
+                      "protagonist": "vet"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_ordre"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "protagonist": "vet"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_placa_vet"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "protagonist": "iri"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_placa_iri"
                   }
                 ]
               },
@@ -11218,6 +11547,96 @@
                   {
                     "who": "player",
                     "text": "sala.mur_avet.73"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use",
+                  "open"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 0
+                    },
+                    {
+                      "protagonist": "vet"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_ordre"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use",
+                  "open"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "protagonist": "vet"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_placa_vet"
+                  }
+                ]
+              },
+              {
+                "verb": [
+                  "walkTo",
+                  "use",
+                  "open"
+                ],
+                "if": {
+                  "all": [
+                    {
+                      "var": "fase",
+                      "op": "==",
+                      "value": 1
+                    },
+                    {
+                      "var": "pas1",
+                      "op": "==",
+                      "value": 2
+                    },
+                    {
+                      "protagonist": "iri"
+                    }
+                  ]
+                },
+                "lines": [
+                  {
+                    "who": "player",
+                    "text": "sala.mur_avet.pas_riu"
                   }
                 ]
               },
@@ -11546,6 +11965,58 @@
                         "face": "R"
                       }
                     ]
+                  },
+                  {
+                    "who": "vet",
+                    "text": "dlg.sanca.8",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "lookAt": "sanca"
+                      }
+                    ]
+                  },
+                  {
+                    "who": "sanca",
+                    "text": "dlg.sanca.9"
+                  },
+                  {
+                    "who": "vet",
+                    "text": "dlg.sanca.10"
+                  },
+                  {
+                    "who": "sanca",
+                    "text": "dlg.sanca.11"
+                  },
+                  {
+                    "who": "iri",
+                    "text": "sala.placa_sant_pol.41",
+                    "stage": [
+                      {
+                        "who": "iri",
+                        "lookAt": "vet"
+                      }
+                    ]
+                  },
+                  {
+                    "who": "vet",
+                    "text": "sala.placa_sant_pol.42",
+                    "stage": [
+                      {
+                        "who": "vet",
+                        "lookAt": "iri"
+                      }
+                    ],
+                    "stageAfter": [
+                      {
+                        "who": "vet",
+                        "walk": "carrer"
+                      },
+                      {
+                        "who": "vet",
+                        "visible": false
+                      }
+                    ]
                   }
                 ],
                 "effects": [
@@ -11558,6 +12029,26 @@
                   {
                     "setFlag": "bonfill_campanar",
                     "value": false
+                  },
+                  {
+                    "setFlag": "sanca_sap"
+                  },
+                  {
+                    "setVar": "pas1",
+                    "value": 2
+                  },
+                  {
+                    "event": "situar",
+                    "args": {
+                      "who": "vet",
+                      "room": "mur_avet"
+                    }
+                  },
+                  {
+                    "event": "protagonista",
+                    "args": {
+                      "id": "iri"
+                    }
                   }
                 ]
               },
@@ -12822,6 +13313,10 @@
                   {
                     "who": "ermessenda",
                     "text": "sala.pont_ter.30"
+                  },
+                  {
+                    "who": "player",
+                    "text": "sala.pont_ter.52"
                   }
                 ],
                 "effects": [
@@ -12836,6 +13331,10 @@
                   },
                   {
                     "giveItem": "clofolles"
+                  },
+                  {
+                    "setVar": "pas1",
+                    "value": 3
                   }
                 ]
               },
@@ -14636,13 +15135,32 @@
             }
           },
           {
+            "id": "ordre",
+            "text": "mis.acte1.obj.ordre",
+            "completeWhen": {
+              "flag": "ordre_llegida"
+            },
+            "showWhen": {
+              "flag": "pare_detingut"
+            }
+          },
+          {
             "id": "queixa",
             "text": "mis.acte1.obj.queixa",
             "completeWhen": {
               "flag": "queixa_copiada"
             },
             "showWhen": {
-              "flag": "pare_detingut"
+              "all": [
+                {
+                  "flag": "pare_detingut"
+                },
+                {
+                  "var": "pas1",
+                  "op": ">=",
+                  "value": 1
+                }
+              ]
             }
           },
           {
@@ -14652,17 +15170,16 @@
               "flag": "serra_treta"
             },
             "showWhen": {
-              "flag": "pare_detingut"
-            }
-          },
-          {
-            "id": "ordre",
-            "text": "mis.acte1.obj.ordre",
-            "completeWhen": {
-              "flag": "ordre_llegida"
-            },
-            "showWhen": {
-              "flag": "pare_detingut"
+              "all": [
+                {
+                  "flag": "pare_detingut"
+                },
+                {
+                  "var": "pas1",
+                  "op": ">=",
+                  "value": 2
+                }
+              ]
             }
           },
           {
@@ -14689,7 +15206,16 @@
               "flag": "abadessa_convencuda"
             },
             "showWhen": {
-              "flag": "pare_detingut"
+              "all": [
+                {
+                  "flag": "pare_detingut"
+                },
+                {
+                  "var": "pas1",
+                  "op": ">=",
+                  "value": 3
+                }
+              ]
             }
           }
         ]
@@ -15033,6 +15559,11 @@
             {
               "flag": "crida_feta",
               "is": false
+            },
+            {
+              "var": "pas1",
+              "op": "==",
+              "value": 1
             }
           ]
         },
@@ -15280,6 +15811,11 @@
               "not": {
                 "visited": "pont_ter"
               }
+            },
+            {
+              "var": "pas1",
+              "op": "==",
+              "value": 2
             }
           ]
         },
@@ -15380,94 +15916,6 @@
         ],
         "targets": [
           "comporta"
-        ]
-      },
-      "i_dona_cera": {
-        "priority": 4,
-        "when": {
-          "all": [
-            {
-              "protagonist": "iri"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "hasItem": "cera",
-              "who": "iri"
-            }
-          ]
-        },
-        "doneWhen": {
-          "not": {
-            "hasItem": "cera",
-            "who": "iri"
-          }
-        },
-        "levels": [
-          "pista.i_dona_cera.1",
-          "pista.i_dona_cera.2"
-        ]
-      },
-      "i_dona_serra": {
-        "priority": 4,
-        "when": {
-          "all": [
-            {
-              "protagonist": "iri"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "hasItem": "serra",
-              "who": "iri"
-            }
-          ]
-        },
-        "doneWhen": {
-          "not": {
-            "hasItem": "serra",
-            "who": "iri"
-          }
-        },
-        "levels": [
-          "pista.i_dona_serra.1",
-          "pista.i_dona_serra.2"
-        ]
-      },
-      "v_claustre": {
-        "priority": 4,
-        "when": {
-          "all": [
-            {
-              "protagonist": "vet"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "not": {
-                "visited": "claustre"
-              }
-            }
-          ]
-        },
-        "doneWhen": {
-          "visited": "claustre"
-        },
-        "levels": [
-          "pista.v_claustre.1",
-          "pista.v_claustre.2"
-        ],
-        "targets": [
-          "porta_monestir"
         ]
       },
       "v_rentar": {
@@ -15584,209 +16032,6 @@
         ],
         "targets": [
           "forat"
-        ]
-      },
-      "v_serra_aqui": {
-        "priority": 7,
-        "when": {
-          "all": [
-            {
-              "protagonist": "vet"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "hasItem": "serra",
-              "who": "iri"
-            },
-            {
-              "any": [
-                {
-                  "all": [
-                    {
-                      "inRoom": "mur_avet"
-                    },
-                    {
-                      "inRoom": "mur_avet",
-                      "who": "iri"
-                    }
-                  ]
-                },
-                {
-                  "all": [
-                    {
-                      "inRoom": "placa_sant_pol"
-                    },
-                    {
-                      "inRoom": "placa_sant_pol",
-                      "who": "iri"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        "doneWhen": {
-          "not": {
-            "hasItem": "serra",
-            "who": "iri"
-          }
-        },
-        "levels": [
-          "pista.v_serra_aqui.1",
-          "pista.v_serra_aqui.2"
-        ]
-      },
-      "v_serra": {
-        "priority": 6,
-        "when": {
-          "all": [
-            {
-              "protagonist": "vet"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "hasItem": "serra",
-              "who": "iri"
-            },
-            {
-              "inRoom": "mur_avet",
-              "who": "iri"
-            },
-            {
-              "not": {
-                "inRoom": "mur_avet"
-              }
-            }
-          ]
-        },
-        "doneWhen": {
-          "not": {
-            "hasItem": "serra",
-            "who": "iri"
-          }
-        },
-        "levels": [
-          "pista.v_serra.1",
-          "pista.v_serra.2"
-        ]
-      },
-      "v_serra_placa": {
-        "priority": 6,
-        "when": {
-          "all": [
-            {
-              "protagonist": "vet"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "hasItem": "serra",
-              "who": "iri"
-            },
-            {
-              "inRoom": "placa_sant_pol",
-              "who": "iri"
-            },
-            {
-              "not": {
-                "inRoom": "placa_sant_pol"
-              }
-            }
-          ]
-        },
-        "doneWhen": {
-          "not": {
-            "hasItem": "serra",
-            "who": "iri"
-          }
-        },
-        "levels": [
-          "pista.v_serra_placa.1",
-          "pista.v_serra_placa.2"
-        ]
-      },
-      "v_serra_pont": {
-        "priority": 6,
-        "when": {
-          "all": [
-            {
-              "protagonist": "vet"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "hasItem": "serra",
-              "who": "iri"
-            },
-            {
-              "inRoom": "pont_ter",
-              "who": "iri"
-            }
-          ]
-        },
-        "doneWhen": {
-          "not": {
-            "hasItem": "serra",
-            "who": "iri"
-          }
-        },
-        "levels": [
-          "pista.v_serra_pont.1",
-          "pista.v_serra_pont.2"
-        ]
-      },
-      "v_serra_lluny": {
-        "priority": 5,
-        "when": {
-          "all": [
-            {
-              "protagonist": "vet"
-            },
-            {
-              "var": "fase",
-              "op": "==",
-              "value": 1
-            },
-            {
-              "hasItem": "serra",
-              "who": "iri"
-            },
-            {
-              "not": {
-                "inRoom": [
-                  "mur_avet",
-                  "placa_sant_pol",
-                  "pont_ter"
-                ],
-                "who": "iri"
-              }
-            }
-          ]
-        },
-        "doneWhen": {
-          "not": {
-            "hasItem": "serra",
-            "who": "iri"
-          }
-        },
-        "levels": [
-          "pista.v_serra_lluny.1",
-          "pista.v_serra_lluny.2"
         ]
       },
       "v_arxiu": {
@@ -18354,6 +18599,73 @@
           "pista.i_feina_vet.1",
           "pista.i_feina_vet.2"
         ]
+      },
+      "i_placa": {
+        "priority": 5,
+        "when": {
+          "all": [
+            {
+              "protagonist": "iri"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "var": "pas1",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "not": {
+                "visited": "placa_sant_pol"
+              }
+            }
+          ]
+        },
+        "doneWhen": {
+          "visited": "placa_sant_pol"
+        },
+        "levels": [
+          "pista.i_placa.1",
+          "pista.i_placa.2"
+        ],
+        "targets": [
+          "carrer"
+        ]
+      },
+      "i_tornar": {
+        "priority": 5,
+        "when": {
+          "all": [
+            {
+              "protagonist": "iri"
+            },
+            {
+              "var": "fase",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "var": "pas1",
+              "op": "==",
+              "value": 3
+            }
+          ]
+        },
+        "doneWhen": {
+          "var": "fase",
+          "op": "!=",
+          "value": 1
+        },
+        "levels": [
+          "pista.i_tornar.1",
+          "pista.i_tornar.2"
+        ],
+        "targets": [
+          "cami"
+        ]
       }
     },
     "endings": {
@@ -19571,10 +19883,44 @@
               },
               {
                 "who": "vet",
-                "text": "dlg.gueraula.4b",
+                "text": "dlg.gueraula.4",
                 "effects": [
                   {
                     "setFlag": "corranda_sentida"
+                  }
+                ]
+              },
+              {
+                "who": "vet",
+                "text": "dlg.gueraula.5",
+                "effects": [
+                  {
+                    "event": "situar",
+                    "args": {
+                      "who": "iri",
+                      "room": "claustre"
+                    }
+                  }
+                ]
+              },
+              {
+                "who": "iri",
+                "text": "dlg.gueraula.4i",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "at": "porta_monestir",
+                    "visible": true,
+                    "face": "L"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  }
+                ],
+                "effects": [
+                  {
+                    "setFlag": "corranda_entesa"
                   }
                 ]
               }
@@ -20675,6 +21021,161 @@
           "proves": {
             "lines": [
               {
+                "who": "vet",
+                "text": "dlg.ingilberga.9b",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "prova_queixa",
+                      "is": false
+                    },
+                    {
+                      "flag": "queixa_copiada"
+                    }
+                  ]
+                },
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "ingilberga"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Mostra"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
+              },
+              {
+                "who": "ingilberga",
+                "text": "sala.claustre.19",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "prova_queixa",
+                      "is": false
+                    },
+                    {
+                      "flag": "queixa_copiada"
+                    }
+                  ]
+                },
+                "effects": [
+                  {
+                    "setFlag": "prova_queixa"
+                  }
+                ]
+              },
+              {
+                "who": "vet",
+                "text": "dlg.ingilberga.10b",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "prova_serra",
+                      "is": false
+                    },
+                    {
+                      "hasItem": "serra",
+                      "who": "vet"
+                    }
+                  ]
+                },
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "ingilberga"
+                  },
+                  {
+                    "who": "vet",
+                    "gest": "Fa"
+                  }
+                ],
+                "stageAfter": [
+                  {
+                    "who": "vet",
+                    "gest": null
+                  }
+                ]
+              },
+              {
+                "who": "ingilberga",
+                "text": "sala.claustre.20",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "prova_serra",
+                      "is": false
+                    },
+                    {
+                      "hasItem": "serra",
+                      "who": "vet"
+                    }
+                  ]
+                }
+              },
+              {
+                "who": "ingilberga",
+                "text": "sala.claustre.21",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "prova_serra",
+                      "is": false
+                    },
+                    {
+                      "hasItem": "serra",
+                      "who": "vet"
+                    }
+                  ]
+                },
+                "effects": [
+                  {
+                    "setFlag": "prova_serra"
+                  }
+                ]
+              },
+              {
+                "who": "vet",
+                "text": "dlg.ingilberga.opt.ordre",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "prova_ordre",
+                      "is": false
+                    },
+                    {
+                      "flag": "ordre_llegida"
+                    }
+                  ]
+                }
+              },
+              {
+                "who": "ingilberga",
+                "text": "dlg.ingilberga.3",
+                "if": {
+                  "all": [
+                    {
+                      "flag": "prova_ordre",
+                      "is": false
+                    },
+                    {
+                      "flag": "ordre_llegida"
+                    }
+                  ]
+                },
+                "effects": [
+                  {
+                    "setFlag": "prova_ordre"
+                  }
+                ]
+              },
+              {
                 "who": "ingilberga",
                 "text": "dlg.ingilberga.p1"
               },
@@ -21407,15 +21908,19 @@
               },
               {
                 "who": "vet",
-                "text": "dlg.ponc.37b"
-              },
-              {
-                "who": "iri",
-                "text": "dlg.ponc.37c"
-              },
-              {
-                "who": "vet",
-                "text": "dlg.ponc.38"
+                "text": "dlg.ponc.37d",
+                "effects": [
+                  {
+                    "setVar": "pas1",
+                    "value": 0
+                  },
+                  {
+                    "event": "protagonista",
+                    "args": {
+                      "id": "vet"
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -21534,6 +22039,34 @@
                   {
                     "who": "player",
                     "gest": null
+                  }
+                ]
+              },
+              {
+                "who": "vet",
+                "text": "dlg.ponc.22b",
+                "stage": [
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
+                  },
+                  {
+                    "who": "iri",
+                    "lookAt": "vet"
+                  }
+                ]
+              },
+              {
+                "who": "iri",
+                "text": "dlg.ponc.22c"
+              },
+              {
+                "who": "vet",
+                "text": "dlg.ponc.22d",
+                "effects": [
+                  {
+                    "setVar": "pas1",
+                    "value": 1
                   }
                 ]
               }
@@ -22713,7 +23246,6 @@
       "dlg.gueraula.24": "Té el salconduit, Iri. Jo no puc parlar: he fet vot de silenci extrem.",
       "dlg.gueraula.3": "L'avet que plantà l'Emma\nté les arrels de paper;\nqui el tombi, que s'ho pensi,\nque l'Emma ja ho va saber.",
       "dlg.gueraula.4": "«Té les arrels de paper.» Arrels de paper... és un document.",
-      "dlg.gueraula.4b": "«Té les arrels de paper»... Un avet amb arrels de paper. Les arrels eren on ara hi ha el forat. Hi he de tornar a mirar.",
       "dlg.gueraula.5": "L'Emma va enterrar un document sota l'avet.",
       "dlg.gueraula.6": "Digues, Vet. Barbes, celles, veu d'home... tot alhora no, que m'esvero.",
       "dlg.gueraula.7": "De tenyir no en sé. D'herbes, sí.",
@@ -22882,15 +23414,12 @@
       "dlg.sunifred.opt.vi": "(Escriu a la tauleta) «Més vi, germà?»",
       "dlg.ponc.36": "El judici, demà al matí, aquí davant de l'avet.",
       "dlg.ponc.37": "Tenim fins demà al matí per saber qui l'ha tombat. I per què.",
-      "dlg.ponc.38": "Si em necessites, no aniré gaire lluny. Tu ves per la serra; jo, per l'abadessa.",
       "dlg.gueraula.25": "A veure aquest xarop de menta... Glup.",
       "dlg.gueraula.26": "Cof! Cof, cof! Crema!",
       "dlg.gueraula.27": "Era mig glop! Veu d'avi, però amb algun gall. Quan se t'escapi, tus. I tu, Vet, que no n'has begut, ni una paraula.",
       "dlg.ponc.11b": "Al celler del batlle. La serra és seva, diuen. I hi ha una ordre que jo no sé llegir.",
       "dlg.gueraula.19b": "I els hàbits? Torna'ls a l'Iri, que els porti ella quan vingui a vestir-se: cadascuna el que ha fet.",
       "dlg.sanca.11b": "I la molinera, almenys, ja no crida. Diu que la llenyatera li ha desencallat la comporta. Aquesta sí que no llegeix, però s'espavila.",
-      "dlg.ponc.37b": "L'abadessa ens pot ajudar, però voldrà proves. L'ordre del jutge, i la queixa contra les monges que diuen que han clavat a la porta de Sant Pol.",
-      "dlg.ponc.37c": "I la serra del pare. Qui l'ha feta servir se n'haurà volgut desfer, i aquesta nit el Ter baixava ple.",
       "dlg.ingilberga.9b": "La queixa: tots els noms, copiats aquí.",
       "dlg.ingilberga.10b": "La serra del pare. Era encallada a la comporta del rec.",
       "dlg.sanca.3b": "Ja tens el cànem, noia. Ara vull aquells noms.",
@@ -22911,6 +23440,11 @@
       "dlg.pare_reixa.4b": "Ja ho sé, filla. Tu porta-hi la tossuderia, que les lletres ja les hi posa la teva germana.",
       "dlg.ermessenda.4a": "Molinera: al judici us necessiten. Vós vau veure on era la serra.",
       "dlg.sanca.12b": "Pare, si jo no sé llegir. Per això signo amb una creu.",
+      "dlg.ponc.37d": "I tot comença amb aquesta ordre. Vull saber què hi diu.",
+      "dlg.ponc.22b": "(fluix) I diu «segons la queixa de trenta veïns». Quins trenta veïns?",
+      "dlg.ponc.22c": "En Bonfill n'ha clavat una a la porta de Sant Pol. I el pare és al celler del batlle, a la mateixa plaça.",
+      "dlg.ponc.22d": "Doncs anem a Sant Pol.",
+      "dlg.gueraula.4i": "El forat tenia la forma d'una caixa. Hi havia una caixa, i algú se l'ha enduta.",
       "final.avet.1": "El jutge Ponç va demanar al comte un faristol nou. L'acta del judici té tres còpies, sense cap errata.",
       "final.avet.2": "En Sunifred rega l'avet cada dia. Diu que és el document més ben arxivat que ha vist mai.",
       "final.avet.3": "En Bonfill aprèn de lletra amb la Gueraula. De moment, ja aguanta els pergamins del dret.",
@@ -23377,10 +23911,6 @@
       "pista.i_contrapes.2": "Despenja el contrapès (estira'l).",
       "pista.i_doble_fons.1": "Clic, ha fet el bagul.",
       "pista.i_doble_fons.2": "Obre el bagul del segell.",
-      "pista.i_dona_cera.1": "Aquest tros de cera era un segell. La Vet sabrà llegir-lo.",
-      "pista.i_dona_cera.2": "Dona el tros de cera a la Vet (totes dues al mateix lloc).",
-      "pista.i_dona_serra.1": "La serra és una prova, però a mi les monges no em deixen entrar. Que la porti la Vet a l'abadessa.",
-      "pista.i_dona_serra.2": "Dona la serra a la Vet a l'avet caigut, davant la porta del monestir (totes dues al mateix lloc).",
       "pista.i_ermessenda.1": "L'Ermessenda, al pont. Vindrà si la mola no s'encalla.",
       "pista.i_ermessenda.2": "Sense aigua, la mola s'atura. La comporta del rec.",
       "pista.i_ermessenda.3": "Tanca la comporta del rec (empeny-la).",
@@ -23492,8 +24022,6 @@
       "pista.v_claus.1": "Les claus, al cinyell, amb la seva mà al damunt.",
       "pista.v_claus.2": "Si les estiro, s'hi agafa. Una cosa que faci pessigolles...",
       "pista.v_claus.3": "Fes servir la ploma amb en Sunifred.",
-      "pista.v_claustre.1": "L'abadessa ha de saber el que passa. És al claustre.",
-      "pista.v_claustre.2": "Ves al claustre per la porta del monestir, a l'avet.",
       "pista.v_convencer.1": "Té les proves. Ara li cal l'argument bo: què li fa por?",
       "pista.v_convencer.2": "Si ens enxampen, de qui serà la culpa?",
       "pista.v_convencer.3": "Digues-li que vosaltres no sou monges.",
@@ -23501,16 +24029,6 @@
       "pista.v_corranda.2": "Pregunta-li què canta, i demana-li que la canti sencera.",
       "pista.v_arrels_paper.1": "«Té les arrels de paper.» Les arrels de l'avet eren on ara hi ha el forat.",
       "pista.v_arrels_paper.2": "Torna a l'avet i mira el forat de les arrels amb la Vet.",
-      "pista.v_serra.1": "La serra la porta l'Iri, i a ella no la deixen entrar al monestir. Surto a buscar-la a l'avet caigut.",
-      "pista.v_serra.2": "Ves a l'avet caigut, canvia a l'Iri i que et doni la serra (totes dues al mateix lloc).",
-      "pista.v_serra_aqui.1": "La serra la porta l'Iri, i és aquí mateix, amb mi. Que me la doni.",
-      "pista.v_serra_aqui.2": "Canvia a l'Iri i dona la serra a la Vet: sou al mateix lloc.",
-      "pista.v_serra_placa.1": "La serra la porta l'Iri, i a ella no la deixen entrar al monestir. És a la plaça de Sant Pol: hi surto.",
-      "pista.v_serra_placa.2": "Ves a la plaça de Sant Pol, canvia a l'Iri i que et doni la serra (totes dues al mateix lloc).",
-      "pista.v_serra_pont.1": "La serra la porta l'Iri, i a ella no la deixen entrar al monestir. És avall, al pont: que pugi a l'avet caigut.",
-      "pista.v_serra_pont.2": "Canvia a l'Iri, porta-la a l'avet caigut i ves-hi també amb la Vet: que et doni la serra.",
-      "pista.v_serra_lluny.1": "La serra la porta l'Iri, i a ella no la deixen entrar al monestir. Ens hem de trobar a fora.",
-      "pista.v_serra_lluny.2": "Porta totes dues a l'avet caigut (canviant de germana) i que l'Iri doni la serra a la Vet.",
       "pista.v_distraccio.1": "Tapa la copa amb la mà. Cal que es giri.",
       "pista.v_distraccio.2": "L'Iri és a la llar, al costat de la pila d'olles. Un senyal...",
       "pista.v_distraccio.3": "Fes un senyal a l'Iri cap a la pila d'olles (empeny-la, o ensenya-li el mocador): ella les tirarà.",
@@ -23575,6 +24093,10 @@
       "pista.i_feina_vet.1": "Barbes, herbes i pergamins: això és cosa de la Vet, a l'apotecaria.",
       "pista.i_feina_vet.2": "Dona-li a la Vet el que és seu (totes dues al claustre).",
       "pista.e_forat.0": "Ara que tinc la pala, el forat pot créixer.",
+      "pista.i_placa.1": "La Vet vol veure la queixa de Sant Pol, i el pare és a la mateixa plaça.",
+      "pista.i_placa.2": "Ves a la plaça de Sant Pol, pel carrer de l'avet.",
+      "pista.i_tornar.1": "La serra del pare, amb pergamí al mànec. Això ho ha de veure l'abadessa, i la Vet m'espera a la porta del monestir.",
+      "pista.i_tornar.2": "Torna a l'avet pel camí, on t'espera la Vet.",
       "sala.apotecaria.1": "Barbes, celles, veu d'home, una herba per adormir un escrivà i un salconduit amb segell. Quina nit més bonica!",
       "sala.apotecaria.10": "L'oloro... Mitjons! Mitjons d'una setmana.",
       "sala.apotecaria.11": "És valeriana. Fa dormir i fa pudor de peus. Les dues coses són certes.",
@@ -24319,7 +24841,18 @@
       "sala.mur_avet.serra_sunifred.3": "(fluix) Ja ho veig, ja. I tan netes.",
       "sala.mur_avet.17b": "Cent trenta anys dret, i una serra en una nit.",
       "sala.carta.nom": "La carta de l'Emma",
-      "sala.carta.pergami.nom": "la carta de l'Emma"
+      "sala.carta.pergami.nom": "la carta de l'Emma",
+      "sala.mur_avet.pas_ordre": "Primer, l'ordre. Fins que no sàpiga què hi diu, no em moc d'aquí.",
+      "sala.mur_avet.pas_placa_vet": "Ara no. Primer, Sant Pol: la queixa i el pare.",
+      "sala.mur_avet.pas_placa_iri": "La Vet vol veure aquells noms. Primer, la plaça.",
+      "sala.mur_avet.pas_riu": "Primer, el riu. La comporta no es desencallarà sola.",
+      "sala.mur_avet.80": "Què hi havia, a la comporta?",
+      "sala.mur_avet.81": "La serra del pare. Té. Pesa. No te la clavis.",
+      "sala.mur_avet.82": "I això: era al fons del forat de les arrels. Un tros de segell, tot de fang.",
+      "sala.mur_avet.83": "Un segell, sota un arbre? Això també ho ha de veure l'abadessa.",
+      "sala.placa_sant_pol.41": "Una cosa encallada al riu, la mateixa nit que algú es desfà d'una serra. Hi vaig.",
+      "sala.placa_sant_pol.42": "Jo no sé nedar. T'espero a la porta del monestir, amb la queixa.",
+      "sala.pont_ter.52": "Pergamí al mànec i una creu amb un llaç. Això ho ha de veure l'abadessa."
     }
   },
   "locale": "ca",

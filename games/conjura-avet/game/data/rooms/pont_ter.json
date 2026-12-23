@@ -498,6 +498,10 @@
             {
               "who": "ermessenda",
               "text": "sala.pont_ter.30"
+            },
+            {
+              "who": "player",
+              "text": "sala.pont_ter.52"
             }
           ],
           "effects": [
@@ -512,6 +516,10 @@
             },
             {
               "giveItem": "clofolles"
+            },
+            {
+              "setVar": "pas1",
+              "value": 3
             }
           ]
         },

@@ -36,9 +36,18 @@
   "switchWhen": {
     "any": [
       {
-        "var": "fase",
-        "op": "==",
-        "value": 1
+        "all": [
+          {
+            "var": "fase",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "var": "pas1",
+            "op": "==",
+            "value": 1
+          }
+        ]
       },
       {
         "var": "fase",

@@ -1,5 +1,5 @@
 /**
- * La partida sencera en un altre ordre que el de `cami.ts`: el riu abans que la plaça, la Vet a l'apotecaria abans que
+ * La partida sencera en un altre ordre que el de `cami.ts`: l'Iri a la plaça abans que la Vet, la Vet a l'apotecaria abans que
  * l'Iri a la bugaderia, la porta de l'arxiu abans del calc, els testimonis abans del segell, i el judici i l'epíleg amb
  * passos fora de lloc. Pel camí, coses fetes abans d'hora que han de dir el que toca.
  */
@@ -29,13 +29,45 @@ export function ordres(p: Jugador, n: Narrative) {
   expect(claus(p.talk('ponc'))).toContain('dlg.ponc.11');
   expect(n.getVar('fase')).toBe(1);
 
-  // Acte 1: l'Iri va primer al riu, i la resina la va a buscar quan veu que la barca fa aigua.
+  // 1b. La Vet prova d'anar-se'n abans de llegir l'ordre, i prova totes les respostes del jutge.
+  expect(claus(p.do('walkTo', 'porta_monestir'))).toEqual(['sala.mur_avet.pas_ordre']);
+  p.talk('ponc', 'insistir', 'ell', 'privat');
+  expect(n.flag('ordre_llegida')).toBe(true);
+
+  // La plaça: l'Iri hi va primer, i hi dona la cera a la Vet. El riu, encara no.
+  canvia('iri');
+  expect(claus(p.do('walkTo', 'cami_riu'))).toEqual(['sala.mur_avet.pas_placa_iri']);
+  p.do('walkTo', 'carrer');
+  p.talk('sanca', 'queixa_i', 'adeu_i');
+  canvia('vet');
+  p.do('walkTo', 'carrer');
+  canvia('iri');
   p.do('give', 'vet', 'cera');
+  canvia('vet');
+  p.do('look', 'queixa');
+  expect(n.flag('queixa_copiada')).toBe(false);
+  p.do('look', 'campanar');
+  p.talk('sanca', 'canem', 'tracte', 'adeu');
+  p.do('give', 'iri', 'canem');
+  canvia('iri');
+  p.use('canem', 'campanar');
+  p.do('pull', 'campanar');
+  canvia('vet');
+  // En acabar de copiar, la Sança parla del rec sec sense que se li pregunti, i l'Iri se'n va al riu.
+  const final = claus(p.do('look', 'queixa'));
+  expect(final).toContain('dlg.sanca.11');
+  expect(final).toContain('sala.placa_sant_pol.41');
+  expect(p.active).toBe('iri');
+
+  // El riu: l'Iri no havia agafat resina, i torna a l'avet a buscar-la quan veu que la barca fa aigua.
+  p.do('walkTo', 'carrer');
+  expect(claus(p.do('walkTo', 'carrer'))).toEqual(['sala.mur_avet.pas_riu']);
   p.do('walkTo', 'cami_riu');
   p.talk('joanet', 'barca', 'comporta', 'adeu');
   expect(claus(p.do('use', 'comporta'))).toEqual(['sala.pont_ter.comporta_bull']);
   p.use('destral', 'sobreeixidor');
   p.do('walkTo', 'cami');
+  expect(p.active).toBe('iri');
   p.use('olla', 'branca_trencada');
   p.do('walkTo', 'cami_riu');
   p.use('pot_resina', 'barca');
@@ -43,57 +75,21 @@ export function ordres(p: Jugador, n: Narrative) {
   expect(n.flag('serra_treta')).toBe(true);
   p.talk('joanet');
   expect(n.flag('joanet_fanal')).toBe(true);
-  p.do('walkTo', 'cami');
-  p.do('give', 'vet', 'serra');
-
-  // La Vet: el claustre abans que l'ordre i la plaça.
-  canvia('vet');
-  p.do('walkTo', 'porta_monestir');
+  // A la porta del monestir: la cera ja la tenia la Vet, i l'Iri només li dona la serra.
+  const porta = claus(p.do('walkTo', 'cami'));
+  expect(porta).toContain('sala.mur_avet.81');
+  expect(porta).not.toContain('sala.mur_avet.82');
   expect(p.room).toBe('claustre');
-  p.do('give', 'ingilberga', 'serra');
-  expect(n.flag('prova_serra')).toBe(true);
-  expect(claus(p.do('give', 'ingilberga', 'cera'))).toEqual(['sala.claustre.22b']);
-  expect(claus(p.do('give', 'ingilberga', 'serra'))).toEqual(['sala.claustre.22']);
+
+  // El claustre: la cançó i el segell abans de les proves.
   p.talk('gueraula', 'canta', 'sencera', 'adeu');
+  expect(n.flag('corranda_entesa')).toBe(true);
   p.use('cera', 'pica');
   p.use('carbonet', item('cera'));
   p.do('use', 'pergami'); p.do('use', 'pergami'); p.do('use', 'pergami');
   expect(n.flag('segell_emma_vist')).toBe(true);
-  p.do('walkTo', 'porta_monestir');
-  p.do('look', 'forat');
-  expect(n.flag('corranda_entesa')).toBe(true);
-  p.do('walkTo', 'porta_monestir');
-  p.talk('ingilberga', 'arxiu', 'entrar_no', 'adeu');
-  p.do('walkTo', 'porta_monestir');
-  p.talk('ponc', 'insistir', 'ell', 'privat');
-  expect(n.flag('ordre_llegida')).toBe(true);
-
-  // La plaça: la Vet primer, i l'Iri hi arriba quan ja hi ha cànem.
-  p.do('walkTo', 'carrer');
-  p.do('look', 'queixa');
-  expect(n.flag('queixa_copiada')).toBe(false);
-  p.do('look', 'campanar');
-  p.talk('sanca', 'canem', 'tracte', 'adeu');
-  canvia('iri');
-  p.do('walkTo', 'carrer');
-  expect(p.room).toBe('placa_sant_pol');
-  canvia('vet');
-  p.do('give', 'iri', 'canem');
-  canvia('iri');
-  p.use('canem', 'campanar');
-  p.do('pull', 'campanar');
-  canvia('vet');
-  p.do('look', 'queixa');
-  expect(n.flag('queixa_copiada')).toBe(true);
-  // El riu ja és fet: la Sança no parla del rec sec.
-  const noms = claus(p.talk('sanca', 'noms', 'adeu'));
-  expect(noms).toContain('dlg.sanca.11b');
-  expect(noms).not.toContain('dlg.sanca.11');
-  p.do('walkTo', 'carrer');
-  p.do('walkTo', 'porta_monestir');
-  p.talk('ingilberga', 'signe', 'ordre', 'adeu');
-  p.do('give', 'ingilberga', 'tauleta');
-  p.talk('ingilberga', 'entrar', 'pare', 'emma', 'monges');
+  // Sense haver ensenyat les proves, «Deixeu-nos entrar» les fa ensenyar totes tres.
+  p.talk('ingilberga', 'signe', 'arxiu', 'entrar_no', 'entrar', 'pare', 'emma', 'monges');
   expect(n.getVar('fase')).toBe(2);
 
   // Acte 2: la Vet comença sola a l'apotecaria, i la Gueraula li diu què falta.

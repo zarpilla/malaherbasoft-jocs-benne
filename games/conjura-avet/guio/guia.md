@@ -13,32 +13,33 @@ noms que veuràs a la pantalla. Les novetats són al final.
 
 ## Acte 1
 
+L'acte 1 va d'escena en escena: cada lloc s'obre quan la història hi porta (l'avet, la plaça, el pont i el claustre).
+
 ### L'avet caigut
 1. **Iri**: **Usa guants de cuir amb branques**, **Usa olla del dinar amb branca trencada** (la resina), **Mira arrels**,
-   **Agafa cosa vermella** (un tros de cera) i **Mira ordre del jutge**. **Parla amb Ponç**: detenen el pare.
-2. **Dona tros de cera a Vet**.
-3. **Vet**: **Parla amb Ponç**: «No la llegiré en públic. La llegiré en privat, en veu baixa.»
+   **Agafa cosa vermella** (un tros de cera) i **Mira ordre del jutge**. **Parla amb Ponç**: detenen el pare, i arriba
+   la Vet.
+2. **Vet**: **Parla amb Ponç**: «No la llegiré en públic. La llegiré en privat, en veu baixa.» L'ordre parla de la
+   queixa de Sant Pol.
 
 ### La plaça de Sant Pol
-4. **Vet**, a la plaça: **Mira queixa** (el saig no la deixa llegir, i d'aquí surt el pla de la campana) i **Mira
+3. **Vet**, a la plaça: **Mira queixa** (el saig no la deixa llegir, i d'aquí surt el pla de la campana) i **Mira
    campanar**. **Parla amb Sança**: «Em deixaríeu cànem?…» → «Si puc llegir la queixa, us
    diré quins noms hi ha.» → «Gràcies, Sança.»
-5. **Iri** també hi va. **Vet**: **Dona cabdell de cànem a Iri**. **Iri**: **Usa cabdell de cànem amb campanar** i
-   **Estira campanar**. **Vet**: **Mira queixa**.
+4. **Iri** també hi va. **Vet**: **Dona cabdell de cànem a Iri**. **Iri**: **Usa cabdell de cànem amb campanar** i
+   **Estira campanar**. **Vet**: **Mira queixa**. La Sança parla del rec sec, i l'Iri se'n va sola al riu.
 
 ### El Pont Vell
-6. **Iri**: **Usa destral amb sobreeixidor**, **Usa pot de resina amb barca d'en Joanet** i **Usa salabre amb comporta del
-   rec**: la serra del pare.
-7. Les dues tornen a l'**avet**. **Iri**: **Dona serra del pare a Vet**.
+5. **Iri**, pel **camí del riu**: **Usa destral amb sobreeixidor**, **Usa pot de resina amb barca d'en Joanet** i **Usa
+   salabre amb comporta del rec**: la serra del pare.
+6. Torna a l'**avet** pel **camí**: l'Iri dona la serra i la cera a la Vet, i la Vet entra al monestir.
 
 ### El claustre
-8. **Vet**, per la **porta del monestir**: **Usa tros de cera amb pica** i **Usa carbonet amb tros de cera**. Al calc,
-   **Usa pergamí** tres vegades.
-9. **Parla amb Gueraula**: «Què cantes?» → «Canta-la sencera.» → «Res, germana.» Surt, **Mira forat** i torna a entrar.
-10. **Parla amb Ingilberga**: «Algú s'ha endut un document…» → «Res, mare abadessa.» **Dona tauleta de cera a
-    Ingilberga** i **Dona serra del pare a Ingilberga**.
-11. **Parla amb Ingilberga**: «L'ordre del jutge diu que l'avet ha caigut…» → «Deixeu-nos entrar a l'arxiu.» → «Nosaltres
-    no som monges…»
+7. **Vet**: **Parla amb Ingilberga**: «Tenim proves que és un engany.» (ensenya la queixa, la serra i l'ordre).
+8. **Usa tros de cera amb pica** i **Usa carbonet amb tros de cera**. Al calc, **Usa pergamí** tres vegades.
+9. **Parla amb Gueraula**: «Què cantes?» → «Canta-la sencera.» → «Res, germana.»
+10. **Parla amb Ingilberga**: «Algú s'ha endut un document…» → «Deixeu-nos entrar a l'arxiu.» → «Nosaltres no som
+    monges…»
 
 ---
 
@@ -94,6 +95,12 @@ noms que veuràs a la pantalla. Les novetats són al final.
    forat**, **Usa plançó d'avet amb forat** i **Mira tros de fusta**. Fi.
 
 ---
+
+## Novetats per mirar (23 de desembre)
+- [ ] **L'acte 1, guiat** (guio.md, annex E): primer l'ordre, després la plaça, el pont i el claustre. Les sortides
+  que encara no toquen, la germana les refusa. A la plaça, quan la Vet ha copiat la queixa, la Sança parla del rec i
+  l'Iri se'n va al riu. A la porta del monestir, l'Iri dona la serra i la cera a la Vet sola. Al claustre, la Vet
+  ensenya les tres proves d'una tirada, i la cançó s'entén sense sortir a mirar el forat (ho diu l'Iri, des de la porta).
 
 ## Novetats per mirar (11 de desembre)
 - [ ] **L'apotecaria** (2.2), més amable:

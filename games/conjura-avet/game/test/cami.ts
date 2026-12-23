@@ -18,18 +18,22 @@ export function tutorial(p: Jugador, n: Narrative) {
   p.talk('ponc');
   expect(n.flag('pare_detingut')).toBe(true);
   expect(n.getVar('fase')).toBe(1);
-  expect(n.canSwitch()).toBe(true);
 }
 
 export function acte1(p: Jugador, n: Narrative) {
   tutorial(p, n);
-  p.do('give', 'vet', 'cera');
-  // La Vet llegeix l'ordre.
-  p.switchTo('vet');
+  // 1b. La Vet llegeix l'ordre (seguit: no es pot canviar, ni sortir de l'avet).
+  expect(p.active).toBe('vet');
+  expect(n.canSwitch()).toBe(false);
+  p.do('walkTo', 'carrer');
   expect(p.room).toBe('mur_avet');
   p.talk('ponc', 'privat');
   expect(n.flag('ordre_llegida')).toBe(true);
-  // La plaça: totes dues.
+  expect(n.getVar('pas1')).toBe(1);
+  expect(n.canSwitch()).toBe(true);
+  // 2. La plaça: totes dues. El riu i el monestir, encara no.
+  p.do('walkTo', 'cami_riu');
+  expect(p.room).toBe('mur_avet');
   p.do('walkTo', 'carrer');
   expect(p.room).toBe('placa_sant_pol');
   p.do('look', 'queixa'); // el saig no la deixa llegir: d'aquí surt el pla de la campana
@@ -47,44 +51,44 @@ export function acte1(p: Jugador, n: Narrative) {
   p.switchTo('vet');
   p.do('look', 'queixa');
   expect(n.flag('queixa_copiada')).toBe(true);
-  // El pont: l'Iri.
-  p.switchTo('iri');
+  // La Sança parla de la comporta, i l'Iri se'n va sola al riu.
+  expect(n.getVar('pas1')).toBe(2);
+  expect(p.active).toBe('iri');
+  expect(n.canSwitch()).toBe(false);
+  // 3. El pont: l'Iri.
   p.do('walkTo', 'carrer');
+  expect(p.room).toBe('mur_avet');
+  p.do('walkTo', 'porta_monestir');
+  expect(p.room).toBe('mur_avet');
   p.do('walkTo', 'cami_riu');
   expect(p.room).toBe('pont_ter');
   p.use('destral', 'sobreeixidor');
   p.use('pot_resina', 'barca');
   p.use('salabre', 'comporta');
-  expect(p.inventory('iri')).toContain('serra');
+  expect(n.getVar('pas1')).toBe(3);
+  // 4. A la porta del monestir, l'Iri dona la serra i la cera a la Vet, i la Vet entra al claustre.
   p.do('walkTo', 'cami');
-  // La Vet torna a l'avet, i l'Iri li dona la serra.
-  p.switchTo('vet');
-  p.do('walkTo', 'carrer');
-  expect(p.room).toBe('mur_avet');
-  p.switchTo('iri');
-  p.do('give', 'vet', 'serra');
-  // El claustre: la Vet.
-  p.switchTo('vet');
+  expect(p.active).toBe('vet');
+  expect(p.room).toBe('claustre');
+  expect(p.inventory('vet')).toContain('serra');
+  expect(p.inventory('vet')).toContain('cera');
+  expect(p.inventory('iri')).not.toContain('serra');
+  expect(n.canSwitch()).toBe(false);
   p.do('walkTo', 'porta_monestir');
   expect(p.room).toBe('claustre');
+  // Les tres proves, d'una tirada; després, el segell.
+  p.talk('ingilberga', 'proves', 'adeu');
+  expect(n.flag('prova_queixa') && n.flag('prova_serra') && n.flag('prova_ordre')).toBe(true);
   p.use('cera', 'pica');
   p.use('carbonet', item('cera'));
   expect(p.room).toBe('calc');
   p.do('use', 'pergami'); p.do('use', 'pergami'); p.do('use', 'pergami');
   expect(p.room).toBe('claustre');
   expect(n.flag('segell_emma_vist')).toBe(true);
+  // La cançó: «Té les arrels de paper». L'Iri, des de la porta, recorda el forat.
   p.talk('gueraula', 'canta', 'sencera', 'adeu');
-  // «Té les arrels de paper»: la Vet ho entén davant del forat de les arrels.
-  p.do('walkTo', 'porta_monestir');
-  expect(p.room).toBe('mur_avet');
-  p.do('look', 'forat');
   expect(n.flag('corranda_entesa')).toBe(true);
-  p.do('walkTo', 'porta_monestir');
-  expect(p.room).toBe('claustre');
-  p.talk('ingilberga', 'arxiu', 'adeu');
-  p.do('give', 'ingilberga', 'tauleta');
-  p.do('give', 'ingilberga', 'serra');
-  p.talk('ingilberga', 'ordre', 'entrar', 'monges');
+  p.talk('ingilberga', 'arxiu', 'entrar', 'monges');
   expect(n.flag('abadessa_convencuda')).toBe(true);
   expect(n.getVar('fase')).toBe(2);
 }
