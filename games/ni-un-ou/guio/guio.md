@@ -354,7 +354,7 @@ infermeria també fa pendent.
 > VET: Els vaixells fan pendent, de nit?
 > IRI: Aquest, no. Soc l'Iri, la maquinista. Entra aigua a popa.
 > VET: Ens enfonsem?
-> IRI: Una mica. Algú s'ha endut la clau de vàlvules, i sense clau no la puc tancar.
+> IRI: Una mica. Algú ha tret el volant de la vàlvula i s'ha endut la clau del taller.
 > IRI: Necessito una barra de metall. D'un pam i mig, com a mínim. Aquí baix, tot el que és llarg és cargolat a la paret.
 > VET: A la infermeria tot és de plàstic. Menys la llitera.
 > IRI: Doncs la llitera.
