@@ -285,18 +285,14 @@
               ]
             },
             {
-              "who": "vet",
-              "text": "dlg.sanca.8",
+              "who": "sanca",
+              "text": "dlg.sanca.9",
               "stage": [
                 {
                   "who": "vet",
                   "lookAt": "sanca"
                 }
               ]
-            },
-            {
-              "who": "sanca",
-              "text": "dlg.sanca.9"
             },
             {
               "who": "vet",

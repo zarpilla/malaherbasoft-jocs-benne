@@ -9958,11 +9958,26 @@
                 "stage": [
                   {
                     "who": "vet",
-                    "lookAt": "iri"
+                    "at": {
+                      "x": 556,
+                      "y": 246
+                    },
+                    "face": "L"
                   },
                   {
                     "who": "iri",
-                    "lookAt": "vet"
+                    "walk": {
+                      "x": 500,
+                      "y": 246
+                    }
+                  },
+                  {
+                    "who": "iri",
+                    "face": "R"
+                  },
+                  {
+                    "who": "vet",
+                    "lookAt": "iri"
                   }
                 ]
               },
@@ -11967,18 +11982,14 @@
                     ]
                   },
                   {
-                    "who": "vet",
-                    "text": "dlg.sanca.8",
+                    "who": "sanca",
+                    "text": "dlg.sanca.9",
                     "stage": [
                       {
                         "who": "vet",
                         "lookAt": "sanca"
                       }
                     ]
-                  },
-                  {
-                    "who": "sanca",
-                    "text": "dlg.sanca.9"
                   },
                   {
                     "who": "vet",
@@ -19879,7 +19890,13 @@
             "lines": [
               {
                 "who": "gueraula",
-                "text": "dlg.gueraula.3"
+                "text": "dlg.gueraula.3",
+                "stage": [
+                  {
+                    "who": "iri",
+                    "visible": false
+                  }
+                ]
               },
               {
                 "who": "vet",

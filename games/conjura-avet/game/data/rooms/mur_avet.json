@@ -198,11 +198,26 @@
           "stage": [
             {
               "who": "vet",
-              "lookAt": "iri"
+              "at": {
+                "x": 556,
+                "y": 246
+              },
+              "face": "L"
             },
             {
               "who": "iri",
-              "lookAt": "vet"
+              "walk": {
+                "x": 500,
+                "y": 246
+              }
+            },
+            {
+              "who": "iri",
+              "face": "R"
+            },
+            {
+              "who": "vet",
+              "lookAt": "iri"
             }
           ]
         },
